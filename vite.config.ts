@@ -12,7 +12,7 @@ export default defineConfig(({mode}) => {
     env.GOOGLE_MAPS_PLATFORM_KEY ||
     process.env.GOOGLE_MAPS_API_KEY ||
     env.GOOGLE_MAPS_API_KEY ||
-    'AIzaSyDWar9KLvqVzMgkNto10ODFbW6npbZDmgc';
+    '';
 
   return {
     plugins: [react(), tailwindcss()],

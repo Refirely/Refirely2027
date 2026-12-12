@@ -156,22 +156,41 @@ function interpolatePoints(
  * Google Places API (New) City Autocomplete restricted strictly to the active single country (`includedRegionCodes: [iso2]`),
  * paired with a local country city gazetteer fallback so users can always search and add any city in the chosen country.
  */
-const SingleCountryPlacesCitySearch: React.FC<{
+function isGmpQuotaError(err: unknown): boolean {
+  const text =
+    err instanceof Error
+      ? `${err.name} ${err.message}`
+      : typeof err === 'object' && err !== null
+      ? JSON.stringify(err)
+      : String(err ?? '');
+  return (
+    text.includes('RESOURCE_EXHAUSTED') ||
+    text.includes('OVER_QUERY_LIMIT') ||
+    text.includes('QuotaExceededError') ||
+    text.includes('OverQuotaMapError') ||
+    text.includes('429')
+  );
+}
+
+interface SingleCountryPlacesCitySearchProps {
   countryId: string;
   countryName: string;
   countryFlag: string;
   countryCityHubs: GeoHubCoordinate[];
   disabled?: boolean;
+  placesLib?: any;
   onSelectCity: (cityName: string, lat?: number, lng?: number, highlight?: string) => void;
-}> = ({
+}
+
+const SingleCountryPlacesCitySearchCore: React.FC<SingleCountryPlacesCitySearchProps> = ({
   countryId,
   countryName,
   countryFlag,
   countryCityHubs,
   disabled = false,
+  placesLib = null,
   onSelectCity,
 }) => {
-  const placesLib = useMapsLibrary('places');
   const [query, setQuery] = useState('');
   const [suggestions, setSuggestions] = useState<
     {
@@ -280,7 +299,10 @@ const SingleCountryPlacesCitySearch: React.FC<{
         });
 
         setSuggestions(combined.slice(0, 7));
-      } catch {
+      } catch (err) {
+        if (isGmpQuotaError(err)) {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        }
         if (!isCancelled) {
           setSuggestions(localMatches);
         }
@@ -348,7 +370,10 @@ const SingleCountryPlacesCitySearch: React.FC<{
           );
           return;
         }
-      } catch {
+      } catch (err) {
+        if (isGmpQuotaError(err)) {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        }
         // Fallback to name-only if fetchFields fails
       }
     }
@@ -460,6 +485,13 @@ const SingleCountryPlacesCitySearch: React.FC<{
       )}
     </div>
   );
+};
+
+const SingleCountryPlacesCitySearchWithMaps: React.FC<
+  Omit<SingleCountryPlacesCitySearchProps, 'placesLib'>
+> = props => {
+  const placesLib = useMapsLibrary('places');
+  return <SingleCountryPlacesCitySearchCore {...props} placesLib={placesLib} />;
 };
 
 /**
@@ -683,7 +715,10 @@ const RouteDirectionsAndAnimator: React.FC<{
                 legResolved = true;
               }
             }
-          } catch {
+          } catch (err) {
+            if (isGmpQuotaError(err)) {
+              window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+            }
             // Fallback to geodesic hop if overland route crosses sea or is unavailable
           }
         }
@@ -914,7 +949,7 @@ export const ScoutRouteMap: React.FC<ScoutRouteMapProps> = ({
   const apiKey =
     (import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string) ||
     (typeof process !== 'undefined' && (process as any).env?.GOOGLE_MAPS_PLATFORM_KEY) ||
-    'AIzaSyDWar9KLvqVzMgkNto10ODFbW6npbZDmgc';
+    '';
 
   const [mapsAuthFailed, setMapsAuthFailed] = useState(false);
   const [fallbackCanvasMode, setFallbackCanvasMode] = useState<'atlas' | 'google-embed'>('atlas');
@@ -1200,9 +1235,28 @@ export const ScoutRouteMap: React.FC<ScoutRouteMapProps> = ({
 
           {/* Right Controls: Google Places Single-Country City Autocomplete + Animation Playback */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
-            {onAddCustomCityInCountry && (
-              <APIProvider apiKey={apiKey || 'DEMO'}>
-                <SingleCountryPlacesCitySearch
+            {onAddCustomCityInCountry &&
+              (apiKey && !mapsAuthFailed ? (
+                <APIProvider apiKey={apiKey} language="en" region="US">
+                  <SingleCountryPlacesCitySearchWithMaps
+                    countryId={activeCountryMeta.countryId}
+                    countryName={activeCountryMeta.countryName}
+                    countryFlag={activeCountryMeta.countryFlag}
+                    countryCityHubs={countryCityHubs}
+                    disabled={stops.length >= 5}
+                    onSelectCity={(cityName, lat, lng, highlight) => {
+                      onAddCustomCityInCountry(
+                        activeCountryMeta.countryId,
+                        cityName,
+                        lat,
+                        lng,
+                        highlight
+                      );
+                    }}
+                  />
+                </APIProvider>
+              ) : (
+                <SingleCountryPlacesCitySearchCore
                   countryId={activeCountryMeta.countryId}
                   countryName={activeCountryMeta.countryName}
                   countryFlag={activeCountryMeta.countryFlag}
@@ -1218,8 +1272,7 @@ export const ScoutRouteMap: React.FC<ScoutRouteMapProps> = ({
                     );
                   }}
                 />
-              </APIProvider>
-            )}
+              ))}
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
               {countryCityHubs.length > 1 && (
@@ -1399,7 +1452,7 @@ export const ScoutRouteMap: React.FC<ScoutRouteMapProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-4">
         <div className="lg:col-span-3 h-[390px] sm:h-[450px] w-full relative bg-sky-50/30">
           {apiKey && !mapsAuthFailed ? (
-            <APIProvider apiKey={apiKey}>
+            <APIProvider apiKey={apiKey} language="en" region="US">
               <Map
                 style={{ width: '100%', height: '100%' }}
                 defaultCenter={defaultCenter}
