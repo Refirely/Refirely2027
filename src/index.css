@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --active-font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --active-font-sans: "Figtree", "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --active-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --active-heading-tracking: -0.015em;
+  --active-body-tracking: -0.005em;
+}
+
+@theme {
+  --font-sans: var(--active-font-sans);
+  --font-display: var(--active-font-display);
+  --font-mono: var(--active-font-mono);
+}
+
+@layer base {
+  body {
+    font-family: var(--active-font-sans);
+    letter-spacing: var(--active-body-tracking);
+  }
+  h1, h2, h3, h4, .font-heading {
+    font-family: var(--active-font-display);
+    letter-spacing: var(--active-heading-tracking);
+  }
+  .font-mono {
+    font-family: var(--active-font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .ease-out-expo {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  --range-progress: 0%;
+  --range-fill-color: #4f46e5;
+  --range-track-bg: #e2e8f0;
+  background: transparent !important;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+/* Map Tailwind accent-* classes to matching left-fill and track colors */
+input[type="range"].accent-indigo-600 {
+  --range-fill-color: #4f46e5;
+  --range-track-bg: #c7d2fe;
+}
+input[type="range"].accent-teal-600,
+input[type="range"].accent-teal-700 {
+  --range-fill-color: #0d9488;
+  --range-track-bg: #99f6e4;
+}
+input[type="range"].accent-teal-400 {
+  --range-fill-color: #2dd4bf;
+  --range-track-bg: #ccfbf1;
+}
+input[type="range"].accent-emerald-600 {
+  --range-fill-color: #059669;
+  --range-track-bg: #a7f3d0;
+}
+input[type="range"].accent-orange-600 {
+  --range-fill-color: #ea580c;
+  --range-track-bg: #fde68a;
+}
+input[type="range"].accent-amber-600,
+input[type="range"].accent-amber-400 {
+  --range-fill-color: #d97706;
+  --range-track-bg: #fde68a;
+}
+input[type="range"].accent-rose-600 {
+  --range-fill-color: #e11d48;
+  --range-track-bg: #fecdd3;
+}
+input[type="range"].accent-purple-600,
+input[type="range"].accent-violet-600 {
+  --range-fill-color: #7c3aed;
+  --range-track-bg: #ddd6fe;
+}
+input[type="range"].accent-sky-600 {
+  --range-fill-color: #0284c7;
+  --range-track-bg: #bae6fd;
+}
+input[type="range"].accent-cyan-600,
+input[type="range"].accent-cyan-700 {
+  --range-fill-color: #0e7490;
+  --range-track-bg: #cffafe;
+}
+input[type="range"].accent-green-600,
+input[type="range"].accent-green-700 {
+  --range-fill-color: #15803d;
+  --range-track-bg: #dcfce7;
+}
+input[type="range"].accent-stone-600,
+input[type="range"].accent-stone-700 {
+  --range-fill-color: #57534e;
+  --range-track-bg: #e7e5e4;
+}
+input[type="range"].accent-slate-700,
+input[type="range"].accent-slate-800 {
+  --range-fill-color: #334155;
+  --range-track-bg: #cbd5e1;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--range-fill-color, #4f46e5) 0%,
+    var(--range-fill-color, #4f46e5) var(--range-progress, 0%),
+    var(--range-track-bg, #e2e8f0) var(--range-progress, 0%),
+    var(--range-track-bg, #e2e8f0) 100%
+  );
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--range-fill-color, #4f46e5);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  margin-top: -5px;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--range-fill-color, #4f46e5) 0%,
+    var(--range-fill-color, #4f46e5) var(--range-progress, 0%),
+    var(--range-track-bg, #e2e8f0) var(--range-progress, 0%),
+    var(--range-track-bg, #e2e8f0) 100%
+  );
+  border: none;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+input[type="range"]::-moz-range-progress {
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--range-fill-color, #4f46e5);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--range-fill-color, #4f46e5);
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+

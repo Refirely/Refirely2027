@@ -1,0 +1,59 @@
+{
+  "name": "ReFirely - Where Your Freedom Goes Further",
+  "short_name": "ReFirely",
+  "description": "Find where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visa rules by passport & connect with expats.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#4f46e5",
+  "shortcuts": [
+    {
+      "name": "Global Visa Check",
+      "short_name": "Visa Check",
+      "description": "Check visa rules by nationality, passport class & US/Schengen visas",
+      "url": "/visa-check"
+    },
+    {
+      "name": "Explore 209 Havens",
+      "short_name": "Explore",
+      "description": "Compare retirement & digital nomad countries worldwide",
+      "url": "/explore"
+    },
+    {
+      "name": "FIRE & Nomad Calculator",
+      "short_name": "FIRE Calc",
+      "description": "Simulate 4% SWR FIRE nest eggs & nomad cash runway",
+      "url": "/fire-calculator"
+    },
+    {
+      "name": "Scout & Hop Planner",
+      "short_name": "Scout & Hop",
+      "description": "Build multi-stop scouting itineraries & track Schengen 90/180 days",
+      "url": "/scout"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/aistudio/refirely-icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/aistudio/refirely-logo.png",
+      "sizes": "641x240",
+      "type": "image/png"
+    }
+  ]
+}

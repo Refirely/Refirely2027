@@ -1,0 +1,693 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account profile, active account pointer, and relocation preferences",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "User unique identifier matching auth UID",
+          "maxLength": 128
+        },
+        "activeAccountId": {
+          "type": "string",
+          "description": "Currently active custom User ID or persona ID",
+          "maxLength": 128
+        },
+        "name": {
+          "type": "string",
+          "description": "User display name",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address",
+          "maxLength": 150
+        },
+        "originCountry": {
+          "type": "string",
+          "description": "Country of origin / nationality",
+          "maxLength": 100
+        },
+        "residingCountry": {
+          "type": "string",
+          "description": "Current residing country",
+          "maxLength": 100
+        },
+        "originCity": {
+          "type": "string",
+          "description": "City of origin",
+          "maxLength": 100
+        },
+        "targetCountry": {
+          "type": "string",
+          "description": "Primary retirement target country",
+          "maxLength": 100
+        },
+        "retirementTimelineYear": {
+          "type": "number",
+          "description": "Planned retirement target departure year"
+        },
+        "monthlyBudgetUSD": {
+          "type": "number",
+          "description": "Expected monthly retirement budget in USD"
+        },
+        "preferredClimate": {
+          "type": "string",
+          "description": "Preferred climate category",
+          "maxLength": 50
+        },
+        "relocationStatus": {
+          "type": "string",
+          "description": "Relocation readiness status stage",
+          "maxLength": 60
+        },
+        "bio": {
+          "type": "string",
+          "description": "Short bio or tagline",
+          "maxLength": 500
+        },
+        "aboutMe": {
+          "type": "string",
+          "description": "Detailed background story and retirement vision",
+          "maxLength": 2000
+        },
+        "avatarUrl": {
+          "type": "string",
+          "description": "Profile picture URL",
+          "maxLength": 500
+        },
+        "role": {
+          "type": "string",
+          "description": "User system role",
+          "enum": ["member", "admin"]
+        },
+        "savedCountryIds": {
+          "type": "array",
+          "description": "List of favorited country IDs"
+        },
+        "rsvpMeetupIds": {
+          "type": "array",
+          "description": "List of RSVPed meetup IDs"
+        },
+        "signupNumber": {
+          "type": "number",
+          "description": "Registration sequence rank number (e.g. 1 for first member)"
+        },
+        "badges": {
+          "type": "array",
+          "description": "Earned profile honors and badges (Globetrotter, Polyglot, Early Pioneer)"
+        },
+        "freedomMapQuiz": {
+          "type": "object",
+          "description": "Synced 4-step Freedom Map Quiz preferences (nest egg, monthly budget, household, escape plan, up to 2 priorities, and reveal status)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last profile update"
+        }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "SavedUserAccount": {
+      "title": "SavedUserAccount",
+      "description": "Custom created user ID account record and profile snapshot persisted in Firestore",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Custom User ID or generated account identifier",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "description": "User-chosen login handle / User ID",
+          "maxLength": 64
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name for this user account",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Email address associated with this user account",
+          "maxLength": 150
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation date string",
+          "maxLength": 40
+        },
+        "signupNumber": {
+          "type": "number",
+          "description": "Registration sequence rank number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last sync",
+          "maxLength": 40
+        },
+        "profile": {
+          "type": "object",
+          "description": "Complete UserProfile data for this User ID"
+        },
+        "checklist": {
+          "type": "array",
+          "description": "Relocation checklist tasks specific to this User ID"
+        }
+      },
+      "required": ["id", "name", "email", "profile"]
+    },
+    "CountryJournalEntry": {
+      "title": "CountryJournalEntry",
+      "description": "Private country journal note and interest tracking entry for a user",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Journal entry identifier usually countryId",
+          "maxLength": 64
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner user UID",
+          "maxLength": 128
+        },
+        "accountId": {
+          "type": "string",
+          "description": "Optional custom User ID this journal entry belongs to",
+          "maxLength": 128
+        },
+        "countryId": {
+          "type": "string",
+          "description": "Unique slug of the country",
+          "maxLength": 64
+        },
+        "countryName": {
+          "type": "string",
+          "description": "Display name of the country",
+          "maxLength": 100
+        },
+        "countryFlag": {
+          "type": "string",
+          "description": "Emoji flag of the country",
+          "maxLength": 16
+        },
+        "interestLevel": {
+          "type": "string",
+          "description": "Retirement interest level rating",
+          "enum": [
+            "Top Contender",
+            "Strong Interest",
+            "Moderate Interest",
+            "Casual Exploration",
+            "Ruled Out"
+          ]
+        },
+        "privateNotes": {
+          "type": "string",
+          "description": "Private expat journal notes, questions, and research findings",
+          "maxLength": 5000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Quick custom or preset tags for this destination"
+        },
+        "scoutingTimeline": {
+          "type": "string",
+          "description": "Planned trip or scouting visit window",
+          "maxLength": 100
+        },
+        "personalBudgetEstimateUSD": {
+          "type": "number",
+          "description": "Custom projected monthly budget in USD"
+        },
+        "visitedBefore": {
+          "type": "boolean",
+          "description": "Whether the user has physically visited this country"
+        },
+        "isFavorited": {
+          "type": "boolean",
+          "description": "Whether the user has bookmarked or favorited this country"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Last updated timestamp"
+        }
+      },
+      "required": ["id", "userId", "countryId", "countryName", "interestLevel"]
+    },
+    "UserWorkspaceDoc": {
+      "title": "UserWorkspaceDoc",
+      "description": "Synced workspace collections (community threads, meetups, direct messages, and custom country data)",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Workspace document key (e.g. community, countries)",
+          "maxLength": 128
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last save",
+          "maxLength": 40
+        }
+      },
+      "required": ["id", "userId"]
+    },
+    "FeedbackReport": {
+      "title": "FeedbackReport",
+      "description": "User feedback and bug report submissions with FIRE realism answers, missing data points, status tracking, and provider contact information",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique report identifier",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "description": "Submission category",
+          "enum": ["feedback", "bug"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Administrative resolution workflow status",
+          "enum": ["new", "under_review", "in_progress", "resolved", "closed"]
+        },
+        "priority": {
+          "type": "string",
+          "description": "Priority severity level",
+          "enum": ["low", "medium", "high", "critical"]
+        },
+        "isRegisteredUser": {
+          "type": "boolean",
+          "description": "Whether the provider is an authenticated registered expat member"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Member User ID if registered",
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "description": "Display name of provider",
+          "maxLength": 100
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Email address of provider for follow-up",
+          "maxLength": 150
+        },
+        "userAvatar": {
+          "type": "string",
+          "description": "Avatar URL of provider",
+          "maxLength": 500
+        },
+        "title": {
+          "type": "string",
+          "description": "Brief headline or summary",
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed feedback or bug description",
+          "maxLength": 4000
+        },
+        "countryName": {
+          "type": "string",
+          "description": "Country context for this feedback",
+          "maxLength": 100
+        },
+        "fireNumbersRating": {
+          "type": "string",
+          "description": "Answer to FIRE numbers realistic question",
+          "enum": ["realistic", "somewhat_realistic", "too_optimistic", "too_conservative", "not_sure"]
+        },
+        "fireNumbersComment": {
+          "type": "string",
+          "description": "Specific comments on FIRE calculations and cost numbers",
+          "maxLength": 2000
+        },
+        "missingDataPoint": {
+          "type": "string",
+          "description": "Answer to what country or data point is missing",
+          "maxLength": 2000
+        },
+        "bugStepsToReproduce": {
+          "type": "string",
+          "description": "Steps to reproduce the reported bug",
+          "maxLength": 2000
+        },
+        "bugSeverity": {
+          "type": "string",
+          "description": "Severity level of bug",
+          "enum": ["Low", "Medium", "High", "Critical"]
+        },
+        "currentUrlOrView": {
+          "type": "string",
+          "description": "Page or route where the feedback was initiated",
+          "maxLength": 200
+        },
+        "deviceInfo": {
+          "type": "string",
+          "description": "Browser user agent and device summary",
+          "maxLength": 300
+        },
+        "adminNotes": {
+          "type": "string",
+          "description": "Internal administrative notes and response logs",
+          "maxLength": 3000
+        },
+        "resolvedAt": {
+          "type": "string",
+          "description": "ISO timestamp when the ticket was resolved"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO timestamp of submission"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last status update"
+        }
+      },
+      "required": ["id", "type", "status", "message", "createdAt"]
+    },
+    "ScoutTrip": {
+      "title": "ScoutTrip",
+      "description": "Multi-stop sabbatical and relocation scouting trip itinerary with Schengen allowance tracking, living burn calculation, relocation tasks, and packing vault",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique trip identifier",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID",
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the scouting itinerary",
+          "maxLength": 200
+        },
+        "stops": {
+          "type": "array",
+          "description": "List of 1 to 5 country stops with arrival/departure dates, visa tags, and burn rates"
+        },
+        "tasks": {
+          "type": "array",
+          "description": "Relocation tasks and bucket list experiences"
+        },
+        "accommodation": {
+          "type": "object",
+          "description": "Accommodation snapshot with property name, dates, host contact/code, and booking link"
+        },
+        "packingList": {
+          "type": "array",
+          "description": "Smart packing checklist items split into travel essentials and relocation documents"
+        },
+        "selectedItineraryItems": {
+          "type": "array",
+          "description": "User-selected places, venues, operators, and activities scheduled by week and day"
+        },
+        "selectedInterests": {
+          "type": "array",
+          "description": "Selected personal interest category IDs for the scouting trip"
+        },
+        "customHobbies": {
+          "type": "array",
+          "description": "Custom hobbies and passions entered by the user"
+        },
+        "totalDays": {
+          "type": "number",
+          "description": "Total duration of the scouting trip in days"
+        },
+        "schengenDays": {
+          "type": "number",
+          "description": "Total days spent in European Schengen zone countries"
+        },
+        "estimatedTotalBurnUSD": {
+          "type": "number",
+          "description": "Estimated total living burn in USD across all stops"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "ISO creation timestamp",
+          "maxLength": 40
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO last updated timestamp",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "stops",
+        "tasks",
+        "accommodation",
+        "packingList",
+        "totalDays",
+        "schengenDays",
+        "estimatedTotalBurnUSD",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PlatformThemeConfig": {
+      "title": "PlatformThemeConfig",
+      "description": "Global platform typography and theme configuration managed exclusively by administrators and applied to all visitors",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Configuration document identifier (e.g. typography)",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "presetId": {
+          "type": "string",
+          "description": "Active font pairing preset ID",
+          "maxLength": 64
+        },
+        "displayCss": {
+          "type": "string",
+          "description": "CSS font-family value for headings and display text",
+          "maxLength": 200
+        },
+        "bodyCss": {
+          "type": "string",
+          "description": "CSS font-family value for body and UI controls",
+          "maxLength": 200
+        },
+        "monoCss": {
+          "type": "string",
+          "description": "CSS font-family value for numeric telemetry and badges",
+          "maxLength": 200
+        },
+        "headingTracking": {
+          "type": "string",
+          "description": "CSS letter-spacing for headings",
+          "maxLength": 20
+        },
+        "bodyTracking": {
+          "type": "string",
+          "description": "CSS letter-spacing for body copy",
+          "maxLength": 20
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin email or UID who saved the setting",
+          "maxLength": 150
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last global save",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "presetId",
+        "displayCss",
+        "bodyCss",
+        "monoCss",
+        "headingTracking",
+        "bodyTracking",
+        "updatedAt"
+      ]
+    },
+    "PlatformBadgesConfig": {
+      "title": "PlatformBadgesConfig",
+      "description": "Global badge thresholds and configuration such as Early Pioneer cutoff, managed by administrators and publicly readable",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Configuration identifier matching 'badges'",
+          "maxLength": 64
+        },
+        "earlyPioneerThreshold": {
+          "type": "number",
+          "description": "Maximum registered user count threshold for the Early Pioneer badge (default 100)"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last configuration update",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin identifier who updated the threshold",
+          "maxLength": 150
+        }
+      },
+      "required": ["id", "earlyPioneerThreshold", "updatedAt"]
+    },
+    "DossierDownloadRecord": {
+      "title": "DossierDownloadRecord",
+      "description": "Audit log record of Country Dossier PDF downloads across registered members and guest visitors",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique download audit identifier",
+          "maxLength": 128
+        },
+        "countryId": {
+          "type": "string",
+          "description": "Country slug identifier",
+          "maxLength": 64
+        },
+        "countryName": {
+          "type": "string",
+          "description": "Display name of the country",
+          "maxLength": 100
+        },
+        "countryCode": {
+          "type": "string",
+          "description": "ISO country code",
+          "maxLength": 10
+        },
+        "flag": {
+          "type": "string",
+          "description": "Country flag emoji",
+          "maxLength": 20
+        },
+        "isRegisteredUser": {
+          "type": "boolean",
+          "description": "Whether the downloader was a registered user"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Member User ID if registered",
+          "maxLength": 128
+        },
+        "userName": {
+          "type": "string",
+          "description": "Member display name or Guest label",
+          "maxLength": 120
+        },
+        "userEmail": {
+          "type": "string",
+          "description": "Member email if registered",
+          "maxLength": 150
+        },
+        "exportFormat": {
+          "type": "string",
+          "description": "Export format description",
+          "maxLength": 150
+        },
+        "downloadedAt": {
+          "type": "string",
+          "description": "ISO timestamp of download",
+          "maxLength": 40
+        },
+        "deviceInfo": {
+          "type": "string",
+          "description": "Browser and OS telemetry string",
+          "maxLength": 150
+        }
+      },
+      "required": ["id", "countryId", "countryName", "isRegisteredUser", "userName", "exportFormat", "downloadedAt"]
+    }
+  },
+  "firestore": {
+    "/platformSettings/{settingId}": {
+      "schema": "PlatformThemeConfig",
+      "description": "Global platform configuration (such as live website typography) readable by all visitors and writable strictly by administrators"
+    },
+    "/dossierDownloads/{downloadId}": {
+      "schema": "DossierDownloadRecord",
+      "description": "Global collection tracking all Country Dossier PDF downloads across devices and sessions"
+    },
+    "/feedbackReports/{reportId}": {
+      "schema": "FeedbackReport",
+      "description": "Global collection for user feedback and bug submissions"
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "Root users collection storing all User IDs (usr-ganesh, usr-elena, usr-marcus, custom IDs) and primary auth session document"
+    },
+    "/savedAccounts/{accountId}": {
+      "schema": "SavedUserAccount",
+      "description": "Top-level collection storing all registered User IDs and full expat profiles"
+    },
+    "/countryJournals/{countryId}": {
+      "schema": "CountryJournalEntry",
+      "description": "Top-level collection storing private country journal notes and interest ratings"
+    },
+    "/communityThreads/{threadId}": {
+      "schema": "UserWorkspaceDoc",
+      "description": "Top-level collection storing community forum discussion threads and comments"
+    },
+    "/expatMeetups/{meetupId}": {
+      "schema": "UserWorkspaceDoc",
+      "description": "Top-level collection storing expat meetups and RSVP status"
+    },
+    "/relocationChecklists/{accountId}": {
+      "schema": "UserWorkspaceDoc",
+      "description": "Top-level collection storing relocation readiness checklists per User ID"
+    },
+    "/users/{userId}/savedAccounts/{accountId}": {
+      "schema": "SavedUserAccount",
+      "description": "Subcollection storing all custom User IDs and expat profiles created by the user"
+    },
+    "/users/{userId}/journalEntries/{countryId}": {
+      "schema": "CountryJournalEntry",
+      "description": "Private subcollection containing individual country journal records and interest tracking"
+    },
+    "/users/{userId}/workspace/{docId}": {
+      "schema": "UserWorkspaceDoc",
+      "description": "Subcollection storing synced community threads, meetups, messages, and country customizations"
+    },
+    "/users/{userId}/trips/{tripId}": {
+      "schema": "ScoutTrip",
+      "description": "Subcollection storing user scouting trip itineraries, Schengen visa allowances, relocation tasks, and packing checklists"
+    }
+  }
+}
