@@ -1,7 +1,7 @@
 {
   "name": "ReFirely - Where Your Freedom Goes Further",
   "short_name": "ReFirely",
-  "description": "Find where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visa rules by passport & connect with expats.",
+  "description": "Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visas & connect with expats.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",
@@ -30,6 +30,12 @@
       "short_name": "Scout & Hop",
       "description": "Build multi-stop scouting itineraries & track Schengen 90/180 days",
       "url": "/scout"
+    },
+    {
+      "name": "Digital Passport Studio",
+      "short_name": "Passport",
+      "description": "Generate custom digital passport booklets, visa foils & travel stamps",
+      "url": "/digital-passport"
     }
   ],
   "icons": [

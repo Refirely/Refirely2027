@@ -158,7 +158,7 @@ export function parseUrlToRoute(countries: Country[]): { view: AppView; countryI
   return { view: 'landing' };
 }
 
-function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
+function setMetaTag(attr: 'name' | 'property' | 'itemprop', key: string, content: string) {
   let element = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
   if (!element) {
     element = document.createElement('meta');
@@ -166,6 +166,26 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
     document.head.appendChild(element);
   }
   element.setAttribute('content', content);
+}
+
+function updateAlternateLinks(url: string) {
+  const targets: Array<{ id: string; hreflang: string }> = [
+    { id: 'hreflang-en', hreflang: 'en' },
+    { id: 'hreflang-default', hreflang: 'x-default' },
+  ];
+  for (const t of targets) {
+    let el =
+      (document.getElementById(t.id) as HTMLLinkElement | null) ||
+      (document.querySelector(`link[rel="alternate"][hreflang="${t.hreflang}"]`) as HTMLLinkElement | null);
+    if (!el) {
+      el = document.createElement('link');
+      el.id = t.id;
+      el.rel = 'alternate';
+      el.hreflang = t.hreflang;
+      document.head.appendChild(el);
+    }
+    el.href = url;
+  }
 }
 
 function updateStructuredDataJsonLd(
@@ -541,6 +561,7 @@ function updateStructuredDataJsonLd(
     currentView === 'community' ||
     currentView === 'meetups' ||
     currentView === 'compare' ||
+    currentView === 'digital-passport' ||
     currentView === 'dashboard'
   ) {
     const cfg = STATIC_PAGE_SEO[currentView];
@@ -617,33 +638,31 @@ export function updatePageSeo(
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
 
   const origin = PUBLIC_SITE_ORIGIN;
-  const logoUrl = `${origin}/assets/aistudio/refirely-logo.png`;
+  const defaultOgImage = STATIC_PAGE_SEO.landing.ogImage;
   const iconUrl = `${origin}/assets/aistudio/refirely-icon.png`;
 
   let title = DEFAULT_TITLE;
   let description = DEFAULT_DESCRIPTION;
   let keywords = DEFAULT_KEYWORDS;
   let canonicalUrl = `${origin}/`;
-  let activeImage = logoUrl;
+  let activeImage = defaultOgImage;
   let activeImageAlt = STATIC_PAGE_SEO.landing.ogImageAlt;
 
   if (currentView === 'country-detail' && selectedCountry) {
     const singleBudget = selectedCountry.costOfLiving.monthlyBudgetSingleUSD.toLocaleString();
     const coupleBudget = selectedCountry.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString();
     const visaName = selectedCountry.visa.retirementVisaName;
-    const foodProfile = getCountryGastronomyProfile(selectedCountry);
-    const topDish = foodProfile.nationalDishes[0]?.name || 'Local Gastronomy';
     const nomadProfile = getCountryNomadProfile(selectedCountry);
     const nomadBurn = nomadProfile.monthlyNomadBurnUSD.toLocaleString();
     const fiberMbps = nomadProfile.verifiedInternetMbps;
     const dnvName = nomadProfile.remoteWorkVisaName;
 
     if (currentPersona === 'nomad') {
-      title = `${selectedCountry.name} Digital Nomad & FIRE Guide: $${nomadBurn}/mo Burn, ${fiberMbps} Mbps & Visas | ReFirely`;
-      description = `Digital Nomad & Retirement guide to ${selectedCountry.name}: $${nomadBurn}/mo turnkey cash burn, ${fiberMbps} Mbps fiber, ${dnvName}, $${singleBudget}/mo retiree budget & ${topDish}.`;
+      title = `${selectedCountry.name} Nomad Guide: $${nomadBurn}/mo, ${fiberMbps}Mbps | ReFirely`;
+      description = `Work remotely in ${selectedCountry.name}: $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${dnvName}, $${singleBudget}/mo retiree cost & safety data.`;
     } else {
-      title = `${selectedCountry.name} Retirement & Nomad Guide: Visas, $${singleBudget}/mo Cost, Rents & Burn | ReFirely`;
-      description = `Retire or work remotely in ${selectedCountry.name}: $${singleBudget}/mo retiree budget ($${coupleBudget} couple), $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${visaName} & ${dnvName}.`;
+      title = `Retire in ${selectedCountry.name}: $${singleBudget}/mo Cost & Visas | ReFirely`;
+      description = `Retire early or live in ${selectedCountry.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
     }
 
     keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}`;
@@ -672,11 +691,11 @@ export function updatePageSeo(
       if (currentView === 'explore') {
         const countLabel = allCountries && allCountries.length > 0 ? `${allCountries.length}` : '209';
         if (currentPersona === 'nomad') {
-          title = `Explore ${countLabel} Digital Nomad & Retirement Havens: Cash Burn, Fiber & DNV Visas | ReFirely`;
-          description = `Filter ${countLabel} global havens by lowest monthly nomad cash burn, 6-month runway, Digital Nomad Visa (DNV) rules, verified fiber internet speeds, coworking, and FIRE budgets.`;
+          title = `Explore ${countLabel} Digital Nomad Havens: Burn & Visas | ReFirely`;
+          description = `Filter ${countLabel} countries by monthly nomad cash burn, 6-month runway, Digital Nomad Visa rules, fiber speeds, coworking hubs & FIRE budgets.`;
         } else {
-          title = `Explore ${countLabel} Global Retirement (FIRE) & Digital Nomad Havens | ReFirely`;
-          description = `Search and filter ${countLabel} verified global havens for early retirement and digital nomads. Compare visas, monthly cash burn, 4% FIRE nest eggs, fiber speeds, rents, and dining.`;
+          title = `Explore ${countLabel} Retirement & Digital Nomad Havens | ReFirely`;
+          description = `Filter and rank ${countLabel} countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds & safety.`;
         }
       }
     }
@@ -688,8 +707,22 @@ export function updatePageSeo(
   setMetaTag('name', 'description', description);
   setMetaTag('name', 'keywords', keywords);
 
+  // Protect crawl equity: keep private/auth views noindex, public views fully indexable
+  const isPrivateView = currentView === 'admin' || currentView === 'messages' || currentView === 'dashboard';
+  const robotsValue = isPrivateView
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+  setMetaTag('name', 'robots', robotsValue);
+  setMetaTag('name', 'googlebot', robotsValue);
+
+  // Schema.org Microdata sync
+  setMetaTag('itemprop', 'name', title);
+  setMetaTag('itemprop', 'description', description);
+  setMetaTag('itemprop', 'image', activeImage);
+
   // OpenGraph tags
   setMetaTag('property', 'og:type', 'website');
+  setMetaTag('property', 'og:site_name', 'ReFirely');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', canonicalUrl);
@@ -707,7 +740,7 @@ export function updatePageSeo(
   setMetaTag('name', 'twitter:image', activeImage);
   setMetaTag('name', 'twitter:image:alt', activeImageAlt);
 
-  // Update canonical link
+  // Update canonical and hreflang alternate links
   let canonicalEl = document.getElementById('canonical-link') as HTMLLinkElement | null;
   if (!canonicalEl) {
     canonicalEl = document.createElement('link');
@@ -716,6 +749,7 @@ export function updatePageSeo(
     document.head.appendChild(canonicalEl);
   }
   canonicalEl.href = canonicalUrl;
+  updateAlternateLinks(canonicalUrl);
 
   // Update dynamic multi-colored SVG favicon in browser tab
   updateMultiColoredFavicon(currentView);
@@ -846,8 +880,8 @@ export function updateVisaCheckRouteSeo(params: {
     typeof params.totalAccessibleCountries === 'number'
       ? ` ${params.originName} (${params.passportLabel})${visaSuffix} holders can access ${params.totalAccessibleCountries} countries${typeof params.visaFreeCountries === 'number' ? ` (${params.visaFreeCountries} visa-free)` : ''}.`
       : '';
-  const title = `Do ${params.originName}${passportSuffix} Passport Holders Need a Visa for ${params.destinationName}${visaSuffix}? | ReFirely`;
-  const description = `${params.statusHeadline}.${accessSummary} Check official ${params.destinationName} visa requirements, bilateral visa waiver agreements & live government links.`;
+  const title = `${params.originName}${passportSuffix} to ${params.destinationName} Visa${visaSuffix} | ReFirely`;
+  const description = `${params.statusHeadline}.${accessSummary} Check official ${params.destinationName} entry rules, bilateral treaties & embassy links.`;
   const keywords = `${params.originName} to ${params.destinationName} visa requirements, do ${params.originName} citizens need visa for ${params.destinationName}, ${params.originName} ${params.passportLabel} ${params.destinationName} visa, ${params.destinationName} visa checker 2026${visaSuffix ? `, ${params.destinationName} visa free${visaSuffix}` : ''}, ReFirely visa check`;
   const ogImage = params.isDefaultPassport
     ? `${origin}/assets/og/visa-check.jpg`
@@ -857,6 +891,9 @@ export function updateVisaCheckRouteSeo(params: {
   setMetaTag('name', 'title', title);
   setMetaTag('name', 'description', description);
   setMetaTag('name', 'keywords', keywords);
+  setMetaTag('itemprop', 'name', title);
+  setMetaTag('itemprop', 'description', description);
+  setMetaTag('itemprop', 'image', ogImage);
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', routeUrl);
@@ -874,6 +911,7 @@ export function updateVisaCheckRouteSeo(params: {
   if (canonicalEl) {
     canonicalEl.href = routeUrl;
   }
+  updateAlternateLinks(routeUrl);
 
   // Inject route-specific BreadcrumbList & FAQPage Schema.org JSON-LD for rich snippets
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;

@@ -38,6 +38,7 @@ interface RenderPageSeoInput {
   ogImageWidth?: string;
   ogImageHeight?: string;
   ogImageAlt: string;
+  robots?: string;
   jsonLd: Record<string, unknown>;
 }
 
@@ -69,6 +70,11 @@ function injectPageMetadata(templateHtml: string, page: RenderPageSeoInput): str
   html = replaceMetaContent(html, 'name', 'title', page.title);
   html = replaceMetaContent(html, 'name', 'description', page.description);
   html = replaceMetaContent(html, 'name', 'keywords', page.keywords);
+  if (page.robots) {
+    html = replaceMetaContent(html, 'name', 'robots', page.robots);
+    html = replaceMetaContent(html, 'name', 'googlebot', page.robots);
+    html = replaceMetaContent(html, 'name', 'bingbot', page.robots);
+  }
 
   // 3. Replace canonical, hreflang, and image_src links
   html = html.replace(
@@ -76,15 +82,15 @@ function injectPageMetadata(templateHtml: string, page: RenderPageSeoInput): str
     (_m, p1: string, _p2: string, p3: string) => `${p1}${safeUrl}${p3}`
   );
   html = html.replace(
-    /(<link\s+rel="alternate"\s+hreflang="en"\s+href=")([^"]*)("[^>]*>)/i,
+    /(<link\s+rel="alternate"[^>]*hreflang="en"[^>]*href=")([^"]*)("[^>]*>)/i,
     (_m, p1: string, _p2: string, p3: string) => `${p1}${safeUrl}${p3}`
   );
   html = html.replace(
-    /(<link\s+rel="alternate"\s+hreflang="x-default"\s+href=")([^"]*)("[^>]*>)/i,
+    /(<link\s+rel="alternate"[^>]*hreflang="x-default"[^>]*href=")([^"]*)("[^>]*>)/i,
     (_m, p1: string, _p2: string, p3: string) => `${p1}${safeUrl}${p3}`
   );
   html = html.replace(
-    /(<link\s+rel="image_src"\s+href=")([^"]*)("[^>]*>)/i,
+    /(<link\s+rel="image_src"[^>]*href=")([^"]*)("[^>]*>)/i,
     (_m, p1: string, _p2: string, p3: string) => `${p1}${safeImage}${p3}`
   );
 
@@ -253,13 +259,14 @@ function main() {
   const templateHtml = fs.readFileSync(rootIndexPath, 'utf8');
   let generatedCount = 0;
 
-  // 1. Prerender all primary feature pages (/visa-check, /fire-calculator, /explore, /compare, /scout, /expats, /community, /meetups, /dashboard, /messages)
+  // 1. Prerender all primary feature pages (/visa-check, /fire-calculator, /explore, /compare, /scout, /digital-passport, /expats, /community, /meetups, /dashboard, /messages)
   const staticViews: StaticPageSeoConfig['view'][] = [
     'visa-check',
     'fire-calculator',
     'explore',
     'compare',
     'scout',
+    'digital-passport',
     'community',
     'meetups',
     'dashboard',
@@ -269,6 +276,7 @@ function main() {
   for (const viewKey of staticViews) {
     const cfg = STATIC_PAGE_SEO[viewKey];
     const cleanDir = cfg.path.replace(/^\/+/, '');
+    const isPrivateView = viewKey === 'dashboard' || viewKey === 'messages';
     const pageHtml = injectPageMetadata(templateHtml, {
       outputRelativeDir: cleanDir,
       canonicalUrl: `${PUBLIC_SITE_ORIGIN}${cfg.path}`,
@@ -280,6 +288,7 @@ function main() {
       ogImageWidth: cfg.ogImageWidth,
       ogImageHeight: cfg.ogImageHeight,
       ogImageAlt: cfg.ogImageAlt,
+      robots: isPrivateView ? 'noindex, follow' : undefined,
       jsonLd: buildStaticViewJsonLd(cfg),
     });
     writePrerenderedHtml(distDir, cleanDir, pageHtml);
@@ -335,8 +344,8 @@ function main() {
     const passportSuffix = isOrdinary ? '' : ` (${passportObj.label})`;
     const canonicalUrl = `${PUBLIC_SITE_ORIGIN}/visa-check/${corridor.slug}`;
 
-    const title = `Do ${verdict.origin.name}${passportSuffix} Passport Holders Need a Visa for ${verdict.destination.name}${visaSuffix}? | ReFirely`;
-    const description = `${verdict.headline}. ${verdict.origin.name} (${passportObj.label})${visaSuffix} holders can access ${accessibleCount} countries (${visaFreeCount} visa-free). Check bilateral agreements & official ${verdict.destination.name} government links.`;
+    const title = `${verdict.origin.name}${passportSuffix} to ${verdict.destination.name} Visa${visaSuffix} | ReFirely`;
+    const description = `${verdict.headline}. ${verdict.origin.name}${passportSuffix}${visaSuffix} access: ${accessibleCount} countries (${visaFreeCount} visa-free). Official ${verdict.destination.name} portal & rules.`;
     const keywords = `${verdict.origin.name} to ${verdict.destination.name} visa, ${verdict.origin.name} ${passportObj.label} ${verdict.destination.name}, ${verdict.destination.name} visa requirements 2026${visaSuffix ? `, ${verdict.destination.name} visa free${visaSuffix}` : ''}, ReFirely visa check`;
     const ogImage = isOrdinary
       ? `${PUBLIC_SITE_ORIGIN}/assets/og/visa-check.jpg`
@@ -410,8 +419,8 @@ function main() {
     const dnvName = nomadProfile.remoteWorkVisaName;
     const foodProfile = getCountryGastronomyProfile(country);
 
-    const title = `${country.name} Retirement (FIRE) & Digital Nomad Guide: $${singleBudget}/mo Cost, Visas & Rents | ReFirely`;
-    const description = `Retire or work remotely in ${country.name}: $${singleBudget}/mo solo ($${coupleBudget}/mo couple), $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${visaName} & ${dnvName}, healthcare ${country.lifestyle.healthcareScore}/100 & safety ${country.lifestyle.safetyScore}/100.`;
+    const title = `Retire in ${country.name}: $${singleBudget}/mo Cost & Visas | ReFirely`;
+    const description = `Retire early or live in ${country.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
     const keywords = `retire in ${country.name}, ${country.name} retirement visa, ${visaName}, digital nomad ${country.name}, ${dnvName}, ${country.name} cost of living, ${country.name} monthly cash burn, ${country.name} internet speed Mbps, ${country.name} apartment rent, ${country.name} expat healthcare, ReFirely ${country.name}`;
     const landmarkPhoto = COUNTRY_LANDMARK_PHOTOS[country.id]?.photoUrl;
     const ogImage =

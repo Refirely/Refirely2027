@@ -21,9 +21,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   landing: {
     view: 'landing',
     path: '/',
-    title: 'ReFirely – Retire Early Abroad (FIRE), Nomad Cost & Global Visa Check',
+    title: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
     description:
-      'Find where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visa rules by passport & connect with expats.',
+      'Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visas & connect with expats.',
     keywords:
       'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, expat meetups worldwide',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
@@ -32,14 +32,14 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageHeight: '768',
     ogImageAlt: 'ReFirely – Retire Early Abroad (FIRE), Digital Nomad & Global Visa Check Platform',
     schemaType: 'WebApplication',
-    schemaName: 'ReFirely – Retire Early Abroad (FIRE), Nomad Cost & Global Visa Check',
+    schemaName: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
   },
   'visa-check': {
     view: 'visa-check',
     path: '/visa-check',
-    title: 'Global Visa Check 2026: Check Visa Rules by Passport & Country Access | ReFirely',
+    title: 'Global Visa Checker by Passport & Country | ReFirely',
     description:
-      'Check visa requirements for 205+ destinations by nationality, passport class (Ordinary, Official, Diplomatic, Special) & US/Schengen visas with 155+ official embassy links.',
+      'Check visa rules for 205+ countries by passport class (Ordinary, Official, Diplomatic, Special) and held U.S. or Schengen visas with official links.',
     keywords:
       'global visa checker 2026, do I need a visa, check visa requirement by nationality and destination, how many countries can I visit visa free, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, diplomatic vs official passport visa rules, Turkey green passport visa free countries, UK visa Ireland exemption, passport mobility explorer, official embassy visa portal, ReFirely visa check',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/visa-check.jpg`,
@@ -53,9 +53,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   explore: {
     view: 'explore',
     path: '/explore',
-    title: 'Explore 209 Global Retirement (FIRE) & Digital Nomad Havens | ReFirely',
+    title: 'Explore 209 Retirement & Digital Nomad Havens | ReFirely',
     description:
-      'Filter and rank 209 verified countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, D7 & DNV visa income thresholds, fiber internet speed, healthcare & safety.',
+      'Filter and rank 209 countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds, safety & care.',
     keywords:
       'explore retirement havens, best countries to retire abroad 2026, digital nomad countries ranked, filter countries by monthly budget, lowest cost of living countries, fiber internet speeds by country, retirement visa income requirements, digital nomad visa directory, ReFirely explore',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
@@ -69,9 +69,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   compare: {
     view: 'compare',
     path: '/compare',
-    title: 'Compare 209 Retirement (FIRE) & Digital Nomad Countries Side-by-Side | ReFirely',
+    title: 'Compare Retirement & Nomad Countries Side-by-Side | ReFirely',
     description:
-      'Compare countries head-to-head across monthly couple budgets, digital nomad cash burn, retirement & remote work visas, fiber speeds, apartment rents, food, taxes & healthcare.',
+      'Compare any of 209 countries side by side on monthly budgets, nomad burn, retirement & DNV visas, fiber internet, apartment rents, taxes & healthcare.',
     keywords:
       'compare countries to retire abroad, side by side cost of living comparison, Portugal vs Spain retirement, Costa Rica vs Panama retirement, Thailand vs Malaysia retirement, Spain vs Portugal digital nomad, compare retirement visas, compare nomad cash burn, ReFirely compare',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/compare-havens.jpg`,
@@ -85,9 +85,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   scout: {
     view: 'scout',
     path: '/scout',
-    title: 'Scout & Hop: Multi-Country Relocation Trip & Schengen 90/180 Planner | ReFirely',
+    title: 'Scout & Hop Trip & Schengen 90/180 Planner | ReFirely',
     description:
-      'Test-drive your shortlist countries before relocating. Map multi-stop scouting trips, track Schengen 90/180-day visa allowances, estimate monthly travel burn & organize relocation checklists.',
+      'Plan multi-stop relocation scouting trips before moving abroad. Track Schengen 90/180-day visa limits, estimate monthly travel burn & map city routes.',
     keywords:
       'scout and hop trip planner, relocation scouting trip, Schengen 90 180 day visa calculator, slow travel itinerary builder, sabbatical budget planner, test drive retirement abroad, ReFirely scout',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/scout-hop.jpg`,
@@ -101,9 +101,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   community: {
     view: 'community',
     path: '/expats',
-    title: 'Verified Expats Directory, Profile Badges & Relocation Forum | ReFirely',
+    title: 'Verified Expats Directory & Relocation Forum | ReFirely',
     description:
-      'Connect with verified expats, early retirees (FIRE) & digital nomads living abroad. Browse relocation profiles, earned profile badges, countries visited, languages spoken & local discussions.',
+      'Connect with verified expats, early retirees (FIRE), and digital nomads worldwide. Explore member profiles, earned badges, countries visited & forums.',
     keywords:
       'verified expats directory, expat relocation community, early retirees abroad forum, digital nomad network, expat profile badges, ask expats abroad, ReFirely expats',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
@@ -117,9 +117,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   meetups: {
     view: 'meetups',
     path: '/meetups',
-    title: 'Worldwide Expat, Retiree & Digital Nomad Meetups & Socials | ReFirely',
+    title: 'Worldwide Expat, FIRE & Digital Nomad Meetups | ReFirely',
     description:
-      'Discover and RSVP to local expat coffee socials, scouting dinners & online meetups in Portugal, Spain, Thailand, Costa Rica, Panama, Malaysia, Mexico and top havens worldwide.',
+      'Discover and RSVP to expat coffee socials, scouting dinners, and virtual meetups in Portugal, Spain, Thailand, Costa Rica, Panama, Malaysia & beyond.',
     keywords:
       'expat meetups worldwide, digital nomad meetups, early retiree coffee socials, expat events Portugal Spain Thailand Costa Rica, relocation networking, ReFirely meetups',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
@@ -133,9 +133,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   'fire-calculator': {
     view: 'fire-calculator',
     path: '/fire-calculator',
-    title: 'FIRE Calculator Abroad: See Where You Can Retire Right Now | ReFirely',
+    title: 'FIRE Calculator Abroad: Retire Early Map | ReFirely',
     description:
-      'Calculate your FIRE number abroad with our International Geo-Arbitrage Engine. See how many countries you can retire in today (100%+ funded) vs close to retirement (70–99%) across 209 havens.',
+      'Calculate your international FIRE number and nomad cash runway across 209 countries. See where you can retire today (100%+ funded) with the 4% rule.',
     keywords:
       'FIRE calculator abroad, international FIRE calculator, where can I retire right now calculator, geoarbitrage calculator, 4 percent rule retirement abroad, retire early abroad calculator, FIRE number by country, countries close to FIRE retirement, 10 year inflation stress test retirement, digital nomad runway calculator, monthly cash burn simulator, safe withdrawal rate SWR calculator, early retirement overseas, ReFirely FIRE calculator',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,
@@ -149,9 +149,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   dashboard: {
     view: 'dashboard',
     path: '/dashboard',
-    title: 'Member Relocation Dashboard, Saved Havens & FIRE Hub | ReFirely',
+    title: 'Member Relocation Dashboard & FIRE Hub | ReFirely',
     description:
-      'Manage your saved retirement havens, Top 10 Freedom Map matches, personal relocation checklist, country research journal, multi-asset portfolio tracker & earned expat badges.',
+      'Track your saved retirement havens, Top 10 Freedom Map matches, relocation checklist, private country research journal, portfolio & expat badges.',
     keywords:
       'expat relocation dashboard, saved retirement countries, relocation checklist tracker, personal FIRE portfolio hub, country research journal, ReFirely member dashboard',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,
@@ -165,7 +165,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   messages: {
     view: 'messages',
     path: '/messages',
-    title: 'Direct Expat Messaging & Relocation Connections | ReFirely',
+    title: 'Direct Expat Messaging & Connections | ReFirely',
     description:
       'Message verified expats, early retirees, and digital nomads directly on ReFirely to swap neighborhood tips, visa experiences, and scouting advice.',
     keywords: 'expat messaging, connect with expats abroad, relocation peer network, ReFirely messages',
@@ -180,9 +180,9 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   'digital-passport': {
     view: 'digital-passport',
     path: '/digital-passport',
-    title: 'Interactive Digital Passport Booklet, Visa Foil & Immigration Stamp Generator | ReFirely',
+    title: 'Digital Passport & Travel Stamp Studio | ReFirely',
     description:
-      'Generate your personalized Digital Passport booklet with authentic nationality covers, holographic visa stickers, animated entry & exit immigration stamps, PDF booklet export & social share cards.',
+      'Create a custom Digital Passport booklet with authentic nationality covers, visa foils, entry & exit immigration stamps, PDF export & shareable cards.',
     keywords:
       'digital passport generator, custom immigration stamps generator, virtual passport booklet, travel stamp collection, expat visa tracker, passport cover by nationality, PDF passport booklet download, ReFirely digital passport',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/visa-passports.jpg`,
