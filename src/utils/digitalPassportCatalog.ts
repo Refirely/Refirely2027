@@ -262,7 +262,6 @@ export type SocialPlatformPresetId =
   | 'ig-portrait'
   | 'ig-square'
   | 'story-reel'
-  | 'x-linkedin'
   | 'youtube-hd'
   | 'passport-spread';
 
@@ -292,7 +291,7 @@ export const SOCIAL_PLATFORM_PRESETS: Record<SocialPlatformPresetId, SocialPlatf
     id: 'ig-square',
     label: 'Instagram Square Post / Carousel (1080 × 1080 px • 1:1)',
     shortLabel: 'IG Square 1:1 (1080×1080)',
-    platformTag: 'Instagram & LinkedIn Carousel',
+    platformTag: 'Instagram Square Feed & Carousel',
     width: 1080,
     height: 1080,
     aspectRatioLabel: '1:1',
@@ -307,16 +306,6 @@ export const SOCIAL_PLATFORM_PRESETS: Record<SocialPlatformPresetId, SocialPlatf
     height: 1920,
     aspectRatioLabel: '9:16',
     isVertical: true,
-  },
-  'x-linkedin': {
-    id: 'x-linkedin',
-    label: 'X (Twitter) / LinkedIn / Facebook Post (1600 × 900 px • 16:9)',
-    shortLabel: 'X / LinkedIn 16:9 (1600×900)',
-    platformTag: 'X, LinkedIn & WhatsApp Link Card',
-    width: 1600,
-    height: 900,
-    aspectRatioLabel: '16:9',
-    isVertical: false,
   },
   'youtube-hd': {
     id: 'youtube-hd',

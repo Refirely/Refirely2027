@@ -3477,28 +3477,12 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
             {/* Direct Social Platform Share Links */}
             <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
               <a
-                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareSummaryText)}&url=${encodeURIComponent(shareUrl)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs"
-              >
-                Post on X
-              </a>
-              <a
                 href={`https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareSummaryText} ${shareUrl}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs"
               >
                 WhatsApp
-              </a>
-              <a
-                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs"
-              >
-                LinkedIn
               </a>
               <button
                 type="button"
@@ -4198,22 +4182,6 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
                     className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs flex items-center gap-1.5"
                   >
                     <span>Share on WhatsApp</span>
-                  </a>
-                  <a
-                    href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareSummaryText)}&url=${encodeURIComponent(shareUrl)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs flex items-center gap-1.5"
-                  >
-                    <span>Post on X</span>
-                  </a>
-                  <a
-                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-3.5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs flex items-center gap-1.5"
-                  >
-                    <span>Share on LinkedIn</span>
                   </a>
                   <button
                     type="button"
