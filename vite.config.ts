@@ -15,6 +15,7 @@ export default defineConfig(({mode}) => {
     '';
 
   return {
+    base: '/',
     plugins: [react(), tailwindcss()],
     define: {
       'process.env.GOOGLE_MAPS_PLATFORM_KEY': JSON.stringify(resolvedMapsKey),
