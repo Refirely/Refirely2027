@@ -1914,22 +1914,42 @@ function drawFrontCoverContentInPage(
   // Class subtitle
   ctx.fillStyle = isWhiteCover ? 'rgba(146, 64, 14, 0.88)' : 'rgba(253, 230, 138, 0.88)';
   ctx.textAlign = 'center';
-  ctx.font = `800 ${Math.max(9, Math.round(fw * 0.028))}px ${fonts.sans}`;
-  ctx.fillText(
+  const coverClsFit = fitSingleLineText(
+    ctx,
     typeMeta.coverLabel.split('•')[0].trim().toUpperCase(),
-    cx,
-    fy + Math.round(fh * 0.175)
+    fw * 0.88,
+    Math.max(9, Math.round(fw * 0.029)),
+    7,
+    '800',
+    fonts.sans
   );
+  ctx.fillText(coverClsFit.fittedText, cx, fy + Math.round(fh * 0.175));
 
-  // Sovereign Country Title (matches website <h2> display font)
+  // Sovereign Country Title (matches website display font, never clipped)
   ctx.fillStyle = coverPalette.foilAccentHex;
-  ctx.font = `800 ${Math.max(12, Math.round(fw * 0.052))}px ${fonts.display}`;
-  ctx.fillText(spec.sovereignHeader.slice(0, 26), cx, fy + Math.round(fh * 0.235));
+  const sovFit = fitSingleLineText(
+    ctx,
+    spec.sovereignHeader,
+    fw * 0.88,
+    Math.max(12, Math.round(fw * 0.052)),
+    9,
+    '800',
+    fonts.display
+  );
+  ctx.fillText(sovFit.fittedText, cx, fy + Math.round(fh * 0.235));
 
   if (spec.subHeader) {
     ctx.fillStyle = isWhiteCover ? 'rgba(146, 64, 14, 0.9)' : 'rgba(253, 230, 138, 0.85)';
-    ctx.font = `700 ${Math.max(9, Math.round(fw * 0.03))}px ${fonts.sans}`;
-    ctx.fillText(spec.subHeader.slice(0, 34), cx, fy + Math.round(fh * 0.28));
+    const subFit = fitSingleLineText(
+      ctx,
+      spec.subHeader,
+      fw * 0.86,
+      Math.max(9, Math.round(fw * 0.03)),
+      7,
+      '700',
+      fonts.sans
+    );
+    ctx.fillText(subFit.fittedText, cx, fy + Math.round(fh * 0.28));
   }
 
   // Gold Foil National Crest Emblem in Center
@@ -1942,26 +1962,42 @@ function drawFrontCoverContentInPage(
     Math.round(Math.min(fw, fh) * 0.21)
   );
 
-  // Passport Class Pill
-  const pillW = Math.min(fw * 0.78, Math.max(130, fw * 0.62));
+  // Passport Class Label (clean gold hairline rule instead of heavy box)
+  const pillW = Math.min(fw * 0.82, Math.max(120, fw * 0.68));
   const pillH = Math.max(20, Math.round(fh * 0.052));
   const pillY = fy + Math.round(fh * 0.725);
-  ctx.fillStyle = isWhiteCover ? 'rgba(245, 158, 11, 0.12)' : 'rgba(0, 0, 0, 0.24)';
-  ctx.strokeStyle = isWhiteCover ? 'rgba(180, 83, 9, 0.5)' : 'rgba(253, 224, 71, 0.45)';
-  ctx.lineWidth = 1.2;
+  ctx.fillStyle = isWhiteCover ? 'rgba(245, 158, 11, 0.1)' : 'rgba(0, 0, 0, 0.22)';
+  ctx.strokeStyle = isWhiteCover ? 'rgba(180, 83, 9, 0.45)' : 'rgba(253, 224, 71, 0.42)';
+  ctx.lineWidth = 1.1;
   ctx.beginPath();
   ctx.roundRect(cx - pillW / 2, pillY, pillW, pillH, 6);
   ctx.fill();
   ctx.stroke();
 
   ctx.fillStyle = isWhiteCover ? '#92400e' : '#fde68a';
-  ctx.font = `800 ${Math.max(8, Math.round(fw * 0.027))}px ${fonts.sans}`;
-  ctx.fillText(typeMeta.label.toUpperCase(), cx, pillY + Math.round(pillH * 0.68));
+  const clsLabelFit = fitSingleLineText(
+    ctx,
+    typeMeta.label.toUpperCase(),
+    pillW - 14,
+    Math.max(8, Math.round(fw * 0.027)),
+    7,
+    '800',
+    fonts.sans
+  );
+  ctx.fillText(clsLabelFit.fittedText, cx, pillY + Math.round(pillH * 0.68));
 
   // PASSPORT Title (matches website display heading font)
   ctx.fillStyle = coverPalette.foilAccentHex;
-  ctx.font = `800 ${Math.max(15, Math.round(fw * 0.076))}px ${fonts.display}`;
-  ctx.fillText('PASSPORT', cx, fy + Math.round(fh * 0.855));
+  const passTitleFit = fitSingleLineText(
+    ctx,
+    'PASSPORT',
+    fw * 0.84,
+    Math.max(15, Math.round(fw * 0.076)),
+    12,
+    '800',
+    fonts.display
+  );
+  ctx.fillText(passTitleFit.fittedText, cx, fy + Math.round(fh * 0.855));
 
   // Biometric e-Passport Chip Symbol
   const chipW = Math.max(22, Math.round(fw * 0.12));
@@ -2042,112 +2078,606 @@ function computePassportMobilityStatistics(
 }
 
 /**
- * Renders a prominent, clean ReFIREly.com Brand Logo & Tagline Banner on Canvas.
+ * Renders an authentic closed single passport booklet cover in ICAO ID-3 proportions,
+ * complete with subtle right-edge cream page thickness, left bookbinding spine crease,
+ * gold-stitched perimeter detail, and foil-stamped national crest.
  */
-function drawRefirelyHeroLogoBannerOnCanvas(
+function drawClosedPassportCoverOnCanvas(
+  ctx: CanvasRenderingContext2D,
+  passport: DigitalPassportData,
+  flagImages: Record<string, HTMLImageElement | null>,
+  bx: number,
+  by: number,
+  bw: number,
+  bh: number
+) {
+  const coverThemeKey = resolveCoverTheme(
+    passport.nationality,
+    passport.passportType,
+    passport.coverThemeOverride
+  );
+  const coverPalette = COVER_THEME_PALETTES[coverThemeKey];
+  const [r, g, b] = coverPalette.pdfRgb;
+  const isWhiteCover = coverThemeKey === 'white';
+
+  const pageRim = Math.max(5, Math.round(bw * 0.016));
+  const coverW = bw - pageRim;
+
+  ctx.save();
+
+  // 1. Soft physical ambient shadow beneath closed passport
+  ctx.shadowColor = 'rgba(28, 19, 8, 0.24)';
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetX = 4;
+  ctx.shadowOffsetY = 14;
+
+  // Stacked cream page-block peeking out along the right and bottom edge
+  const pageBlockGrad = ctx.createLinearGradient(bx + coverW - 4, by, bx + bw, by);
+  pageBlockGrad.addColorStop(0, '#d6c399');
+  pageBlockGrad.addColorStop(0.55, '#f6eedc');
+  pageBlockGrad.addColorStop(1, '#e5d5b3');
+  ctx.fillStyle = pageBlockGrad;
+  ctx.beginPath();
+  ctx.roundRect(bx + 6, by + 4, bw - 6, bh - 4, [6, 18, 18, 6]);
+  ctx.fill();
+  ctx.restore();
+
+  // Subtle horizontal page-edge lines along right stack
+  ctx.save();
+  ctx.strokeStyle = 'rgba(160, 128, 72, 0.35)';
+  ctx.lineWidth = 1;
+  for (let offset = 1; offset < pageRim; offset += 2) {
+    ctx.beginPath();
+    ctx.moveTo(bx + coverW + offset, by + 16);
+    ctx.lineTo(bx + coverW + offset, by + bh - 16);
+    ctx.stroke();
+  }
+
+  // 2. Main leatherette front cover body
+  const coverGrad = ctx.createLinearGradient(bx, by, bx + coverW, by + bh);
+  coverGrad.addColorStop(
+    0,
+    `rgb(${Math.min(255, r + 20)}, ${Math.min(255, g + 20)}, ${Math.min(255, b + 20)})`
+  );
+  coverGrad.addColorStop(0.55, `rgb(${r}, ${g}, ${b})`);
+  coverGrad.addColorStop(
+    1,
+    `rgb(${Math.max(0, r - 24)}, ${Math.max(0, g - 24)}, ${Math.max(0, b - 24)})`
+  );
+  ctx.fillStyle = coverGrad;
+  ctx.beginPath();
+  ctx.roundRect(bx, by, coverW, bh - 3, [8, 18, 18, 8]);
+  ctx.fill();
+
+  // Outer cover rim stroke (especially helpful for white official passports)
+  ctx.strokeStyle = isWhiteCover ? 'rgba(148, 163, 184, 0.55)' : 'rgba(255, 255, 255, 0.14)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // 3. Left bookbinding spine band + realistic vertical hinge groove
+  const spineW = Math.max(14, Math.round(coverW * 0.055));
+  ctx.fillStyle = isWhiteCover ? 'rgba(148, 163, 184, 0.24)' : 'rgba(0, 0, 0, 0.26)';
+  ctx.beginPath();
+  ctx.roundRect(bx, by, spineW, bh - 3, [8, 0, 0, 8]);
+  ctx.fill();
+
+  // Subtle vertical specular groove along the bookbinding hinge
+  ctx.fillStyle = isWhiteCover ? 'rgba(255, 255, 255, 0.6)' : 'rgba(255, 255, 255, 0.16)';
+  ctx.fillRect(bx + spineW, by + 4, 1.5, bh - 11);
+  ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+  ctx.fillRect(bx + spineW - 1.5, by + 4, 1.5, bh - 11);
+
+  ctx.restore();
+
+  // 4. Foil-stamped national cover artwork optically centered on the front face
+  const faceX = bx + Math.round(spineW * 0.6);
+  const faceW = coverW - Math.round(spineW * 0.6);
+  drawFrontCoverContentInPage(ctx, passport, flagImages, {
+    x: faceX,
+    y: by,
+    w: faceW,
+    h: bh - 3,
+  });
+}
+
+/**
+ * Draws a crisp editorial warm-ivory stationery card surface with soft ambient shadow
+ * and delicate gold-stone hairline border.
+ */
+function drawEditorialCardSurface(
   ctx: CanvasRenderingContext2D,
   x: number,
   y: number,
   w: number,
   h: number,
-  flagImages: Record<string, HTMLImageElement | null>,
-  subtitleText = 'FREEDOM GOES FURTHER • GLOBAL MOBILITY & HAVEN STUDIO'
+  radius = 20
 ) {
   ctx.save();
+  ctx.shadowColor = 'rgba(30, 41, 59, 0.07)';
+  ctx.shadowBlur = 24;
+  ctx.shadowOffsetY = 8;
 
-  // Warm parchment-gold elevated brand card
-  const bgGrad = ctx.createLinearGradient(x, y, x + w, y + h);
-  bgGrad.addColorStop(0, '#fffdf7');
-  bgGrad.addColorStop(0.55, '#fef3c7');
-  bgGrad.addColorStop(1, '#ecfdf5');
-
-  ctx.fillStyle = bgGrad;
-  ctx.strokeStyle = 'rgba(217, 119, 6, 0.45)';
-  ctx.lineWidth = 1.4;
+  const grad = ctx.createLinearGradient(x, y, x, y + h);
+  grad.addColorStop(0, '#fffefb');
+  grad.addColorStop(1, '#faf5ea');
+  ctx.fillStyle = grad;
   ctx.beginPath();
-  ctx.roundRect(x, y, w, h, Math.min(14, Math.round(h * 0.22)));
+  ctx.roundRect(x, y, w, h, radius);
   ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = 'rgba(180, 145, 85, 0.34)';
+  ctx.lineWidth = 1.25;
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, radius);
   ctx.stroke();
+  ctx.restore();
+}
 
-  // Left accent bar in ReFIREly flame-to-emerald gradient
-  const barW = Math.max(4, Math.round(h * 0.08));
-  const barGrad = ctx.createLinearGradient(x, y, x, y + h);
-  barGrad.addColorStop(0, '#f97316');
-  barGrad.addColorStop(0.5, '#f59e0b');
-  barGrad.addColorStop(1, '#10b981');
-  ctx.fillStyle = barGrad;
-  ctx.beginPath();
-  ctx.roundRect(x + 2, y + 3, barW, h - 6, barW / 2);
-  ctx.fill();
+/**
+ * Draws a clean 4-column unboxed editorial KPI strip separated by hairline vertical rules.
+ * Used once per Slide 1 to present global mobility metrics with zero pill clutter.
+ */
+function drawMobilityKpiRow(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  stats: PassportMobilityStatsSummary,
+  fonts: WebsitePassportFontFamilies
+) {
+  const items = [
+    { value: String(stats.totalCountriesVisited), label: 'COUNTRIES', color: '#0f766e' },
+    { value: String(stats.totalStampsCount), label: 'STAMPS', color: '#b45309' },
+    { value: String(stats.activeVisasCount), label: 'ACTIVE VISAS', color: '#3730a3' },
+    { value: String(stats.totalDaysLogged), label: 'DAYS ABROAD', color: '#0f172a' },
+  ];
 
-  const padX = barW + Math.max(10, Math.round(h * 0.18));
-  const iconSize = Math.max(24, Math.round(h * 0.64));
-  const iconX = x + padX;
-  const iconY = y + Math.round((h - iconSize) / 2);
+  const colW = w / items.length;
+  const numPx = Math.max(20, Math.min(44, Math.round(Math.min(colW * 0.34, h * 0.50))));
+  const lblPx = Math.max(9, Math.min(13, Math.round(Math.min(colW * 0.085, h * 0.16))));
+  const numY = y + Math.round(h * 0.50);
+  const lblY = y + Math.round(h * 0.82);
 
-  drawRefirelySquircleEmblemOnCanvas(ctx, iconX, iconY, iconSize, flagImages);
+  ctx.save();
+  items.forEach((item, idx) => {
+    const cx = x + colW * idx + colW / 2;
 
-  const textX = iconX + iconSize + Math.max(10, Math.round(h * 0.16));
-  const availTextW = Math.max(60, w - (textX - x) - 12);
+    if (idx > 0) {
+      const divX = Math.round(x + colW * idx);
+      ctx.strokeStyle = 'rgba(180, 145, 85, 0.26)';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(divX, y + Math.round(h * 0.14));
+      ctx.lineTo(divX, y + Math.round(h * 0.86));
+      ctx.stroke();
+    }
 
-  const fonts = getWebsitePassportFonts();
+    ctx.textAlign = 'center';
+    ctx.fillStyle = item.color;
+    const valFit = fitSingleLineText(
+      ctx,
+      item.value,
+      colW - 14,
+      numPx,
+      14,
+      '800',
+      fonts.display
+    );
+    ctx.fillText(valFit.fittedText, cx, numY);
 
-  // Multi-colored ReFIREly.com wordmark (matches website display heading font)
-  let brandFontPx = Math.max(13, Math.round(h * 0.34));
-  ctx.font = `800 ${brandFontPx}px ${fonts.display}`;
-  while (
-    ctx.measureText('ReFIREly.com').width > availTextW &&
-    brandFontPx > 10
-  ) {
-    brandFontPx -= 1;
-    ctx.font = `800 ${brandFontPx}px ${fonts.display}`;
+    ctx.fillStyle = '#64748b';
+    const lblFit = fitSingleLineText(
+      ctx,
+      item.label,
+      colW - 10,
+      lblPx,
+      7,
+      '800',
+      fonts.sans
+    );
+    ctx.fillText(lblFit.fittedText, cx, lblY);
+  });
+  ctx.restore();
+}
+
+/**
+ * Draws a crisp, deduplicated Visited Destinations Flag Directory (appears ONCE on Slide 1).
+ */
+function drawDestinationsFlagDirectory(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  passport: DigitalPassportData,
+  stats: PassportMobilityStatsSummary,
+  flagImages: Record<string, HTMLImageElement | null>,
+  fonts: WebsitePassportFontFamilies,
+  opts: { cols: number; maxRows: number; showMetaTag?: boolean }
+) {
+  const { cols, maxRows, showMetaTag = false } = opts;
+  const countries = stats.uniqueCountriesList;
+  if (countries.length === 0 || h < 34) {
+    ctx.save();
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `600 13px ${fonts.sans}`;
+    ctx.fillText(
+      'Log immigration stamps or active visas to showcase visited destinations here.',
+      x,
+      y + 22
+    );
+    ctx.restore();
+    return;
   }
 
-  const brandBaselineY = y + Math.round(h * 0.47);
+  // Build lookup of latest stamp year or visa badge per country
+  const countryMetaMap = new Map<string, string>();
+  passport.stamps.forEach(st => {
+    const key = st.countryName.trim().toLowerCase();
+    const yr = st.entryDate?.slice(0, 4);
+    if (yr && !countryMetaMap.has(key)) {
+      countryMetaMap.set(key, yr);
+    }
+  });
+  passport.visas.forEach(v => {
+    const key = v.countryName.trim().toLowerCase();
+    if (!countryMetaMap.has(key)) {
+      countryMetaMap.set(key, 'VISA');
+    }
+  });
+
+  const colGap = Math.max(8, Math.round(w * 0.018));
+  const rowGap = Math.max(8, Math.round(h * 0.065));
+  const maxSlots = cols * maxRows;
+  const actualRows = Math.max(1, Math.min(maxRows, Math.ceil(countries.length / cols)));
+  const cellW = Math.floor((w - colGap * (cols - 1)) / cols);
+  const rawCellH = Math.floor((h - rowGap * (actualRows - 1)) / actualRows);
+  const cellH = Math.max(28, Math.min(58, rawCellH));
+
+  const hasOverflow = countries.length > maxSlots;
+  const visibleCountries = hasOverflow
+    ? countries.slice(0, maxSlots - 1)
+    : countries.slice(0, maxSlots);
+
+  ctx.save();
+  visibleCountries.forEach((countryName, idx) => {
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const cx = x + col * (cellW + colGap);
+    const cy = y + row * (cellH + rowGap);
+    if (cy + cellH > y + h + 2) return;
+
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = 'rgba(180, 145, 85, 0.34)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, cellW, cellH, Math.min(11, Math.round(cellH * 0.25)));
+    ctx.fill();
+    ctx.stroke();
+
+    const padInner = Math.max(8, Math.round(cellH * 0.24));
+    const flagH = Math.max(12, Math.min(24, Math.round(cellH * 0.46)));
+    const flagW = Math.round(flagH * 1.46);
+    drawFlagBadgeOnCanvas(
+      ctx,
+      countryName,
+      flagImages,
+      cx + padInner,
+      cy + Math.round((cellH - flagH) / 2),
+      flagW,
+      flagH
+    );
+
+    const metaTag = showMetaTag ? countryMetaMap.get(countryName.trim().toLowerCase()) || '' : '';
+    let metaW = 0;
+    if (metaTag && cellW >= 180) {
+      const metaPx = Math.max(9, Math.min(11, Math.round(cellH * 0.24)));
+      ctx.font = `700 ${metaPx}px ${fonts.mono}`;
+      metaW = ctx.measureText(metaTag).width + 10;
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(metaTag, cx + cellW - padInner, cy + Math.round(cellH * 0.62));
+    }
+
+    const nameX = cx + padInner + flagW + Math.max(7, Math.round(cellH * 0.18));
+    const nameAvailW = Math.max(40, cellW - (nameX - cx) - padInner - metaW);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f172a';
+    const cFit = fitSingleLineText(
+      ctx,
+      countryName,
+      nameAvailW,
+      Math.max(10, Math.min(15, Math.round(cellH * 0.31))),
+      8,
+      '700',
+      fonts.sans
+    );
+    ctx.fillText(cFit.fittedText, nameX, cy + Math.round(cellH * 0.62));
+  });
+
+  if (hasOverflow) {
+    const remainingCount = countries.length - visibleCountries.length;
+    const idx = visibleCountries.length;
+    const col = idx % cols;
+    const row = Math.floor(idx / cols);
+    const cx = x + col * (cellW + colGap);
+    const cy = y + row * (cellH + rowGap);
+
+    ctx.fillStyle = 'rgba(15, 118, 110, 0.08)';
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.34)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(cx, cy, cellW, cellH, Math.min(11, Math.round(cellH * 0.25)));
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f766e';
+    const moreFit = fitSingleLineText(
+      ctx,
+      `+${remainingCount} More Countries`,
+      cellW - 14,
+      Math.max(10, Math.min(14, Math.round(cellH * 0.3))),
+      8,
+      '800',
+      fonts.sans
+    );
+    ctx.fillText(moreFit.fittedText, cx + cellW / 2, cy + Math.round(cellH * 0.62));
+  }
+  ctx.restore();
+}
+
+/**
+ * Draws the Holder Identity & Document Credentials Dossier adjacent to the closed Passport Cover
+ * on vertical/square/story Slide 1 layouts. Contains ONLY holder & document identity metadata —
+ * zero mobility stats and zero destination lists (which live exclusively in the complementary lower panel).
+ */
+function drawHolderCredentialDossierCard(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  passport: DigitalPassportData,
+  spec: NationalityPassportSpec,
+  flagImages: Record<string, HTMLImageElement | null>,
+  blurPersonalInfo: boolean,
+  fonts: WebsitePassportFontFamilies
+) {
+  drawEditorialCardSurface(ctx, x, y, w, h, 20);
+
+  const typeMeta = PASSPORT_TYPE_META[passport.passportType] || PASSPORT_TYPE_META.regular;
+  const padX = Math.max(22, Math.round(w * 0.056));
+  const padY = Math.max(22, Math.round(h * 0.052));
+  const ix = x + padX;
+  const iw = w - padX * 2;
+  let iy = y + padY;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, 20);
+  ctx.clip();
+
+  // 1. Nationality Flag + Eyebrow
+  const flagH = Math.max(18, Math.min(26, Math.round(h * 0.044)));
+  const flagW = Math.round(flagH * 1.48);
+  drawFlagBadgeOnCanvas(ctx, passport.nationality, flagImages, ix, iy, flagW, flagH);
+
   ctx.textAlign = 'left';
-
-  const segRe = 'Re';
-  const segFire = 'FIRE';
-  const segLy = 'ly';
-  const segDotCom = '.com';
-
-  let cursorX = textX;
-  ctx.fillStyle = '#0f172a';
-  ctx.fillText(segRe, cursorX, brandBaselineY);
-  cursorX += ctx.measureText(segRe).width;
-
-  ctx.fillStyle = '#ea580c';
-  ctx.fillText(segFire, cursorX, brandBaselineY);
-  cursorX += ctx.measureText(segFire).width;
-
-  ctx.fillStyle = '#10b981';
-  ctx.fillText(segLy, cursorX, brandBaselineY);
-  cursorX += ctx.measureText(segLy).width;
-
-  ctx.fillStyle = '#475569';
-  ctx.font = `700 ${Math.max(10, Math.round(brandFontPx * 0.82))}px ${fonts.sans}`;
-  ctx.fillText(segDotCom, cursorX, brandBaselineY);
-
-  // Subtitle line below wordmark
-  ctx.fillStyle = '#78350f';
-  const subFit = fitSingleLineText(
+  ctx.fillStyle = '#92400e';
+  const eyeFit = fitSingleLineText(
     ctx,
-    subtitleText,
-    availTextW,
-    Math.max(8, Math.round(h * 0.17)),
-    7,
+    `${passport.nationality.toUpperCase()}  ·  ${typeMeta.label.toUpperCase()}`,
+    iw - flagW - 12,
+    Math.max(11, Math.min(13, Math.round(w * 0.024))),
+    9,
     '800',
     fonts.sans
   );
-  ctx.fillText(subFit.fittedText, textX, y + Math.round(h * 0.78));
+  ctx.fillText(eyeFit.fittedText, ix + flagW + 10, iy + Math.round(flagH * 0.78));
+  iy += flagH + Math.round(h * 0.042);
+
+  // 2. Prominent Holder Full Name (1–2 lines, never clipped)
+  const fullName = `${passport.holderGivenNames} ${passport.holderSurname}`.trim().toUpperCase();
+  let namePx = Math.max(24, Math.min(40, Math.round(Math.min(w * 0.072, h * 0.076))));
+  ctx.font = `800 ${namePx}px ${fonts.display}`;
+  let nameLines = wrapTextLines(ctx, fullName, iw);
+  while (nameLines.length > 2 && namePx > 18) {
+    namePx -= 2;
+    ctx.font = `800 ${namePx}px ${fonts.display}`;
+    nameLines = wrapTextLines(ctx, fullName, iw);
+  }
+  const lineStep = Math.round(namePx * 1.14);
+  ctx.fillStyle = '#0f172a';
+  nameLines.slice(0, 2).forEach((ln, idx) => {
+    ctx.fillText(ln, ix, iy + namePx + idx * lineStep);
+  });
+  iy += namePx + (Math.min(2, nameLines.length) - 1) * lineStep + Math.round(h * 0.022);
+
+  // 3. Issuing Authority Subtitle
+  ctx.fillStyle = '#64748b';
+  const authFit = fitSingleLineText(
+    ctx,
+    `Issuing Authority: ${passport.issuingAuthority}`,
+    iw,
+    Math.max(11, Math.min(15, Math.round(w * 0.026))),
+    9,
+    '600',
+    fonts.sans
+  );
+  ctx.fillText(authFit.fittedText, ix, iy + 13);
+  iy += Math.round(h * 0.056);
+
+  // Hairline Divider
+  ctx.strokeStyle = 'rgba(180, 145, 85, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(ix, iy);
+  ctx.lineTo(ix + iw, iy);
+  ctx.stroke();
+  iy += Math.round(h * 0.05);
+
+  // 4. Clean 2x2 Unboxed Document Credentials Grid (zero heavy bordered boxes)
+  const credColGap = 20;
+  const credColW = Math.floor((iw - credColGap) / 2);
+  const credRowH = Math.max(50, Math.round(h * 0.13));
+
+  const credentials = [
+    {
+      label: 'PASSPORT NO.',
+      val: passport.passportNumber,
+      color: '#0f172a',
+      blur: blurPersonalInfo,
+      mono: true,
+    },
+    {
+      label: 'DOCUMENT STANDARD',
+      val: `ICAO ID-3 · ${spec.iso3}`,
+      color: '#0f766e',
+      blur: false,
+      mono: true,
+    },
+    {
+      label: 'DATE OF ISSUE',
+      val: passport.issueDate,
+      color: '#334155',
+      blur: false,
+      mono: true,
+    },
+    {
+      label: 'VALID UNTIL',
+      val: passport.expiryDate,
+      color: '#065f46',
+      blur: false,
+      mono: true,
+    },
+  ];
+
+  const credLblPx = Math.max(9, Math.min(11, Math.round(w * 0.02)));
+  const credValPx = Math.max(13, Math.min(18, Math.round(w * 0.032)));
+
+  credentials.forEach((cred, idx) => {
+    const col = idx % 2;
+    const row = Math.floor(idx / 2);
+    const cx = ix + col * (credColW + credColGap);
+    const cy = iy + row * credRowH;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = `800 ${credLblPx}px ${fonts.sans}`;
+    ctx.fillText(cred.label, cx, cy + credLblPx);
+
+    drawBlurredOrClearValue(
+      ctx,
+      cred.val,
+      cx,
+      cy + credLblPx + Math.round(credValPx * 1.42),
+      cred.mono ? `700 ${credValPx}px ${fonts.mono}` : `800 ${credValPx}px ${fonts.display}`,
+      cred.color,
+      cred.blur,
+      'left',
+      credColW - 4
+    );
+  });
+
+  iy += credRowH * 2 + Math.round(h * 0.022);
+
+  // 5. Bottom Featured Visa / Residency Callout (anchored cleanly near bottom of card)
+  const bottomLimit = y + h - padY;
+  const calloutH = Math.min(104, Math.max(66, bottomLimit - iy));
+  const calloutY = bottomLimit - calloutH;
+
+  if (calloutH >= 58) {
+    // Hairline Divider above callout
+    ctx.strokeStyle = 'rgba(180, 145, 85, 0.24)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ix, calloutY - Math.min(16, Math.round((calloutY - iy + calloutH) * 0.12)));
+    ctx.lineTo(ix + iw, calloutY - Math.min(16, Math.round((calloutY - iy + calloutH) * 0.12)));
+    ctx.stroke();
+
+    ctx.fillStyle = 'rgba(15, 118, 110, 0.06)';
+    ctx.strokeStyle = 'rgba(15, 118, 110, 0.22)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath();
+    ctx.roundRect(ix, calloutY, iw, calloutH, 13);
+    ctx.fill();
+    ctx.stroke();
+
+    const featuredVisa = passport.visas[0];
+    const cPad = 14;
+    const cFlagH = Math.max(16, Math.min(22, Math.round(calloutH * 0.28)));
+    const cFlagW = Math.round(cFlagH * 1.46);
+    const targetCountry = featuredVisa ? featuredVisa.countryName : passport.nationality;
+
+    drawFlagBadgeOnCanvas(
+      ctx,
+      targetCountry,
+      flagImages,
+      ix + cPad,
+      calloutY + Math.round((calloutH - cFlagH) / 2),
+      cFlagW,
+      cFlagH
+    );
+
+    const textStartX = ix + cPad + cFlagW + 12;
+    const textAvailW = iw - (textStartX - ix) - cPad;
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f766e';
+    const kickerFit = fitSingleLineText(
+      ctx,
+      featuredVisa ? 'PRIMARY VISA / RESIDENCY ENDORSEMENT' : 'SOVEREIGN CITIZENSHIP',
+      textAvailW,
+      Math.max(9, Math.min(11, Math.round(calloutH * 0.14))),
+      8,
+      '800',
+      fonts.sans
+    );
+    ctx.fillText(kickerFit.fittedText, textStartX, calloutY + Math.round(calloutH * 0.30));
+
+    ctx.fillStyle = '#0f172a';
+    const mainTitle = featuredVisa
+      ? `${featuredVisa.countryName} — ${featuredVisa.visaType}`
+      : `${passport.nationality} Global Travel Record`;
+    const mainFit = fitSingleLineText(
+      ctx,
+      mainTitle,
+      textAvailW,
+      Math.max(12, Math.min(16, Math.round(calloutH * 0.21))),
+      9,
+      '800',
+      fonts.display
+    );
+    ctx.fillText(mainFit.fittedText, textStartX, calloutY + Math.round(calloutH * 0.60));
+
+    ctx.fillStyle = '#475569';
+    const subLine = featuredVisa
+      ? `${featuredVisa.visaCategory}  ·  ${featuredVisa.entries} Entries  ·  Until ${featuredVisa.validUntil}`
+      : `Digital Passport Booklet  ·  ${blurPersonalInfo ? 'Privacy Blur Enabled' : 'Full Record'}`;
+    const subFit = fitSingleLineText(
+      ctx,
+      subLine,
+      textAvailW,
+      Math.max(9, Math.min(12, Math.round(calloutH * 0.15))),
+      8,
+      '600',
+      fonts.sans
+    );
+    ctx.fillText(subFit.fittedText, textStartX, calloutY + Math.round(calloutH * 0.84));
+  }
 
   ctx.restore();
 }
 
 /**
- * Renders the Inside Cover Folio on Slide 1 (right page of the open booklet) with the
- * ReFIREly.com Brand Logo Banner and Global Mobility & Passport Statistics (100% clean,
- * with zero visa stickers or immigration stamps).
+ * Renders the Inside Cover Folio on Slide 1 for Wide Landscape Open-Booklet spreads
+ * (right page opposite the Front Cover). Clean, zero-repetition editorial layout:
+ * Holder Identity -> Document Credentials -> 4-Column KPI Strip -> Visited Destinations.
  */
 function drawInsideCoverFolioInPage(
   ctx: CanvasRenderingContext2D,
@@ -2156,7 +2686,7 @@ function drawInsideCoverFolioInPage(
   rect: { x: number; y: number; w: number; h: number },
   blurPersonalInfo: boolean
 ) {
-  const pad = Math.max(14, Math.round(rect.w * 0.055));
+  const pad = Math.max(14, Math.round(rect.w * 0.052));
   const fx = rect.x + pad;
   const fy = rect.y + pad;
   const fw = rect.w - pad * 2;
@@ -2167,228 +2697,195 @@ function drawInsideCoverFolioInPage(
   ctx.roundRect(fx, fy, fw, fh, 12);
   ctx.clip();
 
-  // Inner dashed security frame
-  ctx.strokeStyle = 'rgba(180, 130, 50, 0.42)';
-  ctx.lineWidth = 1.4;
+  // Inner subtle security frame
+  ctx.strokeStyle = 'rgba(180, 130, 50, 0.36)';
+  ctx.lineWidth = 1.3;
   ctx.setLineDash([5, 3]);
   ctx.beginPath();
   ctx.roundRect(fx, fy, fw, fh, 12);
   ctx.stroke();
   ctx.setLineDash([]);
 
-  const innerPad = Math.max(12, Math.round(fw * 0.05));
+  const innerPad = Math.max(16, Math.round(fw * 0.055));
   const ix = fx + innerPad;
   let iy = fy + innerPad;
   const iw = fw - innerPad * 2;
 
   const fonts = getWebsitePassportFonts();
+  const typeMeta = PASSPORT_TYPE_META[passport.passportType] || PASSPORT_TYPE_META.regular;
+  const stats = computePassportMobilityStatistics(passport);
 
-  // Top Header Row: Nationality Flag + Nationality Label
-  const flagW = Math.max(20, Math.round(iw * 0.085));
-  const flagH = Math.round(flagW * 0.68);
+  // 1. Eyebrow: Nationality Flag + Nationality & Class
+  const flagH = Math.max(16, Math.round(fh * 0.036));
+  const flagW = Math.round(flagH * 1.46);
   drawFlagBadgeOnCanvas(ctx, passport.nationality, flagImages, ix, iy, flagW, flagH);
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#78350f';
+  ctx.fillStyle = '#92400e';
   const natTitle = fitSingleLineText(
     ctx,
-    `${passport.nationality.toUpperCase()} • SOVEREIGN FOLIO`,
+    `${passport.nationality.toUpperCase()}  ·  ${typeMeta.label.toUpperCase()}`,
     iw - flagW - 10,
-    Math.max(10, Math.round(iw * 0.034)),
+    Math.max(10, Math.round(iw * 0.03)),
     8,
     '800',
     fonts.sans
   );
-  ctx.fillText(natTitle.fittedText, ix + flagW + 8, iy + flagH * 0.78);
-
+  ctx.fillText(natTitle.fittedText, ix + flagW + 9, iy + flagH * 0.78);
   iy += flagH + Math.round(fh * 0.032);
 
-  // Prominent ReFIREly.com Hero Logo Banner
-  const logoBannerH = Math.max(46, Math.round(fh * 0.145));
-  drawRefirelyHeroLogoBannerOnCanvas(
-    ctx,
-    ix,
-    iy,
-    iw,
-    logoBannerH,
-    flagImages,
-    'FREEDOM GOES FURTHER • GLOBAL MOBILITY & HAVENS'
-  );
-  iy += logoBannerH + Math.round(fh * 0.035);
-
-  // Section Header: Global Mobility & Passport Statistics
-  ctx.textAlign = 'left';
+  // 2. Holder Full Name
+  const fullName = `${passport.holderGivenNames} ${passport.holderSurname}`.trim().toUpperCase();
   ctx.fillStyle = '#0f172a';
-  const secHdrFit = fitSingleLineText(
+  const nameFit = fitSingleLineText(
     ctx,
-    'GLOBAL MOBILITY & PASSPORT STATISTICS',
+    fullName,
     iw,
-    Math.max(10, Math.round(iw * 0.034)),
-    8,
+    Math.max(18, Math.round(iw * 0.068)),
+    13,
     '800',
     fonts.display
   );
-  ctx.fillText(secHdrFit.fittedText, ix, iy + 10);
-  iy += Math.round(fh * 0.042);
+  ctx.fillText(nameFit.fittedText, ix, iy + nameFit.fontPx);
+  iy += nameFit.fontPx + Math.round(fh * 0.026);
 
-  const stats = computePassportMobilityStatistics(passport);
-
-  // 3x2 Structured Statistics Grid (6 key metrics, zero stamps or visa stickers)
-  const gap = Math.max(7, Math.round(iw * 0.028));
-  const boxW = Math.floor((iw - gap) / 2);
-  const boxH = Math.max(38, Math.round(fh * 0.118));
-
-  const summaryItems = [
-    {
-      label: 'COUNTRIES VISITED',
-      val: `${stats.totalCountriesVisited} Havens`,
-      color: '#115e59',
-      blur: false,
-      isMono: false,
-    },
-    {
-      label: 'ACTIVE VISAS',
-      val: `${stats.activeVisasCount} Permits`,
-      color: '#3730a3',
-      blur: false,
-      isMono: false,
-    },
-    {
-      label: 'TOTAL DAYS ABROAD',
-      val: `${stats.totalDaysLogged} Days`,
-      color: '#b45309',
-      blur: false,
-      isMono: false,
-    },
-    {
-      label: 'BORDER ENTRIES',
-      val: `${stats.totalStampsCount} Logged`,
-      color: '#0369a1',
-      blur: false,
-      isMono: false,
-    },
-    {
-      label: 'PASSPORT NO.',
-      val: passport.passportNumber,
-      color: '#be123c',
-      blur: blurPersonalInfo,
-      isMono: true,
-    },
-    {
-      label: 'VALID UNTIL',
-      val: passport.expiryDate,
-      color: '#065f46',
-      blur: false,
-      isMono: true,
-    },
+  // 3. Compact 3-Column Inline Document Metadata (unboxed typography)
+  const metaCols = [
+    { label: 'PASSPORT NO.', val: passport.passportNumber, blur: blurPersonalInfo, color: '#0f172a' },
+    { label: 'ISSUED', val: passport.issueDate, blur: false, color: '#334155' },
+    { label: 'VALID UNTIL', val: passport.expiryDate, blur: false, color: '#065f46' },
   ];
+  const metaColW = Math.floor(iw / 3);
+  const mLblPx = Math.max(8, Math.round(iw * 0.021));
+  const mValPx = Math.max(10, Math.round(iw * 0.029));
 
-  summaryItems.forEach((item, idx) => {
-    const col = idx % 2;
-    const row = Math.floor(idx / 2);
-    const bx = ix + col * (boxW + gap);
-    const by = iy + row * (boxH + gap);
-
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-    ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    ctx.roundRect(bx, by, boxW, boxH, 9);
-    ctx.fill();
-    ctx.stroke();
-
+  metaCols.forEach((mc, idx) => {
+    const mx = ix + idx * metaColW;
     ctx.textAlign = 'left';
     ctx.fillStyle = '#64748b';
-    const lblFit = fitSingleLineText(
-      ctx,
-      item.label,
-      boxW - 16,
-      Math.max(8, Math.round(iw * 0.024)),
-      7,
-      '800',
-      fonts.sans
-    );
-    ctx.fillText(lblFit.fittedText, bx + 8, by + Math.round(boxH * 0.36));
+    ctx.font = `800 ${mLblPx}px ${fonts.sans}`;
+    ctx.fillText(mc.label, mx, iy + mLblPx);
 
-    const valFontPx = Math.max(10, Math.round(iw * 0.035));
     drawBlurredOrClearValue(
       ctx,
-      item.val,
-      bx + 8,
-      by + Math.round(boxH * 0.77),
-      item.isMono ? `700 ${valFontPx}px ${fonts.mono}` : `800 ${valFontPx}px ${fonts.display}`,
-      item.color,
-      item.blur,
+      mc.val,
+      mx,
+      iy + mLblPx + Math.round(mValPx * 1.38),
+      `700 ${mValPx}px ${fonts.mono}`,
+      mc.color,
+      mc.blur,
       'left',
-      boxW - 16
+      metaColW - 8
     );
   });
+  iy += mLblPx + Math.round(mValPx * 1.45) + Math.round(fh * 0.036);
 
-  iy += boxH * 3 + gap * 2 + Math.round(fh * 0.032);
+  // Hairline Divider
+  ctx.strokeStyle = 'rgba(180, 145, 85, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(ix, iy);
+  ctx.lineTo(ix + iw, iy);
+  ctx.stroke();
+  iy += Math.round(fh * 0.032);
 
-  // Visited Country Corridors Flag Strip (clean country pills, no stamps)
-  const remainingBottomH = fy + fh - 10 - iy;
-  if (remainingBottomH >= 38 && stats.uniqueCountriesList.length > 0) {
+  // 4. Global Mobility Overview (4-Column Editorial KPI Row — ZERO boxes!)
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f766e';
+  const mobHdr = fitSingleLineText(
+    ctx,
+    'GLOBAL MOBILITY OVERVIEW',
+    iw * 0.65,
+    Math.max(9, Math.round(iw * 0.026)),
+    8,
+    '800',
+    fonts.sans
+  );
+  ctx.fillText(mobHdr.fittedText, ix, iy + mobHdr.fontPx);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#64748b';
+  const avgFit = fitSingleLineText(
+    ctx,
+    `AVG ${stats.avgStayDays} DAYS / STAY`,
+    iw * 0.34,
+    Math.max(8, Math.round(iw * 0.022)),
+    7,
+    '700',
+    fonts.mono
+  );
+  ctx.fillText(avgFit.fittedText, ix + iw, iy + mobHdr.fontPx);
+  iy += mobHdr.fontPx + Math.round(fh * 0.02);
+
+  const kpiH = Math.max(54, Math.round(fh * 0.145));
+  drawMobilityKpiRow(ctx, ix, iy, iw, kpiH, stats, fonts);
+  iy += kpiH + Math.round(fh * 0.028);
+
+  // Hairline Divider
+  ctx.strokeStyle = 'rgba(180, 145, 85, 0.28)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(ix, iy);
+  ctx.lineTo(ix + iw, iy);
+  ctx.stroke();
+  iy += Math.round(fh * 0.03);
+
+  // 5. Visited Destinations Directory (clean 2-column flag grid)
+  const footerReserveH = Math.max(28, Math.round(fh * 0.068));
+  const destAvailH = fy + fh - innerPad - footerReserveH - iy;
+
+  if (destAvailH >= 64) {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#78350f';
-    ctx.font = `800 ${Math.max(8, Math.round(iw * 0.026))}px ${fonts.sans}`;
-    ctx.fillText(
-      `PORTFOLIO DESTINATIONS (${stats.uniqueCountriesList.length})`,
-      ix,
-      iy + 9
-    );
+    const destHdrPx = Math.max(9, Math.round(iw * 0.025));
+    ctx.font = `800 ${destHdrPx}px ${fonts.sans}`;
+    ctx.fillText(`DESTINATIONS LOGGED (${stats.uniqueCountriesList.length})`, ix, iy + destHdrPx);
 
-    iy += Math.round(fh * 0.028);
-    const chipCols = 2;
-    const chipW = Math.floor((iw - gap) / chipCols);
-    const chipH = Math.max(22, Math.round(fh * 0.064));
-    const chipsToShow = stats.uniqueCountriesList.slice(0, 4);
-
-    chipsToShow.forEach((countryName, idx) => {
-      const col = idx % chipCols;
-      const row = Math.floor(idx / chipCols);
-      const cx = ix + col * (chipW + gap);
-      const cy = iy + row * (chipH + 5);
-      if (cy + chipH > fy + fh - 8) return;
-
-      ctx.fillStyle = '#ffffff';
-      ctx.strokeStyle = 'rgba(251, 191, 36, 0.65)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.roundRect(cx, cy, chipW, chipH, 7);
-      ctx.fill();
-      ctx.stroke();
-
-      const cFlagH = Math.max(11, Math.round(chipH * 0.54));
-      const cFlagW = Math.round(cFlagH * 1.45);
-      drawFlagBadgeOnCanvas(
+    if (passport.visas[0]) {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#3730a3';
+      const visaSub = fitSingleLineText(
         ctx,
-        countryName,
-        flagImages,
-        cx + 7,
-        cy + Math.round((chipH - cFlagH) / 2),
-        cFlagW,
-        cFlagH
-      );
-
-      ctx.textAlign = 'left';
-      ctx.fillStyle = '#1e293b';
-      const cFit = fitSingleLineText(
-        ctx,
-        countryName,
-        chipW - cFlagW - 18,
-        Math.max(8, Math.round(iw * 0.028)),
+        `Featured: ${passport.visas[0].countryName} ${passport.visas[0].visaType}`,
+        iw * 0.56,
+        Math.max(8, Math.round(iw * 0.023)),
         7,
         '700',
         fonts.sans
       );
-      ctx.fillText(
-        cFit.fittedText,
-        cx + 7 + cFlagW + 6,
-        cy + Math.round(chipH * 0.65)
-      );
+      ctx.fillText(visaSub.fittedText, ix + iw, iy + destHdrPx);
+    }
+
+    iy += destHdrPx + Math.round(fh * 0.022);
+    const gridH = fy + fh - innerPad - footerReserveH - iy;
+    const maxRows = gridH >= 130 ? 3 : 2;
+
+    drawDestinationsFlagDirectory(ctx, ix, iy, iw, gridH, passport, stats, flagImages, fonts, {
+      cols: 2,
+      maxRows,
+      showMetaTag: false,
     });
   }
+
+  // 6. Quiet Authority Footer
+  const footerY = fy + fh - Math.max(12, Math.round(fh * 0.032));
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#64748b';
+  const authFoot = fitSingleLineText(
+    ctx,
+    `AUTHORITY: ${passport.issuingAuthority}`,
+    iw * 0.72,
+    Math.max(8, Math.round(iw * 0.022)),
+    7,
+    '700',
+    fonts.sans
+  );
+  ctx.fillText(authFoot.fittedText, ix, footerY);
+
+  ctx.textAlign = 'right';
+  ctx.fillStyle = '#0f766e';
+  ctx.font = `800 ${Math.max(8, Math.round(iw * 0.022))}px ${fonts.mono}`;
+  ctx.fillText('REFIRELY VERIFIED', ix + iw, footerY);
 
   ctx.restore();
 }
@@ -3585,92 +4082,121 @@ export function renderPassportSocialSlideCanvas(params: {
   const topY = Math.round(h * 0.034);
 
   // =========================================================================
-  // TOP HEADER CHROME (LIGHT THEME WITH REFIRELY EMBLEM & NATIONALITY FLAG)
+  // TOP HEADER CHROME (MINIMAL BRAND LOCKUP ON SLIDE 1; HOLDER CONTEXT ON SLIDES 2+)
   // =========================================================================
+  const fonts = getWebsitePassportFonts();
   const headerFlagH = Math.max(24, Math.round(Math.min(w, h) * 0.028));
   const headerFlagW = Math.round(headerFlagH * 1.48);
-  const headerEmblemSize = Math.round(headerFlagH * 1.15);
+  const headerEmblemSize = Math.round(headerFlagH * 1.18);
 
-  // Official ReFIREly Squircle Emblem + Nationality Flag side by side
-  drawRefirelySquircleEmblemOnCanvas(
-    ctx,
-    padX,
-    topY,
-    headerEmblemSize,
-    flagImages,
-    1
-  );
-  drawFlagBadgeOnCanvas(
-    ctx,
-    passport.nationality,
-    flagImages,
-    padX + headerEmblemSize + 8,
-    topY + Math.round((headerEmblemSize - headerFlagH) / 2),
-    headerFlagW,
-    headerFlagH
-  );
-
-  const headerTextX = padX + headerEmblemSize + 8 + headerFlagW + 12;
-
-  const fonts = getWebsitePassportFonts();
-
-  // Slide pill on top right
-  const badgeText = `SLIDE ${slide.slideNumber} / ${slide.totalSlides}`;
-  ctx.font = `800 ${Math.max(11, Math.round(Math.min(w, h) * 0.013))}px ${fonts.sans}`;
+  // Subtle top-right slide counter (clean hairline badge)
+  const badgeText = `SLIDE ${slide.slideNumber} OF ${slide.totalSlides}`;
+  const badgeFontPx = Math.max(11, Math.round(Math.min(w, h) * 0.0125));
+  ctx.font = `800 ${badgeFontPx}px ${fonts.mono}`;
   const bw = ctx.measureText(badgeText).width + 26;
-  ctx.fillStyle = '#fef3c7';
-  ctx.strokeStyle = '#f59e0b';
-  ctx.lineWidth = 1.5;
+  const bh = Math.max(26, Math.round(headerEmblemSize * 0.82));
+  const badgeY = topY + Math.round((headerEmblemSize - bh) / 2);
+  ctx.fillStyle = 'rgba(255, 253, 247, 0.92)';
+  ctx.strokeStyle = 'rgba(180, 145, 85, 0.45)';
+  ctx.lineWidth = 1.25;
   ctx.beginPath();
-  ctx.roundRect(w - padX - bw, topY + 2, bw, 28, 14);
+  ctx.roundRect(w - padX - bw, badgeY, bw, bh, 8);
   ctx.fill();
   ctx.stroke();
-  ctx.fillStyle = '#92400e';
+  ctx.fillStyle = '#78350f';
   ctx.textAlign = 'center';
-  ctx.fillText(badgeText, w - padX - bw / 2, topY + 20);
+  ctx.fillText(badgeText, w - padX - bw / 2, badgeY + Math.round(bh * 0.66));
 
-  const headerAvailW = Math.max(120, w - padX - bw - headerTextX - 16);
+  if (slide.type === 'cover-overview') {
+    // Clean single brand lockup on Slide 1 (holder identity lives exclusively in the Hero section)
+    drawRefirelySquircleEmblemOnCanvas(ctx, padX, topY, headerEmblemSize, flagImages, 1);
 
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#0f766e';
-  const topSubFit = fitSingleLineText(
-    ctx,
-    'REFIRELY DIGITAL PASSPORT & GLOBAL MOBILITY FOLIO',
-    headerAvailW,
-    Math.max(11, Math.round(Math.min(w, h) * 0.013)),
-    8,
-    '800',
-    fonts.sans
-  );
-  ctx.fillText(
-    topSubFit.fittedText,
-    headerTextX,
-    topY + Math.round(headerFlagH * 0.42)
-  );
+    const brandX = padX + headerEmblemSize + 12;
+    const brandFontPx = Math.max(17, Math.round(Math.min(w, h) * 0.022));
+    const brandBaselineY = topY + Math.round(headerEmblemSize * 0.68);
+    ctx.textAlign = 'left';
+    ctx.font = `800 ${brandFontPx}px ${fonts.display}`;
 
-  ctx.fillStyle = '#0f172a';
-  const topMainFit = fitSingleLineText(
-    ctx,
-    `${passport.holderGivenNames} ${passport.holderSurname} • ${passport.nationality} Citizen`,
-    headerAvailW,
-    Math.max(15, Math.round(Math.min(w, h) * 0.021)),
-    11,
-    '800',
-    fonts.display
-  );
-  ctx.fillText(
-    topMainFit.fittedText,
-    headerTextX,
-    topY + Math.round(headerFlagH * 1.15)
-  );
+    let cursorX = brandX;
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText('Re', cursorX, brandBaselineY);
+    cursorX += ctx.measureText('Re').width;
+    ctx.fillStyle = '#ea580c';
+    ctx.fillText('FIRE', cursorX, brandBaselineY);
+    cursorX += ctx.measureText('FIRE').width;
+    ctx.fillStyle = '#10b981';
+    ctx.fillText('ly', cursorX, brandBaselineY);
+    cursorX += ctx.measureText('ly').width;
+    ctx.fillStyle = '#64748b';
+    ctx.font = `700 ${Math.max(12, Math.round(brandFontPx * 0.78))}px ${fonts.sans}`;
+    ctx.fillText('.com', cursorX, brandBaselineY);
+    cursorX += ctx.measureText('.com').width + 12;
 
-  const contentTop = topY + Math.round(headerFlagH * 1.55) + 12;
+    const studioAvailW = w - padX - bw - cursorX - 16;
+    if (studioAvailW >= 120) {
+      ctx.fillStyle = '#cbd5e1';
+      ctx.fillRect(cursorX, topY + Math.round(headerEmblemSize * 0.2), 1.2, Math.round(headerEmblemSize * 0.6));
+      ctx.fillStyle = '#0f766e';
+      const tagFit = fitSingleLineText(
+        ctx,
+        'DIGITAL PASSPORT STUDIO',
+        studioAvailW - 14,
+        Math.max(10, Math.round(Math.min(w, h) * 0.0125)),
+        8,
+        '800',
+        fonts.sans
+      );
+      ctx.fillText(tagFit.fittedText, cursorX + 12, topY + Math.round(headerEmblemSize * 0.64));
+    }
+  } else {
+    // On Slides 2–4+, show compact holder context in header for carousel continuity
+    drawRefirelySquircleEmblemOnCanvas(ctx, padX, topY, headerEmblemSize, flagImages, 1);
+    drawFlagBadgeOnCanvas(
+      ctx,
+      passport.nationality,
+      flagImages,
+      padX + headerEmblemSize + 8,
+      topY + Math.round((headerEmblemSize - headerFlagH) / 2),
+      headerFlagW,
+      headerFlagH
+    );
+
+    const headerTextX = padX + headerEmblemSize + 8 + headerFlagW + 12;
+    const headerAvailW = Math.max(120, w - padX - bw - headerTextX - 16);
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#0f766e';
+    const topSubFit = fitSingleLineText(
+      ctx,
+      'REFIRELY DIGITAL PASSPORT STUDIO',
+      headerAvailW,
+      Math.max(10, Math.round(Math.min(w, h) * 0.012)),
+      8,
+      '800',
+      fonts.sans
+    );
+    ctx.fillText(topSubFit.fittedText, headerTextX, topY + Math.round(headerFlagH * 0.42));
+
+    ctx.fillStyle = '#0f172a';
+    const topMainFit = fitSingleLineText(
+      ctx,
+      `${passport.holderGivenNames} ${passport.holderSurname} · ${passport.nationality}`,
+      headerAvailW,
+      Math.max(15, Math.round(Math.min(w, h) * 0.02)),
+      11,
+      '800',
+      fonts.display
+    );
+    ctx.fillText(topMainFit.fittedText, headerTextX, topY + Math.round(headerFlagH * 1.15));
+  }
+
+  const contentTop = topY + headerEmblemSize + (isTallStory ? 28 : 18);
   const contentBottom = h - Math.round(h * 0.048);
   const contentW = w - padX * 2;
   const contentH = contentBottom - contentTop;
 
   // =========================================================================
-  // SLIDE TYPE 1: OPEN PASSPORT BOOKLET COVER & REFIRELY.COM MOBILITY STATISTICS (100% CLEAN — NO VISAS OR STAMPS)
+  // SLIDE TYPE 1: PASSPORT COVER & GLOBAL MOBILITY OVERVIEW (ZERO DUPLICATION)
   // =========================================================================
   if (slide.type === 'cover-overview') {
     const targetSpreadRatio = 176 / 125;
@@ -3697,271 +4223,269 @@ export function renderPassportSocialSlideCanvas(params: {
       drawFrontCoverContentInPage(ctx, passport, flagImages, leftPage);
       drawInsideCoverFolioInPage(ctx, passport, flagImages, rightPage, blurPersonalInfo);
     } else {
-      const bookW = contentW;
-      const maxTopBookH = isTallStory
-        ? Math.round(contentH * 0.43)
-        : Math.round(contentH * 0.54);
-      const bookH = Math.min(maxTopBookH, Math.round(bookW / targetSpreadRatio));
-      const bookX = padX;
-      const bookY = contentTop;
+      // VERTICAL / SQUARE / STORY EDITORIAL ARCHITECTURE:
+      // Top Hero Split: Closed Authentic Passport Cover (left) + Holder Credential Dossier (right)
+      // Lower Complementary Zone: Global Mobility KPIs + Visited Destinations (appears ONCE, exclusively below)
+      const stats = computePassportMobilityStatistics(passport);
+      const heroGap = Math.max(20, Math.round(contentW * 0.028));
+      const sectionGap = isTallStory ? 28 : 22;
+      const coverAspect = 88 / 125; // Authentic ICAO ID-3 passport cover proportion
 
-      const { leftPage, rightPage } = drawOpenBookletSpreadFrameOnCanvas(
+      const heroH = isTallStory
+        ? Math.round(contentH * 0.365)
+        : h <= w * 1.05
+          ? Math.round(contentH * 0.495) // 1:1 Square
+          : Math.round(contentH * 0.465); // 4:5 Portrait
+
+      const coverW = Math.min(Math.round(contentW * 0.45), Math.round(heroH * coverAspect));
+      const dossierX = padX + coverW + heroGap;
+      const dossierW = contentW - coverW - heroGap;
+
+      // ZONE 1 LEFT: Authentic Closed Leatherette Passport Cover
+      drawClosedPassportCoverOnCanvas(
         ctx,
         passport,
-        bookX,
-        bookY,
-        bookW,
-        bookH,
-        true
+        flagImages,
+        padX,
+        contentTop,
+        coverW,
+        heroH
       );
-      drawFrontCoverContentInPage(ctx, passport, flagImages, leftPage);
-      drawInsideCoverFolioInPage(ctx, passport, flagImages, rightPage, blurPersonalInfo);
 
-      // Lower ReFIREly.com Brand Logo & Global Mobility Statistics Panel (Zero Visas / Zero Stamps)
-      const lowerY = bookY + bookH + 16;
+      // ZONE 1 RIGHT (Adjacent to Cover): Holder Identity & Document Credentials ONLY
+      drawHolderCredentialDossierCard(
+        ctx,
+        dossierX,
+        contentTop,
+        dossierW,
+        heroH,
+        passport,
+        spec,
+        flagImages,
+        blurPersonalInfo,
+        fonts
+      );
+
+      // ZONE 2 (Below Cover): Distinct Global Mobility Summary & Destinations Directory
+      const lowerY = contentTop + heroH + sectionGap;
       const lowerH = contentBottom - lowerY;
-      if (lowerH >= 150) {
-        const pageRect = drawSingleBookletPageInJacketOnCanvas(
-          ctx,
-          passport,
-          padX,
-          lowerY,
-          contentW,
-          lowerH
+
+      if (isTallStory && lowerH >= 640) {
+        // 9:16 Story / Reel: Three balanced, non-overlapping editorial cards
+        const kpiCardH = Math.round(lowerH * 0.22);
+        const destCardH = Math.round(lowerH * 0.37);
+        const highlightCardH = lowerH - kpiCardH - destCardH - sectionGap * 2;
+
+        // Card A: Global Mobility Metrics
+        drawEditorialCardSurface(ctx, padX, lowerY, contentW, kpiCardH, 20);
+        const kPadX = 30;
+        const kPadY = 22;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f766e';
+        ctx.font = `800 13px ${fonts.sans}`;
+        ctx.fillText('GLOBAL MOBILITY OVERVIEW', padX + kPadX, lowerY + kPadY + 11);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `700 12px ${fonts.mono}`;
+        ctx.fillText(
+          `AVG STAY · ${stats.avgStayDays} DAYS`,
+          padX + contentW - kPadX,
+          lowerY + kPadY + 11
         );
 
-        const ix = pageRect.x + 20;
-        let iy = pageRect.y + 18;
-        const iw = pageRect.w - 40;
-        const stats = computePassportMobilityStatistics(passport);
+        drawMobilityKpiRow(
+          ctx,
+          padX + kPadX,
+          lowerY + kPadY + 26,
+          contentW - kPadX * 2,
+          kpiCardH - kPadY * 2 - 26,
+          stats,
+          fonts
+        );
 
-        // Centerpiece ReFIREly.com Official Brand Logo Banner
-        const heroBannerH = isTallStory
-          ? Math.min(92, Math.round(lowerH * 0.145))
-          : Math.min(72, Math.round(lowerH * 0.21));
-        drawRefirelyHeroLogoBannerOnCanvas(
+        // Card B: Visited Destinations Directory (3 x 3)
+        const destY = lowerY + kpiCardH + sectionGap;
+        drawEditorialCardSurface(ctx, padX, destY, contentW, destCardH, 20);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#78350f';
+        ctx.font = `800 13px ${fonts.sans}`;
+        ctx.fillText('DESTINATIONS LOGGED', padX + kPadX, destY + kPadY + 11);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `700 12px ${fonts.mono}`;
+        ctx.fillText(
+          `${stats.uniqueCountriesList.length} COUNTRIES`,
+          padX + contentW - kPadX,
+          destY + kPadY + 11
+        );
+
+        drawDestinationsFlagDirectory(
+          ctx,
+          padX + kPadX,
+          destY + kPadY + 30,
+          contentW - kPadX * 2,
+          destCardH - kPadY * 2 - 30,
+          passport,
+          stats,
+          flagImages,
+          fonts,
+          { cols: 3, maxRows: 3, showMetaTag: true }
+        );
+
+        // Card C: Active Visas & Recent Journey Preview (unique Story/Reel content)
+        const hiY = destY + destCardH + sectionGap;
+        drawEditorialCardSurface(ctx, padX, hiY, contentW, highlightCardH, 20);
+
+        const hasVisas = passport.visas.length > 0;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#3730a3';
+        ctx.font = `800 13px ${fonts.sans}`;
+        ctx.fillText(
+          hasVisas ? 'ACTIVE CONSULAR VISAS & RESIDENCY' : 'RECENT BORDER CROSSINGS',
+          padX + kPadX,
+          hiY + kPadY + 11
+        );
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#0f766e';
+        ctx.font = `700 12px ${fonts.sans}`;
+        ctx.fillText(
+          'SWIPE FOR BIO ID, VISAS & STAMPS →',
+          padX + contentW - kPadX,
+          hiY + kPadY + 11
+        );
+
+        const listTop = hiY + kPadY + 32;
+        const listAvailH = highlightCardH - kPadY * 2 - 32;
+        const rowsData = hasVisas
+          ? passport.visas.slice(0, 3).map(v => ({
+              country: v.countryName,
+              title: `${v.countryName} — ${v.visaType}`,
+              sub: `${v.visaCategory} · ${v.entries} Entries`,
+              rightMeta: `UNTIL ${v.validUntil}`,
+              accent: '#3730a3',
+            }))
+          : passport.stamps.slice(0, 3).map(st => ({
+              country: st.countryName,
+              title: `${st.countryName} — ${st.portOfEntry}`,
+              sub: st.purpose || 'Verified Immigration Entry',
+              rightMeta: st.entryDate,
+              accent: '#b45309',
+            }));
+
+        const itemCount = Math.max(1, rowsData.length);
+        const itemGap = 12;
+        const rowH = Math.min(82, Math.floor((listAvailH - itemGap * (itemCount - 1)) / itemCount));
+
+        rowsData.forEach((rowItem, idx) => {
+          const ry = listTop + idx * (rowH + itemGap);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = 'rgba(180, 145, 85, 0.3)';
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(padX + kPadX, ry, contentW - kPadX * 2, rowH, 12);
+          ctx.fill();
+          ctx.stroke();
+
+          const rFlagH = Math.max(18, Math.min(26, Math.round(rowH * 0.36)));
+          const rFlagW = Math.round(rFlagH * 1.46);
+          drawFlagBadgeOnCanvas(
+            ctx,
+            rowItem.country,
+            flagImages,
+            padX + kPadX + 16,
+            ry + Math.round((rowH - rFlagH) / 2),
+            rFlagW,
+            rFlagH
+          );
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = rowItem.accent;
+          ctx.font = `700 12px ${fonts.mono}`;
+          const rightW = ctx.measureText(rowItem.rightMeta).width + 16;
+          ctx.fillText(rowItem.rightMeta, padX + contentW - kPadX - 16, ry + Math.round(rowH * 0.56));
+
+          const tx = padX + kPadX + 16 + rFlagW + 14;
+          const tAvail = contentW - kPadX * 2 - (tx - (padX + kPadX)) - rightW - 14;
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#0f172a';
+          const rTitle = fitSingleLineText(ctx, rowItem.title, tAvail, 15, 10, '800', fonts.display);
+          ctx.fillText(rTitle.fittedText, tx, ry + Math.round(rowH * 0.44));
+
+          ctx.fillStyle = '#64748b';
+          const rSub = fitSingleLineText(ctx, rowItem.sub, tAvail, 12, 9, '600', fonts.sans);
+          ctx.fillText(rSub.fittedText, tx, ry + Math.round(rowH * 0.74));
+        });
+      } else if (lowerH >= 200) {
+        // 4:5 Portrait & 1:1 Square: One unified, refined Global Mobility & Destinations Ledger
+        drawEditorialCardSurface(ctx, padX, lowerY, contentW, lowerH, 20);
+
+        const lPadX = Math.max(24, Math.round(contentW * 0.032));
+        const lPadY = Math.max(20, Math.round(lowerH * 0.05));
+        const ix = padX + lPadX;
+        const iw = contentW - lPadX * 2;
+        let iy = lowerY + lPadY;
+
+        // Top Eyebrow Row
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0f766e';
+        const hdrPx = Math.max(11, Math.min(13, Math.round(lowerH * 0.025)));
+        ctx.font = `800 ${hdrPx}px ${fonts.sans}`;
+        ctx.fillText('GLOBAL MOBILITY OVERVIEW', ix, iy + hdrPx);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `700 ${Math.max(10, hdrPx - 1)}px ${fonts.mono}`;
+        ctx.fillText(`AVG STAY · ${stats.avgStayDays} DAYS`, ix + iw, iy + hdrPx);
+        iy += hdrPx + Math.round(lowerH * 0.03);
+
+        // 4-Column Editorial KPI Row
+        const kpiH = Math.max(76, Math.min(132, Math.round(lowerH * 0.25)));
+        drawMobilityKpiRow(ctx, ix, iy, iw, kpiH, stats, fonts);
+        iy += kpiH + Math.round(lowerH * 0.036);
+
+        // Hairline Divider
+        ctx.strokeStyle = 'rgba(180, 145, 85, 0.28)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(ix, iy);
+        ctx.lineTo(ix + iw, iy);
+        ctx.stroke();
+        iy += Math.round(lowerH * 0.044);
+
+        // Visited Destinations Directory (exclusively here — never duplicated beside the cover)
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#78350f';
+        ctx.font = `800 ${hdrPx}px ${fonts.sans}`;
+        ctx.fillText('DESTINATIONS LOGGED', ix, iy + hdrPx);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#64748b';
+        ctx.font = `700 ${Math.max(10, hdrPx - 1)}px ${fonts.mono}`;
+        ctx.fillText(
+          `${stats.uniqueCountriesList.length} ${stats.uniqueCountriesList.length === 1 ? 'COUNTRY' : 'COUNTRIES'}`,
+          ix + iw,
+          iy + hdrPx
+        );
+        iy += hdrPx + Math.round(lowerH * 0.034);
+
+        const destAvailH = lowerY + lowerH - lPadY - iy;
+        const maxRows = destAvailH >= 175 ? 3 : 2;
+        drawDestinationsFlagDirectory(
           ctx,
           ix,
           iy,
           iw,
-          heroBannerH,
+          destAvailH,
+          passport,
+          stats,
           flagImages,
-          'FREEDOM GOES FURTHER • SOVEREIGN MOBILITY & RETIREMENT HAVEN ANALYTICS'
+          fonts,
+          { cols: 3, maxRows, showMetaTag: destAvailH >= 120 }
         );
-        iy += heroBannerH + 14;
-
-        // Section Header: Global Mobility & Travel Statistics
-        const statsSealW = drawRefirelySeamlessCardSealOnCanvas(
-          ctx,
-          ix + iw,
-          iy - 2,
-          20,
-          flagImages,
-          {
-            subLabel: 'ANALYTICS',
-            bgColor: 'rgba(255, 251, 235, 0.95)',
-            borderColor: 'rgba(217, 119, 6, 0.42)',
-          }
-        );
-
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#0f766e';
-        const hdrFit = fitSingleLineText(
-          ctx,
-          'GLOBAL MOBILITY & SOVEREIGN PASSPORT STATISTICS',
-          iw - statsSealW - 12,
-          13,
-          9,
-          '800',
-          fonts.display
-        );
-        ctx.fillText(hdrFit.fittedText, ix, iy + 13);
-        iy += 24;
-
-        const availBottomH = pageRect.y + pageRect.h - 16 - iy;
-        const showFlagStrip = availBottomH >= 230 && stats.uniqueCountriesList.length > 0;
-        const flagStripReserveH = showFlagStrip ? (isTallStory ? 118 : 74) : 0;
-        const gridAvailH = Math.max(96, availBottomH - flagStripReserveH);
-
-        const allStatCards = [
-          {
-            label: 'SOVEREIGN HAVENS VISITED',
-            primary: `${stats.totalCountriesVisited} Countries`,
-            secondary: `${stats.totalStampsCount} Verified Border Crossings`,
-            accent: '#0f766e',
-            bg: '#f0fdf4',
-            border: 'rgba(16, 185, 129, 0.42)',
-          },
-          {
-            label: 'ACTIVE RESIDENCY & VISAS',
-            primary: `${stats.activeVisasCount} Consular Permits`,
-            secondary: stats.primaryPathway,
-            accent: '#3730a3',
-            bg: '#eef2ff',
-            border: 'rgba(99, 102, 241, 0.40)',
-          },
-          {
-            label: 'CUMULATIVE DAYS ABROAD',
-            primary: `${stats.totalDaysLogged} Days Logged`,
-            secondary: `Avg ${stats.avgStayDays} Days per Stay`,
-            accent: '#b45309',
-            bg: '#fffbeb',
-            border: 'rgba(245, 158, 11, 0.48)',
-          },
-          {
-            label: 'PRIMARY HAVEN CORRIDOR',
-            primary: stats.primaryHaven,
-            secondary: `Class: ${passport.passportType.toUpperCase()} (${spec.iso3})`,
-            accent: '#0369a1',
-            bg: '#f0f9ff',
-            border: 'rgba(14, 165, 233, 0.42)',
-          },
-          {
-            label: 'PASSPORT VALIDITY WINDOW',
-            primary: `Valid Until ${passport.expiryDate}`,
-            secondary: `Issued ${passport.issueDate} • ICAO ID-3`,
-            accent: '#065f46',
-            bg: '#ecfdf5',
-            border: 'rgba(16, 185, 129, 0.40)',
-          },
-          {
-            label: 'REFIRELY MOBILITY TIER',
-            primary: 'Tier-1 Global Nomad',
-            secondary: 'Verified Sovereign Portfolio',
-            accent: '#9a3412',
-            bg: '#fff7ed',
-            border: 'rgba(249, 115, 22, 0.45)',
-          },
-        ];
-
-        const numRows = isTallStory && gridAvailH >= 250 ? 3 : 2;
-        const displayedStats = allStatCards.slice(0, numRows * 2);
-        const colGap = 14;
-        const rowGap = 12;
-        const cardW = Math.floor((iw - colGap) / 2);
-        const cardH = Math.min(
-          isTallStory ? 110 : 88,
-          Math.floor((gridAvailH - rowGap * (numRows - 1)) / numRows)
-        );
-
-        displayedStats.forEach((sc, idx) => {
-          const col = idx % 2;
-          const row = Math.floor(idx / 2);
-          const cx = ix + col * (cardW + colGap);
-          const cy = iy + row * (cardH + rowGap);
-
-          ctx.fillStyle = sc.bg;
-          ctx.strokeStyle = sc.border;
-          ctx.lineWidth = 1.3;
-          ctx.beginPath();
-          ctx.roundRect(cx, cy, cardW, cardH, 11);
-          ctx.fill();
-          ctx.stroke();
-
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#64748b';
-          const lblFit = fitSingleLineText(
-            ctx,
-            sc.label,
-            cardW - 22,
-            Math.max(9, Math.round(cardH * 0.16)),
-            8,
-            '800',
-            fonts.sans
-          );
-          ctx.fillText(lblFit.fittedText, cx + 12, cy + Math.round(cardH * 0.28));
-
-          ctx.fillStyle = sc.accent;
-          const valFit = fitSingleLineText(
-            ctx,
-            sc.primary,
-            cardW - 22,
-            Math.max(13, Math.round(cardH * 0.28)),
-            10,
-            '800',
-            fonts.display
-          );
-          ctx.fillText(valFit.fittedText, cx + 12, cy + Math.round(cardH * 0.60));
-
-          ctx.fillStyle = '#475569';
-          const subFit = fitSingleLineText(
-            ctx,
-            sc.secondary,
-            cardW - 22,
-            Math.max(9, Math.round(cardH * 0.16)),
-            7,
-            '700',
-            fonts.sans
-          );
-          ctx.fillText(subFit.fittedText, cx + 12, cy + Math.round(cardH * 0.85));
-        });
-
-        iy += numRows * cardH + (numRows - 1) * rowGap + 14;
-
-        // Clean Visited Destination Corridors Flag Strip (zero stamps / zero visa stickers)
-        const stripAvailH = pageRect.y + pageRect.h - 14 - iy;
-        if (showFlagStrip && stripAvailH >= 48) {
-          ctx.textAlign = 'left';
-          ctx.fillStyle = '#78350f';
-          ctx.font = `800 11px ${fonts.sans}`;
-          ctx.fillText(
-            `PORTFOLIO HAVEN DESTINATIONS (${stats.uniqueCountriesList.length} COUNTRIES)`,
-            ix,
-            iy + 11
-          );
-          iy += 18;
-
-          const pillCols = 3;
-          const pillGap = 10;
-          const pillW = Math.floor((iw - pillGap * (pillCols - 1)) / pillCols);
-          const maxPillRows = stripAvailH - 18 >= 72 ? 2 : 1;
-          const pillH = Math.min(34, Math.floor((stripAvailH - 18 - (maxPillRows - 1) * 8) / maxPillRows));
-          const maxPills = maxPillRows * pillCols;
-
-          stats.uniqueCountriesList.slice(0, maxPills).forEach((countryName, idx) => {
-            const col = idx % pillCols;
-            const row = Math.floor(idx / pillCols);
-            const px = ix + col * (pillW + pillGap);
-            const py = iy + row * (pillH + 8);
-
-            ctx.fillStyle = '#ffffff';
-            ctx.strokeStyle = 'rgba(217, 119, 6, 0.42)';
-            ctx.lineWidth = 1.1;
-            ctx.beginPath();
-            ctx.roundRect(px, py, pillW, pillH, 8);
-            ctx.fill();
-            ctx.stroke();
-
-            const pFlagH = Math.max(13, Math.round(pillH * 0.56));
-            const pFlagW = Math.round(pFlagH * 1.45);
-            drawFlagBadgeOnCanvas(
-              ctx,
-              countryName,
-              flagImages,
-              px + 8,
-              py + Math.round((pillH - pFlagH) / 2),
-              pFlagW,
-              pFlagH
-            );
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#0f172a';
-            const cFit = fitSingleLineText(
-              ctx,
-              countryName,
-              pillW - pFlagW - 20,
-              11,
-              8,
-              '700',
-              fonts.sans
-            );
-            ctx.fillText(
-              cFit.fittedText,
-              px + 8 + pFlagW + 7,
-              py + Math.round(pillH * 0.65)
-            );
-          });
-        }
       }
     }
   }
@@ -4169,6 +4693,32 @@ export function renderPassportSocialSlideCanvas(params: {
             );
             ctx.fillText(nSub.fittedText, ix + 12, noteY + Math.round(noteH * 0.80));
           }
+        } else {
+          // Reserved official visa endorsement page when no additional visas occupy this side
+          drawNationalCrestOnCanvas(
+            ctx,
+            spec.iso3,
+            '#d97706',
+            ix + iw / 2,
+            bodyY + Math.round(bodyH * 0.44),
+            Math.round(Math.min(iw, bodyH) * 0.16),
+            0.16
+          );
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#78350f';
+          ctx.font = `800 ${Math.max(11, Math.round(iw * 0.032))}px ${fonts.sans}`;
+          ctx.fillText(
+            'RESERVED FOR CONSULAR ENDORSEMENTS',
+            ix + iw / 2,
+            bodyY + Math.round(bodyH * 0.72)
+          );
+          ctx.fillStyle = '#64748b';
+          ctx.font = `600 ${Math.max(10, Math.round(iw * 0.026))}px ${fonts.sans}`;
+          ctx.fillText(
+            'ICAO Doc 9303 MRV-A Visa Foil Page',
+            ix + iw / 2,
+            bodyY + Math.round(bodyH * 0.79)
+          );
         }
       };
 
@@ -4180,7 +4730,7 @@ export function renderPassportSocialSlideCanvas(params: {
       renderVisaPageSide(
         rightPage,
         `PAGE ${String(rightVisaPageNo).padStart(2, '0')}`,
-        rightVisas.length > 0 ? rightVisas : leftVisas
+        rightVisas
       );
     } else {
       // Portrait / Square / Story resolutions: Dedicated Leatherette-Rimmed Passport Visa Page (Zero Stamps)
@@ -4419,6 +4969,18 @@ export function renderPassportSocialSlideCanvas(params: {
 
         const bodyY = iy + 24;
         const bodyH = fh - 48;
+        if (stampsList.length === 0) {
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#78350f';
+          ctx.font = `800 ${Math.max(10, Math.round(iw * 0.03))}px ${fonts.sans}`;
+          ctx.fillText(
+            'RESERVED FOR FUTURE IMMIGRATION STAMPS',
+            ix + iw / 2,
+            bodyY + Math.round(bodyH * 0.76)
+          );
+          return;
+        }
+
         const rows = Math.max(1, stampsList.length);
         const slotH = bodyH / rows;
 
@@ -4454,7 +5016,7 @@ export function renderPassportSocialSlideCanvas(params: {
         rightPage,
         'ENTRY / EXIT ENDORSEMENTS',
         rightPageNum,
-        rightStamps.length > 0 ? rightStamps : leftStamps.slice(-1),
+        rightStamps,
         leftStamps.length
       );
     } else {
@@ -4560,13 +5122,15 @@ export function renderPassportSocialSlideCanvas(params: {
   }
 
   // =========================================================================
-  // BOTTOM FOOTER BRANDING WITH SEAMLESS REFIRELY EMBLEM ON LIGHT BACKGROUND
+  // BOTTOM FOOTER BRANDING (QUIET, SINGLE-LINE SIGNATURE)
   // =========================================================================
-  const footerFontPx = Math.max(11, Math.round(Math.min(w, h) * 0.012));
-  const footerText = 'Generated with ReFirely Digital Passport Studio • refirely.com/digital-passport';
+  const footerFontPx = Math.max(11, Math.round(Math.min(w, h) * 0.0115));
+  const footerText = blurPersonalInfo
+    ? 'refirely.com/digital-passport  ·  Privacy Protected'
+    : 'refirely.com/digital-passport  ·  ReFIREly Digital Passport Studio';
   ctx.font = `700 ${footerFontPx}px ${fonts.sans}`;
   const footerTextW = ctx.measureText(footerText).width;
-  const footerIconSize = Math.max(16, Math.round(footerFontPx * 1.45));
+  const footerIconSize = Math.max(15, Math.round(footerFontPx * 1.4));
   const totalFooterW = footerIconSize + 8 + footerTextW;
   const footerStartX = Math.round((w - totalFooterW) / 2);
   const footerBaselineY = h - Math.round(h * 0.017);
@@ -4577,11 +5141,11 @@ export function renderPassportSocialSlideCanvas(params: {
     footerBaselineY - Math.round(footerIconSize * 0.78),
     footerIconSize,
     flagImages,
-    0.95
+    0.92
   );
 
   ctx.textAlign = 'left';
-  ctx.fillStyle = '#475569';
+  ctx.fillStyle = '#64748b';
   ctx.font = `700 ${footerFontPx}px ${fonts.sans}`;
   ctx.fillText(footerText, footerStartX + footerIconSize + 8, footerBaselineY);
 }

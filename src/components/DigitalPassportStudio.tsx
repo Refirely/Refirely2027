@@ -3512,38 +3512,38 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
           </div>
 
           {/* RIGHT COLUMN (7 Cols): LIVE WYSIWYG CANVAS PREVIEW (100% EXACT MATCH TO DOWNLOAD) */}
-          <div className="lg:col-span-7 flex flex-col items-center justify-center bg-gradient-to-br from-[#fdfbf7] via-[#f5faf8] to-[#fef6e4] rounded-2xl border border-amber-200/90 p-4 sm:p-6 shadow-inner">
-            <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-3">
-              <span className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+          <div className="lg:col-span-7 flex flex-col items-center justify-center bg-gradient-to-br from-[#fdfbf7] via-[#f7faf9] to-[#fef8eb] rounded-2xl border border-amber-200/80 p-4 sm:p-6 shadow-inner">
+            <div className="w-full flex flex-wrap items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-amber-200/60">
+              <span className="text-xs font-black text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
                 <Share2 className="w-3.5 h-3.5 text-teal-700" />
                 <span>
-                  Exact Download Preview ({currentPlatform.width} × {currentPlatform.height} px •{' '}
+                  Exact Download Preview ({currentPlatform.width} × {currentPlatform.height} px ·{' '}
                   {currentPlatform.aspectRatioLabel})
                 </span>
               </span>
-              <span className="text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-md">
-                Flags Pre-loaded • Light Theme • {blurPersonalInfo ? 'PII Blurred 🔒' : 'PII Visible'}
+              <span className="text-[11px] font-semibold text-slate-600 tabular-nums">
+                Light Theme · {blurPersonalInfo ? 'Privacy Blur On' : 'Privacy Blur Off'}
               </span>
             </div>
 
             <div className="w-full flex items-center justify-center overflow-hidden">
               <canvas
                 ref={socialCanvasRef}
-                className="max-w-full max-h-[560px] w-auto h-auto rounded-2xl shadow-lg border-2 border-amber-200/90 bg-[#fffdf7]"
+                className="max-w-full max-h-[600px] w-auto h-auto rounded-2xl shadow-lg border border-amber-200/80 bg-[#fffdf7]"
               />
             </div>
 
-            {/* Carousel Slide Dots underneath canvas */}
-            <div className="flex items-center gap-2 mt-4">
+            {/* Carousel Slide Selector underneath canvas */}
+            <div className="flex flex-wrap items-center justify-center gap-1.5 mt-4">
               {carouselSlides.map((sl, idx) => (
                 <button
                   key={sl.id}
                   type="button"
                   onClick={() => setActiveCarouselSlideIdx(idx)}
-                  className={`px-3 py-1 rounded-full text-xs font-bold cursor-pointer transition-all ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all ${
                     activeCarouselSlideIdx === idx
                       ? 'bg-teal-700 text-white shadow-xs'
-                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-amber-50'
+                      : 'bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-slate-900'
                   }`}
                 >
                   Slide {sl.slideNumber}
