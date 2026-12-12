@@ -4204,7 +4204,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { success: true };
     } catch (err: any) {
       console.error('Google Sign-in error:', err);
-      return { success: false, error: err.message || 'Google sign-in was not completed.' };
+      const code = err?.code || '';
+      if (code === 'auth/unauthorized-domain') {
+        const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
+        return {
+          success: false,
+          error: `This domain (${host}) is not authorized in Firebase Authentication. Add it under Firebase Console → Authentication → Settings → Authorized domains.`,
+        };
+      }
+      if (code === 'auth/popup-closed-by-user') {
+        return { success: false, error: 'Google sign-in popup was closed before completing.' };
+      }
+      return { success: false, error: err?.message || 'Google sign-in was not completed.' };
     } finally {
       setIsFirebaseSyncing(false);
     }

@@ -122,11 +122,11 @@ export const FirebaseConnectionModal: React.FC = () => {
   const authUsersConsoleUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/users`;
   const authSettingsConsoleUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/authentication/settings`;
   const hostingConsoleUrl = `https://console.firebase.google.com/project/${firebaseConfig.projectId}/hosting/sites`;
-  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ais-pre-42tzfbkwrce22dibqje3r2-165057540295.asia-southeast1.run.app';
+  const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://ais-pre-7iyctepbwzxx7hc3iqbctz-165057540295.asia-southeast1.run.app';
   const sharedAppUrl = currentOrigin.includes('ais-dev-')
     ? currentOrigin.replace('ais-dev-', 'ais-pre-')
-    : 'https://ais-pre-42tzfbkwrce22dibqje3r2-165057540295.asia-southeast1.run.app';
-  const currentHostname = typeof window !== 'undefined' ? window.location.hostname : 'ais-pre-42tzfbkwrce22dibqje3r2-165057540295.asia-southeast1.run.app';
+    : currentOrigin;
+  const currentHostname = typeof window !== 'undefined' ? window.location.hostname : 'ais-pre-7iyctepbwzxx7hc3iqbctz-165057540295.asia-southeast1.run.app';
 
   return (
     <motion.div
