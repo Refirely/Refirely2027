@@ -68,6 +68,7 @@ export const PublicProfilePage: React.FC = () => {
   const profile = memberAccount?.profile;
 
   const isSelf = Boolean(memberAccount && memberAccount.id === currentUserId);
+  const canShareOwnProfile = Boolean(isSelf && isAuthenticated && currentUserId !== 'guest');
   const communityRole = useMemo(() => resolveCommunityRole(profile), [profile]);
   const roleMeta = COMMUNITY_ROLE_META[communityRole];
   const activeSocialToggles = useMemo(
@@ -266,31 +267,31 @@ export const PublicProfilePage: React.FC = () => {
           <span>Back to Expats Directory</span>
         </button>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleCopyShareLink}
-            className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-2xs ${
-              copiedLink
-                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 border-transparent text-white'
-                : 'bg-indigo-50/80 border-indigo-200 hover:border-indigo-400 text-indigo-900 hover:bg-indigo-100'
-            }`}
-          >
-            {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5 text-indigo-600" />}
-            <span>{copiedLink ? 'Profile Link Copied' : 'Copy Profile Link'}</span>
-          </button>
+        {canShareOwnProfile && (
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-2xs ${
+                copiedLink
+                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 border-transparent text-white'
+                  : 'bg-indigo-50/80 border-indigo-200 hover:border-indigo-400 text-indigo-900 hover:bg-indigo-100'
+              }`}
+            >
+              {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5 text-indigo-600" />}
+              <span>{copiedLink ? 'My Profile Link Copied' : 'Share My Profile'}</span>
+            </button>
 
-          <a
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 text-emerald-900 text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-2xs"
-          >
-            <Share2 className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Share on WhatsApp</span>
-          </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 text-emerald-900 text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-2xs"
+            >
+              <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+              <span>Share on WhatsApp</span>
+            </a>
 
-          {isSelf && (
             <button
               type="button"
               onClick={() => openEditProfile('about')}
@@ -299,8 +300,8 @@ export const PublicProfilePage: React.FC = () => {
               <Edit3 className="w-3.5 h-3.5" />
               <span>Edit My Profile</span>
             </button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       {/* Main Vibrant Multi-Colour Profile Header Card */}
@@ -925,24 +926,26 @@ export const PublicProfilePage: React.FC = () => {
             )}
           </div>
 
-          {/* Shareable Profile Link Card */}
-          <div className="bg-gradient-to-br from-teal-700 via-indigo-700 to-violet-700 text-white rounded-2xl p-5 space-y-3 shadow-md shadow-indigo-950/15">
-            <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
-              <ShieldCheck className="w-4 h-4 text-teal-300" />
-              <span>Shareable Public Profile Link</span>
+          {/* Share My Profile Card — Only visible to the logged-in owner */}
+          {canShareOwnProfile && (
+            <div className="bg-gradient-to-br from-teal-700 via-indigo-700 to-violet-700 text-white rounded-2xl p-5 space-y-3 shadow-md shadow-indigo-950/15">
+              <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
+                <ShieldCheck className="w-4 h-4 text-teal-300" />
+                <span>Share My Profile</span>
+              </div>
+              <div className="px-3 py-2 rounded-xl bg-white/15 border border-white/20 font-mono text-[11px] text-white truncate select-all">
+                {shareUrl}
+              </div>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-800" /> : <Link2 className="w-3.5 h-3.5" />}
+                <span>{copiedLink ? 'Copied to Clipboard!' : 'Copy My Profile Link'}</span>
+              </button>
             </div>
-            <div className="px-3 py-2 rounded-xl bg-white/15 border border-white/20 font-mono text-[11px] text-white truncate select-all">
-              {shareUrl}
-            </div>
-            <button
-              type="button"
-              onClick={handleCopyShareLink}
-              className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
-            >
-              {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-800" /> : <Link2 className="w-3.5 h-3.5" />}
-              <span>{copiedLink ? 'Copied to Clipboard!' : 'Copy Direct Link'}</span>
-            </button>
-          </div>
+          )}
         </aside>
       </div>
     </div>

@@ -535,6 +535,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     'usr-carlos',
     'usr-iberia-haven',
     'usr-siam-relocate',
+    'usr-pimchanok-th',
+    'usr-arthit-th',
+    'usr-kanya-th',
   ]);
   const activelyDeletingIdsRef = React.useRef<Set<string>>(new Set());
 
@@ -996,6 +999,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               finalAccounts = [...finalAccounts, ...newAgencies];
             }
             localStorage.setItem(agencySeedKey, 'true');
+          }
+
+          // One-time seed of Thailand Local Mentor demo accounts for existing browsers (unless deleted)
+          const thailandMentorSeedKey = `${LOCAL_STORAGE_KEY}_thailand_mentors_seeded_v1`;
+          if (localStorage.getItem(thailandMentorSeedKey) !== 'true') {
+            const existingIds = new Set(finalAccounts.map(a => a.id));
+            const newThailandMentors = DEFAULT_ACCOUNTS.filter(
+              d =>
+                (d.id === 'usr-pimchanok-th' || d.id === 'usr-arthit-th' || d.id === 'usr-kanya-th') &&
+                !existingIds.has(d.id) &&
+                !deletedUserIds.has(d.id)
+            );
+            if (newThailandMentors.length > 0) {
+              finalAccounts = [...finalAccounts, ...newThailandMentors];
+            }
+            localStorage.setItem(thailandMentorSeedKey, 'true');
           }
 
           // If accounts have already been seeded or modified, NEVER re-insert missing default test personas!

@@ -14,6 +14,8 @@ import { BadgePill } from './BadgePill';
 import { BadgeShowcaseCard, BadgeProgressRow } from './BadgeShowcase';
 import { CountryFlag } from './CountryFlag';
 import { calculateUnifiedFireMetrics } from '../utils/fireCalculations';
+import { getFullPublicProfileUrl } from '../utils/seo';
+import { sanitizePublicHandle } from '../utils/privacySanitizer';
 import {
   FREEDOM_QUIZ_UPDATED_EVENT,
   computeFreedomMapResults,
@@ -25,7 +27,7 @@ import {
   DollarSign, ArrowRight, Plus, Heart, Edit3, Save, X, Sparkles, FileText,
   Globe, Languages, Star, MapPin, Camera, Check, Trash2, ExternalLink, BookOpen,
   TrendingUp, ShieldCheck, Lock, LogIn, UserPlus, Shield, Coins, LayoutDashboard, Layers,
-  Award, Stamp, LineChart, CheckCircle2, Flame
+  Award, Stamp, LineChart, CheckCircle2, Flame, Link2, Share2
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -76,6 +78,45 @@ export const UserDashboard: React.FC = () => {
     () => registeredAccounts.find(a => a.id === currentUserId) || null,
     [registeredAccounts, currentUserId]
   );
+
+  const [copiedOwnProfileLink, setCopiedOwnProfileLink] = useState(false);
+
+  const ownProfileShareUrl = useMemo(() => {
+    const matched =
+      activeAccount ||
+      publicMemberAccounts.find(a => a.id === currentUserId) ||
+      null;
+    const handle = sanitizePublicHandle(matched?.username || currentUserId || userProfile.name);
+    return getFullPublicProfileUrl(handle || currentUserId);
+  }, [activeAccount, publicMemberAccounts, currentUserId, userProfile.name]);
+
+  const ownProfileWhatsAppHref = useMemo(() => {
+    const location = userProfile.residingCountry || userProfile.originCountry || 'abroad';
+    const text = encodeURIComponent(
+      `Connect with me on ReFirely (${userProfile.name}, based in ${location}): ${ownProfileShareUrl}`
+    );
+    return `https://wa.me/?text=${text}`;
+  }, [userProfile.name, userProfile.residingCountry, userProfile.originCountry, ownProfileShareUrl]);
+
+  const handleCopyOwnProfileLink = async () => {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(ownProfileShareUrl);
+      } else {
+        const tempInput = document.createElement('input');
+        tempInput.value = ownProfileShareUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      }
+      setCopiedOwnProfileLink(true);
+      setTimeout(() => setCopiedOwnProfileLink(false), 2600);
+    } catch {
+      setCopiedOwnProfileLink(true);
+      setTimeout(() => setCopiedOwnProfileLink(false), 2600);
+    }
+  };
 
   // Badges & Honors Calculations (must run unconditionally before any early returns to satisfy Rules of Hooks)
   const earnedBadges = useMemo(
@@ -852,6 +893,61 @@ export const UserDashboard: React.FC = () => {
           })}
         </div>
       </div>
+
+      {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}
+      {(activeTab === 'overview' || activeTab === 'profile' || activeTab === 'all') && (
+        <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 text-white p-4 sm:p-5 shadow-md shadow-indigo-950/15">
+          <div className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-400/20 blur-2xl" />
+          <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2 text-xs font-extrabold text-amber-200 uppercase tracking-wider">
+                <ShieldCheck className="w-4 h-4 text-teal-300 shrink-0" />
+                <span>Share My Profile</span>
+              </div>
+              <p className="text-xs text-indigo-100/90 leading-relaxed max-w-2xl">
+                Share your public ReFirely profile link with expats, local scouts, or agencies — your private financial ledger and net worth always stay hidden.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0 lg:max-w-[560px] w-full lg:w-auto">
+              <div className="px-3 py-2 rounded-xl bg-white/15 border border-white/25 font-mono text-[11px] text-white truncate select-all flex-1 min-w-0">
+                {ownProfileShareUrl}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCopyOwnProfileLink}
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+                >
+                  {copiedOwnProfileLink ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-900" />
+                  ) : (
+                    <Link2 className="w-3.5 h-3.5" />
+                  )}
+                  <span>{copiedOwnProfileLink ? 'Copied!' : 'Copy Link'}</span>
+                </button>
+                <a
+                  href={ownProfileWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3.5 py-2 rounded-xl bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/40 text-white text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  <Share2 className="w-3.5 h-3.5 text-emerald-200" />
+                  <span>WhatsApp</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={() => openPublicProfile(currentUserId)}
+                  className="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                >
+                  <ExternalLink className="w-3.5 h-3.5 text-teal-200" />
+                  <span>Preview</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ===================================================================== */}
       {/* TAB 0: ALL-MODULES EXECUTIVE OVERVIEW (Admin-Style Command Center)    */}
