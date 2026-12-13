@@ -90,9 +90,13 @@ const MainContent: React.FC = () => {
 
   useEffect(() => {
     updatePageSeo(currentView, selectedCountry, countries, currentPersona);
-    trackPageView(currentView, selectedCountry);
     requestAnimationFrame(() => syncAllRangeInputs());
   }, [currentView, selectedCountry, countries, currentPersona]);
+
+  useEffect(() => {
+    updatePageSeo(currentView, selectedCountry, countries, currentPersona);
+    trackPageView(currentView, selectedCountry);
+  }, [currentView, selectedCountry?.id]);
 
   const handleSpaViewClick = (e: React.MouseEvent<HTMLAnchorElement>, view: typeof currentView) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {

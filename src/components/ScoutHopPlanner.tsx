@@ -39,6 +39,7 @@ import { ScoutRouteMap, CandidateMapCountry } from './ScoutRouteMap';
 import { CountryFlag } from './CountryFlag';
 import { CountryThumbnail } from './CountryThumbnail';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase';
+import { trackSignupConversion } from '../utils/analytics';
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -2125,6 +2126,7 @@ export const ScoutHopPlanner: React.FC = () => {
           relocationStatus: 'Scouting In-Person',
         });
 
+        let loggedInExistingAccount = false;
         if (!signupRes.success && signupRes.error) {
           const loginFallback = login(cleanEmail, authPassword);
           if (!loginFallback.success) {
@@ -2132,25 +2134,20 @@ export const ScoutHopPlanner: React.FC = () => {
             setIsSubmittingAuth(false);
             return;
           }
+          loggedInExistingAccount = true;
         }
 
         let fbUid = auth.currentUser?.uid;
-        if (!signupRes.success) {
+        if (!signupRes.success && !loggedInExistingAccount) {
           try {
             const cred = await createUserWithEmailAndPassword(auth, cleanEmail, authPassword);
             fbUid = cred.user.uid;
             if (getAdditionalUserInfo(cred)?.isNewUser) {
-              if (typeof window.gtag === 'function') {
-                window.gtag('event', 'sign_up', {
-                  method: 'Email',
-                });
-                window.gtag('event', 'conversion', {
-                  send_to: 'AW-18574633773/IK3tCK-S9rgdEK3WiZlF',
-                });
-              }
-              try {
-                window.history.pushState({}, '', '/?signup=success');
-              } catch {}
+              trackSignupConversion({
+                method: 'Email',
+                userId: fbUid,
+                source: 'scout_hop_planner',
+              });
             }
           } catch {
             try {

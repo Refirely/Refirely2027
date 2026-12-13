@@ -14,11 +14,15 @@ export const GA_MEASUREMENT_ID: string =
   (firebaseConfig.measurementId as string | undefined)?.trim() ||
   'G-BF5ZNE0F65';
 
+export const GOOGLE_ADS_ID = 'AW-18574633773';
+export const GOOGLE_ADS_SIGNUP_CONVERSION_SEND_TO = 'AW-18574633773/IK3tCK-S9rgdEK3WiZlF';
+
 let isGaInitialized = false;
-let isInitialPageLoad = true;
+let lastTrackedPagePath: string | null = null;
+const trackedSignupTransactions = new Set<string>();
 
 /**
- * Ensures Google Analytics 4 (gtag.js) is available on window.
+ * Ensures Google Analytics 4 & Google Ads (gtag.js) are available on window.
  */
 export function initGoogleAnalytics(): void {
   if (typeof window === 'undefined' || isGaInitialized) return;
@@ -30,11 +34,12 @@ export function initGoogleAnalytics(): void {
 
   // Ensure dataLayer and gtag function exist
   window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
-    function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function gtag() {
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
     };
+  }
 
   // Inject the async gtag.js script if not already present in index.html
   const existingScript = document.querySelector(
@@ -48,12 +53,13 @@ export function initGoogleAnalytics(): void {
     )}`;
     document.head.appendChild(script);
     window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID);
+    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+    window.gtag('config', GOOGLE_ADS_ID);
   }
 }
 
 /**
- * Tracks virtual SPA pageviews across all views and Country Dossiers.
+ * Tracks virtual SPA pageviews across all views and Country Dossiers (deduplicated per route).
  */
 export function trackPageView(
   view: ViewState,
@@ -63,15 +69,6 @@ export function trackPageView(
   initGoogleAnalytics();
 
   if (!window.gtag || !GA_MEASUREMENT_ID) return;
-
-  // The inline script in index.html already sends the initial landing page_view,
-  // so skip duplicate firing on the very first hydration unless viewing a country dossier.
-  if (isInitialPageLoad) {
-    isInitialPageLoad = false;
-    if (view === 'landing' && !selectedCountry) {
-      return;
-    }
-  }
 
   const pagePath =
     view === 'country-detail' && selectedCountry
@@ -83,6 +80,12 @@ export function trackPageView(
       : view === 'community'
       ? '/expats'
       : `/${encodeURIComponent(view)}`;
+
+  // Avoid duplicate page_view hits when state updates (e.g. persona toggle or data hydration) keep the same route
+  if (lastTrackedPagePath === pagePath) {
+    return;
+  }
+  lastTrackedPagePath = pagePath;
 
   const pageTitle = document.title;
 
@@ -105,6 +108,71 @@ export function trackPageView(
     country_id: selectedCountry?.id || undefined,
     country_name: selectedCountry?.name || undefined,
   });
+}
+
+/**
+ * Fires deduplicated GA4 `sign_up`, Google Ads `conversion` (with unique transaction_id),
+ * and GTM `dataLayer` signup events, plus pushes `?signup=success` for URL-based GTM triggers.
+ */
+export function trackSignupConversion(params: {
+  method: 'Google' | 'Email';
+  userId?: string;
+  source?: string;
+  pushSignupSuccessUrl?: boolean;
+}): void {
+  if (typeof window === 'undefined') return;
+  initGoogleAnalytics();
+
+  const rawId = (params.userId || `${params.method}-${Date.now()}`).trim();
+  const transactionId = `signup_${rawId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}`;
+  const storageKey = `refirely_ads_signup_conv_${transactionId}`;
+
+  if (trackedSignupTransactions.has(transactionId)) return;
+  try {
+    if (window.sessionStorage.getItem(storageKey) === '1') {
+      trackedSignupTransactions.add(transactionId);
+      return;
+    }
+    window.sessionStorage.setItem(storageKey, '1');
+  } catch {
+    // Ignore restricted storage contexts
+  }
+  trackedSignupTransactions.add(transactionId);
+
+  const source = params.source || 'web';
+
+  if (typeof window.gtag === 'function') {
+    window.gtag('event', 'sign_up', {
+      method: params.method,
+      signup_source: source,
+      transaction_id: transactionId,
+    });
+    window.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_SIGNUP_CONVERSION_SEND_TO,
+      transaction_id: transactionId,
+    });
+  }
+
+  // Push structured event for Google Tag Manager (GTM-N9HJNPS6) triggers
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: 'sign_up',
+    signup_method: params.method,
+    signup_source: source,
+    transaction_id: transactionId,
+  });
+
+  if (params.pushSignupSuccessUrl !== false) {
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.get('signup') !== 'success') {
+        url.searchParams.set('signup', 'success');
+        window.history.pushState(window.history.state, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch {
+      // Ignore if history push is restricted in iframe
+    }
+  }
 }
 
 /**

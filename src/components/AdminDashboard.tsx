@@ -615,6 +615,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       relocationStatus: newUserForm.relocationStatus,
       occupationOrBackground: newUserForm.occupationOrBackground,
       bio: newUserForm.bio,
+      skipAnalytics: true,
     });
 
     if (!res.success) {

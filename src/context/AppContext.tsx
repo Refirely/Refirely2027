@@ -19,7 +19,7 @@ import { playNotificationChime } from '../utils/audioNotification';
 import { parseUrlToRoute, getViewUrl, updatePublicProfileSeo } from '../utils/seo';
 import { checkIsAndroidApp } from '../utils/platform';
 import { matchesContinentFilter } from '../utils/continents';
-import { trackAnalyticsEvent } from '../utils/analytics';
+import { trackAnalyticsEvent, trackSignupConversion } from '../utils/analytics';
 import {
   DEFAULT_PUBLIC_MEMBER_BIO,
   containsEmailAddress,
@@ -115,6 +115,7 @@ interface AppContextType {
     interests?: string[];
     languagesKnown?: KnownLanguage[];
     travelHistory?: VisitedCountry[];
+    skipAnalytics?: boolean;
   }) => { success: boolean; error?: string; createdUserId?: string };
   logout: () => void;
   switchAccount: (userId: string) => void;
@@ -444,9 +445,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}app=android`
         : baseTargetUrl;
     const currentFull = window.location.pathname + window.location.search;
-    // Preserve '?signup=success' query parameter for Google Ads & GTM conversion tracking across any view
+    // Preserve '?signup=success' while staying on the same path, but allow normal URL updates when navigating elsewhere
     if (window.location.search.includes('signup=success')) {
-      return;
+      const targetPathOnly = targetUrl.split('?')[0];
+      if (window.location.pathname === targetPathOnly) {
+        return;
+      }
     }
     // Preserve deep-linked Digital Passport shared preview parameters (?p=..., ?sharedPassport=... or ?passportShare=...)
     if (currentView === 'digital-passport') {
@@ -3799,6 +3803,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     interests?: string[];
     languagesKnown?: KnownLanguage[];
     travelHistory?: VisitedCountry[];
+    skipAnalytics?: boolean;
   }) => {
     const cleanEmail = data.email.trim().toLowerCase();
     const desiredIdRaw = data.customUserId?.trim()
@@ -3916,48 +3921,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       console.warn('Initial cloud sync notice for new account:', err);
     });
 
-    let didFireEmailSignUpEvent = false;
-    const fireEmailSignUpAndAdsConversion = () => {
-      if (didFireEmailSignUpEvent) return;
-      didFireEmailSignUpEvent = true;
-      try {
-        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-          window.gtag('event', 'sign_up', {
-            method: 'Email',
-          });
-          window.gtag('event', 'conversion', {
-            send_to: 'AW-18574633773/IK3tCK-S9rgdEK3WiZlF',
-          });
-        }
-        const currentPath =
-          currentViewRef.current === 'visa-check' ||
-          currentViewRef.current === 'explore' ||
-          currentViewRef.current === 'compare' ||
-          currentViewRef.current === 'fire-calculator'
-            ? window.location.pathname
-            : '/';
-        window.history.pushState({}, '', `${currentPath}?signup=success`);
-      } catch {}
+    const fireEmailSignUpAndAdsConversion = (userIdOverride?: string) => {
+      if (data.skipAnalytics) return;
+      trackSignupConversion({
+        method: 'Email',
+        userId: userIdOverride || newId,
+        source: currentViewRef.current || 'email_form',
+      });
     };
 
     if (auth.currentUser) {
-      fireEmailSignUpAndAdsConversion();
+      fireEmailSignUpAndAdsConversion(newId);
       syncProfileToFirestore(newProfile, INITIAL_CHECKLIST, newId);
     } else if (data.password && data.password.length >= 6) {
+      // Fire conversion immediately for this newly created account (deduplicated by newId)
+      fireEmailSignUpAndAdsConversion(newId);
       // Attempt Firebase Email/Password creation if enabled in Firebase Console
       createUserWithEmailAndPassword(auth, cleanEmail, data.password)
-        .then(async userCredential => {
-          if (getAdditionalUserInfo(userCredential)?.isNewUser) {
-            fireEmailSignUpAndAdsConversion();
-          }
+        .then(async () => {
           await syncProfileToFirestore(newProfile, INITIAL_CHECKLIST, newId);
         })
         .catch(() => {
           // Email/password provider not enabled in Firebase Console; new account is stored in Firestore /savedAccounts
-          fireEmailSignUpAndAdsConversion();
         });
     } else {
-      fireEmailSignUpAndAdsConversion();
+      fireEmailSignUpAndAdsConversion(newId);
     }
 
     return { success: true, createdUserId: newId };
@@ -4060,13 +4048,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const result = await signInWithPopup(auth, googleProvider);
       const user = result.user;
       const additionalUserInfo = getAdditionalUserInfo(result);
-      if (additionalUserInfo?.isNewUser) {
-        if (typeof window.gtag === 'function') {
-          window.gtag('event', 'sign_up', {
-            method: 'Google',
-          });
-        }
-      }
 
       // Detect user country via GeoIP for new Google/Gmail signup
       const detectedCountry = await detectUserCountryAsync();
@@ -4144,22 +4125,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentViewRef.current = 'dashboard';
       }
 
-      if (additionalUserInfo?.isNewUser) {
-        try {
-          const currentPath =
-            currentViewRef.current === 'visa-check' ||
-            currentViewRef.current === 'explore' ||
-            currentViewRef.current === 'compare' ||
-            currentViewRef.current === 'fire-calculator'
-              ? window.location.pathname
-              : '/';
-          window.history.pushState({}, '', `${currentPath}?signup=success`);
-          if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
-            window.gtag('event', 'conversion', {
-              send_to: 'AW-18574633773/IK3tCK-S9rgdEK3WiZlF',
-            });
-          }
-        } catch {}
+      if (isBrandNewGoogleSignup) {
+        trackSignupConversion({
+          method: 'Google',
+          userId: user.uid,
+          source: currentViewRef.current || 'google_oauth',
+        });
       }
 
       try {
