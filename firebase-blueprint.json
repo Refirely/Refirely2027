@@ -103,6 +103,24 @@
           "type": "object",
           "description": "Synced 4-step Freedom Map Quiz preferences (nest egg, monthly budget, household, escape plan, up to 2 priorities, and reveal status)"
         },
+        "memberRole": {
+          "type": "string",
+          "description": "Member directory role (explorer, expat_mentor, service_agency)",
+          "maxLength": 40
+        },
+        "corridor": {
+          "type": "string",
+          "description": "Primary relocation corridor (e.g. india-thailand)",
+          "maxLength": 64
+        },
+        "isVerifiedMentor": {
+          "type": "boolean",
+          "description": "True when verified by admin as an approved expat mentor"
+        },
+        "thailandInsiderProfile": {
+          "type": "object",
+          "description": "Strictly non-sensitive public Thailand Insider details displayed on the member profile page (hub, origin city, tenure, visa type, expertise, languages, public bio, optional public social URL, verification status)"
+        },
         "updatedAt": {
           "type": "string",
           "description": "ISO timestamp of last profile update"
@@ -634,6 +652,158 @@
         }
       },
       "required": ["id", "countryId", "countryName", "isRegisteredUser", "userName", "exportFormat", "downloadedAt"]
+    },
+    "UserBadgeRecord": {
+      "title": "UserBadgeRecord",
+      "description": "Awarded badge document stored under users/{userId}/badges/{badgeId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 500 },
+        "corridor": { "type": "string", "maxLength": 64 },
+        "awardedBy": { "type": "string", "maxLength": 150 },
+        "awardedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "title", "description", "awardedAt"]
+    },
+    "MentorApplication": {
+      "title": "MentorApplication",
+      "description": "Private self-serve Founding Thailand Insider application containing PII restricted to admin review",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "applicantUserId": { "type": "string", "maxLength": 128 },
+        "corridor": { "type": "string", "enum": ["india-thailand"] },
+        "fullLegalName": { "type": "string", "maxLength": 120 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 150 },
+        "privateWhatsApp": { "type": "string", "maxLength": 40 },
+        "headshotUrl": { "type": "string", "maxLength": 400000 },
+        "thailandCity": { "type": "string", "maxLength": 80 },
+        "thailandNeighborhood": { "type": "string", "maxLength": 100 },
+        "originCityIndia": { "type": "string", "maxLength": 80 },
+        "relocatedMonth": { "type": "number" },
+        "relocatedYear": { "type": "number" },
+        "monthsInThailand": { "type": "number" },
+        "visaType": { "type": "string", "maxLength": 100 },
+        "linkedinUrl": { "type": "string", "maxLength": 500 },
+        "socialUrl": { "type": "string", "maxLength": 500 },
+        "introVideoUrl": { "type": "string", "maxLength": 500 },
+        "residencyProofUrl": { "type": "string", "maxLength": 400000 },
+        "expertiseTopics": { "type": "array" },
+        "languagesSpoken": { "type": "array" },
+        "payoutPreference": { "type": "string", "maxLength": 150 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "id",
+        "corridor",
+        "fullLegalName",
+        "displayName",
+        "email",
+        "privateWhatsApp",
+        "headshotUrl",
+        "thailandCity",
+        "thailandNeighborhood",
+        "originCityIndia",
+        "relocatedMonth",
+        "relocatedYear",
+        "monthsInThailand",
+        "visaType",
+        "linkedinUrl",
+        "introVideoUrl",
+        "residencyProofUrl",
+        "expertiseTopics",
+        "languagesSpoken",
+        "payoutPreference",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ThailandMentorPublic": {
+      "title": "ThailandMentorPublic",
+      "description": "Public-safe directory profile for approved Founding Thailand Insiders (zero private contact or payout fields)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "applicationId": { "type": "string", "maxLength": 128 },
+        "displayName": { "type": "string", "maxLength": 100 },
+        "headshotUrl": { "type": "string", "maxLength": 400000 },
+        "thailandCity": { "type": "string", "maxLength": 80 },
+        "thailandNeighborhood": { "type": "string", "maxLength": 100 },
+        "originCityIndia": { "type": "string", "maxLength": 80 },
+        "relocatedMonth": { "type": "number" },
+        "relocatedYear": { "type": "number" },
+        "monthsInThailand": { "type": "number" },
+        "visaType": { "type": "string", "maxLength": 100 },
+        "expertiseTopics": { "type": "array" },
+        "languagesSpoken": { "type": "array" },
+        "corridor": { "type": "string", "enum": ["india-thailand"] },
+        "isVerifiedMentor": { "type": "boolean" },
+        "linkedinVerified": { "type": "boolean" },
+        "residencyVerified": { "type": "boolean" },
+        "badges": { "type": "array" },
+        "shortBio": { "type": "string", "maxLength": 1000 },
+        "callPriceINR": { "type": "number" },
+        "callDurationMinutes": { "type": "number" },
+        "publishedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "id",
+        "displayName",
+        "headshotUrl",
+        "thailandCity",
+        "thailandNeighborhood",
+        "originCityIndia",
+        "monthsInThailand",
+        "visaType",
+        "expertiseTopics",
+        "languagesSpoken",
+        "corridor",
+        "isVerifiedMentor",
+        "badges"
+      ]
+    },
+    "MentorBooking": {
+      "title": "MentorBooking",
+      "description": "Private 30-minute Reality Check call booking request protecting both mentor and requester contact info",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "mentorId": { "type": "string", "maxLength": 128 },
+        "mentorDisplayName": { "type": "string", "maxLength": 100 },
+        "mentorCity": { "type": "string", "maxLength": 80 },
+        "requesterUserId": { "type": "string", "maxLength": 128 },
+        "requesterName": { "type": "string", "maxLength": 100 },
+        "requesterEmail": { "type": "string", "maxLength": 150 },
+        "requesterWhatsApp": { "type": "string", "maxLength": 40 },
+        "targetMoveTimeline": { "type": "string", "maxLength": 100 },
+        "topQuestions": { "type": "array" },
+        "corridor": { "type": "string", "enum": ["india-thailand"] },
+        "priceINR": { "type": "number" },
+        "status": { "type": "string", "enum": ["new", "scheduled", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": [
+        "id",
+        "mentorId",
+        "mentorDisplayName",
+        "requesterName",
+        "requesterEmail",
+        "requesterWhatsApp",
+        "targetMoveTimeline",
+        "topQuestions",
+        "corridor",
+        "priceINR",
+        "status",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -688,6 +858,22 @@
     "/users/{userId}/trips/{tripId}": {
       "schema": "ScoutTrip",
       "description": "Subcollection storing user scouting trip itineraries, Schengen visa allowances, relocation tasks, and packing checklists"
+    },
+    "/users/{userId}/badges/{badgeId}": {
+      "schema": "UserBadgeRecord",
+      "description": "Subcollection storing admin-awarded profile medallions such as founding_thailand_insider"
+    },
+    "/mentorApplications/{applicationId}": {
+      "schema": "MentorApplication",
+      "description": "Private Founding Thailand Insider applications writable on create and readable/reviewable strictly by administrators"
+    },
+    "/thailandMentors/{mentorId}": {
+      "schema": "ThailandMentorPublic",
+      "description": "Publicly readable directory of verified Founding Thailand Insiders written strictly by administrators upon approval"
+    },
+    "/mentorBookings/{bookingId}": {
+      "schema": "MentorBooking",
+      "description": "Private 30-min Reality Check call booking inquiries writable on create and readable strictly by administrators"
     }
   }
 }

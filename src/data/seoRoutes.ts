@@ -3,7 +3,7 @@ import type { HeldVisaId } from '../types/visaCheck';
 export const PUBLIC_SITE_ORIGIN = 'https://refirely.com';
 
 export interface StaticPageSeoConfig {
-  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages';
+  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor';
   path: string;
   title: string;
   description: string;
@@ -192,6 +192,22 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageAlt: 'ReFirely Interactive Digital Passport Booklet & Immigration Stamp Generator',
     schemaType: 'WebApplication',
     schemaName: 'ReFirely Interactive Digital Passport & Immigration Stamp Generator',
+  },
+  'become-a-mentor': {
+    view: 'become-a-mentor',
+    path: '/become-a-mentor',
+    title: 'Become a Founding Thailand Insider (Expat Mentor) | ReFirely',
+    description:
+      'Living in Bangkok, Phuket, or Chiang Mai? Apply in 2 minutes to become a Founding Thailand Insider, earn the permanent medallion badge & ₹1,500 per 30-min call.',
+    keywords:
+      'Thailand expat mentor, Founding Thailand Insider, India to Thailand relocation mentor, Bangkok expat advisor, Phuket Indian expats, Chiang Mai FIRE mentor, Thailand DTV visa mentor, ReFirely become a mentor',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1280',
+    ogImageHeight: '960',
+    ogImageAlt: 'Become a Founding Thailand Insider on ReFirely',
+    schemaType: 'WebPage',
+    schemaName: 'Become a Founding Thailand Insider – ReFirely Expat Mentor Application',
   },
 };
 

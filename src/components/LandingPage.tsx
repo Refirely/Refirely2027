@@ -21,6 +21,7 @@ import {
   PortalBlueprintInfographic,
 } from './LandingInfographics';
 import { FreedomMapHeroQuiz } from './FreedomMapHeroQuiz';
+import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 
 export type NomadMatchPriority =
   | 'high_speed_internet'
@@ -335,6 +336,11 @@ export const LandingPage: React.FC = () => {
           </div>
         </section>
       )}
+
+      {/* Founding Thailand Insider Corridor Banner (Home Page Theme) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <ThailandInsiderBanner theme="landing" compact />
+      </div>
 
       {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
       <RelocationEcosystemShowcase

@@ -242,6 +242,39 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
       },
     ],
   },
+  {
+    id: 'founding_thailand_insider',
+    name: 'Founding Thailand Insider',
+    category: 'community',
+    categoryLabel: 'Verified Corridor Mentor',
+    shortDescription: 'Verified Indian expat mentor living in Thailand helping fellow explorers relocate and FIRE.',
+    fullDescription:
+      'Awarded exclusively to verified Indian expat mentors who have lived in Thailand for 6+ months and passed Refirely’s LinkedIn and local residency verification to guide fellow explorers on the India → Thailand corridor.',
+    howToEarn: [
+      'Have 6+ months of firsthand residency in Bangkok, Phuket, Chiang Mai, or another Thai hub.',
+      'Submit the 2-minute Founding Thailand Insider application with LinkedIn profile, intro video, and residency proof.',
+      'Receive 1-click verification approval from the Refirely Admin team.',
+    ],
+    isTiered: false,
+    singleTier: {
+      id: 'founding_thailand_insider',
+      name: 'Founding Thailand Insider',
+      level: 3,
+      threshold: 1,
+      unitLabel: 'verified mentor',
+      tagline: 'India → Thailand Verified Mentor',
+      description: 'Verified Indian expat mentor living in Thailand helping fellow explorers relocate and FIRE.',
+      accentGradient: 'from-amber-400 via-yellow-400 to-emerald-500',
+      badgeRingGradient: 'from-amber-300 via-yellow-400 to-emerald-500',
+      borderClass: 'border-amber-400/90',
+      bgClass: 'bg-emerald-950/30',
+      textClass: 'text-amber-200',
+      glowClass: 'shadow-emerald-500/40',
+      pillBgClass:
+        'bg-gradient-to-r from-emerald-950 via-emerald-900 to-amber-900 text-amber-200 border-amber-400/80 shadow-xs',
+      iconName: 'Award',
+    },
+  },
   // ==========================================
   // New FIRE Calculator & Geoarbitrage Badges
   // ==========================================
@@ -928,7 +961,47 @@ export function getUserEarnedBadges(
     }
   }
 
-  // 4. FIRE & Geoarbitrage Badges
+  // 4. Founding Thailand Insider Badge (Verified Expat Mentor)
+  const hasFoundingThailandInsider = Boolean(
+    profile.isVerifiedMentor ||
+      profile.awardedBadgeIds?.includes('founding_thailand_insider') ||
+      profile.badges?.some(b =>
+        typeof b === 'string'
+          ? b === 'founding_thailand_insider'
+          : b.id === 'founding_thailand_insider' || b.badgeId === 'founding_thailand_insider'
+      )
+  );
+  if (hasFoundingThailandInsider) {
+    const insiderDef = BADGE_DEFINITIONS.find(b => b.id === 'founding_thailand_insider');
+    const tier = insiderDef?.singleTier;
+    if (insiderDef && tier) {
+      earned.unshift({
+        id: tier.id,
+        badgeId: insiderDef.id,
+        badgeName: insiderDef.name,
+        category: insiderDef.category,
+        tierId: tier.id,
+        tierName: tier.name,
+        tierLevel: tier.level,
+        tagline: tier.tagline,
+        description: tier.description,
+        iconName: tier.iconName,
+        accentGradient: tier.accentGradient,
+        borderClass: tier.borderClass,
+        bgClass: tier.bgClass,
+        textClass: tier.textClass,
+        glowClass: tier.glowClass,
+        pillBgClass: tier.pillBgClass,
+        currentValue: 1,
+        targetValue: 1,
+        metadata: {
+          details: 'Verified India → Thailand Expat Mentor',
+        },
+      });
+    }
+  }
+
+  // 5. FIRE & Geoarbitrage Badges
   const fireEarned = evaluateFireBadges(profile, countries);
   earned.push(...fireEarned);
 
@@ -1068,6 +1141,36 @@ export function getAllBadgesProgress(
           isAchieved: val >= t.threshold,
           isCurrent: highestAchieved?.id === t.id,
         })),
+      };
+    }
+
+    // Handle Founding Thailand Insider single-tier mentor badge
+    if (badge.id === 'founding_thailand_insider' && badge.singleTier) {
+      const tier = badge.singleTier;
+      const isUnlocked = Boolean(
+        profile?.isVerifiedMentor ||
+          profile?.awardedBadgeIds?.includes('founding_thailand_insider') ||
+          profile?.badges?.some(b =>
+            typeof b === 'string'
+              ? b === 'founding_thailand_insider'
+              : b.id === 'founding_thailand_insider' || b.badgeId === 'founding_thailand_insider'
+          )
+      );
+      return {
+        badge,
+        isUnlocked,
+        highestEarnedTier: isUnlocked ? tier : undefined,
+        currentValue: isUnlocked ? 1 : 0,
+        targetValue: 1,
+        progressPercent: isUnlocked ? 100 : 0,
+        remainingToNextTier: isUnlocked ? 0 : 1,
+        allTiersWithStatus: [
+          {
+            tier,
+            isAchieved: isUnlocked,
+            isCurrent: isUnlocked,
+          },
+        ],
       };
     }
 

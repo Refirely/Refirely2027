@@ -132,6 +132,69 @@ service cloud.firestore {
         (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
     }
 
+    function isValidMentorApplication(appId, data) {
+      return data.id == appId &&
+        data.applicantUserId is string && data.applicantUserId.size() > 0 && data.applicantUserId.size() <= 128 &&
+        data.corridor == 'india-thailand' &&
+        data.status == 'pending' &&
+        data.fullLegalName is string && data.fullLegalName.size() >= 2 && data.fullLegalName.size() <= 120 &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100 &&
+        data.email is string && data.email.size() >= 5 && data.email.size() <= 150 &&
+        data.privateWhatsApp is string && data.privateWhatsApp.size() >= 7 && data.privateWhatsApp.size() <= 40 &&
+        data.headshotUrl is string && data.headshotUrl.size() > 0 && data.headshotUrl.size() <= 400000 &&
+        data.thailandCity is string && data.thailandCity.size() > 0 && data.thailandCity.size() <= 80 &&
+        data.thailandNeighborhood is string && data.thailandNeighborhood.size() > 0 && data.thailandNeighborhood.size() <= 100 &&
+        data.originCityIndia is string && data.originCityIndia.size() > 0 && data.originCityIndia.size() <= 80 &&
+        data.relocatedMonth is number && data.relocatedMonth >= 1 && data.relocatedMonth <= 12 &&
+        data.relocatedYear is number && data.relocatedYear >= 1980 && data.relocatedYear <= 2030 &&
+        data.monthsInThailand is number && data.monthsInThailand >= 6 && data.monthsInThailand <= 600 &&
+        data.visaType is string && data.visaType.size() > 0 && data.visaType.size() <= 100 &&
+        data.linkedinUrl is string && data.linkedinUrl.size() >= 10 && data.linkedinUrl.size() <= 500 &&
+        (!('socialUrl' in data) || (data.socialUrl is string && data.socialUrl.size() <= 500)) &&
+        data.introVideoUrl is string && data.introVideoUrl.size() >= 10 && data.introVideoUrl.size() <= 500 &&
+        data.residencyProofUrl is string && data.residencyProofUrl.size() > 0 && data.residencyProofUrl.size() <= 400000 &&
+        data.expertiseTopics is list && data.expertiseTopics.size() >= 1 && data.expertiseTopics.size() <= 10 &&
+        data.languagesSpoken is list && data.languagesSpoken.size() >= 1 && data.languagesSpoken.size() <= 12 &&
+        data.payoutPreference is string && data.payoutPreference.size() >= 3 && data.payoutPreference.size() <= 150 &&
+        data.createdAt is string && data.createdAt.size() <= 40;
+    }
+
+    function isValidPublicThailandMentor(mentorId, data) {
+      return data.id == mentorId &&
+        data.corridor == 'india-thailand' &&
+        data.isVerifiedMentor == true &&
+        data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100 &&
+        data.headshotUrl is string && data.headshotUrl.size() > 0 && data.headshotUrl.size() <= 400000 &&
+        data.thailandCity is string && data.thailandCity.size() > 0 && data.thailandCity.size() <= 80 &&
+        data.thailandNeighborhood is string && data.thailandNeighborhood.size() > 0 && data.thailandNeighborhood.size() <= 100 &&
+        data.originCityIndia is string && data.originCityIndia.size() > 0 && data.originCityIndia.size() <= 80 &&
+        data.monthsInThailand is number && data.monthsInThailand >= 6 &&
+        data.visaType is string && data.visaType.size() > 0 && data.visaType.size() <= 100 &&
+        data.expertiseTopics is list && data.expertiseTopics.size() >= 1 && data.expertiseTopics.size() <= 10 &&
+        data.languagesSpoken is list && data.languagesSpoken.size() >= 1 && data.languagesSpoken.size() <= 12 &&
+        data.badges is list && data.badges.size() <= 10 &&
+        !('privateWhatsApp' in data) &&
+        !('email' in data) &&
+        !('payoutPreference' in data) &&
+        !('residencyProofUrl' in data) &&
+        !('fullLegalName' in data);
+    }
+
+    function isValidMentorBooking(bookingId, data) {
+      return data.id == bookingId &&
+        data.corridor == 'india-thailand' &&
+        data.status == 'new' &&
+        data.mentorId is string && data.mentorId.size() > 0 && data.mentorId.size() <= 128 &&
+        data.mentorDisplayName is string && data.mentorDisplayName.size() > 0 && data.mentorDisplayName.size() <= 100 &&
+        data.requesterName is string && data.requesterName.size() >= 2 && data.requesterName.size() <= 100 &&
+        data.requesterEmail is string && data.requesterEmail.size() >= 5 && data.requesterEmail.size() <= 150 &&
+        data.requesterWhatsApp is string && data.requesterWhatsApp.size() >= 7 && data.requesterWhatsApp.size() <= 40 &&
+        data.targetMoveTimeline is string && data.targetMoveTimeline.size() > 0 && data.targetMoveTimeline.size() <= 100 &&
+        data.topQuestions is list && data.topQuestions.size() >= 1 && data.topQuestions.size() <= 5 &&
+        data.priceINR is number && data.priceINR > 0 && data.priceINR <= 100000 &&
+        data.createdAt is string && data.createdAt.size() <= 40;
+    }
+
     // 1. Root /users/{userId} collection: stores primary auth session AND all User IDs (usr-ganesh, usr-elena, usr-marcus, etc.)
     match /users/{userId} {
       allow get: if isValidId(userId);
@@ -212,6 +275,20 @@ service cloud.firestore {
         allow delete: if (isOwner(userId) || isBootstrappedAdmin()) &&
           isValidId(userId) &&
           isValidId(tripId);
+      }
+
+      // Subcollection: Admin-awarded User Badges (e.g. founding_thailand_insider)
+      match /badges/{badgeId} {
+        allow get: if isValidId(userId) && isValidId(badgeId);
+        allow list: if isValidId(userId);
+        allow create, update: if isBootstrappedAdmin() &&
+          isValidId(userId) &&
+          isValidId(badgeId) &&
+          incoming().id == badgeId &&
+          incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 120 &&
+          incoming().description is string && incoming().description.size() > 0 && incoming().description.size() <= 500 &&
+          incoming().awardedAt is string && incoming().awardedAt.size() <= 40;
+        allow delete: if isBootstrappedAdmin() && isValidId(userId) && isValidId(badgeId);
       }
     }
 
@@ -326,6 +403,38 @@ service cloud.firestore {
         incoming().exportFormat is string && incoming().exportFormat.size() > 0 && incoming().exportFormat.size() <= 150 &&
         incoming().downloadedAt is string && incoming().downloadedAt.size() > 0 && incoming().downloadedAt.size() <= 40;
       allow delete: if isBootstrappedAdmin() || isValidId(downloadId);
+    }
+
+    // 10. Top-level /mentorApplications/{applicationId} (Strictly private PII: public create, admin-only review & list)
+    match /mentorApplications/{applicationId} {
+      allow get: if isBootstrappedAdmin() || (isSignedIn() && resource != null && resource.data.applicantUserId == request.auth.uid);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(applicationId) && isValidMentorApplication(applicationId, incoming());
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(applicationId) &&
+        incoming().status in ['pending', 'approved', 'rejected'];
+      allow delete: if isBootstrappedAdmin() && isValidId(applicationId);
+    }
+
+    // 11. Top-level /thailandMentors/{mentorId} (Publicly readable Founding Thailand Insiders, admin-only publish)
+    match /thailandMentors/{mentorId} {
+      allow get: if isValidId(mentorId);
+      allow list: if true;
+      allow create, update: if isBootstrappedAdmin() &&
+        isValidId(mentorId) &&
+        isValidPublicThailandMentor(mentorId, incoming());
+      allow delete: if isBootstrappedAdmin() && isValidId(mentorId);
+    }
+
+    // 12. Top-level /mentorBookings/{bookingId} (Private 30-min call booking requests: public create, admin-only review & list)
+    match /mentorBookings/{bookingId} {
+      allow get: if isBootstrappedAdmin() || (isSignedIn() && resource != null && resource.data.requesterUserId == request.auth.uid);
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(bookingId) && isValidMentorBooking(bookingId, incoming());
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(bookingId) &&
+        incoming().status in ['new', 'scheduled', 'completed', 'cancelled'];
+      allow delete: if isBootstrappedAdmin() && isValidId(bookingId);
     }
   }
 }

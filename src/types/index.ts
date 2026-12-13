@@ -25,6 +25,7 @@ export type ViewState =
   | 'meetups'
   | 'messages'
   | 'dashboard'
+  | 'become-a-mentor'
   | 'admin';
 
 export type ClimateCategory = 'Mediterranean' | 'Tropical' | 'Subtropical' | 'Temperate' | 'Highlands / Mild';
@@ -353,6 +354,11 @@ export interface UserProfile {
   occupationOrBackground?: string;
   relocationStatus?: 'Exploring Options' | 'Scouting In-Person' | 'Visa In-Progress' | 'Relocated & Settled' | 'Early Retired (FIRE)';
   communityRole?: CommunityMemberRole;
+  memberRole?: 'expat_mentor' | 'explorer' | 'service_agency';
+  corridor?: string;
+  isVerifiedMentor?: boolean;
+  awardedBadgeIds?: string[];
+  thailandInsiderProfile?: PublicThailandInsiderProfile;
   socialToggles?: UserSocialToggles;
   languagesKnown?: KnownLanguage[];
   interests?: string[];
@@ -362,7 +368,7 @@ export interface UserProfile {
   freedomMapQuiz?: UserFreedomMapPreferences;
   role: 'member' | 'admin';
   signupNumber?: number;
-  badges?: EarnedBadge[];
+  badges?: (EarnedBadge | string)[];
 }
 
 export type PassportTypeClassification =
@@ -848,5 +854,125 @@ export interface ScoutTrip {
   updatedAt: string;
 }
 
+// ==========================================
+// Founding Thailand Insider (India -> Thailand Corridor)
+// ==========================================
 
+export type ThailandVisaType =
+  | 'Destination Thailand Visa (DTV)'
+  | 'Thailand Privilege (Elite)'
+  | 'Long-Term Resident (LTR)'
+  | 'Non-Immigrant O / O-A Retirement'
+  | 'BOI / Work Permit'
+  | 'Other';
 
+export type MentorApplicationStatus = 'pending' | 'approved' | 'rejected';
+
+export interface MentorApplication {
+  id: string;
+  applicantUserId?: string;
+  corridor: 'india-thailand';
+  fullLegalName: string;
+  displayName: string;
+  email: string;
+  privateWhatsApp: string;
+  headshotUrl: string;
+  thailandCity: string;
+  thailandNeighborhood: string;
+  originCityIndia: string;
+  relocatedMonth: number; // 1 - 12
+  relocatedYear: number;
+  monthsInThailand: number;
+  visaType: ThailandVisaType | string;
+  linkedinUrl: string;
+  socialUrl?: string;
+  introVideoUrl: string;
+  residencyProofUrl: string;
+  expertiseTopics: string[];
+  languagesSpoken: string[];
+  payoutPreference: string;
+  bio?: string;
+  status: MentorApplicationStatus;
+  reviewedBy?: string;
+  reviewedAt?: string;
+  adminNotes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Strictly public-safe mentor card model for /country/thailand and /expats.
+ * NEVER includes privateWhatsApp, email, payoutPreference, residencyProofUrl, or fullLegalName.
+ */
+export interface PublicThailandMentor {
+  id: string;
+  userId?: string;
+  applicationId?: string;
+  displayName: string;
+  headshotUrl: string;
+  thailandCity: string;
+  thailandNeighborhood: string;
+  originCityIndia: string;
+  relocatedMonth: number;
+  relocatedYear: number;
+  monthsInThailand: number;
+  visaType: string;
+  expertiseTopics: string[];
+  languagesSpoken: string[];
+  corridor: 'india-thailand';
+  isVerifiedMentor: boolean;
+  linkedinVerified: boolean;
+  residencyVerified: boolean;
+  badges: string[];
+  shortBio?: string;
+  callPriceINR: number;
+  callDurationMinutes: number;
+  publishedAt: string;
+  updatedAt: string;
+}
+
+/**
+ * Strictly non-sensitive public Thailand Insider profile details synced onto UserProfile
+ * upon mentor application submission & admin approval.
+ * NEVER stores fullLegalName, email, privateWhatsApp, residencyProofUrl, or payoutPreference.
+ */
+export interface PublicThailandInsiderProfile {
+  applicationId?: string;
+  corridor: 'india-thailand';
+  displayName: string;
+  headshotUrl?: string;
+  thailandCity: string;
+  thailandNeighborhood: string;
+  originCityIndia: string;
+  relocatedMonth: number;
+  relocatedYear: number;
+  monthsInThailand: number;
+  visaType: string;
+  expertiseTopics: string[];
+  languagesSpoken: string[];
+  shortBio?: string;
+  socialUrl?: string;
+  verificationStatus: 'pending' | 'approved';
+  submittedAt: string;
+  verifiedAt?: string;
+}
+
+export type MentorBookingStatus = 'new' | 'scheduled' | 'completed' | 'cancelled';
+
+export interface MentorBooking {
+  id: string;
+  mentorId: string;
+  mentorDisplayName: string;
+  mentorCity: string;
+  requesterUserId?: string;
+  requesterName: string;
+  requesterEmail: string;
+  requesterWhatsApp: string;
+  targetMoveTimeline: string;
+  topQuestions: string[];
+  corridor: 'india-thailand';
+  priceINR: number;
+  status: MentorBookingStatus;
+  createdAt: string;
+  updatedAt: string;
+}

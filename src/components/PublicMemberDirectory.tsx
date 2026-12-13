@@ -12,6 +12,7 @@ import {
 import { getUserEarnedBadges } from '../data/badgeDefinitions';
 import { sanitizePublicBio, sanitizePublicHandle } from '../utils/privacySanitizer';
 import { BadgePill } from './BadgePill';
+import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import {
   Users,
   Search,
@@ -68,6 +69,7 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
   const [languageFilter, setLanguageFilter] = useState('All');
   const [countryFilter, setCountryFilter] = useState('All');
   const [activeSocialFilters, setActiveSocialFilters] = useState<Array<keyof UserSocialToggles>>([]);
+  const [showThailandInsiders, setShowThailandInsiders] = useState(false);
 
   // Role counts across the entire directory
   const roleCounts = useMemo(() => {
@@ -131,6 +133,7 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
 
   const hasActiveFilters =
     roleFilter !== 'all' ||
+    showThailandInsiders ||
     activeSocialFilters.length > 0 ||
     languageFilter !== 'All' ||
     countryFilter !== 'All' ||
@@ -213,6 +216,7 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
     setSearchQuery('');
     setLanguageFilter('All');
     setCountryFilter('All');
+    setShowThailandInsiders(false);
   };
 
   const ROLE_VISUALS: Record<
@@ -325,16 +329,19 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setRoleFilter(tab.id)}
+                  onClick={() => {
+                    setShowThailandInsiders(false);
+                    setRoleFilter(tab.id);
+                  }}
                   className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all inline-flex items-center gap-2 border cursor-pointer ${
-                    isSelected ? tab.activeClass : tab.inactiveClass
+                    !showThailandInsiders && isSelected ? tab.activeClass : tab.inactiveClass
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : tab.iconClass}`} />
+                  <Icon className={`w-3.5 h-3.5 shrink-0 ${!showThailandInsiders && isSelected ? 'text-white' : tab.iconClass}`} />
                   <span>{tab.label}</span>
                   <span
                     className={`font-mono text-[11px] px-1.5 py-0.5 rounded-md ${
-                      isSelected
+                      !showThailandInsiders && isSelected
                         ? 'bg-white/20 text-white'
                         : 'bg-white/90 text-slate-700 border border-slate-200/70'
                     }`}
@@ -344,6 +351,19 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
                 </button>
               );
             })}
+
+            {/* Corridor Filter Pill: 🇮🇳 → 🇹🇭 Thailand Insiders */}
+            <button
+              type="button"
+              onClick={() => setShowThailandInsiders(prev => !prev)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] inline-flex items-center gap-1.5 border cursor-pointer ${
+                showThailandInsiders
+                  ? 'bg-gradient-to-r from-emerald-800 via-teal-800 to-amber-700 text-amber-100 border-amber-400/80 shadow-md'
+                  : 'bg-gradient-to-r from-emerald-50 to-amber-50 text-emerald-950 border-emerald-300 hover:border-amber-400 hover:shadow-xs'
+              }`}
+            >
+              <span>🇮🇳 → 🇹🇭 Thailand Insiders</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -486,8 +506,27 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
         </div>
       </div>
 
-      {/* Member Cards Grid — Vibrant Role-Coloured 3-Column Editorial Layout */}
-      {filteredMembers.length === 0 ? (
+      {/* Dedicated 🇮🇳 → 🇹🇭 Thailand Insiders View when filter pill is active */}
+      {showThailandInsiders ? (
+        <div className="rounded-3xl border border-emerald-200/90 bg-gradient-to-b from-emerald-50/40 via-white to-white p-5 sm:p-7 shadow-sm space-y-4">
+          <div className="flex justify-end">
+            <button
+              type="button"
+              onClick={() => setShowThailandInsiders(false)}
+              className="text-xs font-bold text-slate-600 hover:text-slate-900 underline underline-offset-4 cursor-pointer"
+            >
+              ← Show all global expat members
+            </button>
+          </div>
+          <ThailandInsiderDirectory
+            title="🇮🇳 → 🇹🇭 Founding Thailand Insiders"
+            subtitle="LinkedIn & residency-verified Indian expat mentors living across Bangkok, Phuket, and Chiang Mai. Book a 30-minute reality check call without exposing private contact details."
+          />
+        </div>
+      ) : (
+        <>
+          {/* Member Cards Grid — Vibrant Role-Coloured 3-Column Editorial Layout */}
+          {filteredMembers.length === 0 ? (
         <div className="bg-gradient-to-br from-white via-indigo-50/30 to-amber-50/30 rounded-2xl border border-indigo-200/80 p-12 text-center space-y-3 shadow-xs">
           <Users className="w-8 h-8 text-indigo-500 mx-auto" />
           <h3 className="font-display text-base font-bold text-slate-900">
@@ -772,6 +811,8 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
             })}
           </AnimatePresence>
         </motion.div>
+      )}
+        </>
       )}
 
       {/* Rich Multi-Colour Conversion Banner: Host Country Locals, Mentors & Agencies */}

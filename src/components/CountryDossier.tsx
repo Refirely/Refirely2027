@@ -15,6 +15,8 @@ import { CountryLifestyleAndDatingSection } from './CountryLifestyleAndDatingSec
 import { CountryDossierPdfModal } from './CountryDossierPdfModal';
 import { CountryFlag } from './CountryFlag';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
+import { ThailandInsiderBanner } from './ThailandInsiderBanner';
+import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -581,6 +583,19 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
             {activeTab === 'overview' && (
               <div className="space-y-8">
+                {/* India -> Thailand Corridor: Founding Thailand Insider Banner & Mentor Directory */}
+                {country.id === 'thailand' && (
+                  <div className="space-y-6">
+                    <ThailandInsiderBanner theme="thailand" />
+                    <div className="rounded-3xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/40 via-white to-white p-5 sm:p-7 shadow-sm">
+                      <ThailandInsiderDirectory
+                        title="Thailand Insiders & Mentors"
+                        subtitle="Verified Indian expats already living in Bangkok, Phuket, and Chiang Mai. Book a private 30-minute reality check call to validate your visa, condo budget, schools, and FEMA/LRS transfers."
+                      />
+                    </div>
+                  </div>
+                )}
+
                 {/* Overview paragraph & quick card */}
                 <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 p-6 sm:p-8 shadow-sm">
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />

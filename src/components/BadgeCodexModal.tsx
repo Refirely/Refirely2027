@@ -58,6 +58,7 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
 
   const categories = [
     { id: 'all', label: 'All Badges', icon: Layers },
+    { id: 'community', label: 'Mentors & Insiders', icon: UserCheck },
     { id: 'travel', label: 'Travel & Scouting', icon: Globe },
     { id: 'language', label: 'Languages', icon: Languages },
     { id: 'milestone', label: 'Founding & FIRE', icon: Star },
@@ -380,12 +381,14 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
 
                                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
                                   <span className="text-slate-400 uppercase tracking-wider text-[10px]">
-                                    Cohort Ceiling:
+                                    {badge.id === 'founding_thailand_insider' ? 'Verification:' : 'Cohort Ceiling:'}
                                   </span>
                                   <span className="text-slate-800 font-mono">
                                     {badge.id === 'early-pioneer'
                                       ? `First ${tier.threshold} Signups`
-                                      : `${tier.threshold}+ ${tier.unitLabel}`}
+                                      : badge.id === 'founding_thailand_insider'
+                                        ? 'LinkedIn + Residency'
+                                        : `${tier.threshold}+ ${tier.unitLabel}`}
                                   </span>
                                 </div>
                               </div>

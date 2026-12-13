@@ -33,8 +33,9 @@ import {
 } from '../data/badgeDefinitions';
 import { BadgePill } from './BadgePill';
 import { BadgeShowcaseCard } from './BadgeShowcase';
+import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
 
-type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'countries' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
+type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
 
 interface AdminDashboardProps {
   onOpenBrandKit?: () => void;
@@ -703,6 +704,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 {activeTab === 'tasks' && `Tasks, Feature Roadmap & Milestones (${tasksSnapshot.total})`}
                 {activeTab === 'users' && `Registered Users & Expats (${registeredAccounts.length})`}
                 {activeTab === 'badges' && `Expat Honors & Profile Badges Hub`}
+                {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications (India → Thailand)'}
                 {activeTab === 'countries' && `Country Catalog CMS (${countries.length})`}
                 {activeTab === 'community' && 'Expats Forum & Meetups Moderation'}
                 {activeTab === 'feedback' && `User Feedback & Bug Reports (${feedbackReports.length})`}
@@ -717,6 +719,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               {activeTab === 'tasks' && 'Admin Tasks, Feature Ideation & Milestone Tracker'}
               {activeTab === 'users' && 'Registered Users & Expat Profiles'}
               {activeTab === 'badges' && 'Expat Honors, Identity Badges & Retention Governance'}
+              {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications & 1-Click Verification'}
               {activeTab === 'countries' && 'Global Country Dossier Catalog CMS'}
               {activeTab === 'community' && 'Expats Discussion Forum & Meetups'}
               {activeTab === 'feedback' && 'User Feedback, Ideas & Bug Triage'}
@@ -878,6 +881,29 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 }`}
               >
                 ≤{earlyPioneerThreshold}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('thailand-mentors')}
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'thailand-mentors'
+                  ? 'bg-emerald-900 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-950'
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <UserCheck className="w-4 h-4 text-emerald-500" />
+                <span>Thailand Mentor Apps</span>
+              </span>
+              <span
+                className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
+                  activeTab === 'thailand-mentors'
+                    ? 'bg-amber-400/25 text-amber-200'
+                    : 'bg-emerald-50 text-emerald-800'
+                }`}
+              >
+                🇮🇳→🇹🇭
               </span>
             </button>
 
@@ -2540,6 +2566,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 </div>
               </div>
             )}
+
+            {/* =========================================================
+                TAB: THAILAND MENTOR APPLICATIONS & 1-CLICK APPROVAL
+            ========================================================= */}
+            {activeTab === 'thailand-mentors' && <AdminThailandMentorsModule />}
 
             {/* =========================================================
                 TAB: EXPAT HONORS & PROFILE BADGES GOVERNANCE

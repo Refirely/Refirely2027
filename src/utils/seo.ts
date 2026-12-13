@@ -27,6 +27,7 @@ const VALID_VIEWS: AppView[] = [
   'meetups',
   'messages',
   'dashboard',
+  'become-a-mentor',
   'admin',
 ];
 
@@ -602,7 +603,8 @@ function updateStructuredDataJsonLd(
     currentView === 'meetups' ||
     currentView === 'compare' ||
     currentView === 'digital-passport' ||
-    currentView === 'dashboard'
+    currentView === 'dashboard' ||
+    currentView === 'become-a-mentor'
   ) {
     const cfg = STATIC_PAGE_SEO[currentView];
     const fullUrl = `${origin}${cfg.path}`;
@@ -881,7 +883,9 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
         name: residence,
       },
       knowsLanguage: (profile.languagesKnown || []).map(l => l.language),
-      ...(badgeCount > 0 ? { award: (profile.badges || []).map(b => b.id) } : {}),
+      ...(badgeCount > 0
+        ? { award: (profile.badges || []).map(b => (typeof b === 'string' ? b : b.id)) }
+        : {}),
     },
   };
   scriptEl.textContent = JSON.stringify(profileJsonLd);
@@ -1033,6 +1037,7 @@ const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   meetups: ['#f97316', '#ec4899', '#6366f1', '#10b981'],
   messages: ['#06b6d4', '#6366f1', '#d946ef', '#f43f5e'],
   dashboard: ['#10b981', '#6366f1', '#f59e0b', '#f43f5e'],
+  'become-a-mentor': ['#f59e0b', '#10b981', '#0d9488', '#eab308'],
   admin: ['#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6'],
 };
 

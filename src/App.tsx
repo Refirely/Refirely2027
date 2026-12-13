@@ -21,6 +21,8 @@ import { EditProfileModal } from './components/EditProfileModal';
 import { FirebaseConnectionModal } from './components/FirebaseConnectionModal';
 import { PublicProfileModal } from './components/PublicProfileModal';
 import { PublicProfilePage } from './components/PublicProfilePage';
+import { BecomeMentorPage } from './components/BecomeMentorPage';
+import { ThailandInsiderBanner, getThailandBannerThemeForView } from './components/ThailandInsiderBanner';
 import { MessageNotificationToast } from './components/MessageNotificationToast';
 import { FeedbackWidget } from './components/FeedbackWidget';
 import { FontThemeStudio } from './components/FontThemeStudio';
@@ -184,6 +186,7 @@ const MainContent: React.FC = () => {
               )
             )}
             {currentView === 'dashboard' && <UserDashboard />}
+            {currentView === 'become-a-mentor' && <BecomeMentorPage />}
             {currentView === 'admin' && (
               isOwnerAdmin ? (
                 <AdminDashboard onOpenBrandKit={() => setBrandKitOpen(true)} />
@@ -193,6 +196,20 @@ const MainContent: React.FC = () => {
             )}
           </motion.div>
         </AnimatePresence>
+
+        {/* Site-wide Founding Thailand Insider Banner (themed to each individual page) */}
+        {currentView !== 'landing' &&
+          currentView !== 'community' &&
+          currentView !== 'become-a-mentor' &&
+          currentView !== 'admin' &&
+          !(currentView === 'country-detail' && selectedCountry?.id === 'thailand') && (
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
+              <ThailandInsiderBanner
+                theme={getThailandBannerThemeForView(currentView, selectedCountry?.id)}
+                compact
+              />
+            </div>
+          )}
       </div>
 
       {/* Global In-App Notifications Toast */}
@@ -284,6 +301,7 @@ const MainContent: React.FC = () => {
                 <li><a href={getViewUrl('scout')} onClick={(e) => handleSpaViewClick(e, 'scout')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Scout &amp; Hop Trip Planner ✨</a></li>
                 <li><a href={getViewUrl('visa-check')} onClick={(e) => handleSpaViewClick(e, 'visa-check')} className="hover:text-teal-700 hover:underline transition-colors font-semibold text-teal-700">Global Visa Check &amp; Passport Explorer</a></li>
                 <li><a href={getViewUrl('community')} onClick={(e) => handleSpaViewClick(e, 'community')} className="hover:text-orange-600 hover:underline transition-colors">Expats &amp; Discussion Forum</a></li>
+                <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-bold text-emerald-700">Become a Founding Thailand Insider 🇹🇭</a></li>
                 <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors">Expat Meetups &amp; Socials</a></li>
                 <li><a href={getViewUrl('messages')} onClick={(e) => handleSpaViewClick(e, 'messages')} className="hover:text-orange-600 hover:underline transition-colors">Direct Member Messaging</a></li>
                 {isAuthenticated && !isOwnerAdmin && (

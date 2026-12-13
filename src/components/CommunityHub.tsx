@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { CommunityMemberRole, CommunityThread } from '../types';
 import { PublicMemberDirectory } from './PublicMemberDirectory';
+import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import {
   MessageSquare,
   ThumbsUp,
@@ -317,6 +318,9 @@ export const CommunityHub: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* Founding Thailand Insider Corridor Banner */}
+      <ThailandInsiderBanner theme="community" compact />
 
       {/* Vibrant Mode Switcher Bar (Expat Directory vs Discussion Forum) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">

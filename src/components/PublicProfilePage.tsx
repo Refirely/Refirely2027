@@ -9,9 +9,18 @@ import {
   getActiveSocialToggles,
 } from '../data/userAccounts';
 import { getUserEarnedBadges } from '../data/badgeDefinitions';
+import {
+  formatDurationInThailand,
+  getShortVisaLabel,
+  MONTH_OPTIONS,
+  sanitizeSafeExternalUrl,
+  FOUNDING_THAILAND_INSIDER_EARNED_BADGE,
+} from '../data/thailandMentors';
 import { sanitizePublicBio, sanitizePublicHandle } from '../utils/privacySanitizer';
 import { getFullPublicProfileUrl } from '../utils/seo';
 import { BadgePill } from './BadgePill';
+import { MentorBookingModal } from './MentorBookingModal';
+import { PublicThailandMentor } from '../types';
 import {
   ArrowLeft,
   Globe,
@@ -37,6 +46,10 @@ import {
   Users,
   Sparkles,
   ExternalLink,
+  Clock,
+  BadgeCheck,
+  Video,
+  Lock,
 } from 'lucide-react';
 
 export const PublicProfilePage: React.FC = () => {
@@ -62,6 +75,7 @@ export const PublicProfilePage: React.FC = () => {
   const [quickMessage, setQuickMessage] = useState('');
   const [messageSentNotice, setMessageSentNotice] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [bookingMentor, setBookingMentor] = useState<PublicThailandMentor | null>(null);
   const messageBoxRef = useRef<HTMLDivElement>(null);
 
   const memberAccount = selectedPublicProfileAccount;
@@ -514,6 +528,223 @@ export const PublicProfilePage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Primary Column (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
+          {/* Public Thailand Insider Showcase Card (Strictly Non-Sensitive Public Fields Only) */}
+          {profile.thailandInsiderProfile && (() => {
+            const insider = profile.thailandInsiderProfile;
+            const isApprovedInsider =
+              insider.verificationStatus === 'approved' || Boolean(profile.isVerifiedMentor);
+            const relocatedMonthLabel =
+              MONTH_OPTIONS.find(m => m.value === insider.relocatedMonth)?.label?.slice(0, 3) || '';
+            const safePublicSocialUrl = insider.socialUrl
+              ? sanitizeSafeExternalUrl(insider.socialUrl)
+              : null;
+            const safePublicNote = sanitizePublicBio(insider.shortBio);
+
+            const handleOpenBookingFromProfile = () => {
+              const mentorCard: PublicThailandMentor = {
+                id: insider.applicationId
+                  ? `mentor_${insider.applicationId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+                  : `mentor_${memberAccount.id}`,
+                userId: memberAccount.id,
+                applicationId: insider.applicationId,
+                displayName: insider.displayName || profile.name,
+                headshotUrl: insider.headshotUrl || profile.avatarUrl || '',
+                thailandCity: insider.thailandCity,
+                thailandNeighborhood: insider.thailandNeighborhood,
+                originCityIndia: insider.originCityIndia,
+                relocatedMonth: insider.relocatedMonth,
+                relocatedYear: insider.relocatedYear,
+                monthsInThailand: insider.monthsInThailand,
+                visaType: insider.visaType,
+                expertiseTopics: insider.expertiseTopics || [],
+                languagesSpoken: insider.languagesSpoken || [],
+                corridor: 'india-thailand',
+                isVerifiedMentor: true,
+                linkedinVerified: true,
+                residencyVerified: true,
+                badges: ['founding_thailand_insider'],
+                shortBio: safePublicNote || undefined,
+                callPriceINR: 1999,
+                callDurationMinutes: 30,
+                publishedAt: insider.verifiedAt || insider.submittedAt,
+                updatedAt: insider.verifiedAt || insider.submittedAt,
+              };
+              setBookingMentor(mentorCard);
+            };
+
+            return (
+              <section className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/60 via-white to-amber-50/50 shadow-sm overflow-hidden">
+                <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-emerald-500 to-teal-600" />
+                <div className="p-6 space-y-5">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-900 text-amber-200 text-[11px] font-extrabold uppercase tracking-wider">
+                          <span>🇮🇳 → 🇹🇭 India to Thailand Insider</span>
+                        </span>
+                        {isApprovedInsider ? (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-900 text-[11px] font-bold">
+                            <BadgeCheck className="w-3.5 h-3.5 text-emerald-700" />
+                            <span>LinkedIn &amp; Residency Verified</span>
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold">
+                            <Clock className="w-3.5 h-3.5 text-amber-700" />
+                            <span>Founding Insider Verification Pending</span>
+                          </span>
+                        )}
+                      </div>
+                      <h2 className="font-display text-lg font-bold text-slate-900 tracking-tight">
+                        Thailand Relocation &amp; Expat Mentor Profile
+                      </h2>
+                    </div>
+
+                    {isApprovedInsider && (
+                      <BadgePill
+                        badge={FOUNDING_THAILAND_INSIDER_EARNED_BADGE}
+                        size="sm"
+                        onClick={() => openBadgeModal('user')}
+                      />
+                    )}
+                  </div>
+
+                  {/* Public Key Facts Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div className="rounded-xl bg-white/90 border border-slate-200/80 p-3 space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                        <MapPin className="w-3 h-3 text-emerald-600" />
+                        <span>Thailand Hub</span>
+                      </span>
+                      <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                        {insider.thailandNeighborhood}, {insider.thailandCity}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl bg-white/90 border border-slate-200/80 p-3 space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                        <Globe className="w-3 h-3 text-amber-600" />
+                        <span>Origin in India</span>
+                      </span>
+                      <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                        From {insider.originCityIndia}
+                      </p>
+                    </div>
+
+                    <div className="rounded-xl bg-white/90 border border-slate-200/80 p-3 space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                        <Calendar className="w-3 h-3 text-teal-600" />
+                        <span>In Thailand</span>
+                      </span>
+                      <p className="text-xs sm:text-sm font-bold text-slate-900 leading-snug">
+                        {formatDurationInThailand(insider.monthsInThailand)}
+                      </p>
+                      {relocatedMonthLabel && insider.relocatedYear && (
+                        <p className="text-[10px] text-slate-500">
+                          Since {relocatedMonthLabel} {insider.relocatedYear}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="rounded-xl bg-white/90 border border-slate-200/80 p-3 space-y-0.5">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1">
+                        <ShieldCheck className="w-3 h-3 text-indigo-600" />
+                        <span>Current Visa</span>
+                      </span>
+                      <p
+                        title={insider.visaType}
+                        className="text-xs sm:text-sm font-bold text-slate-900 leading-snug"
+                      >
+                        {getShortVisaLabel(insider.visaType)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Public Mentor Note */}
+                  {safePublicNote && (
+                    <p className="text-sm text-slate-700 leading-relaxed bg-white/80 rounded-xl border border-emerald-100 px-4 py-3">
+                      &ldquo;{safePublicNote}&rdquo;
+                    </p>
+                  )}
+
+                  {/* Expertise Topics & Languages */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                    {insider.expertiseTopics?.length > 0 && (
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                          <Award className="w-3.5 h-3.5 text-amber-600" />
+                          <span>Can Help You With</span>
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {insider.expertiseTopics.map(topic => (
+                            <span
+                              key={topic}
+                              className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200/90 text-emerald-950 text-xs font-semibold"
+                            >
+                              {topic}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {insider.languagesSpoken?.length > 0 && (
+                      <div className="space-y-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                          <Languages className="w-3.5 h-3.5 text-teal-600" />
+                          <span>Call Languages</span>
+                        </span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {insider.languagesSpoken.map(lang => (
+                            <span
+                              key={lang}
+                              className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-800 text-xs font-semibold"
+                            >
+                              {lang}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Action Footer: Book Call (for approved mentors viewed by others) + Safe Public Social Link */}
+                  <div className="pt-3 border-t border-emerald-100/90 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {isApprovedInsider && !isSelf && (
+                        <button
+                          type="button"
+                          onClick={handleOpenBookingFromProfile}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 hover:from-emerald-800 hover:to-teal-900 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-900/15 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          <Video className="w-4 h-4 text-amber-300" />
+                          <span>Book 30-Min Reality Check Call (₹1,999)</span>
+                        </button>
+                      )}
+                      {safePublicSocialUrl && (
+                        <a
+                          href={safePublicSocialUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>Public Social Channel</span>
+                        </a>
+                      )}
+                    </div>
+
+                    {isSelf && (
+                      <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-500">
+                        <Lock className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        <span>Legal name, email, WhatsApp, proof &amp; payout stay private.</span>
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </section>
+            );
+          })()}
+
           {/* About & Story */}
           <section className="bg-white rounded-2xl border border-slate-200/90 p-6 space-y-4 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
@@ -948,6 +1179,12 @@ export const PublicProfilePage: React.FC = () => {
           )}
         </aside>
       </div>
+
+      {/* Mentor Booking Modal (Strictly hides mentor personal WhatsApp & email) */}
+      <MentorBookingModal
+        mentor={bookingMentor}
+        onClose={() => setBookingMentor(null)}
+      />
     </div>
   );
 };

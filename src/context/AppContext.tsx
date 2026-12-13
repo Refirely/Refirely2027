@@ -72,6 +72,7 @@ export type AppView =
   | 'meetups' 
   | 'messages' 
   | 'dashboard' 
+  | 'become-a-mentor'
   | 'admin';
 
 interface AppContextType {
