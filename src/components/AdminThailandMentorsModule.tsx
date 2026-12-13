@@ -32,7 +32,9 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   arrayUnion,
+  arrayRemove,
   orderBy,
   query,
 } from 'firebase/firestore';
@@ -45,13 +47,13 @@ import {
   PublicThailandMentor,
   PublicThailandInsiderProfile,
   MentorApplicationStatus,
+  UserAccount,
 } from '../types';
 import {
   MONTH_OPTIONS,
   sanitizeSafeExternalUrl,
   isSafeImageSrc,
   formatDurationInThailand,
-  getShortVisaLabel,
   FOUNDING_THAILAND_INSIDER_EARNED_BADGE,
 } from '../data/thailandMentors';
 import { BadgePill } from './BadgePill';
@@ -63,7 +65,7 @@ interface AdminThailandMentorsModuleProps {
 export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProps> = ({
   onPendingCountChange,
 }) => {
-  const { registeredAccounts, userProfile } = useApp();
+  const { registeredAccounts, userProfile, adminUpdateUserAccount } = useApp();
 
   const [subView, setSubView] = useState<'applications' | 'bookings'>('applications');
   const [statusFilter, setStatusFilter] = useState<MentorApplicationStatus | 'all'>('pending');
@@ -133,9 +135,125 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
     return applications.filter(a => a.status === statusFilter);
   }, [applications, statusFilter]);
 
+  // Detect any user profiles that still carry a thailandInsiderProfile referencing
+  // an applicationId that no longer exists in mentorApplications (e.g., previously deleted).
+  const orphanedProfiles = useMemo(() => {
+    if (loading) return [];
+    const existingAppIds = new Set(applications.map(a => a.id));
+    return registeredAccounts.filter(acc => {
+      const insider = acc.profile?.thailandInsiderProfile;
+      if (!insider?.applicationId) return false;
+      return !existingAppIds.has(insider.applicationId);
+    });
+  }, [loading, applications, registeredAccounts]);
+
   const showToast = (msg: string) => {
     setToast(msg);
     setTimeout(() => setToast(null), 5000);
+  };
+
+  /**
+   * Removes thailandInsiderProfile (and if approved, mentor status, public card & badge)
+   * from Firestore (`users`, `savedAccounts`, `thailandMentors`, `users/{uid}/badges`)
+   * AND immediately updates live AppContext state.
+   */
+  const clearUserThailandInsiderData = async (params: {
+    applicantUserId?: string;
+    email?: string;
+    applicationId?: string;
+    matchedAccount?: UserAccount;
+    revokeMentorRole: boolean;
+  }) => {
+    const nowIso = new Date().toISOString();
+    const matchedAccount =
+      params.matchedAccount ||
+      registeredAccounts.find(
+        acc =>
+          (params.applicantUserId &&
+            (acc.id === params.applicantUserId || acc.profile?.id === params.applicantUserId)) ||
+          (params.email && acc.email?.toLowerCase() === params.email.toLowerCase())
+      );
+
+    // 1. Delete published public mentor card in /thailandMentors/{mentorId} if it exists
+    if (params.applicationId) {
+      const mentorId = `mentor_${params.applicationId.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+      await deleteDoc(doc(db, 'thailandMentors', mentorId)).catch(() => {});
+    }
+
+    // 2. Collect every candidate user doc ID (Firebase UID + custom account ID)
+    const candidateUserIds = Array.from(
+      new Set(
+        [params.applicantUserId, matchedAccount?.id, matchedAccount?.profile?.id].filter(
+          (id): id is string => Boolean(id && /^[a-zA-Z0-9_-]+$/.test(id))
+        )
+      )
+    );
+
+    for (const uid of candidateUserIds) {
+      await updateDoc(doc(db, 'users', uid), {
+        thailandInsiderProfile: deleteField(),
+        ...(params.revokeMentorRole
+          ? {
+              isVerifiedMentor: false,
+              communityRole: 'explorer',
+              memberRole: 'explorer',
+              corridor: deleteField(),
+              badges: arrayRemove('founding_thailand_insider'),
+              awardedBadgeIds: arrayRemove('founding_thailand_insider'),
+            }
+          : {}),
+        updatedAt: nowIso,
+      }).catch(() => {});
+
+      if (params.revokeMentorRole) {
+        await deleteDoc(doc(db, 'users', uid, 'badges', 'founding_thailand_insider')).catch(() => {});
+      }
+    }
+
+    // 3. Clean up /savedAccounts/{accountId}, nested /users/{uid}/savedAccounts/{accountId}, and AppContext
+    if (matchedAccount) {
+      const cleanedProfile = { ...matchedAccount.profile };
+      delete cleanedProfile.thailandInsiderProfile;
+      if (params.revokeMentorRole) {
+        cleanedProfile.isVerifiedMentor = false;
+        cleanedProfile.communityRole = 'explorer';
+        cleanedProfile.memberRole = 'explorer';
+        delete cleanedProfile.corridor;
+        if (Array.isArray(cleanedProfile.awardedBadgeIds)) {
+          cleanedProfile.awardedBadgeIds = cleanedProfile.awardedBadgeIds.filter(
+            id => id !== 'founding_thailand_insider'
+          );
+        }
+        if (Array.isArray(cleanedProfile.badges)) {
+          cleanedProfile.badges = cleanedProfile.badges.filter(b =>
+            typeof b === 'string'
+              ? b !== 'founding_thailand_insider'
+              : b.id !== 'founding_thailand_insider'
+          );
+        }
+      }
+
+      // First update AppContext + savedAccounts
+      await adminUpdateUserAccount({
+        ...matchedAccount,
+        profile: cleanedProfile,
+      });
+
+      // Then explicitly delete nested Firestore fields so deep-merge never leaves stale keys
+      await updateDoc(doc(db, 'savedAccounts', matchedAccount.id), {
+        'profile.thailandInsiderProfile': deleteField(),
+        ...(params.revokeMentorRole ? { 'profile.corridor': deleteField() } : {}),
+        updatedAt: nowIso,
+      }).catch(() => {});
+
+      for (const uid of candidateUserIds) {
+        await updateDoc(doc(db, 'users', uid, 'savedAccounts', matchedAccount.id), {
+          'profile.thailandInsiderProfile': deleteField(),
+          ...(params.revokeMentorRole ? { 'profile.corridor': deleteField() } : {}),
+          updatedAt: nowIso,
+        }).catch(() => {});
+      }
+    }
   };
 
   const handleApproveApplication = async (app: MentorApplication) => {
@@ -245,32 +363,27 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
             ? matchedAccount.profile.awardedBadgeIds
             : [];
           const mergedBadgeIds = Array.from(new Set([...existingBadges, 'founding_thailand_insider']));
-          await setDoc(
-            doc(db, 'savedAccounts', matchedAccount.id),
-            {
-              id: matchedAccount.id,
-              name: app.displayName || matchedAccount.name,
-              email: matchedAccount.email,
-              updatedAt: nowIso,
-              profile: {
-                ...matchedAccount.profile,
-                name: app.displayName || matchedAccount.profile.name,
-                ...(isSafeImageSrc(app.headshotUrl) ? { avatarUrl: app.headshotUrl } : {}),
-                originCountry: 'India',
-                residingCountry: 'Thailand',
-                originCity: publicHubText,
-                languagesKnown: mergedLanguages,
-                ...(app.bio ? { bio: app.bio } : {}),
-                communityRole: 'mentor',
-                memberRole: 'expat_mentor',
-                corridor: 'india-thailand',
-                isVerifiedMentor: true,
-                awardedBadgeIds: mergedBadgeIds,
-                thailandInsiderProfile: approvedPublicInsiderProfile,
-              },
+          const updatedAccountForSync: UserAccount = {
+            ...matchedAccount,
+            name: app.displayName || matchedAccount.name,
+            profile: {
+              ...matchedAccount.profile,
+              name: app.displayName || matchedAccount.profile.name,
+              ...(isSafeImageSrc(app.headshotUrl) ? { avatarUrl: app.headshotUrl } : {}),
+              originCountry: 'India',
+              residingCountry: 'Thailand',
+              originCity: publicHubText,
+              languagesKnown: mergedLanguages,
+              ...(app.bio ? { bio: app.bio } : {}),
+              communityRole: 'mentor',
+              memberRole: 'expat_mentor',
+              corridor: 'india-thailand',
+              isVerifiedMentor: true,
+              awardedBadgeIds: mergedBadgeIds,
+              thailandInsiderProfile: approvedPublicInsiderProfile,
             },
-            { merge: true }
-          );
+          };
+          await adminUpdateUserAccount(updatedAccountForSync);
         }
       }
 
@@ -340,6 +453,14 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
         updatedAt: nowIso,
       });
 
+      // Remove pending/approved Thailand Insider card from the applicant's profile
+      await clearUserThailandInsiderData({
+        applicantUserId: app.applicantUserId,
+        email: app.email,
+        applicationId: app.id,
+        revokeMentorRole: app.status === 'approved',
+      });
+
       setApplications(prev =>
         prev.map(item =>
           item.id === app.id
@@ -347,7 +468,7 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
             : item
         )
       );
-      showToast(`Marked ${app.displayName}'s application as rejected.`);
+      showToast(`Marked ${app.displayName}'s application as rejected and removed it from their profile.`);
     } catch (err) {
       try {
         handleFirestoreError(err, OperationType.UPDATE, `mentorApplications/${app.id}`);
@@ -365,9 +486,18 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
     setError(null);
     try {
       await deleteDoc(doc(db, 'mentorApplications', app.id));
+
+      // Also clean up the linked thailandInsiderProfile, public mentor card, and mentor badge from the user's profile
+      await clearUserThailandInsiderData({
+        applicantUserId: app.applicantUserId,
+        email: app.email,
+        applicationId: app.id,
+        revokeMentorRole: app.status === 'approved',
+      });
+
       setApplications(prev => prev.filter(item => item.id !== app.id));
       setConfirmDeleteId(null);
-      showToast(`Deleted mentor application for ${app.displayName} (${app.id}).`);
+      showToast(`Deleted mentor application for ${app.displayName} and removed it from their user profile.`);
     } catch (err) {
       try {
         handleFirestoreError(err, OperationType.DELETE, `mentorApplications/${app.id}`);
@@ -375,6 +505,26 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
         // displayed below
       }
       setError('Could not delete application. Please verify you are signed in with a verified Admin email.');
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  const handleCleanOrphanedProfile = async (acc: UserAccount) => {
+    setProcessingId(acc.id);
+    setError(null);
+    try {
+      const insider = acc.profile?.thailandInsiderProfile;
+      await clearUserThailandInsiderData({
+        applicantUserId: acc.id,
+        email: acc.email,
+        applicationId: insider?.applicationId,
+        matchedAccount: acc,
+        revokeMentorRole: Boolean(acc.profile?.isVerifiedMentor || insider?.verificationStatus === 'approved'),
+      });
+      showToast(`Removed stale Thailand Insider application data from ${acc.name}'s profile.`);
+    } catch {
+      setError(`Could not clean up stale profile data for ${acc.name}.`);
     } finally {
       setProcessingId(null);
     }
@@ -497,6 +647,45 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
         <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-600 shrink-0" />
           <span>{error}</span>
+        </div>
+      )}
+
+      {/* Orphaned Profile Cleanup Banner (catches previously deleted applications still lingering on a user's profile) */}
+      {!loading && orphanedProfiles.length > 0 && (
+        <div className="rounded-2xl border border-amber-300 bg-amber-50/90 p-4 space-y-3">
+          <div className="flex items-start gap-2.5">
+            <AlertCircle className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+            <div className="space-y-0.5 text-xs text-amber-950">
+              <p className="font-extrabold">
+                {orphanedProfiles.length} user profile{orphanedProfiles.length === 1 ? '' : 's'} still showing a deleted Thailand Mentor application
+              </p>
+              <p className="text-amber-900/85">
+                These profiles have a stale Thailand Insider block from an application that was already deleted earlier. Click below to clear it cleanly from their profile and Firestore.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {orphanedProfiles.map(acc => (
+              <div
+                key={acc.id}
+                className="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs"
+              >
+                <span className="font-bold text-slate-900">{acc.name}</span>
+                <span className="text-slate-500 font-mono text-[10px]">
+                  ({acc.profile.thailandInsiderProfile?.verificationStatus || 'pending'})
+                </span>
+                <button
+                  type="button"
+                  disabled={processingId === acc.id}
+                  onClick={() => handleCleanOrphanedProfile(acc)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer disabled:opacity-50"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>{processingId === acc.id ? 'Removing...' : 'Remove from Profile'}</span>
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       )}
 

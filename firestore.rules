@@ -410,7 +410,7 @@ service cloud.firestore {
 
     // 10. Top-level /mentorApplications/{applicationId} (Strictly private PII: public create, admin-only review & list)
     match /mentorApplications/{applicationId} {
-      allow get: if isBootstrappedAdmin() || (isSignedIn() && resource != null && resource.data.applicantUserId == request.auth.uid);
+      allow get: if isBootstrappedAdmin() || (isSignedIn() && (resource == null || resource.data.applicantUserId == request.auth.uid));
       allow list: if isBootstrappedAdmin();
       allow create: if isValidId(applicationId) && isValidMentorApplication(applicationId, incoming());
       allow update: if isBootstrappedAdmin() &&

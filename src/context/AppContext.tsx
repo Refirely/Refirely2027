@@ -56,7 +56,7 @@ import {
   updateProfile,
   User as FirebaseUser
 } from 'firebase/auth';
-import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, collection, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, deleteField, collection, onSnapshot } from 'firebase/firestore';
 
 export type AppView = 
   | 'landing'
@@ -5272,6 +5272,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       name: cleanUpdatedName,
     };
 
+    const clearingThailandInsider =
+      'thailandInsiderProfile' in updates && updates.thailandInsiderProfile === undefined;
+    if (clearingThailandInsider) {
+      delete updated.thailandInsiderProfile;
+    }
+
     userProfileRef.current = updated;
     setUserProfile(updated);
 
@@ -5347,6 +5353,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Synchronously pass the freshly updated updatedAccountObj (with the new travelHistory!) to Firestore
     syncSingleAccountToFirestore(updatedAccountObj).catch(() => {});
+
+    if (clearingThailandInsider) {
+      const safeAccId = sanitizeAccountId(activeAccId);
+      updateDoc(doc(db, 'savedAccounts', safeAccId), {
+        'profile.thailandInsiderProfile': deleteField(),
+        updatedAt: nowIso.slice(0, 40),
+      }).catch(() => {});
+      updateDoc(doc(db, 'users', safeAccId), {
+        thailandInsiderProfile: deleteField(),
+        updatedAt: nowIso.slice(0, 40),
+      }).catch(() => {});
+      if (auth.currentUser) {
+        updateDoc(doc(db, 'users', auth.currentUser.uid), {
+          thailandInsiderProfile: deleteField(),
+          updatedAt: nowIso.slice(0, 40),
+        }).catch(() => {});
+        updateDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', safeAccId), {
+          'profile.thailandInsiderProfile': deleteField(),
+          updatedAt: nowIso.slice(0, 40),
+        }).catch(() => {});
+      }
+    }
 
     if (auth.currentUser) {
       syncProfileToFirestore(updated, checklistRef.current, activeAccId);

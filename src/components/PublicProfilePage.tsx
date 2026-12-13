@@ -1,5 +1,7 @@
-import React, { useState, useMemo, useRef } from 'react';
+import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { motion } from 'motion/react';
+import { doc, getDoc } from 'firebase/firestore';
+import { db } from '../firebase';
 import { useApp } from '../context/AppContext';
 import {
   getWorldCountryFlag,
@@ -70,6 +72,7 @@ export const PublicProfilePage: React.FC = () => {
     openEditProfile,
     earlyPioneerThreshold,
     openBadgeModal,
+    updateUserProfile,
   } = useApp();
 
   const [quickMessage, setQuickMessage] = useState('');
@@ -83,6 +86,52 @@ export const PublicProfilePage: React.FC = () => {
 
   const isSelf = Boolean(memberAccount && memberAccount.id === currentUserId);
   const canShareOwnProfile = Boolean(isSelf && isAuthenticated && currentUserId !== 'guest');
+
+  // If the signed-in owner is viewing a pending Thailand Insider preview, verify once
+  // against Firestore mentorApplications so deleted or rejected applications are cleaned up automatically.
+  const pendingInsiderAppId =
+    isSelf &&
+    profile?.thailandInsiderProfile?.applicationId &&
+    profile.thailandInsiderProfile.verificationStatus === 'pending' &&
+    !profile.isVerifiedMentor
+      ? profile.thailandInsiderProfile.applicationId
+      : null;
+
+  useEffect(() => {
+    if (!pendingInsiderAppId || !isAuthenticated || currentUserId === 'guest') return;
+    let cancelled = false;
+
+    getDoc(doc(db, 'mentorApplications', pendingInsiderAppId))
+      .then(snap => {
+        if (cancelled) return;
+        if (!snap.exists()) {
+          // Admin deleted the application — remove stale pending preview immediately
+          updateUserProfile({ thailandInsiderProfile: undefined });
+        } else {
+          const data = snap.data() as { status?: string };
+          if (data?.status === 'rejected') {
+            updateUserProfile({ thailandInsiderProfile: undefined });
+          } else if (data?.status === 'approved' && profile?.thailandInsiderProfile) {
+            updateUserProfile({
+              isVerifiedMentor: true,
+              communityRole: 'mentor',
+              memberRole: 'expat_mentor',
+              thailandInsiderProfile: {
+                ...profile.thailandInsiderProfile,
+                verificationStatus: 'approved',
+              },
+            });
+          }
+        }
+      })
+      .catch(() => {
+        // Non-fatal if user is using a local-only session without Firebase Auth token
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingInsiderAppId, isAuthenticated, currentUserId]);
   const communityRole = useMemo(() => resolveCommunityRole(profile), [profile]);
   const roleMeta = COMMUNITY_ROLE_META[communityRole];
   const activeSocialToggles = useMemo(
