@@ -1,10 +1,17 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
-import { AVATAR_PRESETS, WORLD_COUNTRIES } from '../data/userAccounts';
+import { CommunityMemberRole, UserSocialToggles } from '../types';
+import {
+  AVATAR_PRESETS,
+  WORLD_COUNTRIES,
+  COMMUNITY_ROLE_META,
+  SOCIAL_TOGGLE_META,
+} from '../data/userAccounts';
 import {
   X, LogIn, UserPlus, Check, AlertCircle, Compass,
-  Sparkles, Lock, Mail, User, ArrowRight, Cloud, Database
+  Sparkles, Lock, Mail, User, ArrowRight, Cloud, Database,
+  MapPin, Building2, Coffee, Heart
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -41,6 +48,12 @@ export const AuthModal: React.FC = () => {
     residingCountry: 'United States',
     targetCountry: 'Portugal',
     relocationStatus: 'Exploring Options' as const,
+    communityRole: 'explorer' as CommunityMemberRole,
+    socialToggles: {
+      inTownThisWeek: false,
+      openToCoffeeCoworking: true,
+      openToDatingPartner: false,
+    } as UserSocialToggles,
     bio: '',
     avatarUrl: AVATAR_PRESETS[0].url,
   });
@@ -112,7 +125,9 @@ export const AuthModal: React.FC = () => {
       originCountry: signupForm.originCountry,
       residingCountry: signupForm.residingCountry,
       targetCountry: signupForm.targetCountry,
-      bio: signupForm.bio.trim() || `Aspiring retiree preparing for life in ${signupForm.targetCountry}.`,
+      communityRole: signupForm.communityRole,
+      socialToggles: signupForm.socialToggles,
+      bio: signupForm.bio.trim() || undefined,
       avatarUrl: signupForm.avatarUrl,
     });
 
@@ -127,6 +142,12 @@ export const AuthModal: React.FC = () => {
         residingCountry: 'United States',
         targetCountry: 'Portugal',
         relocationStatus: 'Exploring Options',
+        communityRole: 'explorer',
+        socialToggles: {
+          inTownThisWeek: false,
+          openToCoffeeCoworking: true,
+          openToDatingPartner: false,
+        },
         bio: '',
         avatarUrl: AVATAR_PRESETS[0].url,
       });
@@ -523,12 +544,113 @@ export const AuthModal: React.FC = () => {
                 </>
               ) : (
                 <>
-                  {/* Step 2: Avatar & Bio */}
+                  {/* Step 2: Role, Social Toggles, Avatar & Bio */}
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                      How are you joining ReFIREly?
+                    </label>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                      {(['explorer', 'mentor', 'agency'] as CommunityMemberRole[]).map(roleKey => {
+                        const meta = COMMUNITY_ROLE_META[roleKey];
+                        const isSelected = signupForm.communityRole === roleKey;
+                        const RoleIcon =
+                          roleKey === 'agency'
+                            ? Building2
+                            : roleKey === 'mentor'
+                            ? MapPin
+                            : Compass;
+                        return (
+                          <button
+                            key={roleKey}
+                            type="button"
+                            onClick={() => setSignupForm(prev => ({ ...prev, communityRole: roleKey }))}
+                            className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                              isSelected
+                                ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-500'
+                                : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-900 leading-tight">
+                                <RoleIcon className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-teal-700' : 'text-slate-500'}`} />
+                                <span>{meta.shortLabel}</span>
+                              </span>
+                              {isSelected && <Check className="w-3 h-3 text-teal-700 shrink-0" />}
+                            </div>
+                            <p className="text-[10px] text-slate-500 mt-1 leading-snug">
+                              {meta.tagline}
+                            </p>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="text-xs font-semibold text-slate-700 block mb-1.5">
+                      Social &amp; Meetup Availability (Optional — Visible on Your Profile)
+                    </label>
+                    <div className="space-y-1.5">
+                      {SOCIAL_TOGGLE_META.map(toggle => {
+                        const isEnabled = Boolean(signupForm.socialToggles?.[toggle.key]);
+                        const ToggleIcon =
+                          toggle.key === 'inTownThisWeek'
+                            ? MapPin
+                            : toggle.key === 'openToCoffeeCoworking'
+                            ? Coffee
+                            : Heart;
+                        return (
+                          <button
+                            key={toggle.key}
+                            type="button"
+                            role="switch"
+                            aria-checked={isEnabled}
+                            onClick={() =>
+                              setSignupForm(prev => ({
+                                ...prev,
+                                socialToggles: {
+                                  ...prev.socialToggles,
+                                  [toggle.key]: !prev.socialToggles?.[toggle.key],
+                                },
+                              }))
+                            }
+                            className={`w-full px-3 py-2 rounded-xl border text-left flex items-center justify-between gap-2 transition-all cursor-pointer ${
+                              isEnabled
+                                ? 'border-teal-300 bg-teal-50/60'
+                                : 'border-slate-200 bg-white hover:border-slate-300'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <ToggleIcon className={`w-3.5 h-3.5 shrink-0 ${isEnabled ? 'text-teal-700' : 'text-slate-400'}`} />
+                              <div className="min-w-0">
+                                <span className="text-[11px] font-bold text-slate-900 block truncate">
+                                  {toggle.label}
+                                </span>
+                                {toggle.optInNote && (
+                                  <span className="text-[10px] text-slate-500 block truncate">
+                                    {toggle.optInNote}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                            <span
+                              className={`w-8 h-4.5 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${
+                                isEnabled ? 'bg-teal-600 justify-end' : 'bg-slate-200 justify-start'
+                              }`}
+                            >
+                              <span className="w-3.5 h-3.5 rounded-full bg-white shadow-2xs" />
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-2">
                       Choose Your Expat Avatar Preset
                     </label>
-                    <div className="grid grid-cols-4 gap-2.5">
+                    <div className="grid grid-cols-4 gap-2">
                       {AVATAR_PRESETS.map(preset => (
                         <button
                           key={preset.id}
@@ -543,7 +665,7 @@ export const AuthModal: React.FC = () => {
                           <img
                             src={preset.url}
                             alt={preset.label}
-                            className="w-full h-14 rounded-lg object-cover"
+                            className="w-full h-12 rounded-lg object-cover"
                           />
                           {signupForm.avatarUrl === preset.url && (
                             <div className="absolute top-1 right-1 w-4 h-4 rounded-full bg-orange-600 text-white flex items-center justify-center">
@@ -557,11 +679,17 @@ export const AuthModal: React.FC = () => {
 
                   <div>
                     <label className="text-xs font-semibold text-slate-700 block mb-1">
-                      Short Expat Bio & Retirement Goal
+                      Short Bio &amp; How Others Can Connect With You
                     </label>
                     <textarea
-                      rows={3}
-                      placeholder="Tell the community what brings you to explore international retirement..."
+                      rows={2}
+                      placeholder={
+                        signupForm.communityRole === 'agency'
+                          ? 'Describe the visa, tax, or relocation services your agency offers...'
+                          : signupForm.communityRole === 'mentor'
+                          ? 'Share which city you live in and how you can help FIRE explorers...'
+                          : 'Tell the community what brings you to explore international retirement...'
+                      }
                       value={signupForm.bio}
                       onChange={e => setSignupForm({ ...signupForm, bio: e.target.value })}
                       className="w-full px-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"

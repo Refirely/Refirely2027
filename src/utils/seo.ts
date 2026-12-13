@@ -23,6 +23,7 @@ const VALID_VIEWS: AppView[] = [
   'visa-check',
   'digital-passport',
   'community',
+  'public-profile',
   'meetups',
   'messages',
   'dashboard',
@@ -49,10 +50,31 @@ export function getFullCountryUrl(countryId: string): string {
 }
 
 /**
+ * Returns the canonical shareable relative URL for a public expat profile.
+ * Uses `/?profile=<handle>` so static hosts like GitHub Pages always load the SPA cleanly without 404s.
+ */
+export function getPublicProfileUrl(profileSlug: string): string {
+  return `/?profile=${encodeURIComponent(profileSlug)}`;
+}
+
+/**
+ * Returns the full absolute shareable URL for a public expat profile on refirely.com.
+ */
+export function getFullPublicProfileUrl(profileSlug: string): string {
+  return `${PUBLIC_SITE_ORIGIN}/?profile=${encodeURIComponent(profileSlug)}`;
+}
+
+/**
  * Returns the clean crawlable path href for an application view (`/visa-check`, `/scout`, etc.)
  * backed by build-time pre-rendered static HTML for social link previews.
  */
-export function getViewUrl(view: AppView, countryId?: string): string {
+export function getViewUrl(view: AppView, countryId?: string, profileSlug?: string): string {
+  if (view === 'public-profile' && profileSlug) {
+    return getPublicProfileUrl(profileSlug);
+  }
+  if (view === 'public-profile') {
+    return '/expats';
+  }
   if (view === 'country-detail' && countryId) {
     return getCountryUrl(countryId);
   }
@@ -69,15 +91,20 @@ export function getViewUrl(view: AppView, countryId?: string): string {
 }
 
 /**
- * Parses the current browser URL (supporting both `/?country=portugal` query params
- * AND `/country/portugal` or `/explore` pathnames) into the target AppView and countryId.
+ * Parses the current browser URL (supporting `/?profile=<handle>`, `/expat/<handle>`,
+ * `/?country=portugal`, `/country/portugal`, and clean view paths) into target AppView and params.
  */
-export function parseUrlToRoute(countries: Country[]): { view: AppView; countryId?: string } {
+export function parseUrlToRoute(countries: Country[]): {
+  view: AppView;
+  countryId?: string;
+  profileSlug?: string;
+} {
   if (typeof window === 'undefined') {
     return { view: 'landing' };
   }
 
   const params = new URLSearchParams(window.location.search);
+  const profileParam = params.get('profile')?.trim();
   const countryParam = params.get('country')?.trim().toLowerCase();
   const rawViewParam = params.get('view')?.trim().toLowerCase();
   const viewParam = (
@@ -98,7 +125,12 @@ export function parseUrlToRoute(countries: Country[]): { view: AppView; countryI
     );
   };
 
-  // 0. Check ?p=<slug>, ?sharedPassport=<token> or ?passportShare=<token>
+  // 0a. Check ?profile=<handle-or-id> for shareable public expat profiles
+  if (profileParam) {
+    return { view: 'public-profile', profileSlug: profileParam };
+  }
+
+  // 0b. Check ?p=<slug>, ?sharedPassport=<token> or ?passportShare=<token>
   if (params.has('p') || params.has('sharedPassport') || params.has('passportShare')) {
     return { view: 'digital-passport' };
   }
@@ -111,11 +143,19 @@ export function parseUrlToRoute(countries: Country[]): { view: AppView; countryI
     }
   }
 
-  // 2. Check clean path /country/<id>, /countries/<id>, /haven/<id>, or /visa-check/<slug>
-  const pathSegments = window.location.pathname
+  // 2. Check clean path /expat/<handle>, /profile/<handle>, /country/<id>, /countries/<id>, /haven/<id>, or /visa-check/<slug>
+  const rawPathSegments = window.location.pathname
     .split('/')
-    .map(s => s.trim().toLowerCase())
+    .map(s => s.trim())
     .filter(Boolean);
+  const pathSegments = rawPathSegments.map(s => s.toLowerCase());
+
+  if (
+    rawPathSegments.length >= 2 &&
+    (pathSegments[0] === 'expat' || pathSegments[0] === 'expats' || pathSegments[0] === 'profile')
+  ) {
+    return { view: 'public-profile', profileSlug: decodeURIComponent(rawPathSegments[1]) };
+  }
 
   if (pathSegments.length >= 2 && (pathSegments[0] === 'country' || pathSegments[0] === 'countries' || pathSegments[0] === 'haven')) {
     const matched = findMatchingCountry(pathSegments[1]);
@@ -674,6 +714,9 @@ export function updatePageSeo(
         ? selectedCountry.imageUrl
         : STATIC_PAGE_SEO.explore.ogImage);
     activeImageAlt = `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;
+  } else if (currentView === 'public-profile') {
+    // Public profile SEO is managed directly by updatePublicProfileSeo once the member resolves
+    return;
   } else if (
     currentView !== 'landing' &&
     currentView !== 'admin' &&
@@ -770,10 +813,21 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
   const badgeCount = profile.badges?.length || 0;
   const residence = profile.residingCountry || profile.originCountry || 'Global Haven';
   const targetHaven = profile.targetCountry || residence;
+  const roleLabel =
+    profile.communityRole === 'agency'
+      ? 'Verified Service Agency'
+      : profile.communityRole === 'mentor'
+      ? 'Expat Mentor & Local Scout'
+      : 'FIRE Explorer';
+  const activeSignals: string[] = [];
+  if (profile.socialToggles?.inTownThisWeek) activeSignals.push('In Town This Week');
+  if (profile.socialToggles?.openToCoffeeCoworking) activeSignals.push('Open to Coffee/Coworking');
+  if (profile.socialToggles?.openToDatingPartner) activeSignals.push('Open to Partner for the Journey');
+  const signalSuffix = activeSignals.length > 0 ? ` · ${activeSignals.join(' & ')}` : '';
 
-  const title = `${profile.name} – Verified Expat Profile (${residence}) | ReFirely`;
+  const title = `${profile.name} – ${roleLabel} (${residence}) | ReFirely`;
   const badgeSuffix = badgeCount > 0 ? `, ${badgeCount} verified badges` : '';
-  const description = `Explore ${profile.name}'s verified expat profile: residing in ${residence}, scouting ${targetHaven}, ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix} on ReFirely.`;
+  const description = `Connect with ${profile.name} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix}${signalSuffix}. Target haven: ${targetHaven}.`;
 
   document.title = title;
   setMetaTag('name', 'title', title);
@@ -975,6 +1029,7 @@ const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   'visa-check': ['#0d9488', '#4f46e5', '#f59e0b', '#10b981'],
   'digital-passport': ['#4f46e5', '#f59e0b', '#14b8a6', '#e11d48'],
   community: ['#14b8a6', '#3b82f6', '#8b5cf6', '#f59e0b'],
+  'public-profile': ['#0d9488', '#4f46e5', '#f59e0b', '#10b981'],
   meetups: ['#f97316', '#ec4899', '#6366f1', '#10b981'],
   messages: ['#06b6d4', '#6366f1', '#d946ef', '#f43f5e'],
   dashboard: ['#10b981', '#6366f1', '#f59e0b', '#f43f5e'],

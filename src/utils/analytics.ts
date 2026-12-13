@@ -79,6 +79,8 @@ export function trackPageView(
       ? `${window.location.pathname}${window.location.search}`
       : view === 'community'
       ? '/expats'
+      : view === 'public-profile'
+      ? `${window.location.pathname}${window.location.search || '/expats'}`
       : `/${encodeURIComponent(view)}`;
 
   // Avoid duplicate page_view hits when state updates (e.g. persona toggle or data hydration) keep the same route

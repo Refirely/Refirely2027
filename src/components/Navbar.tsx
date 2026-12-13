@@ -95,7 +95,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     { view: 'fire-calculator', label: 'FIRE', isActive: currentView === 'fire-calculator' },
     { view: 'scout', label: 'Scout & Hop', isActive: currentView === 'scout' },
     { view: 'visa-check', label: 'Visa Check', isActive: currentView === 'visa-check', badge: 'New' },
-    { view: 'community', label: 'Expats', isActive: currentView === 'community' },
+    { view: 'community', label: 'Expats', isActive: currentView === 'community' || currentView === 'public-profile' },
     { view: 'meetups', label: 'Meetups', isActive: currentView === 'meetups' },
   ];
 

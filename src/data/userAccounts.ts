@@ -1,5 +1,124 @@
-import { UserProfile, UserAccount, UserFinancialPortfolio } from '../types';
+import {
+  UserProfile,
+  UserAccount,
+  UserFinancialPortfolio,
+  CommunityMemberRole,
+  UserSocialToggles,
+} from '../types';
 import { isSystemTestAccount } from './badgeDefinitions';
+
+export interface CommunityRoleMeta {
+  id: CommunityMemberRole;
+  label: string;
+  shortLabel: string;
+  tagline: string;
+  description: string;
+  filterLabel: string;
+  badgeBg: string;
+  badgeText: string;
+  badgeBorder: string;
+  accentBar: string;
+  dotColor: string;
+}
+
+export const COMMUNITY_ROLE_META: Record<CommunityMemberRole, CommunityRoleMeta> = {
+  explorer: {
+    id: 'explorer',
+    label: 'Explorer (Planning Move)',
+    shortLabel: 'Explorer',
+    tagline: 'Planning their FIRE & relocation move',
+    description: 'Comparing retirement havens, visas, budgets, and scouting cities with peers.',
+    filterLabel: 'Explorers (Planning Move)',
+    badgeBg: 'bg-teal-50',
+    badgeText: 'text-teal-800',
+    badgeBorder: 'border-teal-200',
+    accentBar: 'bg-teal-600',
+    dotColor: 'bg-teal-500',
+  },
+  mentor: {
+    id: 'mentor',
+    label: 'Expat Mentor / Local Scout',
+    shortLabel: 'Expat Mentor / Local Scout',
+    tagline: 'On-the-ground host helping newcomers settle',
+    description: 'Local resident or settled expat sharing real neighborhoods, healthcare, and daily life advice.',
+    filterLabel: 'Expat Mentors / Local Scouts',
+    badgeBg: 'bg-amber-50',
+    badgeText: 'text-amber-900',
+    badgeBorder: 'border-amber-200',
+    accentBar: 'bg-amber-500',
+    dotColor: 'bg-amber-500',
+  },
+  agency: {
+    id: 'agency',
+    label: 'Verified Service Agency',
+    shortLabel: 'Verified Service Agency',
+    tagline: 'Licensed visa, tax & relocation specialist',
+    description: 'Vetted relocation, immigration, property, or tax advisory helping FIRE movers transition smoothly.',
+    filterLabel: 'Verified Service Agencies',
+    badgeBg: 'bg-indigo-50',
+    badgeText: 'text-indigo-900',
+    badgeBorder: 'border-indigo-200',
+    accentBar: 'bg-indigo-600',
+    dotColor: 'bg-indigo-600',
+  },
+};
+
+export interface SocialToggleMeta {
+  key: keyof UserSocialToggles;
+  label: string;
+  shortLabel: string;
+  description: string;
+  optInNote?: string;
+  pillClass: string;
+  activeFilterClass: string;
+}
+
+export const SOCIAL_TOGGLE_META: SocialToggleMeta[] = [
+  {
+    key: 'inTownThisWeek',
+    label: 'In Town This Week',
+    shortLabel: 'In Town This Week',
+    description: 'Let members nearby know you are on the ground and free to say hello this week.',
+    pillClass: 'bg-emerald-50 text-emerald-800 border-emerald-200/90',
+    activeFilterClass: 'bg-emerald-700 text-white border-emerald-700',
+  },
+  {
+    key: 'openToCoffeeCoworking',
+    label: 'Open to Coffee / Coworking',
+    shortLabel: 'Open to Coffee / Coworking',
+    description: 'Happy to meet at a local café, compare notes over espresso, or share a coworking table.',
+    pillClass: 'bg-amber-50 text-amber-900 border-amber-200/90',
+    activeFilterClass: 'bg-amber-600 text-white border-amber-600',
+  },
+  {
+    key: 'openToDatingPartner',
+    label: 'Open to Dating / Partner for the Journey',
+    shortLabel: 'Partner for the Journey',
+    description: 'Opt-in: open to meeting a romantic partner or companion building an international life.',
+    optInNote: 'Strictly opt-in — only shown on your public profile if you enable it.',
+    pillClass: 'bg-rose-50 text-rose-800 border-rose-200/90',
+    activeFilterClass: 'bg-rose-600 text-white border-rose-600',
+  },
+];
+
+export function resolveCommunityRole(profile?: Partial<UserProfile> | null): CommunityMemberRole {
+  if (profile?.communityRole === 'mentor' || profile?.communityRole === 'agency' || profile?.communityRole === 'explorer') {
+    return profile.communityRole;
+  }
+  const occ = (profile?.occupationOrBackground || '').toLowerCase();
+  if (occ.includes('agency') || occ.includes('advisory') || occ.includes('relocation specialist') || occ.includes('immigration attorney')) {
+    return 'agency';
+  }
+  if (profile?.relocationStatus === 'Relocated & Settled') {
+    return 'mentor';
+  }
+  return 'explorer';
+}
+
+export function getActiveSocialToggles(toggles?: UserSocialToggles | null): SocialToggleMeta[] {
+  if (!toggles) return [];
+  return SOCIAL_TOGGLE_META.filter(item => Boolean(toggles[item.key]));
+}
 
 export const AVATAR_PRESETS = [
   {
@@ -583,6 +702,12 @@ export const GUEST_PROFILE: UserProfile = {
   aboutMe: '',
   occupationOrBackground: '',
   relocationStatus: 'Exploring Options',
+  communityRole: 'explorer',
+  socialToggles: {
+    inTownThisWeek: false,
+    openToCoffeeCoworking: false,
+    openToDatingPartner: false,
+  },
   role: 'member',
   languagesKnown: [],
   interests: [],
@@ -630,6 +755,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Mediterranean',
       occupationOrBackground: 'Systems Architect & Tech Veteran',
       relocationStatus: 'Scouting In-Person',
+      communityRole: 'explorer',
+      socialToggles: {
+        inTownThisWeek: false,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
       bio: 'Lifelong technologist and world traveler planning early retirement in Southern Europe. Passionate about coastal walks, good wine, and community volunteering.',
       aboutMe: 'After 20+ years building software products, I am charting a thoughtful pathway to early retirement in Portugal. I prioritize high quality accessible healthcare, an active expat and local community, temperate weather, and learning European Portuguese. I enjoy scouting new coastal towns on foot, taking regional trains, and tasting local olive oils and wines.',
       savedCountryIds: ['portugal', 'spain', 'costa-rica', 'greece'],
@@ -747,6 +878,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Mediterranean',
       occupationOrBackground: 'Art Director & Yoga Instructor',
       relocationStatus: 'Visa In-Progress',
+      communityRole: 'explorer',
+      socialToggles: {
+        inTownThisWeek: true,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: true,
+      },
       bio: 'Remote creative director and wellness practitioner transitioning to permanent Mediterranean coastal living in Valencia.',
       aboutMe: 'Seeking a calm, sunny lifestyle with thriving contemporary art scenes, organic farmers markets, and seaside cycling paths. Applying for the Spanish Non-Lucrative Visa (NLV).',
       savedCountryIds: ['spain', 'greece', 'italy'],
@@ -840,6 +977,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Tropical',
       occupationOrBackground: 'Former Financial Analyst & Cycling Enthusiast',
       relocationStatus: 'Relocated & Settled',
+      communityRole: 'mentor',
+      socialToggles: {
+        inTownThisWeek: true,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
       bio: 'FIRE early retiree living comfortably in Chiang Mai since 2023. Mountain bicycling and street food enthusiast.',
       aboutMe: 'Retired at 48 to escape dreary UK winters. Living a low-overhead, active life surrounded by misty mountains, hospitable locals, and outstanding food in Northern Thailand.',
       savedCountryIds: ['thailand', 'malaysia', 'philippines'],
@@ -931,6 +1074,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Mediterranean',
       occupationOrBackground: 'Retired Civil Engineer & Maritime Historian',
       relocationStatus: 'Relocated & Settled',
+      communityRole: 'mentor',
+      socialToggles: {
+        inTownThisWeek: false,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
       bio: 'Relocated from New Jersey to Northern Portugal 5 years ago with my wife Helen. Happy to share D7 visa, AIMA residency, and Porto healthcare advice.',
       aboutMe: 'My wife Helen and I traded suburban New Jersey winters for coastal boardwalks in Matosinhos, just outside Porto. We spend our mornings walking by the Atlantic, shopping at the Matosinhos municipal fish market, and taking regional trains across the Douro Valley.',
       savedCountryIds: ['portugal', 'spain'],
@@ -1020,6 +1169,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Mediterranean',
       occupationOrBackground: 'Former University Librarian & Expat Community Host',
       relocationStatus: 'Relocated & Settled',
+      communityRole: 'mentor',
+      socialToggles: {
+        inTownThisWeek: true,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
       bio: 'Cascais Expat Guild organizer and coastal gardener. Hosting monthly marina meetups for newcomers and long-term residents.',
       aboutMe: 'Moved from Dublin to Cascais four years ago. I organize our monthly Marina Sunset Tapas gatherings to help newly arrived retirees find reliable tax accountants, language tutors, and walking groups.',
       savedCountryIds: ['portugal', 'france', 'italy'],
@@ -1090,6 +1245,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Tropical',
       occupationOrBackground: 'Former Healthcare Operations Director',
       relocationStatus: 'Early Retired (FIRE)',
+      communityRole: 'mentor',
+      socialToggles: {
+        inTownThisWeek: false,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
       bio: 'Chicago native now living in Nimman, Chiang Mai. Happy to help fellow retirees evaluate Thai private hospitals, condos, and banking.',
       aboutMe: 'After 25 years in hospital administration in Chicago, my wife and I moved to Chiang Mai. Having worked in healthcare my whole career, I was blown away by the quality, speed, and affordability of JCI-accredited private hospitals in Thailand.',
       savedCountryIds: ['thailand', 'malaysia', 'vietnam'],
@@ -1179,6 +1340,12 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
       preferredClimate: 'Mediterranean',
       occupationOrBackground: 'Architectural Consultant & Costa del Sol Network Host',
       relocationStatus: 'Relocated & Settled',
+      communityRole: 'mentor',
+      socialToggles: {
+        inTownThisWeek: true,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: true,
+      },
       bio: 'Living in historic Málaga on the Costa del Sol. Organizing Spanish Non-Lucrative Visa workshops and Andalusian cultural walks.',
       aboutMe: 'Passionate about Mediterranean urban design, walkable historic plazas, and helping fellow retirees navigate Spanish residency, Convenio Especial public healthcare enrollment, and regional Andalusian tax rules.',
       savedCountryIds: ['spain', 'portugal', 'costa-rica'],
@@ -1230,6 +1397,156 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
           notes: 'Pura Vida lifestyle is wonderful for nature lovers; Pensionado visa threshold is very accessible.',
           rating: 4,
           wouldRetireHere: 'Definitely',
+        },
+      ],
+    },
+  },
+  {
+    id: 'usr-iberia-haven',
+    username: 'iberia.haven.relocation',
+    email: 'sofia@iberiahaven.pt',
+    password: 'password123',
+    name: 'Sofia Almeida · Iberia Haven',
+    createdAt: '2025-02-10',
+    profile: {
+      id: 'usr-iberia-haven',
+      name: 'Sofia Almeida · Iberia Haven',
+      email: 'sofia@iberiahaven.pt',
+      avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=256&q=80',
+      originCountry: 'Portugal',
+      residingCountry: 'Portugal',
+      originCity: 'Lisbon & Algarve',
+      targetCountry: 'Portugal',
+      retirementTimelineYear: 2026,
+      monthlyBudgetUSD: 2500,
+      preferredClimate: 'Mediterranean',
+      occupationOrBackground: 'Licensed D7 / Digital Nomad Visa & NIF Relocation Agency',
+      relocationStatus: 'Relocated & Settled',
+      communityRole: 'agency',
+      socialToggles: {
+        inTownThisWeek: true,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
+      bio: 'Portuguese relocation & visa specialists helping FIRE families secure NIF numbers, bank accounts, D7/NLV visas, and vetted coastal rentals.',
+      aboutMe: 'Born and raised in Lisbon, our boutique team has guided 180+ early retirees and remote families through Portuguese NIF registration, ActivoBank/Millennium onboarding, AIMA residency appointments, and transparent neighborhood scouting across Lisbon, Cascais, Silver Coast, and the Algarve.',
+      savedCountryIds: ['portugal', 'spain'],
+      rsvpMeetupIds: ['meetup-1'],
+      appliedVisas: [],
+      finances: DEFAULT_FINANCIAL_PORTFOLIO,
+      role: 'member',
+      languagesKnown: [
+        { id: 'lang-ih1', language: 'Portuguese', proficiency: 'Native' },
+        { id: 'lang-ih2', language: 'English', proficiency: 'Fluent' },
+        { id: 'lang-ih3', language: 'Spanish', proficiency: 'Fluent' },
+      ],
+      interests: [
+        'Tax Optimization & Treaties',
+        'Coastal Living & Beaches',
+        'Healthcare & Wellness',
+        'Historic Towns & Architecture',
+      ],
+      travelHistory: [
+        {
+          id: 'travel-ih1',
+          countryName: 'Portugal',
+          countryCode: 'PT',
+          flag: '🇵🇹',
+          yearVisited: 2025,
+          purpose: 'Expat Residency',
+          duration: 'Local Host',
+          favoriteSpotOrMemory: 'Morning pastel de nata in Príncipe Real and Tavira island ferry rides.',
+          notes: 'Book NIF and remote Portuguese bank setup 4–6 months ahead of your consulate D7 submission.',
+          rating: 5,
+          wouldRetireHere: 'Definitely',
+        },
+        {
+          id: 'travel-ih2',
+          countryName: 'Spain',
+          countryCode: 'ES',
+          flag: '🇪🇸',
+          yearVisited: 2024,
+          purpose: 'Work / Relocation',
+          duration: '1 month',
+          favoriteSpotOrMemory: 'Cross-border tax coordination meetings in Seville and Valencia.',
+          notes: 'Spanish NLV requires private zero-copay health insurance valid across all autonomous communities.',
+          rating: 5,
+          wouldRetireHere: 'Definitely',
+        },
+      ],
+    },
+  },
+  {
+    id: 'usr-siam-relocate',
+    username: 'siam.fire.advisory',
+    email: 'niran@siamfireadvisory.th',
+    password: 'password123',
+    name: 'Niran Patel · Siam FIRE Advisory',
+    createdAt: '2025-03-04',
+    profile: {
+      id: 'usr-siam-relocate',
+      name: 'Niran Patel · Siam FIRE Advisory',
+      email: 'niran@siamfireadvisory.th',
+      avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80',
+      originCountry: 'Thailand',
+      residingCountry: 'Thailand',
+      originCity: 'Bangkok & Chiang Mai',
+      targetCountry: 'Thailand',
+      retirementTimelineYear: 2026,
+      monthlyBudgetUSD: 1800,
+      preferredClimate: 'Tropical',
+      occupationOrBackground: 'LTR / DTV Visa, Banking & Private Healthcare Relocation Agency',
+      relocationStatus: 'Relocated & Settled',
+      communityRole: 'agency',
+      socialToggles: {
+        inTownThisWeek: false,
+        openToCoffeeCoworking: true,
+        openToDatingPartner: false,
+      },
+      bio: 'Verified Thailand & Malaysia relocation desk supporting DTV, Non-O Retirement, LTR visas, Thai banking, and condo lease reviews.',
+      aboutMe: 'Based between Bangkok and Chiang Mai, our bilingual advisory team helps FIRE movers avoid lease pitfalls, compare international health insurance policies accepted by Thai immigration, and navigate the Destination Thailand Visa (DTV) and 10-year LTR residency cleanly.',
+      savedCountryIds: ['thailand', 'malaysia'],
+      rsvpMeetupIds: ['meetup-2'],
+      appliedVisas: [],
+      finances: DEFAULT_FINANCIAL_PORTFOLIO,
+      role: 'member',
+      languagesKnown: [
+        { id: 'lang-sr1', language: 'Thai', proficiency: 'Native' },
+        { id: 'lang-sr2', language: 'English', proficiency: 'Fluent' },
+        { id: 'lang-sr3', language: 'Hindi', proficiency: 'Conversational' },
+      ],
+      interests: [
+        'Tax Optimization & Treaties',
+        'Healthcare & Wellness',
+        'Digital Nomad Tech',
+        'Expat Meetups & Socializing',
+      ],
+      travelHistory: [
+        {
+          id: 'travel-sr1',
+          countryName: 'Thailand',
+          countryCode: 'TH',
+          flag: '🇹🇭',
+          yearVisited: 2025,
+          purpose: 'Expat Residency',
+          duration: 'Local Host',
+          favoriteSpotOrMemory: 'Ari neighborhood cafés in Bangkok and Santitham coworking lounges in Chiang Mai.',
+          notes: 'Thailand DTV requires 500,000 THB liquid savings proof and unlocks 180-day extendable stays for 5 years.',
+          rating: 5,
+          wouldRetireHere: 'Definitely',
+        },
+        {
+          id: 'travel-sr2',
+          countryName: 'Malaysia',
+          countryCode: 'MY',
+          flag: '🇲🇾',
+          yearVisited: 2024,
+          purpose: 'Work / Relocation',
+          duration: '2 weeks',
+          favoriteSpotOrMemory: 'George Town heritage bungalows in Penang and KLCC coworking hubs.',
+          notes: 'Malaysia DE Rantau nomad pass and Sarawak-MM2H remain popular backups alongside Thailand.',
+          rating: 4,
+          wouldRetireHere: 'Maybe',
         },
       ],
     },

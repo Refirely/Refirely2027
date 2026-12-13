@@ -1,13 +1,23 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
-import { VisitedCountry, KnownLanguage, ClimateCategory, UserFinancialPortfolio } from '../types';
+import {
+  VisitedCountry,
+  KnownLanguage,
+  ClimateCategory,
+  UserFinancialPortfolio,
+  CommunityMemberRole,
+  UserSocialToggles,
+} from '../types';
 import {
   AVATAR_PRESETS,
   ALL_INTEREST_SUGGESTIONS,
   POPULAR_LANGUAGES,
   DEFAULT_FINANCIAL_PORTFOLIO,
   WORLD_COUNTRIES,
+  COMMUNITY_ROLE_META,
+  SOCIAL_TOGGLE_META,
+  resolveCommunityRole,
   getCountryCurrencyMacro,
   formatDualCurrency,
   getWorldCountryFlag,
@@ -17,7 +27,8 @@ import { CountryFlag } from './CountryFlag';
 import {
   X, User, Image, Globe, Languages, Heart, Plus, Trash2,
   Check, Star, Sparkles, Upload, AlertCircle, Save, MapPin,
-  DollarSign, Landmark, Coins, TrendingUp, ShieldCheck, Pencil
+  DollarSign, Landmark, Coins, TrendingUp, ShieldCheck, Pencil,
+  Compass, Building2, Coffee
 } from 'lucide-react';
 
 export const EditProfileModal: React.FC = () => {
@@ -57,6 +68,12 @@ export const EditProfileModal: React.FC = () => {
     monthlyBudgetUSD: userProfile.monthlyBudgetUSD || 2500,
     preferredClimate: userProfile.preferredClimate || 'Mediterranean',
     relocationStatus: userProfile.relocationStatus || 'Scouting In-Person',
+    communityRole: resolveCommunityRole(userProfile) as CommunityMemberRole,
+    socialToggles: {
+      inTownThisWeek: Boolean(userProfile.socialToggles?.inTownThisWeek),
+      openToCoffeeCoworking: Boolean(userProfile.socialToggles?.openToCoffeeCoworking),
+      openToDatingPartner: Boolean(userProfile.socialToggles?.openToDatingPartner),
+    } as UserSocialToggles,
     occupationOrBackground: userProfile.occupationOrBackground || '',
     bio: userProfile.bio || '',
     aboutMe: userProfile.aboutMe || '',
@@ -125,6 +142,12 @@ export const EditProfileModal: React.FC = () => {
           monthlyBudgetUSD: userProfile.monthlyBudgetUSD || 2500,
           preferredClimate: userProfile.preferredClimate || 'Mediterranean',
           relocationStatus: userProfile.relocationStatus || 'Scouting In-Person',
+          communityRole: resolveCommunityRole(userProfile) as CommunityMemberRole,
+          socialToggles: {
+            inTownThisWeek: Boolean(userProfile.socialToggles?.inTownThisWeek),
+            openToCoffeeCoworking: Boolean(userProfile.socialToggles?.openToCoffeeCoworking),
+            openToDatingPartner: Boolean(userProfile.socialToggles?.openToDatingPartner),
+          },
           occupationOrBackground: userProfile.occupationOrBackground || '',
           bio: userProfile.bio || '',
           aboutMe: userProfile.aboutMe || '',
@@ -596,6 +619,131 @@ export const EditProfileModal: React.FC = () => {
                     </div>
                   </div>
                 )}
+              </div>
+
+              {/* Community Role Selector (Explorer / Expat Mentor / Verified Service Agency) */}
+              <div className="p-3.5 rounded-2xl bg-white border border-slate-200/90 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 className="text-xs font-extrabold text-slate-900">
+                      Community Role (Shown on Your Public Profile)
+                    </h4>
+                    <p className="text-[11px] text-slate-500">
+                      Let members know whether you are planning your move, helping locally, or offering relocation services.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {(['explorer', 'mentor', 'agency'] as CommunityMemberRole[]).map(roleKey => {
+                    const meta = COMMUNITY_ROLE_META[roleKey];
+                    const isSelected = formData.communityRole === roleKey;
+                    const RoleIcon =
+                      roleKey === 'agency'
+                        ? Building2
+                        : roleKey === 'mentor'
+                        ? MapPin
+                        : Compass;
+                    return (
+                      <button
+                        key={roleKey}
+                        type="button"
+                        onClick={() => setFormData(prev => ({ ...prev, communityRole: roleKey }))}
+                        className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer ${
+                          isSelected
+                            ? 'border-teal-600 bg-teal-50/70 ring-1 ring-teal-500'
+                            : 'border-slate-200 bg-slate-50/60 hover:bg-slate-50 hover:border-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-1.5">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
+                            <RoleIcon className={`w-3.5 h-3.5 ${isSelected ? 'text-teal-700' : 'text-slate-500'}`} />
+                            <span>{meta.label}</span>
+                          </span>
+                          {isSelected && <Check className="w-3.5 h-3.5 text-teal-700 shrink-0" />}
+                        </div>
+                        <p className="text-[10.5px] text-slate-500 mt-1 leading-snug">
+                          {meta.tagline}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Social & Meetup Availability Toggles */}
+              <div className="p-3.5 rounded-2xl bg-slate-50/80 border border-slate-200/90 space-y-2.5">
+                <div>
+                  <h4 className="text-xs font-extrabold text-slate-900">
+                    Social &amp; Meetup Availability Toggles
+                  </h4>
+                  <p className="text-[11px] text-slate-500">
+                    Toggle these on so other expats and mentors can see when you are open to connect on your profile card and public page.
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {SOCIAL_TOGGLE_META.map(toggle => {
+                    const isEnabled = Boolean(formData.socialToggles?.[toggle.key]);
+                    const ToggleIcon =
+                      toggle.key === 'inTownThisWeek'
+                        ? MapPin
+                        : toggle.key === 'openToCoffeeCoworking'
+                        ? Coffee
+                        : Heart;
+                    return (
+                      <button
+                        key={toggle.key}
+                        type="button"
+                        role="switch"
+                        aria-checked={isEnabled}
+                        onClick={() =>
+                          setFormData(prev => ({
+                            ...prev,
+                            socialToggles: {
+                              ...prev.socialToggles,
+                              [toggle.key]: !prev.socialToggles?.[toggle.key],
+                            },
+                          }))
+                        }
+                        className={`text-left p-2.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                          isEnabled
+                            ? toggle.key === 'openToDatingPartner'
+                              ? 'border-rose-300 bg-rose-50/80'
+                              : toggle.key === 'openToCoffeeCoworking'
+                              ? 'border-amber-300 bg-amber-50/80'
+                              : 'border-emerald-300 bg-emerald-50/80'
+                            : 'border-slate-200 bg-white hover:border-slate-300'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold text-slate-900 leading-tight">
+                            <ToggleIcon
+                              className={`w-3.5 h-3.5 shrink-0 ${
+                                isEnabled
+                                  ? toggle.key === 'openToDatingPartner'
+                                    ? 'text-rose-600'
+                                    : toggle.key === 'openToCoffeeCoworking'
+                                    ? 'text-amber-600'
+                                    : 'text-emerald-600'
+                                  : 'text-slate-400'
+                              }`}
+                            />
+                            <span>{toggle.label}</span>
+                          </span>
+                          <span
+                            className={`w-8 h-4.5 rounded-full p-0.5 transition-colors shrink-0 flex items-center ${
+                              isEnabled ? 'bg-teal-600 justify-end' : 'bg-slate-200 justify-start'
+                            }`}
+                          >
+                            <span className="w-3.5 h-3.5 rounded-full bg-white shadow-2xs" />
+                          </span>
+                        </div>
+                        <p className="text-[10.5px] text-slate-500 leading-snug">
+                          {toggle.optInNote || toggle.description}
+                        </p>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {/* Compact Row 1: Name, Email, Occupation */}

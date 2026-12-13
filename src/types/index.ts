@@ -21,6 +21,7 @@ export type ViewState =
   | 'visa-check'
   | 'digital-passport'
   | 'community'
+  | 'public-profile'
   | 'meetups'
   | 'messages'
   | 'dashboard'
@@ -323,6 +324,14 @@ export interface UserFreedomMapPreferences {
   updatedAt: string;
 }
 
+export type CommunityMemberRole = 'explorer' | 'mentor' | 'agency';
+
+export interface UserSocialToggles {
+  inTownThisWeek?: boolean;
+  openToCoffeeCoworking?: boolean;
+  openToDatingPartner?: boolean;
+}
+
 export interface UserProfile {
   id: string;
   name: string;
@@ -343,6 +352,8 @@ export interface UserProfile {
   aboutMe?: string;
   occupationOrBackground?: string;
   relocationStatus?: 'Exploring Options' | 'Scouting In-Person' | 'Visa In-Progress' | 'Relocated & Settled' | 'Early Retired (FIRE)';
+  communityRole?: CommunityMemberRole;
+  socialToggles?: UserSocialToggles;
   languagesKnown?: KnownLanguage[];
   interests?: string[];
   travelHistory?: VisitedCountry[];

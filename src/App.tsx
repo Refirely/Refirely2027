@@ -20,6 +20,7 @@ import { AuthModal } from './components/AuthModal';
 import { EditProfileModal } from './components/EditProfileModal';
 import { FirebaseConnectionModal } from './components/FirebaseConnectionModal';
 import { PublicProfileModal } from './components/PublicProfileModal';
+import { PublicProfilePage } from './components/PublicProfilePage';
 import { MessageNotificationToast } from './components/MessageNotificationToast';
 import { FeedbackWidget } from './components/FeedbackWidget';
 import { FontThemeStudio } from './components/FontThemeStudio';
@@ -56,6 +57,8 @@ const MainContent: React.FC = () => {
     closeShareFireCardModal,
     isAndroidApp,
     enterAndroidAppPreview,
+    selectedPublicProfileId,
+    pendingPublicProfileSlug,
   } = useApp();
 
   const [brandKitOpen, setBrandKitOpen] = useState(false);
@@ -150,7 +153,13 @@ const MainContent: React.FC = () => {
       <div className="flex-1">
         <AnimatePresence mode="wait">
           <motion.div
-            key={currentView === 'country-detail' ? `country-${selectedCountry?.id}` : currentView}
+            key={
+              currentView === 'country-detail'
+                ? `country-${selectedCountry?.id}`
+                : currentView === 'public-profile'
+                ? `profile-${selectedPublicProfileId || pendingPublicProfileSlug || 'view'}`
+                : currentView
+            }
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -165,6 +174,7 @@ const MainContent: React.FC = () => {
             {currentView === 'visa-check' && <VisaCheckPage />}
             {currentView === 'digital-passport' && <DigitalPassportStudio />}
             {currentView === 'community' && <CommunityHub />}
+            {currentView === 'public-profile' && <PublicProfilePage />}
             {currentView === 'meetups' && <MeetupsView />}
             {currentView === 'messages' && (
               isAuthenticated && currentUserId !== 'guest' ? (
@@ -192,7 +202,6 @@ const MainContent: React.FC = () => {
       <AuthModal />
       <EditProfileModal />
       <FirebaseConnectionModal />
-      <PublicProfileModal />
       <BrandKitModal isOpen={brandKitOpen} onClose={() => setBrandKitOpen(false)} />
       <FeedbackWidget />
       <FontThemeStudio />

@@ -4,7 +4,8 @@ import {
   RelocationChecklistTask, Region, ClimateCategory, VisitedCountry, KnownLanguage, 
   UserAccount, CountryJournalEntry, InterestLevel, UserFinancialPortfolio, SortByType,
   InAppMessageNotification, FeedbackReport, FeedbackType, FeedbackStatus, FeedbackPriority,
-  FireNumbersRating, DossierDownloadRecord, Persona, BadgeCategory
+  FireNumbersRating, DossierDownloadRecord, Persona, BadgeCategory,
+  CommunityMemberRole, UserSocialToggles
 } from '../types';
 import type { ShareFireCardPayload } from '../components/ShareableFireCardModal';
 import { INITIAL_COUNTRIES } from '../data/countries';
@@ -67,6 +68,7 @@ export type AppView =
   | 'visa-check'
   | 'digital-passport'
   | 'community' 
+  | 'public-profile'
   | 'meetups' 
   | 'messages' 
   | 'dashboard' 
@@ -109,6 +111,8 @@ interface AppContextType {
     preferredClimate?: ClimateCategory | 'Any';
     relocationStatus?: 'Exploring Options' | 'Scouting In-Person' | 'Visa In-Progress' | 'Relocated & Settled' | 'Early Retired (FIRE)';
     occupationOrBackground?: string;
+    communityRole?: CommunityMemberRole;
+    socialToggles?: UserSocialToggles;
     bio?: string;
     aboutMe?: string;
     avatarUrl?: string;
@@ -159,6 +163,10 @@ interface AppContextType {
   // Public Member Profiles (Strictly Non-Admin Registered Users)
   publicMemberAccounts: UserAccount[];
   selectedPublicProfileId: string | null;
+  selectedPublicProfileAccount: UserAccount | null;
+  pendingPublicProfileSlug: string | null;
+  isResolvingPublicProfile: boolean;
+  previousViewBeforeProfile: AppView;
   openPublicProfile: (identifier: string) => boolean;
   closePublicProfile: () => void;
 
@@ -365,6 +373,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const initialRoute = React.useMemo(() => parseUrlToRoute(countries), []);
   const [currentView, setCurrentView] = useState<AppView>(() => {
     try {
+      if (initialRoute.view === 'public-profile' && initialRoute.profileSlug) {
+        return 'public-profile';
+      }
       if (typeof window !== 'undefined') {
         const initParams = new URLSearchParams(window.location.search);
         if (
@@ -384,6 +395,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return initialRoute.view;
   });
   const [activeCountryId, setActiveCountryId] = useState<string>(initialRoute.countryId || 'portugal');
+  const [previousViewBeforeProfile, setPreviousViewBeforeProfile] = useState<AppView>('community');
+  const [pendingPublicProfileSlug, setPendingPublicProfileSlug] = useState<string | null>(
+    initialRoute.profileSlug || null
+  );
   const isPopStateNavigationRef = React.useRef<boolean>(false);
 
   const [isAndroidApp, setIsAndroidApp] = useState<boolean>(() => checkIsAndroidApp());
@@ -423,15 +438,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (parsed.countryId) {
         setActiveCountryId(parsed.countryId);
       }
+      if (parsed.view === 'public-profile' && parsed.profileSlug) {
+        setPendingPublicProfileSlug(parsed.profileSlug);
+      } else {
+        setPendingPublicProfileSlug(null);
+      }
       setCurrentView(parsed.view);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, [countries]);
 
-  // Synchronize URL address bar when currentView or activeCountryId changes
+  // Synchronize URL address bar when currentView or activeCountryId changes (except public-profile which manages its own slug URL)
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (currentView === 'public-profile') {
+      return;
+    }
     if (isPopStateNavigationRef.current) {
       isPopStateNavigationRef.current = false;
       return;
@@ -510,6 +533,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     'usr-margaret',
     'usr-david',
     'usr-carlos',
+    'usr-iberia-haven',
+    'usr-siam-relocate',
   ]);
   const activelyDeletingIdsRef = React.useRef<Set<string>>(new Set());
 
@@ -798,6 +823,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       secondary.digitalPassport ||
       cachedLocalAccProfile?.digitalPassport;
 
+    const resolvedCommunityRole =
+      primary.communityRole ||
+      secondary.communityRole ||
+      cachedLocalAccProfile?.communityRole ||
+      'explorer';
+
+    const resolvedSocialToggles: UserSocialToggles = {
+      inTownThisWeek:
+        primary.socialToggles?.inTownThisWeek ??
+        secondary.socialToggles?.inTownThisWeek ??
+        cachedLocalAccProfile?.socialToggles?.inTownThisWeek ??
+        false,
+      openToCoffeeCoworking:
+        primary.socialToggles?.openToCoffeeCoworking ??
+        secondary.socialToggles?.openToCoffeeCoworking ??
+        cachedLocalAccProfile?.socialToggles?.openToCoffeeCoworking ??
+        false,
+      openToDatingPartner:
+        primary.socialToggles?.openToDatingPartner ??
+        secondary.socialToggles?.openToDatingPartner ??
+        cachedLocalAccProfile?.socialToggles?.openToDatingPartner ??
+        false,
+    };
+
     return {
       ...DEFAULT_ACCOUNTS[0].profile,
       ...cachedLocalAccProfile,
@@ -805,6 +854,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ...primary,
       ...(resolvedFreedomMapQuiz ? { freedomMapQuiz: resolvedFreedomMapQuiz } : {}),
       ...(resolvedDigitalPassport ? { digitalPassport: resolvedDigitalPassport } : {}),
+      communityRole: resolvedCommunityRole,
+      socialToggles: resolvedSocialToggles,
       id: resolvedId,
       name:
         (customSavedName && !isGuestPlaceholder(customSavedName) ? customSavedName.trim() : '') ||
@@ -901,7 +952,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Strictly exclude any accounts marked deleted
           const nonDeleted = parsed.filter(acc => acc && acc.id && !deletedUserIds.has(acc.id));
           const repaired = nonDeleted.map(acc => {
-            const healedProfile = mergeUserProfiles(acc.profile, null, false);
+            const matchingDefault = DEFAULT_ACCOUNTS.find(d => d.id === acc.id);
+            const healedBase = mergeUserProfiles(acc.profile, null, false);
+            const healedProfile: UserProfile = matchingDefault
+              ? {
+                  ...healedBase,
+                  communityRole: acc.profile?.communityRole || matchingDefault.profile.communityRole || healedBase.communityRole,
+                  socialToggles: acc.profile?.socialToggles
+                    ? healedBase.socialToggles
+                    : matchingDefault.profile.socialToggles || healedBase.socialToggles,
+                }
+              : healedBase;
             if (acc.id === 'usr-ganesh' || acc.email?.toLowerCase() === 'ganesh.indireddy@gmail.com') {
               const currentAvatar = healedProfile.avatarUrl || '';
               const cleanedAvatar = isSampleStockAvatar(currentAvatar) ? savedGooglePhoto : currentAvatar;
@@ -922,7 +983,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           // Always ensure primary admin account usr-ganesh exists
           const hasGanesh = repaired.some(a => a.id === 'usr-ganesh' || a.email?.toLowerCase() === 'ganesh.indireddy@gmail.com');
-          const finalAccounts = hasGanesh ? repaired : [DEFAULT_ACCOUNTS[0], ...repaired];
+          let finalAccounts = hasGanesh ? repaired : [DEFAULT_ACCOUNTS[0], ...repaired];
+
+          // One-time seed of new Verified Service Agency demo accounts for existing browsers (unless deleted)
+          const agencySeedKey = `${LOCAL_STORAGE_KEY}_agency_demo_seeded_v1`;
+          if (localStorage.getItem(agencySeedKey) !== 'true') {
+            const existingIds = new Set(finalAccounts.map(a => a.id));
+            const newAgencies = DEFAULT_ACCOUNTS.filter(
+              d => (d.id === 'usr-iberia-haven' || d.id === 'usr-siam-relocate') && !existingIds.has(d.id) && !deletedUserIds.has(d.id)
+            );
+            if (newAgencies.length > 0) {
+              finalAccounts = [...finalAccounts, ...newAgencies];
+            }
+            localStorage.setItem(agencySeedKey, 'true');
+          }
 
           // If accounts have already been seeded or modified, NEVER re-insert missing default test personas!
           if (isAccountsSeeded) {
@@ -1638,8 +1712,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return GUEST_PROFILE;
   });
 
-  // Public Member Profile modal state (excludes admin role / admin user)
+  // Public Member Profile full-page state (excludes admin role / admin user)
   const [selectedPublicProfileId, setSelectedPublicProfileId] = useState<string | null>(null);
+  const [directFetchedPublicAccount, setDirectFetchedPublicAccount] = useState<UserAccount | null>(null);
+  const [isResolvingPublicProfile, setIsResolvingPublicProfile] = useState<boolean>(
+    Boolean(initialRoute.profileSlug)
+  );
+
   const publicMemberAccounts = React.useMemo(
     () => {
       const deletedUserIds = getDeletedUserAccountIds();
@@ -1657,59 +1736,245 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     [registeredAccounts, currentUserId, userProfile]
   );
 
-  const openPublicProfile = (identifier: string): boolean => {
-    const clean = (identifier || '').trim().toLowerCase();
-    if (!clean) return false;
-    const matched = publicMemberAccounts.find(acc => {
-      const idMatch = acc.id.toLowerCase() === clean;
-      const usernameMatch = (acc.username || '').toLowerCase() === clean;
-      const nameLower = (acc.profile.name || acc.name || '').toLowerCase();
-      const nameMatch =
+  const matchAccountBySlug = (accountsList: UserAccount[], rawIdentifier: string): UserAccount | undefined => {
+    const decoded = (() => {
+      try {
+        return decodeURIComponent(rawIdentifier);
+      } catch {
+        return rawIdentifier;
+      }
+    })();
+    const clean = decoded.trim().toLowerCase().replace(/^@+/, '');
+    if (!clean) return undefined;
+    const cleanSlug = clean.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    return accountsList.find(acc => {
+      const idLower = acc.id.toLowerCase();
+      const usernameLower = (acc.username || '').toLowerCase();
+      const sanitizedUsername = sanitizePublicHandle(acc.username || '').toLowerCase();
+      const sanitizedId = sanitizePublicHandle(acc.id).toLowerCase();
+      const nameLower = (acc.profile.name || acc.name || '').trim().toLowerCase();
+      const nameSlug = nameLower.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const nameDot = nameLower.replace(/[^a-z0-9]+/g, '.').replace(/^\.|\.$/g, '');
+
+      if (
+        idLower === clean ||
+        usernameLower === clean ||
+        sanitizedUsername === clean ||
+        sanitizedId === clean ||
         nameLower === clean ||
-        (clean.includes(nameLower.split(' ')[0]) && clean.includes(nameLower.split(' ').slice(-1)[0]));
-      return idMatch || usernameMatch || nameMatch;
+        (cleanSlug && (nameSlug === cleanSlug || idLower === cleanSlug || usernameLower === cleanSlug)) ||
+        nameDot === clean
+      ) {
+        return true;
+      }
+      const parts = nameLower.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2 && clean.includes(parts[0]) && clean.includes(parts[parts.length - 1])) {
+        return true;
+      }
+      return false;
     });
-    if (matched) {
-      setSelectedPublicProfileId(matched.id);
-      return true;
-    }
-    return false;
   };
 
-  const closePublicProfile = () => setSelectedPublicProfileId(null);
+  const selectedPublicProfileAccount = React.useMemo<UserAccount | null>(() => {
+    if (selectedPublicProfileId) {
+      const fromList = publicMemberAccounts.find(a => a.id === selectedPublicProfileId);
+      if (fromList) return fromList;
+      if (directFetchedPublicAccount && directFetchedPublicAccount.id === selectedPublicProfileId) {
+        return directFetchedPublicAccount;
+      }
+    }
+    if (pendingPublicProfileSlug) {
+      const matched = matchAccountBySlug(publicMemberAccounts, pendingPublicProfileSlug);
+      if (matched) return matched;
+      if (directFetchedPublicAccount) {
+        const directMatch = matchAccountBySlug([directFetchedPublicAccount], pendingPublicProfileSlug);
+        if (directMatch) return directMatch;
+      }
+    }
+    return null;
+  }, [selectedPublicProfileId, pendingPublicProfileSlug, publicMemberAccounts, directFetchedPublicAccount]);
 
-  // Listen to selectedPublicProfileId to update SEO and push history state
+  const openPublicProfile = (identifier: string): boolean => {
+    const clean = (identifier || '').trim();
+    if (!clean) return false;
+    if (currentView !== 'public-profile') {
+      setPreviousViewBeforeProfile(currentView);
+    }
+    setPendingPublicProfileSlug(clean);
+    const matched = matchAccountBySlug(publicMemberAccounts, clean);
+    if (matched) {
+      setSelectedPublicProfileId(matched.id);
+      setIsResolvingPublicProfile(false);
+    } else {
+      setSelectedPublicProfileId(null);
+      setIsResolvingPublicProfile(true);
+    }
+    setCurrentView('public-profile');
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    return Boolean(matched);
+  };
+
+  const closePublicProfile = () => {
+    setSelectedPublicProfileId(null);
+    setPendingPublicProfileSlug(null);
+    setDirectFetchedPublicAccount(null);
+    setIsResolvingPublicProfile(false);
+    const returnView = previousViewBeforeProfile && previousViewBeforeProfile !== 'public-profile'
+      ? previousViewBeforeProfile
+      : 'community';
+    setCurrentView(returnView);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  // Resolve pending shared profile links dynamically as publicMemberAccounts load or via direct Firestore lookup
+  useEffect(() => {
+    if (currentView !== 'public-profile') {
+      setIsResolvingPublicProfile(false);
+      return;
+    }
+    const slug = pendingPublicProfileSlug?.trim();
+    if (!slug) {
+      setIsResolvingPublicProfile(false);
+      return;
+    }
+
+    const localMatch = matchAccountBySlug(publicMemberAccounts, slug);
+    if (localMatch) {
+      if (selectedPublicProfileId !== localMatch.id) {
+        setSelectedPublicProfileId(localMatch.id);
+      }
+      setIsResolvingPublicProfile(false);
+      return;
+    }
+
+    let cancelled = false;
+    setIsResolvingPublicProfile(true);
+
+    const resolveFromFirestore = async () => {
+      try {
+        // Attempt direct doc lookup by ID in /savedAccounts and /users, plus full collection scan for username/handle match
+        const cleanDocId = sanitizeAccountId(slug);
+        const candidates: UserAccount[] = [];
+
+        try {
+          const directSaved = await getDoc(doc(db, 'savedAccounts', cleanDocId));
+          if (directSaved.exists()) {
+            const raw = directSaved.data() as UserAccount;
+            if (raw && raw.profile && isPublicMemberAccount(raw)) {
+              candidates.push({ ...raw, id: raw.id || directSaved.id });
+            }
+          }
+        } catch {}
+
+        if (candidates.length === 0) {
+          try {
+            const savedSnap = await getDocs(collection(db, 'savedAccounts'));
+            savedSnap.forEach(d => {
+              const raw = d.data() as UserAccount;
+              if (raw && raw.profile && isPublicMemberAccount(raw)) {
+                candidates.push({ ...raw, id: raw.id || d.id });
+              }
+            });
+          } catch {}
+        }
+
+        if (candidates.length === 0) {
+          try {
+            const directUser = await getDoc(doc(db, 'users', cleanDocId));
+            if (directUser.exists()) {
+              const raw = directUser.data() as Partial<UserProfile> & { activeAccountId?: string; username?: string };
+              const built: UserAccount = {
+                id: raw.activeAccountId || directUser.id,
+                username: raw.username || raw.activeAccountId || directUser.id,
+                email: raw.email || '',
+                name: raw.name || 'Expat Member',
+                createdAt: '2026-01-01',
+                profile: mergeUserProfiles(null, { ...raw, id: raw.activeAccountId || directUser.id }, true),
+              };
+              if (isPublicMemberAccount(built)) {
+                candidates.push(built);
+              }
+            }
+          } catch {}
+        }
+
+        if (!cancelled) {
+          const cloudMatch = matchAccountBySlug(candidates, slug);
+          if (cloudMatch) {
+            const healedMatch: UserAccount = {
+              ...cloudMatch,
+              profile: mergeUserProfiles(cloudMatch.profile, null, false),
+            };
+            setDirectFetchedPublicAccount(healedMatch);
+            setSelectedPublicProfileId(healedMatch.id);
+          }
+          setIsResolvingPublicProfile(false);
+        }
+      } catch {
+        if (!cancelled) {
+          setIsResolvingPublicProfile(false);
+        }
+      }
+    };
+
+    const timer = setTimeout(() => {
+      resolveFromFirestore();
+    }, 150);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [currentView, pendingPublicProfileSlug, publicMemberAccounts]);
+
+  // Synchronize URL & SEO when viewing a dedicated Public Profile page (never wipes ?profile= on mount!)
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    if (selectedPublicProfileId) {
-      const matched = publicMemberAccounts.find(a => a.id === selectedPublicProfileId);
-      if (matched) {
-        updatePublicProfileSeo(matched);
-        const shareUrl = `/?profile=${encodeURIComponent(matched.username || matched.id)}`;
+    if (currentView !== 'public-profile') return;
+
+    if (selectedPublicProfileAccount) {
+      updatePublicProfileSeo(selectedPublicProfileAccount);
+      const preferredSlug =
+        sanitizePublicHandle(selectedPublicProfileAccount.username || '') ||
+        selectedPublicProfileAccount.id;
+      const shareUrl = `/?profile=${encodeURIComponent(preferredSlug)}`;
+      const currentFull = window.location.pathname + window.location.search;
+      if (isPopStateNavigationRef.current) {
+        isPopStateNavigationRef.current = false;
+        return;
+      }
+      if (currentFull !== shareUrl) {
         try {
-          window.history.pushState({ profileId: matched.id }, '', shareUrl);
+          if (window.location.search.includes('profile=')) {
+            window.history.replaceState(
+              { view: 'public-profile', profileId: selectedPublicProfileAccount.id },
+              '',
+              shareUrl
+            );
+          } else {
+            window.history.pushState(
+              { view: 'public-profile', profileId: selectedPublicProfileAccount.id },
+              '',
+              shareUrl
+            );
+          }
         } catch {}
       }
-    } else {
-      const targetUrl = getViewUrl(currentView, currentView === 'country-detail' ? activeCountryId : undefined);
-      try {
-        window.history.pushState({ view: currentView }, '', targetUrl);
-      } catch {}
+    } else if (pendingPublicProfileSlug) {
+      const shareUrl = `/?profile=${encodeURIComponent(pendingPublicProfileSlug)}`;
+      const currentFull = window.location.pathname + window.location.search;
+      if (currentFull !== shareUrl && !window.location.search.includes('profile=')) {
+        try {
+          window.history.pushState({ view: 'public-profile', profileSlug: pendingPublicProfileSlug }, '', shareUrl);
+        } catch {}
+      }
     }
-  }, [selectedPublicProfileId, publicMemberAccounts, currentView, activeCountryId]);
-
-  // Check URL query parameter on mount for ?profile=...
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    const profileParam = params.get('profile')?.trim();
-    if (profileParam) {
-      const timer = setTimeout(() => {
-        openPublicProfile(profileParam);
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+  }, [currentView, selectedPublicProfileAccount, pendingPublicProfileSlug]);
 
   // Filters & Persona Lens
   const [searchQuery, setSearchQuery] = useState('');
@@ -3797,6 +4062,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     preferredClimate?: ClimateCategory | 'Any';
     relocationStatus?: 'Exploring Options' | 'Scouting In-Person' | 'Visa In-Progress' | 'Relocated & Settled' | 'Early Retired (FIRE)';
     occupationOrBackground?: string;
+    communityRole?: CommunityMemberRole;
+    socialToggles?: UserSocialToggles;
     bio?: string;
     aboutMe?: string;
     avatarUrl?: string;
@@ -3824,6 +4091,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const newId = desiredIdRaw;
+    const resolvedSignupRole: CommunityMemberRole = data.communityRole || 'explorer';
     const baseNewProfile: UserProfile = {
       id: newId,
       name: data.name.trim(),
@@ -3839,10 +4107,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       savedCountryIds: [data.targetCountry?.toLowerCase().replace(/\s+/g, '-') || 'portugal'],
       rsvpMeetupIds: [],
       appliedVisas: [],
-      bio: data.bio || `Aspiring retiree heading to ${data.targetCountry || 'abroad'}.`,
+      bio: data.bio || (
+        resolvedSignupRole === 'agency'
+          ? `Verified relocation & visa service agency helping FIRE movers settle in ${data.residingCountry || data.targetCountry || 'abroad'}.`
+          : resolvedSignupRole === 'mentor'
+          ? `Local expat mentor in ${data.residingCountry || data.originCountry || 'abroad'} helping FIRE explorers plan their move.`
+          : `Aspiring FIRE explorer heading to ${data.targetCountry || 'abroad'}.`
+      ),
       aboutMe: data.aboutMe || '',
-      occupationOrBackground: data.occupationOrBackground || 'Retiree',
-      relocationStatus: data.relocationStatus || 'Exploring Options',
+      occupationOrBackground:
+        data.occupationOrBackground ||
+        (resolvedSignupRole === 'agency'
+          ? 'Relocation & Visa Advisory Agency'
+          : resolvedSignupRole === 'mentor'
+          ? 'Expat Mentor & Local Scout'
+          : 'FIRE Explorer'),
+      relocationStatus:
+        data.relocationStatus ||
+        (resolvedSignupRole === 'explorer' ? 'Exploring Options' : 'Relocated & Settled'),
+      communityRole: resolvedSignupRole,
+      socialToggles: {
+        inTownThisWeek: Boolean(data.socialToggles?.inTownThisWeek),
+        openToCoffeeCoworking: Boolean(data.socialToggles?.openToCoffeeCoworking),
+        openToDatingPartner: Boolean(data.socialToggles?.openToDatingPartner),
+      },
       finances: {
         ...DEFAULT_FINANCIAL_PORTFOLIO,
         updatedAt: new Date().toISOString().split('T')[0],
@@ -6058,6 +6346,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         closeShareFireCardModal,
         publicMemberAccounts,
         selectedPublicProfileId,
+        selectedPublicProfileAccount,
+        pendingPublicProfileSlug,
+        isResolvingPublicProfile,
+        previousViewBeforeProfile,
         openPublicProfile,
         closePublicProfile,
         userProfile,
