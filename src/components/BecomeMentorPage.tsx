@@ -43,7 +43,6 @@ import {
   FOUNDING_THAILAND_INSIDER_EARNED_BADGE,
 } from '../data/thailandMentors';
 import {
-  KnownLanguage,
   MentorApplication,
   PublicThailandInsiderProfile,
   ThailandVisaType,
@@ -106,6 +105,7 @@ export const BecomeMentorPage: React.FC = () => {
   const [languagesSpoken, setLanguagesSpoken] = useState<string[]>(['English', 'Hindi']);
   const [payoutPreference, setPayoutPreference] = useState('');
   const [shortBio, setShortBio] = useState('');
+  const [adminMessage, setAdminMessage] = useState('');
 
   const [uploadingHeadshot, setUploadingHeadshot] = useState(false);
   const [uploadingProof, setUploadingProof] = useState(false);
@@ -369,6 +369,7 @@ export const BecomeMentorPage: React.FC = () => {
       languagesSpoken,
       payoutPreference: payoutPreference.trim(),
       ...(shortBio.trim() ? { bio: shortBio.trim() } : {}),
+      ...(adminMessage.trim() ? { adminMessage: adminMessage.trim() } : {}),
       status: 'pending',
       createdAt: nowIso,
       updatedAt: nowIso,
@@ -377,9 +378,11 @@ export const BecomeMentorPage: React.FC = () => {
     try {
       await setDoc(doc(db, 'mentorApplications', appId), payload);
 
-      // Build strictly NON-SENSITIVE public Thailand Insider data for the member's profile page.
-      // Private fields (fullLegalName, email, privateWhatsApp, residencyProofUrl, payoutPreference)
-      // are deliberately excluded.
+      // Save strictly NON-SENSITIVE Thailand Insider preview in `pending` state.
+      // PublicProfilePage hides `pending` entries from all other visitors and shows
+      // a private "Pending Review" status card ONLY to the applicant until an Admin approves.
+      // Private fields (fullLegalName, email, privateWhatsApp, residencyProofUrl,
+      // payoutPreference, adminMessage) are NEVER stored here.
       const publicInsiderProfile: PublicThailandInsiderProfile = {
         applicationId: appId,
         corridor: 'india-thailand',
@@ -396,46 +399,12 @@ export const BecomeMentorPage: React.FC = () => {
         languagesSpoken,
         ...(shortBio.trim() ? { shortBio: shortBio.trim() } : {}),
         ...(safeSocial ? { socialUrl: safeSocial } : {}),
-        verificationStatus: userProfile.isVerifiedMentor ? 'approved' : 'pending',
+        verificationStatus: 'pending',
         submittedAt: nowIso,
-        ...(userProfile.thailandInsiderProfile?.verifiedAt
-          ? { verifiedAt: userProfile.thailandInsiderProfile.verifiedAt }
-          : {}),
       };
 
-      // Merge spoken languages into user's public languagesKnown without duplicates
-      const existingLanguages: KnownLanguage[] = Array.isArray(userProfile.languagesKnown)
-        ? userProfile.languagesKnown
-        : [];
-      const existingLangLower = new Set(existingLanguages.map(l => l.language.toLowerCase()));
-      const mergedLanguages: KnownLanguage[] = [
-        ...existingLanguages,
-        ...languagesSpoken
-          .filter(lang => !existingLangLower.has(lang.toLowerCase()))
-          .map(lang => ({
-            id: `lang-th-${lang.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-            language: lang,
-            proficiency: 'Fluent' as const,
-          })),
-      ];
-
-      const publicBioText = shortBio.trim();
-      const shouldUpdateBio =
-        Boolean(publicBioText) &&
-        (!userProfile.bio ||
-          userProfile.bio.trim().length < 10 ||
-          userProfile.bio.toLowerCase().includes('exploring international retirement'));
-
       updateUserProfile({
-        name: displayName.trim(),
-        avatarUrl: headshotUrl.trim(),
-        originCountry: 'India',
-        residingCountry: 'Thailand',
-        originCity: `${resolvedNeighborhood}, ${resolvedCity}`,
-        corridor: 'india-thailand',
-        languagesKnown: mergedLanguages,
         thailandInsiderProfile: publicInsiderProfile,
-        ...(shouldUpdateBio ? { bio: publicBioText } : {}),
       });
 
       setSubmittedApplicationId(appId);
@@ -477,21 +446,22 @@ export const BecomeMentorPage: React.FC = () => {
                 Application Received, {displayName}!
               </h1>
               <p className="text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed">
-                Our Refirely verification team will review your LinkedIn profile, 20-second intro video, and residency proof within 24–48 hours. Once approved, your permanent{' '}
-                <strong className="text-emerald-800">Founding Thailand Insider</strong> medallion and public mentor card go live on{' '}
-                <span className="font-semibold text-slate-900">/country/thailand</span> and{' '}
+                Our Refirely verification team will review your LinkedIn profile, 20-second intro video, residency proof, and private admin note within 24–48 hours.{' '}
+                <strong className="text-slate-900">Nothing from this application is shown to other users while pending.</strong> Once approved, only your non-sensitive Thailand Insider details, Public About Me, and permanent{' '}
+                <strong className="text-emerald-800">Founding Thailand Insider</strong> badge go live on your profile,{' '}
+                <span className="font-semibold text-slate-900">/country/thailand</span>, and{' '}
                 <span className="font-semibold text-slate-900">/expats</span>.
               </p>
             </div>
 
             <div className="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 text-left max-w-lg mx-auto space-y-2 text-xs text-slate-600">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                   Application Reference
                 </span>
                 <span className="font-mono font-bold text-slate-900">{submittedApplicationId}</span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                   Corridor &amp; Hub
                 </span>
@@ -499,20 +469,20 @@ export const BecomeMentorPage: React.FC = () => {
                   🇮🇳 {originCityIndia === 'Other' ? customOriginCityIndia : originCityIndia} → 🇹🇭 {thailandNeighborhood}, {thailandCity === 'Other' ? customThailandCity : thailandCity}
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
-                  Public Profile Sync
+                  Visibility Status
                 </span>
-                <span className="font-bold text-teal-700">
-                  Non-sensitive Thailand Insider details are now live on your profile
+                <span className="font-bold text-amber-700 text-right">
+                  Pending Approval · Hidden from others (visible only to you)
                 </span>
               </div>
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                   Privacy Guarantee
                 </span>
-                <span className="font-bold text-emerald-700">
-                  Legal Name, WhatsApp, Email, Proof &amp; Payout remain private
+                <span className="font-bold text-emerald-700 text-right">
+                  Legal Name, Email, WhatsApp, Proof, Payout &amp; Admin Note stay private
                 </span>
               </div>
             </div>
@@ -524,7 +494,7 @@ export const BecomeMentorPage: React.FC = () => {
                 className="px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white text-sm font-bold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] inline-flex items-center gap-2 shadow-md cursor-pointer"
               >
                 <Eye className="w-4 h-4" />
-                <span>View My Public Profile →</span>
+                <span>Check Pending Status on My Profile →</span>
               </button>
               <button
                 type="button"
@@ -733,7 +703,7 @@ export const BecomeMentorPage: React.FC = () => {
             <div>
               <h2 className="text-lg font-extrabold text-slate-900">1. Identity &amp; Private Contact</h2>
               <p className="text-xs text-slate-500">
-                Only your Public Display Name and Headshot appear publicly. Legal name, email, and WhatsApp stay strictly confidential.
+                Your Public Display Name and Headshot go live on your profile &amp; directory card <strong>only after Admin approval</strong>. Legal name, account email, and WhatsApp stay strictly private forever.
               </p>
             </div>
             <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-bold shrink-0">
@@ -761,7 +731,7 @@ export const BecomeMentorPage: React.FC = () => {
             <label className="space-y-1.5 block">
               <span className="text-xs font-extrabold text-slate-700">
                 Public Display Name <span className="text-rose-500">*</span>
-                <span className="ml-1.5 text-[10px] font-semibold text-emerald-600">(Shown on directory card &amp; profile)</span>
+                <span className="ml-1.5 text-[10px] font-semibold text-emerald-600">(Shown publicly only after approval)</span>
               </span>
               <input
                 type="text"
@@ -1288,20 +1258,68 @@ export const BecomeMentorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Optional Short Bio */}
-          <label className="space-y-1.5 block">
-            <span className="text-xs font-extrabold text-slate-700">
-              Short Public Mentor Note <span className="text-slate-400 font-semibold">(Optional)</span>
-            </span>
-            <textarea
-              rows={2}
-              maxLength={400}
-              value={shortBio}
-              onChange={e => setShortBio(e.target.value)}
-              placeholder="Briefly share your Thailand story (e.g., Moved from Hyderabad to Sukhumvit in 2023 on DTV, happy to walk you through condo leases and Indian vegetarian groceries)."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-500 outline-none text-sm resize-none"
-            />
-          </label>
+          {/* Separate Text Areas: 1) Public About Me & 2) Private Message for Admin */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
+            {/* 1. Public About Me (Visible ONLY after Admin Approval) */}
+            <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/40 p-4 space-y-2.5">
+              <label className="space-y-1.5 block">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">
+                    <Globe className="w-3.5 h-3.5 text-emerald-700" />
+                    <span>About Me (For Public Profile Display)</span>
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-extrabold uppercase tracking-wider">
+                    Public After Approval
+                  </span>
+                </div>
+                <p className="text-[11px] text-emerald-900/85 leading-relaxed">
+                  <strong>Only this text</strong> (plus your display name, headshot, hub, origin city, tenure, visa type, expertise &amp; languages) will appear publicly on your profile &amp; Thailand Insider card <strong>after an Admin approves your application</strong>. It stays hidden from others while pending.
+                </p>
+                <textarea
+                  rows={4}
+                  maxLength={1000}
+                  value={shortBio}
+                  onChange={e => setShortBio(e.target.value)}
+                  placeholder="Share your Thailand relocation story for fellow Indians (e.g., Moved from Hyderabad to Sukhumvit in 2023 on a DTV visa. Happy to walk you through condo leases, international hospitals, and vegetarian groceries)."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm resize-y"
+                />
+              </label>
+              <div className="flex items-center justify-between text-[10px] text-emerald-800/80 font-medium">
+                <span>Do not include private phone numbers, email, or sensitive IDs here.</span>
+                <span className="font-mono">{shortBio.length}/1000</span>
+              </div>
+            </div>
+
+            {/* 2. Private Message for Admin (Never shown publicly) */}
+            <div className="rounded-2xl border border-amber-200/90 bg-amber-50/45 p-4 space-y-2.5">
+              <label className="space-y-1.5 block">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-amber-950 flex items-center gap-1.5">
+                    <Lock className="w-3.5 h-3.5 text-amber-700" />
+                    <span>Private Message for Admin</span>
+                  </span>
+                  <span className="px-2 py-0.5 rounded-md bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">
+                    Private · Admin Only
+                  </span>
+                </div>
+                <p className="text-[11px] text-amber-950/85 leading-relaxed">
+                  Optional note for the Refirely verification team (e.g., explanation of your visa stamp, condo lease name spelling, best time to reach you on WhatsApp, or extra context). <strong>Never shown publicly</strong> on your profile or mentor card.
+                </p>
+                <textarea
+                  rows={4}
+                  maxLength={2000}
+                  value={adminMessage}
+                  onChange={e => setAdminMessage(e.target.value)}
+                  placeholder="Optional private message for the Refirely Admin reviewing your application..."
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm resize-y"
+                />
+              </label>
+              <div className="flex items-center justify-between text-[10px] text-amber-900/80 font-medium">
+                <span>Strictly confidential — visible only to verified Refirely Admins.</span>
+                <span className="font-mono">{adminMessage.length}/2000</span>
+              </div>
+            </div>
+          </div>
 
           {/* Payout Preference */}
           <div className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 space-y-2">
@@ -1322,7 +1340,7 @@ export const BecomeMentorPage: React.FC = () => {
               />
             </label>
             <p className="text-[11px] text-emerald-800 font-medium">
-              You earn <strong>₹1,500</strong> out of every <strong>₹1,999</strong> 30-minute Reality Check video call. Stored privately for admin payouts only.
+              You earn <strong>₹1,500</strong> out of every <strong>₹1,999</strong> 30-minute Reality Check video call. Stored privately for admin payouts only — never shown publicly.
             </p>
           </div>
         </div>
@@ -1332,7 +1350,7 @@ export const BecomeMentorPage: React.FC = () => {
           <div className="flex items-center gap-2 text-xs text-slate-500">
             <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>
-              Zero spam. Private contact details, payout ID, and residency proofs are strictly restricted to Refirely Admins.
+              Nothing goes public until an Admin approves your application. Private contact details, payout ID, residency proof, and Admin note stay confidential forever.
             </span>
           </div>
           <button

@@ -533,6 +533,12 @@ export const PublicProfilePage: React.FC = () => {
             const insider = profile.thailandInsiderProfile;
             const isApprovedInsider =
               insider.verificationStatus === 'approved' || Boolean(profile.isVerifiedMentor);
+
+            // Until the application is approved by Admin, do NOT display it publicly to other users.
+            if (!isApprovedInsider && !isSelf) {
+              return null;
+            }
+
             const relocatedMonthLabel =
               MONTH_OPTIONS.find(m => m.value === insider.relocatedMonth)?.label?.slice(0, 3) || '';
             const safePublicSocialUrl = insider.socialUrl
@@ -573,9 +579,35 @@ export const PublicProfilePage: React.FC = () => {
             };
 
             return (
-              <section className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/60 via-white to-amber-50/50 shadow-sm overflow-hidden">
-                <div className="h-1.5 w-full bg-gradient-to-r from-amber-400 via-emerald-500 to-teal-600" />
+              <section
+                className={`rounded-2xl border shadow-sm overflow-hidden ${
+                  isApprovedInsider
+                    ? 'border-emerald-200/90 bg-gradient-to-br from-emerald-50/60 via-white to-amber-50/50'
+                    : 'border-amber-200/90 bg-gradient-to-br from-amber-50/60 via-white to-slate-50/60'
+                }`}
+              >
+                <div
+                  className={`h-1.5 w-full bg-gradient-to-r ${
+                    isApprovedInsider
+                      ? 'from-amber-400 via-emerald-500 to-teal-600'
+                      : 'from-amber-400 via-orange-400 to-amber-500'
+                  }`}
+                />
                 <div className="p-6 space-y-5">
+                  {!isApprovedInsider && isSelf && (
+                    <div className="rounded-xl bg-amber-50 border border-amber-200/90 px-4 py-3 flex items-start gap-2.5 text-xs text-amber-950">
+                      <Lock className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
+                      <div className="space-y-0.5">
+                        <p className="font-extrabold">
+                          Your Founding Thailand Insider application is Pending Admin Approval (Visible Only to You)
+                        </p>
+                        <p className="text-amber-900/85 leading-relaxed">
+                          Other members cannot see this section yet. Once a Refirely Admin verifies and approves your application, only the non-sensitive preview below and your Public About Me text will appear publicly on your profile &amp; mentor directory.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="space-y-1.5">
                       <div className="flex flex-wrap items-center gap-2">
@@ -590,12 +622,14 @@ export const PublicProfilePage: React.FC = () => {
                         ) : (
                           <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-300 text-amber-900 text-[11px] font-bold">
                             <Clock className="w-3.5 h-3.5 text-amber-700" />
-                            <span>Founding Insider Verification Pending</span>
+                            <span>Pending Admin Review · Private Preview</span>
                           </span>
                         )}
                       </div>
                       <h2 className="font-display text-lg font-bold text-slate-900 tracking-tight">
-                        Thailand Relocation &amp; Expat Mentor Profile
+                        {isApprovedInsider
+                          ? 'Thailand Relocation & Expat Mentor Profile'
+                          : 'Pending Thailand Insider Preview (Hidden from Others)'}
                       </h2>
                     </div>
 

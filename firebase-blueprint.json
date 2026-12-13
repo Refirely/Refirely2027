@@ -694,6 +694,16 @@
         "expertiseTopics": { "type": "array" },
         "languagesSpoken": { "type": "array" },
         "payoutPreference": { "type": "string", "maxLength": 150 },
+        "bio": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Public About Me bio text displayed on the mentor profile and directory card only after Admin approval"
+        },
+        "adminMessage": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Private message strictly for the Refirely Admin verification team (never displayed publicly)"
+        },
         "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
         "createdAt": { "type": "string", "maxLength": 40 },
         "updatedAt": { "type": "string", "maxLength": 40 }

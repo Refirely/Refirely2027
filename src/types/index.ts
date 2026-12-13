@@ -891,7 +891,10 @@ export interface MentorApplication {
   expertiseTopics: string[];
   languagesSpoken: string[];
   payoutPreference: string;
+  /** Public "About Me" text displayed on profile & mentor card ONLY after Admin approval */
   bio?: string;
+  /** Strictly private message for Refirely Admin reviewers (never shown publicly) */
+  adminMessage?: string;
   status: MentorApplicationStatus;
   reviewedBy?: string;
   reviewedAt?: string;

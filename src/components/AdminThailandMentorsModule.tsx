@@ -19,6 +19,11 @@ import {
   ShieldCheck,
   Clock,
   Globe,
+  Trash2,
+  Lock,
+  FileText,
+  MessageSquare,
+  User,
 } from 'lucide-react';
 import {
   collection,
@@ -26,6 +31,7 @@ import {
   doc,
   setDoc,
   updateDoc,
+  deleteDoc,
   arrayUnion,
   orderBy,
   query,
@@ -33,6 +39,7 @@ import {
 import { db, auth, handleFirestoreError, OperationType } from '../firebase';
 import { useApp } from '../context/AppContext';
 import {
+  KnownLanguage,
   MentorApplication,
   MentorBooking,
   PublicThailandMentor,
@@ -40,6 +47,7 @@ import {
   MentorApplicationStatus,
 } from '../types';
 import {
+  MONTH_OPTIONS,
   sanitizeSafeExternalUrl,
   isSafeImageSrc,
   formatDurationInThailand,
@@ -48,7 +56,13 @@ import {
 } from '../data/thailandMentors';
 import { BadgePill } from './BadgePill';
 
-export const AdminThailandMentorsModule: React.FC = () => {
+interface AdminThailandMentorsModuleProps {
+  onPendingCountChange?: (pendingCount: number) => void;
+}
+
+export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProps> = ({
+  onPendingCountChange,
+}) => {
   const { registeredAccounts, userProfile } = useApp();
 
   const [subView, setSubView] = useState<'applications' | 'bookings'>('applications');
@@ -57,6 +71,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
   const [bookings, setBookings] = useState<MentorBooking[]>([]);
   const [loading, setLoading] = useState(true);
   const [processingId, setProcessingId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [proofModalImage, setProofModalImage] = useState<{ src: string; name: string } | null>(null);
@@ -107,6 +122,12 @@ export const AdminThailandMentorsModule: React.FC = () => {
     [applications, bookings]
   );
 
+  useEffect(() => {
+    if (!loading && onPendingCountChange) {
+      onPendingCountChange(counts.pending);
+    }
+  }, [loading, counts.pending, onPendingCountChange]);
+
   const filteredApplications = useMemo(() => {
     if (statusFilter === 'all') return applications;
     return applications.filter(a => a.status === statusFilter);
@@ -141,7 +162,8 @@ export const AdminThailandMentorsModule: React.FC = () => {
       const targetUserId = app.applicantUserId || matchedAccount?.id;
 
       if (targetUserId && /^[a-zA-Z0-9_-]+$/.test(targetUserId)) {
-        // Strictly non-sensitive public profile block for the member's public profile page
+        // Strictly non-sensitive public profile block for the member's public profile page.
+        // ONLY includes the Public About Me (`app.bio`) — NEVER `app.adminMessage` or private fields.
         const approvedPublicInsiderProfile: PublicThailandInsiderProfile = {
           applicationId: app.id,
           corridor: 'india-thailand',
@@ -163,13 +185,36 @@ export const AdminThailandMentorsModule: React.FC = () => {
           verifiedAt: nowIso,
         };
 
-        // Update users/{userId}
+        const existingLanguages: KnownLanguage[] = Array.isArray(matchedAccount?.profile?.languagesKnown)
+          ? matchedAccount.profile.languagesKnown
+          : [];
+        const existingLangLower = new Set(existingLanguages.map(l => l.language.toLowerCase()));
+        const mergedLanguages: KnownLanguage[] = [
+          ...existingLanguages,
+          ...(app.languagesSpoken || [])
+            .filter(lang => !existingLangLower.has(lang.toLowerCase()))
+            .map(lang => ({
+              id: `lang-th-${lang.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+              language: lang,
+              proficiency: 'Fluent' as const,
+            })),
+        ];
+
+        const publicHubText = `${app.thailandNeighborhood}, ${app.thailandCity}`;
+
+        // Update users/{userId} — publish public mentor info ONLY on approval
         await setDoc(
           doc(db, 'users', targetUserId),
           {
             id: targetUserId,
-            name: matchedAccount?.name || app.displayName,
+            name: app.displayName || matchedAccount?.name || 'Thailand Insider',
             email: matchedAccount?.email || app.email,
+            ...(isSafeImageSrc(app.headshotUrl) ? { avatarUrl: app.headshotUrl } : {}),
+            originCountry: 'India',
+            residingCountry: 'Thailand',
+            originCity: publicHubText,
+            languagesKnown: mergedLanguages,
+            ...(app.bio ? { bio: app.bio } : {}),
             role: matchedAccount?.profile?.role || 'member',
             communityRole: 'mentor',
             memberRole: 'expat_mentor',
@@ -204,11 +249,18 @@ export const AdminThailandMentorsModule: React.FC = () => {
             doc(db, 'savedAccounts', matchedAccount.id),
             {
               id: matchedAccount.id,
-              name: matchedAccount.name,
+              name: app.displayName || matchedAccount.name,
               email: matchedAccount.email,
               updatedAt: nowIso,
               profile: {
                 ...matchedAccount.profile,
+                name: app.displayName || matchedAccount.profile.name,
+                ...(isSafeImageSrc(app.headshotUrl) ? { avatarUrl: app.headshotUrl } : {}),
+                originCountry: 'India',
+                residingCountry: 'Thailand',
+                originCity: publicHubText,
+                languagesKnown: mergedLanguages,
+                ...(app.bio ? { bio: app.bio } : {}),
                 communityRole: 'mentor',
                 memberRole: 'expat_mentor',
                 corridor: 'india-thailand',
@@ -223,11 +275,11 @@ export const AdminThailandMentorsModule: React.FC = () => {
       }
 
       // 3. Publish strictly PUBLIC-SAFE mentor card to thailandMentors/{mentorId}
-      // Explicitly omit privateWhatsApp, email, payoutPreference, residencyProofUrl, fullLegalName
+      // Explicitly omit privateWhatsApp, email, payoutPreference, residencyProofUrl, fullLegalName, adminMessage
       const mentorId = `mentor_${app.id.replace(/[^a-zA-Z0-9_-]/g, '')}`;
       const publicMentorDoc: PublicThailandMentor = {
         id: mentorId,
-        userId: targetUserId,
+        ...(targetUserId ? { userId: targetUserId } : {}),
         applicationId: app.id,
         displayName: app.displayName,
         headshotUrl: app.headshotUrl,
@@ -245,7 +297,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
         linkedinVerified: true,
         residencyVerified: true,
         badges: ['founding_thailand_insider'],
-        shortBio: app.bio,
+        ...(app.bio ? { shortBio: app.bio } : {}),
         callPriceINR: 1999,
         callDurationMinutes: 30,
         publishedAt: nowIso,
@@ -303,6 +355,26 @@ export const AdminThailandMentorsModule: React.FC = () => {
         // displayed below
       }
       setError('Could not reject application. Check admin authentication.');
+    } finally {
+      setProcessingId(null);
+    }
+  };
+
+  const handleDeleteApplication = async (app: MentorApplication) => {
+    setProcessingId(app.id);
+    setError(null);
+    try {
+      await deleteDoc(doc(db, 'mentorApplications', app.id));
+      setApplications(prev => prev.filter(item => item.id !== app.id));
+      setConfirmDeleteId(null);
+      showToast(`Deleted mentor application for ${app.displayName} (${app.id}).`);
+    } catch (err) {
+      try {
+        handleFirestoreError(err, OperationType.DELETE, `mentorApplications/${app.id}`);
+      } catch {
+        // displayed below
+      }
+      setError('Could not delete application. Please verify you are signed in with a verified Admin email.');
     } finally {
       setProcessingId(null);
     }
@@ -457,6 +529,9 @@ export const AdminThailandMentorsModule: React.FC = () => {
                 : sanitizeSafeExternalUrl(app.residencyProofUrl);
               const isBusy = processingId === app.id;
 
+              const relocatedMonthName =
+                MONTH_OPTIONS.find(m => m.value === app.relocatedMonth)?.label || `Month ${app.relocatedMonth}`;
+
               return (
                 <div
                   key={app.id}
@@ -478,13 +553,13 @@ export const AdminThailandMentorsModule: React.FC = () => {
                             No Photo
                           </div>
                         )}
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div className="flex flex-wrap items-center gap-2">
                             <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
                               {app.displayName}
                             </h3>
                             <span className="text-xs font-semibold text-slate-500">
-                              (Legal: {app.fullLegalName})
+                              (Legal Name: <strong className="text-slate-700">{app.fullLegalName}</strong>)
                             </span>
                             <span
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
@@ -509,21 +584,30 @@ export const AdminThailandMentorsModule: React.FC = () => {
                             <span className="inline-flex items-center gap-1">
                               <Calendar className="w-3.5 h-3.5 text-amber-600" />
                               <span>
-                                {app.monthsInThailand} months ({formatDurationInThailand(app.monthsInThailand)})
+                                Since {relocatedMonthName} {app.relocatedYear} · {app.monthsInThailand} mos ({formatDurationInThailand(app.monthsInThailand)})
                               </span>
                             </span>
-                            <span className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold">
-                              {getShortVisaLabel(app.visaType)}
+                            <span
+                              title={app.visaType}
+                              className="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-900 text-[11px] font-bold"
+                            >
+                              {app.visaType}
                             </span>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-0.5">
-                            <span>Email: <strong className="text-slate-700">{app.email}</strong></span>
-                            <span>Private WhatsApp: <strong className="text-slate-700">{app.privateWhatsApp}</strong></span>
+                            <span>Email: <strong className="text-slate-800">{app.email}</strong></span>
+                            <span>Private WhatsApp: <strong className="text-slate-800">{app.privateWhatsApp}</strong></span>
                             <span className="inline-flex items-center gap-1">
                               <IndianRupee className="w-3 h-3 text-emerald-600" />
-                              <span>Payout: <strong className="text-slate-700">{app.payoutPreference}</strong></span>
+                              <span>Payout: <strong className="text-slate-800">{app.payoutPreference}</strong></span>
                             </span>
+                            {app.applicantUserId && (
+                              <span className="inline-flex items-center gap-1 font-mono text-[10px]">
+                                <User className="w-3 h-3 text-slate-400" />
+                                <span>UID: {app.applicantUserId}</span>
+                              </span>
+                            )}
                           </div>
                         </div>
                       </div>
@@ -533,6 +617,52 @@ export const AdminThailandMentorsModule: React.FC = () => {
                       )}
                     </div>
 
+                    {/* Full Submitted Text Areas: 1) Public About Me & 2) Private Message for Admin */}
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+                      <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/45 p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-950 flex items-center gap-1.5">
+                            <FileText className="w-3.5 h-3.5 text-emerald-700" />
+                            <span>Public &ldquo;About Me&rdquo; (Displayed Publicly After Approval)</span>
+                          </span>
+                          <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">
+                            Public Bio
+                          </span>
+                        </div>
+                        {app.bio && app.bio.trim() ? (
+                          <p className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                            {app.bio}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-slate-400 italic">
+                            Applicant did not enter a public &ldquo;About Me&rdquo; bio.
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="rounded-2xl border border-amber-200/90 bg-amber-50/50 p-4 space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-extrabold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                            <MessageSquare className="w-3.5 h-3.5 text-amber-700" />
+                            <span>Private Message for Admin</span>
+                          </span>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold">
+                            <Lock className="w-2.5 h-2.5" />
+                            <span>Admin Only</span>
+                          </span>
+                        </div>
+                        {app.adminMessage && app.adminMessage.trim() ? (
+                          <p className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                            {app.adminMessage}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-slate-400 italic">
+                            No private message to Admin included.
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
                     {/* Verification Inspection Links */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                       {safeLinkedin ? (
@@ -540,6 +670,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
                           href={safeLinkedin}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={safeLinkedin}
                           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-extrabold transition-colors"
                         >
                           <span className="inline-flex items-center gap-1.5">
@@ -559,6 +690,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
                           href={safeIntroVideo}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={safeIntroVideo}
                           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-950 text-xs font-extrabold transition-colors"
                         >
                           <span className="inline-flex items-center gap-1.5">
@@ -592,6 +724,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
                           href={safeProofExternal}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={safeProofExternal}
                           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-950 text-xs font-extrabold transition-colors"
                         >
                           <span className="inline-flex items-center gap-1.5">
@@ -611,6 +744,7 @@ export const AdminThailandMentorsModule: React.FC = () => {
                           href={safeSocial}
                           target="_blank"
                           rel="noopener noreferrer"
+                          title={safeSocial}
                           className="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-950 text-xs font-extrabold transition-colors"
                         >
                           <span className="inline-flex items-center gap-1.5">
@@ -647,13 +781,53 @@ export const AdminThailandMentorsModule: React.FC = () => {
                       </span>
                     </div>
 
-                    {/* 1-Click Approval / Rejection Bar */}
+                    {/* 1-Click Approval / Rejection / Delete Bar */}
                     <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-                      <span className="text-[11px] text-slate-400 font-mono">
-                        Submitted: {new Date(app.createdAt).toLocaleString()} · Visa: {app.visaType}
-                      </span>
+                      <div className="text-[11px] text-slate-400 font-mono space-y-0.5">
+                        <div>
+                          App ID: {app.id} · Submitted: {new Date(app.createdAt).toLocaleString()}
+                        </div>
+                        {app.reviewedAt && (
+                          <div className="text-slate-500">
+                            Reviewed by {app.reviewedBy || 'admin'} on {new Date(app.reviewedAt).toLocaleString()}
+                          </div>
+                        )}
+                      </div>
 
-                      <div className="flex flex-wrap items-center gap-2.5">
+                      <div className="flex flex-wrap items-center gap-2">
+                        {confirmDeleteId === app.id ? (
+                          <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-50 border border-rose-300">
+                            <span className="text-[11px] font-bold text-rose-900">Delete permanently?</span>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => handleDeleteApplication(app)}
+                              className="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer disabled:opacity-50"
+                            >
+                              {isBusy ? 'Deleting...' : 'Confirm'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => setConfirmDeleteId(null)}
+                              className="px-2 py-1 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold cursor-pointer"
+                            >
+                              Cancel
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            disabled={isBusy}
+                            onClick={() => setConfirmDeleteId(app.id)}
+                            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:border-rose-300 hover:bg-rose-50 text-slate-600 hover:text-rose-700 text-xs font-extrabold transition-colors cursor-pointer disabled:opacity-50"
+                            title="Delete this application"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>Delete</span>
+                          </button>
+                        )}
+
                         {app.status !== 'rejected' && (
                           <button
                             type="button"

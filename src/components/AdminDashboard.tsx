@@ -34,6 +34,8 @@ import {
 import { BadgePill } from './BadgePill';
 import { BadgeShowcaseCard } from './BadgeShowcase';
 import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
+import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { db } from '../firebase';
 
 type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
 
@@ -83,10 +85,30 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
   const [pioneerInput, setPioneerInput] = useState<string>(String(earlyPioneerThreshold));
   const [isSavingThreshold, setIsSavingThreshold] = useState(false);
+  const [pendingMentorAppsCount, setPendingMentorAppsCount] = useState<number>(0);
 
   React.useEffect(() => {
     setPioneerInput(String(earlyPioneerThreshold));
   }, [earlyPioneerThreshold]);
+
+  // Live count of pending Thailand Mentor applications for the sidebar badge
+  React.useEffect(() => {
+    if (!firebaseUser?.uid) return;
+    const pendingQuery = query(
+      collection(db, 'mentorApplications'),
+      where('status', '==', 'pending')
+    );
+    const unsubscribe = onSnapshot(
+      pendingQuery,
+      snapshot => {
+        setPendingMentorAppsCount(snapshot.size);
+      },
+      () => {
+        // Non-fatal if admin auth session is still hydrating
+      }
+    );
+    return () => unsubscribe();
+  }, [firebaseUser?.uid]);
 
   const handleSavePioneerThreshold = async (valToSave?: number | string) => {
     const rawVal = valToSave !== undefined ? valToSave : pioneerInput;
@@ -892,18 +914,23 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                   : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-950'
               }`}
             >
-              <span className="flex items-center gap-2.5">
-                <UserCheck className="w-4 h-4 text-emerald-500" />
-                <span>Thailand Mentor Apps</span>
+              <span className="flex items-center gap-2.5 min-w-0">
+                <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
+                <span className="truncate">Thailand Mentor Apps</span>
               </span>
               <span
-                className={`text-[10px] font-extrabold px-1.5 py-0.5 rounded ${
-                  activeTab === 'thailand-mentors'
-                    ? 'bg-amber-400/25 text-amber-200'
-                    : 'bg-emerald-50 text-emerald-800'
+                title={`${pendingMentorAppsCount} pending Thailand Mentor application${pendingMentorAppsCount === 1 ? '' : 's'}`}
+                className={`font-mono tabular-nums text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
+                  pendingMentorAppsCount > 0
+                    ? activeTab === 'thailand-mentors'
+                      ? 'bg-amber-400 text-slate-950'
+                      : 'bg-amber-500 text-white shadow-2xs'
+                    : activeTab === 'thailand-mentors'
+                      ? 'bg-white/15 text-emerald-100'
+                      : 'bg-emerald-50 text-emerald-800'
                 }`}
               >
-                🇮🇳→🇹🇭
+                {pendingMentorAppsCount > 0 ? `${pendingMentorAppsCount} pending` : '0'}
               </span>
             </button>
 
@@ -2570,7 +2597,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB: THAILAND MENTOR APPLICATIONS & 1-CLICK APPROVAL
             ========================================================= */}
-            {activeTab === 'thailand-mentors' && <AdminThailandMentorsModule />}
+            {activeTab === 'thailand-mentors' && (
+              <AdminThailandMentorsModule onPendingCountChange={setPendingMentorAppsCount} />
+            )}
 
             {/* =========================================================
                 TAB: EXPAT HONORS & PROFILE BADGES GOVERNANCE
