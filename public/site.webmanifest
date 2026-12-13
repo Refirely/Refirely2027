@@ -1,11 +1,12 @@
 {
   "name": "ReFirely - Where Your Freedom Goes Further",
   "short_name": "ReFirely",
-  "description": "Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visas & connect with expats.",
+  "description": "Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#4f46e5",
+  "categories": ["finance", "travel", "lifestyle", "utilities"],
   "shortcuts": [
     {
       "name": "Global Visa Check",
@@ -26,10 +27,16 @@
       "url": "/fire-calculator"
     },
     {
-      "name": "Scout & Hop Planner",
-      "short_name": "Scout & Hop",
-      "description": "Build multi-stop scouting itineraries & track Schengen 90/180 days",
-      "url": "/scout"
+      "name": "Verified Expats & Mentors",
+      "short_name": "Expats",
+      "description": "Connect with verified expats, local scouts & Founding Thailand Insiders",
+      "url": "/expats"
+    },
+    {
+      "name": "Become a Thailand Insider",
+      "short_name": "Thailand Mentor",
+      "description": "Apply to become a verified Founding Thailand Insider expat mentor",
+      "url": "/become-a-mentor"
     },
     {
       "name": "Digital Passport Studio",

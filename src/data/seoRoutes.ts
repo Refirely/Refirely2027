@@ -23,14 +23,14 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     path: '/',
     title: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
     description:
-      'Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check global visas & connect with expats.',
+      'Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.',
     keywords:
-      'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, expat meetups worldwide',
+      'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, retire in Thailand from India, Thailand DTV visa for Indians, Founding Thailand Insider expat mentor, Bangkok Phuket Chiang Mai expats, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Thailand LTR retirement visa, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, verified expat mentors, expat meetups worldwide',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1408',
     ogImageHeight: '768',
-    ogImageAlt: 'ReFirely – Retire Early Abroad (FIRE), Digital Nomad & Global Visa Check Platform',
+    ogImageAlt: 'ReFirely – Retire Early Abroad (FIRE), Digital Nomad, Expat Mentors & Global Visa Check',
     schemaType: 'WebApplication',
     schemaName: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
   },
@@ -41,7 +41,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Check visa rules for 205+ countries by passport class (Ordinary, Official, Diplomatic, Special) and held U.S. or Schengen visas with official links.',
     keywords:
-      'global visa checker 2026, do I need a visa, check visa requirement by nationality and destination, how many countries can I visit visa free, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, diplomatic vs official passport visa rules, Turkey green passport visa free countries, UK visa Ireland exemption, passport mobility explorer, official embassy visa portal, ReFirely visa check',
+      'global visa checker 2026, do I need a visa, check visa requirement by nationality and destination, how many countries can I visit visa free, India to Thailand visa requirements, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, diplomatic vs official passport visa rules, Turkey green passport visa free countries, UK visa Ireland exemption, passport mobility explorer, official embassy visa portal, ReFirely visa check',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/visa-check.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1408',
@@ -57,7 +57,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Filter and rank 209 countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds, safety & care.',
     keywords:
-      'explore retirement havens, best countries to retire abroad 2026, digital nomad countries ranked, filter countries by monthly budget, lowest cost of living countries, fiber internet speeds by country, retirement visa income requirements, digital nomad visa directory, ReFirely explore',
+      'explore retirement havens, best countries to retire abroad 2026, digital nomad countries ranked, filter countries by monthly budget, cheapest countries to retire early, lowest cost of living countries, fiber internet speeds by country, retirement visa income requirements, digital nomad visa directory, retire in Thailand Portugal Spain Malaysia, ReFirely explore',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1408',
@@ -73,7 +73,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Compare any of 209 countries side by side on monthly budgets, nomad burn, retirement & DNV visas, fiber internet, apartment rents, taxes & healthcare.',
     keywords:
-      'compare countries to retire abroad, side by side cost of living comparison, Portugal vs Spain retirement, Costa Rica vs Panama retirement, Thailand vs Malaysia retirement, Spain vs Portugal digital nomad, compare retirement visas, compare nomad cash burn, ReFirely compare',
+      'compare countries to retire abroad, side by side cost of living comparison, Portugal vs Spain retirement, Costa Rica vs Panama retirement, Thailand vs Malaysia retirement, Thailand vs Vietnam expat cost of living, Spain vs Portugal digital nomad, compare retirement visas, compare nomad cash burn, ReFirely compare',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/compare-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1408',
@@ -89,7 +89,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Plan multi-stop relocation scouting trips before moving abroad. Track Schengen 90/180-day visa limits, estimate monthly travel burn & map city routes.',
     keywords:
-      'scout and hop trip planner, relocation scouting trip, Schengen 90 180 day visa calculator, slow travel itinerary builder, sabbatical budget planner, test drive retirement abroad, ReFirely scout',
+      'scout and hop trip planner, relocation scouting trip, Schengen 90 180 day visa calculator, slow travel itinerary builder, sabbatical budget planner, test drive retirement abroad, Southeast Asia scouting itinerary, Europe slow travel visa tracker, ReFirely scout',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/scout-hop.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1280',
@@ -101,18 +101,18 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   community: {
     view: 'community',
     path: '/expats',
-    title: 'Verified Expats Directory & Relocation Forum | ReFirely',
+    title: 'Verified Expats, Mentors & Thailand Insiders | ReFirely',
     description:
-      'Connect with verified expats, early retirees (FIRE), and digital nomads worldwide. Explore member profiles, earned badges, countries visited & forums.',
+      'Connect with verified expats, Founding Thailand Insiders, local scouts & agencies. Filter by In Town This Week, coffee/coworking & book 1:1 mentor calls.',
     keywords:
-      'verified expats directory, expat relocation community, early retirees abroad forum, digital nomad network, expat profile badges, ask expats abroad, ReFirely expats',
+      'verified expats directory, expat mentors and local scouts, Founding Thailand Insider directory, Indian expats in Thailand Bangkok Phuket Chiang Mai, book Thailand relocation mentor call, verified relocation service agencies, expat coffee coworking meetups, early retirees abroad community, digital nomad network, ReFirely expats',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1280',
     ogImageHeight: '960',
-    ogImageAlt: 'Verified Expats Directory & Relocation Community on ReFirely',
+    ogImageAlt: 'Verified Expats, Mentors, Local Scouts & Founding Thailand Insiders on ReFirely',
     schemaType: 'CollectionPage',
-    schemaName: 'Verified Expats Directory, Profile Badges & Discussion Forum',
+    schemaName: 'Verified Expats, Mentors, Local Scouts & Thailand Insiders Directory',
   },
   meetups: {
     view: 'meetups',
@@ -121,7 +121,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Discover and RSVP to expat coffee socials, scouting dinners, and virtual meetups in Portugal, Spain, Thailand, Costa Rica, Panama, Malaysia & beyond.',
     keywords:
-      'expat meetups worldwide, digital nomad meetups, early retiree coffee socials, expat events Portugal Spain Thailand Costa Rica, relocation networking, ReFirely meetups',
+      'expat meetups worldwide, digital nomad meetups, early retiree coffee socials, Bangkok Chiang Mai Phuket expat meetups, Lisbon Valencia expat events, relocation networking, ReFirely meetups',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1280',
@@ -137,7 +137,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Calculate your international FIRE number and nomad cash runway across 209 countries. See where you can retire today (100%+ funded) with the 4% rule.',
     keywords:
-      'FIRE calculator abroad, international FIRE calculator, where can I retire right now calculator, geoarbitrage calculator, 4 percent rule retirement abroad, retire early abroad calculator, FIRE number by country, countries close to FIRE retirement, 10 year inflation stress test retirement, digital nomad runway calculator, monthly cash burn simulator, safe withdrawal rate SWR calculator, early retirement overseas, ReFirely FIRE calculator',
+      'FIRE calculator abroad, international FIRE calculator, where can I retire right now calculator, geoarbitrage calculator, 4 percent rule retirement abroad, retire early abroad calculator, FIRE calculator India to Thailand, FIRE number by country, countries close to FIRE retirement, 10 year inflation stress test retirement, digital nomad runway calculator, monthly cash burn simulator, safe withdrawal rate SWR calculator, early retirement overseas, ReFirely FIRE calculator',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1280',
@@ -198,14 +198,14 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     path: '/become-a-mentor',
     title: 'Become a Founding Thailand Insider (Expat Mentor) | ReFirely',
     description:
-      'Living in Bangkok, Phuket, or Chiang Mai? Apply in 2 minutes to become a Founding Thailand Insider, earn the permanent medallion badge & ₹1,500 per 30-min call.',
+      'Living in Bangkok, Phuket, or Chiang Mai? Apply in 2 minutes to become a Founding Thailand Insider, earn a permanent badge & ₹1,500 per 30-min call.',
     keywords:
-      'Thailand expat mentor, Founding Thailand Insider, India to Thailand relocation mentor, Bangkok expat advisor, Phuket Indian expats, Chiang Mai FIRE mentor, Thailand DTV visa mentor, ReFirely become a mentor',
+      'Thailand expat mentor, Founding Thailand Insider, India to Thailand relocation mentor, Indian expats in Bangkok Sukhumvit Silom Ari, Indian expats in Phuket Bang Tao Rawai, Indian expats in Chiang Mai Nimman, Thailand DTV visa mentor, Thailand LTR Non-O visa guide, FEMA LRS remittances Thailand, earn as expat mentor Thailand, ReFirely become a mentor',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/expats-meetups.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1280',
     ogImageHeight: '960',
-    ogImageAlt: 'Become a Founding Thailand Insider on ReFirely',
+    ogImageAlt: 'Become a Founding Thailand Insider (Verified Expat Mentor) on ReFirely',
     schemaType: 'WebPage',
     schemaName: 'Become a Founding Thailand Insider – ReFirely Expat Mentor Application',
   },
@@ -222,15 +222,26 @@ export interface FeaturedVisaCorridor {
 
 export const FEATURED_VISA_CORRIDORS: FeaturedVisaCorridor[] = [
   // Popular ordinary passport travel, Top 12 Retirement Haven & Top 12 Nomad corridors
+  { slug: 'in-to-th', originCode: 'IN', destinationCode: 'TH', priority: '0.95' },
   { slug: 'in-to-pt', originCode: 'IN', destinationCode: 'PT', priority: '0.85' },
-  { slug: 'in-to-th', originCode: 'IN', destinationCode: 'TH', priority: '0.85' },
   { slug: 'in-to-ae', originCode: 'IN', destinationCode: 'AE', priority: '0.85' },
+  { slug: 'in-to-sg', originCode: 'IN', destinationCode: 'SG', priority: '0.9' },
   { slug: 'in-to-jp', originCode: 'IN', destinationCode: 'JP', priority: '0.85' },
   { slug: 'in-to-gb', originCode: 'IN', destinationCode: 'GB', priority: '0.85' },
+  { slug: 'in-to-us', originCode: 'IN', destinationCode: 'US', priority: '0.85' },
+  { slug: 'in-to-ca', originCode: 'IN', destinationCode: 'CA', priority: '0.85' },
+  { slug: 'in-to-au', originCode: 'IN', destinationCode: 'AU', priority: '0.85' },
+  { slug: 'in-to-de', originCode: 'IN', destinationCode: 'DE', priority: '0.85' },
+  { slug: 'in-to-fr', originCode: 'IN', destinationCode: 'FR', priority: '0.85' },
+  { slug: 'in-to-ch', originCode: 'IN', destinationCode: 'CH', priority: '0.85' },
   { slug: 'in-to-es', originCode: 'IN', destinationCode: 'ES', priority: '0.85' },
-  { slug: 'in-to-vn', originCode: 'IN', destinationCode: 'VN', priority: '0.85' },
-  { slug: 'in-to-my', originCode: 'IN', destinationCode: 'MY', priority: '0.85' },
-  { slug: 'in-to-id', originCode: 'IN', destinationCode: 'ID', priority: '0.85' },
+  { slug: 'in-to-vn', originCode: 'IN', destinationCode: 'VN', priority: '0.9' },
+  { slug: 'in-to-my', originCode: 'IN', destinationCode: 'MY', priority: '0.9' },
+  { slug: 'in-to-id', originCode: 'IN', destinationCode: 'ID', priority: '0.9' },
+  { slug: 'in-to-lk', originCode: 'IN', destinationCode: 'LK', priority: '0.85' },
+  { slug: 'in-to-mv', originCode: 'IN', destinationCode: 'MV', priority: '0.85' },
+  { slug: 'in-to-tr', originCode: 'IN', destinationCode: 'TR', priority: '0.85' },
+  { slug: 'in-to-ge', originCode: 'IN', destinationCode: 'GE', priority: '0.85' },
   { slug: 'in-to-cr', originCode: 'IN', destinationCode: 'CR', priority: '0.85' },
   { slug: 'in-to-pa', originCode: 'IN', destinationCode: 'PA', priority: '0.85' },
   { slug: 'in-to-gr', originCode: 'IN', destinationCode: 'GR', priority: '0.85' },
@@ -240,6 +251,9 @@ export const FEATURED_VISA_CORRIDORS: FeaturedVisaCorridor[] = [
   { slug: 'us-to-th', originCode: 'US', destinationCode: 'TH', priority: '0.9' },
   { slug: 'us-to-mx', originCode: 'US', destinationCode: 'MX', priority: '0.9' },
   { slug: 'us-to-jp', originCode: 'US', destinationCode: 'JP', priority: '0.85' },
+  { slug: 'us-to-gb', originCode: 'US', destinationCode: 'GB', priority: '0.85' },
+  { slug: 'us-to-au', originCode: 'US', destinationCode: 'AU', priority: '0.85' },
+  { slug: 'us-to-de', originCode: 'US', destinationCode: 'DE', priority: '0.85' },
   { slug: 'us-to-cr', originCode: 'US', destinationCode: 'CR', priority: '0.9' },
   { slug: 'us-to-pa', originCode: 'US', destinationCode: 'PA', priority: '0.9' },
   { slug: 'us-to-my', originCode: 'US', destinationCode: 'MY', priority: '0.9' },
@@ -258,11 +272,17 @@ export const FEATURED_VISA_CORRIDORS: FeaturedVisaCorridor[] = [
   { slug: 'gb-to-th', originCode: 'GB', destinationCode: 'TH', priority: '0.85' },
   { slug: 'gb-to-cr', originCode: 'GB', destinationCode: 'CR', priority: '0.85' },
   { slug: 'gb-to-my', originCode: 'GB', destinationCode: 'MY', priority: '0.85' },
+  { slug: 'gb-to-au', originCode: 'GB', destinationCode: 'AU', priority: '0.85' },
+  { slug: 'gb-to-jp', originCode: 'GB', destinationCode: 'JP', priority: '0.85' },
   { slug: 'ca-to-pt', originCode: 'CA', destinationCode: 'PT', priority: '0.85' },
   { slug: 'ca-to-mx', originCode: 'CA', destinationCode: 'MX', priority: '0.85' },
   { slug: 'ca-to-cr', originCode: 'CA', destinationCode: 'CR', priority: '0.85' },
+  { slug: 'ca-to-th', originCode: 'CA', destinationCode: 'TH', priority: '0.85' },
   { slug: 'au-to-id', originCode: 'AU', destinationCode: 'ID', priority: '0.85' },
   { slug: 'au-to-th', originCode: 'AU', destinationCode: 'TH', priority: '0.85' },
+  { slug: 'au-to-jp', originCode: 'AU', destinationCode: 'JP', priority: '0.85' },
+  { slug: 'sg-to-th', originCode: 'SG', destinationCode: 'TH', priority: '0.85' },
+  { slug: 'sg-to-jp', originCode: 'SG', destinationCode: 'JP', priority: '0.85' },
   { slug: 'ph-to-jp', originCode: 'PH', destinationCode: 'JP', priority: '0.85' },
   { slug: 'ph-to-th', originCode: 'PH', destinationCode: 'TH', priority: '0.85' },
   // High-intent US B1/B2 & Schengen third-country visa exemption corridors

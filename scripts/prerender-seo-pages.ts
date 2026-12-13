@@ -242,6 +242,147 @@ function buildStaticViewJsonLd(cfg: StaticPageSeoConfig): Record<string, unknown
     });
   }
 
+  if (cfg.view === 'become-a-mentor') {
+    graph.push(
+      {
+        '@type': 'Service',
+        name: 'Founding Thailand Insider – Verified Expat Mentor Program',
+        serviceType: 'Expat Relocation Mentorship Platform',
+        provider: {
+          '@type': 'Organization',
+          name: 'ReFirely',
+          url: `${PUBLIC_SITE_ORIGIN}/`,
+        },
+        areaServed: ['Bangkok', 'Phuket', 'Chiang Mai', 'Pattaya', 'Hua Hin', 'Koh Samui', 'Thailand'],
+        description: cfg.description,
+        offers: {
+          '@type': 'Offer',
+          price: '1999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: fullUrl,
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Who qualifies to become a Founding Thailand Insider on ReFirely?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Indian expats who have lived in Thailand (Bangkok, Phuket, Chiang Mai, Pattaya, Hua Hin, or Koh Samui) for at least 6 months on a valid visa such as DTV, LTR, Thailand Privilege (Elite), Non-Immigrant O/O-A, or BOI/Work Permit can apply after signing in to ReFirely.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How much do Founding Thailand Insiders earn per mentorship call?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Approved Founding Thailand Insiders earn ₹1,500 (75% payout split via Indian UPI or Wise) for every ₹1,999 30-minute Reality Check video consultation, alongside a permanent Founding Thailand Insider medallion badge and featured directory visibility.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is my residency proof or WhatsApp number ever displayed publicly?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'No. Your legal name, email, private WhatsApp number, residency proof document, payout preference, and admin notes are strictly private for ReFirely verification and never appear on public profiles or mentor cards.',
+            },
+          },
+        ],
+      }
+    );
+  }
+
+  if (cfg.view === 'community') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How can I filter verified expats, mentors, and Thailand Insiders on ReFirely?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Use the ReFirely Expats Directory role filters to browse Explorers (Planning Move), Expat Mentors / Local Scouts, Verified Service Agencies, and the dedicated India → Thailand Insiders filter, or filter by live social signals such as In Town This Week and Open to Coffee/Coworking.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do 30-minute Reality Check calls with Founding Thailand Insiders work?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Select any LinkedIn and residency-verified Founding Thailand Insider card and click Book 30-Min Reality Check Call (₹1,999) to submit your move timeline and top 2 questions. ReFirely coordinates the session securely without exposing private contact details.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (cfg.view === 'digital-passport') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What can I create with ReFirely Digital Passport Studio?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'You can design an interactive Digital Passport booklet with authentic nationality covers, custom visa foils, entry and exit immigration stamps from your travels, shareable travel cards, and printable PDF passport booklet exports.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (cfg.view === 'scout') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How does the Scout & Hop Schengen 90/180-day tracker work?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Add European and non-Schengen stops to your multi-country scouting itinerary and ReFirely automatically totals your rolling Schengen stay days against the 90 days in any 180-day period limit while projecting your monthly travel cash burn.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (cfg.view === 'compare') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Which metrics can I compare side by side across 209 countries on ReFirely?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'ReFirely Compare lets you benchmark countries side by side on solo and couple monthly FIRE budgets, 4% SWR nest eggs, turnkey digital nomad burn, retirement and DNV visa thresholds, fiber internet speeds, apartment rents, healthcare, safety, and tax regimes.',
+          },
+        },
+      ],
+    });
+  }
+
+  if (cfg.view === 'meetups') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'How do I join expat coffee socials and relocation meetups?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Browse upcoming in-person and virtual expat, FIRE, and digital nomad meetups across Portugal, Spain, Thailand, Costa Rica, Panama, Malaysia, and beyond, then RSVP in one click with your free ReFirely account.',
+          },
+        },
+      ],
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
@@ -259,7 +400,7 @@ function main() {
   const templateHtml = fs.readFileSync(rootIndexPath, 'utf8');
   let generatedCount = 0;
 
-  // 1. Prerender all primary feature pages (/visa-check, /fire-calculator, /explore, /compare, /scout, /digital-passport, /expats, /community, /meetups, /dashboard, /messages)
+  // 1. Prerender all primary feature pages (/visa-check, /fire-calculator, /explore, /compare, /scout, /digital-passport, /expats, /community, /meetups, /become-a-mentor, /dashboard, /messages)
   const staticViews: StaticPageSeoConfig['view'][] = [
     'visa-check',
     'fire-calculator',
@@ -269,6 +410,7 @@ function main() {
     'digital-passport',
     'community',
     'meetups',
+    'become-a-mentor',
     'dashboard',
     'messages',
   ];
@@ -419,9 +561,17 @@ function main() {
     const dnvName = nomadProfile.remoteWorkVisaName;
     const foodProfile = getCountryGastronomyProfile(country);
 
-    const title = `Retire in ${country.name}: $${singleBudget}/mo Cost & Visas | ReFirely`;
-    const description = `Retire early or live in ${country.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
-    const keywords = `retire in ${country.name}, ${country.name} retirement visa, ${visaName}, digital nomad ${country.name}, ${dnvName}, ${country.name} cost of living, ${country.name} monthly cash burn, ${country.name} internet speed Mbps, ${country.name} apartment rent, ${country.name} expat healthcare, ReFirely ${country.name}`;
+    const isThailand = id === 'thailand';
+    const title = isThailand
+      ? `Retire in Thailand: $${singleBudget}/mo, DTV/LTR & Mentors | ReFirely`
+      : `Retire in ${country.name}: $${singleBudget}/mo Cost & Visas | ReFirely`;
+    const description = isThailand
+      ? `Retire or move to Thailand: $${singleBudget}/mo solo ($${coupleBudget} couple), DTV/LTR/Non-O visas, ${fiberMbps} Mbps fiber & verified Founding Thailand Insider mentors.`
+      : `Retire early or live in ${country.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
+    const thailandExtraKeywords = isThailand
+      ? ', retire in Thailand from India, Thailand DTV visa for Indians, Thailand LTR retirement visa, Indian expats in Bangkok Phuket Chiang Mai, Founding Thailand Insider mentor, Bangkok Sukhumvit condo rent, FEMA LRS remittances Thailand'
+      : '';
+    const keywords = `retire in ${country.name}, ${country.name} retirement visa, ${visaName}, digital nomad ${country.name}, ${dnvName}, ${country.name} cost of living, ${country.name} monthly cash burn, ${country.name} internet speed Mbps, ${country.name} apartment rent, ${country.name} expat healthcare, ReFirely ${country.name}${thailandExtraKeywords}`;
     const landmarkPhoto = COUNTRY_LANDMARK_PHOTOS[country.id]?.photoUrl;
     const ogImage =
       landmarkPhoto && landmarkPhoto.startsWith('https://')
@@ -430,63 +580,111 @@ function main() {
           ? country.imageUrl
           : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`;
 
+    const countryFaqEntities: Record<string, unknown>[] = [
+      {
+        '@type': 'Question',
+        name: `How much does it cost to retire or live as a digital nomad in ${country.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `A single retiree in ${country.name} spends roughly $${singleBudget}/month (requiring a $${fireNestEggSingle} FIRE nest egg at a 4% Safe Withdrawal Rate), while a retired couple spends about $${coupleBudget}/month ($${fireNestEggCouple} FIRE nest egg). Digital nomads living in turnkey furnished accommodations with coworking spend approximately $${nomadBurn}/month with ${fiberMbps} Mbps average fiber internet.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `What retirement and digital nomad visas are available for ${country.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Retirees relocating to ${country.name} typically use the ${visaName}${country.visa.minimumIncomeUSD > 0 ? ` (minimum passive income ~$${country.visa.minimumIncomeUSD.toLocaleString()}/month)` : ''}, while remote workers and creators use the ${dnvName} (${nomadProfile.remoteWorkVisaStay}).`,
+        },
+      },
+    ];
+
+    if (isThailand) {
+      countryFaqEntities.push(
+        {
+          '@type': 'Question',
+          name: 'Can I book a 1:1 relocation reality check call with a verified Indian expat mentor in Thailand?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. On ReFirely, you can browse LinkedIn and residency-verified Founding Thailand Insiders living in Bangkok (Sukhumvit, Silom, Ari), Phuket (Bang Tao, Rawai, Kamala), and Chiang Mai (Nimman, Old City), and book a 30-minute Reality Check video call for ₹1,999 covering DTV/LTR/Non-O visas, condo leases, hospitals, Indian groceries, and FEMA/LRS remittances.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Which Thailand long-stay visas are most popular for Indian FIRE retirees and remote workers?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Remote workers and younger FIRE explorers commonly use Thailand’s 5-year Destination Thailand Visa (DTV) with 180-day stays per entry, while long-term retirees and affluent families evaluate the 10-year Long-Term Resident (LTR) Visa, Non-Immigrant O / O-A Retirement Visa (50+), or Thailand Privilege (Elite) residency.',
+          },
+        }
+      );
+    }
+
+    const countryGraph: Record<string, unknown>[] = [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'ReFirely Home', item: `${PUBLIC_SITE_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Explore 209 Havens', item: `${PUBLIC_SITE_ORIGIN}/explore` },
+          { '@type': 'ListItem', position: 3, name: `${country.name} Retirement & Nomad Guide`, item: canonicalUrl },
+        ],
+      },
+      {
+        '@type': 'Place',
+        name: `${country.name} Retirement (FIRE) & Digital Nomad Haven`,
+        description: country.overview || country.tagline,
+        url: canonicalUrl,
+        image: ogImage,
+        containedInPlace: {
+          '@type': 'Place',
+          name: country.region,
+        },
+        additionalProperty: [
+          { '@type': 'PropertyValue', name: 'Monthly Cost of Living (Single Retiree USD)', value: country.costOfLiving.monthlyBudgetSingleUSD, unitText: 'USD/month' },
+          { '@type': 'PropertyValue', name: 'Monthly Cost of Living (Retiree Couple USD)', value: country.costOfLiving.monthlyBudgetCoupleUSD, unitText: 'USD/month' },
+          { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Single USD)', value: Math.round((country.costOfLiving.monthlyBudgetSingleUSD * 12) / 0.04), unitText: 'USD' },
+          { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Couple USD)', value: Math.round((country.costOfLiving.monthlyBudgetCoupleUSD * 12) / 0.04), unitText: 'USD' },
+          { '@type': 'PropertyValue', name: 'Monthly Digital Nomad Cash Burn (USD)', value: nomadProfile.monthlyNomadBurnUSD, unitText: 'USD/month' },
+          { '@type': 'PropertyValue', name: 'Verified Fiber Internet Speed (Mbps)', value: fiberMbps, unitText: 'Mbps' },
+          { '@type': 'PropertyValue', name: 'Primary Passive Retirement Visa Pathway', value: visaName },
+          { '@type': 'PropertyValue', name: 'Digital Nomad / Remote Work Visa Pathway', value: dnvName },
+          { '@type': 'PropertyValue', name: 'Healthcare Quality Score', value: `${country.lifestyle.healthcareScore}/100` },
+          { '@type': 'PropertyValue', name: 'Safety Index Score', value: `${country.lifestyle.safetyScore}/100` },
+          { '@type': 'PropertyValue', name: 'Drinking Tap Water Safety', value: foodProfile.costsAndHygiene.waterSafety },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: countryFaqEntities,
+      },
+    ];
+
+    if (isThailand) {
+      countryGraph.push({
+        '@type': 'Service',
+        name: 'Founding Thailand Insider – 30-Minute Relocation Reality Check Call',
+        serviceType: 'Expat Relocation Mentorship (India to Thailand Corridor)',
+        provider: {
+          '@type': 'Organization',
+          name: 'ReFirely',
+          url: `${PUBLIC_SITE_ORIGIN}/`,
+        },
+        areaServed: ['Bangkok', 'Phuket', 'Chiang Mai', 'Thailand'],
+        description:
+          'Book a private 30-minute video consultation with a LinkedIn and residency-verified Indian expat living in Thailand covering DTV/LTR/Non-O visas, condos, hospitals, schools, and FEMA/LRS remittances.',
+        offers: {
+          '@type': 'Offer',
+          price: '1999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl,
+        },
+      });
+    }
+
     const countryJsonLd = {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'ReFirely Home', item: `${PUBLIC_SITE_ORIGIN}/` },
-            { '@type': 'ListItem', position: 2, name: 'Explore 209 Havens', item: `${PUBLIC_SITE_ORIGIN}/explore` },
-            { '@type': 'ListItem', position: 3, name: `${country.name} Retirement & Nomad Guide`, item: canonicalUrl },
-          ],
-        },
-        {
-          '@type': 'Place',
-          name: `${country.name} Retirement (FIRE) & Digital Nomad Haven`,
-          description: country.overview || country.tagline,
-          url: canonicalUrl,
-          image: ogImage,
-          containedInPlace: {
-            '@type': 'Place',
-            name: country.region,
-          },
-          additionalProperty: [
-            { '@type': 'PropertyValue', name: 'Monthly Cost of Living (Single Retiree USD)', value: country.costOfLiving.monthlyBudgetSingleUSD, unitText: 'USD/month' },
-            { '@type': 'PropertyValue', name: 'Monthly Cost of Living (Retiree Couple USD)', value: country.costOfLiving.monthlyBudgetCoupleUSD, unitText: 'USD/month' },
-            { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Single USD)', value: Math.round((country.costOfLiving.monthlyBudgetSingleUSD * 12) / 0.04), unitText: 'USD' },
-            { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Couple USD)', value: Math.round((country.costOfLiving.monthlyBudgetCoupleUSD * 12) / 0.04), unitText: 'USD' },
-            { '@type': 'PropertyValue', name: 'Monthly Digital Nomad Cash Burn (USD)', value: nomadProfile.monthlyNomadBurnUSD, unitText: 'USD/month' },
-            { '@type': 'PropertyValue', name: 'Verified Fiber Internet Speed (Mbps)', value: fiberMbps, unitText: 'Mbps' },
-            { '@type': 'PropertyValue', name: 'Primary Passive Retirement Visa Pathway', value: visaName },
-            { '@type': 'PropertyValue', name: 'Digital Nomad / Remote Work Visa Pathway', value: dnvName },
-            { '@type': 'PropertyValue', name: 'Healthcare Quality Score', value: `${country.lifestyle.healthcareScore}/100` },
-            { '@type': 'PropertyValue', name: 'Safety Index Score', value: `${country.lifestyle.safetyScore}/100` },
-            { '@type': 'PropertyValue', name: 'Drinking Tap Water Safety', value: foodProfile.costsAndHygiene.waterSafety },
-          ],
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: `How much does it cost to retire or live as a digital nomad in ${country.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `A single retiree in ${country.name} spends roughly $${singleBudget}/month (requiring a $${fireNestEggSingle} FIRE nest egg at a 4% Safe Withdrawal Rate), while a retired couple spends about $${coupleBudget}/month ($${fireNestEggCouple} FIRE nest egg). Digital nomads living in turnkey furnished accommodations with coworking spend approximately $${nomadBurn}/month with ${fiberMbps} Mbps average fiber internet.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `What retirement and digital nomad visas are available for ${country.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `Retirees relocating to ${country.name} typically use the ${visaName}${country.visa.minimumIncomeUSD > 0 ? ` (minimum passive income ~$${country.visa.minimumIncomeUSD.toLocaleString()}/month)` : ''}, while remote workers and creators use the ${dnvName} (${nomadProfile.remoteWorkVisaStay}).`,
-              },
-            },
-          ],
-        },
-      ],
+      '@graph': countryGraph,
     };
 
     const hasCustomHttpsImage = Boolean((landmarkPhoto && landmarkPhoto.startsWith('https://')) || (country.imageUrl && country.imageUrl.startsWith('https://')));
@@ -500,7 +698,9 @@ function main() {
       ogImageType: 'image/jpeg',
       ogImageWidth: hasCustomHttpsImage ? '1000' : '1408',
       ogImageHeight: hasCustomHttpsImage ? '667' : '768',
-      ogImageAlt: `${country.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`,
+      ogImageAlt: isThailand
+        ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
+        : `${country.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`,
       jsonLd: countryJsonLd,
     });
     writePrerenderedHtml(distDir, `country/${id}`, pageHtml);

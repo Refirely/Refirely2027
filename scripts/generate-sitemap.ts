@@ -21,18 +21,41 @@ interface SitemapEntry {
   priority: string;
 }
 
+const FLAGSHIP_HAVEN_IDS = new Set([
+  'portugal',
+  'spain',
+  'costa-rica',
+  'panama',
+  'malaysia',
+  'mexico',
+  'greece',
+  'italy',
+  'france',
+  'indonesia',
+  'vietnam',
+  'japan',
+  'united-arab-emirates',
+  'ecuador',
+  'uruguay',
+  'colombia',
+  'croatia',
+]);
+
 export function generateSitemapXml(todayDate: string): string {
-  const entries: SitemapEntry[] = [
+  const primaryEntries: SitemapEntry[] = [
     { loc: `${SITE_ORIGIN}/`, lastmod: todayDate, changefreq: 'weekly', priority: '1.0' },
     { loc: `${SITE_ORIGIN}/visa-check`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${SITE_ORIGIN}/fire-calculator`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${SITE_ORIGIN}/explore`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/compare`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/scout`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/expats`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/become-a-mentor`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/digital-passport`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
-    { loc: `${SITE_ORIGIN}/expats`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
     { loc: `${SITE_ORIGIN}/meetups`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
   ];
+
+  const entries: SitemapEntry[] = [...primaryEntries];
 
   // Clean pre-rendered Global Visa Check corridor URLs
   for (const corridor of FEATURED_VISA_CORRIDORS) {
@@ -51,11 +74,14 @@ export function generateSitemapXml(todayDate: string): string {
     if (!id || seenIds.has(id)) continue;
     seenIds.add(id);
 
+    const isThailand = id === 'thailand';
+    const isFlagship = FLAGSHIP_HAVEN_IDS.has(id);
+
     entries.push({
       loc: `${SITE_ORIGIN}/country/${encodeURIComponent(id)}`,
       lastmod: todayDate,
-      changefreq: 'monthly',
-      priority: '0.8',
+      changefreq: isThailand || isFlagship ? 'weekly' : 'monthly',
+      priority: isThailand ? '0.95' : isFlagship ? '0.9' : '0.8',
     });
   }
 
@@ -87,5 +113,5 @@ fs.writeFileSync(publicSitemapPath, xml, 'utf8');
 fs.writeFileSync(rootSitemapPath, xml, 'utf8');
 
 console.log(
-  `Generated sitemap.xml with 8 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, and ${INITIAL_COUNTRIES.length} country dossiers (lastmod: ${today}).`
+  `Generated sitemap.xml with 10 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, and ${INITIAL_COUNTRIES.length} country dossiers (lastmod: ${today}).`
 );

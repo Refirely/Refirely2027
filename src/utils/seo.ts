@@ -252,203 +252,252 @@ function updateStructuredDataJsonLd(
     const foodProfile = getCountryGastronomyProfile(selectedCountry);
     const nomadProfile = getCountryNomadProfile(selectedCountry);
 
+    const isThailand = selectedCountry.id === 'thailand';
+    const faqEntities: Record<string, unknown>[] = [
+      {
+        '@type': 'Question',
+        name: `What is the monthly cash burn and internet speed for digital nomads in ${selectedCountry.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Digital nomads and remote creators in ${selectedCountry.name} have an estimated all-in monthly living burn of $${nomadProfile.monthlyNomadBurnUSD.toLocaleString()} USD/month ($${nomadProfile.sixMonthRunwayUSD.toLocaleString()} USD for a 6-month runway). This includes a turnkey 1-month furnished stay (~$${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/mo), coworking membership (~$${nomadProfile.coworkingMonthlyUSD}/mo), and daily dining. Verified fiber broadband speeds average ${nomadProfile.verifiedInternetMbps} Mbps (${nomadProfile.internetReliability}) across top hubs like ${nomadProfile.topNomadCities.join(', ')}.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `Does ${selectedCountry.name} offer a Digital Nomad Visa or remote work permit?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `For remote workers, ${selectedCountry.name} offers the ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay}). ${nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `Applicants typically need ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month in verified remote earnings.` : 'Entry operates on liquid savings solvency or standard remote-friendly visitor rules.'} ${nomadProfile.remoteWorkVisaDetails}`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `How much does it cost to retire long-term in ${selectedCountry.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `A single retiree in ${selectedCountry.name} on a 12-month residential lease typically spends around $${singleBudget.toLocaleString()} USD per month, while a retired couple averages $${coupleBudget.toLocaleString()} USD per month (requiring a 4% SWR FIRE nest egg of ~$${(coupleBudget * 12 * 25).toLocaleString()} USD). A 1-bedroom apartment in ${selectedCountry.capital} or prime city center averages $${selectedCountry.costOfLiving.rent1BedCenterUSD.toLocaleString()}/month.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `What are apartment rental costs and safe areas for expats in ${selectedCountry.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `In ${selectedCountry.name}, 1-bedroom long-term apartments in prime walkable districts average $${selectedCountry.costOfLiving.rent1BedCenterUSD.toLocaleString()}/month, while short-term furnished nomad stays average $${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/month. ReFirely provides verified neighborhood rent breakdowns, walkability scores, and safe expat districts.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `What is the food and dining culture like in ${selectedCountry.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `Dining in ${selectedCountry.name} is known for ${foodProfile.cuisineHeadline.toLowerCase()}. Signature national dishes include ${foodProfile.nationalDishes.map(d => `${d.name} (${d.localName})`).slice(0, 3).join(', ')}. Casual dining averages $${foodProfile.costsAndHygiene.casualRestaurantMealUSD} USD per meal, while street food or bakery snacks cost around $${foodProfile.costsAndHygiene.streetFoodOrMarketMealUSD} USD. Tap water status: ${foodProfile.costsAndHygiene.waterSafety}. Vegetarian/vegan friendliness: ${foodProfile.dietaryRestrictions.vegetarianRating}.`,
+        },
+      },
+      {
+        '@type': 'Question',
+        name: `What are the retirement visa requirements for ${selectedCountry.name}?`,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: `${selectedCountry.name} offers the ${visaName}, which requires a minimum passive income or pension of approximately $${minIncome.toLocaleString()} USD per month. Processing takes roughly ${selectedCountry.visa.processingMonths} months. Pathway to permanent residency: ${selectedCountry.visa.pathwayToPR}.`,
+        },
+      },
+    ];
+
+    if (isThailand) {
+      faqEntities.push(
+        {
+          '@type': 'Question',
+          name: 'Can I book a 1:1 relocation reality check call with a verified Indian expat mentor in Thailand?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. On ReFirely, you can browse LinkedIn and residency-verified Founding Thailand Insiders living in Bangkok (Sukhumvit, Silom, Ari), Phuket (Bang Tao, Rawai, Kamala), and Chiang Mai (Nimman, Old City), and book a 30-minute Reality Check video call for ₹1,999 covering DTV/LTR/Non-O visas, condo leases, hospitals, Indian groceries, and FEMA/LRS remittances.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Which Thailand long-stay visas are most popular for Indian FIRE retirees and remote workers?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Remote workers and younger FIRE explorers commonly use Thailand’s 5-year Destination Thailand Visa (DTV) with 180-day stays per entry, while long-term retirees and affluent families evaluate the 10-year Long-Term Resident (LTR) Visa, Non-Immigrant O / O-A Retirement Visa (50+), or Thailand Privilege (Elite) residency.',
+          },
+        }
+      );
+    }
+
+    const graphNodes: Record<string, unknown>[] = [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'ReFirely Home',
+            item: `${origin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Explore Retirement & Nomad Havens',
+            item: `${origin}/explore`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: `${selectedCountry.name} Retirement & Digital Nomad Guide`,
+            item: countryUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'Place',
+        name: `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Haven`,
+        description: selectedCountry.overview || selectedCountry.tagline,
+        url: countryUrl,
+        containedInPlace: {
+          '@type': 'Place',
+          name: selectedCountry.region,
+        },
+        additionalProperty: [
+          {
+            '@type': 'PropertyValue',
+            name: 'Monthly Cost of Living (Single Retiree USD)',
+            value: singleBudget,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Monthly Cost of Living (Retiree Couple USD)',
+            value: coupleBudget,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Monthly Digital Nomad Cash Burn (Turnkey Stay + Coworking USD)',
+            value: nomadProfile.monthlyNomadBurnUSD,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: '6-Month Digital Nomad Runway Burn (USD)',
+            value: nomadProfile.sixMonthRunwayUSD,
+            unitText: 'USD/6 months',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Short-Term Furnished 1-Month Rent (Nomad USD)',
+            value: nomadProfile.furnishedShortTermRentUSD,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Average 1-Bed Apartment Rent (City Center Long-Term Lease USD)',
+            value: selectedCountry.costOfLiving.rent1BedCenterUSD,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Average 1-Bed Apartment Rent (Outside Center Long-Term Lease USD)',
+            value: selectedCountry.costOfLiving.rent1BedOutsideUSD,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Verified Fiber Internet Speed (Mbps)',
+            value: nomadProfile.verifiedInternetMbps,
+            unitText: 'Mbps',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Coworking Hub Density & Monthly Desk Cost',
+            value: `${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo)`,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Digital Nomad / Remote Work Visa Pathway',
+            value: nomadProfile.remoteWorkVisaName,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Primary Passive Retirement Visa Pathway',
+            value: visaName,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Minimum Monthly Retirement Visa Income Requirement (USD)',
+            value: minIncome,
+            unitText: 'USD/month',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Healthcare Quality Score',
+            value: `${selectedCountry.lifestyle.healthcareScore}/100`,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Safety Index Score',
+            value: `${selectedCountry.lifestyle.safetyScore}/100`,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Female-to-Male Demographic Ratio',
+            value: `${selectedCountry.demographics.femalesPer100Males.toFixed(1)}:100`,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'National Cuisine Headline',
+            value: foodProfile.cuisineHeadline,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Casual Restaurant Meal Cost (USD)',
+            value: foodProfile.costsAndHygiene.casualRestaurantMealUSD,
+            unitText: 'USD/meal',
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Drinking Tap Water Safety',
+            value: foodProfile.costsAndHygiene.waterSafety,
+          },
+          {
+            '@type': 'PropertyValue',
+            name: 'Vegetarian & Vegan Dining Ease',
+            value: foodProfile.dietaryRestrictions.vegetarianRating,
+          },
+        ],
+      },
+      {
+        '@type': 'FAQPage',
+        mainEntity: faqEntities,
+      },
+    ];
+
+    if (isThailand) {
+      graphNodes.push({
+        '@type': 'Service',
+        name: 'Founding Thailand Insider – 30-Minute Relocation Reality Check Call',
+        serviceType: 'Expat Relocation Mentorship (India to Thailand Corridor)',
+        provider: {
+          '@type': 'Organization',
+          name: 'ReFirely',
+          url: `${origin}/`,
+        },
+        areaServed: ['Bangkok', 'Phuket', 'Chiang Mai', 'Thailand'],
+        description:
+          'Book a private 30-minute video consultation with a LinkedIn and residency-verified Indian expat living in Thailand covering DTV/LTR/Non-O visas, condos, hospitals, schools, and FEMA/LRS remittances.',
+        offers: {
+          '@type': 'Offer',
+          price: '1999',
+          priceCurrency: 'INR',
+          availability: 'https://schema.org/InStock',
+          url: countryUrl,
+        },
+      });
+    }
+
     const jsonLd = {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'ReFirely Home',
-              item: `${origin}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Explore Retirement & Nomad Havens',
-              item: `${origin}/explore`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: `${selectedCountry.name} Retirement & Digital Nomad Guide`,
-              item: countryUrl,
-            },
-          ],
-        },
-        {
-          '@type': 'Place',
-          name: `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Haven`,
-          description: selectedCountry.overview || selectedCountry.tagline,
-          url: countryUrl,
-          containedInPlace: {
-            '@type': 'Place',
-            name: selectedCountry.region,
-          },
-          additionalProperty: [
-            {
-              '@type': 'PropertyValue',
-              name: 'Monthly Cost of Living (Single Retiree USD)',
-              value: singleBudget,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Monthly Cost of Living (Retiree Couple USD)',
-              value: coupleBudget,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Monthly Digital Nomad Cash Burn (Turnkey Stay + Coworking USD)',
-              value: nomadProfile.monthlyNomadBurnUSD,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: '6-Month Digital Nomad Runway Burn (USD)',
-              value: nomadProfile.sixMonthRunwayUSD,
-              unitText: 'USD/6 months',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Short-Term Furnished 1-Month Rent (Nomad USD)',
-              value: nomadProfile.furnishedShortTermRentUSD,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Average 1-Bed Apartment Rent (City Center Long-Term Lease USD)',
-              value: selectedCountry.costOfLiving.rent1BedCenterUSD,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Average 1-Bed Apartment Rent (Outside Center Long-Term Lease USD)',
-              value: selectedCountry.costOfLiving.rent1BedOutsideUSD,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Verified Fiber Internet Speed (Mbps)',
-              value: nomadProfile.verifiedInternetMbps,
-              unitText: 'Mbps',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Coworking Hub Density & Monthly Desk Cost',
-              value: `${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo)`,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Digital Nomad / Remote Work Visa Pathway',
-              value: nomadProfile.remoteWorkVisaName,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Primary Passive Retirement Visa Pathway',
-              value: visaName,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Minimum Monthly Retirement Visa Income Requirement (USD)',
-              value: minIncome,
-              unitText: 'USD/month',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Healthcare Quality Score',
-              value: `${selectedCountry.lifestyle.healthcareScore}/100`,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Safety Index Score',
-              value: `${selectedCountry.lifestyle.safetyScore}/100`,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Female-to-Male Demographic Ratio',
-              value: `${selectedCountry.demographics.femalesPer100Males.toFixed(1)}:100`,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'National Cuisine Headline',
-              value: foodProfile.cuisineHeadline,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Casual Restaurant Meal Cost (USD)',
-              value: foodProfile.costsAndHygiene.casualRestaurantMealUSD,
-              unitText: 'USD/meal',
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Drinking Tap Water Safety',
-              value: foodProfile.costsAndHygiene.waterSafety,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: 'Vegetarian & Vegan Dining Ease',
-              value: foodProfile.dietaryRestrictions.vegetarianRating,
-            },
-          ],
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: `What is the monthly cash burn and internet speed for digital nomads in ${selectedCountry.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `Digital nomads and remote creators in ${selectedCountry.name} have an estimated all-in monthly living burn of $${nomadProfile.monthlyNomadBurnUSD.toLocaleString()} USD/month ($${nomadProfile.sixMonthRunwayUSD.toLocaleString()} USD for a 6-month runway). This includes a turnkey 1-month furnished stay (~$${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/mo), coworking membership (~$${nomadProfile.coworkingMonthlyUSD}/mo), and daily dining. Verified fiber broadband speeds average ${nomadProfile.verifiedInternetMbps} Mbps (${nomadProfile.internetReliability}) across top hubs like ${nomadProfile.topNomadCities.join(', ')}.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `Does ${selectedCountry.name} offer a Digital Nomad Visa or remote work permit?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `For remote workers, ${selectedCountry.name} offers the ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay}). ${nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `Applicants typically need ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month in verified remote earnings.` : 'Entry operates on liquid savings solvency or standard remote-friendly visitor rules.'} ${nomadProfile.remoteWorkVisaDetails}`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `How much does it cost to retire long-term in ${selectedCountry.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `A single retiree in ${selectedCountry.name} on a 12-month residential lease typically spends around $${singleBudget.toLocaleString()} USD per month, while a retired couple averages $${coupleBudget.toLocaleString()} USD per month (requiring a 4% SWR FIRE nest egg of ~$${(coupleBudget * 12 * 25).toLocaleString()} USD). A 1-bedroom apartment in ${selectedCountry.capital} or prime city center averages $${selectedCountry.costOfLiving.rent1BedCenterUSD.toLocaleString()}/month.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `What are apartment rental costs and safe areas for expats in ${selectedCountry.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `In ${selectedCountry.name}, 1-bedroom long-term apartments in prime walkable districts average $${selectedCountry.costOfLiving.rent1BedCenterUSD.toLocaleString()}/month, while short-term furnished nomad stays average $${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/month. ReFirely provides verified neighborhood rent breakdowns, walkability scores, and safe expat districts.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `What is the food and dining culture like in ${selectedCountry.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `Dining in ${selectedCountry.name} is known for ${foodProfile.cuisineHeadline.toLowerCase()}. Signature national dishes include ${foodProfile.nationalDishes.map(d => `${d.name} (${d.localName})`).slice(0, 3).join(', ')}. Casual dining averages $${foodProfile.costsAndHygiene.casualRestaurantMealUSD} USD per meal, while street food or bakery snacks cost around $${foodProfile.costsAndHygiene.streetFoodOrMarketMealUSD} USD. Tap water status: ${foodProfile.costsAndHygiene.waterSafety}. Vegetarian/vegan friendliness: ${foodProfile.dietaryRestrictions.vegetarianRating}.`,
-              },
-            },
-            {
-              '@type': 'Question',
-              name: `What are the retirement visa requirements for ${selectedCountry.name}?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `${selectedCountry.name} offers the ${visaName}, which requires a minimum passive income or pension of approximately $${minIncome.toLocaleString()} USD per month. Processing takes roughly ${selectedCountry.visa.processingMonths} months. Pathway to permanent residency: ${selectedCountry.visa.pathwayToPR}.`,
-              },
-            },
-          ],
-        },
-      ],
+      '@graph': graphNodes,
     };
 
     scriptEl.textContent = JSON.stringify(jsonLd);
@@ -608,45 +657,181 @@ function updateStructuredDataJsonLd(
   ) {
     const cfg = STATIC_PAGE_SEO[currentView];
     const fullUrl = `${origin}${cfg.path}`;
-    const viewJsonLd = {
-      '@context': 'https://schema.org',
-      '@graph': [
+    const viewGraph: Record<string, unknown>[] = [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: 'ReFirely Home',
+            item: `${origin}/`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: cfg.schemaName,
+            item: fullUrl,
+          },
+        ],
+      },
+      {
+        '@type': cfg.schemaType,
+        name: cfg.schemaName,
+        url: fullUrl,
+        description: cfg.description,
+        image: cfg.ogImage,
+        ...(cfg.schemaType === 'WebApplication'
+          ? {
+              applicationCategory:
+                currentView === 'scout' || currentView === 'digital-passport'
+                  ? 'TravelApplication'
+                  : 'FinanceApplication',
+              operatingSystem: 'All',
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+              },
+            }
+          : {}),
+      },
+    ];
+
+    if (currentView === 'become-a-mentor') {
+      viewGraph.push(
         {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
+          '@type': 'Service',
+          name: 'Founding Thailand Insider – Verified Expat Mentor Program',
+          serviceType: 'Expat Relocation Mentorship Platform',
+          provider: {
+            '@type': 'Organization',
+            name: 'ReFirely',
+            url: `${origin}/`,
+          },
+          areaServed: ['Bangkok', 'Phuket', 'Chiang Mai', 'Pattaya', 'Hua Hin', 'Koh Samui', 'Thailand'],
+          description: cfg.description,
+          offers: {
+            '@type': 'Offer',
+            price: '1999',
+            priceCurrency: 'INR',
+            availability: 'https://schema.org/InStock',
+            url: fullUrl,
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          mainEntity: [
             {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'ReFirely Home',
-              item: `${origin}/`,
+              '@type': 'Question',
+              name: 'Who qualifies to become a Founding Thailand Insider on ReFirely?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Indian expats who have lived in Thailand (Bangkok, Phuket, Chiang Mai, Pattaya, Hua Hin, or Koh Samui) for at least 6 months on a valid visa such as DTV, LTR, Thailand Privilege (Elite), Non-Immigrant O/O-A, or BOI/Work Permit can apply after signing in to ReFirely.',
+              },
             },
             {
-              '@type': 'ListItem',
-              position: 2,
-              name: cfg.schemaName,
-              item: fullUrl,
+              '@type': 'Question',
+              name: 'How much do Founding Thailand Insiders earn per mentorship call?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'Approved Founding Thailand Insiders earn ₹1,500 (75% payout split via Indian UPI or Wise) for every ₹1,999 30-minute Reality Check video consultation, alongside a permanent Founding Thailand Insider medallion badge and featured directory visibility.',
+              },
+            },
+            {
+              '@type': 'Question',
+              name: 'Is my residency proof or WhatsApp number ever displayed publicly?',
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: 'No. Your legal name, email, private WhatsApp number, residency proof document, payout preference, and admin notes are strictly private for ReFirely verification and never appear on public profiles or mentor cards.',
+              },
             },
           ],
-        },
-        {
-          '@type': cfg.schemaType,
-          name: cfg.schemaName,
-          url: fullUrl,
-          description: cfg.description,
-          image: cfg.ogImage,
-          ...(cfg.schemaType === 'WebApplication'
-            ? {
-                applicationCategory: 'FinanceApplication',
-                operatingSystem: 'All',
-                offers: {
-                  '@type': 'Offer',
-                  price: '0',
-                  priceCurrency: 'USD',
-                },
-              }
-            : {}),
-        },
-      ],
+        }
+      );
+    } else if (currentView === 'community') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How can I filter verified expats, mentors, and Thailand Insiders on ReFirely?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Use the ReFirely Expats Directory role filters to browse Explorers (Planning Move), Expat Mentors / Local Scouts, Verified Service Agencies, and the dedicated India → Thailand Insiders filter, or filter by live social signals such as In Town This Week and Open to Coffee/Coworking.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do 30-minute Reality Check calls with Founding Thailand Insiders work?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Select any LinkedIn and residency-verified Founding Thailand Insider card and click Book 30-Min Reality Check Call (₹1,999) to submit your move timeline and top 2 questions. ReFirely coordinates the session securely without exposing private contact details.',
+            },
+          },
+        ],
+      });
+    } else if (currentView === 'digital-passport') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What can I create with ReFirely Digital Passport Studio?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'You can design an interactive Digital Passport booklet with authentic nationality covers, custom visa foils, entry and exit immigration stamps from your travels, shareable travel cards, and printable PDF passport booklet exports.',
+            },
+          },
+        ],
+      });
+    } else if (currentView === 'scout') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How does the Scout & Hop Schengen 90/180-day tracker work?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Add European and non-Schengen stops to your multi-country scouting itinerary and ReFirely automatically totals your rolling Schengen stay days against the 90 days in any 180-day period limit while projecting your monthly travel cash burn.',
+            },
+          },
+        ],
+      });
+    } else if (currentView === 'compare') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Which metrics can I compare side by side across 209 countries on ReFirely?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'ReFirely Compare lets you benchmark up to multiple countries side by side on solo and couple monthly FIRE budgets, 4% SWR nest eggs, turnkey digital nomad burn, retirement and DNV visa thresholds, fiber internet speeds, apartment rents, healthcare, safety, and tax regimes.',
+            },
+          },
+        ],
+      });
+    } else if (currentView === 'meetups') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'How do I join expat coffee socials and relocation meetups?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Browse upcoming in-person and virtual expat, FIRE, and digital nomad meetups across Portugal, Spain, Thailand, Costa Rica, Panama, Malaysia, and beyond, then RSVP in one click with your free ReFirely account.',
+            },
+          },
+        ],
+      });
+    }
+
+    const viewJsonLd = {
+      '@context': 'https://schema.org',
+      '@graph': viewGraph,
     };
     scriptEl.textContent = JSON.stringify(viewJsonLd);
   } else if (allCountries && allCountries.length > 0) {
@@ -699,7 +884,11 @@ export function updatePageSeo(
     const fiberMbps = nomadProfile.verifiedInternetMbps;
     const dnvName = nomadProfile.remoteWorkVisaName;
 
-    if (currentPersona === 'nomad') {
+    const isThailand = selectedCountry.id === 'thailand';
+    if (isThailand && currentPersona !== 'nomad') {
+      title = `Retire in Thailand: $${singleBudget}/mo, DTV/LTR & Mentors | ReFirely`;
+      description = `Retire or move to Thailand: $${singleBudget}/mo solo ($${coupleBudget} couple), DTV/LTR/Non-O visas, ${fiberMbps} Mbps fiber & verified Founding Thailand Insider mentors.`;
+    } else if (currentPersona === 'nomad') {
       title = `${selectedCountry.name} Nomad Guide: $${nomadBurn}/mo, ${fiberMbps}Mbps | ReFirely`;
       description = `Work remotely in ${selectedCountry.name}: $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${dnvName}, $${singleBudget}/mo retiree cost & safety data.`;
     } else {
@@ -707,7 +896,10 @@ export function updatePageSeo(
       description = `Retire early or live in ${selectedCountry.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
     }
 
-    keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}`;
+    const thailandKeywords = isThailand
+      ? ', retire in Thailand from India, Thailand DTV visa for Indians, Thailand LTR retirement visa, Indian expats in Bangkok Phuket Chiang Mai, Founding Thailand Insider mentor, Bangkok Sukhumvit condo rent, FEMA LRS remittances Thailand'
+      : '';
+    keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}${thailandKeywords}`;
     canonicalUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
     const curatedLandmarkUrl = COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]?.photoUrl;
     activeImage =
@@ -715,7 +907,9 @@ export function updatePageSeo(
       (selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
         ? selectedCountry.imageUrl
         : STATIC_PAGE_SEO.explore.ogImage);
-    activeImageAlt = `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;
+    activeImageAlt = isThailand
+      ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
+      : `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;
   } else if (currentView === 'public-profile') {
     // Public profile SEO is managed directly by updatePublicProfileSeo once the member resolves
     return;
@@ -813,41 +1007,67 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
   const visitedCount = profile.travelHistory?.length || 0;
   const langCount = profile.languagesKnown?.length || 0;
   const badgeCount = profile.badges?.length || 0;
-  const residence = profile.residingCountry || profile.originCountry || 'Global Haven';
+  const insider = profile.thailandInsiderProfile;
+  // Strictly expose Thailand Insider details in public SEO ONLY after Admin approval (never pending or private fields)
+  const isApprovedInsider = Boolean(
+    insider && (insider.verificationStatus === 'approved' || profile.isVerifiedMentor)
+  );
+  const residence = isApprovedInsider && insider
+    ? `${insider.thailandNeighborhood}, ${insider.thailandCity}, Thailand`
+    : profile.residingCountry || profile.originCountry || 'Global Haven';
   const targetHaven = profile.targetCountry || residence;
-  const roleLabel =
-    profile.communityRole === 'agency'
-      ? 'Verified Service Agency'
-      : profile.communityRole === 'mentor'
-      ? 'Expat Mentor & Local Scout'
-      : 'FIRE Explorer';
+  const roleLabel = isApprovedInsider
+    ? 'Founding Thailand Insider & Expat Mentor'
+    : profile.communityRole === 'agency'
+    ? 'Verified Service Agency'
+    : profile.communityRole === 'mentor'
+    ? 'Expat Mentor & Local Scout'
+    : 'FIRE Explorer';
   const activeSignals: string[] = [];
   if (profile.socialToggles?.inTownThisWeek) activeSignals.push('In Town This Week');
   if (profile.socialToggles?.openToCoffeeCoworking) activeSignals.push('Open to Coffee/Coworking');
   if (profile.socialToggles?.openToDatingPartner) activeSignals.push('Open to Partner for the Journey');
   const signalSuffix = activeSignals.length > 0 ? ` · ${activeSignals.join(' & ')}` : '';
 
-  const title = `${profile.name} – ${roleLabel} (${residence}) | ReFirely`;
+  const displayName = isApprovedInsider && insider?.displayName ? insider.displayName : profile.name;
+  const title = isApprovedInsider && insider
+    ? `${displayName} – Founding Thailand Insider (${insider.thailandCity}) | ReFirely`
+    : `${displayName} – ${roleLabel} (${residence}) | ReFirely`;
   const badgeSuffix = badgeCount > 0 ? `, ${badgeCount} verified badges` : '';
-  const description = `Connect with ${profile.name} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix}${signalSuffix}. Target haven: ${targetHaven}.`;
+  const description = isApprovedInsider && insider
+    ? `Connect with ${displayName}, a verified Founding Thailand Insider in ${insider.thailandNeighborhood}, ${insider.thailandCity} (from ${insider.originCityIndia}, ${insider.visaType}). Book a 30-min Thailand relocation reality check call on ReFirely.`
+    : `Connect with ${displayName} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix}${signalSuffix}. Target haven: ${targetHaven}.`;
+  const keywords = isApprovedInsider && insider
+    ? `${displayName} ReFirely, Founding Thailand Insider, ${insider.thailandCity} expat mentor, ${insider.thailandNeighborhood} expat, Indian expats in ${insider.thailandCity}, ${insider.visaType}, ${(insider.expertiseTopics || []).slice(0, 3).join(', ')}, ReFirely expat mentor`
+    : `${displayName} ReFirely, ${roleLabel}, expat in ${residence}, FIRE community profile, ReFirely verified expat`;
+
+  const robotsValue = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   document.title = title;
   setMetaTag('name', 'title', title);
   setMetaTag('name', 'description', description);
+  setMetaTag('name', 'keywords', keywords);
+  setMetaTag('name', 'robots', robotsValue);
+  setMetaTag('name', 'googlebot', robotsValue);
+  setMetaTag('itemprop', 'name', title);
+  setMetaTag('itemprop', 'description', description);
+  setMetaTag('itemprop', 'image', avatar);
   setMetaTag('property', 'og:type', 'profile');
+  setMetaTag('property', 'og:site_name', 'ReFirely');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', shareUrl);
   setMetaTag('property', 'og:image', avatar);
+  setMetaTag('property', 'og:image:url', avatar);
   setMetaTag('property', 'og:image:secure_url', avatar);
-  setMetaTag('property', 'og:image:alt', `${profile.name} – Verified Expat Profile on ReFirely`);
+  setMetaTag('property', 'og:image:alt', `${displayName} – ${roleLabel} on ReFirely`);
   setMetaTag('property', 'og:logo', `${origin}/assets/aistudio/refirely-icon.png`);
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:url', shareUrl);
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
   setMetaTag('name', 'twitter:image', avatar);
-  setMetaTag('name', 'twitter:image:alt', `${profile.name} – Verified Expat Profile on ReFirely`);
+  setMetaTag('name', 'twitter:image:alt', `${displayName} – ${roleLabel} on ReFirely`);
 
   let canonicalEl = document.getElementById('canonical-link') as HTMLLinkElement | null;
   if (!canonicalEl) {
@@ -857,6 +1077,7 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
     document.head.appendChild(canonicalEl);
   }
   canonicalEl.href = shareUrl;
+  updateAlternateLinks(shareUrl);
 
   // Inject ProfilePage Schema.org JSON-LD for rich social and search indexing
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
@@ -866,6 +1087,10 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
     scriptEl.type = 'application/ld+json';
     document.head.appendChild(scriptEl);
   }
+  const knownLanguages = isApprovedInsider && insider?.languagesSpoken?.length
+    ? Array.from(new Set([...(profile.languagesKnown || []).map(l => l.language), ...insider.languagesSpoken]))
+    : (profile.languagesKnown || []).map(l => l.language);
+
   const profileJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
@@ -874,17 +1099,32 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
     description,
     mainEntity: {
       '@type': 'Person',
-      name: profile.name,
+      name: displayName,
       identifier: memberAccount.username || memberAccount.id,
-      description: profile.bio || description,
+      jobTitle: roleLabel,
+      description: (isApprovedInsider && insider?.shortBio) || profile.bio || description,
       image: avatar,
       homeLocation: {
         '@type': 'Place',
         name: residence,
       },
-      knowsLanguage: (profile.languagesKnown || []).map(l => l.language),
+      knowsLanguage: knownLanguages,
+      ...(isApprovedInsider && insider?.expertiseTopics?.length
+        ? { knowsAbout: insider.expertiseTopics }
+        : {}),
       ...(badgeCount > 0
         ? { award: (profile.badges || []).map(b => (typeof b === 'string' ? b : b.id)) }
+        : {}),
+      ...(isApprovedInsider
+        ? {
+            makesOffer: {
+              '@type': 'Offer',
+              name: '30-Minute Thailand Relocation Reality Check Call',
+              price: '1999',
+              priceCurrency: 'INR',
+              url: shareUrl,
+            },
+          }
         : {}),
     },
   };
