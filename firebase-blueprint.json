@@ -678,6 +678,24 @@
         "fullLegalName": { "type": "string", "maxLength": 120 },
         "displayName": { "type": "string", "maxLength": 100 },
         "email": { "type": "string", "maxLength": 150 },
+        "verifiedThailandPhone": {
+          "type": "string",
+          "maxLength": 20,
+          "description": "Verified Thailand (+66) E.164 mobile number confirmed via Firebase Phone Auth SMS OTP (private PII)"
+        },
+        "phoneVerified": {
+          "type": "boolean",
+          "description": "True when the applicant verified their Thailand (+66) mobile number via Firebase SMS OTP"
+        },
+        "phoneVerifiedAt": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "ISO timestamp when Firebase SMS OTP verification succeeded"
+        },
+        "whatsappSameAsMobile": {
+          "type": "boolean",
+          "description": "True if privateWhatsApp matches verifiedThailandPhone, false if applicant entered a separate WhatsApp number"
+        },
         "privateWhatsApp": { "type": "string", "maxLength": 40 },
         "headshotUrl": { "type": "string", "maxLength": 400000 },
         "thailandCity": { "type": "string", "maxLength": 80 },
@@ -714,6 +732,8 @@
         "fullLegalName",
         "displayName",
         "email",
+        "verifiedThailandPhone",
+        "phoneVerified",
         "privateWhatsApp",
         "headshotUrl",
         "thailandCity",

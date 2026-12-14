@@ -23,11 +23,24 @@ import {
   LogIn,
   UserCheck,
   Eye,
+  Smartphone,
+  MessageCircle,
+  RotateCcw,
 } from 'lucide-react';
+import { RecaptchaVerifier } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
 import { db, auth, handleFirestoreError, OperationType } from '../firebase';
 import { useApp } from '../context/AppContext';
 import { BadgePill } from './BadgePill';
+import {
+  normalizeThailandLocalPhone,
+  formatThailandE164,
+  isValidThailandE164,
+  createThailandRecaptchaVerifier,
+  sendThailandSmsOtp,
+  confirmThailandSmsOtp,
+  mapPhoneAuthErrorToFriendlyMessage,
+} from '../utils/thailandPhoneAuth';
 import {
   THAILAND_CITY_OPTIONS,
   INDIAN_ORIGIN_CITIES,
@@ -47,6 +60,22 @@ import {
   PublicThailandInsiderProfile,
   ThailandVisaType,
 } from '../types';
+
+/** Crisp inline SVG of the national flag of Thailand (renders consistently across Windows, macOS, iOS, Android) */
+const ThailandFlagSvg: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
+  <svg
+    viewBox="0 0 900 600"
+    className={`${className} rounded-[3px] border border-slate-300/80 shadow-2xs shrink-0`}
+    role="img"
+    aria-label="Thailand Flag"
+  >
+    <rect width="900" height="600" fill="#A51931" />
+    <rect y="100" width="900" height="400" fill="#F4F5F8" />
+    <rect y="200" width="900" height="200" fill="#2D2A4A" />
+  </svg>
+);
+
+const THAILAND_RECAPTCHA_CONTAINER_ID = 'thailand-sms-recaptcha-container';
 
 export const BecomeMentorPage: React.FC = () => {
   const {
@@ -81,7 +110,32 @@ export const BecomeMentorPage: React.FC = () => {
   const [displayName, setDisplayName] = useState(
     isSignedInMember && accountName ? accountName : ''
   );
-  const [privateWhatsApp, setPrivateWhatsApp] = useState('');
+  const [thailandMobileInput, setThailandMobileInput] = useState(() =>
+    isSignedInMember && isValidThailandE164(firebaseUser?.phoneNumber)
+      ? firebaseUser!.phoneNumber!.slice(3)
+      : ''
+  );
+  const [verifiedThailandPhone, setVerifiedThailandPhone] = useState<string | null>(() =>
+    isSignedInMember && isValidThailandE164(firebaseUser?.phoneNumber)
+      ? firebaseUser!.phoneNumber!
+      : null
+  );
+  const [phoneVerifiedAt, setPhoneVerifiedAt] = useState<string | null>(() =>
+    isSignedInMember && isValidThailandE164(firebaseUser?.phoneNumber)
+      ? new Date().toISOString()
+      : null
+  );
+  const [otpVerificationId, setOtpVerificationId] = useState<string | null>(null);
+  const [otpCode, setOtpCode] = useState('');
+  const [sendingOtp, setSendingOtp] = useState(false);
+  const [verifyingOtp, setVerifyingOtp] = useState(false);
+  const [otpError, setOtpError] = useState<string | null>(null);
+  const [otpStatusMessage, setOtpStatusMessage] = useState<string | null>(null);
+  const [resendCooldown, setResendCooldown] = useState(0);
+
+  const [whatsappSameAsMobile, setWhatsappSameAsMobile] = useState<boolean>(true);
+  const [differentWhatsApp, setDifferentWhatsApp] = useState('');
+
   const [headshotUrl, setHeadshotUrl] = useState(
     isSignedInMember && userProfile.avatarUrl ? userProfile.avatarUrl : ''
   );
@@ -115,6 +169,7 @@ export const BecomeMentorPage: React.FC = () => {
 
   const headshotInputRef = useRef<HTMLInputElement | null>(null);
   const proofInputRef = useRef<HTMLInputElement | null>(null);
+  const recaptchaVerifierRef = useRef<RecaptchaVerifier | null>(null);
   const initializedForUserRef = useRef<string | null>(
     isSignedInMember ? currentUserId : null
   );
@@ -136,6 +191,19 @@ export const BecomeMentorPage: React.FC = () => {
       if (userProfile.avatarUrl) {
         setHeadshotUrl(userProfile.avatarUrl);
       }
+      if (isValidThailandE164(firebaseUser?.phoneNumber)) {
+        setThailandMobileInput(firebaseUser!.phoneNumber!.slice(3));
+        setVerifiedThailandPhone(firebaseUser!.phoneNumber!);
+        setPhoneVerifiedAt(new Date().toISOString());
+      } else {
+        setThailandMobileInput('');
+        setVerifiedThailandPhone(null);
+        setPhoneVerifiedAt(null);
+      }
+      setOtpVerificationId(null);
+      setOtpCode('');
+      setOtpError(null);
+      setOtpStatusMessage(null);
       const existingInsider = userProfile.thailandInsiderProfile;
       if (existingInsider) {
         if (existingInsider.thailandCity) {
@@ -184,7 +252,151 @@ export const BecomeMentorPage: React.FC = () => {
         }
       }
     }
-  }, [isSignedInMember, currentUserId, accountName, userProfile]);
+  }, [isSignedInMember, currentUserId, accountName, userProfile, firebaseUser]);
+
+  // Countdown timer for SMS OTP resend button
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const timer = window.setInterval(() => {
+      setResendCooldown(prev => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [resendCooldown]);
+
+  // Clean up invisible Firebase reCAPTCHA widget on unmount
+  useEffect(() => {
+    return () => {
+      if (recaptchaVerifierRef.current) {
+        try {
+          recaptchaVerifierRef.current.clear();
+        } catch {
+          // ignore cleanup errors
+        }
+        recaptchaVerifierRef.current = null;
+      }
+    };
+  }, []);
+
+  const normalizedThailandPhone = useMemo(
+    () => normalizeThailandLocalPhone(thailandMobileInput),
+    [thailandMobileInput]
+  );
+
+  const isPhoneVerified = Boolean(
+    verifiedThailandPhone &&
+      isValidThailandE164(verifiedThailandPhone) &&
+      normalizedThailandPhone.e164 === verifiedThailandPhone
+  );
+
+  const handleThailandPhoneInputChange = (rawVal: string) => {
+    setThailandMobileInput(rawVal);
+    setOtpError(null);
+    setOtpStatusMessage(null);
+    const nextNorm = normalizeThailandLocalPhone(rawVal);
+    if (verifiedThailandPhone && nextNorm.e164 !== verifiedThailandPhone) {
+      setVerifiedThailandPhone(null);
+      setPhoneVerifiedAt(null);
+    }
+    if (otpVerificationId) {
+      setOtpVerificationId(null);
+      setOtpCode('');
+    }
+  };
+
+  const handleChangeVerifiedPhone = () => {
+    setVerifiedThailandPhone(null);
+    setPhoneVerifiedAt(null);
+    setOtpVerificationId(null);
+    setOtpCode('');
+    setOtpError(null);
+    setOtpStatusMessage(null);
+    setResendCooldown(0);
+  };
+
+  const handleSendThailandOtp = async () => {
+    setOtpError(null);
+    setOtpStatusMessage(null);
+    setFormError(null);
+
+    if (!isSignedInMember || !auth.currentUser) {
+      setOtpError('Please sign in to Refirely first before verifying your Thailand mobile number.');
+      openAuthModal('login');
+      return;
+    }
+
+    if (!normalizedThailandPhone.isValid || !normalizedThailandPhone.e164) {
+      setOtpError(
+        'Please enter a valid Thailand (+66) mobile number starting with 06, 08, or 09 (9 digits after +66).'
+      );
+      return;
+    }
+
+    setSendingOtp(true);
+    try {
+      const verifier = await createThailandRecaptchaVerifier(
+        THAILAND_RECAPTCHA_CONTAINER_ID,
+        recaptchaVerifierRef.current,
+        () => {
+          setOtpError('Security check expired. Please click "Send SMS OTP" again.');
+        }
+      );
+      recaptchaVerifierRef.current = verifier;
+
+      const verificationId = await sendThailandSmsOtp(normalizedThailandPhone.e164, verifier);
+      setOtpVerificationId(verificationId);
+      setOtpCode('');
+      setResendCooldown(60);
+      setOtpStatusMessage(
+        `6-digit SMS OTP sent to ${normalizedThailandPhone.displayFormatted}. Enter it below to confirm.`
+      );
+    } catch (err) {
+      if (recaptchaVerifierRef.current) {
+        try {
+          recaptchaVerifierRef.current.clear();
+        } catch {
+          // ignore
+        }
+        recaptchaVerifierRef.current = null;
+      }
+      setOtpError(mapPhoneAuthErrorToFriendlyMessage(err));
+    } finally {
+      setSendingOtp(false);
+    }
+  };
+
+  const handleConfirmThailandOtp = async () => {
+    setOtpError(null);
+    setFormError(null);
+
+    if (!otpVerificationId || !normalizedThailandPhone.e164) {
+      setOtpError('Please request a new SMS OTP first.');
+      return;
+    }
+
+    const cleanCode = otpCode.replace(/\D/g, '');
+    if (cleanCode.length !== 6) {
+      setOtpError('Please enter the full 6-digit SMS verification code.');
+      return;
+    }
+
+    setVerifyingOtp(true);
+    try {
+      const result = await confirmThailandSmsOtp(
+        otpVerificationId,
+        cleanCode,
+        normalizedThailandPhone.e164
+      );
+      setVerifiedThailandPhone(result.verifiedPhone);
+      setPhoneVerifiedAt(result.verifiedAt);
+      setOtpVerificationId(null);
+      setOtpCode('');
+      setOtpStatusMessage(null);
+    } catch (err) {
+      setOtpError(mapPhoneAuthErrorToFriendlyMessage(err));
+    } finally {
+      setVerifyingOtp(false);
+    }
+  };
 
   const selectedCityConfig = useMemo(
     () => THAILAND_CITY_OPTIONS.find(c => c.city === thailandCity) || THAILAND_CITY_OPTIONS[0],
@@ -279,8 +491,21 @@ export const BecomeMentorPage: React.FC = () => {
       setFormError('Your signed-in Refirely account needs a valid email address. Please update your account or re-sign in.');
       return;
     }
-    if (privateWhatsApp.trim().length < 7) {
-      setFormError('Please enter a valid private WhatsApp number (including country code, e.g. +66 or +91).');
+    if (!isPhoneVerified || !verifiedThailandPhone) {
+      setFormError(
+        'Please verify your Thailand (+66) mobile number via Firebase SMS OTP in Section 1 before submitting your application.'
+      );
+      return;
+    }
+
+    const resolvedPrivateWhatsApp = whatsappSameAsMobile
+      ? verifiedThailandPhone
+      : differentWhatsApp.trim();
+
+    if (!whatsappSameAsMobile && resolvedPrivateWhatsApp.length < 7) {
+      setFormError(
+        'Please enter your separate Private WhatsApp number (including country code, e.g. +91 or +66).'
+      );
       return;
     }
     if (!isSafeImageSrc(headshotUrl)) {
@@ -352,7 +577,11 @@ export const BecomeMentorPage: React.FC = () => {
       fullLegalName: fullLegalName.trim(),
       displayName: displayName.trim(),
       email: lockedEmail,
-      privateWhatsApp: privateWhatsApp.trim(),
+      verifiedThailandPhone,
+      phoneVerified: true,
+      phoneVerifiedAt: phoneVerifiedAt || nowIso,
+      whatsappSameAsMobile,
+      privateWhatsApp: resolvedPrivateWhatsApp,
       headshotUrl: headshotUrl.trim(),
       thailandCity: resolvedCity,
       thailandNeighborhood: resolvedNeighborhood,
@@ -479,10 +708,19 @@ export const BecomeMentorPage: React.FC = () => {
               </div>
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                  Thailand Mobile OTP
+                </span>
+                <span className="font-bold text-emerald-700 text-right inline-flex items-center gap-1.5">
+                  <ThailandFlagSvg className="w-4 h-3" />
+                  <span>{formatThailandE164(verifiedThailandPhone)} · SMS Verified ✓</span>
+                </span>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                   Privacy Guarantee
                 </span>
                 <span className="font-bold text-emerald-700 text-right">
-                  Legal Name, Email, WhatsApp, Proof, Payout &amp; Admin Note stay private
+                  Legal Name, Email, Thai Phone, WhatsApp, Proof, Payout &amp; Admin Note stay private
                 </span>
               </div>
             </div>
@@ -743,7 +981,7 @@ export const BecomeMentorPage: React.FC = () => {
               />
             </label>
 
-            <label className="space-y-1.5 block">
+            <label className="space-y-1.5 block sm:col-span-2">
               <span className="text-xs font-extrabold text-slate-700 flex items-center gap-1.5 flex-wrap">
                 <span>
                   Account Email Address <span className="text-rose-500">*</span>
@@ -766,21 +1004,324 @@ export const BecomeMentorPage: React.FC = () => {
                 <Lock className="w-3.5 h-3.5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
               </div>
             </label>
+          </div>
 
-            <label className="space-y-1.5 block">
-              <span className="text-xs font-extrabold text-slate-700">
-                Private WhatsApp Number <span className="text-rose-500">*</span>
-                <span className="ml-1.5 text-[10px] font-semibold text-slate-400">(Never displayed publicly)</span>
-              </span>
-              <input
-                type="tel"
-                required
-                value={privateWhatsApp}
-                onChange={e => setPrivateWhatsApp(e.target.value)}
-                placeholder="+66 81 234 5678 or +91 98..."
-                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50/50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all"
-              />
-            </label>
+          {/* Thailand (+66) Mobile SMS OTP Verification + Dynamic WhatsApp Card */}
+          <div className="rounded-2xl border border-emerald-200/90 bg-gradient-to-br from-emerald-50/55 via-white to-slate-50/70 p-4 sm:p-5 space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                    <Smartphone className="w-4 h-4 text-emerald-700" />
+                    <span>
+                      Thailand Mobile Number Verification (SMS OTP) <span className="text-rose-500">*</span>
+                    </span>
+                  </span>
+                  {isPhoneVerified ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-[10px] font-extrabold uppercase tracking-wider">
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>Verified via SMS OTP</span>
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-amber-900 text-[10px] font-extrabold uppercase tracking-wider">
+                      <ShieldCheck className="w-3 h-3" />
+                      <span>Required Before Submit</span>
+                    </span>
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Country is locked to <strong>Thailand (+66)</strong> so we can verify applicants have an active local Thai SIM. Stored privately for verification only — <strong>never displayed publicly</strong>.
+                </p>
+              </div>
+            </div>
+
+            {/* Locked Thailand Flag Country Selector + Local Thai Number Input */}
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-stretch">
+              {/* Uneditable Locked Thailand (+66) Selector */}
+              <div
+                aria-readonly="true"
+                title="Locked to Thailand (+66) — only residents with an active Thailand mobile number can apply"
+                className="md:col-span-4 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-100/95 text-slate-700 cursor-not-allowed select-none"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <ThailandFlagSvg className="w-6 h-4" />
+                  <div className="leading-tight min-w-0">
+                    <span className="text-xs font-extrabold text-slate-800 block truncate">
+                      Thailand
+                    </span>
+                    <span className="text-[11px] font-mono font-bold text-emerald-800">
+                      +66 (TH)
+                    </span>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/85 border border-slate-200 text-[10px] font-bold text-slate-500 shrink-0">
+                  <Lock className="w-2.5 h-2.5" />
+                  <span>Locked</span>
+                </span>
+              </div>
+
+              {/* Local Thai Mobile Input */}
+              <div className="md:col-span-5 relative flex items-center">
+                <input
+                  type="tel"
+                  inputMode="tel"
+                  disabled={isPhoneVerified || sendingOtp || verifyingOtp}
+                  value={thailandMobileInput}
+                  onChange={e => handleThailandPhoneInputChange(e.target.value)}
+                  placeholder="81 234 5678 (or 081 234 5678)"
+                  aria-label="Thailand mobile number without country code"
+                  className={`w-full h-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition-all ${
+                    isPhoneVerified
+                      ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 font-bold cursor-not-allowed'
+                      : 'border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20'
+                  }`}
+                />
+              </div>
+
+              {/* Action Button: Send OTP or Change Verified Number */}
+              <div className="md:col-span-3 flex">
+                {isPhoneVerified ? (
+                  <button
+                    type="button"
+                    onClick={handleChangeVerifiedPhone}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-xs font-bold text-slate-700 transition-all cursor-pointer"
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Change Number</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={
+                      sendingOtp ||
+                      verifyingOtp ||
+                      !normalizedThailandPhone.isValid ||
+                      resendCooldown > 0
+                    }
+                    onClick={handleSendThailandOtp}
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold shadow-xs transition-all cursor-pointer"
+                  >
+                    {sendingOtp ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Sending...</span>
+                      </>
+                    ) : resendCooldown > 0 ? (
+                      <span>Resend in {resendCooldown}s</span>
+                    ) : otpVerificationId ? (
+                      <span>Resend SMS OTP</span>
+                    ) : (
+                      <span>Send SMS OTP</span>
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Live E.164 Preview / Format Helper */}
+            {!isPhoneVerified && (
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span className="text-slate-500">
+                  Enter your 9-digit Thailand mobile (starts with <strong>06</strong>, <strong>08</strong>, or <strong>09</strong> — leading 0 is handled automatically).
+                </span>
+                {thailandMobileInput.trim().length > 0 && (
+                  <span
+                    className={`font-mono font-bold ${
+                      normalizedThailandPhone.isValid ? 'text-emerald-700' : 'text-amber-700'
+                    }`}
+                  >
+                    {normalizedThailandPhone.isValid
+                      ? `Will verify: ${normalizedThailandPhone.displayFormatted}`
+                      : 'Needs 9 digits starting with 6, 8, or 9'}
+                  </span>
+                )}
+              </div>
+            )}
+
+            {/* Verified Confirmation Pill */}
+            {isPhoneVerified && verifiedThailandPhone && (
+              <div className="rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-emerald-900">
+                <span className="inline-flex items-center gap-2 font-bold">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>
+                    Thailand mobile <span className="font-mono">{formatThailandE164(verifiedThailandPhone)}</span> verified via Firebase SMS OTP.
+                  </span>
+                </span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+                  Private · Never Public
+                </span>
+              </div>
+            )}
+
+            {/* 6-Digit SMS OTP Entry Row (Visible once OTP is sent) */}
+            {otpVerificationId && !isPhoneVerified && (
+              <div className="rounded-xl bg-white border border-emerald-200 p-3.5 space-y-2.5 shadow-2xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-extrabold text-slate-900">
+                    Enter 6-Digit SMS Code sent to{' '}
+                    <span className="font-mono text-emerald-800">
+                      {normalizedThailandPhone.displayFormatted}
+                    </span>
+                  </span>
+                  {resendCooldown > 0 && (
+                    <span className="text-[11px] font-semibold text-slate-500">
+                      Can resend in {resendCooldown}s
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <input
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    value={otpCode}
+                    onChange={e => {
+                      setOtpCode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                      setOtpError(null);
+                    }}
+                    placeholder="Enter 6-digit OTP"
+                    className="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm font-mono font-bold tracking-[0.25em] text-center sm:text-left"
+                  />
+                  <button
+                    type="button"
+                    disabled={verifyingOtp || otpCode.length !== 6}
+                    onClick={handleConfirmThailandOtp}
+                    className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-extrabold transition-all cursor-pointer shrink-0"
+                  >
+                    {verifyingOtp ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Verifying...</span>
+                      </>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Verify OTP</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {/* OTP Status / Error Feedback */}
+            {otpStatusMessage && !otpError && !isPhoneVerified && (
+              <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 text-xs font-semibold flex items-start gap-2">
+                <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
+                <span>{otpStatusMessage}</span>
+              </div>
+            )}
+
+            {otpError && (
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-semibold flex items-start gap-2">
+                <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                <span>{otpError}</span>
+              </div>
+            )}
+
+            {/* Invisible Firebase reCAPTCHA mount point */}
+            <div id={THAILAND_RECAPTCHA_CONTAINER_ID} />
+
+            {/* Dynamic WhatsApp Selector: Same vs Different Number */}
+            <div className="pt-3 border-t border-emerald-200/70 space-y-3">
+              <div className="space-y-0.5">
+                <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                  <MessageCircle className="w-4 h-4 text-emerald-600" />
+                  <span>
+                    Is your WhatsApp number the same as your Thailand mobile number?{' '}
+                    <span className="text-rose-500">*</span>
+                  </span>
+                </span>
+                <p className="text-[11px] text-slate-500">
+                  We use WhatsApp privately to coordinate your 30-minute explorer calls and onboarding — never displayed publicly.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setWhatsappSameAsMobile(true)}
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    whatsappSameAsMobile
+                      ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/15'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      whatsappSameAsMobile ? 'border-emerald-600' : 'border-slate-300'
+                    }`}
+                  >
+                    {whatsappSameAsMobile && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    )}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="text-xs font-extrabold text-slate-900 block">
+                      Yes, same as my Thailand mobile
+                    </span>
+                    <span className="text-[11px] text-slate-500 block truncate">
+                      {verifiedThailandPhone
+                        ? formatThailandE164(verifiedThailandPhone)
+                        : normalizedThailandPhone.isValid
+                        ? normalizedThailandPhone.displayFormatted
+                        : 'Uses your verified +66 Thailand number'}
+                    </span>
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setWhatsappSameAsMobile(false)}
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border text-left transition-all cursor-pointer ${
+                    !whatsappSameAsMobile
+                      ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/15'
+                      : 'bg-white border-slate-200 hover:border-slate-300'
+                  }`}
+                >
+                  <span
+                    className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 ${
+                      !whatsappSameAsMobile ? 'border-emerald-600' : 'border-slate-300'
+                    }`}
+                  >
+                    {!whatsappSameAsMobile && (
+                      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                    )}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="text-xs font-extrabold text-slate-900 block">
+                      No, I use a different WhatsApp number
+                    </span>
+                    <span className="text-[11px] text-slate-500 block">
+                      e.g., your Indian (+91) or alternate WhatsApp
+                    </span>
+                  </span>
+                </button>
+              </div>
+
+              {/* Dynamically Loaded Separate WhatsApp Number Field */}
+              {!whatsappSameAsMobile && (
+                <div className="pt-1">
+                  <label className="space-y-1.5 block">
+                    <span className="text-xs font-extrabold text-slate-800">
+                      Private WhatsApp Number <span className="text-rose-500">*</span>
+                      <span className="ml-1.5 text-[10px] font-semibold text-slate-500">
+                        (Include country code, e.g. +91 or +66 — never shown publicly)
+                      </span>
+                    </span>
+                    <input
+                      type="tel"
+                      required
+                      value={differentWhatsApp}
+                      onChange={e => setDifferentWhatsApp(e.target.value)}
+                      placeholder="e.g., +91 98765 43210 or +66 89 123 4567"
+                      className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-300 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm transition-all"
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Clear Headshot Photo URL / Upload */}
@@ -1347,15 +1888,22 @@ export const BecomeMentorPage: React.FC = () => {
 
         {/* Submit Bar */}
         <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>
-              Nothing goes public until an Admin approves your application. Private contact details, payout ID, residency proof, and Admin note stay confidential forever.
-            </span>
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-xs text-slate-500">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+              <span>
+                Nothing goes public until an Admin approves your application. Private contact details, payout ID, residency proof, and Admin note stay confidential forever.
+              </span>
+            </div>
+            {!isPhoneVerified && (
+              <p className="text-xs font-bold text-amber-700 pl-6">
+                Complete Thailand (+66) SMS OTP verification in Section 1 to unlock application submission.
+              </p>
+            )}
           </div>
           <button
             type="submit"
-            disabled={submitting || !meetsSixMonthRule}
+            disabled={submitting || !meetsSixMonthRule || !isPhoneVerified}
             className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 hover:from-emerald-800 hover:to-teal-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-extrabold text-sm shadow-lg shadow-emerald-900/20 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 cursor-pointer shrink-0"
           >
             {submitting ? (

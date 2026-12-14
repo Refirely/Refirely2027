@@ -140,6 +140,10 @@ service cloud.firestore {
         data.fullLegalName is string && data.fullLegalName.size() >= 2 && data.fullLegalName.size() <= 120 &&
         data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 100 &&
         data.email is string && data.email.size() >= 5 && data.email.size() <= 150 &&
+        data.verifiedThailandPhone is string && data.verifiedThailandPhone.matches('^\\+66[689][0-9]{8}$') &&
+        data.phoneVerified == true &&
+        (!('phoneVerifiedAt' in data) || (data.phoneVerifiedAt is string && data.phoneVerifiedAt.size() <= 40)) &&
+        (!('whatsappSameAsMobile' in data) || data.whatsappSameAsMobile is bool) &&
         data.privateWhatsApp is string && data.privateWhatsApp.size() >= 7 && data.privateWhatsApp.size() <= 40 &&
         data.headshotUrl is string && data.headshotUrl.size() > 0 && data.headshotUrl.size() <= 400000 &&
         data.thailandCity is string && data.thailandCity.size() > 0 && data.thailandCity.size() <= 80 &&
@@ -175,6 +179,7 @@ service cloud.firestore {
         data.expertiseTopics is list && data.expertiseTopics.size() >= 1 && data.expertiseTopics.size() <= 10 &&
         data.languagesSpoken is list && data.languagesSpoken.size() >= 1 && data.languagesSpoken.size() <= 12 &&
         data.badges is list && data.badges.size() <= 10 &&
+        !('verifiedThailandPhone' in data) &&
         !('privateWhatsApp' in data) &&
         !('email' in data) &&
         !('payoutPreference' in data) &&

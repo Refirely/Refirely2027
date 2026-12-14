@@ -875,6 +875,14 @@ export interface MentorApplication {
   fullLegalName: string;
   displayName: string;
   email: string;
+  /** Verified Thailand (+66) E.164 mobile number confirmed via Firebase SMS OTP (strictly private) */
+  verifiedThailandPhone?: string;
+  /** Whether verifiedThailandPhone passed Firebase SMS OTP verification */
+  phoneVerified?: boolean;
+  /** ISO timestamp when Firebase SMS OTP was confirmed */
+  phoneVerifiedAt?: string;
+  /** Whether privateWhatsApp is the same as verifiedThailandPhone */
+  whatsappSameAsMobile?: boolean;
   privateWhatsApp: string;
   headshotUrl: string;
   thailandCity: string;

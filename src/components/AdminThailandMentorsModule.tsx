@@ -24,6 +24,7 @@ import {
   FileText,
   MessageSquare,
   User,
+  Smartphone,
 } from 'lucide-react';
 import {
   collection,
@@ -57,6 +58,7 @@ import {
   FOUNDING_THAILAND_INSIDER_EARNED_BADGE,
 } from '../data/thailandMentors';
 import { BadgePill } from './BadgePill';
+import { formatThailandE164 } from '../utils/thailandPhoneAuth';
 
 interface AdminThailandMentorsModuleProps {
   onPendingCountChange?: (pendingCount: number) => void;
@@ -784,9 +786,42 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
                             </span>
                           </div>
 
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500 pt-0.5">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-slate-500 pt-0.5">
                             <span>Email: <strong className="text-slate-800">{app.email}</strong></span>
-                            <span>Private WhatsApp: <strong className="text-slate-800">{app.privateWhatsApp}</strong></span>
+                            {app.verifiedThailandPhone && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <Smartphone className="w-3 h-3 text-emerald-600" />
+                                <span>
+                                  🇹🇭 Thailand Mobile:{' '}
+                                  <strong className="text-slate-800">
+                                    {formatThailandE164(app.verifiedThailandPhone)}
+                                  </strong>
+                                </span>
+                                {app.phoneVerified && (
+                                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-emerald-100 border border-emerald-200 text-emerald-800 text-[10px] font-extrabold">
+                                    <CheckCircle2 className="w-2.5 h-2.5" />
+                                    <span>SMS OTP Verified</span>
+                                  </span>
+                                )}
+                              </span>
+                            )}
+                            <span>
+                              Private WhatsApp:{' '}
+                              {app.whatsappSameAsMobile && app.verifiedThailandPhone ? (
+                                <strong className="text-slate-800">
+                                  Same as Thailand mobile ({formatThailandE164(app.verifiedThailandPhone)})
+                                </strong>
+                              ) : (
+                                <>
+                                  <strong className="text-slate-800">{app.privateWhatsApp}</strong>
+                                  {app.whatsappSameAsMobile === false && (
+                                    <span className="ml-1.5 px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-bold">
+                                      Different from Thai SIM
+                                    </span>
+                                  )}
+                                </>
+                              )}
+                            </span>
                             <span className="inline-flex items-center gap-1">
                               <IndianRupee className="w-3 h-3 text-emerald-600" />
                               <span>Payout: <strong className="text-slate-800">{app.payoutPreference}</strong></span>
