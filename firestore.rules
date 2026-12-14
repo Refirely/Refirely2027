@@ -394,6 +394,9 @@ service cloud.firestore {
           ||
           (settingId == 'deletedAccounts' &&
            incoming().deletedUserIds is list)
+          ||
+          (settingId == 'features' &&
+           incoming().thailandMentorsEnabled is bool)
         );
       allow delete: if (isBootstrappedAdmin() || isSignedIn()) && isValidId(settingId);
     }

@@ -41,6 +41,7 @@ export const CommunityHub: React.FC = () => {
     openPublicProfile,
     startDmWithPeer,
     publicMemberAccounts,
+    thailandMentorsEnabled,
   } = useApp();
 
   const [hubTab, setHubTab] = useState<'discussions' | 'profiles'>('profiles');
@@ -320,7 +321,7 @@ export const CommunityHub: React.FC = () => {
       </section>
 
       {/* Founding Thailand Insider Corridor Banner */}
-      <ThailandInsiderBanner theme="community" compact />
+      {thailandMentorsEnabled && <ThailandInsiderBanner theme="community" compact />}
 
       {/* Vibrant Mode Switcher Bar (Expat Directory vs Discussion Forum) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">

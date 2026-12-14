@@ -130,6 +130,28 @@ export const ThailandInsiderDirectory: React.FC<ThailandInsiderDirectoryProps> =
       </div>
 
       {/* Mentor Cards Grid */}
+      {filteredMentors.length === 0 ? (
+        <div className="rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/50 via-white to-amber-50/40 p-8 sm:p-10 text-center space-y-3 shadow-xs">
+          <Award className="w-8 h-8 text-emerald-700 mx-auto" />
+          <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+            Founding Thailand Insiders Onboarding Now
+          </h3>
+          <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+            Our first cohort of verified Indian expat mentors living in Bangkok, Phuket, and Chiang Mai is currently being verified. Live in Thailand for 6+ months? Apply to be featured first.
+          </p>
+          {onBecomeMentorClick && (
+            <div className="pt-1">
+              <button
+                type="button"
+                onClick={onBecomeMentorClick}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-extrabold transition-all cursor-pointer"
+              >
+                <span>Apply as a Founding Thailand Insider →</span>
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredMentors.map((mentor, idx) => {
           const safePhoto = isSafeImageSrc(mentor.headshotUrl)
@@ -259,6 +281,7 @@ export const ThailandInsiderDirectory: React.FC<ThailandInsiderDirectoryProps> =
           );
         })}
       </div>
+      )}
 
       {onBecomeMentorClick && (
         <div className="flex justify-center pt-1">

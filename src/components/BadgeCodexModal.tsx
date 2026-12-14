@@ -40,6 +40,7 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
     registeredAccounts,
     earlyPioneerThreshold,
     openEditProfile,
+    thailandMentorsEnabled,
   } = useApp();
   const activeAccount = registeredAccounts.find(a => a.id === currentUserId) || null;
   const [selectedCategory, setSelectedCategory] = useState<string>(initialCategory);
@@ -52,7 +53,7 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
     activeAccount,
     earlyPioneerThreshold,
     registeredAccounts
-  );
+  ).filter(p => thailandMentorsEnabled || p.badge.id !== 'founding_thailand_insider');
 
   const earnedBadgesCount = allProgress.filter(p => p.isUnlocked).length;
 
@@ -65,6 +66,7 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
   ];
 
   const filteredBadges = BADGE_DEFINITIONS.filter(b => {
+    if (!thailandMentorsEnabled && b.id === 'founding_thailand_insider') return false;
     if (selectedCategory === 'all') return true;
     return b.category === selectedCategory;
   });

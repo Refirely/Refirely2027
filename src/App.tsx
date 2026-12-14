@@ -61,6 +61,7 @@ const MainContent: React.FC = () => {
     enterAndroidAppPreview,
     selectedPublicProfileId,
     pendingPublicProfileSlug,
+    thailandMentorsEnabled,
   } = useApp();
 
   const [brandKitOpen, setBrandKitOpen] = useState(false);
@@ -186,7 +187,20 @@ const MainContent: React.FC = () => {
               )
             )}
             {currentView === 'dashboard' && <UserDashboard />}
-            {currentView === 'become-a-mentor' && <BecomeMentorPage />}
+            {currentView === 'become-a-mentor' && (
+              thailandMentorsEnabled ? (
+                <BecomeMentorPage />
+              ) : isOwnerAdmin ? (
+                <div className="space-y-4">
+                  <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center text-xs font-bold text-amber-950">
+                    Admin Preview Mode — Founding Thailand Insiders is currently <span className="underline">ON HOLD</span> and hidden from live website visitors. Enable it anytime from Admin Dashboard → Thailand Mentor Apps.
+                  </div>
+                  <BecomeMentorPage />
+                </div>
+              ) : (
+                <LandingPage />
+              )
+            )}
             {currentView === 'admin' && (
               isOwnerAdmin ? (
                 <AdminDashboard onOpenBrandKit={() => setBrandKitOpen(true)} />
@@ -198,7 +212,8 @@ const MainContent: React.FC = () => {
         </AnimatePresence>
 
         {/* Site-wide Founding Thailand Insider Banner (themed to each individual page) */}
-        {currentView !== 'landing' &&
+        {thailandMentorsEnabled &&
+          currentView !== 'landing' &&
           currentView !== 'community' &&
           currentView !== 'become-a-mentor' &&
           currentView !== 'admin' &&
@@ -301,7 +316,9 @@ const MainContent: React.FC = () => {
                 <li><a href={getViewUrl('scout')} onClick={(e) => handleSpaViewClick(e, 'scout')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Scout &amp; Hop Trip Planner ✨</a></li>
                 <li><a href={getViewUrl('visa-check')} onClick={(e) => handleSpaViewClick(e, 'visa-check')} className="hover:text-teal-700 hover:underline transition-colors font-semibold text-teal-700">Global Visa Check &amp; Passport Explorer</a></li>
                 <li><a href={getViewUrl('community')} onClick={(e) => handleSpaViewClick(e, 'community')} className="hover:text-orange-600 hover:underline transition-colors">Expats &amp; Discussion Forum</a></li>
-                <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-bold text-emerald-700">Become a Founding Thailand Insider 🇹🇭</a></li>
+                {thailandMentorsEnabled && (
+                  <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-bold text-emerald-700">Become a Founding Thailand Insider 🇹🇭</a></li>
+                )}
                 <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors">Expat Meetups &amp; Socials</a></li>
                 <li><a href={getViewUrl('messages')} onClick={(e) => handleSpaViewClick(e, 'messages')} className="hover:text-orange-600 hover:underline transition-colors">Direct Member Messaging</a></li>
                 {isAuthenticated && !isOwnerAdmin && (

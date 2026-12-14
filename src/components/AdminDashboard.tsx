@@ -78,6 +78,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     dossierDownloads,
     earlyPioneerThreshold,
     updateEarlyPioneerThreshold,
+    thailandMentorsEnabled,
     openBadgeModal,
     openPublicProfile,
   } = useApp();
@@ -914,23 +915,41 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                   : 'text-slate-700 hover:bg-emerald-50 hover:text-emerald-950'
               }`}
             >
-              <span className="flex items-center gap-2.5 min-w-0">
+              <span className="flex items-center gap-2 min-w-0">
                 <UserCheck className="w-4 h-4 text-emerald-500 shrink-0" />
                 <span className="truncate">Thailand Mentor Apps</span>
               </span>
-              <span
-                title={`${pendingMentorAppsCount} pending Thailand Mentor application${pendingMentorAppsCount === 1 ? '' : 's'}`}
-                className={`font-mono tabular-nums text-[10px] font-extrabold px-2 py-0.5 rounded-full shrink-0 ${
-                  pendingMentorAppsCount > 0
-                    ? activeTab === 'thailand-mentors'
-                      ? 'bg-amber-400 text-slate-950'
-                      : 'bg-amber-500 text-white shadow-2xs'
-                    : activeTab === 'thailand-mentors'
-                      ? 'bg-white/15 text-emerald-100'
-                      : 'bg-emerald-50 text-emerald-800'
-                }`}
-              >
-                {pendingMentorAppsCount > 0 ? `${pendingMentorAppsCount} pending` : '0'}
+              <span className="flex items-center gap-1 shrink-0">
+                <span
+                  title={
+                    thailandMentorsEnabled
+                      ? 'Feature is LIVE on Refirely.com'
+                      : 'Feature is ON HOLD (hidden from live visitors)'
+                  }
+                  className={`text-[9px] font-extrabold uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
+                    thailandMentorsEnabled
+                      ? activeTab === 'thailand-mentors'
+                        ? 'bg-emerald-400/25 text-emerald-200 border border-emerald-400/40'
+                        : 'bg-emerald-100 text-emerald-800'
+                      : activeTab === 'thailand-mentors'
+                        ? 'bg-white/15 text-amber-200 border border-white/20'
+                        : 'bg-slate-200/80 text-slate-600'
+                  }`}
+                >
+                  {thailandMentorsEnabled ? 'LIVE' : 'HOLD'}
+                </span>
+                {pendingMentorAppsCount > 0 && (
+                  <span
+                    title={`${pendingMentorAppsCount} pending Thailand Mentor application${pendingMentorAppsCount === 1 ? '' : 's'}`}
+                    className={`font-mono tabular-nums text-[10px] font-extrabold px-1.5 py-0.5 rounded-full ${
+                      activeTab === 'thailand-mentors'
+                        ? 'bg-amber-400 text-slate-950'
+                        : 'bg-amber-500 text-white shadow-2xs'
+                    }`}
+                  >
+                    {pendingMentorAppsCount}
+                  </span>
+                )}
               </span>
             </button>
 

@@ -25,6 +25,8 @@ import {
   MessageSquare,
   User,
   Smartphone,
+  EyeOff,
+  Power,
 } from 'lucide-react';
 import {
   collection,
@@ -67,13 +69,24 @@ interface AdminThailandMentorsModuleProps {
 export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProps> = ({
   onPendingCountChange,
 }) => {
-  const { registeredAccounts, userProfile, adminUpdateUserAccount } = useApp();
+  const {
+    registeredAccounts,
+    userProfile,
+    adminUpdateUserAccount,
+    thailandMentorsEnabled,
+    updateThailandMentorsEnabled,
+    setCurrentView,
+  } = useApp();
 
   const [subView, setSubView] = useState<'applications' | 'bookings'>('applications');
   const [statusFilter, setStatusFilter] = useState<MentorApplicationStatus | 'all'>('pending');
   const [applications, setApplications] = useState<MentorApplication[]>([]);
   const [bookings, setBookings] = useState<MentorBooking[]>([]);
+  const [publishedMentors, setPublishedMentors] = useState<PublicThailandMentor[]>([]);
   const [loading, setLoading] = useState(true);
+  const [togglingFeature, setTogglingFeature] = useState(false);
+  const [purgingTestData, setPurgingTestData] = useState(false);
+  const [confirmPurgeAll, setConfirmPurgeAll] = useState(false);
   const [processingId, setProcessingId] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -84,9 +97,10 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
     setLoading(true);
     setError(null);
     try {
-      const [appsSnap, bookingsSnap] = await Promise.all([
+      const [appsSnap, bookingsSnap, mentorsSnap] = await Promise.all([
         getDocs(query(collection(db, 'mentorApplications'), orderBy('createdAt', 'desc'))),
         getDocs(query(collection(db, 'mentorBookings'), orderBy('createdAt', 'desc'))),
+        getDocs(collection(db, 'thailandMentors')),
       ]);
 
       const apps: MentorApplication[] = [];
@@ -99,8 +113,14 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
         bks.push({ ...(d.data() as MentorBooking), id: d.id });
       });
 
+      const liveMentors: PublicThailandMentor[] = [];
+      mentorsSnap.forEach(d => {
+        liveMentors.push({ ...(d.data() as PublicThailandMentor), id: d.id });
+      });
+
       setApplications(apps);
       setBookings(bks);
+      setPublishedMentors(liveMentors);
     } catch (err) {
       setError(
         err instanceof Error
@@ -551,8 +571,220 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
     }
   };
 
+  const handleToggleLiveFeature = async () => {
+    setTogglingFeature(true);
+    setError(null);
+    const nextEnabled = !thailandMentorsEnabled;
+    const res = await updateThailandMentorsEnabled(nextEnabled);
+    setTogglingFeature(false);
+    if (res.success) {
+      showToast(
+        nextEnabled
+          ? 'Founding Thailand Insiders is now LIVE across Refirely.com (banners, /become-a-mentor, directory, and badge are visible).'
+          : 'Founding Thailand Insiders is now ON HOLD and completely hidden from live visitors. Your code & saved data remain ready whenever you re-enable.'
+      );
+    } else {
+      setError(res.error || 'Could not update live visibility setting. Ensure you are signed in with your Admin Google account.');
+    }
+  };
+
+  const handlePurgeAllTestMentorData = async () => {
+    setPurgingTestData(true);
+    setError(null);
+    try {
+      // 1. Delete all mentorApplications docs & clear linked user profiles
+      for (const app of applications) {
+        await deleteDoc(doc(db, 'mentorApplications', app.id)).catch(() => {});
+        await clearUserThailandInsiderData({
+          applicantUserId: app.applicantUserId,
+          email: app.email,
+          applicationId: app.id,
+          revokeMentorRole: true,
+        });
+      }
+      // 2. Delete all published /thailandMentors docs
+      for (const m of publishedMentors) {
+        await deleteDoc(doc(db, 'thailandMentors', m.id)).catch(() => {});
+        if (m.userId) {
+          await clearUserThailandInsiderData({
+            applicantUserId: m.userId,
+            applicationId: m.applicationId,
+            revokeMentorRole: true,
+          });
+        }
+      }
+      // 3. Delete all test /mentorBookings docs
+      for (const bk of bookings) {
+        await deleteDoc(doc(db, 'mentorBookings', bk.id)).catch(() => {});
+      }
+      // 4. Clean any lingering thailandInsiderProfile on registered accounts
+      for (const acc of registeredAccounts) {
+        if (acc.profile?.thailandInsiderProfile || acc.profile?.isVerifiedMentor) {
+          await clearUserThailandInsiderData({
+            applicantUserId: acc.id,
+            email: acc.email,
+            applicationId: acc.profile?.thailandInsiderProfile?.applicationId,
+            matchedAccount: acc,
+            revokeMentorRole: true,
+          });
+        }
+      }
+
+      setApplications([]);
+      setBookings([]);
+      setPublishedMentors([]);
+      setConfirmPurgeAll(false);
+      showToast('All Thailand mentor test applications, published test mentor cards, bookings, and profile tags have been cleared.');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Failed to clear test mentor data.');
+    } finally {
+      setPurgingTestData(false);
+    }
+  };
+
+  const totalLiveRecords = applications.length + publishedMentors.length + bookings.length;
+
   return (
     <div className="space-y-6">
+      {/* Master Live Visibility Control Card */}
+      <div
+        className={`rounded-3xl border p-5 sm:p-6 shadow-xs transition-all ${
+          thailandMentorsEnabled
+            ? 'border-emerald-300 bg-gradient-to-br from-emerald-50/80 via-white to-teal-50/40'
+            : 'border-amber-300/90 bg-gradient-to-br from-amber-50/75 via-white to-slate-50/80'
+        }`}
+      >
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${
+                  thailandMentorsEnabled
+                    ? 'bg-emerald-100 text-emerald-900 border-emerald-300'
+                    : 'bg-amber-100 text-amber-950 border-amber-300'
+                }`}
+              >
+                {thailandMentorsEnabled ? (
+                  <>
+                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                    <span>Live on Website</span>
+                  </>
+                ) : (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5 text-amber-700" />
+                    <span>On Hold · Hidden from Live Website</span>
+                  </>
+                )}
+              </span>
+              <span className="text-[11px] font-semibold text-slate-500">
+                Synced globally via Firestore (/platformSettings/features)
+              </span>
+            </div>
+
+            <h3 className="text-base sm:text-lg font-extrabold text-slate-900">
+              Thailand Insiders &amp; Expat Mentors Feature Control
+            </h3>
+            <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
+              {thailandMentorsEnabled
+                ? 'Public visitors currently see the Founding Thailand Insider banners, /become-a-mentor SMS OTP intake form, /country/thailand mentor directory, /expats filter pill, profile Insider cards, and Founding Thailand Insider badge.'
+                : 'Everything related to Thailand Insiders & Mentors (all site-wide banners, /become-a-mentor page, /country/thailand directory, /expats filter pill, profile cards, and badge) is completely hidden from live visitors. Re-enable anytime in 1 click without rebuilding anything.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              disabled={togglingFeature}
+              onClick={handleToggleLiveFeature}
+              className={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl text-xs sm:text-sm font-extrabold shadow-sm transition-all cursor-pointer disabled:opacity-50 ${
+                thailandMentorsEnabled
+                  ? 'bg-slate-900 hover:bg-amber-800 text-white'
+                  : 'bg-gradient-to-r from-emerald-700 to-teal-700 hover:from-emerald-800 hover:to-teal-800 text-white shadow-emerald-900/15'
+              }`}
+            >
+              {togglingFeature ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : (
+                <Power className="w-4 h-4" />
+              )}
+              <span>
+                {togglingFeature
+                  ? 'Saving...'
+                  : thailandMentorsEnabled
+                  ? 'Put Feature On Hold (Hide Live)'
+                  : 'Enable Feature on Live Website'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCurrentView('become-a-mentor')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-3 rounded-2xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-bold text-slate-700 cursor-pointer"
+              title="Preview the /become-a-mentor form as Admin even while on hold"
+            >
+              <Eye className="w-3.5 h-3.5 text-emerald-700" />
+              <span>Preview Form</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Seeded Test Users Removed Confirmation + Optional Firestore Test Record Cleanup */}
+        <div className="mt-4 pt-3.5 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-[11px] text-slate-600 flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <span>
+              Seeded demo Thailand mentor accounts (<strong>Rohan, Ananya, Vikram, Pim, Arthit, Kanya</strong>) have been permanently removed.
+              {totalLiveRecords > 0 && (
+                <>
+                  {' '}Firestore currently has <strong>{applications.length}</strong> application{applications.length === 1 ? '' : 's'},{' '}
+                  <strong>{publishedMentors.length}</strong> published card{publishedMentors.length === 1 ? '' : 's'}, and{' '}
+                  <strong>{bookings.length}</strong> booking{bookings.length === 1 ? '' : 's'}.
+                </>
+              )}
+            </span>
+          </div>
+
+          {totalLiveRecords > 0 && (
+            <div className="flex items-center gap-2 shrink-0">
+              {confirmPurgeAll ? (
+                <>
+                  <button
+                    type="button"
+                    disabled={purgingTestData}
+                    onClick={handlePurgeAllTestMentorData}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-extrabold cursor-pointer disabled:opacity-50"
+                  >
+                    {purgingTestData ? (
+                      <Loader2 className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Trash2 className="w-3 h-3" />
+                    )}
+                    <span>{purgingTestData ? 'Clearing...' : 'Confirm Clear All'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    disabled={purgingTestData}
+                    onClick={() => setConfirmPurgeAll(false)}
+                    className="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 text-[11px] font-bold cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setConfirmPurgeAll(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 text-[11px] font-extrabold cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  <span>Clear All Test Mentor Records ({totalLiveRecords})</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
       {/* Header & Controls */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

@@ -50,6 +50,7 @@ export const LandingPage: React.FC = () => {
     currentPersona,
     setCurrentPersona,
     openBadgeModal,
+    thailandMentorsEnabled,
   } = useApp();
 
   // -------------------------------------------------------------
@@ -338,9 +339,11 @@ export const LandingPage: React.FC = () => {
       )}
 
       {/* Founding Thailand Insider Corridor Banner (Home Page Theme) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <ThailandInsiderBanner theme="landing" compact />
-      </div>
+      {thailandMentorsEnabled && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ThailandInsiderBanner theme="landing" compact />
+        </div>
+      )}
 
       {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
       <RelocationEcosystemShowcase

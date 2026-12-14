@@ -586,6 +586,33 @@
       },
       "required": ["id", "earlyPioneerThreshold", "updatedAt"]
     },
+    "PlatformFeaturesConfig": {
+      "title": "PlatformFeaturesConfig",
+      "description": "Global platform feature toggles managed strictly by administrators and publicly readable so features can be put on hold or enabled live with 1 click",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Configuration identifier matching 'features'",
+          "maxLength": 64
+        },
+        "thailandMentorsEnabled": {
+          "type": "boolean",
+          "description": "When true, displays Founding Thailand Insider banners, directory, /become-a-mentor page, and badge on the live website; when false, hides them from public visitors while retaining Admin access"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "ISO timestamp of last feature toggle update",
+          "maxLength": 40
+        },
+        "updatedBy": {
+          "type": "string",
+          "description": "Admin identifier who updated the feature toggle",
+          "maxLength": 150
+        }
+      },
+      "required": ["id", "thailandMentorsEnabled", "updatedAt"]
+    },
     "DossierDownloadRecord": {
       "title": "DossierDownloadRecord",
       "description": "Audit log record of Country Dossier PDF downloads across registered members and guest visitors",

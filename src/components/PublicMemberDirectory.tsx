@@ -53,6 +53,7 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
     dmThreads,
     earlyPioneerThreshold,
     openBadgeModal,
+    thailandMentorsEnabled,
   } = useApp();
 
   const [internalRoleFilter, setInternalRoleFilter] = useState<'all' | CommunityMemberRole>('all');
@@ -353,17 +354,19 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
             })}
 
             {/* Corridor Filter Pill: 🇮🇳 → 🇹🇭 Thailand Insiders */}
-            <button
-              type="button"
-              onClick={() => setShowThailandInsiders(prev => !prev)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] inline-flex items-center gap-1.5 border cursor-pointer ${
-                showThailandInsiders
-                  ? 'bg-gradient-to-r from-emerald-800 via-teal-800 to-amber-700 text-amber-100 border-amber-400/80 shadow-md'
-                  : 'bg-gradient-to-r from-emerald-50 to-amber-50 text-emerald-950 border-emerald-300 hover:border-amber-400 hover:shadow-xs'
-              }`}
-            >
-              <span>🇮🇳 → 🇹🇭 Thailand Insiders</span>
-            </button>
+            {thailandMentorsEnabled && (
+              <button
+                type="button"
+                onClick={() => setShowThailandInsiders(prev => !prev)}
+                className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] inline-flex items-center gap-1.5 border cursor-pointer ${
+                  showThailandInsiders
+                    ? 'bg-gradient-to-r from-emerald-800 via-teal-800 to-amber-700 text-amber-100 border-amber-400/80 shadow-md'
+                    : 'bg-gradient-to-r from-emerald-50 to-amber-50 text-emerald-950 border-emerald-300 hover:border-amber-400 hover:shadow-xs'
+                }`}
+              >
+                <span>🇮🇳 → 🇹🇭 Thailand Insiders</span>
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
@@ -507,7 +510,7 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
       </div>
 
       {/* Dedicated 🇮🇳 → 🇹🇭 Thailand Insiders View when filter pill is active */}
-      {showThailandInsiders ? (
+      {thailandMentorsEnabled && showThailandInsiders ? (
         <div className="rounded-3xl border border-emerald-200/90 bg-gradient-to-b from-emerald-50/40 via-white to-white p-5 sm:p-7 shadow-sm space-y-4">
           <div className="flex justify-end">
             <button
@@ -569,7 +572,16 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
               const visited = p.travelHistory || [];
               const languages = p.languagesKnown || [];
               const isSelf = acc.id === currentUserId;
-              const earnedBadges = getUserEarnedBadges(p, acc, earlyPioneerThreshold, publicMemberAccounts);
+              const earnedBadges = getUserEarnedBadges(
+                p,
+                acc,
+                earlyPioneerThreshold,
+                publicMemberAccounts
+              ).filter(
+                b =>
+                  thailandMentorsEnabled ||
+                  (b.id !== 'founding_thailand_insider' && b.badgeId !== 'founding_thailand_insider')
+              );
               const hasExistingChat = dmThreads.some(
                 t =>
                   t.peerUserId === acc.id ||

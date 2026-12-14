@@ -76,6 +76,7 @@ export const PublicProfileModal: React.FC = () => {
     openAuthModal,
     earlyPioneerThreshold,
     openBadgeModal,
+    thailandMentorsEnabled,
   } = useApp();
 
   const [personalMessage, setPersonalMessage] = useState('');
@@ -126,6 +127,10 @@ export const PublicProfileModal: React.FC = () => {
     memberAccount,
     earlyPioneerThreshold,
     publicMemberAccounts
+  ).filter(
+    b =>
+      thailandMentorsEnabled ||
+      (b.id !== 'founding_thailand_insider' && b.badgeId !== 'founding_thailand_insider')
   );
 
   // Shared interests with current user

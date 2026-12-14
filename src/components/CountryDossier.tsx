@@ -98,6 +98,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     isAuthenticated,
     openAuthModal,
     toggleRsvpMeetup,
+    thailandMentorsEnabled,
   } = useApp();
 
   const nomadProfile = getCountryNomadProfile(country);
@@ -584,7 +585,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             {activeTab === 'overview' && (
               <div className="space-y-8">
                 {/* India -> Thailand Corridor: Founding Thailand Insider Banner & Mentor Directory */}
-                {country.id === 'thailand' && (
+                {thailandMentorsEnabled && country.id === 'thailand' && (
                   <div className="space-y-6">
                     <ThailandInsiderBanner theme="thailand" />
                     <div className="rounded-3xl border border-emerald-200/80 bg-gradient-to-b from-emerald-50/40 via-white to-white p-5 sm:p-7 shadow-sm">

@@ -73,6 +73,7 @@ export const PublicProfilePage: React.FC = () => {
     earlyPioneerThreshold,
     openBadgeModal,
     updateUserProfile,
+    thailandMentorsEnabled,
   } = useApp();
 
   const [quickMessage, setQuickMessage] = useState('');
@@ -141,8 +142,11 @@ export const PublicProfilePage: React.FC = () => {
 
   const earnedBadges = useMemo(() => {
     if (!profile || !memberAccount) return [];
-    return getUserEarnedBadges(profile, memberAccount, earlyPioneerThreshold, publicMemberAccounts);
-  }, [profile, memberAccount, earlyPioneerThreshold, publicMemberAccounts]);
+    const all = getUserEarnedBadges(profile, memberAccount, earlyPioneerThreshold, publicMemberAccounts);
+    return thailandMentorsEnabled
+      ? all
+      : all.filter(b => b.id !== 'founding_thailand_insider' && b.badgeId !== 'founding_thailand_insider');
+  }, [profile, memberAccount, earlyPioneerThreshold, publicMemberAccounts, thailandMentorsEnabled]);
 
   const memberThreads = useMemo(() => {
     if (!profile) return [];
@@ -578,7 +582,7 @@ export const PublicProfilePage: React.FC = () => {
         {/* Left Primary Column (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
           {/* Public Thailand Insider Showcase Card (Strictly Non-Sensitive Public Fields Only) */}
-          {profile.thailandInsiderProfile && (() => {
+          {thailandMentorsEnabled && profile.thailandInsiderProfile && (() => {
             const insider = profile.thailandInsiderProfile;
             const isApprovedInsider =
               insider.verificationStatus === 'approved' || Boolean(profile.isVerifiedMentor);

@@ -72,6 +72,7 @@ export const UserDashboard: React.FC = () => {
     openBadgeModal,
     openShareFireCardModal,
     registeredAccounts,
+    thailandMentorsEnabled,
   } = useApp();
 
   const activeAccount = useMemo(
@@ -122,16 +123,22 @@ export const UserDashboard: React.FC = () => {
   const earnedBadges = useMemo(
     () =>
       isAuthenticated
-        ? getUserEarnedBadges(userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts)
+        ? getUserEarnedBadges(userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts).filter(
+            b =>
+              thailandMentorsEnabled ||
+              (b.id !== 'founding_thailand_insider' && b.badgeId !== 'founding_thailand_insider')
+          )
         : [],
-    [isAuthenticated, userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts]
+    [isAuthenticated, userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts, thailandMentorsEnabled]
   );
   const badgesProgress = useMemo(
     () =>
       isAuthenticated
-        ? getAllBadgesProgress(userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts)
+        ? getAllBadgesProgress(userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts).filter(
+            p => thailandMentorsEnabled || p.badge.id !== 'founding_thailand_insider'
+          )
         : [],
-    [isAuthenticated, userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts]
+    [isAuthenticated, userProfile, activeAccount, earlyPioneerThreshold, registeredAccounts, thailandMentorsEnabled]
   );
 
   // Unlocked Freedom Map Quiz Report (hydrated seamlessly after 1-click Google OAuth or signup & synced live with Haven Matcher)

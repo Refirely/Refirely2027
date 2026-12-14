@@ -154,6 +154,8 @@ interface AppContextType {
   setBadgeModalCategory: (cat: BadgeCategory | 'all' | 'user') => void;
   earlyPioneerThreshold: number;
   updateEarlyPioneerThreshold: (newThreshold: number) => Promise<{ success: boolean; error?: string }>;
+  thailandMentorsEnabled: boolean;
+  updateThailandMentorsEnabled: (enabled: boolean) => Promise<{ success: boolean; error?: string }>;
 
   // Shareable FIRE Badge & Freedom Card Generator Modal
   isShareFireCardModalOpen: boolean;
@@ -540,10 +542,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     'usr-arthit-th',
     'usr-kanya-th',
   ]);
+  // Permanently removed Thailand mentor test/demo accounts (excluded locally & purged from Firestore on admin login)
+  const REMOVED_THAILAND_MENTOR_TEST_IDS = new Set<string>([
+    'usr-pimchanok-th',
+    'usr-arthit-th',
+    'usr-kanya-th',
+    'usr-rohan-bkk',
+    'usr-ananya-hkt',
+    'usr-vikram-cnx',
+  ]);
   const activelyDeletingIdsRef = React.useRef<Set<string>>(new Set());
 
   const getDeletedUserAccountIds = (): Set<string> => {
     const result = new Set<string>();
+    REMOVED_THAILAND_MENTOR_TEST_IDS.forEach(id => result.add(id));
     activelyDeletingIdsRef.current.forEach(id => result.add(id));
     try {
       const raw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_deleted_user_ids`);
@@ -1002,21 +1014,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             localStorage.setItem(agencySeedKey, 'true');
           }
 
-          // One-time seed of Thailand Local Mentor demo accounts for existing browsers (unless deleted)
-          const thailandMentorSeedKey = `${LOCAL_STORAGE_KEY}_thailand_mentors_seeded_v1`;
-          if (localStorage.getItem(thailandMentorSeedKey) !== 'true') {
-            const existingIds = new Set(finalAccounts.map(a => a.id));
-            const newThailandMentors = DEFAULT_ACCOUNTS.filter(
-              d =>
-                (d.id === 'usr-pimchanok-th' || d.id === 'usr-arthit-th' || d.id === 'usr-kanya-th') &&
-                !existingIds.has(d.id) &&
-                !deletedUserIds.has(d.id)
-            );
-            if (newThailandMentors.length > 0) {
-              finalAccounts = [...finalAccounts, ...newThailandMentors];
-            }
-            localStorage.setItem(thailandMentorSeedKey, 'true');
-          }
+          // Thailand Local Mentor test accounts have been permanently retired and are excluded via REMOVED_THAILAND_MENTOR_TEST_IDS.
 
           // If accounts have already been seeded or modified, NEVER re-insert missing default test personas!
           if (isAccountsSeeded) {
@@ -1085,6 +1083,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
 
+  // Global Feature Flag: Founding Thailand Insiders / Expat Mentors (default OFF / On Hold until Admin enables)
+  const [thailandMentorsEnabled, setThailandMentorsEnabled] = useState<boolean>(() => {
+    try {
+      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_thailand_mentors_enabled`);
+      return saved === 'true';
+    } catch {
+      return false;
+    }
+  });
+
   const openBadgeModal = (category: BadgeCategory | 'all' | 'user' = 'all') => {
     setBadgeModalCategory(category);
     setIsBadgeModalOpen(true);
@@ -1132,6 +1140,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {}
     return () => {
       if (unsubscribe) unsubscribe();
+    };
+  }, []);
+
+  // Listen to /platformSettings/features from Firestore so Admin can enable/halt Thailand Insiders live
+  useEffect(() => {
+    let unsubscribeFeatures: (() => void) | undefined;
+    try {
+      const featuresRef = doc(db, 'platformSettings', 'features');
+      const applyFeatureFlag = (enabled: boolean) => {
+        setThailandMentorsEnabled(enabled);
+        try {
+          localStorage.setItem(`${LOCAL_STORAGE_KEY}_thailand_mentors_enabled`, String(enabled));
+        } catch {}
+      };
+
+      getDoc(featuresRef)
+        .then(snap => {
+          if (snap.exists()) {
+            const data = snap.data();
+            applyFeatureFlag(data?.thailandMentorsEnabled === true);
+          } else {
+            applyFeatureFlag(false);
+          }
+        })
+        .catch(() => {});
+
+      unsubscribeFeatures = onSnapshot(
+        featuresRef,
+        snap => {
+          if (snap.exists()) {
+            const data = snap.data();
+            applyFeatureFlag(data?.thailandMentorsEnabled === true);
+          } else {
+            applyFeatureFlag(false);
+          }
+        },
+        () => {}
+      );
+    } catch {}
+    return () => {
+      if (unsubscribeFeatures) unsubscribeFeatures();
     };
   }, []);
 
@@ -1669,6 +1718,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch (err: any) {
       console.error('Error saving pioneer threshold:', err);
       return { success: false, error: err.message };
+    }
+  };
+
+  const updateThailandMentorsEnabled = async (
+    enabled: boolean
+  ): Promise<{ success: boolean; error?: string }> => {
+    setThailandMentorsEnabled(enabled);
+    try {
+      localStorage.setItem(`${LOCAL_STORAGE_KEY}_thailand_mentors_enabled`, String(enabled));
+    } catch {}
+
+    try {
+      const featuresRef = doc(db, 'platformSettings', 'features');
+      await setDoc(
+        featuresRef,
+        {
+          id: 'features',
+          thailandMentorsEnabled: enabled,
+          updatedAt: new Date().toISOString(),
+          updatedBy: auth.currentUser?.email || userProfile.email || 'admin',
+        },
+        { merge: true }
+      );
+      return { success: true };
+    } catch (err: any) {
+      console.error('Error saving Thailand Mentors feature flag:', err);
+      return { success: false, error: err?.message || 'Failed to save feature setting.' };
     }
   };
 
@@ -2482,6 +2558,51 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
   const persistedFirestoreRoleRef = React.useRef<'member' | 'admin'>('member');
+
+  // One-time Admin Firestore cleanup of retired Thailand mentor test accounts & demo mentor cards
+  useEffect(() => {
+    const emailLower = (auth.currentUser?.email || '').toLowerCase();
+    if (!auth.currentUser || emailLower !== 'ganesh.indireddy@gmail.com') return;
+    const cleanupKey = `${LOCAL_STORAGE_KEY}_thailand_test_users_purged_v1`;
+    try {
+      if (localStorage.getItem(cleanupKey) === 'true') return;
+    } catch {}
+
+    const runPurge = async () => {
+      const testAccountIds = [
+        'usr-pimchanok-th',
+        'usr-arthit-th',
+        'usr-kanya-th',
+        'usr-rohan-bkk',
+        'usr-ananya-hkt',
+        'usr-vikram-cnx',
+      ];
+      const testMentorDocIds = [
+        'mentor-rohan-bangkok',
+        'mentor-ananya-phuket',
+        'mentor-vikram-chiangmai',
+      ];
+      try {
+        await Promise.all(
+          testAccountIds.flatMap(id => [
+            deleteDoc(doc(db, 'savedAccounts', id)).catch(() => {}),
+            deleteDoc(doc(db, 'users', id)).catch(() => {}),
+            auth.currentUser
+              ? deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', id)).catch(() => {})
+              : Promise.resolve(),
+          ])
+        );
+        await Promise.all(
+          testMentorDocIds.map(mId => deleteDoc(doc(db, 'thailandMentors', mId)).catch(() => {}))
+        );
+        markUserAccountIdsDeleted(testAccountIds);
+        localStorage.setItem(cleanupKey, 'true');
+      } catch {
+        // Non-fatal; will retry next Admin login
+      }
+    };
+    runPurge();
+  }, [firebaseUser?.uid]);
 
   // Live refs to prevent stale closures inside onAuthStateChanged, timers & async Firestore handlers
   const registeredAccountsRef = React.useRef<UserAccount[]>(registeredAccounts);
@@ -6388,6 +6509,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setBadgeModalCategory,
         earlyPioneerThreshold,
         updateEarlyPioneerThreshold,
+        thailandMentorsEnabled,
+        updateThailandMentorsEnabled,
         isShareFireCardModalOpen,
         shareFireCardData,
         openShareFireCardModal,
