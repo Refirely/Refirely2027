@@ -2,7 +2,7 @@ name: Build and Deploy AI Studio App
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "master"]
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
           VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID || vars.VITE_GA_MEASUREMENT_ID }}
         run: |
           npm run build
-          cp -f CNAME dist/CNAME
+          if [ -f CNAME ]; then cp -f CNAME dist/CNAME; fi
           touch dist/.nojekyll
 
       - name: Upload Pages Artifact
