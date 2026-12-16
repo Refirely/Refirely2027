@@ -17,6 +17,7 @@ import { CountryFlag } from './CountryFlag';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
+import { CountryExpatReceptionCard } from './CountryExpatReceptionCard';
 import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -95,6 +96,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     startDmWithPeer,
     journalEntries,
     userProfile,
+    currentUserId,
     isAuthenticated,
     openAuthModal,
     toggleRsvpMeetup,
@@ -241,10 +243,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsPdfModalOpen(true)}
               className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500 hover:from-teal-600 hover:to-amber-600 text-white transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
-              title={`Export complete 35-page ${country.name} master retirement dossier as a formatted PDF`}
+              title={`Export complete 36-page ${country.name} master retirement dossier as a formatted PDF`}
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export 35-Page Master Dossier PDF</span>
+              <span>Export 36-Page Master Dossier PDF</span>
             </motion.button>
 
             {journalEntries[country.id] ? (
@@ -616,7 +618,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50 hover:from-teal-100 hover:to-amber-100 text-indigo-950 border border-indigo-200/80 text-xs font-bold transition-all self-start sm:self-auto cursor-pointer shadow-2xs"
                     >
                       <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                      <span>Preview &amp; Export 35-Page {country.name} PDF</span>
+                      <span>Preview &amp; Export 36-Page {country.name} PDF</span>
                     </motion.button>
                   </div>
                   <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
@@ -1647,6 +1649,17 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     })}
                   </div>
                 </div>
+
+                {/* Local Reception, Foreigner Sentiment & Personalized Residence Corridor Card */}
+                <CountryExpatReceptionCard
+                  country={country}
+                  isAuthenticated={isAuthenticated}
+                  currentUserId={currentUserId}
+                  residenceCountry={userProfile.residingCountry}
+                  originCountry={userProfile.originCountry}
+                  onOpenLogin={() => openAuthModal('login')}
+                  onOpenProfile={() => setCurrentView('dashboard')}
+                />
 
                 {/* Direct Connect with Local Expats Box */}
                 <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 p-6 sm:p-8 shadow-sm">

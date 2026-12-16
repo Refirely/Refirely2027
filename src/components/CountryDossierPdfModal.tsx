@@ -21,6 +21,10 @@ import { getCountryHealthcareProfile } from '../data/countryHealthcare';
 import { getCountryTravelMobility } from '../data/countryTravelMobility';
 import { getCountryHousingProfile } from '../data/countryHousingAndRentals';
 import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
+import {
+  getCountryExpatReceptionProfile,
+  getCorridorReceptionNote,
+} from '../data/countryExpatReception';
 import { CountryFlag } from './CountryFlag';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -64,7 +68,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   meetups,
   discreetLifestyleEnabled,
 }) => {
-  const { trackDossierDownload } = useApp();
+  const { trackDossierDownload, currentUserId } = useApp();
   const [options, setOptions] = useState<DossierExportOptions>({
     includeExecutiveSummary: true,
     includePersonalReadinessAndJournal: true,
@@ -99,11 +103,25 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const mobility = useMemo(() => getCountryTravelMobility(country), [country]);
   const housing = useMemo(() => getCountryHousingProfile(country), [country]);
   const gastronomy = useMemo(() => getCountryGastronomyProfile(country), [country]);
+  const reception = useMemo(() => getCountryExpatReceptionProfile(country), [country]);
+  const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
+  const effectiveViewerCountry = (
+    userProfile?.residingCountry ||
+    userProfile?.originCountry ||
+    ''
+  ).trim();
+  const corridorReception = useMemo(
+    () =>
+      isSignedInMember && effectiveViewerCountry
+        ? getCorridorReceptionNote(country, effectiveViewerCountry)
+        : null,
+    [country, isSignedInMember, effectiveViewerCountry]
+  );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
-  // Calculate dynamic page count based on selected sections (35 pages when all sections enabled)
+  // Calculate dynamic page count based on selected sections (36 pages when all sections enabled)
   const estimatedPageCount = useMemo(() => {
-    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Page 33 Roadmap Pt1 + Page 34 Roadmap Pt2 + Page 35 Governance/Seal
+    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Page 34 Roadmap Pt1 + Page 35 Roadmap Pt2 + Page 36 Governance/Seal
     if (options.includeExecutiveSummary) pages += 2; // Ch 01 & 01B (2 pages)
     if (options.includeVisaAndLegal) pages += 2; // Ch 02 & 02B (2 pages)
     if (options.includeShortTermVisas) pages += 1; // Ch 03 (1 page)
@@ -116,7 +134,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     if (options.includeClimateAndTowns) pages += 2; // Ch 14 & 15 (2 pages)
     if (options.includeDemographicsAndLifestyle) pages += 2; // Ch 16 & 16B (2 pages)
     if (options.includeRelocationFaqs) pages += faqs.length > 4 ? 3 : 2; // Ch 17, 17B & 17C (3 pages)
-    if (options.includeCommunityAndMeetups) pages += 1; // Ch 18 (1 page)
+    if (options.includeCommunityAndMeetups) pages += 2; // Ch 18 & 18B (2 pages)
     return pages;
   }, [options, faqs.length]);
 
@@ -157,6 +175,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         country,
         userProfile,
         isAuthenticated,
+        currentUserId,
         journalEntry,
         threads,
         meetups,
@@ -209,14 +228,14 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 </h2>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-teal-500/15 via-indigo-500/15 to-amber-500/15 text-indigo-950 border border-indigo-300/80">
                   <Sparkles className="w-3 h-3 text-indigo-600" />
-                  {estimatedPageCount}-Page Publication · 22 Chapters
+                  {estimatedPageCount}-Page Publication · 23 Chapters
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200">
                   PDF Font: {activePdfFontInfo.label}
                 </span>
               </div>
               <p className="text-xs text-slate-600 mt-0.5">
-                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing &amp; rental enclaves, food &amp; gastronomy traditions, mobility personas, FAQs &amp; 12-month execution roadmap.
+                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing enclaves, food &amp; gastronomy, local foreigner reception, mobility personas, FAQs &amp; 12-month execution roadmap.
               </p>
             </div>
           </div>
@@ -381,8 +400,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 },
                 {
                   key: 'includeCommunityAndMeetups' as const,
-                  label: '15. Expat Mentors, Meetups & Forum (1p)',
-                  desc: `${meetups.length} meetups, ${threads.length} discussions, and local mentors (Ch 18).`,
+                  label: '15. Expat Mentors, Meetups & Local Reception (2p)',
+                  desc: `${meetups.length} meetups, ${threads.length} discussions, local foreigner reception, sensitivities & residence corridor sentiment (Ch 18 & 18B).`,
                   accent: 'border-amber-300 bg-amber-50/40',
                   checkBg: 'from-amber-500 to-orange-600',
                 },
@@ -437,7 +456,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                Includes multi-colored prestige cover page, embedded {activePdfFontInfo.label} TrueType fonts matching the live website, 22-chapter master blueprint, running headers, neighborhood enclaves, gastronomy tasting guides, tabular financial &amp; healthcare matrices, and 12-month execution roadmap.
+                Includes multi-colored prestige cover page, embedded {activePdfFontInfo.label} TrueType fonts matching the live website, 23-chapter master blueprint, running headers, neighborhood enclaves, local foreigner reception &amp; residence corridor insights, gastronomy guides, and 12-month execution roadmap.
               </p>
               {exportSuccess && (
                 <div className="pt-2 flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
@@ -992,19 +1011,53 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   </section>
                 )}
 
-                {/* Preview Section 15: Community, 12-Month Roadmap & Legal Governance */}
+                {/* Preview Section 15: Community, Local Reception & Corridor Sentiment */}
+                {options.includeCommunityAndMeetups && (
+                  <section className="space-y-3">
+                    <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 to-indigo-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
+                      <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                        Chapters 18 &amp; 18B · Expat Mentors, Local Foreigner Reception &amp; Social Climate (Pages 32–33)
+                      </h3>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">
+                        {reception.sentiment} · {reception.warmthScore}/100
+                      </span>
+                    </div>
+                    <div className="p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/35 text-xs space-y-2">
+                      <p className="font-bold text-slate-900">{reception.headline}</p>
+                      <p className="text-[11px] text-slate-600 leading-relaxed">
+                        {reception.generalAttitude}
+                      </p>
+                      {corridorReception ? (
+                        <div className="p-2.5 rounded-lg bg-white border border-indigo-200 text-[11px] text-slate-700">
+                          <span className="font-extrabold text-indigo-900 block">
+                            Embedded Personalized Corridor ({corridorReception.corridorLabel} · {corridorReception.affinityLevel}):
+                          </span>
+                          <span className="line-clamp-2 mt-0.5 block">
+                            {corridorReception.overview}
+                          </span>
+                        </div>
+                      ) : (
+                        <p className="text-[11px] text-slate-500 italic">
+                          Includes everyday openness highlights, housing/tourism friction watchouts, goodwill tips, and personalized corridor section.
+                        </p>
+                      )}
+                    </div>
+                  </section>
+                )}
+
+                {/* Preview Section 16: 12-Month Roadmap & Legal Governance */}
                 <section className="space-y-3">
                   <div className="border-l-4 border-emerald-600 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                      Chapters 18, 19, 19B &amp; 20 · Community Mentors, 12-Month Master Roadmap &amp; Legal Seal (Pages 32–{estimatedPageCount})
+                      Chapters 19, 19B &amp; 20 · 12-Month Master Roadmap &amp; Legal Seal (Pages 34–{estimatedPageCount})
                     </h3>
                   </div>
                   <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-slate-200 text-xs space-y-2">
                     <div className="text-[11px] font-extrabold text-teal-300 uppercase tracking-wider">
-                      Official ReFIREly Global Intelligence Notice · 35-Page Master Volume
+                      Official ReFIREly Global Intelligence Notice · {estimatedPageCount}-Page Master Volume
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
-                      This {estimatedPageCount}-page master dossier is compiled for private informational, educational, and scouting benchmarking purposes across 22 chapters. All content is the proprietary copyright of ReFIREly (ReFIREly.com).
+                      This {estimatedPageCount}-page master dossier is compiled for private informational, educational, and scouting benchmarking purposes across 23 chapters. All content is the proprietary copyright of ReFIREly (ReFIREly.com).
                     </p>
                   </div>
                 </section>

@@ -14,6 +14,10 @@ import { getCountryTravelMobility } from '../data/countryTravelMobility';
 import { getCountryHealthcareProfile } from '../data/countryHealthcare';
 import { getCountryHousingProfile } from '../data/countryHousingAndRentals';
 import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
+import {
+  getCountryExpatReceptionProfile,
+  getCorridorReceptionNote,
+} from '../data/countryExpatReception';
 import { COUNTRY_EXCHANGE_RATES } from '../components/AnnualRetirementBudgetCalculator';
 import { generateBrandSvgString } from './exportBrandLogo';
 
@@ -39,6 +43,7 @@ export interface DossierExportContext {
   country: Country;
   userProfile?: UserProfile;
   isAuthenticated?: boolean;
+  currentUserId?: string;
   journalEntry?: CountryJournalEntry;
   threads: CommunityThread[];
   meetups: ExpatMeetup[];
@@ -461,7 +466,8 @@ if (typeof window !== 'undefined') {
 }
 
 export async function generateCountryDossierPdf(ctx: DossierExportContext): Promise<void> {
-  const { country, userProfile, isAuthenticated, journalEntry, threads, meetups, options } = ctx;
+  const { country, userProfile, isAuthenticated, currentUserId, journalEntry, threads, meetups, options } = ctx;
+  const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const includeHealthcare = options.includeHealthcareAndInsurance ?? true;
   const [{ logoDataUrl, iconDataUrl }, fontBundle] = await Promise.all([
     preloadDossierBrandAssets(),
@@ -709,6 +715,16 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const shortVisas = getShortTermVisasForCountry(country);
   const housing = getCountryHousingProfile(country);
   const food = getCountryGastronomyProfile(country);
+  const reception = getCountryExpatReceptionProfile(country);
+  const effectiveViewerCountry = (
+    userProfile?.residingCountry ||
+    userProfile?.originCountry ||
+    ''
+  ).trim();
+  const corridorReception =
+    isSignedInMember && effectiveViewerCountry
+      ? getCorridorReceptionNote(country, effectiveViewerCountry)
+      : null;
   const currencyInfo = COUNTRY_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
@@ -1089,8 +1105,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     { num: '16', title: 'Demographics, Gender Ratios, Dating Culture & Nightlife Regulation', p: '27-28', desc: 'Median age, F:M ratio, dating openness, social integration, and senior nightlife regulation.' },
     { num: '17', title: 'Pre-Departure Readiness Checklist & Relocation Hurdles FAQ Knowledge Base', p: '29-31', desc: `4-pillar readiness checklist + ${faqs.length} complete step-by-step legal, banking, tax & lease guides.` },
     { num: '18', title: 'Expat Community Network, Resident Mentors, Meetups & Forum Insights', p: '32', desc: 'Direct mentor profiles, scheduled expat social gatherings, and verified community forum discussions.' },
-    { num: '19', title: '12-Month Master Relocation Execution Roadmap & Action Checklist', p: '33-34', desc: 'Chronological phase-by-phase execution checklist from T-12 months pre-departure to Year 1 renewal.' },
-    { num: '20', title: 'Document Governance, Legal Disclaimer, Copyright & Verification Seal', p: '35', desc: 'Empirical legal/tax disclaimers, intellectual property protection, and cryptographic audit record.' },
+    { num: '18B', title: 'Local Reception, Foreigner Sentiment & Social Climate', p: '33', desc: 'How locals receive foreigners, urban/rural dynamics, housing/tourism friction & residence corridor note.' },
+    { num: '19', title: '12-Month Master Relocation Execution Roadmap & Action Checklist', p: '34-35', desc: 'Chronological phase-by-phase execution checklist from T-12 months pre-departure to Year 1 renewal.' },
+    { num: '20', title: 'Document Governance, Legal Disclaimer, Copyright & Verification Seal', p: '36', desc: 'Empirical legal/tax disclaimers, intellectual property protection, and cryptographic audit record.' },
   ];
 
   autoTable(doc, {
@@ -3474,6 +3491,110 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         bodyStyles: { fontSize: 7.5, cellPadding: 2 },
       });
     }
+
+    // PAGE 33: CHAPTER 18B - LOCAL RECEPTION, FOREIGNER SENTIMENT & CORRIDOR SOCIAL CLIMATE
+    startNewChapterPage();
+
+    drawChapterHeader(
+      '18B',
+      'Local Reception, Foreigner Sentiment & Social Climate',
+      `How locals in ${country.name} receive foreign nationals, documented friction points & residence-corridor context`,
+      TEAL_600,
+      TEAL_LIGHT
+    );
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Overall Local Reception Climate', 'Social Openness Index', 'Urban vs. Rural Contrast']],
+      body: [[
+        sanitizePdfText(reception.sentiment),
+        `${reception.warmthScore} / 100`,
+        sanitizePdfText(reception.urbanRuralGap),
+      ]],
+      theme: 'grid',
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 8, halign: 'center' },
+      bodyStyles: { fontSize: 8.2, fontStyle: 'bold', halign: 'center', textColor: SLATE_900 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    drawParagraph(`${reception.headline}. ${reception.generalAttitude}`, 8.8, SLATE_700);
+
+    const maxRows = Math.max(
+      reception.whereLocalsAreWelcoming.length,
+      reception.currentFrictionAndSensitivities.length
+    );
+    const receptionComparisonBody: string[][] = [];
+    for (let i = 0; i < maxRows; i++) {
+      receptionComparisonBody.push([
+        sanitizePdfText(reception.whereLocalsAreWelcoming[i] || ''),
+        sanitizePdfText(reception.currentFrictionAndSensitivities[i] || ''),
+      ]);
+    }
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [[
+        'Where Locals Are Welcoming & Hospitable',
+        'Friction Points, Protests & Local Sensitivities',
+      ]],
+      body: receptionComparisonBody,
+      theme: 'grid',
+      headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.9 },
+      columnStyles: {
+        0: { cellWidth: contentWidth / 2, fillColor: TEAL_LIGHT, textColor: SLATE_700 },
+        1: { cellWidth: contentWidth / 2, fillColor: AMBER_LIGHT, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.7, cellPadding: 2.3 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Priority', `Practical Ways to Earn Local Goodwill in ${country.name}`]],
+      body: reception.goodwillTips.map((tip, idx) => [
+        `TIP 0${idx + 1}`,
+        sanitizePdfText(tip),
+      ]),
+      theme: 'striped',
+      headStyles: { fillColor: INDIGO_600, textColor: [255, 255, 255], fontSize: 7.8 },
+      columnStyles: {
+        0: { cellWidth: 20, halign: 'center', fontStyle: 'bold', textColor: INDIGO_600 },
+        1: { cellWidth: contentWidth - 20, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.6, cellPadding: 2.0 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    if (corridorReception) {
+      const watchoutBullets = corridorReception.practicalWatchouts
+        .map(w => `- ${w}`)
+        .join('  ');
+      drawCalloutBox(
+        `PERSONALIZED RESIDENCE CORRIDOR: ${corridorReception.corridorLabel.toUpperCase()} (${corridorReception.affinityLevel.toUpperCase()})`,
+        `${corridorReception.overview}  Key Watchouts: ${watchoutBullets}`,
+        INDIGO_600,
+        INDIGO_LIGHT
+      );
+    } else {
+      drawCalloutBox(
+        'PERSONALIZED RESIDENCE CORRIDOR GUIDANCE',
+        `Sign in to your ReFIREly account and set your Country of Residence in your profile before exporting to embed tailored sentiment, rental screening awareness, and diaspora context for arrivals from your country into ${country.name}.`,
+        SLATE_600,
+        INDIGO_LIGHT
+      );
+    }
+
+    drawParagraph(
+      'Editorial Note: Social climate guidance reflects broad documented trends (housing-cost protests, overtourism pressure, urban-rural differences, and visa enforcement) rather than individual behavior.',
+      7.4,
+      SLATE_600
+    );
   }
 
   // =========================================================================
@@ -3645,7 +3766,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     head: [['Verification Dimension', 'Audit Record & Authenticity Metadata']],
     body: [
       ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
-      ['Publication Volume', `${totalPages}-Page Master Edition (22 Chapters)`],
+      ['Publication Volume', `${totalPages}-Page Master Edition (23 Chapters)`],
       ['Document Control ID', documentControlId],
       ['Issuing Entity', 'ReFIREly Global Relocation Intelligence Unit'],
       ['Official Website', 'https://refirely.com'],
@@ -3690,7 +3811,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   doc.setFontSize(7.5);
   doc.setTextColor(...INDIGO_600);
   doc.text(
-    sanitizePdfText(`${totalPages}-Page Master Edition (22 Chapters)`),
+    sanitizePdfText(`${totalPages}-Page Master Edition (23 Chapters)`),
     kpiStartX + kpiTotalW / 2 + 35,
     metaCardY + 17.2
   );
