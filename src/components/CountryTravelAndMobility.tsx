@@ -31,20 +31,19 @@ import {
 
 interface CountryTravelAndMobilityProps {
   country: Country;
+  onNavigateTab?: (tab: 'soloFemale' | 'emergency') => void;
 }
 
-export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> = ({ country }) => {
+export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> = ({
+  country,
+  onNavigateTab,
+}) => {
   const mobilityData = getCountryTravelMobility(country);
-  const [selectedPersona, setSelectedPersona] = useState<'couples' | 'solo' | 'soloFemale'>('couples');
+  const [selectedPersona, setSelectedPersona] = useState<'couples' | 'solo'>('couples');
 
-  const { retireeActivities, domesticTransit, couples, solo, soloFemale } = mobilityData;
+  const { retireeActivities, domesticTransit, couples, solo } = mobilityData;
 
-  const currentProfile =
-    selectedPersona === 'couples'
-      ? couples
-      : selectedPersona === 'solo'
-      ? solo
-      : soloFemale;
+  const currentProfile = selectedPersona === 'couples' ? couples : solo;
 
   const getActivityIcon = (category: string) => {
     switch (category) {
@@ -89,12 +88,12 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
               Travel, Famous Activities &amp; Domestic Mobility
             </h2>
             <p className="text-slate-600 text-sm sm:text-base mt-2 leading-relaxed">
-              {mobilityData.activitiesHeadline}. How retirees pass their days, explore regions, and move around safely as a couple, solo traveler, or solo female.
+              {mobilityData.activitiesHeadline}. How retirees pass their days, explore regions, and move around safely as a couple or solo traveler.
             </p>
           </div>
 
           {/* Quick Mobility Score Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+          <div className="grid grid-cols-3 gap-3 shrink-0">
             <motion.div
               whileHover={{ y: -3 }}
               className="relative overflow-hidden p-3.5 bg-gradient-to-br from-teal-50/90 to-white border border-teal-200/80 rounded-2xl text-center shadow-2xs"
@@ -135,20 +134,6 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
                 {solo.socialEaseRating}/100
               </span>
               <span className="text-[10px] text-amber-800 font-medium">Social Cafes</span>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -3 }}
-              className="relative overflow-hidden p-3.5 bg-gradient-to-br from-violet-50/90 to-white border border-violet-200/80 rounded-2xl text-center shadow-2xs"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-violet-500" />
-              <span className="text-[10px] font-bold text-violet-900 uppercase tracking-wider block">
-                Solo Female
-              </span>
-              <span className="text-lg font-extrabold text-violet-950 font-mono mt-0.5 block">
-                {soloFemale.femaleSafetyScore}/100
-              </span>
-              <span className="text-[10px] text-violet-800 font-medium">{soloFemale.streetHarassmentLevel}</span>
             </motion.div>
           </div>
         </div>
@@ -264,20 +249,6 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
               <User className={`w-3.5 h-3.5 ${selectedPersona === 'solo' ? 'text-white' : 'text-teal-600'}`} />
               <span>Solo Traveler</span>
             </motion.button>
-
-            <motion.button
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.96 }}
-              onClick={() => setSelectedPersona('soloFemale')}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
-                selectedPersona === 'soloFemale'
-                  ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
-              }`}
-            >
-              <Sparkles className={`w-3.5 h-3.5 ${selectedPersona === 'soloFemale' ? 'text-white' : 'text-violet-600'}`} />
-              <span>Solo Female</span>
-            </motion.button>
           </div>
         </div>
 
@@ -296,9 +267,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
                 </span>
               </div>
               <span className="text-[11px] text-slate-500 mt-1 block">
-                {selectedPersona === 'soloFemale'
-                  ? `Street Harassment: ${soloFemale.streetHarassmentLevel}`
-                  : 'Based on empirical peace & local crime metrics'}
+                Based on empirical peace &amp; local crime metrics
               </span>
             </div>
 
@@ -435,58 +404,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
             </div>
           )}
 
-          {selectedPersona === 'soloFemale' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <div className="flex items-center gap-2 mb-3 text-purple-700">
-                  <Sparkles className="w-4 h-4" />
-                  <h4 className="text-sm font-bold text-slate-900">Cultural Norms & Nighttime Transit</h4>
-                </div>
-                <div className="space-y-3 text-xs text-slate-600">
-                  <div>
-                    <span className="font-bold text-slate-800 block">Dress Code & Cultural Etiquette:</span>
-                    <p className="mt-0.5 leading-relaxed">{soloFemale.culturalDressAndEtiquette}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block">Evening & Nighttime Movement:</span>
-                    <p className="mt-0.5 leading-relaxed">{soloFemale.nighttimeTransitAdvice}</p>
-                  </div>
-                  <div>
-                    <span className="font-bold text-slate-800 block">Expat Women’s Networks:</span>
-                    <p className="mt-0.5 leading-relaxed">{soloFemale.femaleExpatCommunities}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-2xs">
-                <div className="flex items-center gap-2 mb-3 text-purple-700">
-                  <Shield className="w-4 h-4" />
-                  <h4 className="text-sm font-bold text-slate-900">Recommended Female Safety Precautions</h4>
-                </div>
-                <ul className="space-y-2 text-xs text-slate-600">
-                  {soloFemale.recommendedPrecautions.map((prec, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-purple-500 mt-1.5 shrink-0" />
-                      <span>{prec}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-4 pt-4 border-t border-slate-100">
-                  <span className="text-xs font-bold text-slate-800 block mb-1">Recommended Transport</span>
-                  <div className="flex flex-wrap gap-1.5 mt-1">
-                    {soloFemale.transportOptions.map((opt, i) => (
-                      <span key={i} className="px-2 py-0.5 bg-purple-50 text-purple-900 rounded text-[11px] font-semibold border border-purple-200/60">
-                        {opt}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Safety & Prudence Advice Bar */}
+          {/* Safety & Prudence Advice Bar + Solo Female Tab Cross-Link */}
           <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
             <div className="flex items-start gap-2.5">
               <Info className="w-4 h-4 text-teal-700 mt-0.5 shrink-0" />
@@ -495,6 +413,16 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
                 {currentProfile.safetyAdvice.join(' · ')}
               </div>
             </div>
+            {onNavigateTab && (
+              <button
+                type="button"
+                onClick={() => onNavigateTab('soloFemale')}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 border border-violet-200 font-bold shrink-0 cursor-pointer transition-colors"
+              >
+                <span>Solo Female Travelers Tab</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </button>
+            )}
           </div>
         </div>
       </div>

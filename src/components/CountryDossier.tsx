@@ -18,6 +18,8 @@ import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import { CountryExpatReceptionCard } from './CountryExpatReceptionCard';
+import { CountrySoloFemaleTab } from './CountrySoloFemaleTab';
+import { CountryEmergencyHelpTab } from './CountryEmergencyHelpTab';
 import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -116,6 +118,8 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'housing'
     | 'food'
     | 'travel'
+    | 'soloFemale'
+    | 'emergency'
     | 'faq'
     | 'lifestyle'
     | 'cities'
@@ -521,6 +525,16 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 title: 'Food Culture, Routine Meals, National Dishes, Vegan Ease, Costs & Hygiene',
               },
               { id: 'travel', label: 'Travel', title: 'Travel, Leisure & Domestic Mobility' },
+              {
+                id: 'soloFemale',
+                label: 'Solo Female Travelers',
+                title: 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
+              },
+              {
+                id: 'emergency',
+                label: 'Emergency Help',
+                title: 'Police, Ambulance, Fire, English Tourist Helplines, Dialing Rules & Embassy Contacts',
+              },
               { id: 'faq', label: 'FAQ', title: 'Relocation FAQs & Practical Hurdles' },
               {
                 id: 'lifestyle',
@@ -1389,7 +1403,34 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             )}
 
             {/* TAB 4: TRAVEL, FAMOUS RETIREMENT ACTIVITIES & DOMESTIC MOBILITY */}
-            {activeTab === 'travel' && <CountryTravelAndMobility country={country} />}
+            {activeTab === 'travel' && (
+              <CountryTravelAndMobility
+                country={country}
+                onNavigateTab={tab => setActiveTab(tab)}
+              />
+            )}
+
+            {/* TAB 4.5: DEDICATED SOLO FEMALE TRAVELERS GUIDE */}
+            {activeTab === 'soloFemale' && (
+              <CountrySoloFemaleTab
+                country={country}
+                onNavigateTab={tab => setActiveTab(tab)}
+              />
+            )}
+
+            {/* TAB 4.8: DEDICATED EMERGENCY HELP & EMBASSY CONTACTS */}
+            {activeTab === 'emergency' && (
+              <CountryEmergencyHelpTab
+                country={country}
+                isAuthenticated={isAuthenticated}
+                currentUserId={currentUserId}
+                passportNationality={userProfile.digitalPassport?.nationality}
+                originCountry={userProfile.originCountry}
+                residenceCountry={userProfile.residingCountry}
+                onOpenLogin={() => openAuthModal('login')}
+                onOpenProfile={() => setCurrentView('dashboard')}
+              />
+            )}
 
             {/* TAB 5: PRE-RETIREMENT FAQS & RELOCATION HURDLES */}
             {activeTab === 'faq' && (
