@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { CountryThumbnail } from './CountryThumbnail';
@@ -59,7 +59,21 @@ export const LandingPage: React.FC = () => {
   const [matchSearchQuery, setMatchSearchQuery] = useState<string>('');
   const [mobileShowMoreMatches, setMobileShowMoreMatches] = useState<boolean>(false);
   const [mobileStickyDismissed, setMobileStickyDismissed] = useState<boolean>(false);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : false
+  );
   const isGuestUser = !isAuthenticated || currentUserId === 'guest';
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mediaQuery = window.matchMedia('(max-width: 767px)');
+    const handleViewportChange = () => setIsMobileViewport(mediaQuery.matches);
+    handleViewportChange();
+    mediaQuery.addEventListener('change', handleViewportChange);
+    return () => mediaQuery.removeEventListener('change', handleViewportChange);
+  }, []);
 
   // Authoritative world-renowned Top 12 Retirement Havens & Top 12 Digital Nomad Countries
   // Users can filter by budget, region, climate, and 55+ parameters in Explore Havens
@@ -236,7 +250,18 @@ export const LandingPage: React.FC = () => {
     CURATED_TOP_NOMAD_HAVEN_IDS,
   ]);
 
-  const displayedCountries = sortedMatchedCountries.slice(0, 12);
+  const displayedCountries = useMemo(() => {
+    // On mobile home view (when not filtering by a search query), always surface Thailand at the top
+    // followed by the next top 3 destinations (Portugal, Spain, Costa Rica in Retirement mode).
+    if (isMobileViewport && !matchSearchQuery.trim()) {
+      const thailandEntry = sortedMatchedCountries.find(item => item.country.id === 'thailand');
+      if (thailandEntry) {
+        const remainingTop = sortedMatchedCountries.filter(item => item.country.id !== 'thailand');
+        return [thailandEntry, ...remainingTop].slice(0, 12);
+      }
+    }
+    return sortedMatchedCountries.slice(0, 12);
+  }, [sortedMatchedCountries, isMobileViewport, matchSearchQuery]);
   const remainingCountriesCount = Math.max(0, sortedMatchedCountries.length - displayedCountries.length);
 
   const handleResetMatchEngine = () => {
@@ -458,8 +483,8 @@ export const LandingPage: React.FC = () => {
                   onChange={e => setMatchSearchQuery(e.target.value)}
                   placeholder={
                     currentPersona === 'nomad'
-                      ? `Quick-search any of ${countries.length} countries or nomad hubs (Spain, Thailand, Bali, Croatia)...`
-                      : `Quick-search any of ${countries.length} countries or cities (Portugal, Spain, Costa Rica, Panama)...`
+                      ? `Quick-search any of ${countries.length} countries or nomad hubs (Thailand, Spain, Bali, Croatia)...`
+                      : `Quick-search any of ${countries.length} countries or cities (Thailand, Portugal, Spain, Costa Rica)...`
                   }
                   className="w-full pl-9 pr-20 py-2 rounded-xl bg-white/95 border border-indigo-200/90 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 outline-none transition-all shadow-2xs"
                 />
