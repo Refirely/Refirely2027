@@ -43,7 +43,7 @@ import {
 } from 'lucide-react';
 import { useApp, type AppView } from '../context/AppContext';
 import { CountryFlag } from './CountryFlag';
-import homeFreedomHeroImg from '../assets/images/young_couple_freedom_1797520068616.jpg';
+import homeFreedomHeroImg from '../assets/images/freedom_couple_villa_1797520450244.jpg';
 import {
   DEFAULT_FREEDOM_QUIZ_STATE,
   FREEDOM_PRIORITY_OPTIONS,
@@ -2374,10 +2374,10 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
                 {!heroImgFailed ? (
                   <img
                     src={homeFreedomHeroImg}
-                    alt="Smiling young couple enjoying iced coffees and remote freedom with a laptop on a sunlit Mediterranean coastal stone terrace overlooking turquoise waters"
+                    alt="Stylish young couple smiling together on an oceanfront stone terrace overlooking turquoise sea and golden-hour palms"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover object-[50%_35%] lg:object-center lg:absolute lg:inset-0"
+                    className="w-full h-full object-cover object-[50%_28%] lg:object-center lg:absolute lg:inset-0"
                   />
                 ) : (
                   <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900" />
