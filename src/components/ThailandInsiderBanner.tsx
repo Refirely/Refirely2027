@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Award, ArrowRight, ShieldCheck, IndianRupee, Sparkles } from 'lucide-react';
 import { useApp, type AppView } from '../context/AppContext';
+import thailandInsiderLifestyleImg from '../assets/images/thailand_insider_lifestyle_1797502038025.jpg';
 
 export type ThailandInsiderBannerTheme =
   | 'thailand'
@@ -355,6 +356,7 @@ export const ThailandInsiderBanner: React.FC<ThailandInsiderBannerProps> = ({
   className = '',
 }) => {
   const { setCurrentView } = useApp();
+  const [bannerImgFailed, setBannerImgFailed] = useState(false);
   const t = BANNER_THEMES[theme] || BANNER_THEMES.thailand;
 
   const handleApplyClick = () => {
@@ -368,7 +370,7 @@ export const ThailandInsiderBanner: React.FC<ThailandInsiderBannerProps> = ({
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       className={`relative overflow-hidden rounded-[2rem] border ${t.container} ${
-        compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8 lg:p-9'
+        compact ? 'p-5 sm:p-6' : 'p-6 sm:p-8'
       } ${className}`}
     >
       {/* Page-matched luminous accents */}
@@ -376,59 +378,90 @@ export const ThailandInsiderBanner: React.FC<ThailandInsiderBannerProps> = ({
       <div className={`pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full ${t.glowBottomLeft} blur-3xl`} />
       <div className={`pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r ${t.topRibbon}`} />
 
-      <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 lg:gap-6">
-        <div className="space-y-3 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider ${t.corridorPill}`}
-            >
-              <Award className={`w-3.5 h-3.5 ${t.corridorIcon}`} />
-              <span>🇮🇳 → 🇹🇭 India to Thailand Corridor</span>
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${t.medallionPill}`}
-            >
-              <ShieldCheck className={`w-3.5 h-3.5 ${t.medallionIcon}`} />
-              <span>Permanent Founding Medallion</span>
-            </span>
-          </div>
-
-          <h2
-            className={`font-extrabold tracking-tight leading-tight ${t.headline} ${
-              compact ? 'text-lg sm:text-2xl' : 'text-2xl sm:text-3xl'
-            }`}
-          >
-            Living in Bangkok, Phuket, or Chiang Mai? Become a Founding Thailand Insider
-          </h2>
-
-          <p className={`text-sm sm:text-base leading-relaxed max-w-2xl ${t.subtext}`}>
-            Help fellow Indians plan their move to Thailand—get a permanent Founding Thailand Insider badge, free profile visibility, and earn ₹1,500 per ₹1,999 30-minute video call.
-          </p>
-
-          <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-xs font-semibold ${t.metaText}`}>
-            <span className="inline-flex items-center gap-1.5">
-              <IndianRupee className={`w-3.5 h-3.5 ${t.metaIconPrimary}`} />
-              <span>75% payout split via UPI or Wise</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Sparkles className={`w-3.5 h-3.5 ${t.metaIconSecondary}`} />
-              <span>Your private WhatsApp &amp; email stay 100% hidden</span>
+      <div className="relative z-10 flex flex-col lg:flex-row items-stretch justify-between gap-5 lg:gap-6">
+        {/* Visual Editorial Photo Frame */}
+        <div
+          className={`relative shrink-0 overflow-hidden rounded-2xl border border-black/10 bg-gradient-to-br from-emerald-900 via-teal-800 to-slate-900 shadow-sm ${
+            compact
+              ? 'w-full h-44 lg:h-auto lg:w-52'
+              : 'w-full h-48 sm:h-56 lg:h-auto lg:w-64 xl:w-72'
+          }`}
+        >
+          {!bannerImgFailed ? (
+            <img
+              src={thailandInsiderLifestyleImg}
+              alt="Indian couple enjoying coffee and remote life on a sunlit tropical veranda in Thailand"
+              referrerPolicy="no-referrer"
+              onError={() => setBannerImgFailed(true)}
+              className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+            />
+          ) : (
+            <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center text-white gap-1.5">
+              <Award className="w-7 h-7 text-amber-300" />
+              <span className="text-xs font-bold">India → Thailand Cohort</span>
+            </div>
+          )}
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/30 to-transparent px-3 pb-2.5 pt-6">
+            <span className="text-[11px] font-bold text-white tracking-tight">
+              Bangkok · Phuket · Chiang Mai
             </span>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
-          <button
-            type="button"
-            onClick={handleApplyClick}
-            className={`group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap ${t.ctaButton}`}
-          >
-            <span>Apply in 2 Minutes →</span>
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
-          </button>
-          <span className={`text-[11px] font-medium text-center lg:text-right ${t.footnote}`}>
-            6+ months living in Thailand required
-          </span>
+        <div className="flex-1 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-[11px] font-extrabold uppercase tracking-wider ${t.corridorPill}`}
+              >
+                <Award className={`w-3.5 h-3.5 ${t.corridorIcon}`} />
+                <span>🇮🇳 → 🇹🇭 India to Thailand Corridor</span>
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${t.medallionPill}`}
+              >
+                <ShieldCheck className={`w-3.5 h-3.5 ${t.medallionIcon}`} />
+                <span>Permanent Founding Medallion</span>
+              </span>
+            </div>
+
+            <h2
+              className={`font-extrabold tracking-tight leading-tight text-balance ${t.headline} ${
+                compact ? 'text-lg sm:text-xl' : 'text-xl sm:text-2xl lg:text-[1.7rem]'
+              }`}
+            >
+              Living in Bangkok, Phuket, or Chiang Mai? Become a Founding Thailand Insider
+            </h2>
+
+            <p className={`text-sm leading-relaxed max-w-2xl ${t.subtext}`}>
+              Help fellow Indians plan their move to Thailand—get a permanent Founding Thailand Insider badge, free profile visibility, and earn ₹1,500 per ₹1,999 30-minute video call.
+            </p>
+
+            <div className={`flex flex-wrap items-center gap-x-5 gap-y-2 pt-0.5 text-xs font-semibold ${t.metaText}`}>
+              <span className="inline-flex items-center gap-1.5">
+                <IndianRupee className={`w-3.5 h-3.5 ${t.metaIconPrimary}`} />
+                <span>75% payout split via UPI or Wise</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Sparkles className={`w-3.5 h-3.5 ${t.metaIconSecondary}`} />
+                <span>Your private WhatsApp &amp; email stay 100% hidden</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={handleApplyClick}
+              className={`group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-extrabold text-sm transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 cursor-pointer whitespace-nowrap ${t.ctaButton}`}
+            >
+              <span>Apply in 2 Minutes →</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1" />
+            </button>
+            <span className={`text-[11px] font-medium text-center lg:text-right ${t.footnote}`}>
+              6+ months living in Thailand required
+            </span>
+          </div>
         </div>
       </div>
     </motion.section>

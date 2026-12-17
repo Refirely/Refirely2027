@@ -64,6 +64,7 @@ import {
   PublicThailandInsiderProfile,
   ThailandVisaType,
 } from '../types';
+import thailandCohortHeroImg from '../assets/images/thailand_cohort_hero_1797502035792.jpg';
 
 /** Crisp inline SVG of the national flag of Thailand (renders consistently across Windows, macOS, iOS, Android) */
 const ThailandFlagSvg: React.FC<{ className?: string }> = ({ className = 'w-6 h-4' }) => (
@@ -170,6 +171,7 @@ export const BecomeMentorPage: React.FC = () => {
   const [uploadingHeadshot, setUploadingHeadshot] = useState(false);
   const [uploadingProof, setUploadingProof] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [formError, setFormError] = useState<string | null>(null);
   const [submittedApplicationId, setSubmittedApplicationId] = useState<string | null>(null);
 
@@ -829,55 +831,81 @@ export const BecomeMentorPage: React.FC = () => {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-9 border border-amber-400/40 shadow-xl"
+        className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-emerald-950 via-teal-950 to-slate-950 text-white p-6 sm:p-8 lg:p-9 border border-amber-400/40 shadow-xl"
       >
         <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-400/20 blur-3xl" />
         <div className="pointer-events-none absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-emerald-400" />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-          <div className="lg:col-span-8 space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-              <span>🇮🇳 → 🇹🇭 India to Thailand Founding Cohort</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+            <div className="space-y-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-amber-300/40 text-amber-200 text-xs font-extrabold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                <span>🇮🇳 → 🇹🇭 India to Thailand Founding Cohort</span>
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-balance">
+                Become a Founding Thailand Insider
+              </h1>
+              <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl">
+                Share your real-world Bangkok, Phuket, or Chiang Mai relocation playbook with fellow Indians planning their move or FIRE journey. Earn{' '}
+                <strong className="text-amber-300">₹1,500 per ₹1,999 30-minute video call</strong> (75% split), unlock permanent profile visibility, and earn the verified gold-and-emerald medallion.
+              </p>
             </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
-              Become a Founding Thailand Insider
-            </h1>
-            <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed max-w-2xl">
-              Share your real-world Bangkok, Phuket, or Chiang Mai relocation playbook with fellow Indians planning their move or FIRE journey. Earn{' '}
-              <strong className="text-amber-300">₹1,500 per ₹1,999 30-minute video call</strong> (75% split), unlock permanent profile visibility, and earn the verified gold-and-emerald medallion.
-            </p>
+
+            <div className="pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-yellow-400 to-emerald-500 text-slate-950 flex items-center justify-center shadow-md shrink-0">
+                  <Award className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 space-y-1">
+                  <BadgePill badge={FOUNDING_THAILAND_INSIDER_EARNED_BADGE} size="sm" />
+                  <p className="text-[11px] text-emerald-100/80">
+                    Permanent medallion attached to your profile &amp; directory card
+                  </p>
+                </div>
+              </div>
+
+              <ul className="space-y-1 text-[11px] text-emerald-100/90 shrink-0">
+                <li className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  <span>Featured on /country/thailand &amp; /expats</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  <span>₹1,500 payout per 30-min call (UPI / Wise)</span>
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
+                  <span>Private contact &amp; proofs never shown publicly</span>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl bg-white/10 backdrop-blur-md border border-amber-300/35 p-4 space-y-3">
-            <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-400 to-emerald-500 text-slate-950 flex items-center justify-center shadow-md shrink-0">
-                <Award className="w-6 h-6" />
+          <div className="lg:col-span-5 relative min-h-[240px] sm:min-h-[280px] lg:min-h-0 rounded-2xl overflow-hidden border border-amber-300/35 shadow-lg bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900">
+            {!heroImgFailed ? (
+              <img
+                src={thailandCohortHeroImg}
+                alt="Indian expats meeting over coffee on a sunny Bangkok rooftop terrace overlooking the Sukhumvit skyline"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+              />
+            ) : (
+              <div className="w-full h-full min-h-[240px] flex flex-col items-center justify-center p-6 text-center gap-2 bg-gradient-to-br from-emerald-900/90 via-teal-900 to-slate-900">
+                <Award className="w-10 h-10 text-amber-300" />
+                <span className="text-sm font-bold text-white">Founding Thailand Insider</span>
+                <span className="text-xs text-emerald-100/80">Bangkok · Phuket · Chiang Mai</span>
               </div>
-              <div className="min-w-0">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-amber-200">
-                  Permanent Medallion
-                </p>
-                <p className="text-sm font-extrabold text-white truncate">
-                  Founding Thailand Insider
-                </p>
+            )}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-transparent px-4 pb-3.5 pt-10 flex items-end justify-between gap-2">
+              <div className="text-xs font-bold text-white leading-snug">
+                <span>Bangkok · Phuket · Chiang Mai</span>
+                <span className="block text-[11px] font-medium text-amber-200/95">
+                  Verified Indian FIRE &amp; Relocation Mentors
+                </span>
               </div>
             </div>
-            <BadgePill badge={FOUNDING_THAILAND_INSIDER_EARNED_BADGE} size="sm" />
-            <ul className="space-y-1.5 text-[11px] text-emerald-100/90 pt-1">
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                <span>Featured on /country/thailand &amp; /expats</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                <span>₹1,500 payout per 30-min call (UPI / Wise)</span>
-              </li>
-              <li className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-                <span>Private contact &amp; proofs never shown publicly</span>
-              </li>
-            </ul>
           </div>
         </div>
       </motion.div>
