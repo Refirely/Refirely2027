@@ -26,6 +26,10 @@ import {
   Smartphone,
   MessageCircle,
   RotateCcw,
+  TrendingUp,
+  Lightbulb,
+  Wallet,
+  EyeOff,
 } from 'lucide-react';
 import { RecaptchaVerifier } from 'firebase/auth';
 import { doc, setDoc } from 'firebase/firestore';
@@ -159,6 +163,10 @@ export const BecomeMentorPage: React.FC = () => {
   const [languagesSpoken, setLanguagesSpoken] = useState<string[]>(['English', 'Hindi']);
   const [payoutPreference, setPayoutPreference] = useState('');
   const [shortBio, setShortBio] = useState('');
+  const [fireJourney, setFireJourney] = useState('');
+  const [inspiration, setInspiration] = useState('');
+  const [currentNetWorth, setCurrentNetWorth] = useState('');
+  const [keepNetWorthPrivate, setKeepNetWorthPrivate] = useState<boolean>(true);
   const [adminMessage, setAdminMessage] = useState('');
 
   const [uploadingHeadshot, setUploadingHeadshot] = useState(false);
@@ -246,6 +254,18 @@ export const BecomeMentorPage: React.FC = () => {
         }
         if (existingInsider.shortBio) {
           setShortBio(existingInsider.shortBio);
+        }
+        if (existingInsider.fireJourney) {
+          setFireJourney(existingInsider.fireJourney);
+        }
+        if (existingInsider.inspiration) {
+          setInspiration(existingInsider.inspiration);
+        }
+        if (typeof existingInsider.keepNetWorthPrivate === 'boolean') {
+          setKeepNetWorthPrivate(existingInsider.keepNetWorthPrivate);
+        }
+        if (existingInsider.currentNetWorth) {
+          setCurrentNetWorth(existingInsider.currentNetWorth);
         }
         if (existingInsider.socialUrl) {
           setSocialUrl(existingInsider.socialUrl);
@@ -570,6 +590,12 @@ export const BecomeMentorPage: React.FC = () => {
     const appId = `mentor_th_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const applicantUid = auth.currentUser?.uid || currentUserId;
 
+    const trimmedBio = shortBio.trim().slice(0, 1000);
+    const trimmedFireJourney = fireJourney.trim().slice(0, 2000);
+    const trimmedInspiration = inspiration.trim().slice(0, 1500);
+    const trimmedCurrentNetWorth = currentNetWorth.trim().slice(0, 120);
+    const trimmedAdminMessage = adminMessage.trim().slice(0, 2000);
+
     const payload: MentorApplication = {
       id: appId,
       applicantUserId: applicantUid,
@@ -597,8 +623,12 @@ export const BecomeMentorPage: React.FC = () => {
       expertiseTopics,
       languagesSpoken,
       payoutPreference: payoutPreference.trim(),
-      ...(shortBio.trim() ? { bio: shortBio.trim() } : {}),
-      ...(adminMessage.trim() ? { adminMessage: adminMessage.trim() } : {}),
+      ...(trimmedBio ? { bio: trimmedBio } : {}),
+      ...(trimmedFireJourney ? { fireJourney: trimmedFireJourney } : {}),
+      ...(trimmedInspiration ? { inspiration: trimmedInspiration } : {}),
+      ...(trimmedCurrentNetWorth ? { currentNetWorth: trimmedCurrentNetWorth } : {}),
+      keepNetWorthPrivate,
+      ...(trimmedAdminMessage ? { adminMessage: trimmedAdminMessage } : {}),
       status: 'pending',
       createdAt: nowIso,
       updatedAt: nowIso,
@@ -611,7 +641,8 @@ export const BecomeMentorPage: React.FC = () => {
       // PublicProfilePage hides `pending` entries from all other visitors and shows
       // a private "Pending Review" status card ONLY to the applicant until an Admin approves.
       // Private fields (fullLegalName, email, privateWhatsApp, residencyProofUrl,
-      // payoutPreference, adminMessage) are NEVER stored here.
+      // payoutPreference, adminMessage, and private net worth when keepNetWorthPrivate !== false)
+      // are NEVER stored here.
       const publicInsiderProfile: PublicThailandInsiderProfile = {
         applicationId: appId,
         corridor: 'india-thailand',
@@ -626,7 +657,13 @@ export const BecomeMentorPage: React.FC = () => {
         visaType: resolvedVisa,
         expertiseTopics,
         languagesSpoken,
-        ...(shortBio.trim() ? { shortBio: shortBio.trim() } : {}),
+        ...(trimmedBio ? { shortBio: trimmedBio } : {}),
+        ...(trimmedFireJourney ? { fireJourney: trimmedFireJourney } : {}),
+        ...(trimmedInspiration ? { inspiration: trimmedInspiration } : {}),
+        keepNetWorthPrivate,
+        ...(!keepNetWorthPrivate && trimmedCurrentNetWorth
+          ? { currentNetWorth: trimmedCurrentNetWorth }
+          : {}),
         ...(safeSocial ? { socialUrl: safeSocial } : {}),
         verificationStatus: 'pending',
         submittedAt: nowIso,
@@ -715,12 +752,32 @@ export const BecomeMentorPage: React.FC = () => {
                   <span>{formatThailandE164(verifiedThailandPhone)} · SMS Verified ✓</span>
                 </span>
               </div>
+              {currentNetWorth.trim() && (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
+                    Current Net Worth
+                  </span>
+                  <span className="font-bold text-slate-900 text-right inline-flex items-center gap-1">
+                    {keepNetWorthPrivate ? (
+                      <>
+                        <Lock className="w-3 h-3 text-amber-600" />
+                        <span>Kept Private (Admin Review Only)</span>
+                      </>
+                    ) : (
+                      <>
+                        <Globe className="w-3 h-3 text-emerald-600" />
+                        <span>{currentNetWorth.trim()} (Public After Approval)</span>
+                      </>
+                    )}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-slate-500 uppercase tracking-wider text-[10px]">
                   Privacy Guarantee
                 </span>
                 <span className="font-bold text-emerald-700 text-right">
-                  Legal Name, Email, Thai Phone, WhatsApp, Proof, Payout &amp; Admin Note stay private
+                  Legal Name, Email, Thai Phone, WhatsApp, Proof, Payout{keepNetWorthPrivate && currentNetWorth.trim() ? ', Net Worth' : ''} &amp; Admin Note stay private
                 </span>
               </div>
             </div>
@@ -1725,12 +1782,12 @@ export const BecomeMentorPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Section 4: Expertise, Languages & Payout */}
+        {/* Section 4: Expertise, FIRE Journey, Languages & Payout */}
         <div className="space-y-5">
           <div className="pb-3 border-b border-slate-100">
             <h2 className="text-lg font-extrabold text-slate-900 flex items-center gap-2">
               <Briefcase className="w-5 h-5 text-emerald-600" />
-              <span>4. Expertise Topics, Languages &amp; Payout</span>
+              <span>4. Expertise, FIRE Journey, Languages &amp; Payout</span>
             </h2>
           </div>
 
@@ -1796,6 +1853,158 @@ export const BecomeMentorPage: React.FC = () => {
                   </button>
                 );
               })}
+            </div>
+          </div>
+
+          {/* FIRE Journey, Inspiration & Current Net Worth (with Privacy Toggle) */}
+          <div className="space-y-4 pt-1">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              {/* Your FIRE Journey */}
+              <div className="rounded-2xl border border-teal-200/90 bg-teal-50/40 p-4 space-y-2.5">
+                <label className="space-y-1.5 block">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-teal-950 flex items-center gap-1.5">
+                      <TrendingUp className="w-3.5 h-3.5 text-teal-700" />
+                      <span>Your FIRE Journey</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-teal-100 border border-teal-300 text-teal-900 text-[10px] font-extrabold uppercase tracking-wider">
+                      Public After Approval
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-teal-900/85 leading-relaxed">
+                    Share how you built financial independence — savings rate, portfolio milestones, Lean/Fat FIRE approach, or how Thailand geoarbitrage fits your long-term plan.
+                  </p>
+                  <textarea
+                    rows={4}
+                    maxLength={2000}
+                    value={fireJourney}
+                    onChange={e => setFireJourney(e.target.value)}
+                    placeholder="e.g., Saved ~55% of income over 9 years in Bengaluru IT into Nifty index funds & global ETFs. Hit Coast/Lean FIRE in 2024 and shifted to Bangkok on a DTV while keeping monthly living burn around ₹1.3L."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm resize-y"
+                  />
+                </label>
+                <div className="flex items-center justify-between text-[10px] text-teal-800/80 font-medium">
+                  <span>Helps explorers relate to your real financial independence path.</span>
+                  <span className="font-mono">{fireJourney.length}/2000</span>
+                </div>
+              </div>
+
+              {/* What Inspired You */}
+              <div className="rounded-2xl border border-sky-200/90 bg-sky-50/40 p-4 space-y-2.5">
+                <label className="space-y-1.5 block">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-extrabold text-sky-950 flex items-center gap-1.5">
+                      <Lightbulb className="w-3.5 h-3.5 text-sky-700" />
+                      <span>What Inspired You?</span>
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md bg-sky-100 border border-sky-300 text-sky-900 text-[10px] font-extrabold uppercase tracking-wider">
+                      Public After Approval
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-sky-900/85 leading-relaxed">
+                    Tell fellow members what sparked your FIRE mindset or inspired your move to Thailand — a turning point, book, health/lifestyle shift, or family priority.
+                  </p>
+                  <textarea
+                    rows={4}
+                    maxLength={1500}
+                    value={inspiration}
+                    onChange={e => setInspiration(e.target.value)}
+                    placeholder="e.g., Years of late-night metro commutes made me question waiting until 60. A 3-week trip to Chiang Mai and discovering Indian FIRE communities showed me a calmer, healthier life was possible now."
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none text-sm resize-y"
+                  />
+                </label>
+                <div className="flex items-center justify-between text-[10px] text-sky-800/80 font-medium">
+                  <span>Displayed alongside your insider profile after Admin approval.</span>
+                  <span className="font-mono">{inspiration.length}/1500</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Current Net Worth (Optional) + Privacy Switch */}
+            <div
+              className={`rounded-2xl border p-4 sm:p-5 space-y-3.5 transition-colors ${
+                keepNetWorthPrivate
+                  ? 'border-amber-200/90 bg-amber-50/40'
+                  : 'border-emerald-200/90 bg-emerald-50/40'
+              }`}
+            >
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <label
+                      htmlFor="insider-current-net-worth"
+                      className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5"
+                    >
+                      <Wallet className="w-4 h-4 text-emerald-700" />
+                      <span>Current Net Worth (Optional)</span>
+                    </label>
+                    <span
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border ${
+                        keepNetWorthPrivate
+                          ? 'bg-amber-100 border-amber-300 text-amber-900'
+                          : 'bg-emerald-100 border-emerald-300 text-emerald-900'
+                      }`}
+                    >
+                      {keepNetWorthPrivate ? (
+                        <>
+                          <Lock className="w-2.5 h-2.5" />
+                          <span>Private · Admin Only</span>
+                        </>
+                      ) : (
+                        <>
+                          <Globe className="w-2.5 h-2.5" />
+                          <span>Public After Approval</span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                  <input
+                    id="insider-current-net-worth"
+                    type="text"
+                    maxLength={120}
+                    value={currentNetWorth}
+                    onChange={e => setCurrentNetWorth(e.target.value)}
+                    placeholder="e.g., ₹4.5 Cr, $550,000 USD, or $1M–$1.5M range"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm"
+                  />
+                </div>
+
+                {/* Accessible Privacy Toggle Switch */}
+                <div className="lg:w-80 shrink-0 rounded-xl bg-white/95 border border-slate-200/90 p-3.5 flex items-center justify-between gap-3">
+                  <div className="min-w-0 space-y-0.5">
+                    <span className="text-xs font-extrabold text-slate-900 flex items-center gap-1.5">
+                      {keepNetWorthPrivate ? (
+                        <EyeOff className="w-3.5 h-3.5 text-amber-700 shrink-0" />
+                      ) : (
+                        <Eye className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      )}
+                      <span>Keep Net Worth Private</span>
+                    </span>
+                    <p className="text-[11px] text-slate-600 leading-snug">
+                      {keepNetWorthPrivate
+                        ? 'Hidden from public profile & directory; only Admin reviewers see this.'
+                        : 'Shown on your approved Insider profile & card to benchmark FIRE.'}
+                    </p>
+                  </div>
+
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={keepNetWorthPrivate}
+                    aria-label="Keep current net worth private"
+                    onClick={() => setKeepNetWorthPrivate(prev => !prev)}
+                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+                      keepNetWorthPrivate ? 'bg-amber-600' : 'bg-emerald-600'
+                    }`}
+                  >
+                    <span
+                      className={`pointer-events-none inline-block h-6 w-6 transform rounded-full bg-white shadow-sm ring-0 transition duration-200 ease-in-out ${
+                        keepNetWorthPrivate ? 'translate-x-5' : 'translate-x-0'
+                      }`}
+                    />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 

@@ -744,6 +744,25 @@
           "maxLength": 1000,
           "description": "Public About Me bio text displayed on the mentor profile and directory card only after Admin approval"
         },
+        "fireJourney": {
+          "type": "string",
+          "maxLength": 2000,
+          "description": "Applicant's FIRE journey, milestones, and Thailand relocation path"
+        },
+        "inspiration": {
+          "type": "string",
+          "maxLength": 1500,
+          "description": "What inspired the applicant to pursue FIRE and relocate to Thailand"
+        },
+        "currentNetWorth": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional self-reported current net worth; strictly hidden from public profiles unless keepNetWorthPrivate is false"
+        },
+        "keepNetWorthPrivate": {
+          "type": "boolean",
+          "description": "When true, currentNetWorth remains confidential for Admin verification only; when false, displayed publicly after approval"
+        },
         "adminMessage": {
           "type": "string",
           "maxLength": 2000,
@@ -782,7 +801,7 @@
     },
     "ThailandMentorPublic": {
       "title": "ThailandMentorPublic",
-      "description": "Public-safe directory profile for approved Founding Thailand Insiders (zero private contact or payout fields)",
+      "description": "Public-safe directory profile for approved Founding Thailand Insiders (zero private contact, payout, or private net worth fields)",
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
@@ -805,6 +824,14 @@
         "residencyVerified": { "type": "boolean" },
         "badges": { "type": "array" },
         "shortBio": { "type": "string", "maxLength": 1000 },
+        "fireJourney": { "type": "string", "maxLength": 2000 },
+        "inspiration": { "type": "string", "maxLength": 1500 },
+        "currentNetWorth": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Present ONLY when the approved mentor explicitly set keepNetWorthPrivate to false"
+        },
+        "keepNetWorthPrivate": { "type": "boolean" },
         "callPriceINR": { "type": "number" },
         "callDurationMinutes": { "type": "number" },
         "publishedAt": { "type": "string", "maxLength": 40 },

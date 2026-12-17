@@ -901,6 +901,14 @@ export interface MentorApplication {
   payoutPreference: string;
   /** Public "About Me" text displayed on profile & mentor card ONLY after Admin approval */
   bio?: string;
+  /** Applicant's FIRE (Financial Independence, Retire Early) journey & milestones */
+  fireJourney?: string;
+  /** What inspired the applicant to pursue FIRE and relocate to Thailand */
+  inspiration?: string;
+  /** Applicant's self-reported current net worth (only published if keepNetWorthPrivate === false) */
+  currentNetWorth?: string;
+  /** When true (default), currentNetWorth stays strictly private for Admin review only */
+  keepNetWorthPrivate?: boolean;
   /** Strictly private message for Refirely Admin reviewers (never shown publicly) */
   adminMessage?: string;
   status: MentorApplicationStatus;
@@ -914,6 +922,7 @@ export interface MentorApplication {
 /**
  * Strictly public-safe mentor card model for /country/thailand and /expats.
  * NEVER includes privateWhatsApp, email, payoutPreference, residencyProofUrl, or fullLegalName.
+ * NEVER includes currentNetWorth unless keepNetWorthPrivate === false.
  */
 export interface PublicThailandMentor {
   id: string;
@@ -936,6 +945,11 @@ export interface PublicThailandMentor {
   residencyVerified: boolean;
   badges: string[];
   shortBio?: string;
+  fireJourney?: string;
+  inspiration?: string;
+  /** Strictly omitted unless mentor explicitly disabled privacy (keepNetWorthPrivate === false) */
+  currentNetWorth?: string;
+  keepNetWorthPrivate?: boolean;
   callPriceINR: number;
   callDurationMinutes: number;
   publishedAt: string;
@@ -946,6 +960,7 @@ export interface PublicThailandMentor {
  * Strictly non-sensitive public Thailand Insider profile details synced onto UserProfile
  * upon mentor application submission & admin approval.
  * NEVER stores fullLegalName, email, privateWhatsApp, residencyProofUrl, or payoutPreference.
+ * NEVER stores currentNetWorth unless keepNetWorthPrivate === false.
  */
 export interface PublicThailandInsiderProfile {
   applicationId?: string;
@@ -962,6 +977,11 @@ export interface PublicThailandInsiderProfile {
   expertiseTopics: string[];
   languagesSpoken: string[];
   shortBio?: string;
+  fireJourney?: string;
+  inspiration?: string;
+  /** Strictly omitted unless applicant explicitly chose public display (keepNetWorthPrivate === false) */
+  currentNetWorth?: string;
+  keepNetWorthPrivate?: boolean;
   socialUrl?: string;
   verificationStatus: 'pending' | 'approved';
   submittedAt: string;

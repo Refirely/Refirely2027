@@ -52,6 +52,9 @@ import {
   BadgeCheck,
   Video,
   Lock,
+  TrendingUp,
+  Lightbulb,
+  Wallet,
 } from 'lucide-react';
 
 export const PublicProfilePage: React.FC = () => {
@@ -598,6 +601,12 @@ export const PublicProfilePage: React.FC = () => {
               ? sanitizeSafeExternalUrl(insider.socialUrl)
               : null;
             const safePublicNote = sanitizePublicBio(insider.shortBio);
+            const safeFireJourney = sanitizePublicBio(insider.fireJourney);
+            const safeInspiration = sanitizePublicBio(insider.inspiration);
+            const safePublicNetWorth =
+              insider.keepNetWorthPrivate === false && insider.currentNetWorth?.trim()
+                ? insider.currentNetWorth.trim()
+                : '';
 
             const handleOpenBookingFromProfile = () => {
               const mentorCard: PublicThailandMentor = {
@@ -623,6 +632,10 @@ export const PublicProfilePage: React.FC = () => {
                 residencyVerified: true,
                 badges: ['founding_thailand_insider'],
                 shortBio: safePublicNote || undefined,
+                fireJourney: safeFireJourney || undefined,
+                inspiration: safeInspiration || undefined,
+                keepNetWorthPrivate: insider.keepNetWorthPrivate ?? true,
+                ...(safePublicNetWorth ? { currentNetWorth: safePublicNetWorth } : {}),
                 callPriceINR: 1999,
                 callDurationMinutes: 30,
                 publishedAt: insider.verifiedAt || insider.submittedAt,
@@ -746,11 +759,52 @@ export const PublicProfilePage: React.FC = () => {
                     </div>
                   </div>
 
+                  {/* Public Opt-In Current Net Worth Card */}
+                  {safePublicNetWorth && (
+                    <div className="rounded-xl bg-emerald-50/75 border border-emerald-200/90 px-4 py-3 flex items-center justify-between gap-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5">
+                        <Wallet className="w-3.5 h-3.5 text-emerald-700" />
+                        <span>Reported Current Net Worth</span>
+                      </span>
+                      <span className="text-sm font-extrabold text-emerald-950 font-mono">
+                        {safePublicNetWorth}
+                      </span>
+                    </div>
+                  )}
+
                   {/* Public Mentor Note */}
                   {safePublicNote && (
                     <p className="text-sm text-slate-700 leading-relaxed bg-white/80 rounded-xl border border-emerald-100 px-4 py-3">
                       &ldquo;{safePublicNote}&rdquo;
                     </p>
+                  )}
+
+                  {/* FIRE Journey & Inspiration */}
+                  {(safeFireJourney || safeInspiration) && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {safeFireJourney && (
+                        <div className="rounded-xl bg-white/85 border border-teal-200/80 p-3.5 space-y-1">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-teal-800 flex items-center gap-1.5">
+                            <TrendingUp className="w-3.5 h-3.5 text-teal-600" />
+                            <span>FIRE Journey</span>
+                          </span>
+                          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                            {safeFireJourney}
+                          </p>
+                        </div>
+                      )}
+                      {safeInspiration && (
+                        <div className="rounded-xl bg-white/85 border border-sky-200/80 p-3.5 space-y-1">
+                          <span className="text-[11px] font-bold uppercase tracking-wider text-sky-800 flex items-center gap-1.5">
+                            <Lightbulb className="w-3.5 h-3.5 text-sky-600" />
+                            <span>What Inspired the Move</span>
+                          </span>
+                          <p className="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-wrap">
+                            {safeInspiration}
+                          </p>
+                        </div>
+                      )}
+                    </div>
                   )}
 
                   {/* Expertise Topics & Languages */}

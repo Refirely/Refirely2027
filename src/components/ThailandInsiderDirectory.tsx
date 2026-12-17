@@ -9,6 +9,9 @@ import {
   Sparkles,
   Award,
   Filter,
+  TrendingUp,
+  Lightbulb,
+  Wallet,
 } from 'lucide-react';
 import { collection, getDocs, query, orderBy } from 'firebase/firestore';
 import { db } from '../firebase';
@@ -238,11 +241,48 @@ export const ThailandInsiderDirectory: React.FC<ThailandInsiderDirectoryProps> =
                   </div>
                 </div>
 
+                {/* Public Opt-In Current Net Worth */}
+                {mentor.keepNetWorthPrivate === false && mentor.currentNetWorth?.trim() && (
+                  <div className="rounded-xl bg-emerald-50/75 border border-emerald-200/80 px-3 py-2 flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 flex items-center gap-1">
+                      <Wallet className="w-3 h-3 text-emerald-700" />
+                      <span>Net Worth</span>
+                    </span>
+                    <span className="text-xs font-extrabold text-emerald-950 font-mono truncate">
+                      {mentor.currentNetWorth}
+                    </span>
+                  </div>
+                )}
+
                 {/* Bio */}
                 {mentor.shortBio && (
                   <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
                     {mentor.shortBio}
                   </p>
+                )}
+
+                {/* FIRE Journey & Inspiration Snippets */}
+                {(mentor.fireJourney || mentor.inspiration) && (
+                  <div className="space-y-1.5 rounded-xl bg-slate-50/80 border border-slate-200/70 p-2.5 text-[11px] text-slate-600">
+                    {mentor.fireJourney && (
+                      <div className="space-y-0.5">
+                        <span className="font-bold text-teal-800 inline-flex items-center gap-1">
+                          <TrendingUp className="w-3 h-3 text-teal-600" />
+                          <span>FIRE Journey:</span>
+                        </span>
+                        <p className="line-clamp-2 leading-relaxed">{mentor.fireJourney}</p>
+                      </div>
+                    )}
+                    {mentor.inspiration && (
+                      <div className="space-y-0.5">
+                        <span className="font-bold text-sky-800 inline-flex items-center gap-1">
+                          <Lightbulb className="w-3 h-3 text-sky-600" />
+                          <span>Inspiration:</span>
+                        </span>
+                        <p className="line-clamp-2 leading-relaxed">{mentor.inspiration}</p>
+                      </div>
+                    )}
+                  </div>
                 )}
 
                 {/* Languages Spoken */}

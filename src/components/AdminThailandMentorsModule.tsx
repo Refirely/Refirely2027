@@ -27,6 +27,9 @@ import {
   Smartphone,
   EyeOff,
   Power,
+  TrendingUp,
+  Lightbulb,
+  Wallet,
 } from 'lucide-react';
 import {
   collection,
@@ -319,6 +322,12 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
           expertiseTopics: app.expertiseTopics,
           languagesSpoken: app.languagesSpoken,
           ...(app.bio ? { shortBio: app.bio } : {}),
+          ...(app.fireJourney ? { fireJourney: app.fireJourney } : {}),
+          ...(app.inspiration ? { inspiration: app.inspiration } : {}),
+          keepNetWorthPrivate: app.keepNetWorthPrivate ?? true,
+          ...(app.keepNetWorthPrivate === false && app.currentNetWorth?.trim()
+            ? { currentNetWorth: app.currentNetWorth.trim() }
+            : {}),
           ...(app.socialUrl ? { socialUrl: app.socialUrl } : {}),
           verificationStatus: 'approved',
           submittedAt: app.createdAt || nowIso,
@@ -433,6 +442,12 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
         residencyVerified: true,
         badges: ['founding_thailand_insider'],
         ...(app.bio ? { shortBio: app.bio } : {}),
+        ...(app.fireJourney ? { fireJourney: app.fireJourney } : {}),
+        ...(app.inspiration ? { inspiration: app.inspiration } : {}),
+        keepNetWorthPrivate: app.keepNetWorthPrivate ?? true,
+        ...(app.keepNetWorthPrivate === false && app.currentNetWorth?.trim()
+          ? { currentNetWorth: app.currentNetWorth.trim() }
+          : {}),
         callPriceINR: 1999,
         callDurationMinutes: 30,
         publishedAt: nowIso,
@@ -1118,6 +1133,87 @@ export const AdminThailandMentorsModule: React.FC<AdminThailandMentorsModuleProp
                         )}
                       </div>
                     </div>
+
+                    {/* FIRE Journey, What Inspired You & Current Net Worth (Admin Review) */}
+                    {(app.fireJourney || app.inspiration || app.currentNetWorth) && (
+                      <div className="grid grid-cols-1 lg:grid-cols-3 gap-3.5">
+                        <div className="rounded-2xl border border-teal-200/90 bg-teal-50/45 p-4 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-teal-950 flex items-center gap-1.5">
+                              <TrendingUp className="w-3.5 h-3.5 text-teal-700" />
+                              <span>FIRE Journey</span>
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[10px] font-extrabold">
+                              Public After Approval
+                            </span>
+                          </div>
+                          {app.fireJourney?.trim() ? (
+                            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                              {app.fireJourney}
+                            </p>
+                          ) : (
+                            <p className="text-xs text-slate-400 italic">Not provided.</p>
+                          )}
+                        </div>
+
+                        <div className="rounded-2xl border border-sky-200/90 bg-sky-50/45 p-4 space-y-1.5">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-sky-950 flex items-center gap-1.5">
+                              <Lightbulb className="w-3.5 h-3.5 text-sky-700" />
+                              <span>What Inspired Them</span>
+                            </span>
+                            <span className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-900 text-[10px] font-extrabold">
+                              Public After Approval
+                            </span>
+                          </div>
+                          {app.inspiration?.trim() ? (
+                            <p className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap">
+                              {app.inspiration}
+                            </p>
+                          ) : (
+                            <p className="text-xs text-slate-400 italic">Not provided.</p>
+                          )}
+                        </div>
+
+                        <div
+                          className={`rounded-2xl border p-4 space-y-1.5 ${
+                            app.keepNetWorthPrivate !== false
+                              ? 'border-amber-200/90 bg-amber-50/50'
+                              : 'border-emerald-200/90 bg-emerald-50/50'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between gap-2 flex-wrap">
+                            <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                              <Wallet className="w-3.5 h-3.5 text-emerald-700" />
+                              <span>Current Net Worth</span>
+                            </span>
+                            {app.keepNetWorthPrivate !== false ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-extrabold">
+                                <Lock className="w-2.5 h-2.5" />
+                                <span>Private · Admin Only</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-extrabold">
+                                <Globe className="w-2.5 h-2.5" />
+                                <span>Public Opt-In</span>
+                              </span>
+                            )}
+                          </div>
+                          {app.currentNetWorth?.trim() ? (
+                            <p className="text-sm font-extrabold text-slate-900 pt-0.5">
+                              {app.currentNetWorth}
+                            </p>
+                          ) : (
+                            <p className="text-xs text-slate-400 italic">Not provided.</p>
+                          )}
+                          <p className="text-[11px] text-slate-500">
+                            {app.keepNetWorthPrivate !== false
+                              ? 'Applicant opted to keep net worth private — excluded from public profile & directory.'
+                              : 'Applicant opted to display net worth publicly upon approval.'}
+                          </p>
+                        </div>
+                      </div>
+                    )}
 
                     {/* Verification Inspection Links */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
