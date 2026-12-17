@@ -728,7 +728,8 @@
             }
             return;
           }
-          if (!window.__REFIRELY_MOUNTED__ && ev && ev.error) {
+          var isSameOriginScript = !ev || !ev.filename || String(ev.filename).indexOf(window.location.origin) === 0;
+          if (!window.__REFIRELY_MOUNTED__ && isSameOriginScript && ev && ev.error && msg.indexOf('ResizeObserver') === -1) {
             renderBootRecovery(ev.error.message || msg);
           }
         }, true);
@@ -741,8 +742,12 @@
             }
             return;
           }
-          if (!window.__REFIRELY_MOUNTED__ && msg && msg.indexOf('firebase') === -1 && msg.indexOf('gtag') === -1) {
-            renderBootRecovery(msg);
+          // Only trigger recovery before mount for fatal app module failures; ignore third-party analytics/maps/auth noise
+          if (!window.__REFIRELY_MOUNTED__ && msg && msg.indexOf('firebase') === -1 && msg.indexOf('gtag') === -1 && msg.indexOf('AbortError') === -1 && msg.indexOf('Script error') === -1) {
+            var stack = (ev && ev.reason && ev.reason.stack) ? String(ev.reason.stack) : '';
+            if (!stack || stack.indexOf(window.location.origin) !== -1) {
+              renderBootRecovery(msg);
+            }
           }
         });
 
@@ -752,7 +757,7 @@
               renderBootRecovery('Initial page load timed out waiting for app modules.');
             }
           }
-        }, 12000);
+        }, 25000);
       })();
     </script>
     <script type="module" src="/src/main.tsx"></script>

@@ -25,6 +25,12 @@ if (rootEl) {
     }
     try {
       sessionStorage.removeItem('refirely_boot_reload_at');
+      sessionStorage.removeItem('refirely_chunk_reload_at');
+      const currentUrl = new URL(window.location.href);
+      if (currentUrl.searchParams.has('_r')) {
+        currentUrl.searchParams.delete('_r');
+        window.history.replaceState({}, '', currentUrl.toString());
+      }
     } catch {}
   } catch (err: any) {
     (window as any).__REFIRELY_SHOW_BOOT_ERROR__?.(err?.message || String(err));
