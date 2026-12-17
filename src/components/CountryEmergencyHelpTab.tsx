@@ -328,17 +328,38 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
                 <div className="pt-2.5 border-t border-indigo-200/70">
                   <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-800 flex items-center gap-1.5">
                     <Mail className="w-3.5 h-3.5 text-indigo-600" />
-                    Consular &amp; Lost Passport Email
+                    {embassy.consularEmail.startsWith('https://')
+                      ? 'Official Consular & Lost Passport Enquiry Form'
+                      : 'Consular & Lost Passport Email'}
                   </span>
                   <div className="flex items-center justify-between gap-2 mt-1">
-                    <span className="font-mono text-xs sm:text-sm font-bold text-indigo-950 break-all">
-                      {embassy.consularEmail}
-                    </span>
+                    {embassy.consularEmail.startsWith('https://') ? (
+                      <a
+                        href={embassy.consularEmail}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-bold text-indigo-700 hover:text-indigo-900 hover:underline break-all"
+                      >
+                        <span>Open Official Mission Consular Contact Desk</span>
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                      </a>
+                    ) : embassy.consularEmail.includes('@') ? (
+                      <a
+                        href={`mailto:${embassy.consularEmail.split('/')[0].trim()}`}
+                        className="font-mono text-xs sm:text-sm font-bold text-indigo-950 hover:text-indigo-700 hover:underline break-all"
+                      >
+                        {embassy.consularEmail}
+                      </a>
+                    ) : (
+                      <span className="font-mono text-xs sm:text-sm font-bold text-indigo-950 break-all">
+                        {embassy.consularEmail}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => handleCopy(embassy.consularEmail)}
                       className="p-1.5 rounded-lg bg-white border border-indigo-200 text-slate-500 hover:text-indigo-700 cursor-pointer shrink-0"
-                      title="Copy consular email"
+                      title="Copy consular contact"
                     >
                       {copiedValue === embassy.consularEmail ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
