@@ -383,6 +383,30 @@ function buildStaticViewJsonLd(cfg: StaticPageSeoConfig): Record<string, unknown
     });
   }
 
+  if (cfg.view === 'iq-quiz') {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'What is the ReFirely Global Freedom IQ 10-question quiz?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Global Freedom IQ is a rapid 90-second, 10-question interactive quiz generated live from ReFirely’s 209-country dataset covering cost-of-living geoarbitrage, retirement and digital nomad visas (DTV, D7, NLV), territorial and flat tax regimes, healthcare/safety scores, and Schengen 90/180-day rules.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How do I earn the Freedom Scholar badge and challenge friends?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Score 80 or higher out of 100 on Global Freedom IQ while signed in to unlock the permanent Freedom Scholar profile badge. After finishing, download a privacy-first 1:1 or 9:16 scorecard PNG or share your personalized challenge link on WhatsApp and Instagram.',
+          },
+        },
+      ],
+    });
+  }
+
   return {
     '@context': 'https://schema.org',
     '@graph': graph,

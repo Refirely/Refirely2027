@@ -88,7 +88,7 @@ export const IqScorecardModal: React.FC<IqScorecardModalProps> = ({
       });
       const blob = dataUrlToBlob(dataUrl);
       const file = new File([blob], `Refirely-Global-Freedom-IQ-${score}.png`, { type: 'image/png' });
-      const challengeUrl = `https://refirely.com/?view=quiz&challenge=${score}`;
+      const challengeUrl = `https://refirely.com/iq-quiz?challenge=${score}`;
 
       if (typeof navigator !== 'undefined' && navigator.share && navigator.canShare?.({ files: [file] })) {
         await navigator.share({

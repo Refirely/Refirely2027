@@ -20,6 +20,8 @@ import {
   MessageSquare,
   FileBadge,
   PhoneCall,
+  Brain,
+  Trophy,
 } from 'lucide-react';
 import type { AppView } from '../context/AppContext';
 import heroCoastalHavenImg from '../assets/images/home_hero_coastal_haven_1795244442300.jpg';
@@ -27,6 +29,7 @@ import scoutHopItineraryImg from '../assets/images/home_scout_hop_itinerary_1795
 import expatMeetupImg from '../assets/images/home_expat_community_meetup_1795244439195.jpg';
 import fireLifestyleImg from '../assets/images/home_fire_geoarbitrage_lifestyle_1795244440248.jpg';
 import visaPassportsImg from '../assets/images/visa_passports_infographic_1795241302411.jpg';
+import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_hero_1797524021215.jpg';
 
 // ============================================================================
 // 1. HERO VISUAL SHOWCASE + LIVE GEO-ARBITRAGE & RELOCATION PULSE INFOGRAPHIC
@@ -222,8 +225,9 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
   const [fireImgErr, setFireImgErr] = useState(false);
   const [scoutImgErr, setScoutImgErr] = useState(false);
   const [meetupImgErr, setMeetupImgErr] = useState(false);
+  const [iqImgErr, setIqImgErr] = useState(false);
 
-  // Compact swipeable mobile highlight cards (Visa Check first!)
+  // Compact swipeable mobile highlight cards (Visa Check & Global Freedom IQ up front!)
   const mobileQuickModules = [
     {
       id: 'visa-check',
@@ -235,6 +239,17 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
       iconBg: 'from-teal-600 to-indigo-600',
       ctaColor: 'text-teal-700',
       onClick: () => onNavigateView('visa-check'),
+    },
+    {
+      id: 'global-freedom-iq',
+      title: 'Global Freedom IQ Quiz',
+      desc: '10 rapid-fire geoarbitrage, visa & FIRE questions in 90s. Earn Freedom Scholar.',
+      cta: 'Test Your IQ',
+      icon: Brain,
+      gradient: 'from-indigo-50 via-white to-amber-50 border-indigo-200/90',
+      iconBg: 'from-indigo-600 to-teal-600',
+      ctaColor: 'text-indigo-700',
+      onClick: () => onNavigateView('iq-quiz'),
     },
     {
       id: 'solo-female',
@@ -385,7 +400,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             <Compass className="w-4 h-4 text-indigo-600" />
             <span>Built For Real Planners</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
-            <span className="text-teal-700">11 Integrated Relocation Tools</span>
+            <span className="text-teal-700">12 Integrated Relocation Tools</span>
           </div>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight text-balance">
             Everything You Need to{' '}
@@ -810,6 +825,95 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             </div>
           </motion.div>
         </div>
+
+        {/* ROW 2B: FEATURED INTERACTIVE CHALLENGE — GLOBAL FREEDOM IQ */}
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 26 }}
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50/90 via-white to-amber-50/75 border border-indigo-200/90 shadow-sm hover:shadow-xl hover:shadow-indigo-950/5 transition-shadow grid grid-cols-1 md:grid-cols-12 mb-6 items-stretch"
+        >
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-600 via-violet-500 to-amber-500 z-10" />
+          <div className="md:col-span-7 p-6 lg:p-7 flex flex-col justify-between gap-4">
+            <div className="space-y-3">
+              <div className="flex items-center gap-3">
+                <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                  <Brain className="w-5 h-5" />
+                </div>
+                <div>
+                  <div className="text-xs font-bold text-indigo-700">
+                    90-Second Challenge · {countriesCount} Countries
+                  </div>
+                  <h3 className="text-xl font-extrabold text-slate-950 leading-tight">
+                    What&apos;s Your Global Freedom IQ?
+                  </h3>
+                </div>
+              </div>
+
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Test your instincts across 10 rapid-fire questions on geoarbitrage portfolio runways, DTV/D7/NLV visas, 0%–7% tax regimes, and Schengen 90/180 resets. Share your privacy-first scorecard card or challenge friends via WhatsApp.
+              </p>
+
+              <div className="grid grid-cols-3 gap-2.5">
+                {[
+                  { tier: '90–100', label: 'Master Arbitrageur', cls: 'bg-amber-50 border-amber-200 text-amber-900' },
+                  { tier: '80+', label: 'Freedom Scholar Badge', cls: 'bg-indigo-50 border-indigo-200 text-indigo-900' },
+                  { tier: '75–89', label: 'Passport Strategist', cls: 'bg-teal-50 border-teal-200 text-teal-900' },
+                ].map(item => (
+                  <div
+                    key={item.label}
+                    className={`px-3 py-2 rounded-2xl border ${item.cls}`}
+                  >
+                    <div className="font-mono tabular-nums text-[11px] font-black">{item.tier}</div>
+                    <div className="text-[11px] font-bold truncate">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-1 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigateView('iq-quiz')}
+                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap"
+              >
+                <span>Start Global Freedom IQ →</span>
+              </button>
+              <span className="text-xs text-slate-500 font-medium inline-flex items-center gap-1">
+                <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                <span>Personalized mode for members</span>
+              </span>
+            </div>
+          </div>
+
+          <div className="md:col-span-5 relative min-h-[220px] bg-slate-900 overflow-hidden">
+            {!iqImgErr ? (
+              <img
+                src={globalFreedomIqHeroImg}
+                alt="Young couple reviewing global geoarbitrage routes, passport stamps, and visa options on a sunny coastal terrace"
+                referrerPolicy="no-referrer"
+                onError={() => setIqImgErr(true)}
+                className="w-full h-full object-cover object-center"
+              />
+            ) : (
+              <div className="w-full h-full flex flex-col items-center justify-center p-6 text-indigo-200 gap-2 bg-gradient-to-br from-indigo-900 to-teal-900">
+                <Brain className="w-10 h-10" />
+                <span className="text-xs font-bold">Global Freedom IQ Challenge</span>
+              </div>
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none" />
+            <div className="absolute bottom-3 left-3 right-3 px-3.5 py-2.5 rounded-2xl bg-slate-950/65 backdrop-blur-md border border-white/20 text-white flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <div className="text-[10px] font-extrabold uppercase tracking-wider text-amber-300">
+                  Instant Scorecard &amp; Rematch Link
+                </div>
+                <div className="text-xs font-bold truncate">
+                  10 Questions · Geoarbitrage, Visas &amp; Taxes
+                </div>
+              </div>
+              <ArrowRight className="w-4 h-4 text-teal-300 shrink-0" />
+            </div>
+          </div>
+        </motion.div>
 
         {/* ROW 3: COMPACT POWER-TOOLS STRIP (6 Cards: Solo Female, Emergency Help, Local Reception, Explorer, PDF Dossiers, Badges) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

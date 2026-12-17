@@ -833,6 +833,28 @@ function updateStructuredDataJsonLd(
           },
         ],
       });
+    } else if (currentView === 'iq-quiz') {
+      viewGraph.push({
+        '@type': 'FAQPage',
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'What is the ReFirely Global Freedom IQ 10-question quiz?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Global Freedom IQ is a rapid 90-second, 10-question interactive quiz generated live from ReFirely’s 209-country dataset covering cost-of-living geoarbitrage, retirement and digital nomad visas (DTV, D7, NLV), territorial and flat tax regimes, healthcare/safety scores, and Schengen 90/180-day rules.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do I earn the Freedom Scholar badge and challenge friends?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Score 80 or higher out of 100 on Global Freedom IQ while signed in to unlock the permanent Freedom Scholar profile badge. After finishing, download a privacy-first 1:1 or 9:16 scorecard PNG or share your personalized challenge link on WhatsApp and Instagram.',
+            },
+          },
+        ],
+      });
     }
 
     const viewJsonLd = {
@@ -881,6 +903,11 @@ export function updatePageSeo(
   let activeImage = defaultOgImage;
   let activeImageAlt = STATIC_PAGE_SEO.landing.ogImageAlt;
 
+  let ogUrl = canonicalUrl;
+  let activeImageType = 'image/jpeg';
+  let activeImageWidth = '1408';
+  let activeImageHeight = '768';
+
   if (currentView === 'country-detail' && selectedCountry) {
     const singleBudget = selectedCountry.costOfLiving.monthlyBudgetSingleUSD.toLocaleString();
     const coupleBudget = selectedCountry.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString();
@@ -907,6 +934,7 @@ export function updatePageSeo(
       : '';
     keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}${thailandKeywords}`;
     canonicalUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
+    ogUrl = canonicalUrl;
     const curatedLandmarkUrl = COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]?.photoUrl;
     activeImage =
       curatedLandmarkUrl ||
@@ -930,7 +958,11 @@ export function updatePageSeo(
       description = cfg.description;
       keywords = cfg.keywords;
       canonicalUrl = `${origin}${cfg.path}`;
+      ogUrl = canonicalUrl;
       activeImage = cfg.ogImage;
+      activeImageType = cfg.ogImageType;
+      activeImageWidth = cfg.ogImageWidth;
+      activeImageHeight = cfg.ogImageHeight;
       activeImageAlt = cfg.ogImageAlt;
 
       if (currentView === 'explore') {
@@ -941,6 +973,16 @@ export function updatePageSeo(
         } else {
           title = `Explore ${countLabel} Retirement & Digital Nomad Havens | ReFirely`;
           description = `Filter and rank ${countLabel} countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds & safety.`;
+        }
+      } else if (currentView === 'iq-quiz') {
+        const challengeRaw = new URLSearchParams(window.location.search).get('challenge');
+        const challengeNum = challengeRaw !== null ? Number(challengeRaw) : NaN;
+        if (challengeRaw !== null && Number.isFinite(challengeNum) && challengeNum >= 0 && challengeNum <= 100) {
+          const cleanScore = Math.round(challengeNum);
+          title = `Beat ${cleanScore}/100 on Global Freedom IQ! | ReFirely`;
+          description = `Your friend scored ${cleanScore}/100 on ReFirely's 90-second Global Freedom IQ quiz on geoarbitrage, visas & FIRE. Take the 10-question challenge now!`;
+          ogUrl = `${origin}/iq-quiz?challenge=${cleanScore}`;
+          activeImageAlt = `Global Freedom IQ Challenge: Beat ${cleanScore}/100 Score on ReFirely`;
         }
       }
     }
@@ -970,16 +1012,19 @@ export function updatePageSeo(
   setMetaTag('property', 'og:site_name', 'ReFirely');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
-  setMetaTag('property', 'og:url', canonicalUrl);
+  setMetaTag('property', 'og:url', ogUrl);
   setMetaTag('property', 'og:image', activeImage);
   setMetaTag('property', 'og:image:url', activeImage);
   setMetaTag('property', 'og:image:secure_url', activeImage);
+  setMetaTag('property', 'og:image:type', activeImageType);
+  setMetaTag('property', 'og:image:width', activeImageWidth);
+  setMetaTag('property', 'og:image:height', activeImageHeight);
   setMetaTag('property', 'og:image:alt', activeImageAlt);
   setMetaTag('property', 'og:logo', iconUrl);
 
   // Twitter Card tags
   setMetaTag('name', 'twitter:card', 'summary_large_image');
-  setMetaTag('name', 'twitter:url', canonicalUrl);
+  setMetaTag('name', 'twitter:url', ogUrl);
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
   setMetaTag('name', 'twitter:image', activeImage);

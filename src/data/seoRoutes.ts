@@ -25,7 +25,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     description:
       'Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.',
     keywords:
-      'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, retire in Thailand from India, Thailand DTV visa for Indians, Founding Thailand Insider expat mentor, Bangkok Phuket Chiang Mai expats, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Thailand LTR retirement visa, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, verified expat mentors, expat meetups worldwide',
+      'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, retire in Thailand from India, Thailand DTV visa for Indians, Founding Thailand Insider expat mentor, Bangkok Phuket Chiang Mai expats, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Thailand LTR retirement visa, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, Global Freedom IQ quiz, geoarbitrage quiz challenge, Freedom Scholar badge, verified expat mentors, expat meetups worldwide',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1408',
@@ -212,16 +212,16 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   'iq-quiz': {
     view: 'iq-quiz',
     path: '/iq-quiz',
-    title: "What's Your Global Freedom IQ? 10-Question Geoarbitrage Quiz | ReFirely",
+    title: 'Global Freedom IQ Quiz: Test FIRE & Visas | ReFirely',
     description:
-      'Test your geoarbitrage, visa, tax & FIRE mastery across 10 rapid-fire questions in 90 seconds. Earn the Freedom Scholar badge and challenge friends.',
+      'Take our free 10-question Global Freedom IQ challenge on geoarbitrage, visas, taxes & FIRE in 90 seconds. Earn the Freedom Scholar badge & challenge friends.',
     keywords:
-      'global freedom iq quiz, geoarbitrage quiz, fire retirement quiz, digital nomad visa quiz, schengen 90 180 rule quiz, expat tax quiz, freedom scholar badge, refirely quiz',
-    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,
+      'global freedom iq quiz, geoarbitrage quiz, fire retirement quiz, digital nomad visa quiz, schengen 90 180 rule quiz, expat tax quiz, freedom scholar badge, refirely quiz, refirely iq challenge',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/global-freedom-iq.jpg`,
     ogImageType: 'image/jpeg',
-    ogImageWidth: '1280',
-    ogImageHeight: '960',
-    ogImageAlt: "What's Your Global Freedom IQ? – ReFirely Interactive 10-Question Quiz",
+    ogImageWidth: '1376',
+    ogImageHeight: '768',
+    ogImageAlt: "What's Your Global Freedom IQ? – ReFirely 10-Question Geoarbitrage, Visa & FIRE Quiz",
     schemaType: 'WebApplication',
     schemaName: 'ReFirely Global Freedom IQ Interactive Challenge',
   },

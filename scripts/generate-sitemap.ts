@@ -113,6 +113,7 @@ const rootSitemapPath = path.resolve(process.cwd(), 'sitemap.xml');
 fs.writeFileSync(publicSitemapPath, xml, 'utf8');
 fs.writeFileSync(rootSitemapPath, xml, 'utf8');
 
+const totalUrls = (xml.match(/<url>/g) || []).length;
 console.log(
-  `Generated sitemap.xml with 10 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, and ${INITIAL_COUNTRIES.length} country dossiers (lastmod: ${today}).`
+  `Generated sitemap.xml with 11 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, and ${INITIAL_COUNTRIES.length} country dossiers (${totalUrls} total URLs, lastmod: ${today}).`
 );
