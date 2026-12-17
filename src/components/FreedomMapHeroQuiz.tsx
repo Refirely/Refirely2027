@@ -43,6 +43,7 @@ import {
 } from 'lucide-react';
 import { useApp, type AppView } from '../context/AppContext';
 import { CountryFlag } from './CountryFlag';
+import homeFreedomHeroImg from '../assets/images/young_couple_freedom_1797520068616.jpg';
 import {
   DEFAULT_FREEDOM_QUIZ_STATE,
   FREEDOM_PRIORITY_OPTIONS,
@@ -410,6 +411,7 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [direction, setDirection] = useState<1 | -1>(1);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const calcTimerRef = useRef<number | null>(null);
   const calcStageTimerRef = useRef<number | null>(null);
@@ -589,6 +591,8 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
           ? 85
           : 100;
 
+  const isGuestSplitHeroActive = isGuestUser && phase === 'quiz' && step === 1;
+
   return (
     <section className="relative overflow-hidden bg-gradient-to-br from-sky-50/95 via-indigo-50/80 to-amber-50/65 text-slate-950 border-b border-indigo-200/80">
       {/* Multi-Colored Sunlit Ambient Glow Orbs */}
@@ -597,49 +601,85 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
       <div className="pointer-events-none absolute top-1/3 -left-24 w-80 h-80 rounded-full bg-amber-300/25 blur-3xl" />
       <div className="pointer-events-none absolute top-16 -right-24 w-72 h-72 rounded-full bg-rose-300/20 blur-3xl" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 md:pt-11 md:pb-14">
+      <div
+        className={`relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-7 pb-10 md:pt-10 md:pb-14 ${
+          isGuestSplitHeroActive ? 'max-w-7xl' : 'max-w-5xl'
+        }`}
+      >
         {/* ============================================================ */}
-        {/* 1. ABOVE-THE-FOLD PUNCHY HERO HEADER                         */}
+        {/* 1. ABOVE-THE-FOLD HERO HEADER                                */}
+        {/*    - Logged-in users: Always centered above widget           */}
+        {/*    - Logged-out (Guest): Centered when expanded (Steps 2-4   */}
+        {/*      & Reveal); merged inside calculator card on Step 1      */}
         {/* ============================================================ */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center max-w-3xl mx-auto space-y-3 mb-6 md:mb-8"
-        >
-          {/* Clean Unboxed Eyebrow Metadata */}
-          <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase text-indigo-700">
-            <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-            <span>{countries.length} COUNTRIES • LIVE VISA &amp; RUNWAY DATA</span>
-          </div>
+        {!isGuestSplitHeroActive && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            className="text-center max-w-3xl mx-auto space-y-3 mb-6 md:mb-8"
+          >
+            {/* Clean Unboxed Eyebrow Metadata */}
+            <div className="inline-flex flex-wrap items-center justify-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-[0.14em] uppercase text-indigo-700">
+              <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{countries.length} COUNTRIES • LIVE VISA &amp; RUNWAY DATA</span>
+            </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-[3.05rem] font-black tracking-tight leading-[1.09] text-slate-950 text-balance">
-            Find out where you can{' '}
-            <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-              retire—or work remotely
-            </span>
-            —today.
-          </h1>
+            <h1 className="text-3xl sm:text-4xl md:text-[3.05rem] font-black tracking-tight leading-[1.09] text-slate-950 text-balance">
+              Find out where you can{' '}
+              <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
+                retire—or work remotely
+              </span>
+              —today.
+            </h1>
 
-          <p className="text-sm sm:text-base md:text-[1.05rem] text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-            Stop guessing your FIRE number. Enter your monthly budget and savings to unlock your exact financial runway, matching visas, and top destinations in 30 seconds.
-          </p>
-        </motion.div>
+            <p className="text-sm sm:text-base md:text-[1.05rem] text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+              Stop guessing your FIRE number. Enter your monthly budget and savings to unlock your exact financial runway, matching visas, and top destinations in 30 seconds.
+            </p>
+          </motion.div>
+        )}
 
         {/* ============================================================ */}
         {/* 2. MULTI-COLORED LUMINOUS 4-STEP FREEDOM MAP WIDGET          */}
+        {/*    - Option A Dynamic Split for Guests on Step 1             */}
         {/* ============================================================ */}
         <motion.div
+          id="freedom-map-calculator"
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-3xl bg-gradient-to-br from-white via-indigo-50/25 to-teal-50/35 backdrop-blur-md border border-indigo-200/90 shadow-xl shadow-indigo-950/10 overflow-hidden"
+          className="relative rounded-3xl bg-gradient-to-br from-white via-indigo-50/25 to-teal-50/35 backdrop-blur-md border border-indigo-200/90 shadow-xl shadow-indigo-950/10 overflow-hidden scroll-mt-24"
         >
           {/* Multi-Colored Signature Top Accent Ribbon */}
           <div className="h-1.5 w-full bg-gradient-to-r from-indigo-600 via-teal-500 via-55% to-amber-500" />
 
-          {/* Progress Bar Header */}
-          <div className="px-5 sm:px-8 pt-5 pb-4 border-b border-indigo-100/90 bg-gradient-to-r from-indigo-50/60 via-white/95 to-amber-50/55">
+          <div className={isGuestSplitHeroActive ? 'grid grid-cols-1 lg:grid-cols-12 items-stretch' : ''}>
+            {/* Left Interactive Calculator Column (7 cols on Guest Step 1, Full Width otherwise) */}
+            <div className={isGuestSplitHeroActive ? 'lg:col-span-7 flex flex-col justify-between min-w-0' : ''}>
+              {/* Merged Editorial Hero Headline inside Widget (Guest Step 1 Only) */}
+              {isGuestSplitHeroActive && (
+                <div className="px-5 sm:px-8 pt-6 pb-5 border-b border-indigo-100/80 bg-gradient-to-br from-white/95 via-indigo-50/35 to-teal-50/45 space-y-2.5">
+                  <div className="inline-flex flex-wrap items-center gap-2 text-[11px] font-extrabold tracking-[0.14em] uppercase text-indigo-700">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                    <span>{countries.length} COUNTRIES • LIVE VISA &amp; RUNWAY DATA</span>
+                  </div>
+
+                  <h1 className="text-2xl sm:text-3xl lg:text-[2.15rem] font-black tracking-tight leading-[1.12] text-slate-950 [text-wrap:balance]">
+                    Find out where you can{' '}
+                    <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
+                      retire—or work remotely
+                    </span>
+                    —today.
+                  </h1>
+
+                  <p className="text-xs sm:text-sm text-slate-600 font-medium leading-relaxed max-w-2xl">
+                    Stop guessing your FIRE number. Enter your monthly budget and savings to unlock your exact financial runway, matching visas, and top destinations in 30 seconds.
+                  </p>
+                </div>
+              )}
+
+              {/* Progress Bar Header */}
+              <div className="px-5 sm:px-8 pt-5 pb-4 border-b border-indigo-100/90 bg-gradient-to-r from-indigo-50/60 via-white/95 to-amber-50/55">
             <div className="flex items-center justify-between gap-3 mb-2.5">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r from-indigo-700 via-teal-700 to-amber-700 bg-clip-text text-transparent">
@@ -721,7 +761,7 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
           {/* ============================================================ */}
           {/* CARD BODY: QUIZ STEPS / CALCULATING / GATED REVEAL           */}
           {/* ============================================================ */}
-          <div className="p-5 sm:p-8">
+          <div className="p-5 sm:p-8 flex-1">
             <AnimatePresence mode="wait" initial={false}>
               {/* -------------------------------------------------------- */}
               {/* STEP 1: YOUR NEST EGG (20%)                              */}
@@ -2325,6 +2365,42 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
                 </motion.div>
               )}
             </AnimatePresence>
+          </div>
+            </div>
+
+            {/* Right Editorial Lifestyle Photography Column (Guest Step 1 Only) */}
+            {isGuestSplitHeroActive && (
+              <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] lg:min-h-full bg-slate-900 border-t lg:border-t-0 lg:border-l border-indigo-200/70">
+                {!heroImgFailed ? (
+                  <img
+                    src={homeFreedomHeroImg}
+                    alt="Smiling young couple enjoying iced coffees and remote freedom with a laptop on a sunlit Mediterranean coastal stone terrace overlooking turquoise waters"
+                    referrerPolicy="no-referrer"
+                    onError={() => setHeroImgFailed(true)}
+                    className="w-full h-full object-cover object-[50%_35%] lg:object-center lg:absolute lg:inset-0"
+                  />
+                ) : (
+                  <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900" />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-amber-500/10 pointer-events-none" />
+
+                {/* Grounded Live Overview Overlay */}
+                <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/65 backdrop-blur-md border border-white/20 text-white space-y-1.5">
+                  <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                    Design financial freedom around your budget, visas &amp; horizon
+                  </p>
+                  <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <span className="font-semibold text-teal-300 tabular-nums">
+                      {countries.length} global havens indexed
+                    </span>
+                    <span aria-hidden="true" className="text-white/40">·</span>
+                    <span className="font-semibold text-amber-300">
+                      Retiree &amp; remote nomad pathways
+                    </span>
+                  </p>
+                </div>
+              </div>
+            )}
           </div>
         </motion.div>
 
