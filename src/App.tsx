@@ -1,27 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
 import { Navbar } from './components/Navbar';
 import { LandingPage } from './components/LandingPage';
-import { DirectoryExplorer } from './components/DirectoryExplorer';
-import { CountryDossier } from './components/CountryDossier';
-import { CompareStudio } from './components/CompareStudio';
-import { FireCalculatorPage } from './components/FireCalculatorPage';
-import { ScoutHopPlanner } from './components/ScoutHopPlanner';
-import { VisaCheckPage } from './components/VisaCheckPage';
-import { DigitalPassportStudio } from './components/DigitalPassportStudio';
-import { CommunityHub } from './components/CommunityHub';
-import { MeetupsView } from './components/MeetupsView';
-import { DirectMessenger } from './components/DirectMessenger';
-import { DirectMessagesAuthGate } from './components/DirectMessagesAuthGate';
-import { UserDashboard } from './components/UserDashboard';
-import { AdminDashboard } from './components/AdminDashboard';
 import { AuthModal } from './components/AuthModal';
 import { EditProfileModal } from './components/EditProfileModal';
 import { FirebaseConnectionModal } from './components/FirebaseConnectionModal';
 import { PublicProfileModal } from './components/PublicProfileModal';
-import { PublicProfilePage } from './components/PublicProfilePage';
-import { BecomeMentorPage } from './components/BecomeMentorPage';
 import { ThailandInsiderBanner, getThailandBannerThemeForView } from './components/ThailandInsiderBanner';
 import { MessageNotificationToast } from './components/MessageNotificationToast';
 import { FeedbackWidget } from './components/FeedbackWidget';
@@ -30,12 +15,89 @@ import { BrandLogo } from './components/BrandLogo';
 import { BrandKitModal } from './components/BrandKitModal';
 import { BadgeCodexModal } from './components/BadgeCodexModal';
 import { ShareableFireCardModal } from './components/ShareableFireCardModal';
-import { AndroidAppShell } from './components/android/AndroidAppShell';
-import { downloadBrandPng } from './utils/exportBrandLogo';
 import { updatePageSeo, getCountryUrl, getViewUrl } from './utils/seo';
 import { initGoogleAnalytics, trackPageView } from './utils/analytics';
 import { initGlobalRangeSliderFill, syncAllRangeInputs } from './utils/rangeSliderFill';
-import { Compass, Shield, Download, Sparkles, Award } from 'lucide-react';
+import { Download, Award } from 'lucide-react';
+
+function lazyWithRetry<T extends React.ComponentType<any>>(
+  importer: () => Promise<{ default: T }>
+): React.LazyExoticComponent<T> {
+  return lazy(async () => {
+    try {
+      return await importer();
+    } catch (err) {
+      try {
+        const now = Date.now();
+        const last = Number(sessionStorage.getItem('refirely_chunk_reload_at') || '0');
+        if (now - last > 12000) {
+          sessionStorage.setItem('refirely_chunk_reload_at', String(now));
+          const u = new URL(window.location.href);
+          u.searchParams.set('_r', String(now));
+          window.location.replace(u.toString());
+          return new Promise<never>(() => {});
+        }
+      } catch {}
+      throw err;
+    }
+  });
+}
+
+const DirectoryExplorer = lazyWithRetry(() =>
+  import('./components/DirectoryExplorer').then(m => ({ default: m.DirectoryExplorer }))
+);
+const CountryDossier = lazyWithRetry(() =>
+  import('./components/CountryDossier').then(m => ({ default: m.CountryDossier }))
+);
+const CompareStudio = lazyWithRetry(() =>
+  import('./components/CompareStudio').then(m => ({ default: m.CompareStudio }))
+);
+const FireCalculatorPage = lazyWithRetry(() =>
+  import('./components/FireCalculatorPage').then(m => ({ default: m.FireCalculatorPage }))
+);
+const ScoutHopPlanner = lazyWithRetry(() =>
+  import('./components/ScoutHopPlanner').then(m => ({ default: m.ScoutHopPlanner }))
+);
+const VisaCheckPage = lazyWithRetry(() =>
+  import('./components/VisaCheckPage').then(m => ({ default: m.VisaCheckPage }))
+);
+const DigitalPassportStudio = lazyWithRetry(() =>
+  import('./components/DigitalPassportStudio').then(m => ({ default: m.DigitalPassportStudio }))
+);
+const CommunityHub = lazyWithRetry(() =>
+  import('./components/CommunityHub').then(m => ({ default: m.CommunityHub }))
+);
+const MeetupsView = lazyWithRetry(() =>
+  import('./components/MeetupsView').then(m => ({ default: m.MeetupsView }))
+);
+const DirectMessenger = lazyWithRetry(() =>
+  import('./components/DirectMessenger').then(m => ({ default: m.DirectMessenger }))
+);
+const DirectMessagesAuthGate = lazyWithRetry(() =>
+  import('./components/DirectMessagesAuthGate').then(m => ({ default: m.DirectMessagesAuthGate }))
+);
+const UserDashboard = lazyWithRetry(() =>
+  import('./components/UserDashboard').then(m => ({ default: m.UserDashboard }))
+);
+const AdminDashboard = lazyWithRetry(() =>
+  import('./components/AdminDashboard').then(m => ({ default: m.AdminDashboard }))
+);
+const PublicProfilePage = lazyWithRetry(() =>
+  import('./components/PublicProfilePage').then(m => ({ default: m.PublicProfilePage }))
+);
+const BecomeMentorPage = lazyWithRetry(() =>
+  import('./components/BecomeMentorPage').then(m => ({ default: m.BecomeMentorPage }))
+);
+const AndroidAppShell = lazyWithRetry(() =>
+  import('./components/android/AndroidAppShell').then(m => ({ default: m.AndroidAppShell }))
+);
+
+const ViewLoadingFallback: React.FC = () => (
+  <div className="min-h-[50vh] flex flex-col items-center justify-center p-8 text-center">
+    <div className="w-8 h-8 rounded-full border-2 border-indigo-200 border-t-indigo-600 animate-spin mb-3" />
+    <p className="text-xs font-semibold text-slate-600">Loading workspace...</p>
+  </div>
+);
 
 const MainContent: React.FC = () => {
   const {
@@ -123,7 +185,9 @@ const MainContent: React.FC = () => {
     return (
       <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900 font-sans selection:bg-indigo-100 selection:text-indigo-950 overflow-x-hidden">
         {mapsQuotaBanner}
-        <AndroidAppShell />
+        <Suspense fallback={<ViewLoadingFallback />}>
+          <AndroidAppShell />
+        </Suspense>
 
         {/* Global Shared Modals & Notifications */}
         <MessageNotificationToast />
@@ -154,62 +218,67 @@ const MainContent: React.FC = () => {
 
       {/* Main Viewport Router with Smooth Page Transitions */}
       <div className="flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={
-              currentView === 'country-detail'
-                ? `country-${selectedCountry?.id}`
-                : currentView === 'public-profile'
-                ? `profile-${selectedPublicProfileId || pendingPublicProfileSlug || 'view'}`
-                : currentView
-            }
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-          >
-            {currentView === 'landing' && <LandingPage />}
-            {currentView === 'explore' && <DirectoryExplorer />}
-            {currentView === 'country-detail' && <CountryDossier country={selectedCountry!} />}
-            {currentView === 'compare' && <CompareStudio />}
-            {currentView === 'fire-calculator' && <FireCalculatorPage />}
-            {currentView === 'scout' && <ScoutHopPlanner />}
-            {currentView === 'visa-check' && <VisaCheckPage />}
-            {currentView === 'digital-passport' && <DigitalPassportStudio />}
-            {currentView === 'community' && <CommunityHub />}
-            {currentView === 'public-profile' && <PublicProfilePage />}
-            {currentView === 'meetups' && <MeetupsView />}
-            {currentView === 'messages' && (
-              isAuthenticated && currentUserId !== 'guest' ? (
-                <DirectMessenger />
-              ) : (
-                <DirectMessagesAuthGate />
-              )
-            )}
-            {currentView === 'dashboard' && <UserDashboard />}
-            {currentView === 'become-a-mentor' && (
-              thailandMentorsEnabled ? (
-                <BecomeMentorPage />
-              ) : isOwnerAdmin ? (
-                <div className="space-y-4">
-                  <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center text-xs font-bold text-amber-950">
-                    Admin Preview Mode — Founding Thailand Insiders is currently <span className="underline">ON HOLD</span> and hidden from live website visitors. Enable it anytime from Admin Dashboard → Thailand Mentor Apps.
-                  </div>
-                  <BecomeMentorPage />
-                </div>
-              ) : (
-                <LandingPage />
-              )
-            )}
-            {currentView === 'admin' && (
-              isOwnerAdmin ? (
-                <AdminDashboard onOpenBrandKit={() => setBrandKitOpen(true)} />
-              ) : (
-                <LandingPage />
-              )
-            )}
-          </motion.div>
-        </AnimatePresence>
+        <AppErrorBoundary key={`view-boundary-${currentView}-${selectedCountry?.id || ''}`}>
+          <Suspense fallback={<ViewLoadingFallback />}>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={
+                  currentView === 'country-detail'
+                    ? `country-${selectedCountry?.id}`
+                    : currentView === 'public-profile'
+                    ? `profile-${selectedPublicProfileId || pendingPublicProfileSlug || 'view'}`
+                    : currentView
+                }
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                {currentView === 'landing' && <LandingPage />}
+                {currentView === 'explore' && <DirectoryExplorer />}
+                {currentView === 'country-detail' &&
+                  (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}
+                {currentView === 'compare' && <CompareStudio />}
+                {currentView === 'fire-calculator' && <FireCalculatorPage />}
+                {currentView === 'scout' && <ScoutHopPlanner />}
+                {currentView === 'visa-check' && <VisaCheckPage />}
+                {currentView === 'digital-passport' && <DigitalPassportStudio />}
+                {currentView === 'community' && <CommunityHub />}
+                {currentView === 'public-profile' && <PublicProfilePage />}
+                {currentView === 'meetups' && <MeetupsView />}
+                {currentView === 'messages' && (
+                  isAuthenticated && currentUserId !== 'guest' ? (
+                    <DirectMessenger />
+                  ) : (
+                    <DirectMessagesAuthGate />
+                  )
+                )}
+                {currentView === 'dashboard' && <UserDashboard />}
+                {currentView === 'become-a-mentor' && (
+                  thailandMentorsEnabled ? (
+                    <BecomeMentorPage />
+                  ) : isOwnerAdmin ? (
+                    <div className="space-y-4">
+                      <div className="bg-amber-50 border-b border-amber-200 px-4 py-2.5 text-center text-xs font-bold text-amber-950">
+                        Admin Preview Mode — Founding Thailand Insiders is currently <span className="underline">ON HOLD</span> and hidden from live website visitors. Enable it anytime from Admin Dashboard → Thailand Mentor Apps.
+                      </div>
+                      <BecomeMentorPage />
+                    </div>
+                  ) : (
+                    <LandingPage />
+                  )
+                )}
+                {currentView === 'admin' && (
+                  isOwnerAdmin ? (
+                    <AdminDashboard onOpenBrandKit={() => setBrandKitOpen(true)} />
+                  ) : (
+                    <LandingPage />
+                  )
+                )}
+              </motion.div>
+            </AnimatePresence>
+          </Suspense>
+        </AppErrorBoundary>
 
         {/* Site-wide Founding Thailand Insider Banner (themed to each individual page) */}
         {thailandMentorsEnabled &&
@@ -445,27 +514,52 @@ class AppErrorBoundary extends React.Component<
 
   render() {
     if (this.state.hasError) {
+      const resetLocalCacheAndReload = () => {
+        try {
+          Object.keys(localStorage).forEach((k) => {
+            if (k.startsWith('refirely_') || k.startsWith('havenroute_')) {
+              localStorage.removeItem(k);
+            }
+          });
+        } catch {}
+        try {
+          sessionStorage.clear();
+        } catch {}
+        window.location.replace('/');
+      };
       return (
         <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
           <div className="max-w-md w-full bg-white rounded-3xl border border-indigo-200 p-8 shadow-lg text-center space-y-4">
             <h2 className="text-lg font-extrabold text-slate-900">Something went wrong loading this view</h2>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Your session and saved data are safe. Click below to restore your dashboard immediately.
+              Your cloud account and saved data are safe. Click below to restore this page or refresh your local cache.
             </p>
-            <div className="flex items-center justify-center gap-3 pt-2">
+            {this.state.errorMessage && (
+              <p className="text-[11px] text-slate-500 bg-slate-100 rounded-xl px-3 py-2 break-words">
+                {this.state.errorMessage}
+              </p>
+            )}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={() => this.setState({ hasError: false, errorMessage: '' })}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer whitespace-nowrap"
               >
                 Retry View
               </button>
               <button
                 type="button"
                 onClick={() => window.location.reload()}
-                className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"
+                className="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer whitespace-nowrap"
               >
                 Reload Page
+              </button>
+              <button
+                type="button"
+                onClick={resetLocalCacheAndReload}
+                className="px-4 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold cursor-pointer whitespace-nowrap"
+              >
+                Reset Local Cache
               </button>
             </div>
           </div>

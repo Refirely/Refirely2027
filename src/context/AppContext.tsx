@@ -332,31 +332,98 @@ const AppContext = createContext<AppContextType | undefined>(undefined);
 
 const LOCAL_STORAGE_KEY = 'refirely_app_state_v1';
 
+function safeStorageGet(key: string): string | null {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(key: string, value: string): void {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return;
+    window.localStorage.setItem(key, value);
+  } catch {
+    try {
+      if (typeof window !== 'undefined' && window.localStorage) {
+        window.localStorage.removeItem(`${LOCAL_STORAGE_KEY}_countries`);
+        window.localStorage.removeItem('havenroute_app_state_v1_countries');
+        window.localStorage.setItem(key, value);
+      }
+    } catch {}
+  }
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Load initial state with local storage fallback, ensuring newly added INITIAL_COUNTRIES are always included
   const [countries, setCountries] = useState<Country[]>(() => {
     try {
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_countries`) || localStorage.getItem('havenroute_app_state_v1_countries');
+      const saved =
+        safeStorageGet(`${LOCAL_STORAGE_KEY}_countries`) ||
+        safeStorageGet('havenroute_app_state_v1_countries');
       if (saved) {
         const parsed: Country[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const savedMap = new Map(parsed.map(c => [c.id, c]));
+          const savedMap = new Map(parsed.filter(c => c && c.id).map(c => [c.id, c]));
           const merged = INITIAL_COUNTRIES.map(initCountry => {
             const savedC = savedMap.get(initCountry.id);
             if (!savedC) return initCountry;
             return {
               ...initCountry,
               ...savedC,
+              costOfLiving: {
+                ...initCountry.costOfLiving,
+                ...(savedC.costOfLiving || {}),
+              },
+              visa: {
+                ...initCountry.visa,
+                ...(savedC.visa || {}),
+              },
+              lifestyle: {
+                ...initCountry.lifestyle,
+                ...(savedC.lifestyle || {}),
+              },
+              climate: {
+                ...initCountry.climate,
+                ...(savedC.climate || {}),
+              },
+              adultEntertainment: {
+                ...initCountry.adultEntertainment,
+                ...(savedC.adultEntertainment || {}),
+              },
               demographics: {
                 ...initCountry.demographics,
-                ...savedC.demographics,
+                ...(savedC.demographics || {}),
                 femalesPer100Males:
                   savedC.demographics?.femalesPer100Males ?? initCountry.demographics.femalesPer100Males,
               },
+              topCities:
+                Array.isArray(savedC.topCities) && savedC.topCities.length > 0
+                  ? savedC.topCities
+                  : initCountry.topCities,
+              pros:
+                Array.isArray(savedC.pros) && savedC.pros.length > 0
+                  ? savedC.pros
+                  : initCountry.pros,
+              cons:
+                Array.isArray(savedC.cons) && savedC.cons.length > 0
+                  ? savedC.cons
+                  : initCountry.cons,
             };
           });
           const customAdded = parsed
-            .filter(c => !INITIAL_COUNTRIES.some(initC => initC.id === c.id))
+            .filter(
+              c =>
+                c &&
+                c.id &&
+                c.name &&
+                c.costOfLiving &&
+                c.visa &&
+                c.lifestyle &&
+                !INITIAL_COUNTRIES.some(initC => initC.id === c.id)
+            )
             .map(c => ({
               ...c,
               demographics: {
@@ -954,22 +1021,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Registered accounts in local storage (guarantees deleted personas stay deleted and never resurrect)
   const [registeredAccounts, setRegisteredAccounts] = useState<UserAccount[]>(() => {
     const deletedUserIds = getDeletedUserAccountIds();
-    const isAccountsSeeded = localStorage.getItem(`${LOCAL_STORAGE_KEY}_accounts_seeded`) === 'true';
+    const isAccountsSeeded = safeStorageGet(`${LOCAL_STORAGE_KEY}_accounts_seeded`) === 'true';
 
     try {
       const savedGooglePhoto =
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_ganesh.indireddy@gmail.com`) ||
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_usr-ganesh`) ||
+        safeStorageGet(`${LOCAL_STORAGE_KEY}_google_photo_ganesh.indireddy@gmail.com`) ||
+        safeStorageGet(`${LOCAL_STORAGE_KEY}_google_photo_usr-ganesh`) ||
         '';
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_registered_accounts`);
+      const saved = safeStorageGet(`${LOCAL_STORAGE_KEY}_registered_accounts`);
       if (saved) {
         const parsed: UserAccount[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           // Strictly exclude any accounts marked deleted
-          const nonDeleted = parsed.filter(acc => acc && acc.id && !deletedUserIds.has(acc.id));
+          const nonDeleted = parsed.filter(
+            acc => acc && typeof acc.id === 'string' && acc.id && !deletedUserIds.has(acc.id)
+          );
           const repaired = nonDeleted.map(acc => {
             const matchingDefault = DEFAULT_ACCOUNTS.find(d => d.id === acc.id);
-            const healedBase = mergeUserProfiles(acc.profile, null, false);
+            const healedBase = mergeUserProfiles(acc.profile || null, null, false);
             const healedProfile: UserProfile = matchingDefault
               ? {
                   ...healedBase,
@@ -1003,7 +1072,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           // One-time seed of new Verified Service Agency demo accounts for existing browsers (unless deleted)
           const agencySeedKey = `${LOCAL_STORAGE_KEY}_agency_demo_seeded_v1`;
-          if (localStorage.getItem(agencySeedKey) !== 'true') {
+          if (safeStorageGet(agencySeedKey) !== 'true') {
             const existingIds = new Set(finalAccounts.map(a => a.id));
             const newAgencies = DEFAULT_ACCOUNTS.filter(
               d => (d.id === 'usr-iberia-haven' || d.id === 'usr-siam-relocate') && !existingIds.has(d.id) && !deletedUserIds.has(d.id)
@@ -1011,10 +1080,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             if (newAgencies.length > 0) {
               finalAccounts = [...finalAccounts, ...newAgencies];
             }
-            localStorage.setItem(agencySeedKey, 'true');
+            safeStorageSet(agencySeedKey, 'true');
           }
-
-          // Thailand Local Mentor test accounts have been permanently retired and are excluded via REMOVED_THAILAND_MENTOR_TEST_IDS.
 
           // If accounts have already been seeded or modified, NEVER re-insert missing default test personas!
           if (isAccountsSeeded) {
@@ -1024,14 +1091,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // First run only: add any non-deleted defaults
           const existingIds = new Set(finalAccounts.map(a => a.id));
           const missingDefaults = DEFAULT_ACCOUNTS.filter(d => !existingIds.has(d.id) && !deletedUserIds.has(d.id));
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_accounts_seeded`, 'true');
+          safeStorageSet(`${LOCAL_STORAGE_KEY}_accounts_seeded`, 'true');
           return [...finalAccounts, ...missingDefaults];
         }
       }
     } catch {}
 
     // First time initial seed: filter out any tombstoned IDs and mark seeded
-    localStorage.setItem(`${LOCAL_STORAGE_KEY}_accounts_seeded`, 'true');
+    safeStorageSet(`${LOCAL_STORAGE_KEY}_accounts_seeded`, 'true');
     return DEFAULT_ACCOUNTS.filter(d => !deletedUserIds.has(d.id));
   });
 
@@ -1201,7 +1268,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       });
       const arr = Array.from(current).filter(id => STATIC_DEMO_ACCOUNT_IDS.has(id));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_deleted_user_ids`, JSON.stringify(arr));
+      safeStorageSet(`${LOCAL_STORAGE_KEY}_deleted_user_ids`, JSON.stringify(arr));
       if (changed) {
         setRegisteredAccounts(prev => prev.filter(acc => !current.has(acc.id)));
       }
@@ -2276,10 +2343,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Feedback & Bug Reports state with local storage fallback (strictly respects empty array [] and deleted IDs!)
   const [feedbackReports, setFeedbackReports] = useState<FeedbackReport[]>(() => {
     const deletedIds = getDeletedFeedbackIds();
-    const isFeedbackSeeded = localStorage.getItem(`${LOCAL_STORAGE_KEY}_feedback_seeded`) === 'true';
+    const isFeedbackSeeded = safeStorageGet(`${LOCAL_STORAGE_KEY}_feedback_seeded`) === 'true';
 
     try {
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_feedback_reports`);
+      const saved = safeStorageGet(`${LOCAL_STORAGE_KEY}_feedback_reports`);
       if (saved !== null) {
         const parsed = JSON.parse(saved);
         if (Array.isArray(parsed)) {
@@ -2290,11 +2357,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (isFeedbackSeeded) {
         return [];
       }
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_feedback_seeded`, 'true');
+      safeStorageSet(`${LOCAL_STORAGE_KEY}_feedback_seeded`, 'true');
       return INITIAL_FEEDBACK_REPORTS.filter(r => !deletedIds.has(r.id));
     } catch {
       if (isFeedbackSeeded) return [];
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_feedback_seeded`, 'true');
+      safeStorageSet(`${LOCAL_STORAGE_KEY}_feedback_seeded`, 'true');
       return INITIAL_FEEDBACK_REPORTS.filter(r => !deletedIds.has(r.id));
     }
   });
@@ -2391,7 +2458,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         snapshot => {
           if (snapshot.empty) return;
           const isExplicitlyCleared =
-            localStorage.getItem(`${LOCAL_STORAGE_KEY}_dossier_downloads_cleared_v2`) === 'true';
+            safeStorageGet(`${LOCAL_STORAGE_KEY}_dossier_downloads_cleared_v2`) === 'true';
 
           const remoteRecords: DossierDownloadRecord[] = [];
           snapshot.forEach(docSnap => {

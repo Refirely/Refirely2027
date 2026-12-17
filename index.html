@@ -565,7 +565,175 @@
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N9HJNPS6" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <div id="root"></div>
+    <div id="root">
+      <div
+        id="refirely-boot-shell"
+        style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(180deg,#f8fafc 0%,#eef2ff 50%,#f8fafc 100%);font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#0f172a;text-align:center;"
+      >
+        <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#0d9488 0%,#4f46e5 55%,#f59e0b 100%);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:20px;box-shadow:0 8px 20px -4px rgba(79,70,229,0.35);margin-bottom:16px;">
+          R
+        </div>
+        <div style="font-size:18px;font-weight:800;letter-spacing:-0.02em;color:#0f172a;">
+          Re<span style="color:#4f46e5;">FIRE</span>ly
+        </div>
+        <div style="font-size:12px;color:#475569;margin-top:6px;font-weight:500;">
+          Loading 209 global destinations &amp; visa intelligence...
+        </div>
+        <div style="margin-top:18px;width:140px;height:3px;border-radius:999px;background:#e2e8f0;overflow:hidden;">
+          <div style="width:55%;height:100%;border-radius:999px;background:linear-gradient(90deg,#14b8a6,#4f46e5,#f59e0b);animation:refirelyBootBar 1.2s ease-in-out infinite;"></div>
+        </div>
+        <style>
+          @keyframes refirelyBootBar {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(220%); }
+          }
+        </style>
+      </div>
+    </div>
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+        window.__REFIRELY_MOUNTED__ = false;
+
+        function clearStaleCachesAndReload() {
+          try {
+            var now = Date.now();
+            var last = Number(sessionStorage.getItem('refirely_boot_reload_at') || '0');
+            if (now - last < 12000) return false;
+            sessionStorage.setItem('refirely_boot_reload_at', String(now));
+          } catch (_) {
+            return false;
+          }
+          var doReload = function () {
+            try {
+              var u = new URL(window.location.href);
+              u.searchParams.set('_r', String(Date.now()));
+              window.location.replace(u.toString());
+            } catch (_) {
+              window.location.reload();
+            }
+          };
+          if (window.caches && typeof window.caches.keys === 'function') {
+            window.caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (k) { return window.caches.delete(k); }));
+            }).finally(doReload);
+          } else {
+            doReload();
+          }
+          return true;
+        }
+
+        function isChunkOrModuleError(msg) {
+          var s = String(msg || '');
+          return (
+            s.indexOf('Failed to fetch dynamically imported module') !== -1 ||
+            s.indexOf('Importing a module script failed') !== -1 ||
+            s.indexOf('ChunkLoadError') !== -1 ||
+            s.indexOf('Outdated Optimize Dep') !== -1 ||
+            s.indexOf('error loading dynamically imported module') !== -1
+          );
+        }
+
+        function renderBootRecovery(reasonText) {
+          if (window.__REFIRELY_MOUNTED__) return;
+          var root = document.getElementById('root');
+          if (!root) return;
+          var safeReason = String(reasonText || 'The application script could not finish loading.')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .slice(0, 260);
+          root.innerHTML =
+            '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8fafc;font-family:system-ui,-apple-system,sans-serif;color:#0f172a;">' +
+              '<div style="max-width:440px;width:100%;background:#fff;border:1px solid #c7d2fe;border-radius:20px;padding:28px;box-shadow:0 12px 32px -8px rgba(15,23,42,0.12);text-align:center;">' +
+                '<div style="font-size:16px;font-weight:800;color:#0f172a;margin-bottom:8px;">Unable to finish loading ReFIREly</div>' +
+                '<div style="font-size:12px;color:#475569;line-height:1.5;margin-bottom:14px;">This usually happens after an update or when cached browser data is out of sync.</div>' +
+                '<div style="font-size:11px;color:#64748b;background:#f1f5f9;border-radius:10px;padding:10px;margin-bottom:18px;word-break:break-word;">' + safeReason + '</div>' +
+                '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">' +
+                  '<button id="refirely-btn-reload" style="padding:10px 16px;border-radius:10px;border:none;background:#4f46e5;color:#fff;font-size:12px;font-weight:700;cursor:pointer;">Reload Fresh Page</button>' +
+                  '<button id="refirely-btn-reset" style="padding:10px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:12px;font-weight:700;cursor:pointer;">Reset Local Cache &amp; Reload</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          var rBtn = document.getElementById('refirely-btn-reload');
+          if (rBtn) {
+            rBtn.onclick = function () {
+              try { sessionStorage.removeItem('refirely_boot_reload_at'); } catch (_) {}
+              try {
+                var u = new URL(window.location.href);
+                u.searchParams.set('_r', String(Date.now()));
+                window.location.replace(u.toString());
+              } catch (_) {
+                window.location.reload();
+              }
+            };
+          }
+          var resetBtn = document.getElementById('refirely-btn-reset');
+          if (resetBtn) {
+            resetBtn.onclick = function () {
+              try {
+                Object.keys(localStorage).forEach(function (k) {
+                  if (k.indexOf('refirely_') === 0 || k.indexOf('havenroute_') === 0) {
+                    localStorage.removeItem(k);
+                  }
+                });
+              } catch (_) {}
+              try { sessionStorage.clear(); } catch (_) {}
+              window.location.replace(window.location.pathname || '/');
+            };
+          }
+        }
+
+        window.__REFIRELY_SHOW_BOOT_ERROR__ = renderBootRecovery;
+
+        window.addEventListener('vite:preloadError', function (ev) {
+          if (ev && typeof ev.preventDefault === 'function') ev.preventDefault();
+          if (!clearStaleCachesAndReload()) {
+            renderBootRecovery('A newer build was deployed while this tab was open.');
+          }
+        });
+
+        window.addEventListener('error', function (ev) {
+          var target = ev && ev.target;
+          if (target && target.tagName === 'SCRIPT' && target.src && String(target.src).indexOf(window.location.origin) === 0) {
+            if (!clearStaleCachesAndReload()) {
+              renderBootRecovery('App script failed to load (' + target.src.split('/').pop() + ').');
+            }
+            return;
+          }
+          var msg = (ev && ev.message) || '';
+          if (isChunkOrModuleError(msg)) {
+            if (!clearStaleCachesAndReload()) {
+              renderBootRecovery(msg);
+            }
+            return;
+          }
+          if (!window.__REFIRELY_MOUNTED__ && ev && ev.error) {
+            renderBootRecovery(ev.error.message || msg);
+          }
+        }, true);
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          var msg = (ev && ev.reason && (ev.reason.message || String(ev.reason))) || '';
+          if (isChunkOrModuleError(msg)) {
+            if (!clearStaleCachesAndReload()) {
+              renderBootRecovery(msg);
+            }
+            return;
+          }
+          if (!window.__REFIRELY_MOUNTED__ && msg && msg.indexOf('firebase') === -1 && msg.indexOf('gtag') === -1) {
+            renderBootRecovery(msg);
+          }
+        });
+
+        window.__REFIRELY_BOOT_TIMER__ = window.setTimeout(function () {
+          if (!window.__REFIRELY_MOUNTED__) {
+            if (!clearStaleCachesAndReload()) {
+              renderBootRecovery('Initial page load timed out waiting for app modules.');
+            }
+          }
+        }, 12000);
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

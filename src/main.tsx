@@ -15,4 +15,18 @@ console.error = (...args: unknown[]) => {
   }
 };
 
-createRoot(document.getElementById('root')!).render(<App />);
+const rootEl = document.getElementById('root');
+if (rootEl) {
+  try {
+    createRoot(rootEl).render(<App />);
+    (window as any).__REFIRELY_MOUNTED__ = true;
+    if ((window as any).__REFIRELY_BOOT_TIMER__) {
+      clearTimeout((window as any).__REFIRELY_BOOT_TIMER__);
+    }
+    try {
+      sessionStorage.removeItem('refirely_boot_reload_at');
+    } catch {}
+  } catch (err: any) {
+    (window as any).__REFIRELY_SHOW_BOOT_ERROR__?.(err?.message || String(err));
+  }
+}
