@@ -97,6 +97,7 @@ import {
   Sun,
   Star,
 } from 'lucide-react';
+import scoutHopHeroImg from '../assets/images/scout_hop_hero_1797505244328.jpg';
 
 const DRAFT_STORAGE_KEY = 'refirely_scout_draft';
 const DISCOVERY_STORAGE_KEY = 'refirely_scout_discovery_v2';
@@ -578,6 +579,7 @@ export const ScoutHopPlanner: React.FC = () => {
   const [focusedMapCountryId, setFocusedMapCountryId] = useState<string | null>(null);
   const [showDiscoveryMapPreview, setShowDiscoveryMapPreview] = useState<boolean>(true);
   const [showGranularExploreFilters, setShowGranularExploreFilters] = useState<boolean>(true);
+  const [heroImgFailed, setHeroImgFailed] = useState<boolean>(false);
 
   // Single-Country City Routing Mode ('auto-best' | 'single-city' | 'multi-city')
   const [cityRoutingMode, setCityRoutingMode] = useState<CityRoutingMode>('multi-city');
@@ -2464,71 +2466,159 @@ export const ScoutHopPlanner: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 overflow-x-hidden">
       {/* =================================================================== */}
-      {/* 1. PAGE HEADER & PRIMARY ACTIONS BAR                                */}
+      {/* 1. EDITORIAL SPLIT HERO & PRIMARY ACTIONS BAR                       */}
       {/* =================================================================== */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-50 via-sky-50/70 to-indigo-50/70 border border-slate-200/90 p-6 sm:p-8 shadow-sm">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sky-400 via-indigo-500 to-violet-500" />
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-sky-200/25 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-violet-200/25 blur-3xl" />
+      <section className="relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-slate-50 via-sky-50/75 to-indigo-50/75 border border-indigo-200/80 shadow-lg shadow-indigo-900/5">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-indigo-300/20 blur-3xl"
+        />
 
-        <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-          <div className="space-y-2 max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-indigo-200/80 text-indigo-900 text-xs font-bold uppercase tracking-wider shadow-2xs">
-              <Plane className="w-3.5 h-3.5 text-indigo-600" />
-              <span>Single-Country Dossier &amp; Expat City Hopping Studio</span>
-              <span className="px-1.5 py-0.2 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold">
-                ✨ Revamped
-              </span>
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Left Editorial Column (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5">
+            <div className="space-y-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-indigo-200/80 text-indigo-900 text-[11px] font-extrabold uppercase tracking-wider shadow-2xs">
+                <Plane className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Single-Country Dossier &amp; Expat City Hopping Studio</span>
+                <span className="px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold">
+                  ✨ Revamped
+                </span>
+              </div>
+
+              <h1
+                className="font-heading font-extrabold text-slate-950 tracking-tight leading-[1.08]"
+                style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.75rem)' }}
+              >
+                Scout &amp; Hop:{' '}
+                <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 bg-clip-text text-transparent">
+                  Single-Country City &amp; Sabbatical Planner
+                </span>
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
+                Choose <strong>1 target country</strong> using all Explore Havens filters, explore its top expat cities (or let Refirely auto-design a 1-city or multi-city route inside that country), customize your budget &amp; experience style, and generate a date-sorted local playbook.
+              </p>
             </div>
 
-            <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight">
-              Scout &amp; Hop:{' '}
-              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 bg-clip-text text-transparent">
-                Single-Country City &amp; Sabbatical Planner
-              </span>
-            </h1>
+            {/* 3 Capability Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-sky-50 via-cyan-50/75 to-white border border-sky-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-sky-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-sky-200/70">
+                    01
+                  </span>
+                  <Compass className="w-4 h-4 text-sky-600" />
+                </div>
+                <div className="text-xs font-extrabold text-sky-950 pt-0.5">Smart Screening</div>
+                <p className="text-[11px] text-sky-900/75 leading-snug">
+                  Filter by climate, visa income &amp; cost before mapping stops.
+                </p>
+              </div>
 
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Choose <strong>1 target country</strong> using all Explore Havens filters, explore its top expat cities (or let Refirely auto-design a 1-city or multi-city route inside that country), customize your budget &amp; experience style, and generate a date-sorted local playbook.
-            </p>
-          </div>
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-indigo-50 via-violet-50/75 to-white border border-indigo-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-indigo-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-indigo-200/70">
+                    02
+                  </span>
+                  <MapPin className="w-4 h-4 text-indigo-600" />
+                </div>
+                <div className="text-xs font-extrabold text-indigo-950 pt-0.5">City Loops</div>
+                <p className="text-[11px] text-indigo-900/75 leading-snug">
+                  Auto-route 1-city deep stays or multi-city country hops.
+                </p>
+              </div>
 
-          {/* Preset + Reset + Save CTA Controls */}
-          <div className="flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleLoadSamplePreset}
-              className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-50/80 text-slate-800 border border-slate-200/90 text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
-            >
-              <Sparkles className="w-4 h-4 text-indigo-500 shrink-0" />
-              <span>Load Sample 45-Day Portugal Multi-City Scout</span>
-            </button>
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/75 to-white border border-amber-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-amber-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                    03
+                  </span>
+                  <CalendarDays className="w-4 h-4 text-amber-600" />
+                </div>
+                <div className="text-xs font-extrabold text-amber-950 pt-0.5">Local Playbook</div>
+                <p className="text-[11px] text-amber-950/75 leading-snug">
+                  Neighborhoods, Schengen tracking &amp; daily field checklists.
+                </p>
+              </div>
+            </div>
 
-            {hasStopsSelected && (
+            {/* Preset + Reset + Save CTA Controls */}
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
-                onClick={handleClearRouteAndStartFresh}
-                className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                onClick={handleLoadSamplePreset}
+                className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-sky-50/80 text-slate-800 border border-slate-200/90 text-xs font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-2xs cursor-pointer"
               >
-                <X className="w-3.5 h-3.5" />
-                <span>Reset Cities</span>
+                <Sparkles className="w-4 h-4 text-indigo-500 shrink-0" />
+                <span>Load Sample 45-Day Portugal Multi-City Scout</span>
               </button>
-            )}
 
-            <button
-              type="button"
-              onClick={handleSaveTripClick}
-              disabled={isSavingTrip}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-sm cursor-pointer shrink-0"
-            >
-              <Save className="w-4 h-4 shrink-0" />
-              <span>{isSavingTrip ? 'Saving Roadmap...' : '💾 Save Trip to My Dashboard'}</span>
-            </button>
+              {hasStopsSelected && (
+                <button
+                  type="button"
+                  onClick={handleClearRouteAndStartFresh}
+                  className="px-3.5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold transition-all duration-300 flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Reset Cities</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleSaveTripClick}
+                disabled={isSavingTrip}
+                className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-sky-600 hover:from-indigo-700 hover:to-sky-700 text-white text-xs sm:text-sm font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-md shadow-indigo-600/20 cursor-pointer shrink-0"
+              >
+                <Save className="w-4 h-4 shrink-0" />
+                <span>{isSavingTrip ? 'Saving Roadmap...' : '💾 Save Trip to My Dashboard'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Right Editorial Photography Column (5 cols) */}
+          <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-full bg-slate-900">
+            {!heroImgFailed ? (
+              <img
+                src={scoutHopHeroImg}
+                alt="Travelers mapping a coastal multi-city scouting itinerary in a leather travel journal at a sunlit cliffside cafe overlooking turquoise ocean water"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+              />
+            ) : (
+              <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-sky-900 via-indigo-950 to-slate-900" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-sky-500/10 pointer-events-none" />
+
+            {/* Grounded Live Scouting Snapshot Overlay */}
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+              <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                Test neighborhoods, transit &amp; monthly burn before moving
+              </p>
+              <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-sky-300">
+                  <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+                  <span>
+                    {tripDraft.stops.length} city {tripDraft.stops.length === 1 ? 'stop' : 'stops'} planned
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span className="font-semibold text-amber-300">
+                  {computedMetrics.totalDays || 0} scouting days total
+                </span>
+              </p>
+            </div>
           </div>
         </div>
 
         {/* Editable Trip Title & Burn Mode Bar */}
-        <div className="relative mt-5 pt-4 border-t border-slate-200/70 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="relative px-6 sm:px-8 py-4 bg-white/80 backdrop-blur-sm border-t border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex-1 flex flex-col sm:flex-row sm:items-center gap-2">
             <label
               htmlFor="scout-trip-title"
@@ -2555,7 +2645,7 @@ export const ScoutHopPlanner: React.FC = () => {
           </div>
 
           {/* Living Burn Calculation Basis Selector */}
-          <div className="flex flex-wrap items-center gap-1.5 bg-white/90 p-1 rounded-xl border border-slate-200/80 text-[11px] font-bold self-start md:self-auto shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 bg-white/95 p-1 rounded-xl border border-slate-200/80 text-[11px] font-bold self-start md:self-auto shrink-0">
             <span className="px-2 text-slate-500">Cost Basis:</span>
             {[
               { id: 'retiree-single', label: 'Single Retiree' },
@@ -2577,7 +2667,7 @@ export const ScoutHopPlanner: React.FC = () => {
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Confirmation Banner when Trip is Saved or Route Generated */}
       <AnimatePresence>

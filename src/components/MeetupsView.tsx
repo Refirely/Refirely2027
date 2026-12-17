@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useApp } from '../context/AppContext';
-import { Calendar, MapPin, Users, Plus, Check, Search, X, Clock, MessageCircle, ExternalLink } from 'lucide-react';
+import { Calendar, MapPin, Users, Plus, Check, Search, X, Clock, MessageCircle, ExternalLink, Coffee, Compass, ArrowDown } from 'lucide-react';
 import { motion } from 'motion/react';
 import { ExpatMeetup } from '../types';
+import meetupsSocialHeroImg from '../assets/images/meetups_social_hero_1797506080579.jpg';
 
 export const MeetupsView: React.FC = () => {
   const {
@@ -21,6 +22,7 @@ export const MeetupsView: React.FC = () => {
   const [countryFilter, setCountryFilter] = useState('All');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   // Host modal state
   const [isHostModalOpen, setIsHostModalOpen] = useState(false);
@@ -85,52 +87,194 @@ export const MeetupsView: React.FC = () => {
     setNewDescription('');
   };
 
+  const uniqueCountriesCount = new Set(meetups.map(m => m.countryId)).size;
+  const totalAttendeesCount = meetups.reduce((sum, m) => sum + (m.attendeesCount || 0), 0);
+
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       
-      {/* Page Header - Multi-Colored Luminous Banner */}
-      <motion.div
+      {/* Editorial Split Hero — Modeled on Expats Page */}
+      <motion.section
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-teal-50/90 via-white to-indigo-50/85 border border-teal-200/80 p-6 sm:p-8 shadow-md"
+        className="relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-teal-50/90 via-white to-amber-50/80 border border-teal-200/80 shadow-lg shadow-teal-900/5"
       >
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-500 via-50% to-amber-500" />
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-teal-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-indigo-400/15 blur-3xl" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-teal-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-amber-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-10 left-1/2 w-64 h-64 rounded-full bg-indigo-300/15 blur-3xl"
+        />
 
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-teal-500 via-emerald-600 to-indigo-600 text-white flex items-center justify-center shadow-sm shadow-teal-500/20">
-                <Calendar className="w-5 h-5" />
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Left Editorial Column (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5">
+            <div className="space-y-3.5">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-teal-800">
+                <span>ReFirely Local Circles</span>
+                <span aria-hidden="true" className="text-teal-300">·</span>
+                <span className="text-indigo-700">{uniqueCountriesCount} Host Countries</span>
+                <span aria-hidden="true" className="text-teal-300">·</span>
+                <span className="text-slate-600">Free Community RSVPs</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+
+              <h1
+                className="font-display font-extrabold text-slate-950 tracking-tight leading-[1.08] [text-wrap:balance]"
+                style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.8rem)' }}
+              >
                 Expat Meetups &amp;{' '}
-                <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
                   Social Gatherings
                 </span>
               </h1>
+
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
+                Connect in-person with fellow early retirees, digital nomads, and seasoned residents — from morning espresso tables and coastal walks to candid relocation workshops hosted in town this month.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
-              Connect in-person with fellow retirees and seasoned expats living across your favorite destinations.
-            </p>
+
+            {/* 3 Interactive Meetup Track Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() =>
+                  setCategoryFilter(prev => (prev === 'Coffee & Chat' ? 'All' : 'Coffee & Chat'))
+                }
+                className={`text-left group cursor-pointer p-3 rounded-2xl border transition-all space-y-1 ${
+                  categoryFilter === 'Coffee & Chat'
+                    ? 'bg-teal-100/80 border-teal-400 shadow-sm'
+                    : 'bg-gradient-to-br from-teal-50 via-emerald-50/70 to-white border-teal-200/90 hover:border-teal-400'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-teal-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-teal-200/70">
+                    01
+                  </span>
+                  <Coffee className="w-4 h-4 text-teal-600 group-hover:scale-110 transition-transform" />
+                </div>
+                <div className="text-xs font-extrabold text-teal-950 pt-0.5">Coffee &amp; Chat</div>
+                <p className="text-[11px] text-teal-900/75 leading-snug">
+                  Casual morning tables &amp; neighborhood walkabouts.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCategoryFilter(prev =>
+                    prev === 'Sunset Drinks & Tapas' ? 'All' : 'Sunset Drinks & Tapas'
+                  )
+                }
+                className={`text-left group cursor-pointer p-3 rounded-2xl border transition-all space-y-1 ${
+                  categoryFilter === 'Sunset Drinks & Tapas'
+                    ? 'bg-amber-100/85 border-amber-400 shadow-sm'
+                    : 'bg-gradient-to-br from-amber-50 via-orange-50/75 to-white border-amber-200/90 hover:border-orange-400'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-orange-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                    02
+                  </span>
+                  <Users className="w-4 h-4 text-orange-600 group-hover:scale-110 transition-transform" />
+                </div>
+                <div className="text-xs font-extrabold text-amber-950 pt-0.5">Sunset Socials</div>
+                <p className="text-[11px] text-amber-950/75 leading-snug">
+                  Evening dinners, tapas nights &amp; newcomer welcomes.
+                </p>
+              </button>
+
+              <button
+                type="button"
+                onClick={() =>
+                  setCategoryFilter(prev =>
+                    prev === 'Relocation Workshop' ? 'All' : 'Relocation Workshop'
+                  )
+                }
+                className={`text-left group cursor-pointer p-3 rounded-2xl border transition-all space-y-1 ${
+                  categoryFilter === 'Relocation Workshop'
+                    ? 'bg-indigo-100/85 border-indigo-400 shadow-sm'
+                    : 'bg-gradient-to-br from-indigo-50 via-violet-50/75 to-white border-indigo-200/90 hover:border-indigo-400'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-indigo-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-indigo-200/70">
+                    03
+                  </span>
+                  <Compass className="w-4 h-4 text-indigo-600 group-hover:scale-110 transition-transform" />
+                </div>
+                <div className="text-xs font-extrabold text-indigo-950 pt-0.5">Local Workshops</div>
+                <p className="text-[11px] text-indigo-950/75 leading-snug">
+                  Practical visa, healthcare &amp; housing Q&amp;A sessions.
+                </p>
+              </button>
+            </div>
+
+            {/* Primary CTA + Filter Reset */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => setIsHostModalOpen(true)}
+                className="px-5 py-3 text-xs sm:text-sm font-bold rounded-xl bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-600 text-white hover:from-teal-700 hover:to-indigo-700 transition-all inline-flex items-center gap-2 shadow-md shadow-teal-600/20 cursor-pointer"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Host a Meetup</span>
+              </motion.button>
+
+              <a
+                href="#meetups-schedule"
+                className="px-4 py-3 rounded-xl border border-amber-300 bg-gradient-to-r from-amber-50 to-orange-50 hover:from-amber-100 hover:to-orange-100 text-amber-950 text-xs sm:text-sm font-bold transition-all inline-flex items-center gap-1.5 shadow-2xs"
+              >
+                <span>Browse Calendar</span>
+                <ArrowDown className="w-4 h-4 text-orange-600" />
+              </a>
+            </div>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.03, y: -1 }}
-            whileTap={{ scale: 0.97 }}
-            onClick={() => setIsHostModalOpen(true)}
-            className="px-4 py-2.5 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-600 via-emerald-600 to-indigo-600 text-white hover:from-teal-700 hover:to-indigo-700 transition-all flex items-center gap-1.5 self-start sm:self-auto shadow-sm shadow-teal-600/20 cursor-pointer"
-          >
-            <Plus className="w-4 h-4" />
-            <span>Host a Meetup</span>
-          </motion.button>
+          {/* Right Editorial Photography Column (5 cols) */}
+          <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-full bg-slate-900">
+            {!heroImgFailed ? (
+              <img
+                src={meetupsSocialHeroImg}
+                alt="Welcoming group of international expats and retirees laughing together over espresso and tapas on a sunlit coastal stone cafe terrace"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+              />
+            ) : (
+              <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-teal-900 via-slate-900 to-amber-900" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-amber-500/10 pointer-events-none" />
+
+            {/* Grounded Live Meetup Summary Overlay */}
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+              <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                Real tables, warm introductions &amp; neighborhood circles
+              </p>
+              <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                <span className="font-semibold text-teal-300 tabular-nums">
+                  {meetups.length} upcoming gatherings
+                </span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span className="font-semibold text-amber-300 tabular-nums">
+                  {totalAttendeesCount} members attending
+                </span>
+              </p>
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </motion.section>
 
       {/* Filter and Search Bar */}
-      <div className="my-6 space-y-3 bg-gradient-to-r from-white via-teal-50/35 to-indigo-50/35 p-4 sm:p-5 rounded-2xl border border-teal-200/80 shadow-xs">
+      <div id="meetups-schedule" className="my-6 space-y-3 bg-gradient-to-r from-white via-teal-50/35 to-indigo-50/35 p-4 sm:p-5 rounded-2xl border border-teal-200/80 shadow-xs scroll-mt-24">
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-teal-600 absolute left-3 top-2.5" />

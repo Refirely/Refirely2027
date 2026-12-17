@@ -8,7 +8,7 @@ import {
   MobilityPillarsShowcase,
   PassportBookletGraphic,
 } from './VisaCheckInfographics';
-import visaHeroAtlasImg from '../assets/images/visa_hero_atlas_1795241177098.jpg';
+import visaCheckHeroImg from '../assets/images/visa_check_hero_1797506074115.jpg';
 import {
   getPassportTypesForCountry,
   HELD_VISA_OPTIONS,
@@ -948,87 +948,127 @@ export const VisaCheckPage: React.FC = () => {
           />
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 sm:pt-10 sm:pb-12 lg:pt-12 lg:pb-14">
-            {/* Editorial Split Hero: Copy Left + Sunlit Atlas Artwork Right */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-8 items-stretch mb-6 sm:mb-8">
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-7 flex flex-col justify-center space-y-3"
-              >
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-indigo-700">
-                  <span>Global Mobility Intelligence</span>
-                  <span aria-hidden="true" className="text-indigo-300">·</span>
-                  <span className="text-teal-700">205+ Countries &amp; Territories</span>
-                  <span aria-hidden="true" className="text-indigo-300">·</span>
-                  <span className="text-slate-600">Diplomatic &amp; Bilateral Treaties</span>
-                </div>
-
-                <h1 className="text-[28px] sm:text-4xl lg:text-[44px] font-extrabold tracking-tight text-slate-950 leading-[1.12] [text-wrap:balance]">
-                  Global Visa Check &amp;{' '}
-                  <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 bg-clip-text text-transparent">
-                    Passport Mobility
-                  </span>{' '}
-                  Explorer
-                </h1>
-
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
-                  Instantly check visa rules by nationality, passport class (Ordinary, Official, Diplomatic, or Special), verified bilateral waiver treaties, and existing visas like U.S. B1/B2, Schengen, UK, or Canada.
-                </p>
-
-                {/* Crisp Horizontal Proof Highlights (Desktop + Mobile Compact) */}
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1 max-w-xl">
-                  <div className="rounded-xl bg-white/80 backdrop-blur-xs border border-indigo-200/75 px-3 py-2.5">
-                    <div className="text-base sm:text-lg font-extrabold text-indigo-800 font-mono tabular-nums leading-none">
-                      {VISA_WORLD_COUNTRIES.length}+
+            {/* Editorial Split Hero: Modeled on Expats Page */}
+            <div className="relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/85 border border-indigo-200/80 shadow-lg shadow-indigo-900/5 mb-6 sm:mb-8">
+              <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                {/* Left Editorial Column (7 cols) */}
+                <motion.div
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5"
+                >
+                  <div className="space-y-3.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-indigo-700">
+                      <span>Global Mobility Intelligence</span>
+                      <span aria-hidden="true" className="text-indigo-300">·</span>
+                      <span className="text-teal-700">{VISA_WORLD_COUNTRIES.length}+ Countries &amp; Territories</span>
+                      <span aria-hidden="true" className="text-indigo-300">·</span>
+                      <span className="text-slate-600">Diplomatic &amp; Bilateral Treaties</span>
                     </div>
-                    <div className="text-[11px] font-medium text-slate-600 mt-1 leading-tight">
-                      Global nations
+
+                    <h1 className="text-[28px] sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-slate-950 leading-[1.1] [text-wrap:balance]">
+                      Global Visa Check &amp;{' '}
+                      <span className="bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 bg-clip-text text-transparent">
+                        Passport Mobility
+                      </span>{' '}
+                      Explorer
+                    </h1>
+
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
+                      Instantly check visa rules by nationality, passport class (Ordinary, Official, Diplomatic, or Special), verified bilateral waiver treaties, and existing visas like U.S. B1/B2, Schengen, UK, or Canada.
+                    </p>
+                  </div>
+
+                  {/* 3 Editorial Mobility Highlights */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-indigo-50 via-sky-50/75 to-white border border-indigo-200/80 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-indigo-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-indigo-200/70">
+                          01
+                        </span>
+                        <Globe className="w-4 h-4 text-indigo-600" />
+                      </div>
+                      <div className="font-mono text-base font-extrabold text-indigo-950 tabular-nums pt-0.5">
+                        {VISA_WORLD_COUNTRIES.length}+ Nations
+                      </div>
+                      <p className="text-[11px] text-indigo-900/75 leading-snug">
+                        Full passport matrix across every global territory.
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-teal-50 via-emerald-50/70 to-white border border-teal-200/80 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-teal-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-teal-200/70">
+                          02
+                        </span>
+                        <Stamp className="w-4 h-4 text-teal-600" />
+                      </div>
+                      <div className="font-mono text-base font-extrabold text-teal-950 tabular-nums pt-0.5">
+                        8 Visa Tiers
+                      </div>
+                      <p className="text-[11px] text-teal-900/75 leading-snug">
+                        Applies U.S., Schengen, UK &amp; Canada waiver multipliers.
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/70 to-white border border-amber-200/80 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-amber-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                          03
+                        </span>
+                        <ShieldCheck className="w-4 h-4 text-amber-600" />
+                      </div>
+                      <div className="font-mono text-base font-extrabold text-amber-950 tabular-nums pt-0.5">
+                        {mobilityStats.totalAccessibleNoEmbassy} Unlocked
+                      </div>
+                      <p className="text-[11px] text-amber-950/75 leading-snug">
+                        No-embassy entry options with official MFA verification.
+                      </p>
                     </div>
                   </div>
-                  <div className="rounded-xl bg-white/80 backdrop-blur-xs border border-teal-200/75 px-3 py-2.5">
-                    <div className="text-base sm:text-lg font-extrabold text-teal-800 font-mono tabular-nums leading-none">
-                      8
-                    </div>
-                    <div className="text-[11px] font-medium text-slate-600 mt-1 leading-tight">
-                      Power-visa tiers
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-white/80 backdrop-blur-xs border border-amber-200/80 px-3 py-2.5">
-                    <div className="text-base sm:text-lg font-extrabold text-amber-800 font-mono tabular-nums leading-none">
-                      100%
-                    </div>
-                    <div className="text-[11px] font-medium text-slate-600 mt-1 leading-tight">
-                      Official MFA links
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
+                </motion.div>
 
-              {/* Sunlit Editorial Globe & Flight Arcs Visual Frame */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.97 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="lg:col-span-5"
-              >
-                <div className="relative h-36 sm:h-48 lg:h-full min-h-[144px] lg:min-h-[224px] w-full rounded-2xl overflow-hidden border-2 border-white shadow-[0_14px_34px_-14px_rgba(37,99,235,0.22)] bg-gradient-to-br from-sky-100 via-white to-teal-100">
+                {/* Right Editorial Photography Column (5 cols) */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.98 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-full bg-slate-900"
+                >
                   {!heroImgFailed ? (
                     <img
-                      src={visaHeroAtlasImg}
-                      alt="Sunlit world globe with indigo and teal international flight arcs"
+                      src={visaCheckHeroImg}
+                      alt="International traveler reviewing passport and itinerary notebook beside espresso at a sunlit departure lounge window overlooking the horizon"
                       referrerPolicy="no-referrer"
                       onError={() => setHeroImgFailed(true)}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center gap-2 text-indigo-700 bg-gradient-to-br from-sky-50 via-indigo-50 to-teal-50">
+                    <div className="w-full h-full lg:absolute lg:inset-0 flex flex-col items-center justify-center gap-2 text-indigo-100 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900">
                       <Globe className="w-10 h-10" />
                       <span className="text-xs font-bold">Global Visa &amp; Mobility Atlas</span>
                     </div>
                   )}
-                </div>
-              </motion.div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-indigo-500/10 pointer-events-none" />
+
+                  {/* Grounded Live Corridor Summary Overlay */}
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+                    <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                      Instant entry rules, treaty waivers &amp; official MFA verification
+                    </p>
+                    <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                      <span className="font-semibold text-teal-300">
+                        {verdict.origin.name} → {verdict.destination.name}
+                      </span>
+                      <span aria-hidden="true" className="text-white/40">·</span>
+                      <span className="font-semibold text-amber-300 tabular-nums">
+                        {mobilityStats.visaFreeTotal} visa-free · {mobilityStats.totalAccessibleNoEmbassy} accessible
+                      </span>
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
             </div>
 
             {/* Interactive Checker Form Card (Crisp High-Contrast Light Glass) */}

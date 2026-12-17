@@ -59,6 +59,7 @@ import {
   ChevronDown,
   Search,
 } from 'lucide-react';
+import fireFreedomHeroImg from '../assets/images/fire_freedom_hero_1797505245540.jpg';
 
 type FireTierMode = 'lean' | 'standard' | 'fat' | 'barista';
 
@@ -117,6 +118,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
   const [basisSearchQuery, setBasisSearchQuery] = useState<string>('');
   const [isHavenDropdownOpen, setIsHavenDropdownOpen] = useState<boolean>(false);
   const [havenSearchQuery, setHavenSearchQuery] = useState<string>('');
+  const [heroImgFailed, setHeroImgFailed] = useState<boolean>(false);
   const countryDropdownContainerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -1519,131 +1521,223 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
             <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-green-200/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-cyan-200/15 blur-3xl" />
 
-            <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 md:mb-8">
-              <div className="max-w-3xl space-y-2.5 md:space-y-3">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 md:px-3.5 md:py-1.5 rounded-full bg-green-50 text-green-900 border border-green-200/80 text-[11px] md:text-xs font-bold">
-                    <Flame className="w-3.5 h-3.5 text-green-700" />
-                    <span>
-                      International Geo-Arbitrage Engine &amp; FIRE Independence Planner
+            <div
+              className={`relative z-10 ${
+                !isEmbeddedInDashboard
+                  ? 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch mb-6 md:mb-8 pb-6 md:pb-8 border-b border-stone-200/80'
+                  : 'flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-5 md:mb-8'
+              }`}
+            >
+              <div
+                className={
+                  !isEmbeddedInDashboard
+                    ? 'lg:col-span-7 flex flex-col justify-between space-y-4'
+                    : 'max-w-3xl space-y-2.5 md:space-y-3'
+                }
+              >
+                <div className="space-y-2.5 md:space-y-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 md:px-3.5 md:py-1.5 rounded-full bg-green-50 text-green-900 border border-green-200/80 text-[11px] md:text-xs font-bold">
+                      <Flame className="w-3.5 h-3.5 text-green-700" />
+                      <span>
+                        International Geo-Arbitrage Engine &amp; FIRE Independence Planner
+                      </span>
+                    </div>
+                    <span className="text-xs font-bold text-stone-600 bg-stone-50 px-2.5 py-1 rounded-full border border-stone-200">
+                      {isGuestUser
+                        ? 'Guest Mode · Basic Calculator + Full Scorecard Generator'
+                        : `Synced to ${userProfile.name}'s Account`}
                     </span>
                   </div>
-                  <span className="text-xs font-bold text-stone-600 bg-stone-50 px-2.5 py-1 rounded-full border border-stone-200">
-                    {isGuestUser
-                      ? 'Guest Mode · Basic Calculator + Full Scorecard Generator'
-                      : `Synced to ${userProfile.name}'s Account`}
-                  </span>
-                </div>
 
-                {/* Duo-Calculator Segmented Tab Switcher */}
-                <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                  <div className="grid grid-cols-2 w-full md:w-auto md:inline-flex p-1 rounded-2xl bg-stone-100 border border-stone-200/90 shadow-2xs">
-                    <button
-                      type="button"
-                      onClick={() => setCalculatorTab('fire')}
-                      className={`px-3 md:px-5 py-2 md:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 md:gap-2 ${
-                        calculatorTab === 'fire'
-                          ? 'bg-green-700 text-white shadow-xs'
-                          : 'text-stone-700 hover:text-stone-950 hover:bg-white/80'
-                      }`}
-                    >
-                      <Flame className="w-4 h-4 text-green-100 shrink-0" />
-                      <span className="md:hidden">FIRE &amp; Trajectory</span>
-                      <span className="hidden md:inline">
-                        Tab 1: FIRE Calculator, Visual Trajectory &amp; Independence Planner
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setCalculatorTab('nomad')}
-                      className={`px-3 md:px-5 py-2 md:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 md:gap-2 ${
-                        calculatorTab === 'nomad'
-                          ? 'bg-cyan-700 text-white shadow-xs'
-                          : 'text-stone-700 hover:text-stone-950 hover:bg-white/80'
-                      }`}
-                    >
-                      <Zap className="w-4 h-4 text-cyan-100 shrink-0" />
-                      <span className="md:hidden">Nomad Runway</span>
-                      <span className="hidden md:inline">
-                        Tab 2: Nomad Runway &amp; Monthly Burn
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                <h1 className="text-2xl md:text-4xl font-extrabold text-stone-900 tracking-tight">
-                  {calculatorTab === 'fire' ? (
-                    <>
-                      Calculate Your{' '}
-                      <span className="bg-gradient-to-r from-green-800 via-green-700 to-cyan-700 bg-clip-text text-transparent">
-                        FIRE Number, Visual Trajectory &amp; Survival Runway Abroad
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      Calculate Your{' '}
-                      <span className="bg-gradient-to-r from-cyan-800 via-cyan-700 to-green-700 bg-clip-text text-transparent">
-                        Nomad Runway &amp; Monthly Burn
-                      </span>
-                    </>
-                  )}
-                </h1>
-                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
-                  {calculatorTab === 'fire'
-                    ? 'Calculate your overseas FIRE number immediately using core sliders, generate your full 25-year visual trajectory & 50-year survival scorecard, and unlock personal 5-scheme assets, loans, passive income & milestones when logged in.'
-                    : 'Determine exactly how many months or years of global freedom your liquid savings buy across top digital nomad havens, factoring in turnkey rent, coworking, and remote client retainers.'}
-                </p>
-              </div>
-
-              {/* Save / Sign Up Top Action Bar */}
-              {calculatorTab === 'fire' && (
-                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-                  {countryMacro.currencyCode !== 'USD' && !isGuestUser && (
-                    <div className="inline-flex rounded-xl border border-stone-200 p-0.5 bg-white text-[11px] font-semibold">
+                  {/* Duo-Calculator Segmented Tab Switcher */}
+                  <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                    <div className="grid grid-cols-2 w-full md:w-auto md:inline-flex p-1 rounded-2xl bg-stone-100 border border-stone-200/90 shadow-2xs">
                       <button
                         type="button"
-                        onClick={() => setInputCurrencyMode('LOCAL')}
-                        className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                          inputCurrencyMode === 'LOCAL'
-                            ? 'bg-green-700 text-white font-bold shadow-2xs'
-                            : 'text-stone-600 hover:text-stone-900'
+                        onClick={() => setCalculatorTab('fire')}
+                        className={`px-3 md:px-5 py-2 md:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 md:gap-2 ${
+                          calculatorTab === 'fire'
+                            ? 'bg-green-700 text-white shadow-xs'
+                            : 'text-stone-700 hover:text-stone-950 hover:bg-white/80'
                         }`}
                       >
-                        {countryMacro.currencyCode} ({countryMacro.symbol.trim()})
+                        <Flame className="w-4 h-4 text-green-100 shrink-0" />
+                        <span className="md:hidden">FIRE &amp; Trajectory</span>
+                        <span className="hidden md:inline">
+                          Tab 1: FIRE Calculator, Visual Trajectory &amp; Independence Planner
+                        </span>
                       </button>
                       <button
                         type="button"
-                        onClick={() => setInputCurrencyMode('USD')}
-                        className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
-                          inputCurrencyMode === 'USD'
-                            ? 'bg-green-700 text-white font-bold shadow-2xs'
-                            : 'text-stone-600 hover:text-stone-900'
+                        onClick={() => setCalculatorTab('nomad')}
+                        className={`px-3 md:px-5 py-2 md:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer flex items-center justify-center gap-1.5 md:gap-2 ${
+                          calculatorTab === 'nomad'
+                            ? 'bg-cyan-700 text-white shadow-xs'
+                            : 'text-stone-700 hover:text-stone-950 hover:bg-white/80'
                         }`}
                       >
-                        $ USD
+                        <Zap className="w-4 h-4 text-cyan-100 shrink-0" />
+                        <span className="md:hidden">Nomad Runway</span>
+                        <span className="hidden md:inline">
+                          Tab 2: Nomad Runway &amp; Monthly Burn
+                        </span>
                       </button>
                     </div>
-                  )}
+                  </div>
 
-                  {isGuestUser ? (
-                    <button
-                      type="button"
-                      onClick={() => openAuthModal('signup')}
-                      className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-green-700 via-emerald-700 to-cyan-700 hover:from-green-800 hover:to-cyan-800 text-white text-xs font-extrabold shadow-md transition-all cursor-pointer inline-flex items-center gap-1.5"
-                    >
-                      <Unlock className="w-3.5 h-3.5 text-green-100" />
-                      <span>Sign Up Free to Unlock Personal Assets &amp; Save</span>
-                    </button>
+                  <h1 className="text-2xl md:text-4xl font-extrabold text-stone-900 tracking-tight leading-[1.1]">
+                    {calculatorTab === 'fire' ? (
+                      <>
+                        Calculate Your{' '}
+                        <span className="bg-gradient-to-r from-green-800 via-green-700 to-cyan-700 bg-clip-text text-transparent">
+                          FIRE Number, Visual Trajectory &amp; Survival Runway Abroad
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        Calculate Your{' '}
+                        <span className="bg-gradient-to-r from-cyan-800 via-cyan-700 to-green-700 bg-clip-text text-transparent">
+                          Nomad Runway &amp; Monthly Burn
+                        </span>
+                      </>
+                    )}
+                  </h1>
+                  <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                    {calculatorTab === 'fire'
+                      ? 'Calculate your overseas FIRE number immediately using core sliders, generate your full 25-year visual trajectory & 50-year survival scorecard, and unlock personal 5-scheme assets, loans, passive income & milestones when logged in.'
+                      : 'Determine exactly how many months or years of global freedom your liquid savings buy across top digital nomad havens, factoring in turnkey rent, coworking, and remote client retainers.'}
+                  </p>
+                </div>
+
+                {/* 3 Highlight Cards (Full-page view) */}
+                {!isEmbeddedInDashboard && (
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-green-50 via-emerald-50/75 to-white border border-green-200/90 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-green-800 bg-white/95 px-1.5 py-0.5 rounded-md border border-green-200/70">
+                          01
+                        </span>
+                        <Globe className="w-4 h-4 text-green-700" />
+                      </div>
+                      <div className="text-xs font-extrabold text-green-950 pt-0.5">Geo-Arbitrage Delta</div>
+                      <p className="text-[11px] text-green-900/75 leading-snug">
+                        Compare {selectedBasisCountry} costs against {countries.length} global havens.
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-cyan-50 via-sky-50/75 to-white border border-cyan-200/90 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-cyan-800 bg-white/95 px-1.5 py-0.5 rounded-md border border-cyan-200/70">
+                          02
+                        </span>
+                        <TrendingUp className="w-4 h-4 text-cyan-700" />
+                      </div>
+                      <div className="text-xs font-extrabold text-cyan-950 pt-0.5">50-Year Stress Test</div>
+                      <p className="text-[11px] text-cyan-900/75 leading-snug">
+                        Inflation, returns &amp; milestone drawdowns plotted live.
+                      </p>
+                    </div>
+
+                    <div className="p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-stone-50 to-white border border-amber-200/90 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-mono text-[10.5px] font-extrabold text-amber-800 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                          03
+                        </span>
+                        <Wallet className="w-4 h-4 text-amber-700" />
+                      </div>
+                      <div className="text-xs font-extrabold text-amber-950 pt-0.5">5-Scheme Sync</div>
+                      <p className="text-[11px] text-amber-950/75 leading-snug">
+                        Save personal assets, debt &amp; passive cashflow securely.
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Save / Currency / Sign Up Top Action Bar */}
+                {calculatorTab === 'fire' && (
+                  <div className="flex flex-wrap items-center gap-2.5 shrink-0 pt-1">
+                    {countryMacro.currencyCode !== 'USD' && !isGuestUser && (
+                      <div className="inline-flex rounded-xl border border-stone-200 p-0.5 bg-white text-[11px] font-semibold">
+                        <button
+                          type="button"
+                          onClick={() => setInputCurrencyMode('LOCAL')}
+                          className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                            inputCurrencyMode === 'LOCAL'
+                              ? 'bg-green-700 text-white font-bold shadow-2xs'
+                              : 'text-stone-600 hover:text-stone-900'
+                          }`}
+                        >
+                          {countryMacro.currencyCode} ({countryMacro.symbol.trim()})
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setInputCurrencyMode('USD')}
+                          className={`px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
+                            inputCurrencyMode === 'USD'
+                              ? 'bg-green-700 text-white font-bold shadow-2xs'
+                              : 'text-stone-600 hover:text-stone-900'
+                          }`}
+                        >
+                          $ USD
+                        </button>
+                      </div>
+                    )}
+
+                    {isGuestUser ? (
+                      <button
+                        type="button"
+                        onClick={() => openAuthModal('signup')}
+                        className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-green-700 via-emerald-700 to-cyan-700 hover:from-green-800 hover:to-cyan-800 text-white text-xs font-extrabold shadow-md transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      >
+                        <Unlock className="w-3.5 h-3.5 text-green-100" />
+                        <span>Sign Up Free to Unlock Personal Assets &amp; Save</span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => handleSaveFirePlanToAccount()}
+                        className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-green-700 via-emerald-700 to-cyan-700 hover:from-green-800 hover:to-cyan-800 text-white text-xs font-extrabold shadow-md transition-all cursor-pointer inline-flex items-center gap-1.5"
+                      >
+                        <RefreshCw className="w-3.5 h-3.5" />
+                        <span>Save &amp; Sync FIRE Plan to Account</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+
+              {/* Right Editorial Lifestyle Photograph Column (Full-page view) */}
+              {!isEmbeddedInDashboard && (
+                <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[300px] lg:min-h-full rounded-2xl overflow-hidden border border-stone-200/90 shadow-md bg-slate-900">
+                  {!heroImgFailed ? (
+                    <img
+                      src={fireFreedomHeroImg}
+                      alt="Financially independent couple relaxing together over tea on a sunlit timber lakeside deck overlooking peaceful mountain waters"
+                      referrerPolicy="no-referrer"
+                      onError={() => setHeroImgFailed(true)}
+                      className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                    />
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => handleSaveFirePlanToAccount()}
-                      className="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-green-700 via-emerald-700 to-cyan-700 hover:from-green-800 hover:to-cyan-800 text-white text-xs font-extrabold shadow-md transition-all cursor-pointer inline-flex items-center gap-1.5"
-                    >
-                      <RefreshCw className="w-3.5 h-3.5" />
-                      <span>Save &amp; Sync FIRE Plan to Account</span>
-                    </button>
+                    <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-emerald-900 via-slate-900 to-cyan-900" />
                   )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-emerald-500/10 pointer-events-none" />
+
+                  <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+                    <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                      Design financial independence around time &amp; geography
+                    </p>
+                    <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-emerald-300">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                        <span>{selectedBasisCountry} → {selectedTargetHaven}</span>
+                      </span>
+                      <span aria-hidden="true" className="text-white/40">·</span>
+                      <span className="font-semibold text-cyan-200 capitalize">
+                        {calculatorTab === 'fire' ? `${fireTier} FIRE tier` : 'Nomad runway mode'}
+                      </span>
+                    </p>
+                  </div>
                 </div>
               )}
             </div>

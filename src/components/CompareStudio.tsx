@@ -7,6 +7,7 @@ import { CountryRadarChart, SLOT_THEMES } from './CountryRadarChart';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
 import { Plus, X, ArrowRight, Check, Sun, Shield, HeartHandshake, FileCheck, SlidersHorizontal, Scale, Search, Award, Lock, Sparkles, Loader2, AlertCircle, Radar } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import compareDestinationsHeroImg from '../assets/images/compare_destinations_hero_1797505243016.jpg';
 
 const TOP_RETIREMENT_HAVEN_IDS = [
   'portugal',
@@ -46,6 +47,7 @@ export const CompareStudio: React.FC = () => {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [unlockedBanner, setUnlockedBanner] = useState<string | null>(null);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   const handleToggleCompareWithGate = (countryId: string) => {
     // Always allow removing an already-selected country
@@ -160,47 +162,150 @@ export const CompareStudio: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       
-      {/* Header and Controls - Multi-Colored Luminous Banner */}
-      <motion.div
+      {/* Editorial Split Hero Header — Modeled on Expats Page */}
+      <motion.section
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/85 border border-indigo-200/80 p-6 sm:p-8 shadow-md mb-6"
+        className="relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/85 border border-indigo-200/80 shadow-lg shadow-indigo-900/5 mb-6"
       >
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-500 via-50% to-amber-500" />
-        <div className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-indigo-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-teal-400/15 blur-3xl" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-teal-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-indigo-300/20 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-10 left-1/2 w-64 h-64 rounded-full bg-amber-300/15 blur-3xl"
+        />
 
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-teal-500 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20">
-                <Scale className="w-5 h-5" />
+        <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          {/* Left Editorial Column (7 cols) */}
+          <div className="lg:col-span-7 p-6 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5">
+            <div className="space-y-3.5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gradient-to-r from-indigo-100/90 via-violet-100/80 to-teal-100/90 border border-indigo-200/80 text-[11px] font-extrabold uppercase tracking-wider text-indigo-950 shadow-2xs">
+                <Scale className="w-3.5 h-3.5 text-indigo-600" />
+                <span>ReFirely Side-by-Side Matrix</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+
+              <h1
+                className="font-display font-extrabold text-slate-950 tracking-tight leading-[1.08]"
+                style={{ fontSize: 'clamp(1.85rem, 3.1vw, 2.75rem)' }}
+              >
                 Country{' '}
                 <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 bg-clip-text text-transparent">
                   Comparison Studio
                 </span>
               </h1>
+
+              <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
+                Evaluate up to 4 retirement &amp; nomad havens head-to-head across 55+ empirical parameters — from monthly couple budgets and passive-income visas to climate stability and synchronized D3 radar telemetry.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1.5">
-              Evaluate up to 4 retirement destinations side-by-side across 55+ empirical parameters &amp; synchronized D3 radar telemetry.
-            </p>
+
+            {/* 3 Numbered Comparison Highlights */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-indigo-50 via-violet-50/75 to-white border border-indigo-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-indigo-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-indigo-200/70">
+                    01
+                  </span>
+                  <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
+                </div>
+                <div className="text-xs font-extrabold text-indigo-950 pt-0.5">55+ Data Points</div>
+                <p className="text-[11px] text-indigo-900/75 leading-snug">
+                  Tax, healthcare, rent &amp; safety benchmarked side-by-side.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-teal-50 via-emerald-50/70 to-white border border-teal-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-teal-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-teal-200/70">
+                    02
+                  </span>
+                  <Radar className="w-4 h-4 text-teal-600" />
+                </div>
+                <div className="text-xs font-extrabold text-teal-950 pt-0.5">D3 Radar Sync</div>
+                <p className="text-[11px] text-teal-900/75 leading-snug">
+                  Spot standout lifestyle trade-offs in one glance.
+                </p>
+              </div>
+
+              <div className="p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/75 to-white border border-amber-200/90 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-[10.5px] font-extrabold text-amber-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                    03
+                  </span>
+                  <Award className="w-4 h-4 text-amber-600" />
+                </div>
+                <div className="text-xs font-extrabold text-amber-950 pt-0.5">Up to 4 Havens</div>
+                <p className="text-[11px] text-amber-950/75 leading-snug">
+                  Swap destinations anytime from {countries.length} global profiles.
+                </p>
+              </div>
+            </div>
+
+            {/* Active Matrix Status & Clear All Control */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/90 border border-indigo-200/80 text-xs font-bold text-slate-800 shadow-2xs">
+                <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+                <span>
+                  {comparedCountries.length > 0
+                    ? `${comparedCountries.length} of 4 comparison slots active`
+                    : 'Select destinations below to begin comparing'}
+                </span>
+              </div>
+
+              {comparedCountries.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearComparedCountries}
+                  className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 hover:text-rose-900 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Clear All</span>
+                </button>
+              )}
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            {comparedCountries.length > 0 && (
-              <button
-                onClick={clearComparedCountries}
-                className="text-xs font-semibold text-rose-600 hover:text-rose-800 underline cursor-pointer"
-              >
-                Clear All
-              </button>
+          {/* Right Editorial Photography Column (5 cols) */}
+          <div className="lg:col-span-5 relative min-h-[250px] sm:min-h-[320px] lg:min-h-full bg-slate-900">
+            {!heroImgFailed ? (
+              <img
+                src={compareDestinationsHeroImg}
+                alt="Early-retired couple comparing overseas retirement plans over morning espresso on a sunlit coastal terrace overlooking harbor rooftops"
+                referrerPolicy="no-referrer"
+                onError={() => setHeroImgFailed(true)}
+                className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+              />
+            ) : (
+              <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900" />
             )}
+            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-indigo-500/10 pointer-events-none" />
+
+            {/* Grounded Live Matrix Overlay */}
+            <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+              <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                Side-by-side clarity across cost, visas &amp; healthcare
+              </p>
+              <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                <span className="inline-flex items-center gap-1.5 font-semibold text-teal-300">
+                  <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+                  <span>{comparedCountries.length}/4 active havens</span>
+                </span>
+                <span aria-hidden="true" className="text-white/40">·</span>
+                <span className="font-semibold text-amber-300">
+                  {countries.length} global destinations ready
+                </span>
+              </p>
+            </div>
           </div>
         </div>
-      </motion.div>
+      </motion.section>
 
       {/* Add country selector grid with all countries if under 4 */}
       {comparedCountries.length < 4 && (

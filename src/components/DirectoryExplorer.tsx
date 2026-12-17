@@ -15,6 +15,7 @@ import {
   Plane, Heart, Users, ArrowDownAZ, ArrowUpZA, Laptop, Waves, Mountain, CloudSun, Palmtree
 } from 'lucide-react';
 import type { SortByType } from '../types';
+import exploreHavensHeroImg from '../assets/images/explore_havens_hero_1797505245337.jpg';
 
 const REGION_CHIPS: Array<{
   value: string;
@@ -271,7 +272,8 @@ export const DirectoryExplorer: React.FC = () => {
   } = useApp();
 
   const [showMap, setShowMap] = useState(false);
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [loadMoreGateOpen, setLoadMoreGateOpen] = useState(false);
   const [pendingLoadMoreMode, setPendingLoadMoreMode] = useState<'desktop' | 'mobile' | null>(null);
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
@@ -470,666 +472,803 @@ export const DirectoryExplorer: React.FC = () => {
     visaDifficultyMax < 5 ||
     visaIncomeMax < 3500;
 
+  const activeFilterCount =
+    (selectedRegion !== 'All' ? 1 : 0) +
+    (selectedClimate !== 'All' ? 1 : 0) +
+    (budgetMax < 3500 ? 1 : 0) +
+    (visaDifficultyMax < 5 ? 1 : 0) +
+    (visaIncomeMax < 3500 ? 1 : 0);
+
   return (
     <div className="space-y-5 md:space-y-10 pb-20">
       
-      {/* Unified Factual Global Relocation Intelligence & Multi-Color Filter Console */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50/75 via-indigo-50/45 to-amber-50/65 pt-5 pb-6 md:pt-8 md:pb-12 border-b border-slate-200/80">
-        {/* Animated Ambient Multi-Colored Glow Orbs */}
+      {/* Merged Expats-Style Editorial Hero, Explore Lens & Collapsible Filter Drawer */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 md:pt-7">
         <motion.div
-          animate={{ x: [0, 25, 0], y: [0, -15, 0], scale: [1, 1.06, 1] }}
-          transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -top-24 -left-24 w-96 h-96 bg-teal-300/20 rounded-full blur-3xl pointer-events-none"
-        />
-        <motion.div
-          animate={{ x: [0, -20, 0], y: [0, 20, 0], scale: [1, 1.08, 1] }}
-          transition={{ duration: 16, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-12 right-0 w-96 h-96 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none"
-        />
-        <motion.div
-          animate={{ x: [0, 15, 0], y: [0, 12, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute -bottom-24 left-1/3 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"
-        />
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="relative overflow-hidden rounded-3xl md:rounded-[2rem] bg-gradient-to-br from-teal-50/85 via-white to-amber-50/75 border border-teal-200/80 shadow-xl shadow-slate-900/5"
+        >
+          {/* Subtle Ambient Glow Orbs */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -left-24 w-72 h-72 rounded-full bg-teal-300/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 left-1/3 w-80 h-80 rounded-full bg-indigo-300/15 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-10 left-1/2 w-64 h-64 rounded-full bg-amber-300/20 blur-3xl"
+          />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-4 md:space-y-6">
-          
-          {/* Unified Header Row */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 md:gap-6"
-          >
-            <div className="space-y-1.5 md:space-y-2.5 max-w-3xl">
-              <div className="inline-flex items-center gap-2 text-[11px] md:text-xs font-bold uppercase tracking-widest text-teal-800">
-                <Compass className="w-4 h-4 text-teal-600 animate-spin" style={{ animationDuration: '18s' }} />
-                <span>Factual Global Relocation Intelligence</span>
-              </div>
-
-              <h1 className="text-2xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                {currentPersona === 'retiree' ? (
-                  <>
-                    Choose the Right Country to Retire with{' '}
-                    <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
-                      Confidence
-                    </span>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Discover the World&apos;s Best{' '}
-                    <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
-                      Nomad Hubs &amp; Remote Havens
-                    </span>
-                    .
-                  </>
-                )}
-              </h1>
-
-              <p className="hidden md:block text-sm sm:text-base text-slate-600 leading-relaxed">
-                {currentPersona === 'retiree'
-                  ? `Search, filter, and compare visa pathways, real couple budgets, climate zones, healthcare standards, and community life across ${countries.length} verified havens in one unified console.`
-                  : `Explore turnkey coliving and furnished rentals, verified high-speed fiber internet, vibrant coworking spaces, and Digital Nomad Visas (DNV) across ${countries.length} global destinations.`}
-              </p>
-            </div>
-
-            {/* Multi-Colored Live Intelligence Highlights (Desktop Only) */}
-            <div className="hidden md:grid grid-cols-3 gap-2.5 sm:gap-3 shrink-0">
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="px-3.5 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-teal-200/80 shadow-xs"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-teal-700 block">
-                  Global Index
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">
-                  {countries.length}
-                </span>
-                <span className="text-[11px] text-slate-500 block">Verified Havens</span>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="px-3.5 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-indigo-200/80 shadow-xs"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-700 block">
-                  Deep Metrics
-                </span>
-                <span className="font-mono text-lg sm:text-xl font-extrabold text-slate-900 tabular-nums">
-                  30+
-                </span>
-                <span className="text-[11px] text-slate-500 block">Empirical Factors</span>
-              </motion.div>
-
-              <motion.div
-                whileHover={{ y: -2 }}
-                className="px-3.5 py-2.5 rounded-2xl bg-white/90 backdrop-blur-md border border-amber-200/80 shadow-xs"
-              >
-                <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 block">
-                  Live Matches
-                </span>
-                <motion.span
-                  key={filteredCountries.length}
-                  initial={{ scale: 0.85, opacity: 0.5 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  className="font-mono text-lg sm:text-xl font-extrabold text-amber-600 tabular-nums block"
-                >
-                  {filteredCountries.length}
-                </motion.span>
-                <span className="text-[11px] text-slate-500 block">Ready to Explore</span>
-              </motion.div>
-            </div>
-          </motion.div>
-
-          {/* Unified Interactive Search & Multi-Color Filter Console */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: 'easeOut' }}
-            className="relative overflow-hidden bg-white/95 backdrop-blur-xl rounded-2xl md:rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-900/5 p-3.5 md:p-7 space-y-3.5 md:space-y-6"
-          >
-            {/* Top Multi-Colored Gradient Accent Ribbon */}
-            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-500 to-amber-500" />
-            
-            {/* Filter Console Header: Active Persona Lens Toggle */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 md:gap-3 pb-2.5 md:pb-3 border-b border-slate-100">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="hidden md:flex text-xs font-black uppercase tracking-wider text-slate-700 items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
-                  Explore Lens:
-                </span>
-                <div className="grid grid-cols-2 w-full md:w-auto md:inline-flex p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-2xs">
-                  <button
-                    type="button"
-                    onClick={() => setCurrentPersona('retiree')}
-                    className={`px-3 md:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      currentPersona === 'retiree'
-                        ? 'bg-white text-emerald-950 font-black shadow-xs border border-emerald-200/80'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <span>🌿 Early Retiree</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setCurrentPersona('nomad')}
-                    className={`px-3 md:px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
-                      currentPersona === 'nomad'
-                        ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 text-slate-950 font-black shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <span className="md:hidden">⚡ Digital Nomad</span>
-                    <span className="hidden md:inline">⚡ Digital Nomad / Creator</span>
-                  </button>
-                </div>
-              </div>
-              <span className="hidden md:inline text-[11px] font-semibold text-slate-500">
-                {currentPersona === 'retiree'
-                  ? 'Showing couple lease baseline & retirement visas'
-                  : 'Showing 1-mo turnkey burn, verified fiber speeds & remote visas'}
-              </span>
-            </div>
-
-            {/* Zone 1: Single Unified Search Bar + Action Buttons + Popular Multi-Color Chips */}
-            <div className="space-y-2.5 md:space-y-3">
-              <div className="flex flex-col lg:flex-row items-stretch lg:items-center gap-2.5 md:gap-3">
-                {/* Single Unified Search Box */}
-                <div className="relative flex-1 group">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white flex items-center justify-center absolute left-2.5 top-1/2 -translate-y-1/2 shadow-xs pointer-events-none">
-                    <Search className="w-4 h-4" />
+          {/* Top 12-Column Split Hero */}
+          <div className="relative grid grid-cols-1 lg:grid-cols-12 items-stretch">
+            {/* Left Copy, Explore Lens & Search Column (7 cols) */}
+            <div className="lg:col-span-7 p-5 sm:p-8 lg:p-10 flex flex-col justify-between space-y-5">
+              <div className="space-y-3.5">
+                {/* Kicker + Merged Explore Lens Switcher */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-wider text-teal-800">
+                    <Compass className="w-4 h-4 text-teal-600 animate-spin" style={{ animationDuration: '18s' }} />
+                    <span>Factual Global Relocation Intelligence</span>
                   </div>
-                  <input
-                    type="text"
-                    aria-label="Search destinations by country name, climate type, or visa keyword"
-                    placeholder="Search country, climate, or visa (D7, 0% tax)..."
-                    value={searchQuery}
-                    onChange={e => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-20 md:pr-24 py-2.5 md:py-3.5 bg-slate-50/90 hover:bg-white focus:bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium rounded-xl md:rounded-2xl border border-slate-200/90 focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-2xs"
-                  />
-                  <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-                    {searchQuery && (
+
+                  <div className="flex items-center gap-2">
+                    <span className="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider text-slate-600">
+                      <span className="w-2 h-2 rounded-full bg-teal-500 animate-pulse" />
+                      Explore Lens:
+                    </span>
+                    <div className="grid grid-cols-2 w-full sm:w-auto sm:inline-flex p-1 rounded-xl bg-slate-100/95 border border-slate-200/90 shadow-2xs">
                       <button
-                        onClick={() => setSearchQuery('')}
-                        className="p-1 rounded-lg bg-slate-200/70 hover:bg-slate-300 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
-                        title="Clear search query"
-                        aria-label="Clear search"
+                        type="button"
+                        onClick={() => setCurrentPersona('retiree')}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                          currentPersona === 'retiree'
+                            ? 'bg-white text-emerald-950 font-black shadow-xs border border-emerald-200/80'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
                       >
-                        <X className="w-3.5 h-3.5" />
+                        <span>🌿 Early Retiree</span>
                       </button>
-                    )}
-                    <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px] font-bold">
-                      {filteredCountries.length}/{countries.length}
-                    </span>
+                      <button
+                        type="button"
+                        onClick={() => setCurrentPersona('nomad')}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
+                          currentPersona === 'nomad'
+                            ? 'bg-gradient-to-r from-amber-400 via-orange-500 to-amber-500 text-slate-950 font-black shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <span className="sm:hidden">⚡ Digital Nomad</span>
+                        <span className="hidden sm:inline">⚡ Digital Nomad / Creator</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
-                {/* Mobile-only Compact Filter Toggle Row (< md) */}
-                <div className="flex md:hidden items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setMobileFiltersOpen(prev => !prev)}
-                    className="min-h-[38px] px-3 py-1.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600" />
-                    <span>{mobileFiltersOpen ? 'Hide Filters' : 'Filters & Sort'}</span>
-                  </button>
-                  <span className="text-[11px] font-bold text-slate-500">
-                    {filteredCountries.length} of {countries.length} havens
-                  </span>
+                <h1
+                  className="font-display font-extrabold tracking-tight text-slate-950 leading-[1.08]"
+                  style={{ fontSize: 'clamp(1.85rem, 3.2vw, 2.85rem)' }}
+                >
+                  {currentPersona === 'retiree' ? (
+                    <>
+                      Choose the Right Country to Retire with{' '}
+                      <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
+                        Confidence
+                      </span>
+                      .
+                    </>
+                  ) : (
+                    <>
+                      Discover the World&apos;s Best{' '}
+                      <span className="bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 bg-clip-text text-transparent">
+                        Nomad Hubs &amp; Remote Havens
+                      </span>
+                      .
+                    </>
+                  )}
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
+                  {currentPersona === 'retiree'
+                    ? `Search, filter, and compare visa pathways, real couple budgets, climate zones, healthcare standards, and community life across ${countries.length} verified havens.`
+                    : `Explore turnkey coliving and furnished rentals, verified high-speed fiber internet, vibrant coworking spaces, and Digital Nomad Visas across ${countries.length} global destinations.`}
+                </p>
+              </div>
+
+              {/* 3 Compact Intelligence Highlight Cards */}
+              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-br from-teal-50 via-emerald-50/70 to-white border border-teal-200/90 space-y-0.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-extrabold text-teal-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-teal-200/70">
+                      01
+                    </span>
+                    <Globe2 className="w-3.5 h-3.5 text-teal-600 hidden sm:block" />
+                  </div>
+                  <div className="font-mono text-base sm:text-lg font-extrabold text-slate-950 tabular-nums pt-0.5">
+                    {countries.length}
+                  </div>
+                  <div className="text-[11px] font-semibold text-teal-900/80 leading-tight">
+                    Verified Havens
+                  </div>
                 </div>
 
-                {/* Right Action Bar: Compare & Interactive Spatial Atlas Toggle (Desktop / Expanded Mobile) */}
-                <div className={`${mobileFiltersOpen ? 'flex' : 'hidden'} md:flex flex-wrap items-center gap-2.5 shrink-0`}>
-                  {comparedCountryIds.length >= 2 && (
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-br from-indigo-50 via-violet-50/70 to-white border border-indigo-200/90 space-y-0.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-extrabold text-indigo-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-indigo-200/70">
+                      02
+                    </span>
+                    <ShieldCheck className="w-3.5 h-3.5 text-indigo-600 hidden sm:block" />
+                  </div>
+                  <div className="font-mono text-base sm:text-lg font-extrabold text-slate-950 tabular-nums pt-0.5">
+                    30+
+                  </div>
+                  <div className="text-[11px] font-semibold text-indigo-900/80 leading-tight">
+                    Empirical Factors
+                  </div>
+                </div>
+
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-br from-amber-50 via-orange-50/75 to-white border border-amber-200/90 space-y-0.5">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] font-extrabold text-amber-700 bg-white/95 px-1.5 py-0.5 rounded-md border border-amber-200/70">
+                      03
+                    </span>
+                    <Sparkles className="w-3.5 h-3.5 text-amber-600 hidden sm:block" />
+                  </div>
+                  <motion.div
+                    key={filteredCountries.length}
+                    initial={{ scale: 0.9, opacity: 0.6 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    className="font-mono text-base sm:text-lg font-extrabold text-amber-700 tabular-nums pt-0.5"
+                  >
+                    {filteredCountries.length}
+                  </motion.div>
+                  <div className="text-[11px] font-semibold text-amber-950/80 leading-tight">
+                    Live Matches
+                  </div>
+                </div>
+              </div>
+
+              {/* Unified Search Bar + Openable/Closable Filters Toggle + Atlas / Compare */}
+              <div className="space-y-2.5 pt-1">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                  <div className="relative flex-1 group">
+                    <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-indigo-600 text-white flex items-center justify-center absolute left-2 top-1/2 -translate-y-1/2 shadow-xs pointer-events-none">
+                      <Search className="w-4 h-4" />
+                    </div>
+                    <input
+                      type="text"
+                      aria-label="Search destinations by country name, climate type, or visa keyword"
+                      placeholder="Search country, climate, or visa (D7, 0% tax)..."
+                      value={searchQuery}
+                      onChange={e => setSearchQuery(e.target.value)}
+                      className="w-full pl-12 pr-20 py-2.5 sm:py-3 bg-white hover:bg-white focus:bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm font-medium rounded-xl sm:rounded-2xl border border-slate-200/90 focus:border-indigo-400 focus:outline-none focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-2xs"
+                    />
+                    <div className="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+                      {searchQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="p-1 rounded-lg bg-slate-200/70 hover:bg-slate-300 text-slate-600 hover:text-slate-900 transition-colors cursor-pointer"
+                          title="Clear search query"
+                          aria-label="Clear search"
+                        >
+                          <X className="w-3.5 h-3.5" />
+                        </button>
+                      )}
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[11px] font-bold">
+                        {filteredCountries.length}/{countries.length}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Flexible Filter Drawer Toggle (Desktop & Mobile) + Map + Compare */}
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setFiltersOpen(prev => !prev)}
+                      aria-expanded={filtersOpen}
+                      className={`px-3.5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs ${
+                        filtersOpen
+                          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                          : activeFilterCount > 0
+                          ? 'bg-indigo-50 text-indigo-950 border-indigo-300 hover:bg-indigo-100'
+                          : 'bg-white text-slate-800 border-slate-200/90 hover:border-indigo-300 hover:bg-indigo-50/40'
+                      }`}
+                    >
+                      <SlidersHorizontal className={`w-4 h-4 ${filtersOpen ? 'text-teal-300' : 'text-indigo-600'}`} />
+                      <span>{filtersOpen ? 'Hide Filters' : 'Filters & Sort'}</span>
+                      {activeFilterCount > 0 && (
+                        <span
+                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold ${
+                            filtersOpen
+                              ? 'bg-teal-400 text-slate-950'
+                              : 'bg-indigo-600 text-white'
+                          }`}
+                        >
+                          {activeFilterCount}
+                        </span>
+                      )}
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          filtersOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+
                     <motion.button
+                      type="button"
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={() => setCurrentView('compare')}
-                      className="px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs sm:text-sm hover:from-amber-600 hover:to-orange-700 transition-all flex items-center justify-center gap-2 shadow-sm cursor-pointer"
+                      onClick={() => setShowMap(!showMap)}
+                      className={`px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl border transition-all flex items-center gap-2 shadow-2xs cursor-pointer ${
+                        showMap
+                          ? 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 text-white border-transparent shadow-sm'
+                          : 'bg-white text-slate-800 border-teal-200/90 hover:border-indigo-300 hover:bg-teal-50/40'
+                      }`}
                     >
-                      <Scale className="w-4 h-4" />
-                      <span>Compare ({comparedCountryIds.length})</span>
+                      <Map className={`w-4 h-4 ${showMap ? 'text-white' : 'text-teal-600'}`} />
+                      <span className="hidden sm:inline">{showMap ? 'Hide Atlas' : 'World Atlas'}</span>
+                      <span className="sm:hidden">{showMap ? 'Hide Map' : 'Atlas'}</span>
                     </motion.button>
-                  )}
 
-                  <motion.button
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => setShowMap(!showMap)}
-                    className={`px-4 py-3 text-xs sm:text-sm font-bold rounded-2xl border transition-all flex items-center gap-2 shadow-2xs cursor-pointer ${
-                      showMap
-                        ? 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 text-white border-transparent shadow-sm'
-                        : 'bg-gradient-to-r from-teal-50/90 via-indigo-50/70 to-amber-50/90 text-slate-800 border-teal-200/90 hover:border-indigo-300'
-                    }`}
-                  >
-                    <Map className={`w-4 h-4 ${showMap ? 'text-white' : 'text-teal-600'}`} />
-                    <span>{showMap ? 'Hide Spatial Atlas' : 'Interactive World Atlas'}</span>
-                  </motion.button>
-                </div>
-              </div>
-
-              {/* Dynamic Strip Below Search Bar: Auto-Loaded Countries While Typing OR Most Searched Countries & Keywords When Idle */}
-              {searchQuery.trim() !== '' ? (
-                <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-teal-50/80 via-indigo-50/65 to-sky-50/80 border border-indigo-200/80 space-y-2.5 shadow-2xs">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                    <div className="flex items-center gap-2">
-                      <span className="font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-teal-600" />
-                        <span>
-                          Auto-Loaded Search Results ({autoLoadedSearchCountries.length}{' '}
-                          {autoLoadedSearchCountries.length === 1 ? 'Country' : 'Countries'})
-                        </span>
-                      </span>
-                      {filteredCountries.length !== autoLoadedSearchCountries.length &&
-                        autoLoadedSearchCountries.length > 0 && (
-                          <span className="px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-900 border border-amber-300/80 font-bold text-[10px]">
-                            Click any country to include across all regions/filters
-                          </span>
-                        )}
-                    </div>
-                    <span className="text-slate-500 font-medium hidden sm:inline">
-                      Click a country to spotlight its card below or open its full Dossier
-                    </span>
+                    {comparedCountryIds.length >= 2 && (
+                      <motion.button
+                        type="button"
+                        whileHover={{ scale: 1.02 }}
+                        whileTap={{ scale: 0.98 }}
+                        onClick={() => setCurrentView('compare')}
+                        className="px-3.5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold text-xs sm:text-sm hover:from-amber-600 hover:to-orange-700 transition-all flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+                      >
+                        <Scale className="w-4 h-4" />
+                        <span>Compare ({comparedCountryIds.length})</span>
+                      </motion.button>
+                    )}
                   </div>
+                </div>
 
-                  {autoLoadedSearchCountries.length > 0 ? (
-                    <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
-                      {autoLoadedSearchCountries.slice(0, 12).map(
-                        ({ country, nomadProfile, matchedContext, isHiddenByOtherFilters }) => {
-                          const isExactMatch =
-                            searchQuery.trim().toLowerCase() === country.name.toLowerCase();
-                          return (
-                            <div
-                              key={country.id}
-                              className={`inline-flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition-all shadow-2xs ${
-                                isExactMatch
-                                  ? 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 text-white border-indigo-500'
-                                  : isHiddenByOtherFilters
-                                  ? 'bg-amber-50/90 hover:bg-amber-100/80 text-slate-800 border-amber-300/90'
-                                  : 'bg-white/95 hover:bg-indigo-50/90 text-slate-800 border-indigo-200/80'
-                              }`}
-                            >
-                              <button
-                                type="button"
-                                onClick={() => {
-                                  if (isHiddenByOtherFilters) {
-                                    resetFilters();
-                                  }
-                                  setSearchQuery(country.name);
-                                }}
-                                className="inline-flex items-center gap-1.5 cursor-pointer text-left"
-                                title={`Filter Explore Havens to ${country.name}`}
-                              >
-                                <CountryFlag
-                                  countryName={country.name}
-                                  countryCode={country.code}
-                                  fallbackEmoji={country.flag}
-                                  className="w-4 h-4 rounded-xs shrink-0"
-                                />
-                                <span>{country.name}</span>
-                                <span
-                                  className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md hidden md:inline ${
-                                    isExactMatch
-                                      ? 'bg-white/20 text-white'
-                                      : 'bg-slate-100 text-slate-600'
-                                  }`}
-                                >
-                                  {matchedContext}
-                                </span>
-                                <span
-                                  className={`text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md ${
-                                    isExactMatch
-                                      ? 'bg-white/20 text-white'
-                                      : 'bg-emerald-50 text-emerald-800 border border-emerald-200/80'
-                                  }`}
-                                >
-                                  $
-                                  {(currentPersona === 'nomad'
-                                    ? nomadProfile.monthlyNomadBurnUSD
-                                    : country.costOfLiving.monthlyBudgetCoupleUSD
-                                  ).toLocaleString()}
-                                  /mo
-                                </span>
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => navigateToCountry(country.id)}
-                                className={`px-2 py-0.5 rounded-lg text-[10px] font-extrabold transition-colors cursor-pointer inline-flex items-center gap-0.5 ${
+                {/* Dynamic Strip Below Search Bar: Auto-Loaded Countries While Typing OR Most Searched When Idle */}
+                {searchQuery.trim() !== '' ? (
+                  <div className="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-teal-50/80 via-indigo-50/65 to-sky-50/80 border border-indigo-200/80 space-y-2.5 shadow-2xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <div className="flex items-center gap-2">
+                        <span className="font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+                          <Sparkles className="w-3.5 h-3.5 text-teal-600" />
+                          <span>
+                            Auto-Loaded Search Results ({autoLoadedSearchCountries.length}{' '}
+                            {autoLoadedSearchCountries.length === 1 ? 'Country' : 'Countries'})
+                          </span>
+                        </span>
+                        {filteredCountries.length !== autoLoadedSearchCountries.length &&
+                          autoLoadedSearchCountries.length > 0 && (
+                            <span className="px-2 py-0.5 rounded-full bg-amber-100/90 text-amber-900 border border-amber-300/80 font-bold text-[10px]">
+                              Click any country to include across all regions/filters
+                            </span>
+                          )}
+                      </div>
+                      <span className="text-slate-500 font-medium hidden sm:inline">
+                        Click a country to spotlight or open its Dossier
+                      </span>
+                    </div>
+
+                    {autoLoadedSearchCountries.length > 0 ? (
+                      <div className="flex items-center gap-2 overflow-x-auto pb-1 pt-0.5">
+                        {autoLoadedSearchCountries.slice(0, 12).map(
+                          ({ country, nomadProfile, matchedContext, isHiddenByOtherFilters }) => {
+                            const isExactMatch =
+                              searchQuery.trim().toLowerCase() === country.name.toLowerCase();
+                            return (
+                              <div
+                                key={country.id}
+                                className={`inline-flex items-center gap-2 pl-2.5 pr-1.5 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition-all shadow-2xs ${
                                   isExactMatch
-                                    ? 'bg-white text-indigo-950 hover:bg-indigo-50'
-                                    : 'bg-indigo-100/90 hover:bg-indigo-600 text-indigo-950 hover:text-white'
+                                    ? 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 text-white border-indigo-500'
+                                    : isHiddenByOtherFilters
+                                    ? 'bg-amber-50/90 hover:bg-amber-100/80 text-slate-800 border-amber-300/90'
+                                    : 'bg-white/95 hover:bg-indigo-50/90 text-slate-800 border-indigo-200/80'
                                 }`}
-                                title={`Open full ${country.name} dossier`}
                               >
-                                <span>Dossier</span>
-                                <ChevronRight className="w-3 h-3" />
-                              </button>
-                            </div>
-                          );
-                        }
-                      )}
-                    </div>
-                  ) : (
-                    <div className="text-xs font-semibold text-rose-700 bg-rose-50/90 border border-rose-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                      <span>No countries or keywords matched &ldquo;{searchQuery.trim()}&rdquo;.</span>
-                      <button
-                        type="button"
-                        onClick={() => setSearchQuery('')}
-                        className="text-[11px] font-extrabold underline cursor-pointer"
-                      >
-                        Clear search
-                      </button>
-                    </div>
-                  )}
-                </div>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    if (isHiddenByOtherFilters) {
+                                      resetFilters();
+                                    }
+                                    setSearchQuery(country.name);
+                                  }}
+                                  className="inline-flex items-center gap-1.5 cursor-pointer text-left"
+                                  title={`Filter Explore Havens to ${country.name}`}
+                                >
+                                  <CountryFlag
+                                    countryName={country.name}
+                                    countryCode={country.code}
+                                    fallbackEmoji={country.flag}
+                                    className="w-4 h-4 rounded-xs shrink-0"
+                                  />
+                                  <span>{country.name}</span>
+                                  <span
+                                    className={`text-[10px] font-medium px-1.5 py-0.5 rounded-md hidden md:inline ${
+                                      isExactMatch
+                                        ? 'bg-white/20 text-white'
+                                        : 'bg-slate-100 text-slate-600'
+                                    }`}
+                                  >
+                                    {matchedContext}
+                                  </span>
+                                  <span
+                                    className={`text-[10px] font-mono font-extrabold px-1.5 py-0.5 rounded-md ${
+                                      isExactMatch
+                                        ? 'bg-white/20 text-white'
+                                        : 'bg-emerald-50 text-emerald-800 border border-emerald-200/80'
+                                    }`}
+                                  >
+                                    $
+                                    {(currentPersona === 'nomad'
+                                      ? nomadProfile.monthlyNomadBurnUSD
+                                      : country.costOfLiving.monthlyBudgetCoupleUSD
+                                    ).toLocaleString()}
+                                    /mo
+                                  </span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => navigateToCountry(country.id)}
+                                  className={`px-2 py-0.5 rounded-lg text-[10px] font-extrabold transition-colors cursor-pointer inline-flex items-center gap-0.5 ${
+                                    isExactMatch
+                                      ? 'bg-white text-indigo-950 hover:bg-indigo-50'
+                                      : 'bg-indigo-100/90 hover:bg-indigo-600 text-indigo-950 hover:text-white'
+                                  }`}
+                                  title={`Open full ${country.name} dossier`}
+                                >
+                                  <span>Dossier</span>
+                                  <ChevronRight className="w-3 h-3" />
+                                </button>
+                              </div>
+                            );
+                          }
+                        )}
+                      </div>
+                    ) : (
+                      <div className="text-xs font-semibold text-rose-700 bg-rose-50/90 border border-rose-200/80 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+                        <span>No countries or keywords matched &ldquo;{searchQuery.trim()}&rdquo;.</span>
+                        <button
+                          type="button"
+                          onClick={() => setSearchQuery('')}
+                          className="text-[11px] font-extrabold underline cursor-pointer"
+                        >
+                          Clear search
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mr-1 flex items-center gap-1">
+                      <Sparkles className="w-3 h-3 text-teal-600" />
+                      <span>Most Searched:</span>
+                    </span>
+                    {mostSearchedCountries.map((country, idx) => {
+                      const pillPalettes = [
+                        'bg-teal-50/90 text-teal-950 border-teal-200/90 hover:bg-teal-100/80',
+                        'bg-indigo-50/90 text-indigo-950 border-indigo-200/90 hover:bg-indigo-100/80',
+                        'bg-sky-50/90 text-sky-950 border-sky-200/90 hover:bg-sky-100/80',
+                        'bg-violet-50/90 text-violet-950 border-violet-200/90 hover:bg-violet-100/80',
+                        'bg-emerald-50/90 text-emerald-950 border-emerald-200/90 hover:bg-emerald-100/80',
+                      ];
+                      const palette = pillPalettes[idx % pillPalettes.length];
+                      return (
+                        <motion.button
+                          key={country.id}
+                          type="button"
+                          whileHover={{ y: -1.5 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => setSearchQuery(country.name)}
+                          className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 border cursor-pointer inline-flex items-center gap-1.5 shadow-2xs ${palette}`}
+                        >
+                          <CountryFlag
+                            countryName={country.name}
+                            countryCode={country.code}
+                            fallbackEmoji={country.flag}
+                            className="w-3.5 h-3.5 rounded-xs shrink-0"
+                          />
+                          <span>{country.name}</span>
+                        </motion.button>
+                      );
+                    })}
+                    {mostSearchedKeywords.map(kw => {
+                      const isActive = searchQuery.toLowerCase() === kw.label.toLowerCase();
+                      return (
+                        <motion.button
+                          key={kw.label}
+                          type="button"
+                          whileHover={{ y: -1.5 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={() => setSearchQuery(isActive ? '' : kw.label)}
+                          className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 border cursor-pointer ${
+                            isActive ? `${kw.activeColor} shadow-xs` : kw.color
+                          }`}
+                        >
+                          {kw.label}
+                        </motion.button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Right Editorial Photography Column (5 cols) */}
+            <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-full bg-slate-900">
+              {!heroImgFailed ? (
+                <img
+                  src={exploreHavensHeroImg}
+                  alt="Expat neighbors strolling along a sunlit Mediterranean coastal promenade past outdoor cafe terraces and palm trees overlooking turquoise sea"
+                  referrerPolicy="no-referrer"
+                  onError={() => setHeroImgFailed(true)}
+                  className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                />
               ) : (
-                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mr-1 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 text-teal-600" />
-                    <span>Most Searched:</span>
-                  </span>
-                  {mostSearchedCountries.map((country, idx) => {
-                    const pillPalettes = [
-                      'bg-teal-50/90 text-teal-950 border-teal-200/90 hover:bg-teal-100/80',
-                      'bg-indigo-50/90 text-indigo-950 border-indigo-200/90 hover:bg-indigo-100/80',
-                      'bg-sky-50/90 text-sky-950 border-sky-200/90 hover:bg-sky-100/80',
-                      'bg-violet-50/90 text-violet-950 border-violet-200/90 hover:bg-violet-100/80',
-                      'bg-emerald-50/90 text-emerald-950 border-emerald-200/90 hover:bg-emerald-100/80',
-                    ];
-                    const palette = pillPalettes[idx % pillPalettes.length];
-                    return (
-                      <motion.button
-                        key={country.id}
-                        type="button"
-                        whileHover={{ y: -1.5 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSearchQuery(country.name)}
-                        className={`px-2.5 py-1 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 border cursor-pointer inline-flex items-center gap-1.5 shadow-2xs ${palette}`}
-                      >
-                        <CountryFlag
-                          countryName={country.name}
-                          countryCode={country.code}
-                          fallbackEmoji={country.flag}
-                          className="w-3.5 h-3.5 rounded-xs shrink-0"
-                        />
-                        <span>{country.name}</span>
-                      </motion.button>
-                    );
-                  })}
-                  {mostSearchedKeywords.map(kw => {
-                    const isActive = searchQuery.toLowerCase() === kw.label.toLowerCase();
-                    return (
-                      <motion.button
-                        key={kw.label}
-                        type="button"
-                        whileHover={{ y: -1.5 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSearchQuery(isActive ? '' : kw.label)}
-                        className={`px-2.5 py-1 rounded-xl text-xs font-semibold transition-all whitespace-nowrap shrink-0 border cursor-pointer ${
-                          isActive ? `${kw.activeColor} shadow-xs` : kw.color
-                        }`}
-                      >
-                        {kw.label}
-                      </motion.button>
-                    );
-                  })}
-                </div>
+                <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-teal-900 via-slate-900 to-indigo-900" />
               )}
-            </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/15 to-amber-500/10 pointer-events-none" />
 
-            {/* Collapsible Filter Stack on Mobile (< md); Always Visible on Desktop (>= md) */}
-            <div className={`${mobileFiltersOpen ? 'block' : 'hidden'} md:block space-y-5 md:space-y-6`}>
-            {/* Hairline Divider */}
-            <div className="border-t border-slate-200/80" />
-
-            {/* Zone 2: Multi-Colored Choco-Chip Selectors on Calm Matte Light Surfaces */}
-            <div className="space-y-2.5">
-              {/* Row A: Multi-Colored Region & Continent Choco Chips */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
-                <span className="text-[11px] font-bold tracking-wide text-stone-600 mr-1 shrink-0 flex items-center gap-1.5 px-1">
-                  <Globe2 className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                  <span>Region:</span>
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-                  {REGION_CHIPS.map(chip => {
-                    const isSelected = selectedRegion === chip.value;
-                    return (
-                      <motion.button
-                        key={chip.value}
-                        type="button"
-                        whileHover={{ y: -1, scale: 1.02 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSelectedRegion(chip.value)}
-                        className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
-                          isSelected ? chip.active : chip.idle
-                        }`}
-                      >
-                        {chip.value}
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Row B: Multi-Colored Climate Zone Choco Chips */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
-                <span className="text-[11px] font-bold tracking-wide text-stone-600 mr-1 shrink-0 flex items-center gap-1.5 px-1">
-                  <Sun className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                  <span>Climate Zone:</span>
-                </span>
-                <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-                  {CLIMATE_CHOCO_CHIPS.map(chip => {
-                    const isSelected = selectedClimate === chip.value;
-                    const Icon = chip.icon;
-                    return (
-                      <motion.button
-                        key={chip.value}
-                        type="button"
-                        whileHover={{ y: -1, scale: 1.02 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSelectedClimate(chip.value)}
-                        className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
-                          isSelected ? chip.active : chip.idle
-                        }`}
-                      >
-                        <Icon className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : ''}`} />
-                        <span>{chip.label}</span>
-                      </motion.button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Row C: Multi-Colored Sort By Choco Chips + Reset Action */}
-              <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
-                <div className="flex items-center justify-between w-full sm:w-auto gap-2 mr-1 shrink-0 px-1">
-                  <span className="text-[11px] font-bold tracking-wide text-stone-600 flex items-center gap-1.5">
-                    <SlidersHorizontal className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                    <span>Sort By:</span>
+              {/* Grounded Live Snapshot Caption at Bottom of Photo */}
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 p-3.5 sm:p-4 rounded-2xl bg-slate-950/60 backdrop-blur-md border border-white/20 text-white">
+                <p className="font-display text-sm sm:text-base font-bold tracking-tight text-white">
+                  Live cost, visa &amp; lifestyle intelligence across {countries.length} destinations
+                </p>
+                <p className="text-xs text-white/90 flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1">
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-teal-300">
+                    <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
+                    <span>
+                      {currentPersona === 'retiree'
+                        ? 'Couple lease budgets & retirement visas'
+                        : 'Turnkey nomad burn & verified fiber'}
+                    </span>
                   </span>
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.96 }}
-                    onClick={resetFilters}
-                    className="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 flex items-center gap-1 transition-all cursor-pointer"
-                  >
-                    <RotateCcw className="w-3 h-3" />
-                    <span>Reset</span>
-                  </motion.button>
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-                  {SORT_CHOCO_CHIPS.map(chip => {
-                    const isSelected = sortBy === chip.value;
-                    const Icon = chip.icon;
-                    return (
-                      <motion.button
-                        key={chip.value}
-                        type="button"
-                        whileHover={{ y: -1, scale: 1.02 }}
-                        whileTap={{ scale: 0.96 }}
-                        onClick={() => setSortBy(chip.value)}
-                        className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
-                          isSelected ? chip.active : chip.idle
-                        }`}
-                      >
-                        <Icon className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : ''}`} />
-                        <span>{chip.label}</span>
-                      </motion.button>
-                    );
-                  })}
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.03 }}
-                    whileTap={{ scale: 0.97 }}
-                    onClick={resetFilters}
-                    className="hidden sm:inline-flex group px-3 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 items-center gap-1.5 transition-all cursor-pointer shrink-0 ml-auto"
-                    title="Reset all filters to default"
-                  >
-                    <RotateCcw className="w-3 h-3 group-hover:-rotate-90 transition-transform duration-300" />
-                    <span>Reset All</span>
-                  </motion.button>
-                </div>
+                  <span aria-hidden="true" className="text-white/40">·</span>
+                  <span className="font-semibold text-amber-300">
+                    {filteredCountries.length} matching havens
+                  </span>
+                </p>
               </div>
             </div>
+          </div>
 
-            {/* Zone 3: 3 Balanced Multi-Colored Granular Slider Cards */}
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-              
-              {/* Card 1: Max Monthly Budget (Emerald / Teal Theme) */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.2 }}
-                className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50/75 via-teal-50/50 to-white border border-emerald-200/80 shadow-2xs flex flex-col justify-between gap-2"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
-                    <span className="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
-                      <DollarSign className="w-3.5 h-3.5" />
-                    </span>
-                    <span>Couple Budget</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-emerald-200/90 font-mono tabular-nums text-[11px] font-extrabold text-emerald-800 shadow-2xs">
-                    {budgetMax >= 3500 ? 'Any ($3.5k+)' : `≤ $${budgetMax.toLocaleString()}/mo`}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={1000}
-                  max={3500}
-                  step={50}
-                  value={budgetMax}
-                  onChange={e => setBudgetMax(Number(e.target.value))}
-                  className="w-full accent-emerald-600 cursor-pointer"
-                />
-                <div className="flex justify-between text-[10px] text-emerald-800/70 font-mono font-semibold">
-                  <span>$1,000</span>
-                  <span>$2,250</span>
-                  <span>$3,500+</span>
-                </div>
-              </motion.div>
-
-              {/* Card 2: Visa Complexity (Indigo / Violet Theme) */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.2 }}
-                className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50/75 via-violet-50/45 to-white border border-indigo-200/80 shadow-2xs flex flex-col justify-between gap-2"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
-                    <span className="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-700 flex items-center justify-center">
-                      <Shield className="w-3.5 h-3.5" />
-                    </span>
-                    <span>Visa Ease</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-indigo-200/90 font-mono tabular-nums text-[11px] font-extrabold text-indigo-800 shadow-2xs">
-                    {visaDifficultyMax === 5 ? 'Any Tier (1–5)' : `Tier ≤ ${visaDifficultyMax}`}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={1}
-                  max={5}
-                  value={visaDifficultyMax}
-                  onChange={e => setVisaDifficultyMax(Number(e.target.value))}
-                  className="w-full accent-indigo-600 cursor-pointer"
-                />
-                <div className="flex justify-between text-[10px] text-indigo-800/70 font-semibold">
-                  <span>1 (Easiest)</span>
-                  <span>3 (Moderate)</span>
-                  <span>5 (Strict)</span>
-                </div>
-              </motion.div>
-
-              {/* Card 3: Max Visa Income Requirement (Sky / Cyan Theme) */}
-              <motion.div
-                whileHover={{ y: -2 }}
-                transition={{ duration: 0.2 }}
-                className="p-3.5 rounded-2xl bg-gradient-to-br from-sky-50/80 via-cyan-50/45 to-white border border-sky-200/80 shadow-2xs flex flex-col justify-between gap-2"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-sky-950 flex items-center gap-1.5">
-                    <span className="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-700 flex items-center justify-center">
-                      <Scale className="w-3.5 h-3.5" />
-                    </span>
-                    <span>Visa Income Req.</span>
-                  </span>
-                  <span className="px-2 py-0.5 rounded-md bg-white border border-sky-200/90 font-mono tabular-nums text-[11px] font-extrabold text-sky-800 shadow-2xs">
-                    {visaIncomeMax >= 3500 ? 'Any Income' : `≤ $${visaIncomeMax.toLocaleString()}/mo`}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={700}
-                  max={3500}
-                  step={100}
-                  value={visaIncomeMax}
-                  onChange={e => setVisaIncomeMax(Number(e.target.value))}
-                  className="w-full accent-sky-600 cursor-pointer"
-                />
-                <div className="flex justify-between text-[10px] text-sky-800/70 font-mono font-semibold">
-                  <span>$700</span>
-                  <span>$2,100</span>
-                  <span>$3,500+</span>
-                </div>
-              </motion.div>
-
-            </div>
-
-            {/* Zone 4: Status Strip, Active Filter Chips & Discreet Lifestyle Toggle */}
-            <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          {/* Compact Summary Strip When Collapsible Filter Drawer Is Closed */}
+          {!filtersOpen && (
+            <div className="relative px-5 sm:px-8 py-3 bg-white/80 backdrop-blur-sm border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div className="flex flex-wrap items-center gap-2 text-slate-600">
                 <span>
                   Showing <strong className="font-mono font-extrabold text-slate-900">{filteredCountries.length}</strong> of{' '}
-                  <strong className="font-mono font-extrabold text-slate-900">{countries.length}</strong> verified retirement havens
+                  <strong className="font-mono font-extrabold text-slate-900">{countries.length}</strong> verified havens
                 </span>
-
-                {hasActiveFilters && (
-                  <button
-                    onClick={resetFilters}
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-[11px] transition-colors cursor-pointer"
-                  >
-                    <X className="w-3 h-3" />
-                    <span>Clear active filters</span>
-                  </button>
+                {selectedRegion !== 'All' && (
+                  <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-[11px]">
+                    Region: {selectedRegion}
+                  </span>
+                )}
+                {selectedClimate !== 'All' && (
+                  <span className="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-bold text-[11px]">
+                    Climate: {selectedClimate}
+                  </span>
+                )}
+                {budgetMax < 3500 && (
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-[11px]">
+                    Budget ≤ ${budgetMax.toLocaleString()}/mo
+                  </span>
+                )}
+                {visaDifficultyMax < 5 && (
+                  <span className="px-2 py-0.5 rounded-full bg-violet-50 text-violet-800 border border-violet-200 font-bold text-[11px]">
+                    Visa Tier ≤ {visaDifficultyMax}
+                  </span>
+                )}
+                {visaIncomeMax < 3500 && (
+                  <span className="px-2 py-0.5 rounded-full bg-sky-50 text-sky-800 border border-sky-200 font-bold text-[11px]">
+                    Income Req ≤ ${visaIncomeMax.toLocaleString()}/mo
+                  </span>
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
-                <HeartHandshake className="w-3.5 h-3.5 text-violet-600" />
-                <span className="text-[11px] text-slate-600 font-semibold">Dating &amp; Lifestyle Dynamics:</span>
-                <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 text-violet-900 border border-violet-200 shadow-2xs">
-                  Active &amp; Visible Everywhere
-                </span>
+              <div className="flex items-center gap-2.5">
+                {hasActiveFilters && (
+                  <button
+                    type="button"
+                    onClick={resetFilters}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] transition-colors cursor-pointer"
+                  >
+                    <X className="w-3 h-3" />
+                    <span>Clear filters</span>
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setFiltersOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-800 hover:text-indigo-900 font-bold text-[11px] transition-colors cursor-pointer"
+                >
+                  <SlidersHorizontal className="w-3 h-3 text-indigo-600" />
+                  <span>Open Region, Climate, Sort &amp; Budget Filters</span>
+                  <ChevronDown className="w-3 h-3" />
+                </button>
               </div>
             </div>
-            </div>
+          )}
 
-          </motion.div>
+          {/* Flexible Openable / Closable Filter Drawer (Desktop & Mobile) */}
+          <AnimatePresence initial={false}>
+            {filtersOpen && (
+              <motion.div
+                initial={{ height: 0, opacity: 0 }}
+                animate={{ height: 'auto', opacity: 1 }}
+                exit={{ height: 0, opacity: 0 }}
+                transition={{ duration: 0.25, ease: 'easeInOut' }}
+                className="overflow-hidden bg-white/95 backdrop-blur-sm border-t border-slate-200/80"
+              >
+                <div className="p-5 sm:p-7 space-y-5 md:space-y-6">
+                  {/* Drawer Header */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+                    <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                      <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600" />
+                      <span>Granular Destination Filters &amp; Sliders</span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setFiltersOpen(false)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                    >
+                      <span>Collapse Filters</span>
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
 
-        </div>
+                  {/* Zone 2: Multi-Colored Choco-Chip Selectors on Calm Matte Light Surfaces */}
+                  <div className="space-y-2.5">
+                    {/* Row A: Multi-Colored Region & Continent Choco Chips */}
+                    <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
+                      <span className="text-[11px] font-bold tracking-wide text-stone-600 mr-1 shrink-0 flex items-center gap-1.5 px-1">
+                        <Globe2 className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                        <span>Region:</span>
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                        {REGION_CHIPS.map(chip => {
+                          const isSelected = selectedRegion === chip.value;
+                          return (
+                            <motion.button
+                              key={chip.value}
+                              type="button"
+                              whileHover={{ y: -1, scale: 1.02 }}
+                              whileTap={{ scale: 0.96 }}
+                              onClick={() => setSelectedRegion(chip.value)}
+                              className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer ${
+                                isSelected ? chip.active : chip.idle
+                              }`}
+                            >
+                              {chip.value}
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Row B: Multi-Colored Climate Zone Choco Chips */}
+                    <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
+                      <span className="text-[11px] font-bold tracking-wide text-stone-600 mr-1 shrink-0 flex items-center gap-1.5 px-1">
+                        <Sun className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                        <span>Climate Zone:</span>
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                        {CLIMATE_CHOCO_CHIPS.map(chip => {
+                          const isSelected = selectedClimate === chip.value;
+                          const Icon = chip.icon;
+                          return (
+                            <motion.button
+                              key={chip.value}
+                              type="button"
+                              whileHover={{ y: -1, scale: 1.02 }}
+                              whileTap={{ scale: 0.96 }}
+                              onClick={() => setSelectedClimate(chip.value)}
+                              className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
+                                isSelected ? chip.active : chip.idle
+                              }`}
+                            >
+                              <Icon className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : ''}`} />
+                              <span>{chip.label}</span>
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* Row C: Multi-Colored Sort By Choco Chips + Reset Action */}
+                    <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
+                      <div className="flex items-center justify-between w-full sm:w-auto gap-2 mr-1 shrink-0 px-1">
+                        <span className="text-[11px] font-bold tracking-wide text-stone-600 flex items-center gap-1.5">
+                          <SlidersHorizontal className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                          <span>Sort By:</span>
+                        </span>
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.96 }}
+                          onClick={resetFilters}
+                          className="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 flex items-center gap-1 transition-all cursor-pointer"
+                        >
+                          <RotateCcw className="w-3 h-3" />
+                          <span>Reset</span>
+                        </motion.button>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                        {SORT_CHOCO_CHIPS.map(chip => {
+                          const isSelected = sortBy === chip.value;
+                          const Icon = chip.icon;
+                          return (
+                            <motion.button
+                              key={chip.value}
+                              type="button"
+                              whileHover={{ y: -1, scale: 1.02 }}
+                              whileTap={{ scale: 0.96 }}
+                              onClick={() => setSortBy(chip.value)}
+                              className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
+                                isSelected ? chip.active : chip.idle
+                              }`}
+                            >
+                              <Icon className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : ''}`} />
+                              <span>{chip.label}</span>
+                            </motion.button>
+                          );
+                        })}
+                        <motion.button
+                          type="button"
+                          whileHover={{ scale: 1.03 }}
+                          whileTap={{ scale: 0.97 }}
+                          onClick={resetFilters}
+                          className="hidden sm:inline-flex group px-3 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 items-center gap-1.5 transition-all cursor-pointer shrink-0 ml-auto"
+                          title="Reset all filters to default"
+                        >
+                          <RotateCcw className="w-3 h-3 group-hover:-rotate-90 transition-transform duration-300" />
+                          <span>Reset All</span>
+                        </motion.button>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Zone 3: 3 Balanced Multi-Colored Granular Slider Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    {/* Card 1: Max Monthly Budget (Emerald / Teal Theme) */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-3.5 rounded-2xl bg-gradient-to-br from-emerald-50/75 via-teal-50/50 to-white border border-emerald-200/80 shadow-2xs flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-emerald-950 flex items-center gap-1.5">
+                          <span className="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
+                            <DollarSign className="w-3.5 h-3.5" />
+                          </span>
+                          <span>Couple Budget</span>
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white border border-emerald-200/90 font-mono tabular-nums text-[11px] font-extrabold text-emerald-800 shadow-2xs">
+                          {budgetMax >= 3500 ? 'Any ($3.5k+)' : `≤ $${budgetMax.toLocaleString()}/mo`}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={1000}
+                        max={3500}
+                        step={50}
+                        value={budgetMax}
+                        onChange={e => setBudgetMax(Number(e.target.value))}
+                        className="w-full accent-emerald-600 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-emerald-800/70 font-mono font-semibold">
+                        <span>$1,000</span>
+                        <span>$2,250</span>
+                        <span>$3,500+</span>
+                      </div>
+                    </motion.div>
+
+                    {/* Card 2: Visa Complexity (Indigo / Violet Theme) */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-3.5 rounded-2xl bg-gradient-to-br from-indigo-50/75 via-violet-50/45 to-white border border-indigo-200/80 shadow-2xs flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-indigo-950 flex items-center gap-1.5">
+                          <span className="w-6 h-6 rounded-lg bg-indigo-500/15 text-indigo-700 flex items-center justify-center">
+                            <Shield className="w-3.5 h-3.5" />
+                          </span>
+                          <span>Visa Ease</span>
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white border border-indigo-200/90 font-mono tabular-nums text-[11px] font-extrabold text-indigo-800 shadow-2xs">
+                          {visaDifficultyMax === 5 ? 'Any Tier (1–5)' : `Tier ≤ ${visaDifficultyMax}`}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={1}
+                        max={5}
+                        value={visaDifficultyMax}
+                        onChange={e => setVisaDifficultyMax(Number(e.target.value))}
+                        className="w-full accent-indigo-600 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-indigo-800/70 font-semibold">
+                        <span>1 (Easiest)</span>
+                        <span>3 (Moderate)</span>
+                        <span>5 (Strict)</span>
+                      </div>
+                    </motion.div>
+
+                    {/* Card 3: Max Visa Income Requirement (Sky / Cyan Theme) */}
+                    <motion.div
+                      whileHover={{ y: -2 }}
+                      transition={{ duration: 0.2 }}
+                      className="p-3.5 rounded-2xl bg-gradient-to-br from-sky-50/80 via-cyan-50/45 to-white border border-sky-200/80 shadow-2xs flex flex-col justify-between gap-2"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-sky-950 flex items-center gap-1.5">
+                          <span className="w-6 h-6 rounded-lg bg-sky-500/15 text-sky-700 flex items-center justify-center">
+                            <Scale className="w-3.5 h-3.5" />
+                          </span>
+                          <span>Visa Income Req.</span>
+                        </span>
+                        <span className="px-2 py-0.5 rounded-md bg-white border border-sky-200/90 font-mono tabular-nums text-[11px] font-extrabold text-sky-800 shadow-2xs">
+                          {visaIncomeMax >= 3500 ? 'Any Income' : `≤ $${visaIncomeMax.toLocaleString()}/mo`}
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={700}
+                        max={3500}
+                        step={100}
+                        value={visaIncomeMax}
+                        onChange={e => setVisaIncomeMax(Number(e.target.value))}
+                        className="w-full accent-sky-600 cursor-pointer"
+                      />
+                      <div className="flex justify-between text-[10px] text-sky-800/70 font-mono font-semibold">
+                        <span>$700</span>
+                        <span>$2,100</span>
+                        <span>$3,500+</span>
+                      </div>
+                    </motion.div>
+                  </div>
+
+                  {/* Zone 4: Status Strip & Discreet Lifestyle Tag */}
+                  <div className="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div className="flex flex-wrap items-center gap-2 text-slate-600">
+                      <span>
+                        Showing <strong className="font-mono font-extrabold text-slate-900">{filteredCountries.length}</strong> of{' '}
+                        <strong className="font-mono font-extrabold text-slate-900">{countries.length}</strong> verified retirement havens
+                      </span>
+
+                      {hasActiveFilters && (
+                        <button
+                          type="button"
+                          onClick={resetFilters}
+                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-[11px] transition-colors cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                          <span>Clear active filters</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <HeartHandshake className="w-3.5 h-3.5 text-violet-600" />
+                      <span className="text-[11px] text-slate-600 font-semibold">Dating &amp; Lifestyle Dynamics:</span>
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 text-violet-900 border border-violet-200 shadow-2xs">
+                        Active &amp; Visible Everywhere
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
       </section>
 
       {/* Main Directory Container (Full 1440px Desktop Presence for 4-Up Cards) */}
