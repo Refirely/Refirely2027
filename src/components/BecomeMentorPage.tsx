@@ -163,8 +163,6 @@ export const BecomeMentorPage: React.FC = () => {
   const [languagesSpoken, setLanguagesSpoken] = useState<string[]>(['English', 'Hindi']);
   const [payoutPreference, setPayoutPreference] = useState('');
   const [shortBio, setShortBio] = useState('');
-  const [fireJourney, setFireJourney] = useState('');
-  const [inspiration, setInspiration] = useState('');
   const [currentNetWorth, setCurrentNetWorth] = useState('');
   const [keepNetWorthPrivate, setKeepNetWorthPrivate] = useState<boolean>(true);
   const [adminMessage, setAdminMessage] = useState('');
@@ -252,14 +250,16 @@ export const BecomeMentorPage: React.FC = () => {
         if (existingInsider.languagesSpoken?.length) {
           setLanguagesSpoken(existingInsider.languagesSpoken);
         }
-        if (existingInsider.shortBio) {
-          setShortBio(existingInsider.shortBio);
-        }
-        if (existingInsider.fireJourney) {
-          setFireJourney(existingInsider.fireJourney);
-        }
-        if (existingInsider.inspiration) {
-          setInspiration(existingInsider.inspiration);
+        const legacyCombinedStory = [
+          existingInsider.shortBio,
+          existingInsider.inspiration,
+          existingInsider.fireJourney,
+        ]
+          .map(part => (part || '').trim())
+          .filter(Boolean)
+          .join('\n\n');
+        if (legacyCombinedStory) {
+          setShortBio(legacyCombinedStory.slice(0, 2500));
         }
         if (typeof existingInsider.keepNetWorthPrivate === 'boolean') {
           setKeepNetWorthPrivate(existingInsider.keepNetWorthPrivate);
@@ -590,9 +590,7 @@ export const BecomeMentorPage: React.FC = () => {
     const appId = `mentor_th_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     const applicantUid = auth.currentUser?.uid || currentUserId;
 
-    const trimmedBio = shortBio.trim().slice(0, 1000);
-    const trimmedFireJourney = fireJourney.trim().slice(0, 2000);
-    const trimmedInspiration = inspiration.trim().slice(0, 1500);
+    const trimmedBio = shortBio.trim().slice(0, 2500);
     const trimmedCurrentNetWorth = currentNetWorth.trim().slice(0, 120);
     const trimmedAdminMessage = adminMessage.trim().slice(0, 2000);
 
@@ -624,8 +622,6 @@ export const BecomeMentorPage: React.FC = () => {
       languagesSpoken,
       payoutPreference: payoutPreference.trim(),
       ...(trimmedBio ? { bio: trimmedBio } : {}),
-      ...(trimmedFireJourney ? { fireJourney: trimmedFireJourney } : {}),
-      ...(trimmedInspiration ? { inspiration: trimmedInspiration } : {}),
       ...(trimmedCurrentNetWorth ? { currentNetWorth: trimmedCurrentNetWorth } : {}),
       keepNetWorthPrivate,
       ...(trimmedAdminMessage ? { adminMessage: trimmedAdminMessage } : {}),
@@ -658,8 +654,6 @@ export const BecomeMentorPage: React.FC = () => {
         expertiseTopics,
         languagesSpoken,
         ...(trimmedBio ? { shortBio: trimmedBio } : {}),
-        ...(trimmedFireJourney ? { fireJourney: trimmedFireJourney } : {}),
-        ...(trimmedInspiration ? { inspiration: trimmedInspiration } : {}),
         keepNetWorthPrivate,
         ...(!keepNetWorthPrivate && trimmedCurrentNetWorth
           ? { currentNetWorth: trimmedCurrentNetWorth }
@@ -1856,71 +1850,8 @@ export const BecomeMentorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* FIRE Journey, Inspiration & Current Net Worth (with Privacy Toggle) */}
-          <div className="space-y-4 pt-1">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {/* Your FIRE Journey */}
-              <div className="rounded-2xl border border-teal-200/90 bg-teal-50/40 p-4 space-y-2.5">
-                <label className="space-y-1.5 block">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-teal-950 flex items-center gap-1.5">
-                      <TrendingUp className="w-3.5 h-3.5 text-teal-700" />
-                      <span>Your FIRE Journey</span>
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-teal-100 border border-teal-300 text-teal-900 text-[10px] font-extrabold uppercase tracking-wider">
-                      Public After Approval
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-teal-900/85 leading-relaxed">
-                    Share how you built financial independence — savings rate, portfolio milestones, Lean/Fat FIRE approach, or how Thailand geoarbitrage fits your long-term plan.
-                  </p>
-                  <textarea
-                    rows={4}
-                    maxLength={2000}
-                    value={fireJourney}
-                    onChange={e => setFireJourney(e.target.value)}
-                    placeholder="e.g., Saved ~55% of income over 9 years in Bengaluru IT into Nifty index funds & global ETFs. Hit Coast/Lean FIRE in 2024 and shifted to Bangkok on a DTV while keeping monthly living burn around ₹1.3L."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-teal-200 bg-white focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 outline-none text-sm resize-y"
-                  />
-                </label>
-                <div className="flex items-center justify-between text-[10px] text-teal-800/80 font-medium">
-                  <span>Helps explorers relate to your real financial independence path.</span>
-                  <span className="font-mono">{fireJourney.length}/2000</span>
-                </div>
-              </div>
-
-              {/* What Inspired You */}
-              <div className="rounded-2xl border border-sky-200/90 bg-sky-50/40 p-4 space-y-2.5">
-                <label className="space-y-1.5 block">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-extrabold text-sky-950 flex items-center gap-1.5">
-                      <Lightbulb className="w-3.5 h-3.5 text-sky-700" />
-                      <span>What Inspired You?</span>
-                    </span>
-                    <span className="px-2 py-0.5 rounded-md bg-sky-100 border border-sky-300 text-sky-900 text-[10px] font-extrabold uppercase tracking-wider">
-                      Public After Approval
-                    </span>
-                  </div>
-                  <p className="text-[11px] text-sky-900/85 leading-relaxed">
-                    Tell fellow members what sparked your FIRE mindset or inspired your move to Thailand — a turning point, book, health/lifestyle shift, or family priority.
-                  </p>
-                  <textarea
-                    rows={4}
-                    maxLength={1500}
-                    value={inspiration}
-                    onChange={e => setInspiration(e.target.value)}
-                    placeholder="e.g., Years of late-night metro commutes made me question waiting until 60. A 3-week trip to Chiang Mai and discovering Indian FIRE communities showed me a calmer, healthier life was possible now."
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 outline-none text-sm resize-y"
-                  />
-                </label>
-                <div className="flex items-center justify-between text-[10px] text-sky-800/80 font-medium">
-                  <span>Displayed alongside your insider profile after Admin approval.</span>
-                  <span className="font-mono">{inspiration.length}/1500</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Current Net Worth (Optional) + Privacy Switch */}
+          {/* Current Net Worth (Optional) + Privacy Switch */}
+          <div className="pt-1">
             <div
               className={`rounded-2xl border p-4 sm:p-5 space-y-3.5 transition-colors ${
                 keepNetWorthPrivate
@@ -2008,35 +1939,64 @@ export const BecomeMentorPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Separate Text Areas: 1) Public About Me & 2) Private Message for Admin */}
+          {/* Separate Text Areas: 1) Merged Public Story (About Me, Inspiration & FIRE Journey) & 2) Private Message for Admin */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-1">
-            {/* 1. Public About Me (Visible ONLY after Admin Approval) */}
-            <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/40 p-4 space-y-2.5">
-              <label className="space-y-1.5 block">
+            {/* 1. Public About Me, Inspiration & FIRE Journey (Visible ONLY after Admin Approval) */}
+            <div className="rounded-2xl border border-emerald-200/90 bg-emerald-50/40 p-4 space-y-2.5 flex flex-col justify-between">
+              <div className="space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5">
+                  <label
+                    htmlFor="insider-public-story"
+                    className="text-xs font-extrabold text-emerald-950 flex items-center gap-1.5"
+                  >
                     <Globe className="w-3.5 h-3.5 text-emerald-700" />
-                    <span>About Me (For Public Profile Display)</span>
-                  </span>
+                    <span>About Me, Inspiration &amp; FIRE Journey (Public Profile Display)</span>
+                  </label>
                   <span className="px-2 py-0.5 rounded-md bg-emerald-100 border border-emerald-300 text-emerald-900 text-[10px] font-extrabold uppercase tracking-wider">
                     Public After Approval
                   </span>
                 </div>
-                <p className="text-[11px] text-emerald-900/85 leading-relaxed">
-                  <strong>Only this text</strong> (plus your display name, headshot, hub, origin city, tenure, visa type, expertise &amp; languages) will appear publicly on your profile &amp; Thailand Insider card <strong>after an Admin approves your application</strong>. It stays hidden from others while pending.
-                </p>
+
+                {/* Writing Prompts / Suggestions */}
+                <div className="rounded-xl bg-white/80 border border-emerald-200/70 p-3 space-y-1.5 text-[11px] text-emerald-950/90">
+                  <p className="font-extrabold text-emerald-900">
+                    Suggested things to cover in your story:
+                  </p>
+                  <ul className="space-y-1 leading-relaxed">
+                    <li className="flex items-start gap-1.5">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>About You:</strong> Where you moved from in India, your Thailand hub, visa, and day-to-day lifestyle.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-1.5">
+                      <Lightbulb className="w-3.5 h-3.5 text-amber-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>What Inspired You:</strong> What sparked your decision to pursue FIRE and choose Thailand.
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-1.5">
+                      <TrendingUp className="w-3.5 h-3.5 text-teal-600 shrink-0 mt-0.5" />
+                      <span>
+                        <strong>Your FIRE Journey:</strong> Your savings rate, investing milestones, Coast/Lean/Fat FIRE strategy, and monthly living burn.
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
                 <textarea
-                  rows={4}
-                  maxLength={1000}
+                  id="insider-public-story"
+                  rows={6}
+                  maxLength={2500}
                   value={shortBio}
                   onChange={e => setShortBio(e.target.value)}
-                  placeholder="Share your Thailand relocation story for fellow Indians (e.g., Moved from Hyderabad to Sukhumvit in 2023 on a DTV visa. Happy to walk you through condo leases, international hospitals, and vegetarian groceries)."
+                  placeholder="Example: Moved from Bengaluru to Bangkok (Sukhumvit) in 2024 on a DTV visa. After burning out in tech, a 3-week Chiang Mai trip and discovering the 4% rule inspired us to stop waiting until 60. We saved ~55% of income over 9 years into Nifty & global index funds, hit Lean FIRE, and now live comfortably in Thailand for ~₹1.3L/month."
                   className="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 outline-none text-sm resize-y"
                 />
-              </label>
-              <div className="flex items-center justify-between text-[10px] text-emerald-800/80 font-medium">
-                <span>Do not include private phone numbers, email, or sensitive IDs here.</span>
-                <span className="font-mono">{shortBio.length}/1000</span>
+              </div>
+              <div className="flex items-center justify-between text-[10px] text-emerald-800/80 font-medium pt-0.5">
+                <span>Shown on your profile &amp; directory card after Admin approval. Do not include phone/email here.</span>
+                <span className="font-mono">{shortBio.length}/2500</span>
               </div>
             </div>
 

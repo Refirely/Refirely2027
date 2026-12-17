@@ -160,7 +160,7 @@ service cloud.firestore {
         data.expertiseTopics is list && data.expertiseTopics.size() >= 1 && data.expertiseTopics.size() <= 10 &&
         data.languagesSpoken is list && data.languagesSpoken.size() >= 1 && data.languagesSpoken.size() <= 12 &&
         data.payoutPreference is string && data.payoutPreference.size() >= 3 && data.payoutPreference.size() <= 150 &&
-        (!('bio' in data) || (data.bio is string && data.bio.size() <= 1000)) &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 2500)) &&
         (!('fireJourney' in data) || (data.fireJourney is string && data.fireJourney.size() <= 2000)) &&
         (!('inspiration' in data) || (data.inspiration is string && data.inspiration.size() <= 1500)) &&
         (!('currentNetWorth' in data) || (data.currentNetWorth is string && data.currentNetWorth.size() <= 120)) &&
@@ -183,7 +183,7 @@ service cloud.firestore {
         data.expertiseTopics is list && data.expertiseTopics.size() >= 1 && data.expertiseTopics.size() <= 10 &&
         data.languagesSpoken is list && data.languagesSpoken.size() >= 1 && data.languagesSpoken.size() <= 12 &&
         data.badges is list && data.badges.size() <= 10 &&
-        (!('shortBio' in data) || (data.shortBio is string && data.shortBio.size() <= 1000)) &&
+        (!('shortBio' in data) || (data.shortBio is string && data.shortBio.size() <= 2500)) &&
         (!('fireJourney' in data) || (data.fireJourney is string && data.fireJourney.size() <= 2000)) &&
         (!('inspiration' in data) || (data.inspiration is string && data.inspiration.size() <= 1500)) &&
         (!('keepNetWorthPrivate' in data) || data.keepNetWorthPrivate is bool) &&
