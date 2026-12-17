@@ -7,6 +7,7 @@ import { CountryThumbnail } from '../CountryThumbnail';
 import { CountryFlag } from '../CountryFlag';
 import { CountryDossier } from '../CountryDossier';
 import { BadgePill } from '../BadgePill';
+import { GlobalFreedomIqQuiz } from '../GlobalFreedomIqQuiz';
 import { getCountryNomadProfile } from '../../data/countryNomadProfiles';
 import { getCountryTravelLeisureScore } from '../../data/countryTravelMobility';
 import { getCountryContinentLabel, CONTINENT_FILTER_OPTIONS } from '../../utils/continents';
@@ -68,6 +69,7 @@ import {
   Briefcase,
   Palmtree,
   RotateCcw,
+  Brain,
 } from 'lucide-react';
 
 export type AndroidTabId = 'matcher' | 'explore' | 'fire' | 'visa-check' | 'dashboard';
@@ -842,6 +844,24 @@ export const AndroidAppShell: React.FC = () => {
           </button>
 
           <div className="flex items-center gap-1.5">
+            {/* Global Freedom IQ Quick Launch Pill */}
+            <button
+              type="button"
+              onClick={() => {
+                setCurrentView('iq-quiz');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className={`min-h-[34px] px-2.5 py-1 rounded-full text-[11px] font-extrabold flex items-center gap-1 cursor-pointer active:scale-95 transition-transform border ${
+                currentView === 'iq-quiz'
+                  ? 'bg-gradient-to-r from-indigo-600 to-teal-600 text-white border-indigo-600 shadow-2xs'
+                  : 'bg-indigo-50 border-indigo-200 text-indigo-900'
+              }`}
+              aria-label="Global Freedom IQ Quiz"
+            >
+              <Brain className="w-3.5 h-3.5" />
+              <span>IQ</span>
+            </button>
+
             {/* Quick Persona Pill Toggle */}
             <button
               type="button"
@@ -898,11 +918,57 @@ export const AndroidAppShell: React.FC = () => {
         {/* 2. MAIN NATIVE ANDROID SINGLE-COLUMN TAB VIEWPORT                     */}
         {/* ===================================================================== */}
         <main className="flex-1 w-full px-3.5 pt-3.5 pb-6 space-y-3.5 overflow-x-hidden">
+          {currentView === 'iq-quiz' ? (
+            <div className="space-y-2.5 animate-in fade-in duration-150">
+              <div className="flex items-center justify-between px-1">
+                <button
+                  type="button"
+                  onClick={() => handleSelectTab(activeTab)}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 shadow-2xs cursor-pointer active:scale-95 transition-transform"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to App</span>
+                </button>
+                <span className="text-[11px] font-bold text-indigo-800 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">
+                  🧠 Global Freedom IQ
+                </span>
+              </div>
+              <GlobalFreedomIqQuiz compact />
+            </div>
+          ) : (
+            <>
           {/* ------------------------------------------------------------------- */}
           {/* TAB 1: "MATCHER" — SYNCED 4-STEP FREEDOM MAP QUIZ + HAVEN MATCHER   */}
           {/* ------------------------------------------------------------------- */}
           {activeTab === 'matcher' && (
             <div className="space-y-3.5 animate-in fade-in duration-150">
+              {/* Native Android Card: Global Freedom IQ Quick Play */}
+              <button
+                type="button"
+                onClick={() => {
+                  setCurrentView('iq-quiz');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className="w-full p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50 via-violet-50 to-teal-50 border border-indigo-200/90 flex items-center justify-between gap-3 text-left shadow-2xs active:scale-[0.99] transition-transform cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-teal-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+                    <Brain className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-black text-slate-950 truncate">
+                      🧠 What&apos;s Your Global Freedom IQ?
+                    </div>
+                    <div className="text-[11px] text-slate-600 font-medium truncate">
+                      10 questions · Geoarbitrage, visas &amp; FIRE (90s)
+                    </div>
+                  </div>
+                </div>
+                <span className="shrink-0 px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-[11px] font-black shadow-2xs">
+                  Play →
+                </span>
+              </button>
+
               {/* Native Android Card: "Find out where you can retire—or work remotely—today." */}
               <div className="p-4 rounded-3xl bg-white border border-indigo-200/90 shadow-sm space-y-3.5">
                 <div className="flex items-center justify-between gap-2">
@@ -2612,6 +2678,8 @@ export const AndroidAppShell: React.FC = () => {
                 </div>
               </div>
             </div>
+          )}
+            </>
           )}
         </main>
 

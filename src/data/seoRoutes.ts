@@ -3,7 +3,7 @@ import type { HeldVisaId } from '../types/visaCheck';
 export const PUBLIC_SITE_ORIGIN = 'https://refirely.com';
 
 export interface StaticPageSeoConfig {
-  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor';
+  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz';
   path: string;
   title: string;
   description: string;
@@ -208,6 +208,22 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageAlt: 'Become a Founding Thailand Insider (Verified Expat Mentor) on ReFirely',
     schemaType: 'WebPage',
     schemaName: 'Become a Founding Thailand Insider – ReFirely Expat Mentor Application',
+  },
+  'iq-quiz': {
+    view: 'iq-quiz',
+    path: '/iq-quiz',
+    title: "What's Your Global Freedom IQ? 10-Question Geoarbitrage Quiz | ReFirely",
+    description:
+      'Test your geoarbitrage, visa, tax & FIRE mastery across 10 rapid-fire questions in 90 seconds. Earn the Freedom Scholar badge and challenge friends.',
+    keywords:
+      'global freedom iq quiz, geoarbitrage quiz, fire retirement quiz, digital nomad visa quiz, schengen 90 180 rule quiz, expat tax quiz, freedom scholar badge, refirely quiz',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1280',
+    ogImageHeight: '960',
+    ogImageAlt: "What's Your Global Freedom IQ? – ReFirely Interactive 10-Question Quiz",
+    schemaType: 'WebApplication',
+    schemaName: 'ReFirely Global Freedom IQ Interactive Challenge',
   },
 };
 

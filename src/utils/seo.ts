@@ -28,6 +28,7 @@ const VALID_VIEWS: AppView[] = [
   'messages',
   'dashboard',
   'become-a-mentor',
+  'iq-quiz',
   'admin',
 ];
 
@@ -113,6 +114,8 @@ export function parseUrlToRoute(countries: Country[]): {
       ? 'community'
       : rawViewParam === 'fire'
       ? 'fire-calculator'
+      : rawViewParam === 'quiz' || rawViewParam === 'freedom-iq'
+      ? 'iq-quiz'
       : rawViewParam
   ) as AppView | undefined;
 
@@ -184,6 +187,8 @@ export function parseUrlToRoute(countries: Country[]): {
         ? 'visa-check'
         : rawSeg === 'fire'
         ? 'fire-calculator'
+        : rawSeg === 'quiz' || rawSeg === 'freedom-iq'
+        ? 'iq-quiz'
         : rawSeg
     ) as AppView;
     if (VALID_VIEWS.includes(seg)) {
@@ -653,7 +658,8 @@ function updateStructuredDataJsonLd(
     currentView === 'compare' ||
     currentView === 'digital-passport' ||
     currentView === 'dashboard' ||
-    currentView === 'become-a-mentor'
+    currentView === 'become-a-mentor' ||
+    currentView === 'iq-quiz'
   ) {
     const cfg = STATIC_PAGE_SEO[currentView];
     const fullUrl = `${origin}${cfg.path}`;
@@ -1278,6 +1284,7 @@ const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   messages: ['#06b6d4', '#6366f1', '#d946ef', '#f43f5e'],
   dashboard: ['#10b981', '#6366f1', '#f59e0b', '#f43f5e'],
   'become-a-mentor': ['#f59e0b', '#10b981', '#0d9488', '#eab308'],
+  'iq-quiz': ['#6366f1', '#8b5cf6', '#14b8a6', '#f59e0b'],
   admin: ['#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6'],
 };
 

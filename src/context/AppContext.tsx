@@ -73,6 +73,7 @@ export type AppView =
   | 'messages' 
   | 'dashboard' 
   | 'become-a-mentor'
+  | 'iq-quiz'
   | 'admin';
 
 interface AppContextType {
@@ -530,13 +531,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     const baseTargetUrl = getViewUrl(currentView, currentView === 'country-detail' ? activeCountryId : undefined);
+    const currentParams = new URLSearchParams(window.location.search);
     const hasAndroidPreviewParam =
       typeof window !== 'undefined' &&
-      new URLSearchParams(window.location.search).get('app')?.toLowerCase() === 'android';
-    const targetUrl =
-      hasAndroidPreviewParam && !baseTargetUrl.includes('app=android')
-        ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}app=android`
-        : baseTargetUrl;
+      currentParams.get('app')?.toLowerCase() === 'android';
+    const challengeParam = currentView === 'iq-quiz' ? currentParams.get('challenge')?.trim() : null;
+    const extraParams = new URLSearchParams();
+    if (challengeParam) extraParams.set('challenge', challengeParam);
+    if (hasAndroidPreviewParam && !baseTargetUrl.includes('app=android')) extraParams.set('app', 'android');
+    const extraQuery = extraParams.toString();
+    const targetUrl = extraQuery
+      ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}${extraQuery}`
+      : baseTargetUrl;
     const currentFull = window.location.pathname + window.location.search;
     // Preserve '?signup=success' while staying on the same path, but allow normal URL updates when navigating elsewhere
     if (window.location.search.includes('signup=success')) {
@@ -547,11 +553,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     // Preserve deep-linked Digital Passport shared preview parameters (?p=..., ?sharedPassport=... or ?passportShare=...)
     if (currentView === 'digital-passport') {
-      const currParams = new URLSearchParams(window.location.search);
       if (
-        currParams.has('p') ||
-        currParams.has('sharedPassport') ||
-        currParams.has('passportShare')
+        currentParams.has('p') ||
+        currentParams.has('sharedPassport') ||
+        currentParams.has('passportShare')
       ) {
         return;
       }
@@ -4191,7 +4196,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       currentViewRef.current === 'visa-check' ||
       currentViewRef.current === 'explore' ||
       currentViewRef.current === 'compare' ||
-      currentViewRef.current === 'fire-calculator'
+      currentViewRef.current === 'fire-calculator' ||
+      currentViewRef.current === 'iq-quiz'
     ) {
       // Keep user right on Visa Check, Explore Havens, Compare Studio, or FIRE Calculator so gated features unlock in place
     } else if (isAccountOwnerAdmin) {
@@ -4609,7 +4615,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         currentViewRef.current === 'visa-check' ||
         currentViewRef.current === 'explore' ||
         currentViewRef.current === 'compare' ||
-        currentViewRef.current === 'fire-calculator'
+        currentViewRef.current === 'fire-calculator' ||
+        currentViewRef.current === 'iq-quiz'
       ) {
         // Stay right on the Freedom Map Reveal screen, Visa Check, Explore Havens, Compare Studio, or FIRE Calculator
         // so both new signups and returning members immediately view unlocked results in place.

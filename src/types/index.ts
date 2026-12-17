@@ -26,6 +26,7 @@ export type ViewState =
   | 'messages'
   | 'dashboard'
   | 'become-a-mentor'
+  | 'iq-quiz'
   | 'admin';
 
 export type ClimateCategory = 'Mediterranean' | 'Tropical' | 'Subtropical' | 'Temperate' | 'Highlands / Mild';
@@ -368,6 +369,7 @@ export interface UserProfile {
   freedomMapQuiz?: UserFreedomMapPreferences;
   role: 'member' | 'admin';
   signupNumber?: number;
+  iqQuizHighScore?: number;
   badges?: (EarnedBadge | string)[];
 }
 

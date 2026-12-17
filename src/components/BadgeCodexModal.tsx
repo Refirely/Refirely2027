@@ -383,14 +383,20 @@ export const BadgeCodexModal: React.FC<BadgeCodexModalProps> = ({
 
                                 <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold">
                                   <span className="text-slate-400 uppercase tracking-wider text-[10px]">
-                                    {badge.id === 'founding_thailand_insider' ? 'Verification:' : 'Cohort Ceiling:'}
+                                    {badge.id === 'founding_thailand_insider'
+                                      ? 'Verification:'
+                                      : badge.id === 'freedom_scholar'
+                                      ? 'IQ Score Target:'
+                                      : 'Cohort Ceiling:'}
                                   </span>
                                   <span className="text-slate-800 font-mono">
                                     {badge.id === 'early-pioneer'
                                       ? `First ${tier.threshold} Signups`
                                       : badge.id === 'founding_thailand_insider'
                                         ? 'LinkedIn + Residency'
-                                        : `${tier.threshold}+ ${tier.unitLabel}`}
+                                        : badge.id === 'freedom_scholar'
+                                          ? `${tier.threshold}+ / 100`
+                                          : `${tier.threshold}+ ${tier.unitLabel}`}
                                   </span>
                                 </div>
                               </div>

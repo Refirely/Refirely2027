@@ -88,6 +88,9 @@ const PublicProfilePage = lazyWithRetry(() =>
 const BecomeMentorPage = lazyWithRetry(() =>
   import('./components/BecomeMentorPage').then(m => ({ default: m.BecomeMentorPage }))
 );
+const GlobalFreedomIqQuiz = lazyWithRetry(() =>
+  import('./components/GlobalFreedomIqQuiz').then(m => ({ default: m.GlobalFreedomIqQuiz }))
+);
 const AndroidAppShell = lazyWithRetry(() =>
   import('./components/android/AndroidAppShell').then(m => ({ default: m.AndroidAppShell }))
 );
@@ -246,6 +249,7 @@ const MainContent: React.FC = () => {
                 {currentView === 'community' && <CommunityHub />}
                 {currentView === 'public-profile' && <PublicProfilePage />}
                 {currentView === 'meetups' && <MeetupsView />}
+                {currentView === 'iq-quiz' && <GlobalFreedomIqQuiz />}
                 {currentView === 'messages' && (
                   isAuthenticated && currentUserId !== 'guest' ? (
                     <DirectMessenger />
@@ -353,13 +357,22 @@ const MainContent: React.FC = () => {
               </ul>
             </div>
 
-            {/* Col 3: Features & Honors */}
+            {/* Col 3: Explore, Quiz & Community */}
             <div className="space-y-2">
               <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                <span>Platform Features</span>
+                <span>Explore &amp; Community</span>
               </span>
               <ul className="space-y-1.5">
+                <li>
+                  <a
+                    href={getViewUrl('iq-quiz')}
+                    onClick={(e) => handleSpaViewClick(e, 'iq-quiz')}
+                    className="hover:text-indigo-700 hover:underline transition-colors flex items-center gap-1.5 font-bold text-indigo-700"
+                  >
+                    <span>Global Freedom IQ Quiz 🧠</span>
+                  </a>
+                </li>
                 <li>
                   <a
                     href={getViewUrl('digital-passport')}
@@ -388,7 +401,7 @@ const MainContent: React.FC = () => {
                 {thailandMentorsEnabled && (
                   <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-bold text-emerald-700">Become a Founding Thailand Insider 🇹🇭</a></li>
                 )}
-                <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors">Expat Meetups &amp; Socials</a></li>
+                <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-slate-700">Meetups &amp; Expat Socials</a></li>
                 <li><a href={getViewUrl('messages')} onClick={(e) => handleSpaViewClick(e, 'messages')} className="hover:text-orange-600 hover:underline transition-colors">Direct Member Messaging</a></li>
                 {isAuthenticated && !isOwnerAdmin && (
                   <li><a href={getViewUrl('dashboard')} onClick={(e) => handleSpaViewClick(e, 'dashboard')} className="hover:text-orange-600 hover:underline transition-colors">My Relocation Dashboard &amp; Checklist</a></li>

@@ -339,6 +339,8 @@ export function getThailandBannerThemeForView(
       return 'messages';
     case 'dashboard':
       return 'dashboard';
+    case 'iq-quiz':
+      return 'fire-calculator';
     default:
       return 'thailand';
   }

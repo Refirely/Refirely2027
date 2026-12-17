@@ -132,6 +132,21 @@ service cloud.firestore {
         (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
     }
 
+    function isValidIQQuizHistory(ownerUid, attemptId, data) {
+      return data.id == attemptId &&
+        data.userId == ownerUid &&
+        data.score is number && data.score >= 0 && data.score <= 100 &&
+        data.highScore is number && data.highScore >= 0 && data.highScore <= 100 &&
+        data.correctCount is number && data.correctCount >= 0 && data.correctCount <= 10 &&
+        data.totalQuestions is number && data.totalQuestions == 10 &&
+        (!('streakBonus' in data) || (data.streakBonus is number && data.streakBonus >= 0 && data.streakBonus <= 20)) &&
+        data.archetype is string && data.archetype.size() > 0 && data.archetype.size() <= 80 &&
+        (!('percentile' in data) || (data.percentile is number && data.percentile >= 0 && data.percentile <= 100)) &&
+        (!('challengeScore' in data) || (data.challengeScore is number && data.challengeScore >= 0 && data.challengeScore <= 100)) &&
+        (!('badgeUnlocked' in data) || data.badgeUnlocked is bool) &&
+        data.completedAt is string && data.completedAt.size() > 0 && data.completedAt.size() <= 40;
+    }
+
     function isValidMentorApplication(appId, data) {
       return data.id == appId &&
         data.applicantUserId is string && data.applicantUserId.size() > 0 && data.applicantUserId.size() <= 128 &&
@@ -294,18 +309,34 @@ service cloud.firestore {
           isValidId(tripId);
       }
 
-      // Subcollection: Admin-awarded User Badges (e.g. founding_thailand_insider)
+      // Subcollection: Earned & Admin-awarded User Badges (e.g. founding_thailand_insider, freedom_scholar)
       match /badges/{badgeId} {
         allow get: if isValidId(userId) && isValidId(badgeId);
         allow list: if isValidId(userId);
-        allow create, update: if isBootstrappedAdmin() &&
-          isValidId(userId) &&
+        allow create, update: if isValidId(userId) &&
           isValidId(badgeId) &&
           incoming().id == badgeId &&
           incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 120 &&
           incoming().description is string && incoming().description.size() > 0 && incoming().description.size() <= 500 &&
-          incoming().awardedAt is string && incoming().awardedAt.size() <= 40;
+          incoming().awardedAt is string && incoming().awardedAt.size() <= 40 &&
+          (
+            isBootstrappedAdmin() ||
+            (isOwner(userId) && badgeId == 'freedom_scholar')
+          );
         allow delete: if isBootstrappedAdmin() && isValidId(userId) && isValidId(badgeId);
+      }
+
+      // Subcollection: Global Freedom IQ Quiz History & High Scores
+      match /iqQuizHistory/{attemptId} {
+        allow get: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId) && isValidId(attemptId);
+        allow list: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId);
+        allow create, update: if (isOwner(userId) || isBootstrappedAdmin()) &&
+          isValidId(userId) &&
+          isValidId(attemptId) &&
+          isValidIQQuizHistory(userId, attemptId, incoming());
+        allow delete: if (isOwner(userId) || isBootstrappedAdmin()) &&
+          isValidId(userId) &&
+          isValidId(attemptId);
       }
     }
 

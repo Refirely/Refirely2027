@@ -538,6 +538,39 @@ export const BADGE_DEFINITIONS: BadgeDefinition[] = [
     },
   },
   {
+    id: 'freedom_scholar',
+    name: 'Freedom Scholar',
+    category: 'milestone',
+    categoryLabel: 'Global Freedom IQ',
+    shortDescription: 'Scored 80+ out of 100 on the Global Freedom IQ 10-question challenge.',
+    fullDescription:
+      'Awarded to members who score 80 or higher out of 100 on Refirely’s Global Freedom IQ challenge—demonstrating mastery across geoarbitrage math, international retirement and nomad visas, tax regimes, healthcare indexes, and Schengen 90/180 mobility rules.',
+    howToEarn: [
+      'Take the 10-question Global Freedom IQ challenge on Refirely.',
+      'Score 80/100 or higher across geoarbitrage, visa, tax, and mobility questions.',
+      'Sign in with Google to save your high score and unlock Freedom Scholar on your profile.',
+    ],
+    isTiered: false,
+    singleTier: {
+      id: 'freedom_scholar',
+      name: 'Freedom Scholar',
+      level: 3,
+      threshold: 80,
+      unitLabel: 'IQ score',
+      tagline: '80+ Global Freedom IQ',
+      description: 'Scored 80+ out of 100 on the Global Freedom IQ challenge.',
+      accentGradient: 'from-indigo-500 via-violet-500 to-teal-500',
+      badgeRingGradient: 'from-indigo-400 via-violet-400 to-teal-400',
+      borderClass: 'border-indigo-400/90',
+      bgClass: 'bg-indigo-950/25',
+      textClass: 'text-indigo-200',
+      glowClass: 'shadow-indigo-500/40',
+      pillBgClass:
+        'bg-gradient-to-r from-indigo-950 via-violet-900 to-teal-900 text-indigo-100 border-indigo-400/80 shadow-xs',
+      iconName: 'Sparkles',
+    },
+  },
+  {
     id: 'fire-vanguard',
     name: 'FIRE Vanguard',
     category: 'milestone',
@@ -1001,7 +1034,47 @@ export function getUserEarnedBadges(
     }
   }
 
-  // 5. FIRE & Geoarbitrage Badges
+  // 5. Freedom Scholar Badge (80+ on Global Freedom IQ)
+  const hasFreedomScholar = Boolean(
+    profile.awardedBadgeIds?.includes('freedom_scholar') ||
+      profile.badges?.some(b =>
+        typeof b === 'string'
+          ? b === 'freedom_scholar'
+          : b.id === 'freedom_scholar' || b.badgeId === 'freedom_scholar'
+      ) ||
+      ((profile as any).iqQuizHighScore && Number((profile as any).iqQuizHighScore) >= 80)
+  );
+  if (hasFreedomScholar) {
+    const scholarDef = BADGE_DEFINITIONS.find(b => b.id === 'freedom_scholar');
+    const tier = scholarDef?.singleTier;
+    if (scholarDef && tier) {
+      earned.push({
+        id: tier.id,
+        badgeId: scholarDef.id,
+        badgeName: scholarDef.name,
+        category: scholarDef.category,
+        tierId: tier.id,
+        tierName: tier.name,
+        tierLevel: tier.level,
+        tagline: tier.tagline,
+        description: tier.description,
+        iconName: tier.iconName,
+        accentGradient: tier.accentGradient,
+        borderClass: tier.borderClass,
+        bgClass: tier.bgClass,
+        textClass: tier.textClass,
+        glowClass: tier.glowClass,
+        pillBgClass: tier.pillBgClass,
+        currentValue: Math.max(80, Number((profile as any).iqQuizHighScore || 80)),
+        targetValue: 80,
+        metadata: {
+          details: 'Scored 80+ on Global Freedom IQ',
+        },
+      });
+    }
+  }
+
+  // 6. FIRE & Geoarbitrage Badges
   const fireEarned = evaluateFireBadges(profile, countries);
   earned.push(...fireEarned);
 
@@ -1164,6 +1237,38 @@ export function getAllBadgesProgress(
         targetValue: 1,
         progressPercent: isUnlocked ? 100 : 0,
         remainingToNextTier: isUnlocked ? 0 : 1,
+        allTiersWithStatus: [
+          {
+            tier,
+            isAchieved: isUnlocked,
+            isCurrent: isUnlocked,
+          },
+        ],
+      };
+    }
+
+    // Handle Freedom Scholar IQ quiz badge
+    if (badge.id === 'freedom_scholar' && badge.singleTier) {
+      const tier = badge.singleTier;
+      const highScore = Number((profile as any)?.iqQuizHighScore || 0);
+      const isUnlocked = Boolean(
+        profile?.awardedBadgeIds?.includes('freedom_scholar') ||
+          profile?.badges?.some(b =>
+            typeof b === 'string'
+              ? b === 'freedom_scholar'
+              : b.id === 'freedom_scholar' || b.badgeId === 'freedom_scholar'
+          ) ||
+          highScore >= 80
+      );
+      const displayVal = isUnlocked ? Math.max(80, highScore) : highScore;
+      return {
+        badge,
+        isUnlocked,
+        highestEarnedTier: isUnlocked ? tier : undefined,
+        currentValue: displayVal,
+        targetValue: 80,
+        progressPercent: isUnlocked ? 100 : Math.min(99, Math.round((displayVal / 80) * 100)),
+        remainingToNextTier: isUnlocked ? 0 : Math.max(1, 80 - displayVal),
         allTiersWithStatus: [
           {
             tier,

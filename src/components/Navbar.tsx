@@ -5,7 +5,7 @@ import { getViewUrl } from '../utils/seo';
 import {
   User, Shield, MessageCircle, Menu, X,
   LogIn, UserPlus, LogOut, ChevronDown, Settings, Globe,
-  BookOpen, LayoutDashboard, Download, Flame, Compass, Wallet, CheckCircle2, Eye
+  BookOpen, LayoutDashboard, Download, Flame, Compass, Wallet, CheckCircle2, Eye, Brain
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     }
   };
 
-  const navItems: { view: typeof currentView; label: string; isActive: boolean; badge?: string }[] = [
+  const navItems: { view: typeof currentView; label: string; isActive: boolean; badge?: string; isIqQuiz?: boolean }[] = [
     { view: 'landing', label: 'Home', isActive: currentView === 'landing' },
     { view: 'explore', label: 'Explore Havens', isActive: currentView === 'explore' || currentView === 'country-detail' },
     { view: 'compare', label: 'Compare', isActive: currentView === 'compare' },
@@ -96,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     { view: 'scout', label: 'Scout & Hop', isActive: currentView === 'scout' },
     { view: 'visa-check', label: 'Visa Check', isActive: currentView === 'visa-check', badge: 'New' },
     { view: 'community', label: 'Expats', isActive: currentView === 'community' || currentView === 'public-profile' },
-    { view: 'meetups', label: 'Meetups', isActive: currentView === 'meetups' },
+    { view: 'iq-quiz', label: 'Global Freedom IQ', isActive: currentView === 'iq-quiz', isIqQuiz: true },
   ];
 
   return (
@@ -120,15 +120,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
         </div>
 
         {/* Zone 2: Primary navigation links with animated active pill */}
-        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 text-xs lg:text-[13px] font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70">
+        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-[13px] font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70">
           {navItems.map((item) => (
             <a
               key={item.view}
               href={getViewUrl(item.view)}
               onClick={(e) => handleAnchorNav(e, item.view)}
-              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-2 lg:px-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1.5 ${
+              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-1.5 lg:px-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1 ${
                 item.isActive
                   ? 'text-white font-bold'
+                  : item.isIqQuiz
+                  ? 'text-indigo-900 font-extrabold bg-gradient-to-r from-indigo-50 via-violet-50 to-amber-50 border border-indigo-200/90 hover:border-indigo-300 shadow-2xs'
                   : 'text-slate-600 hover:text-indigo-950 hover:bg-white/60'
               }`}
             >
@@ -138,6 +140,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
                   transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   className="absolute inset-0 rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 shadow-xs"
                 />
+              )}
+              {item.isIqQuiz && (
+                <span className="relative z-10 text-xs leading-none" aria-hidden="true">
+                  🧠
+                </span>
               )}
               <span className="relative z-10">{item.label}</span>
               {item.badge && (
@@ -538,12 +545,26 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
               Expats
             </button>
             <button
-              onClick={() => handleNav('meetups')}
-              className={`text-left px-3 py-2 rounded-lg text-sm font-medium ${
-                currentView === 'meetups' ? 'bg-orange-50 text-orange-950 font-bold' : 'text-slate-700 hover:bg-slate-50'
+              onClick={() => handleNav('iq-quiz')}
+              className={`text-left px-3 py-2.5 rounded-lg text-sm font-bold flex items-center justify-between ${
+                currentView === 'iq-quiz'
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-gradient-to-r from-indigo-50 via-violet-50 to-amber-50 text-indigo-950 border border-indigo-200/80'
               }`}
             >
-              Expat Meetups
+              <span className="flex items-center gap-2">
+                <Brain className={`w-4 h-4 ${currentView === 'iq-quiz' ? 'text-white' : 'text-indigo-600'}`} />
+                <span>🧠 Global Freedom IQ</span>
+              </span>
+              <span
+                className={`text-[10px] font-extrabold px-2 py-0.5 rounded-full ${
+                  currentView === 'iq-quiz'
+                    ? 'bg-white/25 text-white'
+                    : 'bg-white text-indigo-700 border border-indigo-200'
+                }`}
+              >
+                90s Quiz
+              </span>
             </button>
             <button
               onClick={() => {

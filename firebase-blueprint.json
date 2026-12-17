@@ -694,6 +694,26 @@
       },
       "required": ["id", "title", "description", "awardedAt"]
     },
+    "IQQuizHistoryRecord": {
+      "title": "IQQuizHistoryRecord",
+      "description": "Global Freedom IQ 10-question quiz attempt record and high-score snapshot stored under users/{userId}/iqQuizHistory/{attemptId}",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "score": { "type": "number" },
+        "highScore": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "totalQuestions": { "type": "number" },
+        "streakBonus": { "type": "number" },
+        "archetype": { "type": "string", "maxLength": 80 },
+        "percentile": { "type": "number" },
+        "challengeScore": { "type": "number" },
+        "badgeUnlocked": { "type": "boolean" },
+        "completedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "userId", "score", "highScore", "correctCount", "totalQuestions", "archetype", "completedAt"]
+    },
     "MentorApplication": {
       "title": "MentorApplication",
       "description": "Private self-serve Founding Thailand Insider application containing PII restricted to admin review",
@@ -945,7 +965,11 @@
     },
     "/users/{userId}/badges/{badgeId}": {
       "schema": "UserBadgeRecord",
-      "description": "Subcollection storing admin-awarded profile medallions such as founding_thailand_insider"
+      "description": "Subcollection storing earned and admin-awarded profile medallions such as founding_thailand_insider and freedom_scholar"
+    },
+    "/users/{userId}/iqQuizHistory/{attemptId}": {
+      "schema": "IQQuizHistoryRecord",
+      "description": "Private subcollection storing Global Freedom IQ quiz attempts, dates, and high scores"
     },
     "/mentorApplications/{applicationId}": {
       "schema": "MentorApplication",

@@ -411,6 +411,7 @@ function main() {
     'community',
     'meetups',
     'become-a-mentor',
+    'iq-quiz',
     'dashboard',
     'messages',
   ];
@@ -444,6 +445,11 @@ function main() {
     // Also mirror /fire -> same SEO as /fire-calculator (with canonical pointing to /fire-calculator)
     if (viewKey === 'fire-calculator') {
       writePrerenderedHtml(distDir, 'fire', pageHtml);
+      generatedCount++;
+    }
+    // Also mirror /quiz -> same SEO as /iq-quiz (with canonical pointing to /iq-quiz)
+    if (viewKey === 'iq-quiz') {
+      writePrerenderedHtml(distDir, 'quiz', pageHtml);
       generatedCount++;
     }
   }
