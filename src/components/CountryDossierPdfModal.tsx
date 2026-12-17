@@ -25,6 +25,11 @@ import {
   getCountryExpatReceptionProfile,
   getCorridorReceptionNote,
 } from '../data/countryExpatReception';
+import { getSoloFemaleCountryProfile } from '../data/countrySoloFemaleTravel';
+import {
+  getCountryEmergencyHelpProfile,
+  resolveEmbassyHelpForNationality,
+} from '../data/countryEmergencyHelp';
 import { CountryFlag } from './CountryFlag';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -43,6 +48,7 @@ import {
   TrendingUp,
   MapPin,
   Flame,
+  PhoneCall,
 } from 'lucide-react';
 
 interface CountryDossierPdfModalProps {
@@ -85,6 +91,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     includeDiscreetNightlife: true,
     includeRelocationFaqs: true,
     includeCommunityAndMeetups: true,
+    includeEmergencyHelpAndEmbassy: true,
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -101,6 +108,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const structuredVisaRows = useMemo(() => getStructuredVisaRows(country), [country]);
   const hc = useMemo(() => getCountryHealthcareProfile(country), [country]);
   const mobility = useMemo(() => getCountryTravelMobility(country), [country]);
+  const soloFemale = useMemo(() => getSoloFemaleCountryProfile(country), [country]);
+  const emergencyHelp = useMemo(() => getCountryEmergencyHelpProfile(country), [country]);
   const housing = useMemo(() => getCountryHousingProfile(country), [country]);
   const gastronomy = useMemo(() => getCountryGastronomyProfile(country), [country]);
   const reception = useMemo(() => getCountryExpatReceptionProfile(country), [country]);
@@ -110,6 +119,12 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     userProfile?.originCountry ||
     ''
   ).trim();
+  const effectiveNationality = (
+    userProfile?.digitalPassport?.nationality ||
+    userProfile?.originCountry ||
+    userProfile?.residingCountry ||
+    ''
+  ).trim();
   const corridorReception = useMemo(
     () =>
       isSignedInMember && effectiveViewerCountry
@@ -117,11 +132,18 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         : null,
     [country, isSignedInMember, effectiveViewerCountry]
   );
+  const embassyContact = useMemo(
+    () =>
+      isSignedInMember && effectiveNationality
+        ? resolveEmbassyHelpForNationality(country, effectiveNationality)
+        : null,
+    [country, isSignedInMember, effectiveNationality]
+  );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
-  // Calculate dynamic page count based on selected sections (36 pages when all sections enabled)
+  // Calculate dynamic page count based on selected sections (38 pages when all sections enabled)
   const estimatedPageCount = useMemo(() => {
-    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Page 34 Roadmap Pt1 + Page 35 Roadmap Pt2 + Page 36 Governance/Seal
+    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Page 36 Roadmap Pt1 + Page 37 Roadmap Pt2 + Page 38 Governance/Seal
     if (options.includeExecutiveSummary) pages += 2; // Ch 01 & 01B (2 pages)
     if (options.includeVisaAndLegal) pages += 2; // Ch 02 & 02B (2 pages)
     if (options.includeShortTermVisas) pages += 1; // Ch 03 (1 page)
@@ -130,11 +152,12 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     if (options.includeHousingAndRentals) pages += 2; // Ch 08 & 08B (2 pages)
     if (options.includeFIREModeling) pages += 1; // Ch 09 (1 page)
     if (options.includeFoodAndGastronomy) pages += 3; // Ch 10, 10B & 10C (3 pages)
-    if (options.includeTravelAndMobility) pages += 5; // Ch 11, 11B, 12, 13 & 13B (5 pages)
+    if (options.includeTravelAndMobility) pages += 6; // Ch 11, 11B, 12, 13, 13B & 13C (6 pages)
     if (options.includeClimateAndTowns) pages += 2; // Ch 14 & 15 (2 pages)
     if (options.includeDemographicsAndLifestyle) pages += 2; // Ch 16 & 16B (2 pages)
     if (options.includeRelocationFaqs) pages += faqs.length > 4 ? 3 : 2; // Ch 17, 17B & 17C (3 pages)
     if (options.includeCommunityAndMeetups) pages += 2; // Ch 18 & 18B (2 pages)
+    if (options.includeEmergencyHelpAndEmbassy) pages += 1; // Ch 18C (1 page)
     return pages;
   }, [options, faqs.length]);
 
@@ -162,6 +185,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       includeDiscreetNightlife: true,
       includeRelocationFaqs: true,
       includeCommunityAndMeetups: true,
+      includeEmergencyHelpAndEmbassy: true,
     });
   };
 
@@ -169,7 +193,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     setIsGenerating(true);
     setExportSuccess(false);
     // Record the download immediately so the counter updates and syncs to Firestore right away
-    trackDossierDownload(country.id, country.name, 'Comprehensive 35-Page PDF Dossier');
+    trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier`);
     try {
       await generateCountryDossierPdf({
         country,
@@ -188,7 +212,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   };
 
   const handleBrowserPrint = () => {
-    trackDossierDownload(country.id, country.name, 'Comprehensive 35-Page PDF Dossier (Print)');
+    trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier (Print)`);
     window.print();
   };
 
@@ -228,14 +252,14 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 </h2>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-teal-500/15 via-indigo-500/15 to-amber-500/15 text-indigo-950 border border-indigo-300/80">
                   <Sparkles className="w-3 h-3 text-indigo-600" />
-                  {estimatedPageCount}-Page Publication · 23 Chapters
+                  {estimatedPageCount}-Page Publication · 25 Chapters
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200">
                   PDF Font: {activePdfFontInfo.label}
                 </span>
               </div>
               <p className="text-xs text-slate-600 mt-0.5">
-                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing enclaves, food &amp; gastronomy, local foreigner reception, mobility personas, FAQs &amp; 12-month execution roadmap.
+                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing enclaves, food &amp; gastronomy, Solo Female safety &amp; vetted neighborhoods, local foreigner reception, Emergency Help &amp; Embassy contacts, FAQs &amp; 12-month execution roadmap.
               </p>
             </div>
           </div>
@@ -287,14 +311,14 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
               <div className="flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                  Included Dossier Modules ({activeSectionsCount}/15)
+                  Included Dossier Modules ({activeSectionsCount}/16)
                 </h3>
               </div>
               <button
                 onClick={selectAllOptions}
-                className="text-[11px] font-bold text-indigo-700 hover:text-teal-700 hover:underline cursor-pointer"
+                className="text-[11px] font-bold text-indigo-700 hover:text-teal-700 hover:underline cursor-pointer whitespace-nowrap"
               >
-                Select All 15 Modules
+                Select All 16 Modules
               </button>
             </div>
 
@@ -365,8 +389,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 },
                 {
                   key: 'includeTravelAndMobility' as const,
-                  label: '10. Travel, Activities & Mobility Personas (5p)',
-                  desc: `${mobility.retireeActivities.length} pursuits, transit, Couples, Solo & Solo Female guides (Ch 11–13B).`,
+                  label: '10. Travel, Mobility & Solo Female Safety (6p)',
+                  desc: `${mobility.retireeActivities.length} pursuits, transit, Couples, Solo & Solo Female guides with night walkability, Grab/Bolt/Uber habits & vetted neighborhoods (Ch 11–13C).`,
                   accent: 'border-amber-300 bg-amber-50/40',
                   checkBg: 'from-amber-500 to-rose-500',
                 },
@@ -404,6 +428,13 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   desc: `${meetups.length} meetups, ${threads.length} discussions, local foreigner reception, sensitivities & residence corridor sentiment (Ch 18 & 18B).`,
                   accent: 'border-amber-300 bg-amber-50/40',
                   checkBg: 'from-amber-500 to-orange-600',
+                },
+                {
+                  key: 'includeEmergencyHelpAndEmbassy' as const,
+                  label: '16. Emergency Helplines & Official Embassy Contacts (1p)',
+                  desc: `Police (${emergencyHelp.helplines[0]?.number || hc.emergencyServices.emergencyNumberPrimary}), ambulance, Tourist Police, dialing rules & signed-in Embassy contacts (Ch 18C).`,
+                  accent: 'border-rose-300 bg-rose-50/40',
+                  checkBg: 'from-rose-500 to-indigo-600',
                 },
               ].map(item => {
                 const checked = Boolean(options[item.key]);
@@ -456,7 +487,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                Includes multi-colored prestige cover page, embedded {activePdfFontInfo.label} TrueType fonts matching the live website, 23-chapter master blueprint, running headers, neighborhood enclaves, local foreigner reception &amp; residence corridor insights, gastronomy guides, and 12-month execution roadmap.
+                Includes multi-colored prestige cover page, embedded {activePdfFontInfo.label} TrueType fonts matching the live website, 25-chapter master blueprint, running headers, Solo Female vetted neighborhoods, local foreigner reception &amp; residence corridor insights, Emergency Helplines &amp; Embassy contacts, gastronomy guides, and 12-month execution roadmap.
               </p>
               {exportSuccess && (
                 <div className="pt-2 flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
@@ -913,16 +944,16 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   </section>
                 )}
 
-                {/* Preview Section 10: Travel, Activities & Mobility Personas */}
+                {/* Preview Section 10: Travel, Activities, Mobility & Solo Female Safety */}
                 {options.includeTravelAndMobility && (
                   <section className="space-y-3">
                     <div className="border-l-4 border-amber-500 bg-gradient-to-r from-amber-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 11, 11B, 12, 13 &amp; 13B · {mobility.retireeActivities.length} Retiree Pursuits, Transit &amp; 3 Safety Personas (Pages 20–24)
+                        Chapters 11, 11B, 12, 13, 13B &amp; 13C · {mobility.retireeActivities.length} Pursuits, Transit, Safety &amp; Solo Female Travel (Pages 20–25)
                       </h3>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      Includes full activity descriptions, 7-day weekly expat schedule, domestic train/bus/highway telemetry, and dedicated chapters for <strong>Couples ({mobility.couples.safetyRating}/100)</strong>, <strong>Solo Retirees ({mobility.solo.safetyRating}/100)</strong>, and <strong>Solo Female Retirees ({mobility.soloFemale.femaleSafetyScore}/100)</strong>.
+                      Includes full activity descriptions, 7-day weekly expat schedule, domestic train/bus/highway telemetry, <strong>Couples ({mobility.couples.safetyRating}/100)</strong>, <strong>Solo Retirees ({mobility.solo.safetyRating}/100)</strong>, and two dedicated <strong>Solo Female Travelers</strong> chapters ({soloFemale.soloFemaleSafetyScore}/100 · Night Walkability {soloFemale.nightWalkabilityScore}/100 · {soloFemale.rideshareReliabilityVerdict} · {soloFemale.vettedNeighborhoods.length} Vetted Safe Neighborhoods).
                     </p>
                   </section>
                 )}
@@ -932,7 +963,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 to-indigo-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 14 &amp; 15 · 3-Season Climate Guide &amp; Top Expat Towns ({country.topCities.length} Hubs · Pages 25–26)
+                        Chapters 14 &amp; 15 · 3-Season Climate Guide &amp; Top Expat Towns ({country.topCities.length} Hubs · Pages 26–27)
                       </h3>
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -957,7 +988,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-violet-600 bg-gradient-to-r from-violet-50/90 to-rose-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapter 16 · Demographics, Social Dynamics &amp; Dating Culture (Page 27)
+                        Chapter 16 · Demographics, Social Dynamics &amp; Dating Culture (Page 28)
                       </h3>
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
@@ -975,7 +1006,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-rose-500 bg-gradient-to-r from-rose-50/90 to-amber-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapter 16B · Senior Nightlife Vibrancy &amp; Adult Entertainment Districts (Page 28)
+                        Chapter 16B · Senior Nightlife Vibrancy &amp; Adult Entertainment Districts (Page 29)
                       </h3>
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
@@ -990,7 +1021,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-indigo-600 bg-gradient-to-r from-indigo-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 17, 17B &amp; 17C · 4-Pillar Readiness Checklist &amp; {faqs.length} Detailed Hurdle Guides (Pages 29–31)
+                        Chapters 17, 17B &amp; 17C · 4-Pillar Readiness Checklist &amp; {faqs.length} Detailed Hurdle Guides (Pages 30–32)
                       </h3>
                     </div>
                     <div className="space-y-2">
@@ -1016,7 +1047,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 to-indigo-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 18 &amp; 18B · Expat Mentors, Local Foreigner Reception &amp; Social Climate (Pages 32–33)
+                        Chapters 18 &amp; 18B · Expat Mentors, Local Foreigner Reception &amp; Social Climate (Pages 33–34)
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">
                         {reception.sentiment} · {reception.warmthScore}/100
@@ -1045,11 +1076,62 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   </section>
                 )}
 
-                {/* Preview Section 16: 12-Month Roadmap & Legal Governance */}
+                {/* Preview Section 16: Emergency Helplines, Dialing Protocol & Official Embassy Contacts */}
+                {options.includeEmergencyHelpAndEmbassy && (
+                  <section className="space-y-3">
+                    <div className="rounded-xl border border-rose-200 border-t-2 border-t-rose-500 bg-gradient-to-r from-rose-50/90 to-indigo-50/50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <PhoneCall className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                          Chapter 18C · Emergency Helplines, Dialing Protocol &amp; Embassy Contacts (Page 35)
+                        </h3>
+                      </div>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-200">
+                        {emergencyHelp.englishStatus}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+                      {emergencyHelp.helplines.slice(0, 3).map((item, idx) => (
+                        <div key={idx} className="p-2.5 rounded-xl bg-rose-50/40 border border-rose-200/80">
+                          <span className="text-[10px] font-bold text-rose-800 block truncate">
+                            {item.service}
+                          </span>
+                          <span className="font-mono font-extrabold text-slate-900 text-xs mt-0.5 block">
+                            {item.number}
+                          </span>
+                        </div>
+                      ))}
+                      <div className="p-2.5 rounded-xl bg-indigo-50/50 border border-indigo-200/80">
+                        <span className="text-[10px] font-bold text-indigo-800 block">
+                          Country Code
+                        </span>
+                        <span className="font-mono font-extrabold text-slate-900 text-xs mt-0.5 block">
+                          {emergencyHelp.dialing.internationalDialCode}
+                        </span>
+                      </div>
+                    </div>
+                    {embassyContact ? (
+                      <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-200 text-[11px] text-slate-700 space-y-1">
+                        <div className="font-extrabold text-indigo-950">
+                          Personalized Consular Desk ({embassyContact.nationality} → {embassyContact.destinationCountry}): {embassyContact.missionName}
+                        </div>
+                        <div className="font-mono text-slate-800">
+                          24/7 Emergency: {embassyContact.emergencyPhone} · Email: {embassyContact.consularEmail} · Portal: {embassyContact.portalUrl}
+                        </div>
+                      </div>
+                    ) : (
+                      <p className="text-[11px] text-slate-500 italic">
+                        Includes local mobile/eSIM, landline, roaming dialing protocols, English Tourist Police numbers, and personalized official Embassy contacts when signed in with Digital Passport nationality.
+                      </p>
+                    )}
+                  </section>
+                )}
+
+                {/* Preview Section 17: 12-Month Roadmap & Legal Governance */}
                 <section className="space-y-3">
                   <div className="border-l-4 border-emerald-600 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                      Chapters 19, 19B &amp; 20 · 12-Month Master Roadmap &amp; Legal Seal (Pages 34–{estimatedPageCount})
+                      Chapters 19, 19B &amp; 20 · 12-Month Master Roadmap &amp; Legal Seal (Pages 36–{estimatedPageCount})
                     </h3>
                   </div>
                   <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-slate-200 text-xs space-y-2">
@@ -1057,7 +1139,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                       Official ReFIREly Global Intelligence Notice · {estimatedPageCount}-Page Master Volume
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
-                      This {estimatedPageCount}-page master dossier is compiled for private informational, educational, and scouting benchmarking purposes across 23 chapters. All content is the proprietary copyright of ReFIREly (ReFIREly.com).
+                      This {estimatedPageCount}-page master dossier is compiled for private informational, educational, and scouting benchmarking purposes across 25 chapters. All content is the proprietary copyright of ReFIREly (ReFIREly.com).
                     </p>
                   </div>
                 </section>

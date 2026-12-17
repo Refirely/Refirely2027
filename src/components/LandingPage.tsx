@@ -1167,11 +1167,11 @@ export const LandingPage: React.FC = () => {
               </h2>
 
               <p className="md:hidden text-xs text-slate-700 font-medium leading-relaxed">
-                Save haven shortlists, verify visas, download PDF dossiers, and plan your FIRE timeline free.
+                Store your Digital Passport, inspect Solo Female safety &amp; Emergency Embassy contacts, and download {countries.length}-destination PDF dossiers free.
               </p>
 
               <p className="hidden md:block text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
-                Create your free account to save customized haven shortlists, export printable PDF dossiers, check global visa rules, map Scout &amp; Hop trips, earn profile badges, and join local expat meetups.
+                Create your free account to store your Digital Passport, unlock Solo Female Safety &amp; 209-destination Embassy Emergency contacts, export updated 38-page PDF dossiers, map Scout &amp; Hop trips, earn badges, and join local expat meetups.
               </p>
 
               <div className="pt-1 md:pt-2 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-3 md:gap-3.5">
@@ -1215,18 +1215,26 @@ export const LandingPage: React.FC = () => {
               <div className="hidden md:grid pt-5 border-t border-indigo-200/75 grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 font-semibold">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                  <span>Global Visa Check &amp; Bilateral Treaties</span>
+                  <span>Digital Passport &amp; Bilateral Treaties</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>{countries.length} Country PDF Dossier Downloads</span>
+                  <span>{countries.length} Country 38-Page PDF Dossiers</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
+                  <span>Solo Female Travelers &amp; Safe Enclaves</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0" />
+                  <span>Emergency Numbers &amp; Official Embassy Contacts</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
                   <span>Scout &amp; Hop Planner + Profile Badges</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-violet-600 shrink-0" />
                   <span>Direct Member Messaging &amp; Expat Meetups</span>
                 </div>
               </div>

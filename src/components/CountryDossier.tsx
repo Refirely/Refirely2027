@@ -247,10 +247,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsPdfModalOpen(true)}
               className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500 hover:from-teal-600 hover:to-amber-600 text-white transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
-              title={`Export complete 36-page ${country.name} master retirement dossier as a formatted PDF`}
+              title={`Export complete 38-page ${country.name} master retirement dossier as a formatted PDF`}
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export 36-Page Master Dossier PDF</span>
+              <span>Export 38-Page Master Dossier PDF</span>
             </motion.button>
 
             {journalEntries[country.id] ? (
@@ -632,7 +632,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50 hover:from-teal-100 hover:to-amber-100 text-indigo-950 border border-indigo-200/80 text-xs font-bold transition-all self-start sm:self-auto cursor-pointer shadow-2xs"
                     >
                       <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                      <span>Preview &amp; Export 36-Page {country.name} PDF</span>
+                      <span>Preview &amp; Export 38-Page {country.name} PDF</span>
                     </motion.button>
                   </div>
                   <p className="text-slate-700 leading-relaxed text-sm sm:text-base">

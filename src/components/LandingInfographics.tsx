@@ -19,6 +19,7 @@ import {
   SlidersHorizontal,
   MessageSquare,
   FileBadge,
+  PhoneCall,
 } from 'lucide-react';
 import type { AppView } from '../context/AppContext';
 import heroCoastalHavenImg from '../assets/images/home_hero_coastal_haven_1795244442300.jpg';
@@ -58,8 +59,8 @@ export const HeroVisualShowcase: React.FC<HeroVisualShowcaseProps> = ({
     },
     {
       id: 'visa',
-      label: 'Visa Check',
-      sub: '155+ Rules',
+      label: 'Digital Passport',
+      sub: '155+ Visa Rules',
       icon: Stamp,
       accent: 'from-teal-500 to-emerald-600',
       tint: 'bg-teal-50/90 border-teal-200/80 text-teal-800',
@@ -226,14 +227,36 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
   const mobileQuickModules = [
     {
       id: 'visa-check',
-      title: 'Global Visa Check',
-      desc: '155+ official links, passport classes & US/Schengen perks.',
-      cta: 'Check Visa',
+      title: 'Digital Passport & Visas',
+      desc: 'Store held visas, check 155+ official links & unlock Embassy contacts.',
+      cta: 'Open Passport',
       icon: Stamp,
       gradient: 'from-teal-50 via-white to-sky-50 border-teal-200/90',
       iconBg: 'from-teal-600 to-indigo-600',
       ctaColor: 'text-teal-700',
       onClick: () => onNavigateView('visa-check'),
+    },
+    {
+      id: 'solo-female',
+      title: 'Solo Female Safety Intel',
+      desc: `Night walkability, Grab/Bolt habits & vetted districts in ${countriesCount} havens.`,
+      cta: 'Browse Havens',
+      icon: ShieldCheck,
+      gradient: 'from-rose-50 via-white to-violet-50 border-rose-200/90',
+      iconBg: 'from-rose-500 to-violet-600',
+      ctaColor: 'text-rose-700',
+      onClick: () => onScrollTo('haven-matcher'),
+    },
+    {
+      id: 'emergency-help',
+      title: 'Emergency & Embassies',
+      desc: `Local Police/EMS, English lines & .gov.in Embassy contacts across ${countriesCount} nations.`,
+      cta: 'Explore Directory',
+      icon: PhoneCall,
+      gradient: 'from-amber-50 via-white to-rose-50 border-amber-200/90',
+      iconBg: 'from-rose-600 to-amber-500',
+      ctaColor: 'text-rose-700',
+      onClick: onOpenExplorer,
     },
     {
       id: 'match-engine',
@@ -362,7 +385,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             <Compass className="w-4 h-4 text-indigo-600" />
             <span>Built For Real Planners</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
-            <span className="text-teal-700">8 Integrated Relocation Tools</span>
+            <span className="text-teal-700">11 Integrated Relocation Tools</span>
           </div>
           <h2 className="text-3xl lg:text-4xl font-extrabold text-slate-950 tracking-tight text-balance">
             Everything You Need to{' '}
@@ -445,15 +468,15 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
                     <Stamp className="w-5 h-5" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-teal-700">Passport &amp; Treaty Intelligence</div>
+                    <div className="text-xs font-bold text-teal-700">Digital Passport &amp; Treaty Intelligence</div>
                     <h3 className="text-xl font-extrabold text-slate-950 leading-tight">
-                      Global Visa Check &amp; Mobility
+                      Digital Passport &amp; Global Visa Check
                     </h3>
                   </div>
                 </div>
 
                 <p className="text-sm text-slate-600 leading-relaxed">
-                  Select your nationality, exact passport class (Ordinary, Official, Diplomatic, or Special), and visas you already hold like U.S. B1/B2 or Schengen. Verify entry requirements with 155+ live official government &amp; bilateral waiver links.
+                  Save your Digital Passport (nationality, Ordinary/Official/Diplomatic class, plus US B1/B2 or Schengen visas) to personalize all {countriesCount} dossiers, unlock 155+ official visa links, and auto-load your Embassy’s emergency contacts.
                 </p>
 
                 {/* Animated Mini Infographic: Passport Reach Spectrum */}
@@ -788,9 +811,99 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
           </motion.div>
         </div>
 
-        {/* ROW 3: COMPACT POWER-TOOLS STRIP (Profile Badges, Explorer & Compare, Member Workspace) */}
+        {/* ROW 3: COMPACT POWER-TOOLS STRIP (6 Cards: Solo Female, Emergency Help, Local Reception, Explorer, PDF Dossiers, Badges) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {/* Power Tool 1: Profile Badges & Milestones */}
+          {/* Power Tool 1: Solo Female Travelers Tab */}
+          <motion.div
+            whileHover={{ y: -3 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="p-5 rounded-2xl bg-gradient-to-br from-rose-50/80 via-white to-violet-50/75 border border-rose-200/90 shadow-xs flex flex-col justify-between gap-3"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-violet-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <ShieldCheck className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-extrabold text-slate-950">Solo Female Travelers Tab</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Dedicated safety dossiers across all {countriesCount} destinations: night walkability scores, Grab/Bolt/Uber reliability, vetted safe neighborhoods &amp; areas to avoid.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-rose-100/90">
+              <span className="text-[11px] font-semibold text-rose-800">Night Walkability &amp; Districts</span>
+              <button
+                type="button"
+                onClick={() => onScrollTo('haven-matcher')}
+                className="text-xs font-extrabold text-rose-700 hover:text-rose-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
+              >
+                <span>Open Any Dossier</span>
+                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Power Tool 2: Emergency Help & Embassy Directory */}
+          <motion.div
+            whileHover={{ y: -3 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="p-5 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-rose-50/75 border border-rose-200/90 shadow-xs flex flex-col justify-between gap-3"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-600 to-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <PhoneCall className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-extrabold text-slate-950">Emergency Help &amp; Embassy Desk</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Local Police, Ambulance, Fire &amp; Tourist Police lines, English operator support, dialing rules, and verified official Embassy lost-passport contacts for all {countriesCount} destinations.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-rose-100/90">
+              <span className="text-[11px] font-semibold text-amber-900">All {countriesCount} Destinations Covered</span>
+              <button
+                type="button"
+                onClick={onOpenExplorer}
+                className="text-xs font-extrabold text-rose-700 hover:text-rose-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
+              >
+                <span>Explore Directory</span>
+                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Power Tool 3: Local Foreigner Reception & Corridor Sentiment */}
+          <motion.div
+            whileHover={{ y: -3 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+            className="p-5 rounded-2xl bg-gradient-to-br from-sky-50/80 via-white to-teal-50/75 border border-sky-200/90 shadow-xs flex flex-col justify-between gap-3"
+          >
+            <div className="flex items-start gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-teal-600 text-white flex items-center justify-center shadow-sm shrink-0">
+                <Globe className="w-5 h-5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-sm font-extrabold text-slate-950">Local Reception &amp; Origin Sentiment</h3>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  Candid analysis of how locals welcome foreigners, anti-tourism or bias watchouts, plus personalized sentiment tailored to your home country when signed in.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-sky-100/90">
+              <span className="text-[11px] font-semibold text-sky-900">Cultural Integration Intel</span>
+              <button
+                type="button"
+                onClick={() => onScrollTo('haven-matcher')}
+                className="text-xs font-extrabold text-sky-700 hover:text-sky-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
+              >
+                <span>Inspect Dossiers</span>
+                <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Power Tool 4: Profile Badges & Milestones */}
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
@@ -812,7 +925,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
               <button
                 type="button"
                 onClick={onOpenBadges}
-                className="text-xs font-extrabold text-amber-800 hover:text-amber-950 inline-flex items-center gap-0.5 group cursor-pointer"
+                className="text-xs font-extrabold text-amber-800 hover:text-amber-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
               >
                 <span>Explore Badges</span>
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -820,7 +933,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             </div>
           </motion.div>
 
-          {/* Power Tool 2: Advanced Haven Explorer & Compare */}
+          {/* Power Tool 5: Advanced Haven Explorer & Compare */}
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
@@ -841,7 +954,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
               <button
                 type="button"
                 onClick={onOpenExplorer}
-                className="text-xs font-extrabold text-teal-700 hover:text-teal-950 inline-flex items-center gap-0.5 group cursor-pointer"
+                className="text-xs font-extrabold text-teal-700 hover:text-teal-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
               >
                 <span>Explore Havens</span>
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -849,7 +962,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
               <button
                 type="button"
                 onClick={() => onNavigateView('compare')}
-                className="text-xs font-extrabold text-emerald-700 hover:text-emerald-950 inline-flex items-center gap-0.5 cursor-pointer"
+                className="text-xs font-extrabold text-emerald-700 hover:text-emerald-950 inline-flex items-center gap-0.5 cursor-pointer whitespace-nowrap"
               >
                 <span>Compare Countries</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -857,7 +970,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             </div>
           </motion.div>
 
-          {/* Power Tool 3: Direct Messaging & Saved Dossiers */}
+          {/* Power Tool 6: Direct Messaging & Master PDF Dossiers */}
           <motion.div
             whileHover={{ y: -3 }}
             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
@@ -868,9 +981,9 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
                 <MessageSquare className="w-5 h-5" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-sm font-extrabold text-slate-950">Saved Blueprints &amp; Member DMs</h3>
+                <h3 className="text-sm font-extrabold text-slate-950">Master PDF Dossiers &amp; Member DMs</h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  Export printable country PDF dossiers, sync your FIRE portfolio in the cloud, and message expats already living there.
+                  Download updated 38-page country PDF dossiers (including Solo Female Safety &amp; Embassy Help), sync FIRE portfolios, and message expats abroad.
                 </p>
               </div>
             </div>
@@ -879,7 +992,7 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
               <button
                 type="button"
                 onClick={() => (isGuestUser ? onOpenAuth('signup') : onNavigateView('dashboard'))}
-                className="text-xs font-extrabold text-indigo-700 hover:text-indigo-950 inline-flex items-center gap-0.5 group cursor-pointer"
+                className="text-xs font-extrabold text-indigo-700 hover:text-indigo-950 inline-flex items-center gap-0.5 group cursor-pointer whitespace-nowrap"
               >
                 <span>{isGuestUser ? 'Create Free Account' : 'Open Dashboard'}</span>
                 <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
@@ -909,8 +1022,8 @@ export const PortalBlueprintInfographic: React.FC<PortalBlueprintInfographicProp
 }) => {
   const milestones = [
     {
-      label: 'Passport & Visa Rules Verified',
-      detail: 'Official foreign ministry & BVWA treaty links',
+      label: 'Digital Passport & Visas Verified',
+      detail: 'Held visas, foreign ministry & BVWA treaty links',
       pct: 100,
       color: 'from-teal-500 to-emerald-500',
       icon: Stamp,
@@ -918,7 +1031,7 @@ export const PortalBlueprintInfographic: React.FC<PortalBlueprintInfographicProp
     },
     {
       label: `Top Havens Shortlisted (${countriesCount} Rated)`,
-      detail: 'Healthcare, safety, taxes & fiber scored',
+      detail: 'Solo female safety, emergency & Embassy contacts',
       pct: 88,
       color: 'from-indigo-500 to-violet-500',
       icon: ShieldCheck,

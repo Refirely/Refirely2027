@@ -18,6 +18,11 @@ import {
   getCountryExpatReceptionProfile,
   getCorridorReceptionNote,
 } from '../data/countryExpatReception';
+import { getSoloFemaleCountryProfile } from '../data/countrySoloFemaleTravel';
+import {
+  getCountryEmergencyHelpProfile,
+  resolveEmbassyHelpForNationality,
+} from '../data/countryEmergencyHelp';
 import { COUNTRY_EXCHANGE_RATES } from '../components/AnnualRetirementBudgetCalculator';
 import { generateBrandSvgString } from './exportBrandLogo';
 
@@ -37,6 +42,7 @@ export interface DossierExportOptions {
   includeDiscreetNightlife: boolean;
   includeRelocationFaqs: boolean;
   includeCommunityAndMeetups: boolean;
+  includeEmergencyHelpAndEmbassy?: boolean;
 }
 
 export interface DossierExportContext {
@@ -469,6 +475,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const { country, userProfile, isAuthenticated, currentUserId, journalEntry, threads, meetups, options } = ctx;
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const includeHealthcare = options.includeHealthcareAndInsurance ?? true;
+  const includeEmergencyHelp = options.includeEmergencyHelpAndEmbassy ?? true;
   const [{ logoDataUrl, iconDataUrl }, fontBundle] = await Promise.all([
     preloadDossierBrandAssets(),
     preloadPdfTypographyFonts(),
@@ -716,14 +723,26 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const housing = getCountryHousingProfile(country);
   const food = getCountryGastronomyProfile(country);
   const reception = getCountryExpatReceptionProfile(country);
+  const soloFemale = getSoloFemaleCountryProfile(country);
+  const emergencyHelp = getCountryEmergencyHelpProfile(country);
   const effectiveViewerCountry = (
     userProfile?.residingCountry ||
     userProfile?.originCountry ||
     ''
   ).trim();
+  const effectiveNationality = (
+    userProfile?.digitalPassport?.nationality ||
+    userProfile?.originCountry ||
+    userProfile?.residingCountry ||
+    ''
+  ).trim();
   const corridorReception =
     isSignedInMember && effectiveViewerCountry
       ? getCorridorReceptionNote(country, effectiveViewerCountry)
+      : null;
+  const embassyContact =
+    isSignedInMember && effectiveNationality
+      ? resolveEmbassyHelpForNationality(country, effectiveNationality)
       : null;
   const currencyInfo = COUNTRY_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
@@ -1073,7 +1092,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   drawChapterHeader(
     'TOC',
     'Master Table of Contents & Complete Dossier Blueprint',
-    `Complete 19-chapter architectural index covering all 10 Country Dossier intelligence tabs for ${country.name}`,
+    `Complete 25-chapter architectural index covering all 14 Country Dossier intelligence tabs for ${country.name}`,
     INDIGO_600,
     INDIGO_LIGHT
   );
@@ -1099,15 +1118,15 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     { num: '11', title: 'Travel, Famous Retirement Activities & Senior Leisure Pursuits (Part 1)', p: '20', desc: `Signature retiree hobbies, locations, intensity levels, and outdoor recreation in ${country.name}.` },
     { num: '11B', title: 'Senior Leisure Pursuits (Part 2) & Typical Weekly Expat Rhythm', p: '21', desc: 'Continuing activity catalogue and day-by-day weekly active schedules for retiree lifestyle.' },
     { num: '12', title: 'Domestic Transit Infrastructure & Inter-City Mobility Network', p: '22', desc: 'High-speed & regional trains, express buses, highways, ride-hailing apps, and domestic flights/ferries.' },
-    { num: '13', title: 'Traveler Persona Safety & Mobility: Couples, Solo & Solo Female Profiles', p: '23-24', desc: 'Dedicated safety scores, romantic escapes, solo dining, street harassment levels & female expat networks.' },
-    { num: '14', title: 'Climate Meteorology, Weather Cycles & 3-Season Breakdown', p: '25', desc: 'Sunny days, average temperatures, humidity, best months, and Summer/Winter/Monsoon seasonal guide.' },
-    { num: '15', title: 'Premier Expat Towns & Regional Micro-Market Hub Directory', p: '26', desc: `Deep-dive comparison of ${country.topCities.map(c => c.name).join(', ')} with monthly costs and local vibe.` },
-    { num: '16', title: 'Demographics, Gender Ratios, Dating Culture & Nightlife Regulation', p: '27-28', desc: 'Median age, F:M ratio, dating openness, social integration, and senior nightlife regulation.' },
-    { num: '17', title: 'Pre-Departure Readiness Checklist & Relocation Hurdles FAQ Knowledge Base', p: '29-31', desc: `4-pillar readiness checklist + ${faqs.length} complete step-by-step legal, banking, tax & lease guides.` },
-    { num: '18', title: 'Expat Community Network, Resident Mentors, Meetups & Forum Insights', p: '32', desc: 'Direct mentor profiles, scheduled expat social gatherings, and verified community forum discussions.' },
-    { num: '18B', title: 'Local Reception, Foreigner Sentiment & Social Climate', p: '33', desc: 'How locals receive foreigners, urban/rural dynamics, housing/tourism friction & residence corridor note.' },
-    { num: '19', title: '12-Month Master Relocation Execution Roadmap & Action Checklist', p: '34-35', desc: 'Chronological phase-by-phase execution checklist from T-12 months pre-departure to Year 1 renewal.' },
-    { num: '20', title: 'Document Governance, Legal Disclaimer, Copyright & Verification Seal', p: '36', desc: 'Empirical legal/tax disclaimers, intellectual property protection, and cryptographic audit record.' },
+    { num: '13', title: 'Traveler Persona Safety & Mobility: Couples & Solo Retirees', p: '23', desc: 'Dedicated safety scores, romantic escapes, solo dining, navigation advice & social integration.' },
+    { num: '13B', title: 'Solo Female Travelers: Night Walkability, Rideshare Safety & Vetted Hubs', p: '24-25', desc: 'Night walkability verdict, Grab/Bolt/Uber habits, vetted safe neighborhoods, what to do & what to avoid.' },
+    { num: '14', title: 'Climate Meteorology, Weather Cycles & 3-Season Breakdown', p: '26', desc: 'Sunny days, average temperatures, humidity, best months, and Summer/Winter/Monsoon seasonal guide.' },
+    { num: '15', title: 'Premier Expat Towns & Regional Micro-Market Hub Directory', p: '27', desc: `Deep-dive comparison of ${country.topCities.map(c => c.name).join(', ')} with monthly costs and local vibe.` },
+    { num: '16', title: 'Demographics, Gender Ratios, Dating Culture & Nightlife Regulation', p: '28-29', desc: 'Median age, F:M ratio, dating openness, social integration, and senior nightlife regulation.' },
+    { num: '17', title: 'Pre-Departure Readiness Checklist & Relocation Hurdles FAQ Knowledge Base', p: '30-32', desc: `4-pillar readiness checklist + ${faqs.length} complete step-by-step legal, banking, tax & lease guides.` },
+    { num: '18', title: 'Expat Community Network, Resident Mentors, Meetups & Local Foreigner Reception', p: '33-34', desc: 'Mentors, meetups, local foreigner warmth scores, bias/tourism watchouts & corridor sentiment.' },
+    { num: '18C', title: 'Emergency Helplines, Dialing Protocol & Official Embassy Contacts', p: '35', desc: 'Police/EMS/Fire/Tourist Police lines, English support, roaming rules & verified Embassy consular portal.' },
+    { num: '19', title: '12-Month Master Relocation Execution Roadmap & Governance Seal', p: '36-38', desc: 'Chronological phase-by-phase checklist (T-12 to Year 1), legal disclaimers & verification seal.' },
   ];
 
   autoTable(doc, {
@@ -1119,7 +1138,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     headStyles: {
       fillColor: INDIGO_900,
       textColor: [255, 255, 255],
-      fontSize: 7.2,
+      fontSize: 7.0,
       fontStyle: 'bold',
     },
     columnStyles: {
@@ -1128,14 +1147,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       2: { cellWidth: 14, halign: 'center', fontStyle: 'bold', textColor: VIOLET_600 },
       3: { cellWidth: contentWidth - 92, textColor: SLATE_600 },
     },
-    bodyStyles: { fontSize: 6.3, cellPadding: 1.15 },
+    bodyStyles: { fontSize: 6.1, cellPadding: 1.0 },
   });
 
   currentY = (doc as any).lastAutoTable.finalY + 3.5;
 
   drawCalloutBox(
     'EMPIRICAL METHODOLOGY & MULTI-DIMENSIONAL DATA PROVENANCE',
-    'This Master Country Dossier synthesizes all 12 intelligence tabs from the ReFIREly platform into a single archival reference. Datasets are cross-verified against national immigration ministries, World Health Organization (WHO) & Joint Commission International (JCI) hospital registries, Numbeo cost-of-living telemetry, and verified resident expat surveys.',
+    'This Master Country Dossier synthesizes all 14 intelligence tabs from the ReFIREly platform into a single archival reference—including dedicated Solo Female safety, Local Foreigner Reception, and 209-destination Emergency & Embassy directories.',
     TEAL_600,
     TEAL_LIGHT
   );
@@ -2946,13 +2965,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       bodyStyles: { fontSize: 7.4, cellPadding: 1.9 },
     });
 
-    // PAGE 24: CHAPTER 13B - SOLO FEMALE RETIREE & TRAVELER PROFILE
+    // PAGE 24: CHAPTER 13B - SOLO FEMALE TRAVELERS: NIGHT WALKABILITY & RIDESHARE SAFETY
     startNewChapterPage();
 
     drawChapterHeader(
       '13B',
-      'Solo Female Retiree & Traveler Safety & Integration Profile',
-      `Dedicated female safety telemetry, street harassment levels, cultural etiquette, and women's networks in ${country.name}`,
+      'Solo Female Travelers: Night Walkability & Rideshare Safety',
+      `Gender-calibrated safety scores, Grab/Bolt/Uber reliability, and evening movement rules in ${country.name}`,
       ROSE_600,
       ROSE_LIGHT
     );
@@ -2961,57 +2980,130 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       startY: currentY,
       margin: { left: margin, right: margin },
       head: [[
-        'Female Safety Score',
-        'Street Harassment Level',
-        'Safety Verdict',
-        'Ease of Domestic Movement',
+        'Solo Female Score',
+        'Night Walkability',
+        'Night Walkability Verdict',
+        'Rideshare Reliability',
       ]],
       body: [[
-        `${mobility.soloFemale.femaleSafetyScore} / 100`,
-        sanitizePdfText(mobility.soloFemale.streetHarassmentLevel),
-        sanitizePdfText(mobility.soloFemale.safetyVerdict),
-        sanitizePdfText(mobility.soloFemale.easeOfMovement),
+        `${soloFemale.soloFemaleSafetyScore} / 100`,
+        `${soloFemale.nightWalkabilityScore} / 100`,
+        sanitizePdfText(soloFemale.nightWalkabilityVerdict),
+        sanitizePdfText(soloFemale.rideshareReliabilityVerdict),
       ]],
       theme: 'grid',
-      headStyles: { fillColor: ROSE_600, textColor: [255, 255, 255], fontSize: 7.8, halign: 'center' },
-      bodyStyles: { fontSize: 8.0, fontStyle: 'bold', halign: 'center', textColor: SLATE_900 },
+      headStyles: { fillColor: ROSE_600, textColor: [255, 255, 255], fontSize: 7.5, halign: 'center' },
+      bodyStyles: { fontSize: 7.8, fontStyle: 'bold', halign: 'center', textColor: SLATE_900 },
     });
 
-    currentY = (doc as any).lastAutoTable.finalY + 5;
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    drawCalloutBox(
+      sanitizePdfText(`REALITY CHECK: ${soloFemale.realityHeadline}`),
+      `${soloFemale.whyGenericScoresMissTheMark}  Night Walkability: ${soloFemale.nightWalkabilityDetail}`,
+      ROSE_600,
+      ROSE_LIGHT
+    );
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
-      head: [['Solo Female Dimension', 'Empirical Field Assessment & Actionable Guidance']],
-      body: [
-        ['Executive Solo Female Summary', sanitizePdfText(mobility.soloFemale.summary)],
-        ['Cultural Dress & Social Etiquette', sanitizePdfText(mobility.soloFemale.culturalDressAndEtiquette)],
-        ['Evening & Nighttime Transit Advice', sanitizePdfText(mobility.soloFemale.nighttimeTransitAdvice)],
-        ['Women Expat Groups & Networks', sanitizePdfText(mobility.soloFemale.femaleExpatCommunities)],
-        ['Top Recommended Safe Hubs', sanitizePdfText(mobility.soloFemale.recommendedDestinations.join('   |   '))],
-        ['Recommended Transit Modes', sanitizePdfText(mobility.soloFemale.transportOptions.join('   |   '))],
-        [
-          'Recommended Safety Precautions',
-          sanitizePdfText(mobility.soloFemale.recommendedPrecautions.map((p, i) => `[${i + 1}] ${p}`).join('\n')),
-        ],
-      ],
+      head: [['Rideshare App / Transport', 'Safety Tier', `Solo Female Guidance in ${country.name}`]],
+      body: soloFemale.rideshareApps.map(app => [
+        sanitizePdfText(app.appName),
+        sanitizePdfText(app.reliability),
+        sanitizePdfText(app.guidance),
+      ]),
       theme: 'grid',
-      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.8 },
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.5 },
       columnStyles: {
-        0: { cellWidth: 50, fontStyle: 'bold', fillColor: ROSE_LIGHT, textColor: SLATE_900 },
-        1: { cellWidth: contentWidth - 50, textColor: SLATE_700 },
+        0: { cellWidth: 42, fontStyle: 'bold', fillColor: INDIGO_LIGHT, textColor: SLATE_900 },
+        1: { cellWidth: 34, fontStyle: 'bold', textColor: TEAL_600 },
+        2: { cellWidth: contentWidth - 76, textColor: SLATE_700 },
       },
-      bodyStyles: { fontSize: 7.7, cellPadding: 2.3 },
+      bodyStyles: { fontSize: 7.2, cellPadding: 2.0 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Evening Rideshare Safety Habit & Local Etiquette', 'Practical Guidance']],
+      body: [
+        ['Rideshare Overview', sanitizePdfText(soloFemale.rideshareDetail)],
+        ['Verified Rideshare Habits', sanitizePdfText(soloFemale.rideshareSafetyHabits.map((h, i) => `[${i + 1}] ${h}`).join('\n'))],
+        ['Street Harassment Level', sanitizePdfText(soloFemale.streetHarassmentLevel)],
+        ['Cultural Dress & Etiquette', sanitizePdfText(soloFemale.culturalDressAndEtiquette)],
+        ['Women Expat Networks', sanitizePdfText(soloFemale.femaleExpatCommunities)],
+      ],
+      theme: 'striped',
+      headStyles: { fillColor: ROSE_600, textColor: [255, 255, 255], fontSize: 7.5 },
+      columnStyles: {
+        0: { cellWidth: 46, fontStyle: 'bold', textColor: SLATE_900 },
+        1: { cellWidth: contentWidth - 46, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.1, cellPadding: 1.8 },
+    });
+
+    // PAGE 25: CHAPTER 13C - VETTED SAFE NEIGHBORHOODS & WHAT TO DO / AVOID
+    startNewChapterPage();
+
+    drawChapterHeader(
+      '13C',
+      'Solo Female Travelers: Vetted Neighborhoods & What to Avoid',
+      `Field-vetted safe districts, transit lighting, conscious daily habits, and red-flag avoidances in ${country.name}`,
+      VIOLET_600,
+      VIOLET_LIGHT
+    );
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['City & Neighborhood', 'Safety Tier', 'Why Vetted, Transit Lighting & Evening Caution']],
+      body: soloFemale.vettedNeighborhoods.map(n => [
+        sanitizePdfText(`${n.neighborhood}\n(${n.city})`),
+        sanitizePdfText(n.safetyTier),
+        sanitizePdfText(`${n.whyVetted}\nLighting/Transit: ${n.transitAndLighting}\nEvening Note: ${n.eveningCaution}`),
+      ]),
+      theme: 'grid',
+      headStyles: { fillColor: VIOLET_600, textColor: [255, 255, 255], fontSize: 7.5 },
+      columnStyles: {
+        0: { cellWidth: 42, fontStyle: 'bold', fillColor: VIOLET_LIGHT, textColor: SLATE_900 },
+        1: { cellWidth: 32, fontStyle: 'bold', textColor: EMERALD_700 },
+        2: { cellWidth: contentWidth - 74, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.0, cellPadding: 1.9 },
     });
 
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
-    drawCalloutBox(
-      'CONNECTING WITH FEMALE EXPAT CIRCLES PRIOR TO ARRIVAL',
-      `Solo female retirees relocating to ${country.name} consistently report that joining active women's expat networks (${mobility.soloFemale.femaleExpatCommunities}) 60 days before arrival accelerates housing searches, trusted doctor referrals, and immediate social companionship during the first month in-country.`,
-      ROSE_600,
-      ROSE_LIGHT
-    );
+    const doVsAvoidRows = soloFemale.whatToDoAndConscious.map((item, idx) => [
+      sanitizePdfText(`[DO] ${item}`),
+      sanitizePdfText(soloFemale.whatToAvoid[idx] ? `[AVOID] ${soloFemale.whatToAvoid[idx]}` : ''),
+    ]);
+    if (soloFemale.whatToAvoid.length > soloFemale.whatToDoAndConscious.length) {
+      for (let i = soloFemale.whatToDoAndConscious.length; i < soloFemale.whatToAvoid.length; i++) {
+        doVsAvoidRows.push(['', sanitizePdfText(`[AVOID] ${soloFemale.whatToAvoid[i]}`)]);
+      }
+    }
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [[
+        `What to Do & Stay Conscious Of (${country.name})`,
+        `What to Avoid (${country.name})`,
+      ]],
+      body: doVsAvoidRows,
+      theme: 'striped',
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.5 },
+      columnStyles: {
+        0: { cellWidth: contentWidth / 2, textColor: EMERALD_700 },
+        1: { cellWidth: contentWidth / 2, textColor: ROSE_600 },
+      },
+      bodyStyles: { fontSize: 7.1, cellPadding: 2.0 },
+    });
   }
 
   // =========================================================================
@@ -3598,9 +3690,110 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   }
 
   // =========================================================================
-  // PAGES 33 & 34: CHAPTERS 19 & 19B - 12-MONTH MASTER RELOCATION ROADMAP (PARTS 1 & 2)
+  // PAGE 35: CHAPTER 18C - EMERGENCY HELPLINES, DIALING PROTOCOL & EMBASSY CONTACTS
   // =========================================================================
-  // PAGE 33: CHAPTER 19 - PRE-DEPARTURE ROADMAP (T-12 TO T-6 MONTHS)
+  if (includeEmergencyHelp) {
+    startNewChapterPage();
+
+    drawChapterHeader(
+      '18C',
+      'Emergency Helplines, Dialing Protocol & Official Embassy Contacts',
+      `Police/EMS/Fire numbers, English operator coverage, roaming rules & consular desk for ${country.name}`,
+      ROSE_600,
+      ROSE_LIGHT
+    );
+
+    drawCalloutBox(
+      sanitizePdfText(`ENGLISH DISPATCH STATUS: ${emergencyHelp.englishStatus.toUpperCase()} (IDD ${emergencyHelp.dialing.internationalDialCode})`),
+      emergencyHelp.englishOverview,
+      INDIGO_600,
+      INDIGO_LIGHT
+    );
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Service', 'Dial Number', 'English Support', 'Operational Guidance & Usage']],
+      body: emergencyHelp.helplines.map(line => [
+        sanitizePdfText(line.service),
+        sanitizePdfText(line.number),
+        sanitizePdfText(line.englishSupport),
+        sanitizePdfText(line.notes),
+      ]),
+      theme: 'grid',
+      headStyles: { fillColor: ROSE_600, textColor: [255, 255, 255], fontSize: 7.4 },
+      columnStyles: {
+        0: { cellWidth: 36, fontStyle: 'bold', fillColor: ROSE_LIGHT, textColor: SLATE_900 },
+        1: { cellWidth: 34, fontStyle: 'bold', textColor: INDIGO_900 },
+        2: { cellWidth: 32, fontStyle: 'bold', textColor: TEAL_600 },
+        3: { cellWidth: contentWidth - 102, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.0, cellPadding: 1.8 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Dialing Scenario', `Technical Calling Protocol (${emergencyHelp.dialing.internationalDialCode})`]],
+      body: [
+        ['From Local Mobile / eSIM', sanitizePdfText(emergencyHelp.dialing.fromLocalMobile)],
+        ['From Hotel / Landline', sanitizePdfText(emergencyHelp.dialing.fromLocalLandline)],
+        ['International Roaming', sanitizePdfText(emergencyHelp.dialing.fromInternationalRoaming)],
+        ['VoIP / No-SIM Warning', sanitizePdfText(emergencyHelp.dialing.voipAndNoSimWarning)],
+      ],
+      theme: 'striped',
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.4 },
+      columnStyles: {
+        0: { cellWidth: 42, fontStyle: 'bold', textColor: SLATE_900 },
+        1: { cellWidth: contentWidth - 42, textColor: SLATE_700 },
+      },
+      bodyStyles: { fontSize: 7.0, cellPadding: 1.8 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    if (embassyContact) {
+      autoTable(doc, {
+        startY: currentY,
+        margin: { left: margin, right: margin },
+        head: [[
+          `Personalized Consular Desk (${sanitizePdfText(embassyContact.nationality)} Citizens in ${country.name})`,
+          'Verified Official Mission Contact & Lost-Passport Protocol',
+        ]],
+        body: [
+          ['Diplomatic Mission', sanitizePdfText(embassyContact.missionName)],
+          ['Chancery Location', sanitizePdfText(embassyContact.cityAndDistrict)],
+          ['24/7 Emergency Phone', sanitizePdfText(embassyContact.emergencyPhone)],
+          ...(embassyContact.regularPhone ? [['Switchboard / Regular', sanitizePdfText(embassyContact.regularPhone)]] : []),
+          ['Consular Email ID', sanitizePdfText(embassyContact.consularEmail)],
+          ['Official Website Portal', sanitizePdfText(embassyContact.portalUrl)],
+          ...(embassyContact.additionalConsulates ? [['Additional Consulates', sanitizePdfText(embassyContact.additionalConsulates)]] : []),
+          ['Lost Passport Steps', sanitizePdfText(embassyContact.lostPassportGuidance)],
+        ],
+        theme: 'grid',
+        headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.4 },
+        columnStyles: {
+          0: { cellWidth: 42, fontStyle: 'bold', fillColor: TEAL_LIGHT, textColor: SLATE_900 },
+          1: { cellWidth: contentWidth - 42, textColor: SLATE_700 },
+        },
+        bodyStyles: { fontSize: 7.0, cellPadding: 1.8 },
+      });
+    } else {
+      drawCalloutBox(
+        `EMBED YOUR PERSONALIZED ${country.name.toUpperCase()} EMBASSY CONTACTS`,
+        `Sign in to your ReFIREly account and save your Nationality inside your Digital Passport before exporting this PDF. We automatically embed your nearest Embassy's official .gov.in / foreign-ministry portal URL, 24/7 emergency distress line, consular email ID, and lost-passport Emergency Certificate steps.`,
+        INDIGO_600,
+        INDIGO_LIGHT
+      );
+    }
+  }
+
+  // =========================================================================
+  // PAGES 36 & 37: CHAPTERS 19 & 19B - 12-MONTH MASTER RELOCATION ROADMAP (PARTS 1 & 2)
+  // =========================================================================
+  // PAGE 36: CHAPTER 19 - PRE-DEPARTURE ROADMAP (T-12 TO T-6 MONTHS)
   startNewChapterPage();
 
   drawChapterHeader(
@@ -3766,7 +3959,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     head: [['Verification Dimension', 'Audit Record & Authenticity Metadata']],
     body: [
       ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
-      ['Publication Volume', `${totalPages}-Page Master Edition (23 Chapters)`],
+      ['Publication Volume', `${totalPages}-Page Master Edition (25 Chapters)`],
       ['Document Control ID', documentControlId],
       ['Issuing Entity', 'ReFIREly Global Relocation Intelligence Unit'],
       ['Official Website', 'https://refirely.com'],
@@ -3811,7 +4004,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   doc.setFontSize(7.5);
   doc.setTextColor(...INDIGO_600);
   doc.text(
-    sanitizePdfText(`${totalPages}-Page Master Edition (23 Chapters)`),
+    sanitizePdfText(`${totalPages}-Page Master Edition (25 Chapters)`),
     kpiStartX + kpiTotalW / 2 + 35,
     metaCardY + 17.2
   );
