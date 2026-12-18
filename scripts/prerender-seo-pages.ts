@@ -119,8 +119,8 @@ function injectPageMetadata(templateHtml: string, page: RenderPageSeoInput): str
   html = replaceMetaContent(html, 'property', 'og:image:url', page.ogImage);
   html = replaceMetaContent(html, 'property', 'og:image:secure_url', page.ogImage);
   html = replaceMetaContent(html, 'property', 'og:image:type', page.ogImageType || 'image/jpeg');
-  html = replaceMetaContent(html, 'property', 'og:image:width', page.ogImageWidth || '1408');
-  html = replaceMetaContent(html, 'property', 'og:image:height', page.ogImageHeight || '768');
+  html = replaceMetaContent(html, 'property', 'og:image:width', page.ogImageWidth || '1200');
+  html = replaceMetaContent(html, 'property', 'og:image:height', page.ogImageHeight || '630');
   html = replaceMetaContent(html, 'property', 'og:image:alt', page.ogImageAlt);
 
   // 7. Replace Twitter / X tags
@@ -563,8 +563,8 @@ function main() {
       keywords,
       ogImage,
       ogImageType: 'image/jpeg',
-      ogImageWidth: isOrdinary ? '1408' : '1280',
-      ogImageHeight: isOrdinary ? '768' : '960',
+      ogImageWidth: '1200',
+      ogImageHeight: '630',
       ogImageAlt: `${verdict.origin.name} to ${verdict.destination.name} Visa Check (${passportObj.label}) – ReFirely`,
       jsonLd: corridorJsonLd,
     });
@@ -726,8 +726,8 @@ function main() {
       keywords,
       ogImage,
       ogImageType: 'image/jpeg',
-      ogImageWidth: hasCustomHttpsImage ? '1000' : '1408',
-      ogImageHeight: hasCustomHttpsImage ? '667' : '768',
+      ogImageWidth: hasCustomHttpsImage ? '1000' : '1200',
+      ogImageHeight: hasCustomHttpsImage ? '667' : '630',
       ogImageAlt: isThailand
         ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
         : `${country.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`,

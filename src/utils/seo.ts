@@ -905,8 +905,8 @@ export function updatePageSeo(
 
   let ogUrl = canonicalUrl;
   let activeImageType = 'image/jpeg';
-  let activeImageWidth = '1408';
-  let activeImageHeight = '768';
+  let activeImageWidth = '1200';
+  let activeImageHeight = '630';
 
   if (currentView === 'country-detail' && selectedCountry) {
     const singleBudget = selectedCountry.costOfLiving.monthlyBudgetSingleUSD.toLocaleString();
@@ -1249,6 +1249,9 @@ export function updateVisaCheckRouteSeo(params: {
   setMetaTag('property', 'og:image', ogImage);
   setMetaTag('property', 'og:image:url', ogImage);
   setMetaTag('property', 'og:image:secure_url', ogImage);
+  setMetaTag('property', 'og:image:type', 'image/jpeg');
+  setMetaTag('property', 'og:image:width', '1200');
+  setMetaTag('property', 'og:image:height', '630');
   setMetaTag('property', 'og:image:alt', `${params.originName} to ${params.destinationName} Visa Check – ReFirely`);
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
