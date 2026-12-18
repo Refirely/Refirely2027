@@ -8,6 +8,31 @@ import {
   STATIC_PAGE_SEO,
   findMatchingFeaturedVisaSlug,
 } from '../data/seoRoutes';
+import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from '../data/userAccounts';
+import { sanitizePublicBio } from './privacySanitizer';
+
+const PRERENDERED_PROFILE_CANONICAL_MAP: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const acc of DEFAULT_ACCOUNTS) {
+    if (!isPublicMemberAccount(acc)) continue;
+    const canonicalSlug = (acc.username || acc.id).trim().toLowerCase();
+    if (!canonicalSlug) continue;
+    if (acc.username) {
+      map[acc.username.trim().toLowerCase()] = canonicalSlug;
+    }
+    if (acc.id) {
+      map[acc.id.trim().toLowerCase()] = canonicalSlug;
+    }
+  }
+  return map;
+})();
+
+export function resolvePrerenderedProfileSlug(slugOrId?: string | null): string | undefined {
+  if (!slugOrId) return undefined;
+  const normalized = slugOrId.trim().toLowerCase();
+  if (!normalized) return undefined;
+  return PRERENDERED_PROFILE_CANONICAL_MAP[normalized];
+}
 
 const DEFAULT_TITLE = STATIC_PAGE_SEO.landing.title;
 const DEFAULT_DESCRIPTION = STATIC_PAGE_SEO.landing.description;
@@ -53,9 +78,14 @@ export function getFullCountryUrl(countryId: string): string {
 
 /**
  * Returns the canonical shareable relative URL for a public expat profile.
- * Uses `/?profile=<handle>` so static hosts like GitHub Pages always load the SPA cleanly without 404s.
+ * Pre-rendered public profiles resolve to clean `/expat/<username>` static HTML routes for instant
+ * WhatsApp/Instagram previews, while newly created dynamic member profiles resolve to `/?profile=<handle>`.
  */
 export function getPublicProfileUrl(profileSlug: string): string {
+  const canonicalSlug = resolvePrerenderedProfileSlug(profileSlug);
+  if (canonicalSlug) {
+    return `/expat/${encodeURIComponent(canonicalSlug)}`;
+  }
   return `/?profile=${encodeURIComponent(profileSlug)}`;
 }
 
@@ -63,6 +93,10 @@ export function getPublicProfileUrl(profileSlug: string): string {
  * Returns the full absolute shareable URL for a public expat profile on refirely.com.
  */
 export function getFullPublicProfileUrl(profileSlug: string): string {
+  const canonicalSlug = resolvePrerenderedProfileSlug(profileSlug);
+  if (canonicalSlug) {
+    return `${PUBLIC_SITE_ORIGIN}/expat/${encodeURIComponent(canonicalSlug)}`;
+  }
   return `${PUBLIC_SITE_ORIGIN}/?profile=${encodeURIComponent(profileSlug)}`;
 }
 
@@ -1052,9 +1086,18 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   const profile = memberAccount.profile;
   const origin = PUBLIC_SITE_ORIGIN;
-  const shareUrl = `${origin}/?profile=${encodeURIComponent(memberAccount.username || memberAccount.id)}`;
-  const avatar = profile.avatarUrl && !profile.avatarUrl.includes('images.unsplash.com') ? profile.avatarUrl : `${origin}/assets/aistudio/refirely-logo.png`;
-  
+  const rawSlug = memberAccount.username || memberAccount.id;
+  const prerenderedSlug =
+    resolvePrerenderedProfileSlug(rawSlug) || resolvePrerenderedProfileSlug(memberAccount.id);
+  const shareUrl = getFullPublicProfileUrl(prerenderedSlug || rawSlug);
+  const httpsAvatar =
+    profile.avatarUrl && profile.avatarUrl.startsWith('https://') ? profile.avatarUrl : '';
+  const ogImage = prerenderedSlug
+    ? `${origin}/assets/og/profiles/${encodeURIComponent(prerenderedSlug)}.jpg`
+    : httpsAvatar || `${origin}/assets/og/expats-meetups.jpg`;
+  const usesMergedSocialCard = Boolean(prerenderedSlug || !httpsAvatar);
+  const logoUrl = `${origin}/assets/aistudio/Refirely_logo_less_1_mb_10f6f477.jpeg`;
+
   const visitedCount = profile.travelHistory?.length || 0;
   const langCount = profile.languagesKnown?.length || 0;
   const badgeCount = profile.badges?.length || 0;
@@ -1085,9 +1128,13 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
     ? `${displayName} – Founding Thailand Insider (${insider.thailandCity}) | ReFirely`
     : `${displayName} – ${roleLabel} (${residence}) | ReFirely`;
   const badgeSuffix = badgeCount > 0 ? `, ${badgeCount} verified badges` : '';
+  const safeBioSnippet = sanitizePublicBio(
+    (isApprovedInsider && insider?.shortBio) || profile.bio || profile.aboutMe
+  );
+  const bioSuffix = safeBioSnippet ? ` “${safeBioSnippet.slice(0, 95)}${safeBioSnippet.length > 95 ? '...' : ''}”` : '';
   const description = isApprovedInsider && insider
     ? `Connect with ${displayName}, a verified Founding Thailand Insider in ${insider.thailandNeighborhood}, ${insider.thailandCity} (from ${insider.originCityIndia}, ${insider.visaType}). Book a 30-min Thailand relocation reality check call on ReFirely.`
-    : `Connect with ${displayName} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix}${signalSuffix}. Target haven: ${targetHaven}.`;
+    : `Connect with ${displayName} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken${badgeSuffix}${signalSuffix}. Target haven: ${targetHaven}.${bioSuffix}`;
   const keywords = isApprovedInsider && insider
     ? `${displayName} ReFirely, Founding Thailand Insider, ${insider.thailandCity} expat mentor, ${insider.thailandNeighborhood} expat, Indian expats in ${insider.thailandCity}, ${insider.visaType}, ${(insider.expertiseTopics || []).slice(0, 3).join(', ')}, ReFirely expat mentor`
     : `${displayName} ReFirely, ${roleLabel}, expat in ${residence}, FIRE community profile, ReFirely verified expat`;
@@ -1102,23 +1149,28 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
   setMetaTag('name', 'googlebot', robotsValue);
   setMetaTag('itemprop', 'name', title);
   setMetaTag('itemprop', 'description', description);
-  setMetaTag('itemprop', 'image', avatar);
+  setMetaTag('itemprop', 'image', ogImage);
   setMetaTag('property', 'og:type', 'profile');
   setMetaTag('property', 'og:site_name', 'ReFirely');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', shareUrl);
-  setMetaTag('property', 'og:image', avatar);
-  setMetaTag('property', 'og:image:url', avatar);
-  setMetaTag('property', 'og:image:secure_url', avatar);
-  setMetaTag('property', 'og:image:alt', `${displayName} – ${roleLabel} on ReFirely`);
-  setMetaTag('property', 'og:logo', `${origin}/assets/aistudio/refirely-icon.png`);
+  setMetaTag('property', 'og:image', ogImage);
+  setMetaTag('property', 'og:image:url', ogImage);
+  setMetaTag('property', 'og:image:secure_url', ogImage);
+  setMetaTag('property', 'og:image:type', 'image/jpeg');
+  if (usesMergedSocialCard) {
+    setMetaTag('property', 'og:image:width', '1200');
+    setMetaTag('property', 'og:image:height', '630');
+  }
+  setMetaTag('property', 'og:image:alt', `${displayName} – ${roleLabel} (${residence}) on ReFirely`);
+  setMetaTag('property', 'og:logo', logoUrl);
   setMetaTag('name', 'twitter:card', 'summary_large_image');
   setMetaTag('name', 'twitter:url', shareUrl);
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
-  setMetaTag('name', 'twitter:image', avatar);
-  setMetaTag('name', 'twitter:image:alt', `${displayName} – ${roleLabel} on ReFirely`);
+  setMetaTag('name', 'twitter:image', ogImage);
+  setMetaTag('name', 'twitter:image:alt', `${displayName} – ${roleLabel} (${residence}) on ReFirely`);
 
   let canonicalEl = document.getElementById('canonical-link') as HTMLLinkElement | null;
   if (!canonicalEl) {
@@ -1153,8 +1205,8 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
       name: displayName,
       identifier: memberAccount.username || memberAccount.id,
       jobTitle: roleLabel,
-      description: (isApprovedInsider && insider?.shortBio) || profile.bio || description,
-      image: avatar,
+      description: safeBioSnippet || description,
+      image: httpsAvatar || ogImage,
       homeLocation: {
         '@type': 'Place',
         name: residence,

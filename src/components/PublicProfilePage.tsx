@@ -22,6 +22,7 @@ import { sanitizePublicBio, sanitizePublicHandle } from '../utils/privacySanitiz
 import { getFullPublicProfileUrl } from '../utils/seo';
 import { BadgePill } from './BadgePill';
 import { MentorBookingModal } from './MentorBookingModal';
+import { ProfileShareCardModal } from './ProfileShareCardModal';
 import { PublicThailandMentor } from '../types';
 import {
   ArrowLeft,
@@ -55,6 +56,7 @@ import {
   TrendingUp,
   Lightbulb,
   Wallet,
+  Image as ImageIcon,
 } from 'lucide-react';
 
 export const PublicProfilePage: React.FC = () => {
@@ -82,6 +84,7 @@ export const PublicProfilePage: React.FC = () => {
   const [quickMessage, setQuickMessage] = useState('');
   const [messageSentNotice, setMessageSentNotice] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [showShareCardModal, setShowShareCardModal] = useState(false);
   const [bookingMentor, setBookingMentor] = useState<PublicThailandMentor | null>(null);
   const messageBoxRef = useRef<HTMLDivElement>(null);
 
@@ -337,31 +340,40 @@ export const PublicProfilePage: React.FC = () => {
           <span>Back to Expats Directory</span>
         </button>
 
-        {canShareOwnProfile && (
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={handleCopyShareLink}
-              className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-2xs ${
-                copiedLink
-                  ? 'bg-gradient-to-r from-emerald-600 to-teal-600 border-transparent text-white'
-                  : 'bg-indigo-50/80 border-indigo-200 hover:border-indigo-400 text-indigo-900 hover:bg-indigo-100'
-              }`}
-            >
-              {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5 text-indigo-600" />}
-              <span>{copiedLink ? 'My Profile Link Copied' : 'Share My Profile'}</span>
-            </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowShareCardModal(true)}
+            className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 hover:from-teal-700 hover:via-indigo-700 hover:to-violet-700 text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <ImageIcon className="w-3.5 h-3.5" />
+            <span>Share Profile Card</span>
+          </button>
 
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-3.5 py-2 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 text-emerald-900 text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-2xs"
-            >
-              <Share2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>Share on WhatsApp</span>
-            </a>
+          <button
+            type="button"
+            onClick={handleCopyShareLink}
+            className={`px-3.5 py-2 rounded-xl border text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-2xs ${
+              copiedLink
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 border-transparent text-white'
+                : 'bg-indigo-50/80 border-indigo-200 hover:border-indigo-400 text-indigo-900 hover:bg-indigo-100'
+            }`}
+          >
+            {copiedLink ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5 text-indigo-600" />}
+            <span>{copiedLink ? 'Link Copied' : canShareOwnProfile ? 'Copy My Link' : 'Copy Link'}</span>
+          </button>
 
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3.5 py-2 rounded-xl border border-emerald-300 bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 text-emerald-900 text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-2xs"
+          >
+            <Share2 className="w-3.5 h-3.5 text-emerald-600" />
+            <span>WhatsApp</span>
+          </a>
+
+          {canShareOwnProfile && (
             <button
               type="button"
               onClick={() => openEditProfile('about')}
@@ -370,8 +382,8 @@ export const PublicProfilePage: React.FC = () => {
               <Edit3 className="w-3.5 h-3.5" />
               <span>Edit My Profile</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       {/* Main Vibrant Multi-Colour Profile Header Card */}
@@ -1298,28 +1310,51 @@ export const PublicProfilePage: React.FC = () => {
             )}
           </div>
 
-          {/* Share My Profile Card — Only visible to the logged-in owner */}
-          {canShareOwnProfile && (
-            <div className="bg-gradient-to-br from-teal-700 via-indigo-700 to-violet-700 text-white rounded-2xl p-5 space-y-3 shadow-md shadow-indigo-950/15">
+          {/* Share Profile Card */}
+          <div className="bg-gradient-to-br from-teal-700 via-indigo-700 to-violet-700 text-white rounded-2xl p-5 space-y-3 shadow-md shadow-indigo-950/15">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 text-xs font-bold text-amber-200">
                 <ShieldCheck className="w-4 h-4 text-teal-300" />
-                <span>Share My Profile</span>
+                <span>{canShareOwnProfile ? 'Share My Profile' : `Share ${firstName}'s Profile`}</span>
               </div>
-              <div className="px-3 py-2 rounded-xl bg-white/15 border border-white/20 font-mono text-[11px] text-white truncate select-all">
-                {shareUrl}
-              </div>
+              <img
+                src="/assets/aistudio/Refirely_logo_less_1_mb_10f6f477.jpeg"
+                alt="ReFIREly"
+                className="w-7 h-7 rounded-lg object-cover border border-white/25 bg-white"
+              />
+            </div>
+            <div className="px-3 py-2 rounded-xl bg-white/15 border border-white/20 font-mono text-[11px] text-white truncate select-all">
+              {shareUrl}
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              <button
+                type="button"
+                onClick={() => setShowShareCardModal(true)}
+                className="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
+              >
+                <ImageIcon className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Share Profile Card (Avatar + Logo)</span>
+              </button>
               <button
                 type="button"
                 onClick={handleCopyShareLink}
                 className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer"
               >
                 {copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-800" /> : <Link2 className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'Copied to Clipboard!' : 'Copy My Profile Link'}</span>
+                <span>{copiedLink ? 'Copied to Clipboard!' : canShareOwnProfile ? 'Copy My Profile Link' : 'Copy Profile Link'}</span>
               </button>
             </div>
-          )}
+          </div>
         </aside>
       </div>
+
+      {/* Shareable Profile Card Modal (Avatar + Info + ReFIREly Logo) */}
+      <ProfileShareCardModal
+        isOpen={showShareCardModal}
+        onClose={() => setShowShareCardModal(false)}
+        memberAccount={memberAccount}
+        shareUrl={shareUrl}
+      />
 
       {/* Mentor Booking Modal (Strictly hides mentor personal WhatsApp & email) */}
       <MentorBookingModal

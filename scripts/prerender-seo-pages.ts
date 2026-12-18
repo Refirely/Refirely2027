@@ -18,6 +18,8 @@ import {
   evaluateVisaRequirement,
   computeGlobalAccessMatrix,
 } from '../src/data/visaCheckEngine';
+import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from '../src/data/userAccounts';
+import { sanitizePublicBio } from '../src/utils/privacySanitizer';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -141,9 +143,19 @@ function injectPageMetadata(templateHtml: string, page: RenderPageSeoInput): str
 }
 
 function writePrerenderedHtml(distDir: string, relativeDir: string, html: string) {
-  const targetDir = path.join(distDir, relativeDir);
+  const cleanRelative = relativeDir.replace(/^\/+|\/+$/g, '');
+  const targetDir = path.join(distDir, cleanRelative);
   fs.mkdirSync(targetDir, { recursive: true });
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+
+  // Also emit dist/<route>.html so GitHub Pages serves extensionless paths like /explore and
+  // /expat/elena.rostova directly with HTTP 200 OK instead of a 301 trailing-slash redirect
+  // that clashes with og:url and prevents WhatsApp/Instagram crawlers from rendering previews.
+  if (cleanRelative) {
+    const flatHtmlPath = path.join(distDir, `${cleanRelative}.html`);
+    fs.mkdirSync(path.dirname(flatHtmlPath), { recursive: true });
+    fs.writeFileSync(flatHtmlPath, html, 'utf8');
+  }
 }
 
 function buildStaticViewJsonLd(cfg: StaticPageSeoConfig): Record<string, unknown> {
@@ -608,7 +620,7 @@ function main() {
         ? landmarkPhoto
         : country.imageUrl && country.imageUrl.startsWith('https://')
           ? country.imageUrl
-          : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`;
+          : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-209-havens.jpg`;
 
     const countryFaqEntities: Record<string, unknown>[] = [
       {
@@ -737,11 +749,109 @@ function main() {
     generatedCount++;
   }
 
-  // 4. Write dist/404.html SPA fallback for GitHub Pages (preserves clean URLs for any dynamic/unlisted path)
+  // 4. Prerender all Public Expat Profile pages (/expat/<username> and /expat/<id> alias)
+  const publicMembers = DEFAULT_ACCOUNTS.filter(isPublicMemberAccount);
+  let profilePrerenderCount = 0;
+
+  for (const member of publicMembers) {
+    const profile = member.profile;
+    const canonicalHandle = (member.username || member.id).trim().toLowerCase();
+    if (!canonicalHandle) continue;
+
+    const canonicalUrl = `${PUBLIC_SITE_ORIGIN}/expat/${encodeURIComponent(canonicalHandle)}`;
+    const ogImage = `${PUBLIC_SITE_ORIGIN}/assets/og/profiles/${encodeURIComponent(canonicalHandle)}.jpg`;
+    const insider = profile.thailandInsiderProfile;
+    const isApprovedInsider = Boolean(
+      insider && (insider.verificationStatus === 'approved' || profile.isVerifiedMentor)
+    );
+    const residence =
+      isApprovedInsider && insider
+        ? `${insider.thailandNeighborhood}, ${insider.thailandCity}, Thailand`
+        : profile.residingCountry || profile.originCountry || 'Global Haven';
+    const targetHaven = profile.targetCountry || residence;
+    const roleLabel = isApprovedInsider
+      ? 'Founding Thailand Insider & Expat Mentor'
+      : profile.communityRole === 'agency'
+      ? 'Verified Service Agency'
+      : profile.communityRole === 'mentor'
+      ? 'Expat Mentor & Local Scout'
+      : 'FIRE Explorer';
+    const displayName = isApprovedInsider && insider?.displayName ? insider.displayName : profile.name;
+    const visitedCount = profile.travelHistory?.length || 0;
+    const langCount = profile.languagesKnown?.length || 0;
+    const safeBioSnippet = sanitizePublicBio(
+      (isApprovedInsider && insider?.shortBio) || profile.bio || profile.aboutMe
+    );
+    const bioSuffix = safeBioSnippet
+      ? ` “${safeBioSnippet.slice(0, 95)}${safeBioSnippet.length > 95 ? '...' : ''}”`
+      : '';
+
+    const title =
+      isApprovedInsider && insider
+        ? `${displayName} – Founding Thailand Insider (${insider.thailandCity}) | ReFirely`
+        : `${displayName} – ${roleLabel} (${residence}) | ReFirely`;
+    const description =
+      isApprovedInsider && insider
+        ? `Connect with ${displayName}, a verified Founding Thailand Insider in ${insider.thailandNeighborhood}, ${insider.thailandCity} (from ${insider.originCityIndia}, ${insider.visaType}). Book a 30-min Thailand relocation reality check call on ReFirely.`
+        : `Connect with ${displayName} (${roleLabel}) in ${residence} on ReFirely: ${visitedCount} countries visited, ${langCount} languages spoken. Target haven: ${targetHaven}.${bioSuffix}`;
+    const keywords = `${displayName} ReFirely, ${roleLabel}, expat in ${residence}, ${targetHaven} retirement, FIRE community profile, ReFirely verified expat`;
+
+    const knownLanguages =
+      isApprovedInsider && insider?.languagesSpoken?.length
+        ? Array.from(new Set([...(profile.languagesKnown || []).map(l => l.language), ...insider.languagesSpoken]))
+        : (profile.languagesKnown || []).map(l => l.language);
+
+    const profileJsonLd: Record<string, unknown> = {
+      '@context': 'https://schema.org',
+      '@type': 'ProfilePage',
+      url: canonicalUrl,
+      name: title,
+      description,
+      mainEntity: {
+        '@type': 'Person',
+        name: displayName,
+        identifier: canonicalHandle,
+        jobTitle: roleLabel,
+        description: safeBioSnippet || description,
+        image: ogImage,
+        homeLocation: {
+          '@type': 'Place',
+          name: residence,
+        },
+        knowsLanguage: knownLanguages,
+      },
+    };
+
+    const profileHtml = injectPageMetadata(templateHtml, {
+      outputRelativeDir: `expat/${canonicalHandle}`,
+      canonicalUrl,
+      title,
+      description,
+      keywords,
+      ogImage,
+      ogImageType: 'image/jpeg',
+      ogImageWidth: '1200',
+      ogImageHeight: '630',
+      ogImageAlt: `${displayName} – ${roleLabel} (${residence}) on ReFirely`,
+      jsonLd: profileJsonLd,
+    });
+
+    writePrerenderedHtml(distDir, `expat/${canonicalHandle}`, profileHtml);
+    generatedCount++;
+    profilePrerenderCount++;
+
+    const idSlug = member.id.trim().toLowerCase();
+    if (idSlug && idSlug !== canonicalHandle) {
+      writePrerenderedHtml(distDir, `expat/${idSlug}`, profileHtml);
+      generatedCount++;
+    }
+  }
+
+  // 5. Write dist/404.html SPA fallback for GitHub Pages (preserves clean URLs for any dynamic/unlisted path)
   fs.writeFileSync(path.join(distDir, '404.html'), templateHtml, 'utf8');
 
   console.log(
-    `Prerendered ${generatedCount} static SEO HTML pages (primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, ${seenCountryIds.size} country dossiers) + 404.html fallback.`
+    `Prerendered ${generatedCount} static SEO HTML pages (primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, ${seenCountryIds.size} country dossiers, ${profilePrerenderCount} public member profiles) + 404.html fallback.`
   );
 }
 

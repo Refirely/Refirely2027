@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { INITIAL_COUNTRIES } from '../src/data/countries';
 import { PUBLIC_SITE_ORIGIN, FEATURED_VISA_CORRIDORS } from '../src/data/seoRoutes';
+import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from '../src/data/userAccounts';
 
 const SITE_ORIGIN = PUBLIC_SITE_ORIGIN;
 
@@ -86,6 +87,19 @@ export function generateSitemapXml(todayDate: string): string {
     });
   }
 
+  // Public pre-rendered expat profiles
+  const publicMembers = DEFAULT_ACCOUNTS.filter(isPublicMemberAccount);
+  for (const member of publicMembers) {
+    const slug = (member.username || member.id).trim().toLowerCase();
+    if (!slug) continue;
+    entries.push({
+      loc: `${SITE_ORIGIN}/expat/${encodeURIComponent(slug)}`,
+      lastmod: todayDate,
+      changefreq: 'weekly',
+      priority: '0.85',
+    });
+  }
+
   const urlBlocks = entries
     .map(
       entry => `  <url>
@@ -115,5 +129,5 @@ fs.writeFileSync(rootSitemapPath, xml, 'utf8');
 
 const totalUrls = (xml.match(/<url>/g) || []).length;
 console.log(
-  `Generated sitemap.xml with 11 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, and ${INITIAL_COUNTRIES.length} country dossiers (${totalUrls} total URLs, lastmod: ${today}).`
+  `Generated sitemap.xml with 11 primary views, ${FEATURED_VISA_CORRIDORS.length} Visa Check corridors, ${INITIAL_COUNTRIES.length} country dossiers, and public profiles (${totalUrls} total URLs, lastmod: ${today}).`
 );

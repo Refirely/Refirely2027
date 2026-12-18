@@ -17,7 +17,7 @@ import { INITIAL_JOURNAL_ENTRIES } from '../data/initialJournal';
 import { INITIAL_FEEDBACK_REPORTS } from '../data/seedFeedback';
 import { INITIAL_DOSSIER_DOWNLOADS } from '../data/seedDossierDownloads';
 import { playNotificationChime } from '../utils/audioNotification';
-import { parseUrlToRoute, getViewUrl, updatePublicProfileSeo } from '../utils/seo';
+import { parseUrlToRoute, getViewUrl, getPublicProfileUrl, updatePublicProfileSeo } from '../utils/seo';
 import { checkIsAndroidApp } from '../utils/platform';
 import { matchesContinentFilter } from '../utils/continents';
 import { trackAnalyticsEvent, trackSignupConversion } from '../utils/analytics';
@@ -2110,7 +2110,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const preferredSlug =
         sanitizePublicHandle(selectedPublicProfileAccount.username || '') ||
         selectedPublicProfileAccount.id;
-      const shareUrl = `/?profile=${encodeURIComponent(preferredSlug)}`;
+      const shareUrl = getPublicProfileUrl(preferredSlug);
       const currentFull = window.location.pathname + window.location.search;
       if (isPopStateNavigationRef.current) {
         isPopStateNavigationRef.current = false;
@@ -2118,7 +2118,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       if (currentFull !== shareUrl) {
         try {
-          if (window.location.search.includes('profile=')) {
+          if (window.location.search.includes('profile=') || window.location.pathname.startsWith('/expat/')) {
             window.history.replaceState(
               { view: 'public-profile', profileId: selectedPublicProfileAccount.id },
               '',
@@ -2134,9 +2134,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } catch {}
       }
     } else if (pendingPublicProfileSlug) {
-      const shareUrl = `/?profile=${encodeURIComponent(pendingPublicProfileSlug)}`;
+      const shareUrl = getPublicProfileUrl(pendingPublicProfileSlug);
       const currentFull = window.location.pathname + window.location.search;
-      if (currentFull !== shareUrl && !window.location.search.includes('profile=')) {
+      if (currentFull !== shareUrl && !window.location.search.includes('profile=') && !window.location.pathname.startsWith('/expat/')) {
         try {
           window.history.pushState({ view: 'public-profile', profileSlug: pendingPublicProfileSlug }, '', shareUrl);
         } catch {}

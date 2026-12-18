@@ -236,7 +236,7 @@ export const AdminPromoVideoStudio: React.FC<AdminPromoVideoStudioProps> = ({
         loadCanvasSafeImage('/assets/aistudio/refirely-icon.png'),
         loadCanvasSafeImage(baseBlueprint.photoUrl),
       ]);
-      const safePhoto = photo || (await loadCanvasSafeImage('/assets/og/explore-havens.jpg'));
+      const safePhoto = photo || (await loadCanvasSafeImage('/assets/og/explore-209-havens.jpg'));
       if (cancelled) return;
       logoImgRef.current = logo;
       photoImgRef.current = safePhoto;

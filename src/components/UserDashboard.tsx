@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
-import { ScoutTrip, ScoutScheduledItineraryItem } from '../types';
+import { ScoutTrip, ScoutScheduledItineraryItem, UserAccount } from '../types';
 import { DAY_SLOT_OPTIONS, buildGoogleMapsSearchUrl } from '../data/scoutVenueRecommendations';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase';
 import { doc, setDoc, getDocs, deleteDoc, collection } from 'firebase/firestore';
@@ -16,6 +16,7 @@ import { CountryFlag } from './CountryFlag';
 import { calculateUnifiedFireMetrics } from '../utils/fireCalculations';
 import { getFullPublicProfileUrl } from '../utils/seo';
 import { sanitizePublicHandle } from '../utils/privacySanitizer';
+import { ProfileShareCardModal } from './ProfileShareCardModal';
 import {
   FREEDOM_QUIZ_UPDATED_EVENT,
   computeFreedomMapResults,
@@ -27,7 +28,7 @@ import {
   DollarSign, ArrowRight, Plus, Heart, Edit3, Save, X, Sparkles, FileText,
   Globe, Languages, Star, MapPin, Camera, Check, Trash2, ExternalLink, BookOpen,
   TrendingUp, ShieldCheck, Lock, LogIn, UserPlus, Shield, Coins, LayoutDashboard, Layers,
-  Award, Stamp, LineChart, CheckCircle2, Flame, Link2, Share2
+  Award, Stamp, LineChart, CheckCircle2, Flame, Link2, Share2, Image as ImageIcon
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
@@ -81,15 +82,33 @@ export const UserDashboard: React.FC = () => {
   );
 
   const [copiedOwnProfileLink, setCopiedOwnProfileLink] = useState(false);
+  const [showOwnProfileCardModal, setShowOwnProfileCardModal] = useState(false);
 
-  const ownProfileShareUrl = useMemo(() => {
+  const ownShareAccount = useMemo<UserAccount>(() => {
     const matched =
       activeAccount ||
       publicMemberAccounts.find(a => a.id === currentUserId) ||
       null;
-    const handle = sanitizePublicHandle(matched?.username || currentUserId || userProfile.name);
+    if (matched) {
+      return {
+        ...matched,
+        profile: { ...matched.profile, ...userProfile },
+      };
+    }
+    return {
+      id: currentUserId || 'member',
+      username: sanitizePublicHandle(userProfile.name),
+      email: '',
+      name: userProfile.name,
+      createdAt: new Date().toISOString(),
+      profile: userProfile,
+    };
+  }, [activeAccount, publicMemberAccounts, currentUserId, userProfile]);
+
+  const ownProfileShareUrl = useMemo(() => {
+    const handle = sanitizePublicHandle(ownShareAccount.username || currentUserId || userProfile.name);
     return getFullPublicProfileUrl(handle || currentUserId);
-  }, [activeAccount, publicMemberAccounts, currentUserId, userProfile.name]);
+  }, [ownShareAccount.username, currentUserId, userProfile.name]);
 
   const ownProfileWhatsAppHref = useMemo(() => {
     const location = userProfile.residingCountry || userProfile.originCountry || 'abroad';
@@ -921,6 +940,14 @@ export const UserDashboard: React.FC = () => {
                 {ownProfileShareUrl}
               </div>
               <div className="flex flex-wrap items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setShowOwnProfileCardModal(true)}
+                  className="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+                >
+                  <ImageIcon className="w-3.5 h-3.5 text-indigo-600" />
+                  <span>Share Card</span>
+                </button>
                 <button
                   type="button"
                   onClick={handleCopyOwnProfileLink}
@@ -2536,6 +2563,13 @@ export const UserDashboard: React.FC = () => {
           </div>
         </div>
       )}
+
+      <ProfileShareCardModal
+        isOpen={showOwnProfileCardModal}
+        onClose={() => setShowOwnProfileCardModal(false)}
+        memberAccount={ownShareAccount}
+        shareUrl={ownProfileShareUrl}
+      />
 
     </div>
   );
