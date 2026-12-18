@@ -12,7 +12,7 @@ import {
   Sparkles, Globe2, HeartHandshake, ChevronDown, Check, ArrowUp, ChevronRight,
   UserPlus, LogIn, Lock, Loader2, AlertCircle, CheckCircle2,
   Wifi, Coffee, Flame, HeartPulse, ShieldCheck, FileBadge, Coins,
-  Plane, Heart, Users, ArrowDownAZ, ArrowUpZA, Laptop, Waves, Mountain, CloudSun, Palmtree
+  Plane, Heart, Users, ArrowDownAZ, ArrowUpZA, Laptop, Waves, Mountain, CloudSun, Palmtree, Share2
 } from 'lucide-react';
 import type { SortByType } from '../types';
 import exploreHavensHeroImg from '../assets/images/explore_havens_hero_1797505245337.jpg';
@@ -279,6 +279,27 @@ export const DirectoryExplorer: React.FC = () => {
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [justUnlockedBatch, setJustUnlockedBatch] = useState<number | null>(null);
+  const [copiedExploreLink, setCopiedExploreLink] = useState(false);
+
+  const handleShareExplore = async () => {
+    const shareUrl = 'https://refirely.com/explore?v=2';
+    const shareTitle = 'Explore 209 Retirement & Digital Nomad Havens | ReFirely';
+    const shareText = `Compare cost of living, retirement & nomad visas, fiber speeds & healthcare across ${countries.length} countries on ReFirely:`;
+    try {
+      if (typeof navigator !== 'undefined' && navigator.share) {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      }
+    } catch {}
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedExploreLink(true);
+      setTimeout(() => setCopiedExploreLink(false), 2600);
+    } catch {
+      const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
+      window.open(waUrl, '_blank');
+    }
+  };
 
   // Progressive 24-country pagination on desktop (6 on mobile < md)
   const PAGE_SIZE = 24;
@@ -546,6 +567,19 @@ export const DirectoryExplorer: React.FC = () => {
                         <span className="hidden sm:inline">⚡ Digital Nomad / Creator</span>
                       </button>
                     </div>
+                    <button
+                      type="button"
+                      onClick={handleShareExplore}
+                      className={`px-3 py-1.5 rounded-xl border text-xs font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-2xs shrink-0 ${
+                        copiedExploreLink
+                          ? 'bg-emerald-600 text-white border-emerald-600'
+                          : 'bg-white/95 hover:bg-indigo-50 text-indigo-900 border-indigo-200/90'
+                      }`}
+                      title="Share Explore 209 Havens"
+                    >
+                      {copiedExploreLink ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5 text-indigo-600" />}
+                      <span className="hidden sm:inline">{copiedExploreLink ? 'Link Copied!' : 'Share'}</span>
+                    </button>
                   </div>
                 </div>
 

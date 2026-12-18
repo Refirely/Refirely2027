@@ -1944,16 +1944,51 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     });
   };
 
+  const ownResolvedAccount = React.useMemo<UserAccount | null>(() => {
+    if (!currentUserId || currentUserId === 'guest') return null;
+    const base = registeredAccounts.find(a => a.id === currentUserId);
+    if (base) {
+      return {
+        ...base,
+        profile: mergeUserProfiles(base.profile, userProfile, true),
+      };
+    }
+    return {
+      id: currentUserId,
+      username: sanitizePublicHandle(userProfile.name) || currentUserId,
+      email: userProfile.email || '',
+      name: userProfile.name,
+      createdAt: new Date().toISOString(),
+      profile: userProfile,
+    };
+  }, [currentUserId, registeredAccounts, userProfile]);
+
+  const directShareablePool = React.useMemo<UserAccount[]>(() => {
+    const map = new Map<string, UserAccount>();
+    for (const acc of publicMemberAccounts) {
+      map.set(acc.id, acc);
+    }
+    if (ownResolvedAccount) {
+      map.set(ownResolvedAccount.id, ownResolvedAccount);
+    }
+    for (const acc of DEFAULT_ACCOUNTS) {
+      if (acc && acc.id !== 'guest' && !map.has(acc.id)) {
+        map.set(acc.id, acc);
+      }
+    }
+    return Array.from(map.values());
+  }, [publicMemberAccounts, ownResolvedAccount]);
+
   const selectedPublicProfileAccount = React.useMemo<UserAccount | null>(() => {
     if (selectedPublicProfileId) {
-      const fromList = publicMemberAccounts.find(a => a.id === selectedPublicProfileId);
-      if (fromList) return fromList;
+      const fromPool = directShareablePool.find(a => a.id === selectedPublicProfileId);
+      if (fromPool) return fromPool;
       if (directFetchedPublicAccount && directFetchedPublicAccount.id === selectedPublicProfileId) {
         return directFetchedPublicAccount;
       }
     }
     if (pendingPublicProfileSlug) {
-      const matched = matchAccountBySlug(publicMemberAccounts, pendingPublicProfileSlug);
+      const matched = matchAccountBySlug(directShareablePool, pendingPublicProfileSlug);
       if (matched) return matched;
       if (directFetchedPublicAccount) {
         const directMatch = matchAccountBySlug([directFetchedPublicAccount], pendingPublicProfileSlug);
@@ -1961,7 +1996,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
     }
     return null;
-  }, [selectedPublicProfileId, pendingPublicProfileSlug, publicMemberAccounts, directFetchedPublicAccount]);
+  }, [selectedPublicProfileId, pendingPublicProfileSlug, directShareablePool, directFetchedPublicAccount]);
 
   const openPublicProfile = (identifier: string): boolean => {
     const clean = (identifier || '').trim();
@@ -1970,7 +2005,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setPreviousViewBeforeProfile(currentView);
     }
     setPendingPublicProfileSlug(clean);
-    const matched = matchAccountBySlug(publicMemberAccounts, clean);
+    const matched = matchAccountBySlug(directShareablePool, clean);
     if (matched) {
       setSelectedPublicProfileId(matched.id);
       setIsResolvingPublicProfile(false);
@@ -2011,7 +2046,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    const localMatch = matchAccountBySlug(publicMemberAccounts, slug);
+    const localMatch = matchAccountBySlug(directShareablePool, slug);
     if (localMatch) {
       if (selectedPublicProfileId !== localMatch.id) {
         setSelectedPublicProfileId(localMatch.id);

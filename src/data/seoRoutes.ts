@@ -58,7 +58,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
       'Filter and rank 209 countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds, safety & care.',
     keywords:
       'explore retirement havens, best countries to retire abroad 2026, digital nomad countries ranked, filter countries by monthly budget, cheapest countries to retire early, lowest cost of living countries, fiber internet speeds by country, retirement visa income requirements, digital nomad visa directory, retire in Thailand Portugal Spain Malaysia, ReFirely explore',
-    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-209-havens.jpg`,
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',

@@ -18,7 +18,7 @@ import {
   evaluateVisaRequirement,
   computeGlobalAccessMatrix,
 } from '../src/data/visaCheckEngine';
-import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from '../src/data/userAccounts';
+import { DEFAULT_ACCOUNTS } from '../src/data/userAccounts';
 import { sanitizePublicBio } from '../src/utils/privacySanitizer';
 
 function escapeHtmlAttr(value: string): string {
@@ -620,7 +620,7 @@ function main() {
         ? landmarkPhoto
         : country.imageUrl && country.imageUrl.startsWith('https://')
           ? country.imageUrl
-          : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-209-havens.jpg`;
+          : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
 
     const countryFaqEntities: Record<string, unknown>[] = [
       {
@@ -749,8 +749,8 @@ function main() {
     generatedCount++;
   }
 
-  // 4. Prerender all Public Expat Profile pages (/expat/<username> and /expat/<id> alias)
-  const publicMembers = DEFAULT_ACCOUNTS.filter(isPublicMemberAccount);
+  // 4. Prerender all Expat Profile pages (/expat/<username> and /expat/<id> alias) for all non-guest accounts
+  const publicMembers = DEFAULT_ACCOUNTS.filter(acc => acc && acc.id !== 'guest');
   let profilePrerenderCount = 0;
 
   for (const member of publicMembers) {

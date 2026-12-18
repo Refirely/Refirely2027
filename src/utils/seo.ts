@@ -8,13 +8,13 @@ import {
   STATIC_PAGE_SEO,
   findMatchingFeaturedVisaSlug,
 } from '../data/seoRoutes';
-import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from '../data/userAccounts';
+import { DEFAULT_ACCOUNTS } from '../data/userAccounts';
 import { sanitizePublicBio } from './privacySanitizer';
 
 const PRERENDERED_PROFILE_CANONICAL_MAP: Record<string, string> = (() => {
   const map: Record<string, string> = {};
   for (const acc of DEFAULT_ACCOUNTS) {
-    if (!isPublicMemberAccount(acc)) continue;
+    if (!acc || acc.id === 'guest') continue;
     const canonicalSlug = (acc.username || acc.id).trim().toLowerCase();
     if (!canonicalSlug) continue;
     if (acc.username) {
