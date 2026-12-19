@@ -323,21 +323,40 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   const intl65Single = Math.round(intl55Single * 1.5);
   const intl60Couple = Math.round(intl55Single * 1.9);
 
-  const publicBuyInCost = isEurope
-    ? '$65 – $170 / mo (or tax-funded via residency)'
+  const isTaxFundedUniversal = country.id === 'portugal';
+  const publicBuyInCost = isTaxFundedUniversal
+    ? 'Tax-funded ($0 monthly premium; nominal copays)'
+    : country.id === 'spain'
+    ? '€60/mo (<65) or €157/mo (65+) Convenio Especial'
+    : isEurope
+    ? 'Tax-funded or state contribution (country-specific)'
     : isAmericas
     ? '$55 – $135 / mo (income-indexed contribution)'
     : 'Subsidized fee-for-service at government tariffs';
 
   const insuranceTiers: InsuranceTierEstimate[] = [
     {
-      tierName: '1. Public System / State Buy-In',
+      tierName: isTaxFundedUniversal
+        ? '1. Public Healthcare System (Tax-Funded)'
+        : '1. Public System / State Buy-In',
       providerExamples: publicSystemName,
       singleAge55to64MonthlyUSD: publicBuyInCost,
-      singleAge65to74MonthlyUSD: isEurope ? '$110 – $190 / mo' : '$65 – $145 / mo',
-      coupleAge60MonthlyUSD: isEurope ? '$130 – $320 / mo' : '$95 – $210 / mo',
-      coverageHighlights: 'Covers pre-existing conditions, chronic prescriptions, and catastrophic public hospital care with minimal copays.',
-      preExistingConditionsRule: '100% covered with zero exclusions once residency/enrollment waiting period is met.',
+      singleAge65to74MonthlyUSD: isTaxFundedUniversal
+        ? 'Tax-funded ($0 monthly premium; nominal copays)'
+        : country.id === 'spain'
+        ? '€157 / mo (Convenio Especial, age 65+)'
+        : isEurope
+        ? 'Tax-funded or state contribution'
+        : '$65 – $145 / mo',
+      coupleAge60MonthlyUSD: isTaxFundedUniversal
+        ? 'Tax-funded ($0 monthly premium; nominal copays)'
+        : country.id === 'spain'
+        ? '€120 – €314 / mo (2 individual enrollments)'
+        : isEurope
+        ? 'Tax-funded or state contribution'
+        : '$95 – $210 / mo',
+      coverageHighlights: 'Generally covers pre-existing conditions, chronic prescriptions, and hospital care with modest copays once registered.',
+      preExistingConditionsRule: 'Public systems generally do not exclude pre-existing conditions for enrolled legal residents, though waiting periods, referral pathways, and formulary rules may apply.',
     },
     {
       tierName: '2. Local Private Health Insurance',

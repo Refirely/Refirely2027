@@ -571,7 +571,7 @@ export interface SoloTravelerProfile extends TravelMobilityProfile {
 
 export interface SoloFemaleTravelerProfile extends TravelMobilityProfile {
   femaleSafetyScore: number; // 0 - 100
-  streetHarassmentLevel: 'Virtually Non-Existent' | 'Very Rare / Respectful Culture' | 'Occasional Catcalling in Tourist Hubs' | 'Moderate / Heightened Vigilance Needed';
+  streetHarassmentLevel: 'Very Low' | 'Very Rare / Respectful Culture' | 'Occasional Catcalling in Tourist Hubs' | 'Moderate / Heightened Vigilance Needed';
   culturalDressAndEtiquette: string;
   nighttimeTransitAdvice: string;
   recommendedPrecautions: string[];
@@ -735,7 +735,7 @@ export interface FoodCostsAndHygiene {
   localBeerOrWineGlassUSD: number;
   specialtyCoffeeUSD: number;
   groceriesVsDiningOutVerdict: string;
-  waterSafety: '100% Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only';
+  waterSafety: 'Generally Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only';
   waterDetails: string;
   eatingOutHygieneScore: number; // 0 - 100
   hygieneGuidance: string;

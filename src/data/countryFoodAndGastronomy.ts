@@ -246,7 +246,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       specialtyCoffeeUSD: 1.8,
       groceriesVsDiningOutVerdict:
         'With €9 to €12 covering a complete 3-course "Prato do Dia" including wine and espresso at tascas, dining out casually is nearly as affordable as cooking at home for retirees.',
-      waterSafety: '100% Safe from Tap',
+      waterSafety: 'Generally Safe from Tap',
       waterDetails:
         'Municipal tap water across Portugal meets strict EU drinking standards (EPAL in Lisbon) and is rigorously tested. In coastal areas with hard mineral water, simple Brita pitchers are used solely for taste preference.',
       eatingOutHygieneScore: 94,
@@ -492,7 +492,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       specialtyCoffeeUSD: 2.0,
       groceriesVsDiningOutVerdict:
         'The weekday "Menú del Día" (€12 to €16 including wine and dessert) is the gold standard of value in Southern Europe. Many retirees cook at home during weekends and eat out for lunch during the week.',
-      waterSafety: '100% Safe from Tap',
+      waterSafety: 'Generally Safe from Tap',
       waterDetails:
         'Tap water is completely safe across Spain (Canal de Isabel II in Madrid is celebrated for exceptional mountain taste). In Mediterranean coastal resort towns, it is safe but high in calc minerals, so many residents use a Brita filter.',
       eatingOutHygieneScore: 95,
@@ -1392,7 +1392,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       specialtyCoffeeUSD: 1.4,
       groceriesVsDiningOutVerdict:
         'Italian supermarket and fresh market produce (tomatoes, cheeses, cold cuts) is remarkably inexpensive and peerless in quality. Many expat retirees cook lunch at home and head out for aperitivo and trattoria dinners.',
-      waterSafety: '100% Safe from Tap',
+      waterSafety: 'Generally Safe from Tap',
       waterDetails:
         'Italian municipal tap water is 100% safe to drink. Rome is famous for its historic "Nasoni" public drinking fountains running continuous ice-cold spring water throughout the city.',
       eatingOutHygieneScore: 96,
@@ -1432,8 +1432,8 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
   // Regional logic for authentic fallback generation
   let headline = `Authentic ${country.name} Food Traditions, Local Markets & Culinary Heritage`;
   let traditions = `Gastronomy in ${country.name} is deeply intertwined with local culture, seasonal agriculture, and family gatherings. Dining out is an everyday social pleasure that bridges traditional neighborhood eateries with modern cosmopolitan culinary hubs.`;
-  let waterSafety: '100% Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only' =
-    region === 'Europe' ? '100% Safe from Tap' : 'Safe in Major Cities / Filter Preferred';
+  let waterSafety: 'Generally Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only' =
+    region === 'Europe' ? 'Generally Safe from Tap' : 'Safe in Major Cities / Filter Preferred';
   let waterDetails =
     region === 'Europe'
       ? `Municipal tap water across ${country.name} is rigorously tested and 100% safe to drink.`

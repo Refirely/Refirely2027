@@ -111,7 +111,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
       safetyRating: 93,
       safetyVerdict: 'Exceptionally Safe',
       femaleSafetyScore: 94,
-      streetHarassmentLevel: 'Virtually Non-Existent',
+      streetHarassmentLevel: 'Very Low',
       easeOfMovement: 'Effortless / Excellent Transit',
       excitementLevel: 'Charming & Scenic',
       summary: 'Portugal ranks as the 7th most peaceful country in the world (Global Peace Index). Solo female retirees and travelers consistently report feeling secure walking alone at night, using public trains, and exploring remote villages.',
@@ -353,7 +353,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
       safetyRating: 87,
       safetyVerdict: 'Very Safe',
       femaleSafetyScore: 88,
-      streetHarassmentLevel: 'Virtually Non-Existent',
+      streetHarassmentLevel: 'Very Low',
       easeOfMovement: 'Convenient & Accessible',
       excitementLevel: 'High Cultural Immersion',
       summary: 'Thailand has an exceptionally low rate of violent crime and street harassment due to Buddhist cultural values of gentleness and respect. Solo women travel freely on night trains and throughout resort towns.',
@@ -639,8 +639,8 @@ export function getCountryTravelMobility(country: Country): CountryTravelMobilit
   const femaleSafetyScore = Math.min(99, Math.max(50, Math.round(safety * 0.98 + (region === 'Europe' ? 2 : 0))));
 
   // Street harassment assessment
-  let streetHarassment: 'Virtually Non-Existent' | 'Very Rare / Respectful Culture' | 'Occasional Catcalling in Tourist Hubs' | 'Moderate / Heightened Vigilance Needed' = 'Very Rare / Respectful Culture';
-  if (femaleSafetyScore >= 90) streetHarassment = 'Virtually Non-Existent';
+  let streetHarassment: 'Very Low' | 'Very Rare / Respectful Culture' | 'Occasional Catcalling in Tourist Hubs' | 'Moderate / Heightened Vigilance Needed' = 'Very Rare / Respectful Culture';
+  if (femaleSafetyScore >= 90) streetHarassment = 'Very Low';
   else if (femaleSafetyScore >= 78) streetHarassment = 'Very Rare / Respectful Culture';
   else if (femaleSafetyScore >= 65) streetHarassment = 'Occasional Catcalling in Tourist Hubs';
   else streetHarassment = 'Moderate / Heightened Vigilance Needed';

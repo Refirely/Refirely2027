@@ -154,7 +154,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
     nightWalkabilityScore: 90,
     nightWalkabilityVerdict: 'High Comfort After Dark',
     rideshareReliabilityVerdict: 'Excellent (GPS-Tracked Apps Standard)',
-    streetHarassmentLevel: 'Virtually Non-Existent',
+    streetHarassmentLevel: 'Very Low',
     realityHeadline: 'Europe’s standout comfort for solo women walking home at night, with calm Uber/Bolt coverage',
     whyGenericScoresMissTheMark:
       'Portugal’s peaceful reputation genuinely translates to daily solo female life—yet Lisbon’s steep cobblestone hills, tram pickpocketing, and noisy late-night bar streets (Bairro Alto/Cais do Sodré) still reward smart neighborhood choice.',
@@ -457,7 +457,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
     nightWalkabilityScore: 96,
     nightWalkabilityVerdict: 'High Comfort After Dark',
     rideshareReliabilityVerdict: 'Excellent (GPS-Tracked Apps Standard)',
-    streetHarassmentLevel: 'Virtually Non-Existent (Strict zero-tolerance laws)',
+    streetHarassmentLevel: 'Very Low (Strict zero-tolerance laws)',
     realityHeadline: 'One of the safest solo female environments on earth, backed by Pink Ladies Taxis and women-only metro cabins',
     whyGenericScoresMissTheMark:
       'Western travelers sometimes misjudge Middle Eastern safety, yet Dubai and Abu Dhabi maintain some of the lowest rates of physical harassment globally, with dedicated women-only metro cars and pink-roofed female-driven taxis.',
@@ -517,7 +517,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
     nightWalkabilityScore: 97,
     nightWalkabilityVerdict: 'High Comfort After Dark',
     rideshareReliabilityVerdict: 'Excellent (GPS-Tracked Apps Standard)',
-    streetHarassmentLevel: 'Virtually Non-Existent',
+    streetHarassmentLevel: 'Very Low',
     realityHeadline: 'Global gold standard for 3 AM solo walkability, bright MRT transit, and strict legal protection',
     whyGenericScoresMissTheMark:
       'Unlike many global financial cities where central districts turn sketchy after 11 PM, Singapore’s housing estates, parks, and MRT links remain extraordinarily safe around the clock.',

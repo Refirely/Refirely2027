@@ -749,7 +749,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <span>Tap Water Potability</span>
               </span>
               <span className={`px-2.5 py-0.5 rounded-md text-[11px] font-bold ${
-                gastronomy.costsAndHygiene.waterSafety === '100% Safe from Tap'
+                gastronomy.costsAndHygiene.waterSafety === 'Generally Safe from Tap'
                   ? 'bg-emerald-100 text-emerald-900 border border-emerald-300'
                   : gastronomy.costsAndHygiene.waterSafety.includes('Major Cities')
                   ? 'bg-amber-100 text-amber-900 border border-amber-300'

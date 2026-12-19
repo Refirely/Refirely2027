@@ -850,13 +850,18 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
       ],
       dialing: {
         internationalDialCode: curated.code,
-        fromLocalMobile: `Dial ${curated.police.split('/')[0].trim()} or ${curated.ambulance.split('/')[0].trim()} directly without adding ${curated.code}. On most GSM networks, 112/911 connects even without call balance (keep an active local/roaming eSIM if unlocked).`,
+        fromLocalMobile: (() => {
+          const p = curated.police.split('/')[0].trim();
+          const a = curated.ambulance.split('/')[0].trim();
+          const dialStr = p === a ? p : `${p} or ${a}`;
+          return `Dial ${dialStr} directly without adding ${curated.code}. On most GSM networks, universal emergency numbers connect even without call balance (keep an active local/roaming eSIM if unlocked).`;
+        })(),
         fromLocalLandline: `Dial the short emergency code directly with zero trunk or city area prefix. Hotel front-desk landlines automatically transmit your exact street address to municipal dispatch.`,
         fromInternationalRoaming:
           curated.roamingNote ||
-          `Many 3-digit domestic short codes (like 110, 115, 191, or 1669) can fail on foreign roaming SIMs or Wi-Fi calling. Keep a local eSIM/SIM with voice capability or dial full ${curated.code} non-short tourist/Embassy lines if roaming.`,
+          `Some 3-digit domestic short codes (such as ${curated.police.split('/')[0].trim()}) can occasionally fail on foreign roaming SIMs or Wi-Fi calling. Keep a local eSIM/SIM with voice capability or dial full ${curated.code} non-short tourist/Embassy lines if roaming.`,
         voipAndNoSimWarning:
-          'CRITICAL: WhatsApp, Skype, FaceTime, and Google Voice CANNOT place calls to 3-digit emergency codes (911/112/191). Always use regular cellular voice or a hotel landline.',
+          `CRITICAL: WhatsApp, Skype, FaceTime, and Google Voice CANNOT place calls to short emergency codes (${Array.from(new Set([curated.police.split('/')[0].trim(), '112', '911'])).join('/')}). Always use regular cellular voice or a hotel landline.`,
       },
     };
   }
@@ -906,7 +911,12 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
     ],
     dialing: {
       internationalDialCode: dialCode,
-      fromLocalMobile: `Dial ${fallbackPolice.split('/')[0].trim()} or ${fallbackAmbulance.split('/')[0].trim()} directly without any country code prefix.`,
+      fromLocalMobile: (() => {
+        const p = fallbackPolice.split('/')[0].trim();
+        const a = fallbackAmbulance.split('/')[0].trim();
+        const dialStr = p === a ? p : `${p} or ${a}`;
+        return `Dial ${dialStr} directly without any country code prefix.`;
+      })(),
       fromLocalLandline: `Dial the local short emergency number directly with no area code; landlines pinpoint your municipal address faster.`,
       fromInternationalRoaming: `International roaming SIMs occasionally drop 3-digit domestic codes. Carry a local voice-enabled SIM or save your Embassy's full ${dialCode} phone number for backup.`,
       voipAndNoSimWarning:

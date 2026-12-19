@@ -15,9 +15,9 @@ export const INITIAL_COUNTRIES: Country[] = [
     capital: 'Lisbon',
     currency: 'Euro (EUR)',
     currencySymbol: '€',
-    language: 'Portuguese (English widely spoken in Algarve & Lisbon)',
+    language: 'Portuguese',
     tagline: 'Sun-drenched Atlantic coastline, warm hospitality, and Europe’s premier retirement haven',
-    overview: 'Portugal consistently ranks as Europe’s premier retirement haven, combining over 300 days of sunshine per year, exceptional safety, high English proficiency, and accessible private healthcare. The southern Algarve region is renowned for its dramatic golden cliffs, golf courses, and established expat infrastructure, while northern hubs like Porto offer rich wine heritage and European historic charm.',
+    overview: 'Portugal consistently ranks among Europe’s most appealing retirement destinations, combining over 300 days of sunshine per year, strong personal safety, high English proficiency in coastal hubs, and accessible public and private healthcare. The southern Algarve region is renowned for its golden cliffs, golf courses, and established expat infrastructure, while northern hubs like Porto offer rich wine heritage and European historic charm.',
     costOfLiving: {
       monthlyBudgetSingleUSD: 1950,
       monthlyBudgetCoupleUSD: 2850,
@@ -29,20 +29,20 @@ export const INITIAL_COUNTRIES: Country[] = [
       healthcareMonthlyUSD: 85,
     },
     visa: {
-      retirementVisaName: 'D7 Passive Income Visa / D8 Digital Nomad',
+      retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
       minimumIncomeUSD: 990,
       processingMonths: 3,
       pathwayToPR: 'Min. 7 years (EU/CPLP) to 10 years (US/UK/Non-EU) for Citizenship under 2026 Law (5 years for Permanent Residency; clock starts on card issuance)',
       difficultyRating: 2,
       keyRequirements: [
-        'Proof of regular passive income (pension, dividends, rental income) meeting the 2026 minimum wage (~€870–€920/month; +50% for spouse)',
-        'Portuguese bank account (NIF required) with minimum 1-year deposit buffer (~€10,500–€12,000+)',
+        'D7 Passive Income: €920/month (2026 SMN, Decree-Law 139/2025; +50% spouse, +30% child) from passive sources only — pensions, dividends, rental income, or royalties (active remote work uses the separate D8 visa at €3,680/mo = 4× SMN)',
+        'Portuguese bank account (NIF required) with 12-month living-expense deposit (~€11,040 single / ~€16,560 couple, matching 12× 2026 SMN baseline)',
         'Valid 12-month lease agreement registered on Portal das Finanças or property deed',
-        'Clean FBI or home-country criminal background check with Apostille',
-        'Comprehensive private travel/health insurance & A2 Portuguese proficiency for PR/citizenship'
+        'Clean FBI or home-country criminal background check with Hague Apostille',
+        'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation) & A2 Portuguese proficiency for PR/citizenship'
       ],
       taxStatus: 'NHR 2.0 (IFICI+) regime: 20% flat tax on qualifying scientific/innovation roles; standard progressive rates with 75+ bilateral double-taxation treaties for retirees.',
-      allowedToWork: true,
+      allowedToWork: false,
     },
     climate: {
       category: 'Mediterranean',
@@ -54,11 +54,11 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     lifestyle: {
       healthcareScore: 89,
-      healthcareSummary: 'High-standard dual system. Expats with residency can register for the SNS public health service, and comprehensive private insurance costs under $100/mo.',
-      publicHealthcareAccess: 'Full access after residency approval via SNS registration number (número de utente).',
+      healthcareSummary: 'High-standard dual system. Legal residents register for tax-funded SNS public care (nominal copays), while local private policies average ~$70–$140/mo depending on age and tier (mid-tier baseline ~$85/mo).',
+      publicHealthcareAccess: 'Universal tax-funded access after residency approval via SNS registration at your local Centro de Saúde (Número de Utente).',
       safetyScore: 92,
       englishProficiency: 'Very High',
-      expatCommunitySize: '750,000+ Expats (8% of population)',
+      expatCommunitySize: '1.58M+ Foreign Residents (AIMA 2025 Report)',
       walkabilityScore: 88,
     },
     demographics: {
@@ -83,7 +83,7 @@ export const INITIAL_COUNTRIES: Country[] = [
       { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: 2400, highlight: '30 mins to Lisbon airport, world-class sailing and coastal promenade' },
       { name: 'Porto & Silver Coast', vibe: 'Historic architectural splendor and wine culture', monthlyCostUSD: 1750, highlight: 'Vibrant dining scene and cooler, verdant Atlantic breeze' },
     ],
-    pros: ['Top 5 safest countries globally', 'Widespread English spoken in key expat regions', 'Clear pathway to Permanent Residency (5 yrs) & EU Citizenship (min. 7–10 yrs under 2026 reform)', 'Remarkable 300+ annual sunny days'],
+    pros: ['Ranked #7 safest country globally (Global Peace Index 2025–2026)', 'High English proficiency across Lisbon, Cascais, Porto, and the Algarve', 'Clear pathway to Permanent Residency (5 yrs) & EU Citizenship (min. 7–10 yrs under 2026 reform)', '300+ annual sunny days along the Atlantic & Algarve coast'],
     cons: ['2026 nationality law (Lei Orgânica n.º 1/2026) increased citizenship timeline from 5 yrs to min. 7 yrs (EU/CPLP) or 10 yrs (non-EU), counted from residence card issue date', 'Rental market in central Lisbon/Porto has risen', 'Bureaucracy at AIMA immigration offices can take patience'],
   },
   {

@@ -129,7 +129,7 @@ export const INITIAL_MEETUPS: ExpatMeetup[] = [
     countryName: 'Portugal',
     city: 'Cascais',
     title: 'Sunset Tapas & Wine on the Marina Promenade',
-    date: 'Thursday, Nov 6, 2026',
+    date: 'Friday, Nov 6, 2026',
     time: '18:00 - 20:30',
     location: 'Marina de Cascais, Lounge Terraza B',
     description: 'Casual gathering for newcomers and longtime expat residents. We exchange tips on tax filing, Portuguese language tutors, and local sailing clubs.',

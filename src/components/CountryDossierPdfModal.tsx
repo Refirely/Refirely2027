@@ -439,7 +439,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 {
                   key: 'includeTravelAndMobility' as const,
                   label: '10. Travel, Mobility & Solo Female Safety (6p)',
-                  desc: `${mobility.retireeActivities.length} pursuits, transit, Couples, Solo & Solo Female guides with night walkability, Grab/Bolt/Uber habits & vetted neighborhoods (Ch 11–13C).`,
+                  desc: `${mobility.retireeActivities.length} pursuits, transit, Couples, Solo & Solo Female guides with night walkability, local rideshare habits & vetted neighborhoods (Ch 11–13C).`,
                   accent: 'border-amber-300 bg-amber-50/40',
                   checkBg: 'from-amber-500 to-rose-500',
                 },
