@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
-import { useApp } from '../context/AppContext';
+import { useApp, AuthSuccessSession } from '../context/AppContext';
 import { CountryThumbnail } from './CountryThumbnail';
 import { CountryFlag } from './CountryFlag';
 import { generateCountryDossierPdf } from '../utils/exportCountryDossierPdf';
@@ -44,6 +44,8 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     journalEntries,
     userProfile,
     isAuthenticated,
+    currentUserId,
+    openAuthModal,
     budgetMax,
     trackDossierDownload,
     currentPersona,
@@ -67,14 +69,18 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     navigateToCountry(country.id);
   };
 
-  const handleQuickExportPdf = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  const triggerQuickExportPdf = (freshSession?: AuthSuccessSession) => {
+    const activeProfile = freshSession?.userProfile ?? userProfile;
+    const activeUserId = freshSession?.userId ?? currentUserId;
+    const activeJournalEntry =
+      freshSession?.journalEntries?.[country.id] ?? journalEntries[country.id];
     trackDossierDownload(country.id, country.name, 'Quick Country Card Dossier');
-    generateCountryDossierPdf({
+    void generateCountryDossierPdf({
       country,
-      userProfile,
-      isAuthenticated,
-      journalEntry: journalEntries[country.id],
+      userProfile: activeProfile,
+      isAuthenticated: freshSession?.isAuthenticated ?? true,
+      currentUserId: activeUserId,
+      journalEntry: activeJournalEntry,
       threads: threads.filter(t => t.countryId === country.id),
       meetups: meetups.filter(m => m.countryId === country.id),
       options: {
@@ -93,8 +99,33 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
         includeDiscreetNightlife: true,
         includeRelocationFaqs: true,
         includeCommunityAndMeetups: true,
+        includeEmergencyHelpAndEmbassy: true,
       },
     });
+  };
+
+  const handleQuickExportPdf = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (!isAuthenticated || currentUserId === 'guest') {
+      openAuthModal(
+        'signup',
+        {
+          badge: 'FREE MEMBER DOWNLOAD',
+          title: `Unlock Your ${country.name} Illustrated Master Dossier`,
+          subtitle: `Create a free ReFIREly account or sign in to immediately download the complete ${country.name} PDF with charts, photos, rounded tables, and 12-month roadmap.`,
+          perks: [
+            'Full vector PDF packed with charts, gauges & destination photos',
+            'Auto-personalized with your FIRE numbers & embassy directory',
+            'Save favorite havens & download updated guides anytime',
+          ],
+          ctaLabel: 'Create Free Account & Download PDF',
+          countryName: country.name,
+        },
+        triggerQuickExportPdf
+      );
+      return;
+    }
+    triggerQuickExportPdf();
   };
 
   // Clean, understated secondary metric line that adapts to active sort without loud boxes

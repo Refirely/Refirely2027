@@ -3058,31 +3058,59 @@ export const AndroidAppShell: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
-                      generateCountryDossierPdf({
-                        country: dossierCountry,
-                        userProfile,
-                        isAuthenticated: !isGuestUser,
-                        threads: [],
-                        meetups: [],
-                        options: {
-                          includeExecutiveSummary: true,
-                          includePersonalReadinessAndJournal: true,
-                          includeVisaAndLegal: true,
-                          includeShortTermVisas: true,
-                          includeHealthcareAndInsurance: true,
-                          includeCostAndBudget: true,
-                          includeHousingAndRentals: true,
-                          includeFIREModeling: true,
-                          includeFoodAndGastronomy: true,
-                          includeTravelAndMobility: true,
-                          includeClimateAndTowns: true,
-                          includeDemographicsAndLifestyle: true,
-                          includeDiscreetNightlife: false,
-                          includeRelocationFaqs: true,
-                          includeCommunityAndMeetups: true,
-                        },
-                      });
-                      trackDossierDownload(dossierCountry.id, dossierCountry.name);
+                      const runMobileDownload = (freshSession?: {
+                        userId: string;
+                        userProfile: typeof userProfile;
+                        isAuthenticated: boolean;
+                      }) => {
+                        trackDossierDownload(dossierCountry.id, dossierCountry.name);
+                        void generateCountryDossierPdf({
+                          country: dossierCountry,
+                          userProfile: freshSession?.userProfile ?? userProfile,
+                          isAuthenticated: freshSession?.isAuthenticated ?? true,
+                          currentUserId: freshSession?.userId ?? currentUserId,
+                          threads: [],
+                          meetups: [],
+                          options: {
+                            includeExecutiveSummary: true,
+                            includePersonalReadinessAndJournal: true,
+                            includeVisaAndLegal: true,
+                            includeShortTermVisas: true,
+                            includeHealthcareAndInsurance: true,
+                            includeCostAndBudget: true,
+                            includeHousingAndRentals: true,
+                            includeFIREModeling: true,
+                            includeFoodAndGastronomy: true,
+                            includeTravelAndMobility: true,
+                            includeClimateAndTowns: true,
+                            includeDemographicsAndLifestyle: true,
+                            includeDiscreetNightlife: false,
+                            includeRelocationFaqs: true,
+                            includeCommunityAndMeetups: true,
+                            includeEmergencyHelpAndEmbassy: true,
+                          },
+                        });
+                      };
+                      if (isGuestUser) {
+                        openAuthModal(
+                          'signup',
+                          {
+                            badge: 'FREE MEMBER DOWNLOAD',
+                            title: `Unlock Your ${dossierCountry.name} Master Dossier`,
+                            subtitle: `Create a free ReFIREly account or sign in to immediately download your illustrated ${dossierCountry.name} PDF with charts, infographics, and destination photos.`,
+                            perks: [
+                              'Instant vector PDF with charts, gauges & rounded tables',
+                              'Personalized with your FIRE math & embassy directory',
+                              'Save favorite havens & get updated dossiers anytime',
+                            ],
+                            ctaLabel: 'Create Free Account & Download PDF',
+                            countryName: dossierCountry.name,
+                          },
+                          runMobileDownload
+                        );
+                        return;
+                      }
+                      runMobileDownload();
                     }}
                     className="min-h-[36px] px-2.5 rounded-xl bg-indigo-50 text-indigo-800 border border-indigo-200 text-[11px] font-extrabold flex items-center gap-1 cursor-pointer"
                   >

@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { 
   Country, UserProfile, CommunityThread, ExpatMeetup, DirectMessageThread, 
   RelocationChecklistTask, Region, ClimateCategory, VisitedCountry, KnownLanguage, 
@@ -76,6 +76,23 @@ export type AppView =
   | 'iq-quiz'
   | 'admin';
 
+export interface AuthModalPrompt {
+  badge?: string;
+  title: string;
+  subtitle: string;
+  perks?: string[];
+  ctaLabel?: string;
+  countryName?: string;
+  pageCount?: number;
+}
+
+export interface AuthSuccessSession {
+  userId: string;
+  userProfile: UserProfile;
+  isAuthenticated: boolean;
+  journalEntries: Record<string, CountryJournalEntry>;
+}
+
 interface AppContextType {
   // Navigation & View
   isAndroidApp: boolean;
@@ -135,7 +152,13 @@ interface AppContextType {
   setIsAuthModalOpen: (open: boolean) => void;
   authModalTab: 'login' | 'signup';
   setAuthModalTab: (tab: 'login' | 'signup') => void;
-  openAuthModal: (tab?: 'login' | 'signup') => void;
+  authModalPrompt: AuthModalPrompt | null;
+  openAuthModal: (
+    tab?: 'login' | 'signup',
+    prompt?: AuthModalPrompt,
+    onSuccess?: (session: AuthSuccessSession) => void
+  ) => void;
+  completeAuthModalSuccess: () => void;
 
   isFirebaseModalOpen: boolean;
   setIsFirebaseModalOpen: (open: boolean) => void;
@@ -1126,11 +1149,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   // Auth, Profile, and Firebase Cloud Modals state
-  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpenRaw] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<'login' | 'signup'>('login');
-  const openAuthModal = (tab: 'login' | 'signup' = 'login') => {
+  const [authModalPrompt, setAuthModalPrompt] = useState<AuthModalPrompt | null>(null);
+  const pendingAuthSuccessRef = useRef<((session: AuthSuccessSession) => void) | null>(null);
+
+  const setIsAuthModalOpen = (open: boolean) => {
+    setIsAuthModalOpenRaw(open);
+    if (!open) {
+      setAuthModalPrompt(null);
+      pendingAuthSuccessRef.current = null;
+    }
+  };
+
+  const openAuthModal = (
+    tab: 'login' | 'signup' = 'login',
+    prompt?: AuthModalPrompt,
+    onSuccess?: (session: AuthSuccessSession) => void
+  ) => {
     setAuthModalTab(tab);
-    setIsAuthModalOpen(true);
+    setAuthModalPrompt(prompt ?? null);
+    pendingAuthSuccessRef.current = onSuccess ?? null;
+    setIsAuthModalOpenRaw(true);
+  };
+
+  const completeAuthModalSuccess = () => {
+    const callback = pendingAuthSuccessRef.current;
+    pendingAuthSuccessRef.current = null;
+    setAuthModalPrompt(null);
+    setIsAuthModalOpenRaw(false);
+    if (callback) {
+      window.setTimeout(() => {
+        const latestUserId = currentUserIdRef.current;
+        const latestProfile = userProfileRef.current;
+        callback({
+          userId: latestUserId,
+          userProfile: latestProfile,
+          isAuthenticated: isAuthenticatedRef.current && latestUserId !== 'guest',
+          journalEntries: journalEntriesRef.current,
+        });
+      }, 220);
+    }
   };
 
   const [isFirebaseModalOpen, setIsFirebaseModalOpen] = useState(false);
@@ -6602,7 +6661,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setIsAuthModalOpen,
         authModalTab,
         setAuthModalTab,
+        authModalPrompt,
         openAuthModal,
+        completeAuthModalSuccess,
         isFirebaseModalOpen,
         setIsFirebaseModalOpen,
         openFirebaseModal,

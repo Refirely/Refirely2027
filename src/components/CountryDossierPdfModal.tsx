@@ -7,7 +7,7 @@ import {
   CountryJournalEntry,
   UserProfile,
 } from '../types';
-import { useApp } from '../context/AppContext';
+import { useApp, AuthSuccessSession } from '../context/AppContext';
 import {
   DossierExportOptions,
   generateCountryDossierPdf,
@@ -49,6 +49,7 @@ import {
   MapPin,
   Flame,
   PhoneCall,
+  Lock,
 } from 'lucide-react';
 
 interface CountryDossierPdfModalProps {
@@ -74,7 +75,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   meetups,
   discreetLifestyleEnabled,
 }) => {
-  const { trackDossierDownload, currentUserId } = useApp();
+  const { trackDossierDownload, currentUserId, openAuthModal } = useApp();
   const [options, setOptions] = useState<DossierExportOptions>({
     includeExecutiveSummary: true,
     includePersonalReadinessAndJournal: true,
@@ -189,18 +190,27 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     });
   };
 
-  const handleDownloadPdf = async () => {
+  const executeAuthorizedPdfDownload = async (
+    forceAuthenticated = false,
+    freshSession?: AuthSuccessSession
+  ) => {
     setIsGenerating(true);
     setExportSuccess(false);
-    // Record the download immediately so the counter updates and syncs to Firestore right away
+    const activeProfile = freshSession?.userProfile ?? userProfile;
+    const activeUserId = freshSession?.userId ?? currentUserId;
+    const activeJournalEntry = freshSession?.journalEntries?.[country.id] ?? journalEntry;
+    const activeIsAuthenticated =
+      freshSession?.isAuthenticated ?? (forceAuthenticated || isSignedInMember);
+
+    // Record the download only after the member is authenticated
     trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier`);
     try {
       await generateCountryDossierPdf({
         country,
-        userProfile,
-        isAuthenticated,
-        currentUserId,
-        journalEntry,
+        userProfile: activeProfile,
+        isAuthenticated: activeIsAuthenticated,
+        currentUserId: activeUserId,
+        journalEntry: activeJournalEntry,
         threads,
         meetups,
         options,
@@ -211,7 +221,40 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     }
   };
 
+  const buildPdfAuthPrompt = (isPrintAction = false) => ({
+    badge: isPrintAction ? 'FREE MEMBER PRINT & PDF' : 'FREE MEMBER DOWNLOAD',
+    title: `Unlock Your ${country.name} Illustrated Master Dossier`,
+    subtitle: `Your custom ${estimatedPageCount}-page edition is ready with ${activeSectionsCount} selected chapters, rounded tables, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
+    perks: [
+      'Instant vector PDF packed with visual charts, gauges & infographics',
+      'Personalized with your 4% FIRE math, journal notes & embassy contacts',
+      'Free forever — revisit saved havens & get updated dossiers anytime',
+    ],
+    ctaLabel: isPrintAction
+      ? 'Create Free Account & Print'
+      : `Create Free Account & Download PDF`,
+    countryName: country.name,
+    pageCount: estimatedPageCount,
+  });
+
+  const handleDownloadPdf = async () => {
+    if (!isSignedInMember) {
+      openAuthModal('signup', buildPdfAuthPrompt(false), session => {
+        void executeAuthorizedPdfDownload(true, session);
+      });
+      return;
+    }
+    await executeAuthorizedPdfDownload(true);
+  };
+
   const handleBrowserPrint = () => {
+    if (!isSignedInMember) {
+      openAuthModal('signup', buildPdfAuthPrompt(true), () => {
+        trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier (Print)`);
+        window.print();
+      });
+      return;
+    }
     trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier (Print)`);
     window.print();
   };
@@ -283,13 +326,19 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
               disabled={isGenerating || activeSectionsCount === 0}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500 hover:from-teal-600 hover:to-amber-600 disabled:opacity-50 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-indigo-500/20 transition-all cursor-pointer"
             >
-              <Download className="w-4 h-4" />
+              {isSignedInMember ? (
+                <Download className="w-4 h-4" />
+              ) : (
+                <Lock className="w-4 h-4" />
+              )}
               <span>
                 {isGenerating
                   ? `Compiling ${estimatedPageCount}-Page Master Dossier...`
                   : exportSuccess
                   ? `Downloaded ${estimatedPageCount}-Page PDF ✓ (Re-Download)`
-                  : `Download ${estimatedPageCount}-Page ${country.name} Dossier PDF`}
+                  : isSignedInMember
+                  ? `Download ${estimatedPageCount}-Page ${country.name} Dossier PDF`
+                  : `Unlock & Download ${estimatedPageCount}-Page PDF (Free)`}
               </span>
             </motion.button>
 
@@ -487,12 +536,24 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-600 leading-relaxed">
-                Includes multi-colored prestige cover page, embedded {activePdfFontInfo.label} TrueType fonts matching the live website, 25-chapter master blueprint, running headers, Solo Female vetted neighborhoods, local foreigner reception &amp; residence corridor insights, Emergency Helplines &amp; Embassy contacts, gastronomy guides, and 12-month execution roadmap.
+                Includes rounded-corner tables, destination hero cover photo, embedded {activePdfFontInfo.label} typography, and 15+ visual charts &amp; infographics: 6-axis radar, residency timeline, healthcare gauges, budget donut, 30-year FIRE longevity curve, climate combo graph, safety rings, demographics &amp; 12-month Gantt roadmap.
               </p>
-              {exportSuccess && (
+              {exportSuccess ? (
                 <div className="pt-2 flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>{estimatedPageCount}-Page Master PDF saved to your device!</span>
+                </div>
+              ) : !isSignedInMember ? (
+                <div className="pt-2 flex items-start gap-1.5 text-[11px] font-semibold text-indigo-900 bg-white/80 rounded-xl px-2.5 py-2 border border-indigo-200/80">
+                  <Lock className="w-3.5 h-3.5 text-indigo-600 shrink-0 mt-0.5" />
+                  <span>
+                    Pick your chapters above — a quick free signup or login unlocks your instant PDF download.
+                  </span>
+                </div>
+              ) : (
+                <div className="pt-1.5 flex items-center gap-1.5 text-[11px] font-bold text-emerald-700">
+                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  <span>Member account active — instant PDF download unlocked.</span>
                 </div>
               )}
             </div>

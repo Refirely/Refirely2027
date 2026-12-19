@@ -25,6 +25,25 @@ import {
 } from '../data/countryEmergencyHelp';
 import { COUNTRY_EXCHANGE_RATES } from '../components/AnnualRetirementBudgetCalculator';
 import { generateBrandSvgString } from './exportBrandLogo';
+import {
+  RenderedVisualAsset,
+  renderCountryHeroBanner,
+  renderSuitabilityRadarChart,
+  renderVisaTimelineAndIncomeChart,
+  renderShortTermVisasChart,
+  renderHealthcareGaugeTrio,
+  renderCashProcedureComparisonChart,
+  renderBudgetDonutAndTiersChart,
+  renderRentComparisonChart,
+  renderFireLongevityChart,
+  renderFoodVisualInfographic,
+  renderSafetyMetersInfographic,
+  renderClimateComboChart,
+  renderExpatHubsBarChart,
+  renderDemographicsInfographic,
+  renderReceptionWarmthBanner,
+  renderRoadmapGanttChart,
+} from './pdfVisualCharts';
 
 export interface DossierExportOptions {
   includeExecutiveSummary: boolean;
@@ -476,9 +495,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const includeHealthcare = options.includeHealthcareAndInsurance ?? true;
   const includeEmergencyHelp = options.includeEmergencyHelpAndEmbassy ?? true;
-  const [{ logoDataUrl, iconDataUrl }, fontBundle] = await Promise.all([
+  const [{ logoDataUrl, iconDataUrl }, fontBundle, heroBanner] = await Promise.all([
     preloadDossierBrandAssets(),
     preloadPdfTypographyFonts(),
+    renderCountryHeroBanner(country).catch(() => null),
   ]);
 
   const doc = new jsPDF({
@@ -523,25 +543,148 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     doc.setFont(PDF_FONT_FAMILY, 'normal');
   }
 
-  // Wrapper around jspdfAutoTable so every table across all 35 pages uses the active modern website font
+  // Helper to round sharp corners of any drawn rectangle using white exterior Bezier corner fillets
+  // plus a crisp outer rounded border stroke. Handles multi-page table breaks flawlessly.
+  const applyRoundedTableFrame = (
+    d: jsPDF,
+    x: number,
+    y: number,
+    w: number,
+    h: number,
+    radius = 2.6,
+    borderRgb: [number, number, number] = [203, 213, 225]
+  ) => {
+    if (w < 6 || h < 6) return;
+    const r = Math.min(radius, w / 2 - 0.5, h / 2 - 0.5);
+    const k = 0.5522847498;
+    const b = 0.25; // tiny outer bleed so zero sharp pixel fringe shows
+
+    const drawMaskTriangle = (
+      startX: number,
+      startY: number,
+      segments: Array<number[]>
+    ) => {
+      d.setFillColor(255, 255, 255);
+      d.lines(segments, startX, startY, [1, 1], 'F', true);
+    };
+
+    // Top-left exterior corner fillet
+    drawMaskTriangle(x - b, y - b, [
+      [r + b, 0],
+      [0, b],
+      [-r * k, 0, -r, r - r * k, -r, r],
+      [-b, 0],
+    ]);
+    // Top-right exterior corner fillet
+    drawMaskTriangle(x + w + b, y - b, [
+      [-(r + b), 0],
+      [0, b],
+      [r * k, 0, r, r - r * k, r, r],
+      [b, 0],
+    ]);
+    // Bottom-right exterior corner fillet
+    drawMaskTriangle(x + w + b, y + h + b, [
+      [-(r + b), 0],
+      [0, -b],
+      [r * k, 0, r, -(r - r * k), r, -r],
+      [b, 0],
+    ]);
+    // Bottom-left exterior corner fillet
+    drawMaskTriangle(x - b, y + h + b, [
+      [r + b, 0],
+      [0, -b],
+      [-r * k, 0, -r, -(r - r * k), -r, -r],
+      [-b, 0],
+    ]);
+
+    // Crisp outer rounded border sealing all 4 corners smoothly
+    d.setDrawColor(borderRgb[0], borderRgb[1], borderRgb[2]);
+    d.setLineWidth(0.32);
+    d.roundedRect(x, y, w, h, r, r, 'S');
+  };
+
+  // Wrapper around jspdfAutoTable so every table across the entire PDF uses the active modern font,
+  // softer modern spacing, hairline inner dividers, and clean rounded corners on every page slice.
   const autoTable = (d: jsPDF, tableOptions: UserOptions) => {
     const activeFont = customFontLoaded ? PDF_FONT_FAMILY : 'helvetica';
-    return jspdfAutoTable(d, {
+    const userDidDrawCell = tableOptions.didDrawCell;
+    const sliceBounds = new Map<
+      number,
+      { minX: number; minY: number; maxX: number; maxY: number }
+    >();
+    const rawHeadFill = tableOptions.headStyles?.fillColor;
+    const borderRgb: [number, number, number] =
+      Array.isArray(rawHeadFill) && rawHeadFill.length === 3
+        ? [
+            Math.min(220, Math.round(rawHeadFill[0] * 0.25 + 190)),
+            Math.min(225, Math.round(rawHeadFill[1] * 0.25 + 190)),
+            Math.min(235, Math.round(rawHeadFill[2] * 0.25 + 190)),
+          ]
+        : [203, 213, 225];
+
+    const res = jspdfAutoTable(d, {
       ...tableOptions,
+      tableLineWidth: 0,
+      alternateRowStyles: {
+        fillColor: [248, 250, 252],
+        ...(tableOptions.alternateRowStyles || {}),
+      },
       styles: {
         font: activeFont,
+        lineColor: [226, 232, 240],
+        lineWidth: 0.16,
         ...(tableOptions.styles || {}),
       },
       headStyles: {
         font: activeFont,
         fontStyle: 'bold',
+        lineWidth: 0,
+        cellPadding: tableOptions.headStyles?.cellPadding ?? 2.2,
         ...(tableOptions.headStyles || {}),
       },
       bodyStyles: {
         font: activeFont,
         ...(tableOptions.bodyStyles || {}),
       },
+      didDrawCell: data => {
+        const absPage =
+          (data.doc as any)?.internal?.getCurrentPageInfo?.()?.pageNumber ||
+          d.getNumberOfPages();
+        const b = sliceBounds.get(absPage) || {
+          minX: Infinity,
+          minY: Infinity,
+          maxX: -Infinity,
+          maxY: -Infinity,
+        };
+        b.minX = Math.min(b.minX, data.cell.x);
+        b.minY = Math.min(b.minY, data.cell.y);
+        b.maxX = Math.max(b.maxX, data.cell.x + data.cell.width);
+        b.maxY = Math.max(b.maxY, data.cell.y + data.cell.height);
+        sliceBounds.set(absPage, b);
+        if (userDidDrawCell) userDidDrawCell(data);
+      },
     });
+
+    // Apply smooth rounded outer mask & border to every rendered slice of this table
+    if (sliceBounds.size > 0) {
+      const currentPageInfo = (d as any).internal.getCurrentPageInfo?.();
+      const restorePageNum = currentPageInfo?.pageNumber || d.getNumberOfPages();
+      sliceBounds.forEach((b, pNum) => {
+        d.setPage(pNum);
+        applyRoundedTableFrame(
+          d,
+          b.minX,
+          b.minY,
+          b.maxX - b.minX,
+          b.maxY - b.minY,
+          2.6,
+          borderRgb
+        );
+      });
+      d.setPage(restorePageNum);
+    }
+
+    return res;
   };
 
   const pageWidth = doc.internal.pageSize.getWidth(); // 210mm
@@ -715,6 +858,26 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     currentY += boxHeight + 4.5;
   };
 
+  // Helper to embed a high-DPI Canvas chart, gauge, infographic, or hero photograph cleanly
+  const embedVisual = (
+    asset: RenderedVisualAsset | null,
+    marginTop = 0.5,
+    marginBottom = 4.5,
+    maxHeightMm?: number
+  ) => {
+    if (!asset?.dataUrl) return;
+    let drawW = contentWidth;
+    let drawH = drawW / Math.max(0.5, asset.aspectRatio);
+    if (maxHeightMm && drawH > maxHeightMm) {
+      drawH = maxHeightMm;
+      drawW = drawH * asset.aspectRatio;
+    }
+    ensureSpace(drawH + marginTop + marginBottom);
+    const drawX = margin + (contentWidth - drawW) / 2;
+    doc.addImage(asset.dataUrl, 'PNG', drawX, currentY + marginTop, drawW, drawH);
+    currentY += marginTop + drawH + marginBottom;
+  };
+
   // Pre-fetch rich domain datasets for this country
   const hc = getCountryHealthcareProfile(country);
   const mobility = getCountryTravelMobility(country);
@@ -768,91 +931,96 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   drawMultiColorRibbon(margin + 8, 14, contentWidth - 16, 1.8);
   drawMultiColorRibbon(margin + 8, 279, contentWidth - 16, 1.8);
 
-  // --- SECTION A: OFFICIAL WEBSITE LOGO & BRAND IDENTITY (y = 18mm to 55mm) ---
+  // --- SECTION A: OFFICIAL WEBSITE LOGO & BRAND IDENTITY (y = 17mm to 44mm) ---
   if (logoDataUrl) {
-    const logoW = 72;
-    const logoH = 24.6;
-    doc.addImage(logoDataUrl, 'PNG', centerX - logoW / 2, 18, logoW, logoH);
+    const logoW = 60;
+    const logoH = 20.5;
+    doc.addImage(logoDataUrl, 'PNG', centerX - logoW / 2, 16.5, logoW, logoH);
   } else {
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(26);
+    doc.setFontSize(24);
     doc.setTextColor(...BRAND_NAVY);
-    doc.text('Re', centerX - 18, 34, { align: 'right' });
+    doc.text('Re', centerX - 11.5, 30, { align: 'right' });
     doc.setTextColor(...SAFFRON);
-    doc.text('FIRE', centerX - 17, 34, { align: 'left' });
+    doc.text('FIRE', centerX, 30, { align: 'center' });
     doc.setTextColor(...TEAL_600);
-    doc.text('ly', centerX + 14, 34, { align: 'left' });
+    doc.text('ly', centerX + 11.5, 30, { align: 'left' });
   }
 
   // Brand Mission Subtitle
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.6);
+  doc.setFontSize(6.9);
   doc.setTextColor(...INDIGO_900);
   doc.text(
     'GLOBAL RELOCATION INTELLIGENCE   |   FIRE ANALYTICS   |   HEALTHCARE & VISA ATLAS',
     centerX,
-    48.5,
+    40.5,
     { align: 'center' }
   );
 
   // Centered 4-Color Gradient Divider
-  drawMultiColorRibbon(centerX - 36, 51.5, 72, 1.1);
+  drawMultiColorRibbon(centerX - 34, 43, 68, 1.0);
 
-  // --- SECTION B: DOSSIER BADGE & COUNTRY HERO TITLE (y = 57mm to 115mm) ---
+  // --- SECTION B: DOSSIER BADGE & COUNTRY HERO TITLE (y = 46mm to 79mm) ---
   doc.setFillColor(...INDIGO_LIGHT);
   doc.setDrawColor(...INDIGO_600);
   doc.setLineWidth(0.3);
-  doc.roundedRect(centerX - 56, 57, 112, 7, 3.5, 3.5, 'FD');
+  doc.roundedRect(centerX - 58, 46.5, 116, 6.2, 3.1, 3.1, 'FD');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.6);
+  doc.setFontSize(7.1);
   doc.setTextColor(...INDIGO_600);
-  doc.text('OFFICIAL MASTER COUNTRY RETIREMENT DOSSIER', centerX, 61.7, { align: 'center' });
+  doc.text('OFFICIAL ILLUSTRATED MASTER COUNTRY DOSSIER', centerX, 50.6, { align: 'center' });
 
   // Country Name
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(26);
+  doc.setFontSize(24);
   doc.setTextColor(...BRAND_NAVY);
-  doc.text(sanitizePdfText(country.name.toUpperCase()), centerX, 74.5, { align: 'center' });
+  doc.text(sanitizePdfText(country.name.toUpperCase()), centerX, 61.5, { align: 'center' });
 
   // Geopolitical Metadata Strip
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.8);
+  doc.setFontSize(7.8);
   doc.setTextColor(...TEAL_600);
   doc.text(
     sanitizePdfText(
       `ISO: ${country.code.toUpperCase()}   |   REGION: ${country.region.toUpperCase()}   |   CAPITAL: ${country.capital.toUpperCase()}   |   CURRENCY: ${country.currency} (${currencyInfo.rate} / USD)`
     ),
     centerX,
-    82,
+    67.8,
     { align: 'center' }
   );
 
   // Country Tagline
   doc.setFont('helvetica', 'italic');
-  doc.setFontSize(9.2);
+  doc.setFontSize(8.4);
   doc.setTextColor(...VIOLET_600);
   const coverTaglines = doc
-    .splitTextToSize(sanitizePdfText(`"${country.tagline}"`), contentWidth - 26)
-    .slice(0, 2);
-  doc.text(coverTaglines, centerX, 89.5, { align: 'center' });
+    .splitTextToSize(sanitizePdfText(`"${country.tagline}"`), contentWidth - 22)
+    .slice(0, 1);
+  doc.text(coverTaglines, centerX, 73.8, { align: 'center' });
 
-  // Concise Executive Overview Brief (3 lines max)
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.2);
-  doc.setTextColor(...SLATE_700);
-  const coverOverviewLines = doc
-    .splitTextToSize(sanitizePdfText(country.overview), contentWidth - 22)
-    .slice(0, 3);
-  doc.text(coverOverviewLines, centerX, 99.5, { align: 'center' });
-
-  // --- SECTION C: 4-PILLAR MULTI-COLORED KEY BENCHMARK CARDS (y = 115mm to 141mm) ---
-  const kpiCardsY = 115;
-  const kpiCardH = 25;
+  // --- SECTION B2: DESTINATION HERO PHOTOGRAPH BANNER (y = 77mm to 129mm) ---
   const kpiGap = 4;
   const kpiTotalW = contentWidth - 16; // 166mm
-  const kpiCardW = (kpiTotalW - kpiGap * 3) / 4; // 38.5mm
   const kpiStartX = margin + 8;
+  const heroDrawH = heroBanner ? Math.min(52, kpiTotalW / heroBanner.aspectRatio) : 0;
+  if (heroBanner?.dataUrl) {
+    doc.addImage(heroBanner.dataUrl, 'PNG', kpiStartX, 77.5, kpiTotalW, heroDrawH);
+  } else {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...SLATE_700);
+    const coverOverviewLines = doc
+      .splitTextToSize(sanitizePdfText(country.overview), contentWidth - 22)
+      .slice(0, 3);
+    doc.text(coverOverviewLines, centerX, 86, { align: 'center' });
+  }
+
+  // --- SECTION C: 4-PILLAR MULTI-COLORED KEY BENCHMARK CARDS (y = 133mm to 156mm) ---
+  const kpiCardsY = heroBanner ? 77.5 + heroDrawH + 4.5 : 112;
+  const kpiCardH = 22.5;
+  const kpiCardW = (kpiTotalW - kpiGap * 3) / 4; // 38.5mm
 
   const coverKpis: Array<{
     label: string;
@@ -893,57 +1061,51 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
   coverKpis.forEach((kpi, idx) => {
     const cardX = kpiStartX + idx * (kpiCardW + kpiGap);
-    // 1. Soft background fill
     doc.setFillColor(...kpi.bg);
     doc.roundedRect(cardX, kpiCardsY, kpiCardW, kpiCardH, 2.5, 2.5, 'F');
-
-    // 2. Inset top colored ribbon (rounded, safely inside the 2.5mm corner radius)
     doc.setFillColor(...kpi.accent);
-    doc.roundedRect(cardX + 4, kpiCardsY + 1.2, kpiCardW - 8, 1.3, 0.65, 0.65, 'F');
-
-    // 3. Clean outer rounded stroke drawn on top
+    doc.roundedRect(cardX + 4, kpiCardsY + 1.1, kpiCardW - 8, 1.2, 0.6, 0.6, 'F');
     doc.setDrawColor(...kpi.accent);
     doc.setLineWidth(0.3);
     doc.roundedRect(cardX, kpiCardsY, kpiCardW, kpiCardH, 2.5, 2.5, 'D');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(6.2);
     doc.setTextColor(...kpi.accent);
-    doc.text(kpi.label, cardX + kpiCardW / 2, kpiCardsY + 7.5, { align: 'center' });
+    doc.text(kpi.label, cardX + kpiCardW / 2, kpiCardsY + 6.8, { align: 'center' });
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.2);
+    doc.setFontSize(8.8);
     doc.setTextColor(...BRAND_NAVY);
-    doc.text(kpi.value, cardX + kpiCardW / 2, kpiCardsY + 14.5, { align: 'center' });
+    doc.text(kpi.value, cardX + kpiCardW / 2, kpiCardsY + 13.0, { align: 'center' });
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.6);
+    doc.setFontSize(6.3);
     doc.setTextColor(...SLATE_600);
-    doc.text(kpi.sub, cardX + kpiCardW / 2, kpiCardsY + 20.8, { align: 'center' });
+    doc.text(kpi.sub, cardX + kpiCardW / 2, kpiCardsY + 18.6, { align: 'center' });
   });
 
-  // --- SECTION D: SOVEREIGN, HEALTHCARE & RETIREMENT SPECIFICATION MATRIX (y = 146mm to 198mm) ---
-  const specCardY = 146;
-  const specCardHeight = 52;
+  // --- SECTION D: SOVEREIGN, HEALTHCARE & RETIREMENT SPECIFICATION MATRIX ---
+  const specCardY = kpiCardsY + kpiCardH + 4.5;
+  const specCardHeight = 47;
   doc.setFillColor(255, 255, 255);
   doc.roundedRect(kpiStartX, specCardY, kpiTotalW, specCardHeight, 3, 3, 'F');
 
-  // Header band inside specification card - inset safely from corners
   doc.setFillColor(...INDIGO_LIGHT);
-  doc.roundedRect(kpiStartX + 1.5, specCardY + 1.5, kpiTotalW - 3, 7.5, 2, 2, 'F');
-  drawMultiColorRibbon(kpiStartX + 6, specCardY + 2.0, kpiTotalW - 12, 1.1);
+  doc.roundedRect(kpiStartX + 1.5, specCardY + 1.5, kpiTotalW - 3, 7.0, 2, 2, 'F');
+  drawMultiColorRibbon(kpiStartX + 6, specCardY + 1.9, kpiTotalW - 12, 1.0);
 
   doc.setDrawColor(...INDIGO_600);
   doc.setLineWidth(0.35);
   doc.roundedRect(kpiStartX, specCardY, kpiTotalW, specCardHeight, 3, 3, 'D');
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.8);
+  doc.setFontSize(7.5);
   doc.setTextColor(...INDIGO_900);
   doc.text(
     'CORE COUNTRY, HEALTHCARE, FINANCIAL & RETIREMENT SPECIFICATION MATRIX',
     kpiStartX + 6,
-    specCardY + 6.5
+    specCardY + 6.2
   );
 
   const singleFireTarget = country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25;
@@ -966,9 +1128,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   ];
 
   leftSpecs.forEach(([label, val], idx) => {
-    const rowY = specCardY + 15.5 + idx * 7.8;
+    const rowY = specCardY + 14.2 + idx * 7.0;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.3);
     doc.setTextColor(...INDIGO_900);
     doc.text(sanitizePdfText(label), kpiStartX + 5.5, rowY);
 
@@ -978,10 +1140,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   });
 
   rightSpecs.forEach(([label, val], idx) => {
-    const rowY = specCardY + 15.5 + idx * 7.8;
+    const rowY = specCardY + 14.2 + idx * 7.0;
     const col2X = kpiStartX + kpiTotalW / 2 + 2;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.3);
     doc.setTextColor(...TEAL_600);
     doc.text(sanitizePdfText(label), col2X, rowY);
 
@@ -990,33 +1152,33 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     doc.text(sanitizePdfText(val).slice(0, 32), col2X + 33, rowY);
   });
 
-  // --- SECTION E: DOCUMENT PROVENANCE, DOWNLOAD AUDIT & LICENSE CARD (y = 204mm to 251mm) ---
-  const metaCardY = 204;
-  const metaCardHeight = 47;
+  // --- SECTION E: DOCUMENT PROVENANCE, DOWNLOAD AUDIT & LICENSE CARD ---
+  const metaCardY = specCardY + specCardHeight + 4.5;
+  const metaCardHeight = 42;
   doc.setFillColor(...TEAL_LIGHT);
   doc.roundedRect(kpiStartX, metaCardY, kpiTotalW, metaCardHeight, 3, 3, 'F');
-  drawMultiColorRibbon(kpiStartX + 6, metaCardY + 1.2, kpiTotalW - 12, 1.1);
+  drawMultiColorRibbon(kpiStartX + 6, metaCardY + 1.1, kpiTotalW - 12, 1.0);
 
   doc.setDrawColor(...TEAL_600);
   doc.setLineWidth(0.35);
   doc.roundedRect(kpiStartX, metaCardY, kpiTotalW, metaCardHeight, 3, 3, 'D');
 
   if (iconDataUrl) {
-    doc.addImage(iconDataUrl, 'PNG', kpiStartX + 6, metaCardY + 3, 5.5, 5.5);
+    doc.addImage(iconDataUrl, 'PNG', kpiStartX + 6, metaCardY + 2.8, 5.2, 5.2);
   }
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.8);
+  doc.setFontSize(7.5);
   doc.setTextColor(...BRAND_NAVY);
   doc.text(
     'DOCUMENT PROVENANCE, DOWNLOAD AUDIT & LICENSING CERTIFICATE',
-    kpiStartX + (iconDataUrl ? 13.5 : 6),
-    metaCardY + 7
+    kpiStartX + (iconDataUrl ? 13.2 : 6),
+    metaCardY + 6.6
   );
 
   doc.setDrawColor(...SLATE_300);
   doc.setLineWidth(0.3);
-  doc.line(kpiStartX + 6, metaCardY + 10.2, kpiStartX + kpiTotalW - 6, metaCardY + 10.2);
+  doc.line(kpiStartX + 6, metaCardY + 9.4, kpiStartX + kpiTotalW - 6, metaCardY + 9.4);
 
   const recipientName = userProfile?.name || 'Valued ReFIREly Member';
   const leftMeta: Array<[string, string]> = [
@@ -1035,9 +1197,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   ];
 
   leftMeta.forEach(([label, val], idx) => {
-    const rowY = metaCardY + 17.2 + idx * 7.8;
+    const rowY = metaCardY + 15.8 + idx * 6.9;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.3);
     doc.setTextColor(...SLATE_700);
     doc.text(sanitizePdfText(label), kpiStartX + 6, rowY);
 
@@ -1047,21 +1209,21 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   });
 
   rightMeta.forEach(([label, val], idx) => {
-    const rowY = metaCardY + 17.2 + idx * 7.8;
+    const rowY = metaCardY + 15.8 + idx * 6.9;
     const col2X = kpiStartX + kpiTotalW / 2 + 4;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(7.3);
     doc.setTextColor(...SLATE_700);
     doc.text(sanitizePdfText(label), col2X, rowY);
 
     if (val) {
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(...SLATE_600);
-      doc.text(sanitizePdfText(val).slice(0, 32), col2X + 31, rowY);
+      doc.text(sanitizePdfText(val).slice(0, 44), col2X + 31, rowY);
     }
   });
 
-  // --- SECTION F: CLEAN BOTTOM COLOPHON INSIDE FRAME (y = 258mm to 274mm) ---
+  // --- SECTION F: CLEAN BOTTOM COLOPHON INSIDE FRAME ---
   drawMultiColorRibbon(centerX - 35, 257, 70, 0.9);
 
   doc.setFont('helvetica', 'bold');
@@ -1138,8 +1300,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     headStyles: {
       fillColor: INDIGO_900,
       textColor: [255, 255, 255],
-      fontSize: 7.0,
+      fontSize: 6.8,
       fontStyle: 'bold',
+      cellPadding: 1.5,
     },
     columnStyles: {
       0: { cellWidth: 10, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
@@ -1147,7 +1310,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       2: { cellWidth: 14, halign: 'center', fontStyle: 'bold', textColor: VIOLET_600 },
       3: { cellWidth: contentWidth - 92, textColor: SLATE_600 },
     },
-    bodyStyles: { fontSize: 6.1, cellPadding: 1.0 },
+    bodyStyles: { fontSize: 5.9, cellPadding: 0.9 },
   });
 
   currentY = (doc as any).lastAutoTable.finalY + 3.5;
@@ -1236,6 +1399,19 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         : country.lifestyle.englishProficiency === 'Moderate'
         ? 68
         : 52;
+
+    embedVisual(
+      renderSuitabilityRadarChart(country.name, [
+        { label: 'Affordability', score: affordabilityScore, benchmark: 68, color: '#0d9488' },
+        { label: 'Healthcare', score: country.lifestyle.healthcareScore, benchmark: 74, color: '#4f46e5' },
+        { label: 'Safety', score: country.lifestyle.safetyScore, benchmark: 76, color: '#7c3aed' },
+        { label: 'Visa Ease', score: visaEaseScore, benchmark: 70, color: '#059669' },
+        { label: 'Climate', score: climateScore, benchmark: 72, color: '#d97706' },
+        { label: 'English/Social', score: englishScore, benchmark: 71, color: '#e11d48' },
+      ]),
+      1,
+      5
+    );
 
     const radarRows = [
       [
@@ -1448,6 +1624,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       INDIGO_LIGHT
     );
 
+    embedVisual(renderVisaTimelineAndIncomeChart(country), 0.5, 4.5);
+
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
@@ -1557,6 +1735,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       AMBER_LIGHT
     );
 
+    embedVisual(renderShortTermVisasChart(country.name, shortVisas), 0.5, 4.5);
+
     const shortVisaBody = shortVisas.map(v => [
       sanitizePdfText(`${v.name}\n[${v.category}]`),
       sanitizePdfText(v.duration),
@@ -1639,6 +1819,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       TEAL_600,
       TEAL_LIGHT
     );
+
+    embedVisual(renderHealthcareGaugeTrio(country.name, hc), 0.5, 4.5);
 
     drawParagraph(hc.routineCare.executiveSummary, 9.0, SLATE_900);
 
@@ -1857,6 +2039,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       VIOLET_LIGHT
     );
 
+    embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
+
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
@@ -1922,6 +2106,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       AMBER_600,
       AMBER_LIGHT
     );
+
+    embedVisual(renderBudgetDonutAndTiersChart(country), 0.5, 4.5);
 
     const col = country.costOfLiving;
     const singleMo = col.monthlyBudgetSingleUSD;
@@ -2164,6 +2350,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         VIOLET_LIGHT
       );
 
+      embedVisual(renderRentComparisonChart(country, housing), 0.5, 4.5);
+
       // Market Velocity & Metrics Overview Table
       autoTable(doc, {
         startY: currentY,
@@ -2361,6 +2549,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         EMERALD_700,
         TEAL_LIGHT
       );
+
+      embedVisual(renderFireLongevityChart(country), 0.5, 4.5);
 
       const leanSingle = Math.round(singleMo * 0.8);
       const luxSingle = Math.round(singleMo * 1.5);
@@ -2607,6 +2797,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         TEAL_600,
         TEAL_LIGHT
       );
+
+      embedVisual(renderFoodVisualInfographic(country.name, food), 0.5, 4.5);
 
       // Expat Dining Hurdles
       const hurdles = food.expatHurdles.slice(0, 3);
@@ -2976,6 +3168,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       ROSE_LIGHT
     );
 
+    embedVisual(
+      renderSafetyMetersInfographic(
+        country,
+        mobility.couples.safetyRating,
+        mobility.solo.safetyRating,
+        soloFemale
+      ),
+      0.5,
+      4.5
+    );
+
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
@@ -3121,6 +3324,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       AMBER_LIGHT
     );
 
+    embedVisual(renderClimateComboChart(country), 0.5, 4.5);
+
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
@@ -3196,6 +3401,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       INDIGO_LIGHT
     );
 
+    embedVisual(renderExpatHubsBarChart(country), 0.5, 4.5);
+
     const citiesBody = country.topCities.map((city, idx) => [
       `Hub #${idx + 1}: ${sanitizePdfText(city.name)}`,
       `$${city.monthlyCostUSD.toLocaleString()} / mo\n($${(city.monthlyCostUSD * 12).toLocaleString()} / yr)`,
@@ -3245,6 +3452,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       VIOLET_600,
       VIOLET_LIGHT
     );
+
+    embedVisual(renderDemographicsInfographic(country), 0.5, 4.5);
 
     const demo = country.demographics;
     autoTable(doc, {
@@ -3595,6 +3804,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       TEAL_LIGHT
     );
 
+    embedVisual(renderReceptionWarmthBanner(country.name, reception), 0.5, 4.5);
+
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
@@ -3804,6 +4015,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     TEAL_LIGHT
   );
 
+  embedVisual(renderRoadmapGanttChart(country.name), 0.5, 4.5);
+
   const roadmapStepsPart1 = [
     [
       'T-12 to T-9 Months',
@@ -4006,7 +4219,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   doc.text(
     sanitizePdfText(`${totalPages}-Page Master Edition (25 Chapters)`),
     kpiStartX + kpiTotalW / 2 + 35,
-    metaCardY + 17.2
+    metaCardY + 15.8
   );
 
   // =========================================================================
