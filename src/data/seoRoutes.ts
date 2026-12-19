@@ -217,11 +217,11 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
       'Take our free 10-question Global Freedom IQ challenge on geoarbitrage, visas, taxes & FIRE in 90 seconds. Earn the Freedom Scholar badge & challenge friends.',
     keywords:
       'global freedom iq quiz, geoarbitrage quiz, fire retirement quiz, digital nomad visa quiz, schengen 90 180 rule quiz, expat tax quiz, freedom scholar badge, refirely quiz, refirely iq challenge',
-    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/global-freedom-iq.jpg`,
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/global-freedom-iq-challenge.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',
-    ogImageAlt: "What's Your Global Freedom IQ? – ReFirely 10-Question Geoarbitrage, Visa & FIRE Quiz",
+    ogImageAlt: "What's Your Global Freedom IQ? – ReFirely 10-Question Geoarbitrage, Visa & FIRE Challenge",
     schemaType: 'WebApplication',
     schemaName: 'ReFirely Global Freedom IQ Interactive Challenge',
   },

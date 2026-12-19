@@ -23,7 +23,7 @@ import {
 import { useApp } from '../context/AppContext';
 import { CountryFlag } from './CountryFlag';
 import { IqScorecardModal } from './IqScorecardModal';
-import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_hero_1797524021215.jpg';
+import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_game_hero_1797649284724.jpg';
 import {
   IqAttemptAnswer,
   IqQuizQuestion,
@@ -684,10 +684,10 @@ export const GlobalFreedomIqQuiz: React.FC<GlobalFreedomIqQuizProps> = ({ compac
                 {!heroImgFailed ? (
                   <img
                     src={globalFreedomIqHeroImg}
-                    alt="Young couple checking global relocation routes, passport stamps, and geoarbitrage data on a coastal Mediterranean terrace"
+                    alt="Vibrant global trivia challenge graphic featuring spinning globe, golden trophy cup, passport stamps, compass, and quiz cards"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}
-                    className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                    className="w-full h-full object-cover object-[72%_center] lg:absolute lg:inset-0"
                   />
                 ) : (
                   <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-900" />

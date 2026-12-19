@@ -29,7 +29,7 @@ import scoutHopItineraryImg from '../assets/images/home_scout_hop_itinerary_1795
 import expatMeetupImg from '../assets/images/home_expat_community_meetup_1795244439195.jpg';
 import fireLifestyleImg from '../assets/images/home_fire_geoarbitrage_lifestyle_1795244440248.jpg';
 import visaPassportsImg from '../assets/images/visa_passports_infographic_1795241302411.jpg';
-import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_hero_1797524021215.jpg';
+import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_game_hero_1797649284724.jpg';
 
 // ============================================================================
 // 1. HERO VISUAL SHOWCASE + LIVE GEO-ARBITRAGE & RELOCATION PULSE INFOGRAPHIC
@@ -889,10 +889,10 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
             {!iqImgErr ? (
               <img
                 src={globalFreedomIqHeroImg}
-                alt="Young couple reviewing global geoarbitrage routes, passport stamps, and visa options on a sunny coastal terrace"
+                alt="Vibrant global trivia challenge graphic featuring spinning globe, golden trophy cup, passport stamps, compass, and quiz cards"
                 referrerPolicy="no-referrer"
                 onError={() => setIqImgErr(true)}
-                className="w-full h-full object-cover object-center"
+                className="w-full h-full object-cover object-[72%_center]"
               />
             ) : (
               <div className="w-full h-full flex flex-col items-center justify-center p-6 text-indigo-200 gap-2 bg-gradient-to-br from-indigo-900 to-teal-900">

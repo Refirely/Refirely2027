@@ -244,10 +244,10 @@ export const IqScorecardModal: React.FC<IqScorecardModalProps> = ({
                       <div className="flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3">
                           <img
-                            src="/assets/aistudio/refirely-icon.png"
+                            src="/assets/aistudio/Refirely_logo_less_1_mb_10f6f477.jpeg"
                             alt="ReFIREly"
                             crossOrigin="anonymous"
-                            className="w-11 h-11 rounded-xl bg-white p-1 shadow-md object-contain"
+                            className="w-11 h-11 rounded-xl bg-white p-0.5 shadow-md object-contain"
                           />
                           <div>
                             <div className="text-xl font-black tracking-tight text-white leading-none">
