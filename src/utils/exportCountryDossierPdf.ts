@@ -505,6 +505,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     orientation: 'portrait',
     unit: 'mm',
     format: 'a4',
+    compress: true,
   });
 
   // Register the website's active modern typography (Outfit Bold + Figtree Regular/Italic or active FontThemeStudio preset)
@@ -859,6 +860,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   };
 
   // Helper to embed a high-DPI Canvas chart, gauge, infographic, or hero photograph cleanly
+  let visualAssetCounter = 0;
   const embedVisual = (
     asset: RenderedVisualAsset | null,
     marginTop = 0.5,
@@ -874,7 +876,18 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     }
     ensureSpace(drawH + marginTop + marginBottom);
     const drawX = margin + (contentWidth - drawW) / 2;
-    doc.addImage(asset.dataUrl, 'PNG', drawX, currentY + marginTop, drawW, drawH);
+    const fmt = asset.format ?? 'PNG';
+    visualAssetCounter += 1;
+    doc.addImage(
+      asset.dataUrl,
+      fmt,
+      drawX,
+      currentY + marginTop,
+      drawW,
+      drawH,
+      `dossier-visual-${visualAssetCounter}`,
+      fmt === 'PNG' ? 'SLOW' : 'FAST'
+    );
     currentY += marginTop + drawH + marginBottom;
   };
 
@@ -935,7 +948,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   if (logoDataUrl) {
     const logoW = 60;
     const logoH = 20.5;
-    doc.addImage(logoDataUrl, 'PNG', centerX - logoW / 2, 16.5, logoW, logoH);
+    doc.addImage(logoDataUrl, 'PNG', centerX - logoW / 2, 16.5, logoW, logoH, 'refirely-brand-logo', 'SLOW');
   } else {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(24);
@@ -1006,7 +1019,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const kpiStartX = margin + 8;
   const heroDrawH = heroBanner ? Math.min(52, kpiTotalW / heroBanner.aspectRatio) : 0;
   if (heroBanner?.dataUrl) {
-    doc.addImage(heroBanner.dataUrl, 'PNG', kpiStartX, 77.5, kpiTotalW, heroDrawH);
+    const heroFmt = heroBanner.format ?? 'JPEG';
+    doc.addImage(
+      heroBanner.dataUrl,
+      heroFmt,
+      kpiStartX,
+      77.5,
+      kpiTotalW,
+      heroDrawH,
+      'refirely-hero-banner',
+      heroFmt === 'PNG' ? 'SLOW' : 'FAST'
+    );
   } else {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.2);
@@ -1164,7 +1187,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   doc.roundedRect(kpiStartX, metaCardY, kpiTotalW, metaCardHeight, 3, 3, 'D');
 
   if (iconDataUrl) {
-    doc.addImage(iconDataUrl, 'PNG', kpiStartX + 6, metaCardY + 2.8, 5.2, 5.2);
+    doc.addImage(iconDataUrl, 'PNG', kpiStartX + 6, metaCardY + 2.8, 5.2, 5.2, 'refirely-header-icon', 'SLOW');
   }
 
   doc.setFont('helvetica', 'bold');
@@ -4197,7 +4220,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     if (logoDataUrl) {
       const signLogoW = 46;
       const signLogoH = 15.7;
-      doc.addImage(logoDataUrl, 'PNG', centerX - signLogoW / 2, currentY, signLogoW, signLogoH);
+      doc.addImage(logoDataUrl, 'PNG', centerX - signLogoW / 2, currentY, signLogoW, signLogoH, 'refirely-brand-logo', 'SLOW');
       currentY += signLogoH + 4.5;
     }
     doc.setFont('helvetica', 'bold');
@@ -4233,7 +4256,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
 
     // Official ReFIREly Icon in Running Header
     if (iconDataUrl) {
-      doc.addImage(iconDataUrl, 'PNG', margin, 5, 4.5, 4.5);
+      doc.addImage(iconDataUrl, 'PNG', margin, 5, 4.5, 4.5, 'refirely-header-icon', 'SLOW');
     }
 
     // Top running text

@@ -21,6 +21,8 @@ export interface RenderedVisualAsset {
   dataUrl: string;
   /** Suggested aspect ratio (width / height) for crisp distortion-free PDF embedding */
   aspectRatio: number;
+  /** Embedded image format ('PNG' for lossless crisp charts, 'JPEG' for photographs) */
+  format?: 'PNG' | 'JPEG';
 }
 
 const FONT_STACK = '"Outfit", "Figtree", "Inter", system-ui, -apple-system, sans-serif';
@@ -60,9 +62,11 @@ function createCanvas(logicalW: number, logicalH: number, scale = 2.2) {
   const canvas = document.createElement('canvas');
   canvas.width = Math.round(logicalW * scale);
   canvas.height = Math.round(logicalH * scale);
-  const ctx = canvas.getContext('2d');
+  const ctx = canvas.getContext('2d', { alpha: false }) || canvas.getContext('2d');
   if (!ctx) return null;
   ctx.scale(scale, scale);
+  ctx.fillStyle = PALETTE.white;
+  ctx.fillRect(0, 0, logicalW, logicalH);
   ctx.textBaseline = 'middle';
   return { canvas, ctx, w: logicalW, h: logicalH };
 }
@@ -428,7 +432,11 @@ export async function renderCountryHeroBanner(
   ctx.stroke();
   ctx.restore();
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return {
+    dataUrl: c.canvas.toDataURL('image/jpeg', 0.9),
+    aspectRatio: w / h,
+    format: 'JPEG',
+  };
 }
 
 /**
