@@ -20,6 +20,7 @@ import {
 } from '../src/data/visaCheckEngine';
 import { DEFAULT_ACCOUNTS } from '../src/data/userAccounts';
 import { sanitizePublicBio } from '../src/utils/privacySanitizer';
+import { EMBEDDED_OG_ASSETS } from './embeddedOgAssets';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -425,6 +426,14 @@ function buildStaticViewJsonLd(cfg: StaticPageSeoConfig): Record<string, unknown
   };
 }
 
+function ensureEmbeddedOgAssets(distDir: string) {
+  for (const [relPath, base64Data] of Object.entries(EMBEDDED_OG_ASSETS)) {
+    const destPath = path.join(distDir, relPath);
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
+    fs.writeFileSync(destPath, Buffer.from(base64Data, 'base64'));
+  }
+}
+
 function main() {
   const distDir = path.resolve(process.cwd(), 'dist');
   const rootIndexPath = path.join(distDir, 'index.html');
@@ -432,6 +441,8 @@ function main() {
   if (!fs.existsSync(rootIndexPath)) {
     throw new Error('dist/index.html not found. Run vite build before prerender-seo-pages.ts.');
   }
+
+  ensureEmbeddedOgAssets(distDir);
 
   const templateHtml = fs.readFileSync(rootIndexPath, 'utf8');
   let generatedCount = 0;

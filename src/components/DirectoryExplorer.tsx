@@ -282,7 +282,7 @@ export const DirectoryExplorer: React.FC = () => {
   const [copiedExploreLink, setCopiedExploreLink] = useState(false);
 
   const handleShareExplore = async () => {
-    const shareUrl = 'https://refirely.com/explore?v=2';
+    const shareUrl = 'https://refirely.com/explore?v=3';
     const shareTitle = 'Explore 209 Retirement & Digital Nomad Havens | ReFirely';
     const shareText = `Compare cost of living, retirement & nomad visas, fiber speeds & healthcare across ${countries.length} countries on ReFirely:`;
     try {
@@ -297,7 +297,13 @@ export const DirectoryExplorer: React.FC = () => {
       setTimeout(() => setCopiedExploreLink(false), 2600);
     } catch {
       const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`;
-      window.open(waUrl, '_blank');
+      const a = document.createElement('a');
+      a.href = waUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
   };
 
