@@ -16,6 +16,7 @@ export const GA_MEASUREMENT_ID: string =
 
 export const GOOGLE_ADS_ID = 'AW-18574633773';
 export const GOOGLE_ADS_SIGNUP_CONVERSION_SEND_TO = 'AW-18574633773/IK3tCK-S9rgdEK3WiZlF';
+export const GOOGLE_ADS_SIGNUP_V5_CONVERSION_SEND_TO = 'AW-18574633773/UPbaCMTs4c0dEK3WiZlF';
 
 let isGaInitialized = false;
 let lastTrackedPagePath: string | null = null;
@@ -151,6 +152,12 @@ export function trackSignupConversion(params: {
     });
     window.gtag('event', 'conversion', {
       send_to: GOOGLE_ADS_SIGNUP_CONVERSION_SEND_TO,
+      transaction_id: transactionId,
+    });
+    window.gtag('event', 'conversion', {
+      send_to: GOOGLE_ADS_SIGNUP_V5_CONVERSION_SEND_TO,
+      value: 1.0,
+      currency: 'INR',
       transaction_id: transactionId,
     });
   }
