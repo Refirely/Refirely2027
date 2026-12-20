@@ -19,7 +19,7 @@ interface VisaDetailRow {
 }
 
 export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ country }) => {
-  const freshness = getCountryDossierFreshness(country.id, country.name);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
 
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
@@ -56,9 +56,9 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : c.id === 'spain'
       ? 'Proof of €28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'
-      ? '$10,000 USD time deposit with $800 pension, or $20,000 deposit'
+      ? 'SRRV Classic age 50+: US$15,000 fixed deposit with pension (US$800 solo / US$1,000 couple), or US$30,000 without pension (pra.gov.ph)'
       : c.id === 'malaysia'
-      ? 'RM 150,000 (~$35,000 USD) fixed deposit for Sarawak MM2H'
+      ? 'Federal MM2H: US$150k–$1M FD + RM600k–RM2M property (motac.gov.my); Sarawak MM2H (separate): RM500k FD (investsarawak.gov.my)'
       : c.id === 'andorra'
       ? '€600,000 investment in Andorran real estate or financial assets (includes €47,500 AFA deposit)'
       : c.id === 'new-zealand'

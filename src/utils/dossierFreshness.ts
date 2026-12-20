@@ -6,8 +6,36 @@ export interface CountryDossierFreshness {
   latestRegulatoryHighlight: string;
 }
 
-export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 5, 2026';
-export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 5, 2026';
+export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 20, 2026';
+export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 20, 2026';
+
+const LONG_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const SHORT_MONTHS = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+
+function formatIsoDateForDisplay(iso?: string): { long: string; short: string } {
+  if (iso && /^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+    const [yearStr, monthStr, dayStr] = iso.split('-');
+    const year = Number(yearStr);
+    const monthIdx = Number(monthStr) - 1;
+    const day = Number(dayStr);
+    if (monthIdx >= 0 && monthIdx < 12 && day >= 1 && day <= 31) {
+      return {
+        long: `${LONG_MONTHS[monthIdx]} ${day}, ${year}`,
+        short: `${SHORT_MONTHS[monthIdx]} ${day}, ${year}`,
+      };
+    }
+  }
+  return {
+    long: DOSSIER_DEFAULT_LAST_UPDATED,
+    short: DOSSIER_DEFAULT_LAST_UPDATED_SHORT,
+  };
+}
 
 const COUNTRY_REGULATORY_UPDATES: Record<
   string,
@@ -37,14 +65,14 @@ const COUNTRY_REGULATORY_UPDATES: Record<
       'Reflects 2026 consular enforcement for the Elective Residence Visa (€32,000/yr single, €38,000/yr couple with registered Agenzia delle Entrate lease), the active Italy Digital Nomad / Remote Worker Visa decree, and the 7% flat foreign pension tax for southern municipalities under 20,000 residents.',
   },
   thailand: {
-    primaryAuthority: 'Royal Thai Immigration Bureau & Board of Investment (BOI)',
+    primaryAuthority: 'Thai Ministry of Foreign Affairs (mfa.go.th), BOI (ltr.boi.go.th) & Revenue Department (rd.go.th)',
     latestRegulatoryHighlight:
-      'Reflects the 5-Year Destination Thailand Visa (DTV — 180+180 days per entry with 500,000 THB liquidity), 10-Year Long-Term Resident (LTR Wealthy Pensioner) overseas tax exemption, O-A inpatient insurance rules, and 2025/2026 Revenue Department foreign remittance guidelines.',
+      'Reflects the 5-Year Destination Thailand Visa (DTV — 180+180 days per entry with 500,000 THB savings evidence), Non-O-A (mandatory 3,000,000 THB health insurance) vs. Non-O (in-country extension, no mandatory federal insurance), 10-Year LTR Visa (US$50,000+ insurance, Thai SS, or US$100,000 deposit; Royal Decree No. 743), and Paw 161/2566 & 162/2566 foreign-remittance tax rules.',
   },
   malaysia: {
-    primaryAuthority: 'Ministry of Tourism, Arts and Culture (MOTAC) & Sarawak Immigration',
+    primaryAuthority: 'Ministry of Tourism, Arts and Culture (motac.gov.my) & InvestSarawak (investsarawak.gov.my)',
     latestRegulatoryHighlight:
-      'Reflects the Federal 3-Tier MM2H framework (Silver $150k FD, Gold $500k FD, Platinum $1M FD with mandatory residential property hold), Sarawak S-MM2H (age 50+ with RM 150k FD or RM 7k/mo offshore income), and MDEC DE Rantau Nomad Pass.',
+      'Reflects the Federal 3-Tier MM2H framework (age 25+, property within 12 mo, 10-yr no-sell: Silver US$150k FD + RM600k property, Gold US$500k + RM1M, Platinum US$1M + RM2M), the separate Sarawak MM2H program (age 30+, RM500k FD, RM10k/mo solo or RM15k couple / RM100k–RM200k liquid assets, 30 days/yr stay), and MDEC DE Rantau Nomad Pass.',
   },
   finland: {
     primaryAuthority: 'Finnish Immigration Service (Migri) — Jan 8, 2026 Reform',
@@ -80,13 +108,15 @@ const COUNTRY_REGULATORY_UPDATES: Record<
 
 export function getCountryDossierFreshness(
   countryId: string,
-  countryName?: string
+  countryName?: string,
+  lastVerifiedIso?: string
 ): CountryDossierFreshness {
+  const formatted = formatIsoDateForDisplay(lastVerifiedIso);
   const specific = COUNTRY_REGULATORY_UPDATES[countryId];
   if (specific) {
     return {
-      lastCollectedDate: DOSSIER_DEFAULT_LAST_UPDATED,
-      lastCollectedShort: DOSSIER_DEFAULT_LAST_UPDATED_SHORT,
+      lastCollectedDate: formatted.long,
+      lastCollectedShort: formatted.short,
       auditCycle: 'Q4 2026 Statutory & Consular Audit',
       primaryAuthority: specific.primaryAuthority,
       latestRegulatoryHighlight: specific.latestRegulatoryHighlight,
@@ -94,11 +124,11 @@ export function getCountryDossierFreshness(
   }
 
   return {
-    lastCollectedDate: DOSSIER_DEFAULT_LAST_UPDATED,
-    lastCollectedShort: DOSSIER_DEFAULT_LAST_UPDATED_SHORT,
+    lastCollectedDate: formatted.long,
+    lastCollectedShort: formatted.short,
     auditCycle: 'Q4 2026 Statutory & Consular Audit',
     primaryAuthority: `${countryName || 'National'} Immigration Directorate, Consular Schedules & Bilateral Tax Treaties`,
-    latestRegulatoryHighlight: `Verified on ${DOSSIER_DEFAULT_LAST_UPDATED} against current ${
+    latestRegulatoryHighlight: `Verified on ${formatted.long} against current ${
       countryName || 'national'
     } consular visa solvency schedules, minimum-wage formulas, permanent residency & naturalization statutes, and Q4 2026 expat cost-of-living benchmarks.`,
   };

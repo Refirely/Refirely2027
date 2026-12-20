@@ -106,7 +106,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   } = useApp();
 
   const nomadProfile = getCountryNomadProfile(country);
-  const freshness = getCountryDossierFreshness(country.id, country.name);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
 
   // Active section tab
   const [activeTab, setActiveTab] = useState<
