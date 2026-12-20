@@ -750,7 +750,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       clean === 'guest' ||
       clean === 'guest explorer' ||
       clean === 'guest@refirely.org' ||
-      clean === 'retiree member'
+      clean === 'member@refirely.org' ||
+      clean === 'retiree member' ||
+      clean === 'expat member'
     );
   };
 
@@ -1383,7 +1385,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const uEmailRaw = String(uData.email || uData.profile?.email || '').trim();
         const uEmailLower = uEmailRaw.toLowerCase();
         const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-        if (isGuestPlaceholder(uEmailLower) && isGuestPlaceholder(uNameRaw)) {
+        // Never synthesize an account from an orphaned /users doc without a real non-placeholder email
+        if (isGuestPlaceholder(uEmailLower) || !uEmailLower.includes('@')) {
           return null;
         }
         const uActiveAccId = String(uData.activeAccountId || '').trim();
@@ -1394,18 +1397,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           resolvedAccId = sanitizeAccountId(uActiveAccId);
         } else if (uDocId.startsWith('usr-')) {
           resolvedAccId = sanitizeAccountId(uDocId);
-        } else if (uEmailLower && uEmailLower.includes('@')) {
+        } else {
           const prefix = uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-');
           resolvedAccId = sanitizeAccountId(`usr-${prefix || uDocId.slice(0, 8)}`);
-        } else {
-          resolvedAccId = sanitizeAccountId(`usr-${uDocId.slice(0, 10)}`);
         }
         if (!resolvedAccId || resolvedAccId === 'guest') return null;
 
         const cleanName = !isGuestPlaceholder(uNameRaw)
           ? uNameRaw
           : formatNameFromEmail(uEmailRaw || resolvedAccId);
-        const cleanEmail = !isGuestPlaceholder(uEmailRaw) ? uEmailRaw : 'member@refirely.org';
+        const cleanEmail = uEmailRaw;
         const candidateProfile: Partial<UserProfile> = {
           ...(uData.profile || {}),
           ...uData,
@@ -1454,6 +1455,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               const rId = sanitizeAccountId(rData?.id || change.doc.id);
               if (rId && rId !== 'usr-ganesh') {
                 removedIds.add(rId);
+                activelyDeletingIdsRef.current.add(rId);
               }
             }
           });
@@ -1746,11 +1748,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 !(builtAcc.email !== 'member@refirely.org' && existingEmails.has(builtAcc.email.toLowerCase()))
               ) {
                 existingIds.add(builtAcc.id);
-                if (builtAcc.email !== 'member@refirely.org') {
-                  existingEmails.add(builtAcc.email.toLowerCase());
-                }
+                existingEmails.add(builtAcc.email.toLowerCase());
                 nextAccounts.unshift(builtAcc);
-                accountsToHealInCloud.push(builtAcc);
+                // Do NOT auto-write discovered /users docs back into /savedAccounts from onSnapshot,
+                // which previously caused deleted or orphaned docs to resurrect immediately.
                 changed = true;
               }
             }
@@ -1817,6 +1818,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const deletedIds = getDeletedUserAccountIds();
       currentList.forEach((acc) => {
         if (!acc || !acc.id || acc.id === 'guest' || deletedIds.has(acc.id)) return;
+        const emailLower = (acc.email || '').trim().toLowerCase();
+        if (isGuestPlaceholder(emailLower)) return;
         if (!acc.cloudSynced || (acc.profile?.travelHistory && acc.profile.travelHistory.length > 0)) {
           syncSingleAccountToFirestore(acc).catch(() => {});
         }
@@ -3694,10 +3697,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 }
               }
 
-              // If a real user document exists in /users/{uDocId} but was missing from /savedAccounts, recover it!
+              // If a real user document exists in /users/{uDocId} with a real email but was missing from /savedAccounts, recover it!
               if (!matchedAnyRemote && uDocId !== 'guest' && uData.id !== 'guest') {
                 const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-                if (!isGuestPlaceholder(uEmailLower) || !isGuestPlaceholder(uNameRaw)) {
+                if (!isGuestPlaceholder(uEmailLower) && uEmailLower.includes('@')) {
                   let recoveredId = '';
                   if (uEmailLower === 'ganesh.indireddy@gmail.com' || uDocId === 'usr-ganesh' || uActiveAccId === 'usr-ganesh') {
                     recoveredId = 'usr-ganesh';
@@ -3705,16 +3708,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                     recoveredId = sanitizeAccountId(uActiveAccId);
                   } else if (uDocId.startsWith('usr-')) {
                     recoveredId = sanitizeAccountId(uDocId);
-                  } else if (uEmailLower && uEmailLower.includes('@')) {
-                    recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
                   } else {
-                    recoveredId = sanitizeAccountId(`usr-${uDocId.slice(0, 10)}`);
+                    recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
                   }
                   if (recoveredId && recoveredId !== 'guest' && !currentDeletedUserIds.has(recoveredId)) {
                     const cleanName = !isGuestPlaceholder(uNameRaw)
                       ? uNameRaw
                       : formatNameFromEmail(uData.email || recoveredId);
-                    const cleanEmail = !isGuestPlaceholder(uData.email) ? String(uData.email).trim() : 'member@refirely.org';
+                    const cleanEmail = String(uData.email).trim();
                     const recProfile = mergeUserProfiles(null, {
                       ...(uData.profile || {}),
                       ...uData,
@@ -5160,14 +5161,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       await deleteDoc(doc(db, 'savedAccounts', safeId));
       if (auth.currentUser) {
-        await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', safeId));
+        await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', safeId)).catch(() => {});
       }
       if (safeId !== auth.currentUser?.uid) {
-        await deleteDoc(doc(db, 'users', safeId));
+        await deleteDoc(doc(db, 'users', safeId)).catch(() => {});
       }
-      await deleteDoc(doc(db, 'relocationChecklists', safeId));
+      await deleteDoc(doc(db, 'relocationChecklists', safeId)).catch(() => {});
 
-      // Also delete any root /users/{firebaseAuthUid} or /savedAccounts documents matching this deleted user's activeAccountId or email
+      // Also delete any root /users/{firebaseAuthUid} documents matching this deleted user's activeAccountId or email
       try {
         const usersSnap = await getDocs(collection(db, 'users'));
         const userDeletePromises: Promise<void>[] = [];
@@ -5191,16 +5192,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch {}
 
       recordSyncTimestamp();
-    } catch (err) {
+      // Keep safeId in activelyDeletingIdsRef for the entire session so real-time listeners
+      // cannot resurrect the deleted account from a lagging snapshot; re-signup calls unmarkUserAccountIdsDeleted.
+      return { success: true };
+    } catch (err: any) {
       console.warn('Cloud delete notice:', err);
-    } finally {
-      setTimeout(() => {
-        if (!STATIC_DEMO_ACCOUNT_IDS.has(safeId)) {
-          activelyDeletingIdsRef.current.delete(safeId);
-        }
-      }, 4000);
+      return {
+        success: false,
+        error: `Removed locally, but failed to delete from Firestore (${err?.message || 'permission or network error'}).`,
+      };
     }
-    return { success: true };
   };
 
   const deleteAllTestAccounts = async (): Promise<{ success: boolean; deletedCount: number }> => {
@@ -5271,13 +5272,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       await Promise.all(userDeletePromises);
     } catch {}
 
-    setTimeout(() => {
-      testIds.forEach(id => {
-        if (!STATIC_DEMO_ACCOUNT_IDS.has(id)) {
-          activelyDeletingIdsRef.current.delete(id);
-        }
-      });
-    }, 4000);
     recordSyncTimestamp();
 
     return { success: true, deletedCount: testIds.length };
@@ -5436,7 +5430,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           if (!matchedExisting && uDocId !== 'guest' && uData.id !== 'guest') {
             const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-            if (!isGuestPlaceholder(uEmailLower) || !isGuestPlaceholder(uNameRaw)) {
+            if (!isGuestPlaceholder(uEmailLower) && uEmailLower.includes('@')) {
               let recoveredId = '';
               if (uEmailLower === 'ganesh.indireddy@gmail.com' || uDocId === 'usr-ganesh' || uActiveAccId === 'usr-ganesh') {
                 recoveredId = 'usr-ganesh';
@@ -5444,16 +5438,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 recoveredId = sanitizeAccountId(uActiveAccId);
               } else if (uDocId.startsWith('usr-')) {
                 recoveredId = sanitizeAccountId(uDocId);
-              } else if (uEmailLower && uEmailLower.includes('@')) {
-                recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
               } else {
-                recoveredId = sanitizeAccountId(`usr-${uDocId.slice(0, 10)}`);
+                recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
               }
               if (recoveredId && recoveredId !== 'guest' && !deletedUserIds.has(recoveredId) && !mergedMap.has(recoveredId)) {
                 const cleanName = !isGuestPlaceholder(uNameRaw)
                   ? uNameRaw
                   : formatNameFromEmail(uData.email || recoveredId);
-                const cleanEmail = !isGuestPlaceholder(uData.email) ? String(uData.email).trim() : 'member@refirely.org';
+                const cleanEmail = String(uData.email).trim();
                 const recProfile = mergeUserProfiles(null, {
                   ...(uData.profile || {}),
                   ...uData,
@@ -5477,7 +5469,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                   lastSyncedAt: uData.updatedAt || new Date().toISOString(),
                 };
                 mergedMap.set(recoveredId, recoveredAcc);
-                syncSingleAccountToFirestore(recoveredAcc).catch(() => {});
               }
             }
           }
