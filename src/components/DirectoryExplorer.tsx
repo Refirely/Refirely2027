@@ -581,7 +581,7 @@ export const DirectoryExplorer: React.FC = () => {
                           ? 'bg-emerald-600 text-white border-emerald-600'
                           : 'bg-white/95 hover:bg-indigo-50 text-indigo-900 border-indigo-200/90'
                       }`}
-                      title="Share Explore 209 Havens"
+                      title="Share Explore 209 Countries"
                     >
                       {copiedExploreLink ? <Check className="w-3.5 h-3.5" /> : <Share2 className="w-3.5 h-3.5 text-indigo-600" />}
                       <span className="hidden sm:inline">{copiedExploreLink ? 'Link Copied!' : 'Share'}</span>

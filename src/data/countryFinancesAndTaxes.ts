@@ -40,8 +40,8 @@ export interface CountryFinanceAndTaxProfile {
   countryId: string;
   countryName: string;
   taxRegimeClassification:
-    | 'Territorial Tax Haven (0% on Foreign Income)'
-    | '0% Personal Income Tax Jurisdiction'
+    | 'Territorial / Foreign-Source Tax Regime (Conditional)'
+    | 'No Personal Income Tax (Other Taxes May Apply)'
     | 'Remittance-Basis Tax System'
     | 'Worldwide Tax with Special Expat / Pension Regime'
     | 'Standard Worldwide Tax with Double Tax Treaties';
@@ -451,9 +451,9 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     (id === 'greece' || id === 'italy' || id === 'albania' || id === 'indonesia' || id === 'puerto-rico' || id === 'senegal');
 
   const taxRegimeClassification: CountryFinanceAndTaxProfile['taxRegimeClassification'] = isZeroTax
-    ? '0% Personal Income Tax Jurisdiction'
+    ? 'No Personal Income Tax (Other Taxes May Apply)'
     : isTerritorial
-    ? 'Territorial Tax Haven (0% on Foreign Income)'
+    ? 'Territorial / Foreign-Source Tax Regime (Conditional)'
     : isRemittanceBasis
     ? 'Remittance-Basis Tax System'
     : isSpecialRegime
@@ -566,20 +566,20 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       ];
 
   const inboundRemittanceTaxedVerdict = isZeroTax
-    ? `0% Tax on All Inbound Remittances & Income`
+    ? `No personal income tax reported; check corporate, property, and indirect tax rules with the official tax authority.`
     : isTerritorial
-    ? `0% Tax on Foreign-Sourced Remittances (Territorial Exemption)`
+    ? `Foreign-source income treatment is conditional — verify exemptions with the official tax authority.`
     : isRemittanceBasis
-    ? `Savings Principal Exempt; Current-Year Foreign Income Taxed Only If Remitted`
-    : `Transferring Already-Taxed Principal Savings Is 0% Taxed; Annual Pension Income Follows Treaty Rules`;
+    ? `Remittance-basis rules apply — foreign income remitted while tax resident may be taxable unless exempt by law or treaty.`
+    : `Principal transfers differ from taxable income; worldwide tax residency rules may apply after meeting the statutory day count.`;
 
   const inboundRemittanceExplanation = isZeroTax
-    ? `${country.name} imposes 0% personal income tax and 0% remittance tax. Whether you wire $2,500/month from your pension or $500,000 to buy a beachfront home in ${country.topCities[0]?.name || country.capital}, zero local tax is levied on incoming funds.`
+    ? `${country.name} does not generally levy personal income tax on individuals, though other taxes (such as corporate, customs, or indirect taxes) may apply. Check with the official tax authority before transferring funds. This is general information, not tax advice.`
     : isTerritorial
-    ? `${country.name} operates a territorial tax system (${country.visa.taxStatus}). Money earned or derived outside ${country.name}—including foreign pensions, Social Security, 401(k)/IRA withdrawals, and overseas capital gains—is 100% exempt from local income tax when remitted into your local bank account.`
+    ? `${country.name} applies territorial or conditional foreign-source income rules (${country.visa.taxStatus}). Specific exemptions, filing requirements, and expiry dates vary by visa class and tax residency status—confirm with the official tax authority. This is general information, not tax advice.`
     : isRemittanceBasis
-    ? `Under ${country.name}’s remittance-basis rules, foreign income kept offshore is untaxed, and accumulated pre-relocation savings (principal earned in prior tax years) can be wired into ${country.name} tax-free if held in a separate "clean capital" account. However, current-year foreign income remitted into ${country.name} while you are a tax resident (180/183+ days) may be assessable unless exempt under a Double Taxation Treaty or LTR/special visa.`
-    : `Simply wiring your existing post-tax bank savings or home-sale proceeds into a bank in ${country.name} is a transfer of principal—NOT a taxable event! However, once you spend 183+ days/year in ${country.name} and become a tax resident, your annual worldwide income (pensions, dividends, capital gains) becomes reportable under ${country.name}’s tax rules and applicable Double Taxation Treaties (DTT).`;
+    ? `Under ${country.name}’s remittance-basis rules, tax liability depends on your tax residency day-count (typically 180–183+ days, check local law), the year the income was earned, and applicable exemptions or Double Taxation Treaties. ${country.visa.taxStatus} This is general information, not tax advice.`
+    : `Tax residency and treatment of pensions, dividends, and transfers into ${country.name} depend on statutory day counts, residency status, and applicable Double Taxation Treaties (DTT). ${country.visa.taxStatus} This is general information, not tax advice.`;
 
   const remittanceChannels: RemittanceChannelBenchmark[] = [
     {
@@ -632,44 +632,38 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       detailedExplanation: `Wiring already-taxed savings or capital accumulated prior to moving to ${country.name} is not taxed as income. Keep pre-move savings in a segregated "Clean Capital" brokerage/bank account so principal is never commingled with post-move investment gains.`,
     },
     {
-      category: 'Tax Residency Trigger (183-Day Rule)',
+      category: 'Tax Residency Trigger (Statutory Day Count)',
       applicableRateOrVerdict: isZeroTax
-        ? 'No Personal Tax Regardless of Days'
-        : isTerritorial
-        ? '183+ Days = Resident (Foreign Income Still 0%)'
-        : '183+ Days/Year or Habitual Abode',
-      severity: isZeroTax || isTerritorial ? '0% Tax / Exempt' : 'Favorable / Treaty Protected',
-      detailedExplanation: `Spending fewer than 183 days per 12-month period in ${country.name} (and maintaining your primary tax home elsewhere) generally keeps you a non-resident for tax purposes. Once you cross 183 days, ${country.visa.taxStatus}`,
+        ? 'No personal income tax reported — verify statutory residency rules'
+        : 'Confirm statutory day-count threshold with official tax authority',
+      severity: isZeroTax ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
+      detailedExplanation: `Tax residency depends on local law (commonly 180, 182, or 183 days depending on jurisdiction, plus ties such as habitual abode). ${country.visa.taxStatus} This is general information, not tax advice.`,
     },
     {
       category: 'Foreign Private Pensions, 401(k) & IRA Withdrawals',
-      applicableRateOrVerdict: isZeroTax || isTerritorial
-        ? '0% Local Tax in ' + country.name
+      applicableRateOrVerdict: isZeroTax
+        ? 'Check home-country obligations; verify local rules in ' + country.name
         : isSpecialRegime
-        ? 'Flat 7%–10% Special Expat Regime or Treaty Rate'
-        : 'Covered by Double Taxation Treaties (DTT)',
-      severity: isZeroTax || isTerritorial ? '0% Tax / Exempt' : isSpecialRegime ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
-      detailedExplanation: isZeroTax || isTerritorial
-        ? `Private pensions, annuities, 401(k) distributions, and IRA withdrawals from abroad are 0% taxed locally in ${country.name}. (Note: US citizens still pay standard US federal tax on pre-tax 401k/IRA withdrawals).`
-        : `Under most OECD Double Taxation Treaties (Article 18), private pensions are taxed either solely in your country of residence or shared with a 100% Foreign Tax Credit so you never pay tax twice on the same dollar.`,
+        ? 'Potential special expat regime or treaty rate (verify eligibility)'
+        : 'Subject to domestic rules and Double Taxation Treaties (DTT)',
+      severity: isZeroTax || isTerritorial ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
+      detailedExplanation: `Local tax treatment of pensions and retirement distributions depends on your residency status, visa terms, source country, and bilateral tax treaties. Note: U.S. persons remain subject to U.S. federal tax rules on worldwide income. This is general information, not tax advice.`,
     },
     {
-      category: 'Government Service Pensions & US Social Security',
-      applicableRateOrVerdict: isZeroTax || isTerritorial
-        ? '0% Local Tax in ' + country.name
-        : 'Often Taxed Exclusively by Paying Country (Article 19)',
+      category: 'Government Service Pensions & Social Security',
+      applicableRateOrVerdict: isZeroTax
+        ? 'Verify local and paying-country rules'
+        : 'Often governed by treaty Article 19 (check specific DTT)',
       severity: 'Favorable / Treaty Protected',
-      detailedExplanation: `Civil service, military, police, and teacher pensions (and US Social Security under many bilateral treaties) are frequently taxed exclusively by the source government that pays them, keeping them exempt from local progressive brackets in ${country.name}.`,
+      detailedExplanation: `Civil service, military, and government pensions are often covered by specific bilateral treaty clauses. Confirm your exact treaty provisions with a qualified cross-border advisor. This is general information, not tax advice.`,
     },
     {
       category: 'Foreign Dividends, Interest & Capital Gains (Stocks/ETFs)',
-      applicableRateOrVerdict: isZeroTax || isTerritorial
-        ? '0% Local Capital Gains & Dividend Tax'
-        : '0% to 28% Depending on Holding Period & Treaty',
-      severity: isZeroTax || isTerritorial ? '0% Tax / Exempt' : 'Favorable / Treaty Protected',
-      detailedExplanation: isZeroTax || isTerritorial
-        ? `Portfolio capital gains and dividends from US/global stock markets are 0% taxed locally in ${country.name}.`
-        : `Before becoming a 183-day tax resident of ${country.name}, consider "stepping up" your stock/ETF cost basis by harvesting unrealized capital gains while still in a lower-tax jurisdiction.`,
+      applicableRateOrVerdict: isZeroTax
+        ? 'Verify local rules and home-country reporting'
+        : 'Varies by residency status, remittance rules, and tax treaty',
+      severity: isZeroTax || isTerritorial ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
+      detailedExplanation: `Check whether capital gains or overseas dividends are taxed on a worldwide, territorial, or remittance basis in ${country.name}. This is general information, not tax advice.`,
     },
     {
       category: 'Wealth, Inheritance & Financial Transaction Taxes',
@@ -740,9 +734,9 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
   const accountOpeningChecklist = [
     `1. Obtain your local tax identification number (${localTaxIdName})—required before opening any resident or non-resident checking account in ${country.name}.`,
     `2. Bring your valid passport + 2 secondary IDs, apostilled proof of retirement/pension income (last 3–6 months of bank statements), and a local residential lease or utility bill.`,
-    `3. US Citizens (FATCA Compliance): Bring your US Social Security Number and a signed IRS Form W-9; choose Tier-1 banks in ${country.capital} or ${country.topCities[0]?.name || country.capital} that have a dedicated FATCA compliance desk.`,
-    `4. Keep your home-country phone number active on a low-cost eSIM (e.g., Tello, Google Fi, or Ultra Mobile at $5–$10/mo) so you never get locked out of 2-Factor Authentication (2FA) SMS codes from your home banks.`,
-    `5. File annual foreign bank account disclosures if required by your home country (e.g., US FinCEN Form 114 "FBAR" if aggregate accounts in ${country.name} exceed $10,000 USD at any point during the calendar year).`,
+    `3. U.S. persons only (FATCA compliance): If you are a U.S. citizen or U.S. tax person, bring your SSN and a signed IRS Form W-9; choose Tier-1 banks in ${country.capital} or ${country.topCities[0]?.name || country.capital} with a FATCA compliance desk.`,
+    `4. Keep your home-country phone number active on a low-cost eSIM (e.g., Tello, Google Fi, or Ultra Mobile) so you can continue receiving 2-Factor Authentication (2FA) SMS codes from your home banks.`,
+    `5. U.S. persons only: File FinCEN Form 114 ("FBAR") if aggregate foreign financial accounts exceed US$10,000 at any point during the calendar year. Other nationalities should check home-country foreign asset reporting rules.`,
   ];
 
   return {

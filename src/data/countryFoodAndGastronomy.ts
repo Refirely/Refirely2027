@@ -1412,13 +1412,456 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       importedWesternGoodsAvailability: 'Available in Specialty Expat Delis',
     },
   },
+  vietnam: {
+    countryId: 'vietnam',
+    countryName: 'Vietnam',
+    cuisineHeadline: 'Fresh Herbs, Clear Broths & Regional Street-Food Classics',
+    culinaryTraditionsOverview: 'Vietnamese cuisine balances sweet, sour, salty, and umami flavors using fresh herbs, rice noodles, fish sauce, and minimal oil across distinct northern, central, and southern regional styles.',
+    routines: [
+      { mealName: 'Breakfast', timing: '6:30 AM – 8:30 AM', typicalFoods: ['Phở or bún riêu noodle soup', 'Bánh mì', 'Iced coffee (cà phê sữa đá)'], culturalImportance: 'Early hot noodle soups and street coffee launch the day.' },
+      { mealName: 'Lunch', timing: '11:30 AM – 1:00 PM', typicalFoods: ['Cơm tấm or rice plates with grilled meat and vegetables', 'Clear soup'], culturalImportance: 'Shared family-style or quick neighborhood rice lunches.' },
+      { mealName: 'Dinner', timing: '6:00 PM – 8:30 PM', typicalFoods: ['Bún chả, stir-fried greens, grilled seafood, and rice'], culturalImportance: 'Casual social meals with multiple shared dishes.' },
+    ],
+    nationalDishes: [
+      { name: 'Pho', localName: 'Phở', category: 'Soup / Stew', description: 'Aromatic rice noodle soup in a slow-simmered beef or chicken bone broth finished with fresh herbs, lime, and chili.', traditionOrHistory: 'Originated in northern Vietnam in the early 20th century before spreading nationwide.', flavorProfile: 'Savory, fragrant, lightly spiced with star anise and cinnamon.', vegetarianFriendly: false, vegetarianAlternative: 'Phở chay (mushroom and vegetable broth).', typicalCostUSD: 2.5, typicalCostLocalCurrency: '60,000 VND (about US$2.50, Dec 2026)', bestAuthenticPlaces: ['Old Quarter Hanoi', 'Local neighborhood stalls in HCMC and Da Nang'] },
+      { name: 'Banh Mi', localName: 'Bánh mì', category: 'Street Food / Snack', description: 'Crisp airy baguette filled with pâté, cured or grilled meats, pickled daikon and carrot, cucumber, cilantro, and chili.', traditionOrHistory: 'Vietnamese adaptation of the French baguette introduced during the colonial period.', flavorProfile: 'Crunchy, tangy, savory, and herbaceous.', vegetarianFriendly: false, vegetarianAlternative: 'Bánh mì chay (tofu, egg, or mushroom).', typicalCostUSD: 1.5, typicalCostLocalCurrency: '35,000 VND (about US$1.50, Dec 2026)', bestAuthenticPlaces: ['Hoi An street carts', 'Neighborhood bakeries nationwide'] },
+      { name: 'Bun Cha', localName: 'Bún chả', category: 'Signature Main', description: 'Charcoal-grilled pork patties and belly served in a warm sweet-savory dipping broth with rice vermicelli and fresh herbs.', traditionOrHistory: 'A classic northern Vietnamese lunch dish closely associated with Hanoi.', flavorProfile: 'Smoky, bright, sweet-sour, and fresh.', vegetarianFriendly: false, vegetarianAlternative: 'Bún đậu or tofu-based noodle bowls.', typicalCostUSD: 2.5, typicalCostLocalCurrency: '60,000 VND (about US$2.50, Dec 2026)', bestAuthenticPlaces: ['Hanoi Old Quarter', 'Da Nang specialty eateries'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'Buddhist vegetarian eateries (quán chay) are widespread in major cities, though standard broths and sauces frequently use fish sauce (nước mắm) or shrimp paste.',
+      hiddenNonVegIngredients: ['Fish sauce (nước mắm)', 'Shrimp paste (mắm tôm)', 'Bone-based broths'],
+      helpfulLocalPhrases: [
+        { phrase: 'Tôi ăn chay.', english: 'I am vegetarian.' },
+        { phrase: 'Không nước mắm.', english: 'No fish sauce, please.' },
+      ],
+      stapleVegDishes: ['Phở chay', 'Gỏi cuốn chay (fresh tofu spring rolls)', 'Cơm chay (vegetarian rice plate)'],
+    },
+    expatHurdles: [
+      { title: 'Fish Sauce in Standard Dishes', category: 'Hidden Ingredients / Allergens', description: 'Even vegetable stir-fries may be seasoned with fish sauce or oyster sauce.', workaroundTip: 'Ask for soy sauce (nước tương) or visit dedicated quán chay restaurants.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.0, casualRestaurantMealUSD: 4.5, midRangeDinnerForTwoUSD: 22.0, highEndFineDiningUSD: 60.0, localBeerOrWineGlassUSD: 1.5, specialtyCoffeeUSD: 1.8,
+      groceriesVsDiningOutVerdict: 'Neighborhood eateries and local markets offer low everyday food costs.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Use bottled or filtered water for drinking and brushing teeth where local piping is older.',
+      eatingOutHygieneScore: 76, hygieneGuidance: 'Choose busy stalls with high turnover and freshly cooked hot dishes.',
+      streetFoodSafetyTips: ['Favor vendors serving steaming hot broth and fresh-grilled items.', 'Check that ice comes from sealed factory cylinders.'],
+      produceWashingAdvice: 'Wash raw produce with filtered or bottled water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Early-morning wet markets supply fresh herbs, tropical fruit, rice noodles, and seafood.',
+      supermarketChains: ['WinMart', 'Co.opmart', 'Lotte Mart', 'GO! (Big C)'],
+      importedWesternGoodsAvailability: 'Available in Specialty Expat Delis',
+    },
+  },
+
+  malaysia: {
+    countryId: 'malaysia',
+    countryName: 'Malaysia',
+    cuisineHeadline: 'Malay, Chinese & Indian Hawker Traditions Under One Roof',
+    culinaryTraditionsOverview: 'Malaysia blends Malay spice pastes, Chinese wok techniques, and South Indian curries across bustling hawker centers, kopitiams, and mamak stalls.',
+    routines: [
+      { mealName: 'Breakfast', timing: '7:00 AM – 9:30 AM', typicalFoods: ['Nasi lemak', 'Roti canai with dhal', 'Kaya toast and kopi'], culturalImportance: 'Daily morning gatherings at kopitiams and mamak stalls.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 2:00 PM', typicalFoods: ['Mixed economy rice (chap fan)', 'Noodle soups', 'Nasi campur'], culturalImportance: 'Quick, affordable hawker-center meals.' },
+      { mealName: 'Dinner', timing: '6:30 PM – 9:30 PM', typicalFoods: ['Char kway teow', 'Satay', 'Claypot rice or banana leaf rice'], culturalImportance: 'Social evening dining at open-air food courts.' },
+    ],
+    nationalDishes: [
+      { name: 'Nasi Lemak', localName: 'Nasi lemak', category: 'Signature Main', description: 'Coconut-milk steamed rice served with spicy sambal, crispy anchovies, roasted peanuts, cucumber, and egg.', traditionOrHistory: 'Widely considered Malaysia’s national dish, eaten across all communities.', flavorProfile: 'Rich, fragrant, spicy, and savory.', vegetarianFriendly: false, vegetarianAlternative: 'Request vegetarian sambal without anchovies or shrimp paste (belacan).', typicalCostUSD: 2.2, typicalCostLocalCurrency: 'RM10 (about US$2.20, Dec 2026)', bestAuthenticPlaces: ['Kuala Lumpur kopitiams', 'Penang morning stalls'] },
+      { name: 'Char Kway Teow', localName: 'Char kway teow', category: 'Street Food / Snack', description: 'Flat rice noodles stir-fried over high heat with soy sauce, chili, bean sprouts, chives, egg, and shrimp or cockles.', traditionOrHistory: 'Signature Penang hawker dish popularized by coastal Hokkien and Teochew cooks.', flavorProfile: 'Smoky (wok hei), savory, and lightly spicy.', vegetarianFriendly: false, vegetarianAlternative: 'Ask hawkers for egg-and-tofu vegetarian stir-fry.', typicalCostUSD: 2.8, typicalCostLocalCurrency: 'RM12 (about US$2.80, Dec 2026)', bestAuthenticPlaces: ['George Town hawker centers in Penang'] },
+      { name: 'Roti Canai', localName: 'Roti canai', category: 'Street Food / Snack', description: 'Flaky pan-griddled flatbread served crisp and warm with lentil dhal and spicy curry dipping sauces.', traditionOrHistory: 'Brought by South Indian communities and adopted nationwide as a 24-hour staple.', flavorProfile: 'Buttery, flaky, savory, and comforting.', vegetarianFriendly: true, typicalCostUSD: 1.0, typicalCostLocalCurrency: 'RM4.50 (about US$1.00, Dec 2026)', bestAuthenticPlaces: ['Mamak restaurants across KL, Penang, and Johor'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Very Easy',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'South Indian banana-leaf restaurants and Buddhist Chinese vegetarian stalls make vegetarian eating straightforward across major cities.',
+      hiddenNonVegIngredients: ['Belacan (fermented shrimp paste)', 'Dried anchovies (ikan bilis) in stocks and sambal'],
+      helpfulLocalPhrases: [
+        { phrase: 'Saya vegetarian.', english: 'I am vegetarian.' },
+        { phrase: 'Tiada belacan, terima kasih.', english: 'No shrimp paste, thank you.' },
+      ],
+      stapleVegDishes: ['Roti canai with dhal', 'Thosai', 'Vegetarian economy rice'],
+    },
+    expatHurdles: [
+      { title: 'Pork & Halal Distinctions', category: 'Ordering & Etiquette', description: 'Malay and mamak eateries are halal and do not serve pork or alcohol, while Chinese kopitiams operate separately.', workaroundTip: 'Check signage before ordering or asking for alcohol.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.8, casualRestaurantMealUSD: 6.5, midRangeDinnerForTwoUSD: 26.0, highEndFineDiningUSD: 75.0, localBeerOrWineGlassUSD: 4.0, specialtyCoffeeUSD: 2.8,
+      groceriesVsDiningOutVerdict: 'Hawker centers are often comparable in cost to cooking at home for solo residents.',
+      waterSafety: 'Safe in Major Cities / Filter Preferred', waterDetails: 'Municipal water is treated, though most residents boil or use home water filters for drinking.',
+      eatingOutHygieneScore: 84, hygieneGuidance: 'Look for clean food courts with posted local council hygiene grades.',
+      streetFoodSafetyTips: ['Pick high-turnover hawker stalls.', 'Watch that dishes are cooked hot to order.'],
+      produceWashingAdvice: 'Wash fresh produce with filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Pasar pagi (morning markets) and pasar malam (night markets) sell local fruit, vegetables, and fresh seafood.',
+      supermarketChains: ['Jaya Grocer', 'Village Grocer', 'Lotus’s', 'AEON'],
+      importedWesternGoodsAvailability: 'Widely Available in Supermarkets',
+    },
+  },
+
+  philippines: {
+    countryId: 'philippines',
+    countryName: 'Philippines',
+    cuisineHeadline: 'Savory, Tangy & Comfort-Driven Island Home Cooking',
+    culinaryTraditionsOverview: 'Filipino cuisine combines Austronesian techniques with Spanish, Chinese, and American influences, built around vinegar, garlic, soy sauce, citrus, and slow braises.',
+    routines: [
+      { mealName: 'Breakfast', timing: '6:30 AM – 8:30 AM', typicalFoods: ['Silog plates (garlic fried rice, egg, and protein)', 'Pandesal bread rolls'], culturalImportance: 'Hearty savory breakfasts centered on rice.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 1:30 PM', typicalFoods: ['Carinderia stews with steamed rice'], culturalImportance: 'Main midday meal with shared viands (ulam).' },
+      { mealName: 'Afternoon Snack / Merienda', timing: '3:00 PM – 5:00 PM', typicalFoods: ['Pancit noodles', 'Kakanin rice cakes', 'Halo-halo'], culturalImportance: 'Widely observed afternoon snack break.' },
+      { mealName: 'Dinner', timing: '6:30 PM – 8:30 PM', typicalFoods: ['Grilled seafood, adobo, or sinigang with rice'], culturalImportance: 'Family-style shared table.' },
+    ],
+    nationalDishes: [
+      { name: 'Adobo', localName: 'Adobong manok / baboy', category: 'Signature Main', description: 'Chicken or pork braised in vinegar, soy sauce, crushed garlic, bay leaves, and whole black peppercorns.', traditionOrHistory: 'Traditional preservation cooking method perfected across the archipelago.', flavorProfile: 'Tangy, savory, garlicky, and deeply comforting.', vegetarianFriendly: false, vegetarianAlternative: 'Adobong sitaw (string beans) or mushroom/tofu adobo.', typicalCostUSD: 3.0, typicalCostLocalCurrency: '₱175 (about US$3.00, Dec 2026)', bestAuthenticPlaces: ['Local carinderias', 'Traditional Filipino restaurants nationwide'] },
+      { name: 'Sinigang', localName: 'Sinigang', category: 'Soup / Stew', description: 'Sour broth soup traditionally soured with tamarind (sampalok), simmered with vegetables and pork, shrimp, or fish.', traditionOrHistory: 'Beloved everyday home-cooked soup valued for its refreshing tang in warm weather.', flavorProfile: 'Bright, sour, savory, and aromatic.', vegetarianFriendly: false, vegetarianAlternative: 'Vegetable sinigang without shrimp paste or meat stock.', typicalCostUSD: 3.5, typicalCostLocalCurrency: '₱205 (about US$3.50, Dec 2026)', bestAuthenticPlaces: ['Family-style Filipino eateries in Manila, Cebu, and Dumaguete'] },
+      { name: 'Pancit Canton / Bihon', localName: 'Pancit', category: 'Signature Main', description: 'Stir-fried wheat or rice noodles tossed with cabbage, carrots, celery, soy sauce, calamansi citrus, and sliced meat or shrimp.', traditionOrHistory: 'Adopted from Chinese traders and served at celebrations to symbolize long life.', flavorProfile: 'Savory, citrusy, and lightly peppered.', vegetarianFriendly: false, vegetarianAlternative: 'Request meat-free vegetable pancit.', typicalCostUSD: 2.5, typicalCostLocalCurrency: '₱145 (about US$2.50, Dec 2026)', bestAuthenticPlaces: ['Neighborhood eateries and bakeries nationwide'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Limited Outside Major Cities',
+      summary: 'Traditional dishes lean heavily on pork, chicken, seafood, and shrimp paste (bagoong), though Manila, Cebu, and Siargao offer growing plant-based cafes.',
+      hiddenNonVegIngredients: ['Bagoong (fermented shrimp paste)', 'Patis (fish sauce)', 'Pork broth'],
+      helpfulLocalPhrases: [
+        { phrase: 'Walang karne at seafood, pakiusap.', english: 'No meat or seafood, please.' },
+      ],
+      stapleVegDishes: ['Adobong sitaw', 'Ensaladang talong (grilled eggplant salad)', 'Vegetable chop suey'],
+    },
+    expatHurdles: [
+      { title: 'Sweeter Seasoning Profile', category: 'Spice & Palate Adaptation', description: 'Certain sauces, spaghetti, and breads tend to be sweeter than Western equivalents.', workaroundTip: 'Ask for unsweetened options or check menus when ordering pasta and sauces.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.5, casualRestaurantMealUSD: 5.5, midRangeDinnerForTwoUSD: 26.0, highEndFineDiningUSD: 70.0, localBeerOrWineGlassUSD: 1.8, specialtyCoffeeUSD: 2.8,
+      groceriesVsDiningOutVerdict: 'Local carinderias are inexpensive; imported Western groceries cost noticeably more in supermarkets.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Drink bottled or purified refill-station water across the Philippines; avoid tap water for drinking.',
+      eatingOutHygieneScore: 76, hygieneGuidance: 'Use purified drinking water and eat at busy, well-kept restaurants.',
+      streetFoodSafetyTips: ['Choose freshly cooked hot foods over items sitting at ambient temperature.'],
+      produceWashingAdvice: 'Rinse raw produce in purified or filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Public markets (palengke) supply fresh fish, tropical fruit, rice, and local greens.',
+      supermarketChains: ['SM Supermarket', 'Robinsons Supermarket', 'Landers', 'S&R Membership Shopping'],
+      importedWesternGoodsAvailability: 'Widely Available in Supermarkets',
+    },
+  },
+
+  indonesia: {
+    countryId: 'indonesia',
+    countryName: 'Indonesia (Bali)',
+    cuisineHeadline: 'Aromatic Spice Pastes, Warung Plates & Island Classics',
+    culinaryTraditionsOverview: 'Indonesian cuisine varies widely by island, uniting steamed rice with aromatic sambals, coconut milk curries, grilled satay, and neighborhood warung dishes.',
+    routines: [
+      { mealName: 'Breakfast', timing: '7:00 AM – 9:00 AM', typicalFoods: ['Nasi goreng', 'Bubur ayam', 'Tropical fruit and Bali coffee'], culturalImportance: 'Warm rice or porridge dishes before the midday heat.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 2:00 PM', typicalFoods: ['Nasi campur at local warungs'], culturalImportance: 'Main meal featuring rice paired with small sides.' },
+      { mealName: 'Dinner', timing: '6:30 PM – 9:00 PM', typicalFoods: ['Satay, soto, grilled seafood, or Padang dishes'], culturalImportance: 'Shared social meals at night markets and beachfront cafes.' },
+    ],
+    nationalDishes: [
+      { name: 'Nasi Goreng', localName: 'Nasi goreng', category: 'Signature Main', description: 'Wok-fried rice seasoned with sweet soy sauce (kecap manis), garlic, shallots, and chili, typically topped with a fried egg.', traditionOrHistory: 'Everyday staple across Indonesia, served from street carts to hotel restaurants.', flavorProfile: 'Savory, sweet, smoky, and mildly spicy.', vegetarianFriendly: false, vegetarianAlternative: 'Request vegetarian nasi goreng without shrimp paste (terasi).', typicalCostUSD: 2.2, typicalCostLocalCurrency: 'Rp35,000 (about US$2.20, Dec 2026)', bestAuthenticPlaces: ['Local warungs across Bali and Java'] },
+      { name: 'Rendang', localName: 'Rendang', category: 'Signature Main', description: 'Slow-braised beef simmered in coconut milk, lemongrass, galangal, turmeric, ginger, and chili until deeply caramelized.', traditionOrHistory: 'Traditional Minangkabau ceremonial dish from West Sumatra.', flavorProfile: 'Rich, intensely spiced, tender, and aromatic.', vegetarianFriendly: false, vegetarianAlternative: 'Jackfruit (nangka) or mushroom rendang.', typicalCostUSD: 3.5, typicalCostLocalCurrency: 'Rp56,000 (about US$3.50, Dec 2026)', bestAuthenticPlaces: ['Rumah Makan Padang restaurants nationwide'] },
+      { name: 'Gado-Gado', localName: 'Gado-gado', category: 'Signature Main', description: 'Steamed seasonal vegetables, tofu, tempeh, boiled egg, and rice cake dressed in freshly ground peanut sauce.', traditionOrHistory: 'Classic Javanese and Balinese salad widely served as a light meal.', flavorProfile: 'Nutty, savory, mildly sweet, and bright.', vegetarianFriendly: true, typicalCostUSD: 2.5, typicalCostLocalCurrency: 'Rp40,000 (about US$2.50, Dec 2026)', bestAuthenticPlaces: ['Warungs in Ubud, Sanur, and Jakarta'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Very Easy',
+      veganRating: 'Very Easy',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'Tofu, tempeh, rice, and fresh produce make vegetarian and vegan meals accessible across Bali and major cities.',
+      hiddenNonVegIngredients: ['Terasi (shrimp paste) in sambals', 'Fish or chicken stock'],
+      helpfulLocalPhrases: [
+        { phrase: 'Saya vegetarian, tanpa terasi.', english: 'I am vegetarian, no shrimp paste.' },
+      ],
+      stapleVegDishes: ['Gado-gado', 'Tempeh goreng', 'Sayur urap'],
+    },
+    expatHurdles: [
+      { title: 'Chili Heat in Sambal', category: 'Spice & Palate Adaptation', description: 'Fresh sambal chili pastes can be significantly spicier than expected.', workaroundTip: 'Ask for sambal on the side ("sambal pisah").' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.0, casualRestaurantMealUSD: 5.0, midRangeDinnerForTwoUSD: 24.0, highEndFineDiningUSD: 70.0, localBeerOrWineGlassUSD: 2.5, specialtyCoffeeUSD: 2.5,
+      groceriesVsDiningOutVerdict: 'Eating at local warungs is affordable; Western cafes and imported groceries in tourist areas cost more.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Drink only bottled or filtered water (e.g., Aqua/gallon dispensers); do not drink tap water.',
+      eatingOutHygieneScore: 76, hygieneGuidance: 'Choose busy, clean warungs and established restaurants.',
+      streetFoodSafetyTips: ['Order freshly cooked hot items.', 'Verify ice is made from purified water (cylinder-shaped cubes with holes).'],
+      produceWashingAdvice: 'Wash raw salads and fruit with filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Pasar pagi morning markets offer tropical fruit, spices, tofu, tempeh, and fresh vegetables.',
+      supermarketChains: ['Bintang Supermarket', 'Grand Lucky', 'Pepito', 'Transmart'],
+      importedWesternGoodsAvailability: 'Available in Specialty Expat Delis',
+    },
+  },
+
+  cambodia: {
+    countryId: 'cambodia',
+    countryName: 'Cambodia',
+    cuisineHeadline: 'Lemongrass Pastes, River Fish & Delicate Khmer Curries',
+    culinaryTraditionsOverview: 'Cambodian (Khmer) cuisine is milder and more herbal than neighboring Thai food, relying on fragrant kroeung spice pastes, palm sugar, lime, and freshwater fish.',
+    routines: [
+      { mealName: 'Breakfast', timing: '6:30 AM – 8:30 AM', typicalFoods: ['Kuy teav noodle soup', 'Bobor rice porridge', 'Num pang baguette'], culturalImportance: 'Warm soup breakfasts are popular across towns and markets.' },
+      { mealName: 'Lunch', timing: '11:30 AM – 1:00 PM', typicalFoods: ['Stir-fries, sour soups, and rice plates'], culturalImportance: 'Relaxed midday break during peak heat.' },
+      { mealName: 'Dinner', timing: '6:00 PM – 8:30 PM', typicalFoods: ['Fish amok, lok lak, and grilled vegetables with rice'], culturalImportance: 'Family-style shared dishes.' },
+    ],
+    nationalDishes: [
+      { name: 'Fish Amok', localName: 'Amok trey', category: 'Signature Main', description: 'Freshwater fish gently steamed in coconut milk, kroeung lemongrass paste, and egg inside a banana leaf cup.', traditionOrHistory: 'Traditional festive Khmer dish served across Siem Reap, Phnom Penh, and Kampot.', flavorProfile: 'Silky, fragrant, mildly spiced, and subtly sweet.', vegetarianFriendly: false, vegetarianAlternative: 'Tofu or vegetable amok.', typicalCostUSD: 4.0, typicalCostLocalCurrency: '16,000 KHR (about US$4.00, Dec 2026)', bestAuthenticPlaces: ['Local Khmer restaurants in Siem Reap and Phnom Penh'] },
+      { name: 'Beef Lok Lak', localName: 'Lok lak sach ko', category: 'Signature Main', description: 'Marinated stir-fried beef cubes served over crisp lettuce, tomatoes, and cucumber with a lime and Kampot black pepper dipping sauce.', traditionOrHistory: 'Popular everyday bistro dish highlighting southern Cambodia’s famed Kampot pepper.', flavorProfile: 'Savory, peppery, citrusy, and fresh.', vegetarianFriendly: false, vegetarianAlternative: 'Tofu lok lak.', typicalCostUSD: 3.5, typicalCostLocalCurrency: '14,000 KHR (about US$3.50, Dec 2026)', bestAuthenticPlaces: ['Kampot riverside eateries and Phnom Penh diners'] },
+      { name: 'Kuy Teav', localName: 'Kuy teav', category: 'Soup / Stew', description: 'Clear pork-and-dried-shrimp broth with rice noodles, herbs, bean sprouts, lime, and garlic oil.', traditionOrHistory: 'Cambodia’s classic morning noodle soup eaten nationwide.', flavorProfile: 'Clean, aromatic, lightly savory.', vegetarianFriendly: false, vegetarianAlternative: 'Ask for vegetable broth with tofu.', typicalCostUSD: 2.0, typicalCostLocalCurrency: '8,000 KHR (about US$2.00, Dec 2026)', bestAuthenticPlaces: ['Morning market stalls in Phnom Penh and Siem Reap'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'Siem Reap and Phnom Penh have dedicated vegetarian restaurants, though traditional Khmer cooking commonly uses fish sauce and prahok (fermented fish paste).',
+      hiddenNonVegIngredients: ['Prahok (fermented fish paste)', 'Fish sauce (teuk trey)'],
+      helpfulLocalPhrases: [
+        { phrase: 'Knhom nham bours.', english: 'I am vegetarian.' },
+      ],
+      stapleVegDishes: ['Vegetable amok', 'Tofu lok lak', 'Stir-fried morning glory (trakuon)'],
+    },
+    expatHurdles: [
+      { title: 'Fermented Fish Paste (Prahok)', category: 'Hidden Ingredients / Allergens', description: 'Used subtly to deepen flavor in many classic broths and dips.', workaroundTip: 'Specify no fish sauce or shrimp/fish paste when ordering.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.2, casualRestaurantMealUSD: 4.5, midRangeDinnerForTwoUSD: 20.0, highEndFineDiningUSD: 55.0, localBeerOrWineGlassUSD: 1.5, specialtyCoffeeUSD: 2.0,
+      groceriesVsDiningOutVerdict: 'Local Khmer meals are inexpensive; imported Western goods cost noticeably more.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Always drink bottled or filtered water rather than tap water.',
+      eatingOutHygieneScore: 72, hygieneGuidance: 'Choose busy venues with freshly cooked hot food.',
+      streetFoodSafetyTips: ['Prefer steaming noodle soups and made-to-order stir-fries.'],
+      produceWashingAdvice: 'Wash raw produce in bottled or filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Neighborhood fresh markets supply vegetables, herbs, tropical fruit, and Kampot pepper.',
+      supermarketChains: ['AEON', 'Lucky Supermarket', 'Chip Mong Supermarket'],
+      importedWesternGoodsAvailability: 'Available in Specialty Expat Delis',
+    },
+  },
+
+  laos: {
+    countryId: 'laos',
+    countryName: 'Laos',
+    cuisineHeadline: 'Sticky Rice, Fresh Herbs & Mekong River Comfort Dishes',
+    culinaryTraditionsOverview: 'Lao cuisine centers on steamed sticky rice (khao niao), fresh herbs, lime, galangal, and grilled or minced salads shaped by Mekong river life.',
+    routines: [
+      { mealName: 'Breakfast', timing: '6:30 AM – 8:30 AM', typicalFoods: ['Khao piak sen noodle soup', 'Khao jee baguette sandwich', 'Lao coffee'], culturalImportance: 'Warm bowls of noodle soup and fresh bakery bread.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 1:30 PM', typicalFoods: ['Larb, green papaya salad, and sticky rice'], culturalImportance: 'Communal basket of sticky rice shared with dipping dishes.' },
+      { mealName: 'Dinner', timing: '6:00 PM – 8:30 PM', typicalFoods: ['Grilled Mekong fish, jeow dips, and soups'], culturalImportance: 'Unhurried riverside family meals.' },
+    ],
+    nationalDishes: [
+      { name: 'Larb (Laap)', localName: 'ລາບ (Laap)', category: 'Signature Main', description: 'Warm minced meat or fish salad tossed with toasted rice powder, lime juice, fish sauce, shallots, mint, and chili.', traditionOrHistory: 'Considered the unofficial national dish of Laos, served to wish good fortune.', flavorProfile: 'Bright, herbal, nutty, tangy, and savory.', vegetarianFriendly: false, vegetarianAlternative: 'Mushroom or tofu laap.', typicalCostUSD: 3.0, typicalCostLocalCurrency: '65,000 LAK (about US$3.00, Dec 2026)', bestAuthenticPlaces: ['Vientiane and Luang Prabang local eateries'] },
+      { name: 'Khao Piak Sen', localName: 'ເຂົ້າປຽກເສັ້ນ', category: 'Soup / Stew', description: 'Chewy handmade rice-and-tapioca noodle soup in a rich chicken or pork broth topped with herbs, crispy garlic, and lime.', traditionOrHistory: 'Beloved everyday comfort noodle soup across Laos.', flavorProfile: 'Hearty, savory, silky, and aromatic.', vegetarianFriendly: false, vegetarianAlternative: 'Vegetable broth version available at select cafes.', typicalCostUSD: 2.0, typicalCostLocalCurrency: '43,000 LAK (about US$2.00, Dec 2026)', bestAuthenticPlaces: ['Morning stalls in Luang Prabang and Vientiane'] },
+      { name: 'Tam Mak Hoong', localName: 'ຕຳໝາກຫຸ່ງ', category: 'Street Food / Snack', description: 'Hand-pounded green papaya salad dressed with lime, chili, tomatoes, yardlong beans, and traditional fermented fish sauce.', traditionOrHistory: 'Iconic Lao mortar-and-pestle dish known for bold savory flavor.', flavorProfile: 'Spicy, tangy, crunchy, and pungent.', vegetarianFriendly: false, vegetarianAlternative: 'Request without padaek (fermented fish sauce) or dried shrimp.', typicalCostUSD: 1.8, typicalCostLocalCurrency: '39,000 LAK (about US$1.80, Dec 2026)', bestAuthenticPlaces: ['Night markets and roadside stalls nationwide'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'Vegetarian options exist in Luang Prabang and Vientiane tourist corridors, while traditional dishes often include padaek (fermented fish sauce).',
+      hiddenNonVegIngredients: ['Padaek (fermented fish sauce)', 'Fish sauce'],
+      helpfulLocalPhrases: [
+        { phrase: 'Khoi kin jay.', english: 'I eat vegetarian.' },
+      ],
+      stapleVegDishes: ['Sticky rice with jeow mak len (roasted tomato dip)', 'Mushroom laap', 'Stir-fried vegetables'],
+    },
+    expatHurdles: [
+      { title: 'Fermented Fish Sauce (Padaek)', category: 'Hidden Ingredients / Allergens', description: 'Gives Lao papaya salad a stronger flavor than Thai som tam.', workaroundTip: 'Ask for no padaek if you prefer a lighter or vegetarian dish.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.0, casualRestaurantMealUSD: 4.5, midRangeDinnerForTwoUSD: 20.0, highEndFineDiningUSD: 50.0, localBeerOrWineGlassUSD: 1.5, specialtyCoffeeUSD: 2.0,
+      groceriesVsDiningOutVerdict: 'Local markets and noodle shops are inexpensive; imported items are pricier.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Drink only bottled or filtered water.',
+      eatingOutHygieneScore: 70, hygieneGuidance: 'Choose busy food stalls and restaurants serving freshly cooked hot meals.',
+      streetFoodSafetyTips: ['Order cooked-to-order soups and grilled dishes.'],
+      produceWashingAdvice: 'Wash raw produce with bottled or filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Morning markets sell sticky rice, organic highland coffee, fresh herbs, and river produce.',
+      supermarketChains: ['Rimping / Local Mini-Marts', 'D-Mart', 'Kok Kok Mega Mart'],
+      importedWesternGoodsAvailability: 'Limited / Expensive Imports',
+    },
+  },
+
+  singapore: {
+    countryId: 'singapore',
+    countryName: 'Singapore',
+    cuisineHeadline: 'UNESCO-Recognized Hawker Culture Across Four Traditions',
+    culinaryTraditionsOverview: 'Singapore’s food culture brings together Chinese, Malay, Indian, and Peranakan kitchens in regulated public hawker centers alongside contemporary restaurants.',
+    routines: [
+      { mealName: 'Breakfast', timing: '7:30 AM – 9:30 AM', typicalFoods: ['Kaya toast, soft-boiled eggs, and kopi', 'Prata', 'Economic bee hoon'], culturalImportance: 'Fast, reliable start at neighborhood coffeeshops (kopitiam).' },
+      { mealName: 'Lunch', timing: '12:00 PM – 2:00 PM', typicalFoods: ['Chicken rice, laksa, or mixed rice at hawker centers'], culturalImportance: 'Affordable daily dining at air-conditioned or open-air food centers.' },
+      { mealName: 'Dinner', timing: '6:30 PM – 9:30 PM', typicalFoods: ['Hawker specialties, seafood, or international dining'], culturalImportance: 'Central social activity across neighborhoods.' },
+    ],
+    nationalDishes: [
+      { name: 'Hainanese Chicken Rice', localName: '海南鸡饭', category: 'Signature Main', description: 'Poached silky chicken served over fragrant rice cooked in chicken stock, ginger, and pandan, with chili, ginger, and dark soy dips.', traditionOrHistory: 'Adapted from Hainanese immigrant cooking and popularized in Singapore hawker centers.', flavorProfile: 'Delicate, aromatic, savory, and balanced.', vegetarianFriendly: false, vegetarianAlternative: 'Mock-chicken vegetarian stalls in major food centers.', typicalCostUSD: 4.5, typicalCostLocalCurrency: 'S$5.80 (about US$4.50, Dec 2026)', bestAuthenticPlaces: ['Maxwell Food Centre', 'Tiong Bahru Market'] },
+      { name: 'Laksa', localName: 'Laksa', category: 'Soup / Stew', description: 'Spicy coconut-milk noodle soup layered with dried shrimp, laksa leaves, fishcake, tofu puffs, and bean sprouts.', traditionOrHistory: 'Signature Peranakan dish blending Chinese noodle soups with Malay spices.', flavorProfile: 'Creamy, rich, spicy, and aromatic.', vegetarianFriendly: false, vegetarianAlternative: 'Vegetarian curry noodles at specialist stalls.', typicalCostUSD: 5.0, typicalCostLocalCurrency: 'S$6.50 (about US$5.00, Dec 2026)', bestAuthenticPlaces: ['Katong / East Coast', 'Old Airport Road Food Centre'] },
+      { name: 'Chilli Crab', localName: 'Chilli crab', category: 'Seafood Delicacy', description: 'Whole mud crab stir-fried in a thick, glossy sweet-savory tomato and chili sauce, eaten with fried mantou buns.', traditionOrHistory: 'Created in Singapore in the 1950s and widely served at seafood restaurants.', flavorProfile: 'Tangy, mildly spicy, sweet, and rich.', vegetarianFriendly: false, typicalCostUSD: 35.0, typicalCostLocalCurrency: 'S$45 per shareable portion (about US$35, Dec 2026)', bestAuthenticPlaces: ['East Coast Seafood Centre', 'Riverside seafood restaurants'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Effortless & Abundant',
+      veganRating: 'Very Easy',
+      glutenFreeRating: 'Very High Awareness',
+      summary: 'Halal, Indian vegetarian, and Chinese Buddhist vegetarian stalls are easy to find across nearly every neighborhood.',
+      hiddenNonVegIngredients: ['Dried shrimp in laksa paste and chili sauces', 'Pork lard in certain stir-fries'],
+      helpfulLocalPhrases: [
+        { phrase: 'No meat, no seafood, no oyster sauce please.', english: 'English is spoken natively at virtually all stalls.' },
+      ],
+      stapleVegDishes: ['Masala dosai', 'Vegetarian bee hoon', 'Yong tau foo (tofu & greens)'],
+    },
+    expatHurdles: [
+      { title: 'Tissue-Packet Seat Saving ("Chope")', category: 'Ordering & Etiquette', description: 'Office workers routinely reserve hawker center tables by leaving a tissue packet on the table.', workaroundTip: 'Look for unclaimed tables before ordering.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 5.0, casualRestaurantMealUSD: 14.0, midRangeDinnerForTwoUSD: 55.0, highEndFineDiningUSD: 140.0, localBeerOrWineGlassUSD: 7.5, specialtyCoffeeUSD: 4.5,
+      groceriesVsDiningOutVerdict: 'Hawker meals are among the most cost-effective dining options in the city; alcohol and full-service restaurants carry higher prices.',
+      waterSafety: 'Generally Safe from Tap', waterDetails: 'Singapore tap water meets World Health Organization drinking-water standards (PUB).',
+      eatingOutHygieneScore: 95, hygieneGuidance: 'All food stalls are inspected and graded by the Singapore Food Agency (SFA).',
+      streetFoodSafetyTips: ['SFA hygiene grades are publicly displayed at every licensed stall.'],
+      produceWashingAdvice: 'Standard tap water rinsing is safe.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Wet markets and hawker complexes operate side by side in HDB neighborhoods.',
+      supermarketChains: ['NTUC FairPrice', 'Cold Storage', 'Sheng Siong', 'Don Don Donki'],
+      importedWesternGoodsAvailability: 'Widely Available in Supermarkets',
+    },
+  },
+
+  brunei: {
+    countryId: 'brunei',
+    countryName: 'Brunei Darussalam',
+    cuisineHeadline: 'Borneo Rainforest Ingredients, Halal Night Markets & Traditional Rice Dishes',
+    culinaryTraditionsOverview: 'Brunei’s cuisine shares roots with Malay and Borneo traditions, featuring sago, fragrant coconut rice, grilled seafood, and halal night-market fare.',
+    routines: [
+      { mealName: 'Breakfast', timing: '7:00 AM – 9:00 AM', typicalFoods: ['Nasi katok', 'Roti kosong', 'Teh tarik'], culturalImportance: 'Casual morning takeaway and cafe stops.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 2:00 PM', typicalFoods: ['Rice dishes with curries, grilled fish, or ambuyat'], culturalImportance: 'Family and office lunches.' },
+      { mealName: 'Dinner', timing: '6:00 PM – 9:00 PM', typicalFoods: ['Pasar Malam Gadong grilled skewers and seafood'], culturalImportance: 'Evening visits to open-air night food markets.' },
+    ],
+    nationalDishes: [
+      { name: 'Ambuyat', localName: 'Ambuyat', category: 'Signature Main', description: 'Glossy starchy paste made from the interior trunk of the sago palm, eaten warm using bamboo prongs (chandas) dipped into savory-sour sauces.', traditionOrHistory: 'Brunei’s signature traditional dish, eaten communally around a table.', flavorProfile: 'Neutral, chewy base paired with tangy, spicy cacah dips.', vegetarianFriendly: false, vegetarianAlternative: 'Ask for chili-lime or vegetable-based dips without shrimp paste.', typicalCostUSD: 3.5, typicalCostLocalCurrency: 'B$4.70 (about US$3.50, Dec 2026)', bestAuthenticPlaces: ['Bandar Seri Begawan traditional restaurants'] },
+      { name: 'Nasi Katok', localName: 'Nasi katok', category: 'Street Food / Snack', description: 'Simple paper-wrapped portion of steamed rice, fried chicken, and spicy or sweet-savory sambal.', traditionOrHistory: 'Iconic everyday takeaway staple found across Brunei.', flavorProfile: 'Crispy, savory, and spicy.', vegetarianFriendly: false, typicalCostUSD: 1.1, typicalCostLocalCurrency: 'B$1.50 (about US$1.10, Dec 2026)', bestAuthenticPlaces: ['Roadside stalls nationwide'] },
+      { name: 'Kelupis', localName: 'Kelupis', category: 'Street Food / Snack', description: 'Glutinous rice steamed with coconut milk and wrapped tightly in nyirik leaves, commonly served with peanut sauce or curry.', traditionOrHistory: 'Traditional festive parcel served at weddings and Hari Raya gatherings.', flavorProfile: 'Fragrant, lightly rich, and coconut-infused.', vegetarianFriendly: true, typicalCostUSD: 1.5, typicalCostLocalCurrency: 'B$2.00 (about US$1.50, Dec 2026)', bestAuthenticPlaces: ['Kianggeh Market and Pasar Malam Gadong'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Moderate / Common Substitutes',
+      summary: 'Halal food is universal across Brunei, and Indian restaurants provide reliable vegetarian options.',
+      hiddenNonVegIngredients: ['Belacan (fermented shrimp paste) in dips', 'Dried anchovies'],
+      helpfulLocalPhrases: [
+        { phrase: 'Saya vegetarian.', english: 'I am vegetarian.' },
+      ],
+      stapleVegDishes: ['Roti canai with dhal', 'Vegetable curry', 'Kelupis'],
+    },
+    expatHurdles: [
+      { title: 'No Public Alcohol Sales', category: 'Ordering & Etiquette', description: 'Restaurants and cafes do not serve alcohol under national law.', workaroundTip: 'Mocktails, fresh juices, and specialty coffees are widely available.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 2.5, casualRestaurantMealUSD: 6.0, midRangeDinnerForTwoUSD: 28.0, highEndFineDiningUSD: 70.0, localBeerOrWineGlassUSD: 0, specialtyCoffeeUSD: 3.5,
+      groceriesVsDiningOutVerdict: 'Night-market and local cafe meals are affordable; note public alcohol sales are prohibited.',
+      waterSafety: 'Safe in Major Cities / Filter Preferred', waterDetails: 'Tap water is treated in urban areas, though many households filter drinking water.',
+      eatingOutHygieneScore: 84, hygieneGuidance: 'Food outlets follow municipal and halal hygiene standards.',
+      streetFoodSafetyTips: ['Select busy stalls cooking fresh hot food at night markets.'],
+      produceWashingAdvice: 'Wash raw produce with filtered or clean tap water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Tamu Kianggeh and Pasar Malam Gadong offer local produce, fish, and cooked snacks.',
+      supermarketChains: ['Supa Save', 'Hua Ho', 'Soon Lee'],
+      importedWesternGoodsAvailability: 'Available in Specialty Expat Delis',
+    },
+  },
+
+  'timor-leste': {
+    countryId: 'timor-leste',
+    countryName: 'Timor-Leste (East Timor)',
+    cuisineHeadline: 'Portuguese Breads, Highland Coffee & Coastal Grilled Fish',
+    culinaryTraditionsOverview: 'Timor-Leste blends indigenous mountain staples—corn, cassava, sweet potato, and fresh greens—with Portuguese baking and coastal seafood grilling.',
+    routines: [
+      { mealName: 'Breakfast', timing: '7:00 AM – 9:00 AM', typicalFoods: ['Fresh pão rolls', 'Timorese highland coffee', 'Seasonal fruit'], culturalImportance: 'Morning bread and espresso reflect Portuguese heritage.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 2:00 PM', typicalFoods: ['Rice, beans, grilled fish, or local stews'], culturalImportance: 'Hearty midday meal.' },
+      { mealName: 'Dinner', timing: '6:30 PM – 8:30 PM', typicalFoods: ['Grilled seafood along Dili’s waterfront or home-style plates'], culturalImportance: 'Social coastal dining around sunset.' },
+    ],
+    nationalDishes: [
+      { name: 'Ikan Saboko', localName: 'Ikan saboko', category: 'Seafood Delicacy', description: 'Mackerel or local reef fish marinated with tamarind, garlic, and spices, wrapped in palm or banana leaves and grilled over embers.', traditionOrHistory: 'Coastal Timorese classic prepared along the northern shore and Atauro Island.', flavorProfile: 'Smoky, tangy, spiced, and fresh.', vegetarianFriendly: false, typicalCostUSD: 5.0, typicalCostLocalCurrency: 'US$5.00 (official currency is USD)', bestAuthenticPlaces: ['Dili beachfront grills and Atauro Island'] },
+      { name: 'Batar Da’an', localName: 'Batar da’an', category: 'Signature Main', description: 'Warm hearty mash of boiled corn kernels, mung beans, and pumpkin or squash.', traditionOrHistory: 'Long-standing agricultural comfort food eaten across mountain villages.', flavorProfile: 'Earthy, mildly sweet, and comforting.', vegetarianFriendly: true, typicalCostUSD: 3.0, typicalCostLocalCurrency: 'US$3.00 (official currency is USD)', bestAuthenticPlaces: ['Local eateries in Dili, Baucau, and Maubisse'] },
+      { name: 'Katupa', localName: 'Katupa', category: 'Street Food / Snack', description: 'Rice cooked in coconut milk inside woven coconut-leaf pouches.', traditionOrHistory: 'Traditional portable staple served alongside grilled fish and meat.', flavorProfile: 'Fragrant, lightly rich, and mild.', vegetarianFriendly: true, typicalCostUSD: 1.5, typicalCostLocalCurrency: 'US$1.50 (official currency is USD)', bestAuthenticPlaces: ['Local markets in Dili and coastal towns'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Limited Outside Major Cities',
+      summary: 'Beans, corn, rice, and seasonal produce provide staples, while specialty vegetarian menus are concentrated in Dili cafes.',
+      hiddenNonVegIngredients: ['Fish stock in some coastal soups'],
+      helpfulLocalPhrases: [
+        { phrase: 'Hau la han naan.', english: 'I do not eat meat.' },
+      ],
+      stapleVegDishes: ['Batar da’an', 'Katupa', 'Steamed greens with chili'],
+    },
+    expatHurdles: [
+      { title: 'Imported Grocery Pricing', category: 'Payment & Tipping', description: 'Because Timor-Leste uses USD and imports packaged goods, Western supermarket items are relatively expensive.', workaroundTip: 'Shop at local produce markets for fruit, vegetables, and fresh fish.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 3.5, casualRestaurantMealUSD: 7.5, midRangeDinnerForTwoUSD: 28.0, highEndFineDiningUSD: 60.0, localBeerOrWineGlassUSD: 2.5, specialtyCoffeeUSD: 2.5,
+      groceriesVsDiningOutVerdict: 'Local fish and produce markets are modest; imported Western food in Dili supermarkets is pricier.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Drink bottled or filtered water; avoid drinking tap water.',
+      eatingOutHygieneScore: 68, hygieneGuidance: 'Choose established cafes and busy grilled-fish vendors.',
+      streetFoodSafetyTips: ['Order freshly grilled seafood and thoroughly cooked hot meals.'],
+      produceWashingAdvice: 'Wash raw produce with filtered or bottled water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Local markets in Dili (such as Taibesi) sell local corn, coffee, greens, and catch of the day.',
+      supermarketChains: ['Leader Supermarket', 'Dili Mart', 'Kmanek'],
+      importedWesternGoodsAvailability: 'Limited / Expensive Imports',
+    },
+  },
+
+  myanmar: {
+    countryId: 'myanmar',
+    countryName: 'Myanmar (Burma)',
+    cuisineHeadline: 'Fermented Tea-Leaf Salads, Rich Noodle Soups & Tea-Shop Culture',
+    culinaryTraditionsOverview: 'Myanmar’s cuisine sits at the crossroads of South, East, and Southeast Asia, characterized by savory curries, sour bamboo shoots, fermented tea leaves, and bustling roadside tea shops.',
+    routines: [
+      { mealName: 'Breakfast', timing: '6:30 AM – 8:30 AM', typicalFoods: ['Mohinga', 'Shan noodles', 'Sweet milk tea and fritters'], culturalImportance: 'Social morning visits to neighborhood tea shops.' },
+      { mealName: 'Lunch', timing: '12:00 PM – 1:30 PM', typicalFoods: ['Burmese curry rice sets with side salads and clear soup'], culturalImportance: 'Main midday meal.' },
+      { mealName: 'Dinner', timing: '6:00 PM – 8:00 PM', typicalFoods: ['Light curries, soups, and tea-leaf salad'], culturalImportance: 'Shared family dishes.' },
+    ],
+    nationalDishes: [
+      { name: 'Mohinga', localName: 'မုန့်ဟင်းခါး', category: 'Soup / Stew', description: 'Rich catfish and chickpea-flour noodle soup scented with lemongrass, ginger, banana stem, and garlic, topped with crisp fritters and lime.', traditionOrHistory: 'Widely regarded as Myanmar’s national dish, eaten most commonly for breakfast.', flavorProfile: 'Savory, herbal, comforting, and aromatic.', vegetarianFriendly: false, vegetarianAlternative: 'Check for vegetarian chickpea noodle soups at Buddhist eateries.', typicalCostUSD: 1.5, typicalCostLocalCurrency: 'Check local MMK market rate (about US$1.50 equivalent, Dec 2026)', bestAuthenticPlaces: ['Yangon morning stalls (when safe to travel)'] },
+      { name: 'Tea Leaf Salad', localName: 'လက်ဖက်သုပ် (Lahpet thoke)', category: 'Street Food / Snack', description: 'Pickled fermented tea leaves tossed with crunchy fried beans, peanuts, toasted sesame seeds, cabbage, tomato, garlic oil, and lime.', traditionOrHistory: 'Ceremonial hospitality dish unique to Myanmar.', flavorProfile: 'Earthy, tangy, nutty, and crunchy.', vegetarianFriendly: true, vegetarianAlternative: 'Ask for no dried shrimp (bazun chauk) or fish sauce.', typicalCostUSD: 2.0, typicalCostLocalCurrency: 'Check local MMK market rate (about US$2.00 equivalent, Dec 2026)', bestAuthenticPlaces: ['Tea shops and Burmese restaurants'] },
+      { name: 'Shan Noodles', localName: 'ရှမ်းခေါက်ဆွဲ (Shan khao swe)', category: 'Signature Main', description: 'Flat rice noodles tossed or served in broth with tomato-based spiced chicken or pork sauce, crushed peanuts, garlic oil, and pickled mustard greens.', traditionOrHistory: 'Traditional dish of the Shan State highlands around Inle Lake and Taunggyi.', flavorProfile: 'Bright, tangy-savory, and gently spiced.', vegetarianFriendly: false, vegetarianAlternative: 'Vegetarian chickpea tofu (shan tofu) version.', typicalCostUSD: 1.8, typicalCostLocalCurrency: 'Check local MMK market rate (about US$1.80 equivalent, Dec 2026)', bestAuthenticPlaces: ['Shan specialty noodle shops'] },
+    ],
+    dietaryRestrictions: {
+      vegetarianRating: 'Moderate / Some Planning',
+      veganRating: 'Moderate / Focus on Specialty Spots',
+      glutenFreeRating: 'Limited Outside Major Cities',
+      summary: 'Chickpea tofu, fermented tea leaves, and vegetable fritters are common, though fish sauce and dried shrimp frequently appear in salads and broths.',
+      hiddenNonVegIngredients: ['Fish sauce (ngan pya ye)', 'Dried shrimp powder', 'Shrimp paste (ngapi)'],
+      helpfulLocalPhrases: [
+        { phrase: 'Thathalut sar de.', english: 'I eat vegetarian.' },
+      ],
+      stapleVegDishes: ['Vegetarian lahpet thoke (no dried shrimp)', 'Shan tofu fries', 'Pickled ginger salad'],
+    },
+    expatHurdles: [
+      { title: 'Travel Advisory Notice', category: 'Payment & Tipping', description: 'Multiple governments advise against travel to parts or all of Myanmar due to armed conflict and instability. Do not publish this page for commercial sale without review.', workaroundTip: 'Check official foreign-ministry travel advisories before any travel.' },
+    ],
+    costsAndHygiene: {
+      streetFoodOrMarketMealUSD: 1.5, casualRestaurantMealUSD: 3.5, midRangeDinnerForTwoUSD: 15.0, highEndFineDiningUSD: 40.0, localBeerOrWineGlassUSD: 1.5, specialtyCoffeeUSD: 1.8,
+      groceriesVsDiningOutVerdict: 'Kyat exchange rates fluctuate widely; verify current local prices before budgeting.',
+      waterSafety: 'Bottled or Filtered Only', waterDetails: 'Drink bottled or properly filtered water only.',
+      eatingOutHygieneScore: 62, hygieneGuidance: 'Prioritize clean, freshly cooked hot food; note ongoing safety advisories.',
+      streetFoodSafetyTips: ['Avoid uncooked salads washed in unknown water.'],
+      produceWashingAdvice: 'Wash raw produce in bottled or filtered water.',
+    },
+    marketAndGroceryCulture: {
+      freshMarketsOverview: 'Neighborhood markets operate seasonally; check local conditions and advisories.',
+      supermarketChains: ['City Mart', 'Ocean Supercenter'],
+      importedWesternGoodsAvailability: 'Limited / Expensive Imports',
+    },
+  },
 };
 
 /**
- * Intelligent regional generator for all other countries in the global catalog
+ * Regional profile generator for countries without a curated gastronomy entry.
+ * Intentionally omits fabricated national dishes and Spanish placeholders — when
+ * nationalDishes is empty, UI and SSR hide the dishes showcase cleanly.
  */
 export function getCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
-  // If curated profile exists, return directly
   const existing = CURATED_GASTRONOMY_PROFILES[country.id];
   if (existing) {
     return existing;
@@ -1429,72 +1872,22 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
   const isHighCost = budget > 2400;
   const isLowCost = budget < 1600;
 
-  // Regional logic for authentic fallback generation
-  let headline = `Authentic ${country.name} Food Traditions, Local Markets & Culinary Heritage`;
-  let traditions = `Gastronomy in ${country.name} is deeply intertwined with local culture, seasonal agriculture, and family gatherings. Dining out is an everyday social pleasure that bridges traditional neighborhood eateries with modern cosmopolitan culinary hubs.`;
-  let waterSafety: 'Generally Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only' =
+  const headline = `${country.name} Dining Overview & Water Guidance`;
+  const traditions = `Curated dish-by-dish culinary data for ${country.name} is still being verified. Below are general dining cost benchmarks and water-safety notes.`;
+  const waterSafety: 'Generally Safe from Tap' | 'Safe in Major Cities / Filter Preferred' | 'Bottled or Filtered Only' =
     region === 'Europe' ? 'Generally Safe from Tap' : 'Safe in Major Cities / Filter Preferred';
-  let waterDetails =
+  const waterDetails =
     region === 'Europe'
-      ? `Municipal tap water across ${country.name} is rigorously tested and 100% safe to drink.`
-      : `Most expats and locals in ${country.name} use reverse-osmosis filtered water or bottled water for drinking and cooking.`;
+      ? `Check local municipal guidance in ${country.name}; tap water in major European cities is generally potable.`
+      : `Verify local tap-water potability in ${country.name}; many visitors prefer filtered or bottled water for drinking.`;
 
-  let streetMeal = isLowCost ? 3.0 : isHighCost ? 8.5 : 5.0;
-  let casualMeal = isLowCost ? 7.0 : isHighCost ? 18.0 : 12.0;
-  let midDinner = isLowCost ? 26.0 : isHighCost ? 65.0 : 40.0;
-  let hygieneScore = region === 'Europe' ? 94 : 86;
+  const streetMeal = isLowCost ? 3.0 : isHighCost ? 8.5 : 5.0;
+  const casualMeal = country.costOfLiving?.mealInexpensiveUSD || (isLowCost ? 7.0 : isHighCost ? 18.0 : 12.0);
+  const midDinner = isLowCost ? 26.0 : isHighCost ? 65.0 : 40.0;
+  const hygieneScore = region === 'Europe' ? 88 : 74;
 
-  // Regional default national dishes
-  const fallbackDishes: NationalDish[] = [
-    {
-      name: `${country.name} Traditional Specialty Platter`,
-      localName: `Plato Típico de ${country.name}`,
-      category: 'Signature Main',
-      description: `The signature regional staple of ${country.name}, combining slow-simmered local grains, farm-fresh protein, seasonal greens, and aromatic herbs cultivated in the surrounding countryside.`,
-      traditionOrHistory: `Passed down across generations, this comfort dish is the centerpiece of Sunday family lunches and local municipal festivals across ${country.name}.`,
-      flavorProfile: 'Hearty, balanced, savory, seasoned with native spices and cold-pressed local oil.',
-      vegetarianFriendly: false,
-      vegetarianAlternative: 'Vegetarian version substituting braised beans, lentils, or local cheeses for meat.',
-      typicalCostUSD: casualMeal,
-      typicalCostLocalCurrency: `$${Math.round(casualMeal * 1.1)}`,
-      bestAuthenticPlaces: [
-        `Historic district family-run bistros in ${country.capital}`,
-        `Municipal food markets across ${country.topCities[0]?.name || country.capital}`,
-        `Countryside traditional tavernas and coastal eateries`,
-      ],
-    },
-    {
-      name: `${country.name} Artisan Savory Pastry / Street Bite`,
-      localName: 'Bocadillo / Street Snack',
-      category: 'Street Food / Snack',
-      description: `Beloved everyday on-the-go snack freshly baked in neighborhood bakeries every morning, wrapped in warm paper and enjoyed alongside coffee or tea.`,
-      traditionOrHistory: `An indispensable part of the workday routine, picked up on the morning commute or during mid-afternoon breaks.`,
-      flavorProfile: 'Crisp flaky pastry, savory filling, warm comforting texture.',
-      vegetarianFriendly: true,
-      typicalCostUSD: Math.round(streetMeal * 0.7),
-      typicalCostLocalCurrency: `$${Math.round(streetMeal * 0.8)}`,
-      bestAuthenticPlaces: [
-        `Central bakeries in ${country.capital}`,
-        `Railway and metro station bakeries`,
-        `Local street food plazas`,
-      ],
-    },
-    {
-      name: `${country.name} Slow-Simmered Comfort Stew`,
-      localName: 'Sopa / Guiso Tradicional',
-      category: 'Soup / Stew',
-      description: `A velvety, slow-cooked soup or stew simmered for hours with root vegetables, indigenous legumes, and fragrant herbs in a rich golden broth.`,
-      traditionOrHistory: `The ultimate remedy for chilly evenings and family reunions, celebrating local agricultural produce.`,
-      flavorProfile: 'Warm, earthy, deeply savory and revitalizing.',
-      vegetarianFriendly: true,
-      typicalCostUSD: Math.round(casualMeal * 0.65),
-      typicalCostLocalCurrency: `$${Math.round(casualMeal * 0.7)}`,
-      bestAuthenticPlaces: [
-        `Traditional family diners in ${country.capital}`,
-        `Neighborhood markets in ${country.topCities[0]?.name || 'coastal hubs'}`,
-      ],
-    },
-  ];
+  // Empty array signals UI & SSR to hide the uncurated local dishes section rather than displaying placeholders
+  const fallbackDishes: NationalDish[] = [];
 
   return {
     countryId: country.id,
@@ -1505,36 +1898,20 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
       {
         mealName: 'Breakfast',
         timing: '7:30 AM – 9:30 AM',
-        typicalFoods: [
-          'Locally roasted coffee or herbal tea',
-          'Freshly baked bread with butter, jam, or savory spreads',
-          'Fresh seasonal fruit or eggs',
-        ],
-        culturalImportance: 'Quick morning recharge, often enjoyed at local bakeries or cafes.',
+        typicalFoods: ['Coffee or tea with local bakery items or seasonal fruit'],
+        culturalImportance: 'Varies by region and local customs.',
       },
       {
         mealName: 'Lunch',
         timing: '12:30 PM – 2:30 PM',
-        typicalFoods: [
-          'Daily lunch menu special with soup, main dish, and beverage',
-          'Seasonal grilled proteins, grains, and fresh side salad',
-        ],
-        culturalImportance: 'The main meal of the day where colleagues and friends sit down together.',
-      },
-      {
-        mealName: 'Afternoon Snack / Merienda',
-        timing: '4:30 PM – 6:00 PM',
-        typicalFoods: ['Espresso or tea with artisanal pastry or local fruit'],
-        culturalImportance: 'A gentle social break bridging the gap to late evening dining.',
+        typicalFoods: ['Midday set menu or neighborhood cafe meal'],
+        culturalImportance: 'Common midday break.',
       },
       {
         mealName: 'Dinner',
-        timing: '7:30 PM – 10:00 PM',
-        typicalFoods: [
-          'Shared plates, grilled fish or meats, and regional wine or craft beer',
-          'Light vegetable soups or salads',
-        ],
-        culturalImportance: 'Unrushed evening social gatherings lasting 1.5 to 2 hours.',
+        timing: '7:00 PM – 9:30 PM',
+        typicalFoods: ['Local restaurant or home-cooked seasonal meal'],
+        culturalImportance: 'Varies widely by household and region.',
       },
     ],
     nationalDishes: fallbackDishes,
@@ -1542,49 +1919,37 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
       vegetarianRating: region === 'Europe' ? 'Very Easy' : 'Moderate / Some Planning',
       veganRating: region === 'Europe' ? 'Very Easy' : 'Moderate / Focus on Specialty Spots',
       glutenFreeRating: region === 'Europe' ? 'Very High Awareness' : 'Moderate / Common Substitutes',
-      summary: `Vegetarian and vegan dining is expanding rapidly across ${country.name}, especially in ${country.capital} and major expat centers. Traditional cuisine offers rich vegetable and legume foundations, and servers are accustomed to tailoring orders.`,
+      summary: `Vegetarian and dietary options vary by city in ${country.name}. Confirm ingredients directly with restaurant staff, especially regarding broths, sauces, and cooking oils.`,
       hiddenNonVegIngredients: [
-        'Animal fat or lard used in select traditional pastry preparations',
-        'Meat broth used as the base for some vegetable soups',
+        'Meat or seafood broths in soups and sauces',
+        'Animal fats used in select pastries or frying',
       ],
       helpfulLocalPhrases: [
         {
-          phrase: `Soy vegetariano / I am vegetarian.`,
-          english: 'I am vegetarian (please no meat or fish).',
-        },
-        {
-          phrase: `Sin carne, por favor.`,
-          english: 'Without meat, please.',
-        },
-        {
-          phrase: `¿Tiene opciones vegetarianas?`,
-          english: 'Do you have vegetarian options?',
+          phrase: `Check local phrasebook in ${country.language} for "I am vegetarian / no meat or fish."`,
+          english: 'Ask locally for the exact phrasing before dining.',
         },
       ],
-      stapleVegDishes: [
-        'Seasonal roasted vegetable platters with local herbs and olive oil',
-        'Hearty legume and grain soups',
-        'Fresh artisanal cheeses with country bread',
-      ],
+      stapleVegDishes: [],
     },
     expatHurdles: [
       {
         title: 'Local Kitchen & Dining Schedules',
         category: 'Meal Timings & Schedules',
-        description: `Traditional restaurants in ${country.name} strictly adhere to local meal hours, with kitchens closing between mid-afternoon and evening.`,
-        workaroundTip: 'Plan main meals between 1:00 PM – 2:30 PM and dinner after 8:00 PM, or visit cafes for snacks between hours.',
+        description: `Opening hours vary widely between ${country.capital} and smaller towns in ${country.name}.`,
+        workaroundTip: 'Check restaurant hours in advance, especially outside major city centers.',
       },
       {
-        title: 'Language Barriers at Traditional Eateries',
+        title: 'Menu Translation',
         category: 'Ordering & Etiquette',
-        description: `Authentic neighborhood bistros outside tourist quarters often have handwritten daily menus in the local language without English translations.`,
-        workaroundTip: 'Use smartphone camera live translation, or ask the server for the daily special ("Plato del Día / Specialty").',
+        description: `Local eateries outside tourist districts may print menus exclusively in ${country.language}.`,
+        workaroundTip: 'Use a camera translation app or ask staff for daily options.',
       },
       {
-        title: 'Tipping Norms & Service Charges',
+        title: 'Tipping & Service Charges',
         category: 'Payment & Tipping',
-        description: `Tipping customs in ${country.name} differ from North America; aggressive tipping is neither expected nor customary.`,
-        workaroundTip: 'A modest 5% to 10% round-up in cash for attentive service is welcomed and appreciated.',
+        description: `Confirm whether a service charge is already included on bills in ${country.name}.`,
+        workaroundTip: 'Follow local customs rather than assuming North American tipping percentages.',
       },
     ],
     costsAndHygiene: {

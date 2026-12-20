@@ -7,7 +7,7 @@ export type EnglishOperatorStatus =
   | 'Local Language Primary — Use Tourist Line / Hotel';
 
 export interface EmergencyHelplineItem {
-  service: 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Women & Crisis Helpline';
+  service: 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Tourist Assistance' | 'Women & Crisis Helpline';
   number: string;
   englishSupport: string;
   notes: string;
@@ -62,16 +62,16 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
   thailand: {
     code: '+66',
     police: '191',
-    ambulance: '1669 / 1719',
+    ambulance: '1669 (National EMS; 1719/1724 = private Bangkok Hospital/BDMS dispatch)',
     fire: '199',
     touristLine: '1155',
-    touristNote: '24/7 Royal Thai Tourist Police with English-speaking operators and interpreter relay for lost passports & disputes.',
-    womenCrisis: '1300 (Social Help / Women & Child Center)',
+    touristNote: '24/7 Royal Thai Tourist Police with English-speaking operators for visitor assistance.',
+    womenCrisis: '1300 (Social Help / One-Stop Crisis Center, MSDHS)',
     englishStatus: 'English Transfer / Dedicated Tourist Line',
     englishOverview:
-      'Dial 1155 first for English-speaking police assistance (they coordinate directly with 191 and hospitals). For private English-speaking ambulances in Bangkok/Phuket/Chiang Mai, dial 1719 (Bangkok Hospital) or 1669 (National EMS).',
+      'Dial 1669 for National EMS public ambulance, 191 for Police, 199 for Fire, and 1155 for 24/7 English-speaking Tourist Police. 1719 and 1724 are private hospital (Bangkok Hospital / BDMS) dispatch lines, not national emergency numbers.',
     roamingNote:
-      '3- and 4-digit Thai short codes (191, 1155, 1669) may fail on international roaming SIMs or Wi-Fi calling. From roaming phones, dial +66 2 356 0650 (Tourist Police) or use a Thai eSIM/hotel landline.',
+      'Short codes (191, 1155, 1669) may fail on international roaming SIMs or Wi-Fi calling. Use a local Thai voice SIM/eSIM or a landline.',
   },
   portugal: {
     code: '+351',
@@ -160,50 +160,110 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
   vietnam: {
     code: '+84',
     police: '113',
-    ambulance: '115 / *9999 (Family Medical Practice Private ER)',
+    ambulance: '115 (Public Ambulance; private FMP HCMC = *9999, Hanoi = *1212)',
     fire: '114',
-    touristLine: '1800-599-920 (Traveler Support) / City Tourist Police Ho Chi Minh & Hanoi',
-    touristNote: '113/115 operators primarily speak Vietnamese; keep hotel/host contact handy or use *9999 (HCMC/Hanoi/Da Nang) for instant English medical ER dispatch.',
-    womenCrisis: '1900 969 680 / 111 (National Child & Abuse Helpline)',
+    touristLine: 'No dedicated nationwide Tourist Police — use 113 (Police) or 112 (Search & Rescue)',
+    touristNote: 'Vietnam does not operate a separate nationwide Tourist Police hotline. 113, 114, and 115 operators primarily speak Vietnamese.',
+    womenCrisis: '111 (National Child Protection Hotline — not a women’s helpline)',
     englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
     englishOverview:
-      'Public lines (113 Police, 115 Ambulance) mostly operate in Vietnamese—ask your hotel/Grab host to state your address, or dial *9999 for English-speaking private emergency medical response.',
+      'Official public emergency numbers: 113 (Police), 114 (Fire & Rescue), 115 (Public Ambulance), 112 (Search & Rescue / Natural Disasters). *9999 (HCMC) and *1212 (Hanoi) are private Family Medical Practice ambulance lines, not public emergency numbers.',
   },
   malaysia: {
     code: '+60',
     police: '999',
     ambulance: '999',
-    fire: '999 / 994',
-    touristLine: '+60 3-2149 6590 (KL Tourist Police 24/7 English)',
-    touristNote: '999 MERS national dispatch supports English and Bahasa Melayu nationwide.',
-    womenCrisis: '15999 (Talian Kasih 24/7 Women & Family Helpline — English/Malay)',
+    fire: '999 (MERS 999; legacy direct fire line 994)',
+    touristLine: '999 (No separate nationwide tourist police short code)',
+    touristNote: 'MERS 999 integrates Police, Ambulance, and Fire & Rescue nationwide in English and Malay.',
+    womenCrisis: '15999 (Talian Kasih — check current availability)',
     englishStatus: '24/7 Direct English Operators',
     englishOverview:
-      '999 connects to English-proficient dispatchers for Police, Ambulance, and Fire across Kuala Lumpur, Penang, Johor, and Sabah/Sarawak (112 works on mobile without SIM PIN).',
+      'Dial 999 (MERS 999) for integrated Police, Ambulance, and Fire/Rescue dispatch nationwide. Legacy direct Fire line is 994.',
   },
   indonesia: {
     code: '+62',
     police: '110',
     ambulance: '118 / 119',
     fire: '113',
-    touristLine: '112 (Jakarta/Bali Unified Emergency) / +62 361 224111 (Bali Police)',
-    touristNote: 'In Bali, call BIMC (+62 361 761263) or Siloam Hospitals directly for fluent English ambulance dispatch.',
-    womenCrisis: '129 (SAPA Women & Child Protection Hotline)',
+    touristLine: '112 (General emergency line — not a dedicated Tourist Police number)',
+    touristNote: 'Official national numbers: 112 (General emergency), 110 (Police), 118/119 (Ambulance), 113 (Fire), 115 (BASARNAS Search & Rescue).',
+    womenCrisis: 'Check official local portal',
     englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
     englishOverview:
-      '112 operates as an integrated emergency line in Bali and Jakarta with basic English; for faster English medical help in Bali, keep BIMC or Siloam ER saved directly.',
+      'Use 112 (general emergency), 110 (Police), 118 or 119 (Ambulance), 113 (Fire), or 115 (BASARNAS Search & Rescue). Operators primarily speak Indonesian.',
   },
   philippines: {
     code: '+63',
     police: '911',
     ambulance: '911',
     fire: '911',
-    touristLine: '+63 2 8524 1660 (DOT Tourist Assistance) / 911 English Dispatch',
-    touristNote: 'English is an official national language—911 operators nationwide communicate fluently in English.',
-    womenCrisis: '911 / PNP Women & Children Desk (+63 2 8410 3213)',
+    touristLine: '911 (Unified national emergency dispatch)',
+    touristNote: 'English is widely spoken by 911 dispatch operators nationwide.',
+    womenCrisis: '911',
     englishStatus: '24/7 Direct English Operators',
     englishOverview:
-      '911 unifies Police, Ambulance, and Fire across the Philippines in fluent English; in Metro Manila/Cebu also save private ER hospital numbers (St. Luke’s / Makati Med).',
+      'Dial 911 for Police, Ambulance, and Fire across the Philippines. English is an official language and widely spoken.',
+  },
+  cambodia: {
+    code: '+855',
+    police: '117',
+    ambulance: '119',
+    fire: '118',
+    touristLine: 'No separate verified short code — use 117 (Police)',
+    touristNote: 'Official TRC Cambodia emergency numbers: 117 (Police), 118 (Fire & Rescue), 119 (Ambulance / Medical).',
+    womenCrisis: 'Check official local portal',
+    englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
+    englishOverview:
+      'Official numbers (trc.gov.kh): 117 (Police), 118 (Fire & Rescue), 119 (Ambulance). Dispatch is primarily in Khmer.',
+  },
+  laos: {
+    code: '+856',
+    police: '191',
+    ambulance: '195',
+    fire: '190',
+    touristLine: 'Check local official source',
+    touristNote: 'Official national short codes: 191 (Police), 190 (Fire), 195 (Ambulance).',
+    womenCrisis: 'Check official local portal',
+    englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
+    englishOverview:
+      'Official numbers: 191 (Police), 190 (Fire), 195 (Ambulance). Operators primarily speak Lao.',
+  },
+  brunei: {
+    code: '+673',
+    police: '993',
+    ambulance: '991',
+    fire: '995',
+    touristLine: '123 (National Non-Emergency Hotline)',
+    touristNote: 'Official Brunei emergency numbers: 991 (Ambulance), 993 (Police), 995 (Fire & Rescue), 998 (Search & Rescue), 123 (Non-Emergency).',
+    womenCrisis: '123 (National Non-Emergency Hotline)',
+    englishStatus: '24/7 Direct English Operators',
+    englishOverview:
+      'Dial 991 (Ambulance), 993 (Police), 995 (Fire & Rescue), 998 (Search & Rescue), or 123 (Non-Emergency Hotline). English is widely spoken.',
+  },
+  'timor-leste': {
+    code: '+670',
+    police: '112',
+    ambulance: '110 (Verify locally)',
+    fire: '115',
+    touristLine: 'Check official local portal',
+    touristNote: '112 (Police), 115 (Fire), 110 (Ambulance/Medical — verify current routing with local authorities).',
+    womenCrisis: 'Check official local portal',
+    englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
+    englishOverview:
+      '112 (Police), 115 (Fire), and 110 (Ambulance — check with official local portal). Primary languages are Tetum and Portuguese.',
+  },
+  myanmar: {
+    code: '+95',
+    police: '199',
+    ambulance: '192',
+    fire: '191',
+    touristLine: 'No separate verified short code — check embassy advisories',
+    touristNote: '199 (Police), 191 (Fire/Natural Disasters), 192 (Ambulance). Multiple governments advise against travel due to armed conflict.',
+    womenCrisis: 'Check embassy consular guidance',
+    englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
+    englishOverview:
+      '199 (Police), 191 (Fire/Natural Disasters), 192 (Ambulance). Service reliability may be affected by conflict and infrastructure disruptions.',
   },
   mexico: {
     code: '+52',
@@ -255,15 +315,15 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
   },
   singapore: {
     code: '+65',
-    police: '999',
-    ambulance: '995',
-    fire: '995',
-    touristLine: '1800-255-0000 (Police Hotline — Fluent English)',
-    touristNote: 'Every emergency line (999 Police, 995 SCDF Ambulance/Fire) operates natively in fluent English 24/7.',
-    womenCrisis: '1800-777-5555 (AWARE Women’s Helpline) / 1800-777-0000 (National Anti-Violence)',
+    police: '999 (SMS: 70999)',
+    ambulance: '995 (SCDF)',
+    fire: '995 (SCDF)',
+    touristLine: '1800-255-0000 (Police Hotline — not a separate Tourist Police force)',
+    touristNote: '999 (Police), 70999 (Police SMS), and 995 (SCDF Ambulance & Fire) operate in English 24/7.',
+    womenCrisis: 'Check official gov.sg directory',
     englishStatus: '24/7 Direct English Operators',
     englishOverview:
-      'Dial 999 for Police and 995 for Ambulance/Fire in fluent English; 1777 provides non-emergency ambulance transport.',
+      'Dial 999 for Police (SMS 70999) and 995 for SCDF Ambulance and Fire. For non-emergency medical advice, call NurseFirst at 6262 6262 (legacy 1777 transitioned).',
   },
   india: {
     code: '+91',
@@ -866,10 +926,10 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
     };
   }
 
-  // Fallback for remaining countries using verified healthcare/regional data
-  const fallbackPolice = isEurope ? '112' : isAmericas ? '911' : '112 / 999';
+  // Fallback for countries without curated verified emergency numbers
+  const fallbackPolice = isEurope ? '112' : isAmericas ? '911' : 'Check official local source';
   const fallbackAmbulance = hc.emergencyServices.emergencyNumberPrimary || fallbackPolice;
-  const fallbackFire = isEurope ? '112' : isAmericas ? '911' : '112 / 998';
+  const fallbackFire = isEurope ? '112' : isAmericas ? '911' : 'Check official local source';
   const highEnglish = country.lifestyle.englishProficiency === 'High';
 
   return {
@@ -903,10 +963,10 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
         notes: 'Fire rescue and hazardous incident emergency dispatch.',
       },
       {
-        service: 'Tourist Police (English)',
-        number: isEurope ? '112 (Multilingual EU Desk)' : `${fallbackPolice} / Hotel Security`,
-        englishSupport: isEurope ? 'EU English Relay' : 'Request Interpreter / Hotel Front Desk',
-        notes: `If dialing from outside ${country.capital} or struggling with ${country.language}, ask your hotel concierge or private hospital ER desk to relay dispatch.`,
+        service: 'Tourist Assistance',
+        number: isEurope ? '112 (EU Emergency Line)' : 'Check official local source',
+        englishSupport: isEurope ? 'Multilingual EU Relay' : 'Check with local embassy or tourism board',
+        notes: `Verify whether ${country.name} operates a dedicated tourist police hotline before traveling.`,
       },
     ],
     dialing: {

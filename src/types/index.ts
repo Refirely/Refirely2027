@@ -179,6 +179,20 @@ export interface Country {
   topCities: TopCity[];
   pros: string[];
   cons: string[];
+
+  // Verification, Official Sources & Compliance Notices
+  lastVerified?: string;
+  sources?: Array<{ label: string; url: string }>;
+  safetyAdvisory?: {
+    level: string;
+    summary: string;
+    links: Array<{ label: string; url: string }>;
+  };
+  visaSectionTitle?: string;
+  localLaws?: Array<{ title: string; summary: string; sourceUrl?: string }>;
+  plugTypes?: string;
+  transportApps?: string[];
+  exchangeRateNote?: string;
 }
 
 export interface VisitedCountry {

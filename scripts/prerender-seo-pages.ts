@@ -678,7 +678,7 @@ function main() {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'ReFirely Home', item: `${PUBLIC_SITE_ORIGIN}/` },
-          { '@type': 'ListItem', position: 2, name: 'Explore 209 Havens', item: `${PUBLIC_SITE_ORIGIN}/explore` },
+          { '@type': 'ListItem', position: 2, name: 'Explore 209 Countries', item: `${PUBLIC_SITE_ORIGIN}/explore` },
           { '@type': 'ListItem', position: 3, name: `${country.name} Retirement & Nomad Guide`, item: canonicalUrl },
         ],
       },

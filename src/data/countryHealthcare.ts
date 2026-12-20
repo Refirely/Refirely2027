@@ -94,13 +94,17 @@ const COUNTRY_EMERGENCY_NUMBERS: Record<string, { number: string; note: string }
   'united-kingdom': { number: '999 / 111', note: '999 for life-threatening emergencies; 111 for 24/7 NHS non-emergency medical triage' },
   ireland: { number: '999 / 112', note: '999 or 112 for HSE National Ambulance Service dispatch' },
   switzerland: { number: '144 / 112', note: '144 for dedicated Swiss medical ambulance & Rega air rescue coordination; 112 general' },
-  thailand: { number: '1669 / 1719', note: '1669 for National EMS; 1719 for Bangkok Hospital Private Ambulance Network' },
-  malaysia: { number: '999', note: '999 for MERS national emergency; private hospitals also run direct 24/7 ER ambulances' },
-  philippines: { number: '911', note: '911 national emergency; in Metro Manila/Cebu call St. Luke’s or Makati Med ER directly' },
-  vietnam: { number: '115 / *9999', note: '115 for public ambulance; *9999 for Family Medical Practice private English ambulance' },
-  singapore: { number: '995', note: '995 for Singapore Civil Defence Force (SCDF) rapid paramedic ambulance' },
-  indonesia: { number: '119 / 112', note: '119 for medical ambulance; in Bali call BIMC or Siloam Hospitals 24/7 ER directly' },
-  cambodia: { number: '119', note: '119 public ambulance; Royal Phnom Penh Hospital direct ambulance strongly preferred' },
+  thailand: { number: '1669', note: '1669 National EMS public ambulance (1719 / 1724 are private Bangkok Hospital / BDMS dispatch lines)' },
+  malaysia: { number: '999', note: '999 MERS national emergency (Police, Ambulance, Fire; legacy direct fire line 994)' },
+  philippines: { number: '911', note: '911 unified national emergency (Police, Ambulance, Fire)' },
+  vietnam: { number: '115', note: '115 public ambulance (113 Police, 114 Fire, 112 Search & Rescue; *9999 HCMC / *1212 Hanoi = private FMP ambulance)' },
+  singapore: { number: '995', note: '995 SCDF Ambulance & Fire (999 Police, SMS 70999; non-emergency NurseFirst: 6262 6262)' },
+  indonesia: { number: '118 / 119', note: '118 / 119 ambulance (112 general emergency, 110 Police, 113 Fire, 115 BASARNAS)' },
+  cambodia: { number: '119', note: '119 ambulance (117 Police, 118 Fire & Rescue — trc.gov.kh)' },
+  laos: { number: '195', note: '195 ambulance (191 Police, 190 Fire)' },
+  brunei: { number: '991', note: '991 ambulance (993 Police, 995 Fire & Rescue, 998 Search & Rescue, 123 non-emergency)' },
+  'timor-leste': { number: '110', note: '110 ambulance (verify locally; 112 Police, 115 Fire)' },
+  myanmar: { number: '192', note: '192 ambulance (199 Police, 191 Fire/Natural Disasters)' },
   japan: { number: '119', note: '119 for Fire & Ambulance medical dispatch (interpretation relay available in major cities)' },
   'south-korea': { number: '119', note: '119 for emergency ambulance with 24/7 foreign language translation support' },
   taiwan: { number: '119', note: '119 for rapid municipal ambulance dispatch' },
@@ -224,6 +228,15 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   else if (country.id === 'ecuador') publicSystemName = 'Instituto Ecuatoriano de Seguridad Social (IESS)';
   else if (country.id === 'thailand') publicSystemName = 'Ministry of Public Health Regional & University Hospitals';
   else if (country.id === 'malaysia') publicSystemName = 'Ministry of Health (MOH) Government Hospitals';
+  else if (country.id === 'philippines') publicSystemName = 'PhilHealth (Philippine Health Insurance Corporation)';
+  else if (country.id === 'singapore') publicSystemName = 'Ministry of Health / MediShield Life';
+  else if (country.id === 'indonesia') publicSystemName = 'BPJS Kesehatan (National Health Insurance)';
+  else if (country.id === 'vietnam') publicSystemName = 'Vietnam Social Security (VSS) / Public Hospitals';
+  else if (country.id === 'cambodia') publicSystemName = 'Ministry of Health Public Hospitals';
+  else if (country.id === 'laos') publicSystemName = 'Ministry of Health Public Hospitals';
+  else if (country.id === 'brunei') publicSystemName = 'Ministry of Health (RIPAS & Public Hospitals)';
+  else if (country.id === 'timor-leste') publicSystemName = 'Ministry of Health / Hospital Nacional Guido Valadares (HNGV)';
+  else if (country.id === 'myanmar') publicSystemName = 'Ministry of Health Public Hospitals';
   else if (country.id === 'japan') publicSystemName = 'National Health Insurance (Kokumin Kenko Hoken - NHI)';
 
   const publicSystemOverview = `${country.lifestyle.publicHealthcareAccess}. Public university and regional referral hospitals in ${country.capital} handle high-acuity trauma, oncology, and complex surgeries at heavily subsidized rates, though administrative intake is conducted in ${country.language}.`;
@@ -255,7 +268,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     ? { number: '112', note: `Universal European 112 emergency dispatch operating 24/7 across ${country.name} with multilingual operator support` }
     : isAmericas
     ? { number: '911', note: `National 911 emergency dispatch; in expat enclaves, keeping your nearest private hospital's direct 24/7 ER number saved is strongly recommended` }
-    : { number: '112 / 999', note: `National emergency dispatch; foreign residents in ${country.name} should also program direct private hospital ambulance hotlines into their phones` };
+    : { number: 'Check official local source', note: `Verify official emergency numbers for ${country.name} before traveling.` };
 
   const emergencyLookup = COUNTRY_EMERGENCY_NUMBERS[country.id] || defaultEmergency;
 
@@ -312,7 +325,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       ? `Consular approval for the ${country.visa.retirementVisaName} requires proof of comprehensive private health insurance valid across ${country.name} (minimum €30,000 coverage including hospitalization and repatriation) with no high deductibles.`
       : visaInsuranceMandatory
       ? `Applicants for the ${country.visa.retirementVisaName} must present proof of valid medical insurance covering inpatient hospitalization and emergency treatment in ${country.name} upon visa submission and annual renewal.`
-      : `While initial visa processing in ${country.name} may not strictly enforce a specific local policy template at the consulate, private hospitales require proof of coverage or upfront payment, making a local or international expat policy essential from day one.`;
+      : `Check official visa rules regarding mandatory health insurance for ${country.name}. Private hospitals generally require proof of coverage or upfront payment.`;
 
   // Monthly premium estimates scaled realistically from country.costOfLiving.healthcareMonthlyUSD
   const local55Single = Math.max(55, Math.round(baseMonthlyUSD * 0.95));
@@ -450,10 +463,10 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     overallScore: score,
     headlineVerdict:
       score >= 85
-        ? `World-Class Private & Public Healthcare Infrastructure (${score}/100)`
+        ? `Strong Private & Public Healthcare Options (internal index: ${score}/100)`
         : score >= 75
-        ? `High-Standard Private Medical Care & Affordable Coverage (${score}/100)`
-        : `Accessible Urban Private Clinics with Strategic Medevac Planning (${score}/100)`,
+        ? `Established Private Medical Care in Major Cities (internal index: ${score}/100)`
+        : `Urban Private Clinics; Evacuation Planning Advised (internal index: ${score}/100)`,
     routineCare: {
       easeScore: routineEaseScore,
       easeVerdict,

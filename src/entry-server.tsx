@@ -161,7 +161,7 @@ function SsrShell({ children }: { children: React.ReactNode }) {
             Re<span className="text-indigo-600">FIRE</span>ly
           </a>
           <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-700">
-            <a href="/explore" className="hover:text-indigo-600">Explore 209 Havens</a>
+            <a href="/explore" className="hover:text-indigo-600">Explore 209 Countries</a>
             <a href="/fire-calculator" className="hover:text-indigo-600">FIRE Calculator</a>
             <a href="/visa-check" className="hover:text-indigo-600">Visa Check</a>
             <a href="/compare" className="hover:text-indigo-600">Compare</a>
@@ -501,39 +501,23 @@ function renderCountryPage(country: Country): RenderResult {
         ? country.imageUrl
         : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
 
-  const faqEntities: Record<string, unknown>[] = [
-    {
-      '@type': 'Question',
-      name: `How much does it cost to retire or live as a digital nomad in ${country.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `A single retiree in ${country.name} spends roughly ${fmtUsd(singleBudget)}/month (requiring a ${singleFire} FIRE nest egg at a 4% Safe Withdrawal Rate), while a retired couple spends about ${fmtUsd(coupleBudget)}/month (${coupleFire} FIRE nest egg). Digital nomads living in turnkey furnished accommodations with coworking spend approximately ${fmtUsd(nomad.monthlyNomadBurnUSD)}/month with ${nomad.verifiedInternetMbps} Mbps average fiber internet.`,
-      },
+  const lastVerifiedDate = country.lastVerified || '2026-12-20';
+  const visibleFaqs = faqs.slice(0, 8);
+  const faqEntities: Record<string, unknown>[] = visibleFaqs.map(f => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.detailedAnswer || f.shortSummary,
     },
-    {
-      '@type': 'Question',
-      name: `What retirement and digital nomad visas are available for ${country.name}?`,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `Retirees relocating to ${country.name} typically use the ${visaName}${country.visa.minimumIncomeUSD > 0 ? ` (minimum passive income ~${fmtUsd(country.visa.minimumIncomeUSD)}/month)` : ''}, while remote workers and creators use the ${nomad.remoteWorkVisaName} (${nomad.remoteWorkVisaStay}).`,
-      },
-    },
-    ...faqs.slice(0, 6).map(f => ({
-      '@type': 'Question',
-      name: f.question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: f.detailedAnswer || f.shortSummary,
-      },
-    })),
-  ];
+  }));
 
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'ReFirely Home', item: `${PUBLIC_SITE_ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Explore 209 Havens', item: `${PUBLIC_SITE_ORIGIN}/explore` },
+        { '@type': 'ListItem', position: 2, name: 'Explore 209 Countries', item: `${PUBLIC_SITE_ORIGIN}/explore` },
         { '@type': 'ListItem', position: 3, name: `${country.name} Retirement & Nomad Guide`, item: canonicalUrl },
       ],
     },
@@ -543,6 +527,7 @@ function renderCountryPage(country: Country): RenderResult {
       description,
       url: canonicalUrl,
       image: ogImage,
+      dateModified: lastVerifiedDate,
       publisher: {
         '@type': 'Organization',
         name: 'ReFirely',
@@ -555,8 +540,15 @@ function renderCountryPage(country: Country): RenderResult {
       },
     },
     {
+      '@type': 'WebPage',
+      name: `${country.name} Relocation & Cost of Living Guide`,
+      url: canonicalUrl,
+      dateModified: lastVerifiedDate,
+      description,
+    },
+    {
       '@type': 'Place',
-      name: `${country.name} Retirement (FIRE) & Digital Nomad Haven`,
+      name: `${country.name} Retirement (FIRE) & Digital Nomad Guide`,
       description: country.overview || country.tagline,
       url: canonicalUrl,
       image: ogImage,
@@ -567,18 +559,22 @@ function renderCountryPage(country: Country): RenderResult {
         { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Single USD)', value: Math.round((singleBudget * 12) / 0.04), unitText: 'USD' },
         { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Couple USD)', value: Math.round((coupleBudget * 12) / 0.04), unitText: 'USD' },
         { '@type': 'PropertyValue', name: 'Monthly Digital Nomad Cash Burn (USD)', value: nomad.monthlyNomadBurnUSD, unitText: 'USD/month' },
-        { '@type': 'PropertyValue', name: 'Verified Fiber Internet Speed (Mbps)', value: nomad.verifiedInternetMbps, unitText: 'Mbps' },
-        { '@type': 'PropertyValue', name: 'Primary Passive Retirement Visa Pathway', value: visaName },
+        { '@type': 'PropertyValue', name: 'Estimated Broadband Speed (Mbps)', value: nomad.verifiedInternetMbps, unitText: 'Mbps' },
+        { '@type': 'PropertyValue', name: 'Primary Long-Stay / Retirement Visa Pathway', value: visaName },
         { '@type': 'PropertyValue', name: 'Digital Nomad / Remote Work Visa Pathway', value: nomad.remoteWorkVisaName },
-        { '@type': 'PropertyValue', name: 'Healthcare Quality Score', value: `${country.lifestyle.healthcareScore}/100` },
-        { '@type': 'PropertyValue', name: 'Safety Index Score', value: `${country.lifestyle.safetyScore}/100` },
+        { '@type': 'PropertyValue', name: 'Healthcare Estimate Index (internal methodology)', value: `${country.lifestyle.healthcareScore}/100` },
+        { '@type': 'PropertyValue', name: 'Safety Estimate Index (internal methodology)', value: `${country.lifestyle.safetyScore}/100` },
         { '@type': 'PropertyValue', name: 'Drinking Tap Water Safety', value: food.costsAndHygiene.waterSafety },
       ],
     },
-    {
-      '@type': 'FAQPage',
-      mainEntity: faqEntities,
-    },
+    ...(faqEntities.length > 0
+      ? [
+          {
+            '@type': 'FAQPage',
+            mainEntity: faqEntities,
+          },
+        ]
+      : []),
   ];
 
   if (isThailand) {
@@ -614,9 +610,29 @@ function renderCountryPage(country: Country): RenderResult {
       </nav>
 
       <article className="mt-4 space-y-8">
+        {country.safetyAdvisory && (
+          <div role="alert" className="rounded-2xl border-2 border-amber-500 bg-amber-50 p-5 text-amber-950">
+            <p className="text-sm font-extrabold uppercase tracking-wide text-amber-900">
+              Official Travel Advisory: {country.safetyAdvisory.level}
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed">{country.safetyAdvisory.summary}</p>
+            {country.safetyAdvisory.links.length > 0 && (
+              <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+                {country.safetyAdvisory.links.map(link => (
+                  <li key={link.url}>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" className="text-amber-900 underline">
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
         <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-            {country.region} · Capital: {country.capital} · {country.currency} ({country.currencySymbol})
+            {country.region} · Capital: {country.capital} · {country.currency} ({country.currencySymbol}) · Last verified: {lastVerifiedDate}
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {country.flag} Retire Early &amp; Live in {country.name}: Costs, Visas &amp; Guide
@@ -682,11 +698,11 @@ function renderCountryPage(country: Country): RenderResult {
 
         <section className="grid gap-6 md:grid-cols-2">
           <div className="rounded-2xl border border-slate-200 bg-white p-6">
-            <h2 className="text-xl font-bold text-slate-900">Retirement Visa Pathway</h2>
+            <h2 className="text-xl font-bold text-slate-900">{country.visaSectionTitle || 'Retirement Visa Pathway'}</h2>
             <p className="mt-2 text-base font-semibold text-indigo-700">{visaName}</p>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
-              <li><strong>Minimum Income:</strong> {country.visa.minimumIncomeUSD > 0 ? `${fmtUsd(country.visa.minimumIncomeUSD)}/month` : 'No fixed minimum / savings-based'}</li>
-              <li><strong>Processing Time:</strong> ~{country.visa.processingMonths} months</li>
+              <li><strong>Minimum Income:</strong> {country.visa.minimumIncomeUSD > 0 ? `${fmtUsd(country.visa.minimumIncomeUSD)}/month` : 'No fixed minimum / check official rules'}</li>
+              <li><strong>Processing Time:</strong> {country.visa.processingMonths === 1 ? 'about 1 month' : `about ${country.visa.processingMonths} months`}</li>
               <li><strong>Pathway to PR:</strong> {country.visa.pathwayToPR}</li>
               <li><strong>Tax Status:</strong> {country.visa.taxStatus}</li>
               <li><strong>Allowed to Work:</strong> {country.visa.allowedToWork ? 'Yes (subject to visa terms)' : 'No (passive/retirement only)'}</li>
@@ -739,7 +755,12 @@ function renderCountryPage(country: Country): RenderResult {
               <li><strong>Official Language:</strong> {country.language} (English: {country.lifestyle.englishProficiency})</li>
               <li><strong>Climate:</strong> {country.climate.category}, {country.climate.averageTempC}°C avg, {country.climate.annualSunnyDays} sunny days/yr</li>
               <li><strong>Best Months:</strong> {country.climate.bestMonths}</li>
-              <li><strong>Walkability / Safety:</strong> {country.lifestyle.walkabilityScore}/100 walkability · {country.lifestyle.safetyScore}/100 safety</li>
+              <li><strong>Walkability / Safety:</strong> {country.lifestyle.walkabilityScore}/100 walkability · {country.lifestyle.safetyScore}/100 safety (internal estimate)</li>
+              {country.plugTypes && <li><strong>Power Plug Types:</strong> {country.plugTypes}</li>}
+              {country.transportApps && country.transportApps.length > 0 && (
+                <li><strong>Ride-Hailing Apps:</strong> {country.transportApps.join(', ')}</li>
+              )}
+              {country.exchangeRateNote && <li><strong>Exchange Rate Note:</strong> {country.exchangeRateNote}</li>}
             </ul>
           </div>
         </section>
@@ -830,11 +851,29 @@ function renderCountryPage(country: Country): RenderResult {
           </section>
         )}
 
-        {faqs.length > 0 && (
+        {country.localLaws && country.localLaws.length > 0 && (
+          <section className="rounded-2xl border border-amber-200 bg-amber-50/40 p-6">
+            <h2 className="text-xl font-bold text-slate-900">Important Local Laws &amp; Customs Rules</h2>
+            <ul className="mt-3 space-y-3 text-sm text-slate-700">
+              {country.localLaws.map(law => (
+                <li key={law.title}>
+                  <strong className="text-slate-900">{law.title}:</strong> {law.summary}{' '}
+                  {law.sourceUrl && (
+                    <a href={law.sourceUrl} target="_blank" rel="noopener noreferrer" className="text-indigo-700 underline">
+                      Official source
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {visibleFaqs.length > 0 && (
           <section className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions About {country.name}</h2>
             <div className="mt-4 space-y-4">
-              {faqs.slice(0, 8).map(faq => (
+              {visibleFaqs.map(faq => (
                 <div key={faq.id} className="border-b border-slate-100 pb-4 last:border-b-0 last:pb-0">
                   <h3 className="text-base font-semibold text-slate-900">{faq.question}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{faq.detailedAnswer || faq.shortSummary}</p>
@@ -843,6 +882,31 @@ function renderCountryPage(country: Country): RenderResult {
             </div>
           </section>
         )}
+
+        <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-700">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-base font-bold text-slate-900">Verification, Official Sources &amp; Disclaimer</h2>
+            <span className="font-semibold text-slate-800">Last verified: {lastVerifiedDate}</span>
+          </div>
+          {country.sources && country.sources.length > 0 ? (
+            <ul className="mt-3 list-disc space-y-1 pl-5">
+              {country.sources.map(src => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noopener noreferrer" className="text-indigo-700 hover:underline">
+                    {src.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="mt-2 text-slate-600">
+              Official government source list pending individual review — verify visa, tax, and entry rules with the relevant embassy or immigration authority.
+            </p>
+          )}
+          <p className="mt-3 text-xs text-slate-600">
+            General information, not legal, tax or medical advice. Safety, healthcare, and walkability scores are internal ReFirely reference estimates and are not official government rankings.
+          </p>
+        </section>
 
         {regionalPeers.length > 0 && (
           <section className="rounded-2xl border border-slate-200 bg-white p-6">

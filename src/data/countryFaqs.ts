@@ -223,16 +223,16 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'taxes',
       categoryLabel: 'Taxes & Residency',
       hurdleSeverity: 'High',
-      shortSummary: 'Effective January 1, 2024, Thai tax residents (>180 days) remitting foreign income earned in the same year into Thailand may face local taxation, unless protected by Double Taxation Agreements (DTTs).',
-      detailedAnswer: 'Historically, Thailand only taxed foreign income remitted in the exact same calendar year it was earned, allowing retirees to bring in past-year savings tax-free. Under Departmental Instruction No. Paw 161/2566 (effective 2024), any tax resident spending 180+ days in Thailand who brings foreign income into Thailand is theoretically subject to Thai Personal Income Tax (PIT). Crucially, retirees living on Social Security, government pensions, or savings accumulated prior to moving can utilize Double Taxation Treaties (DTT). For example, under Article 20 of the US-Thailand Tax Treaty, pensions and Social Security paid by the US government are generally taxable only in the US. However, capital gains and new investment income transferred to Thailand require careful tax accounting.',
+      shortSummary: 'Under Thai Revenue Department instructions Paw 161/2566 and Paw 162/2566, tax residents (>180 days) remitting foreign income may face Thai Personal Income Tax (5%–35%), depending on source year, Double Taxation Agreements, and visa type (e.g., LTR Royal Decree No. 743).',
+      detailedAnswer: 'Under Departmental Instructions Paw 161/2566 and Paw 162/2566, individuals who reside in Thailand for 180+ days in a calendar year are Thai tax residents and are generally subject to Thai Personal Income Tax (progressive 5%–35%) on assessable foreign-sourced income earned from January 1, 2024 onward when remitted into Thailand. Income earned prior to 2024 is generally not taxable under Paw 162/2566 if documented. Certain Long-Term Resident (LTR) visa categories qualify for foreign-income tax exemption under Royal Decree No. 743 (while Highly Skilled LTR holders pay a 17% flat rate on qualifying Thai employment income). Bilateral Double Taxation Agreements (DTAs) may provide relief or credits. Verify rules with the Thai Revenue Department (rd.go.th). This is general information, not tax advice.',
       actionableChecklist: [
-        'Distinguish between prior-year capital savings and current-year income when making remittances to Thailand',
-        'Maintain detailed financial ledgers proving that remitted funds originate from pre-move accumulated capital or tax-exempt pensions under DTT',
-        'Consult an international tax specialist in Bangkok or Chiang Mai prior to executing large transfers for real estate or living expenses',
-        'US citizens still file annual Form 1040 and FinCEN 114 (FBAR) for any Thai bank balance exceeding $10,000 USD'
+        'Distinguish between pre-2024 accumulated savings and post-2024 assessable income when remitting funds to Thailand',
+        'Check whether your visa category qualifies for Royal Decree No. 743 (LTR foreign-income exemption)',
+        'Consult a licensed cross-border tax advisor regarding bilateral Double Taxation Agreements',
+        'U.S. persons only: verify annual IRS Form 1040 and FinCEN 114 (FBAR) obligations for aggregate foreign balances exceeding US$10,000'
       ],
-      keyAgenciesOrForms: ['Thai Revenue Department (Paw 161/2566 & Paw 162/2566)', 'US-Thailand Double Tax Agreement', 'Thai Tax ID Number (TIN)'],
-      estimatedResolutionTime: '1 to 2 months for tax profile structuring'
+      keyAgenciesOrForms: ['Thai Revenue Department (rd.go.th — Paw 161/2566 & Paw 162/2566)', 'Royal Decree No. 743 (LTR)', 'Thai Tax ID Number (TIN)'],
+      estimatedResolutionTime: '1 to 2 months for tax profile review'
     },
     {
       id: 'th-language-bureaucracy',
@@ -257,8 +257,8 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'healthcare',
       categoryLabel: 'Healthcare & Prescriptions',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'The Non-OA visa mandates approved health insurance covering 3,000,000 THB (~$85,000 USD) inpatient care. The Non-O visa does not currently require mandatory insurance, though comprehensive private coverage is strongly advised.',
-      detailedAnswer: 'Thailand is the medical tourism hub of Asia, home to JCI-accredited hospitals like Bumrungrad International and Bangkok Hospital where consultations cost $30–$60 and diagnostic scans are 80% cheaper than in the US. However, visa rules differ: the Non-OA visa (applied for in your home country) legally requires certified insurance from the Thai General Insurance Association (TGIA) portal with minimum 3M THB coverage. In contrast, the Non-O visa (applied for domestically inside Thailand) currently does not impose this statutory insurance mandate. Prescription medications are widely accessible over-the-counter at reputable pharmacies (e.g., Fascino) without doctor appointments, except for controlled narcotics.',
+      shortSummary: 'The Non-Immigrant O-A visa (applied for abroad, age 50+) requires health insurance of at least 3,000,000 THB (~US$85,000). The Non-O visa extended in-country has no mandatory federal health insurance rule. LTR requires US$50,000+ insurance, Thai Social Security, or US$100,000 deposit.',
+      detailedAnswer: 'Insurance mandates depend strictly on your Thai visa category. The Non-Immigrant O-A visa (applied for at a Thai embassy/consulate abroad) requires approved health insurance covering at least 3,000,000 THB (thaiembassy.org). The Non-Immigrant O retirement visa (extended inside Thailand) has no mandatory federal health insurance requirement, though private coverage is advisable for hospital costs. The Long-Term Resident (LTR) visa (boi.go.th, mfa.go.th) requires health insurance of at least US$50,000, Thai Social Security benefits, or a US$100,000 deposit maintained for at least 12 months. Verify current policy approval lists with the Thai embassy or Thai General Insurance Association. This is general information, not legal or medical advice.',
       actionableChecklist: [
         'If over age 70, consider applying for the Non-O visa inside Thailand to avoid age-based insurance premium spikes or exclusions required by the Non-OA visa',
         'Keep a local emergency card in Thai listing your blood type, chronic allergies, and private hospital choice',
@@ -497,7 +497,7 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
       categoryLabel: 'Banking & Money',
       hurdleSeverity: 'Moderate',
       shortSummary: `You will need your local tax ID/foreigner registration number, passport, proof of retirement income, and FATCA compliance documentation.`,
-      detailedAnswer: `To open a retail bank account in ${country.name}, financial institutions require proof of legal presence (such as your ${country.visa.retirementVisaName}), a local tax identification number, and official proof of overseas pension or passive income exceeding ${country.currencySymbol}${country.visa.minimumIncomeUSD} USD equivalent. Due to international anti-money laundering (AML) and US FATCA regulations, expect to complete IRS Form W-9 if you are a US citizen. We recommend utilizing multi-currency accounts like Wise or Revolut for international wire transfers to minimize foreign exchange markups against the local currency (${country.currency}).`,
+      detailedAnswer: `To open a retail bank account in ${country.name}, financial institutions typically require proof of legal stay (such as ${country.visa.retirementVisaName}), a local tax identification number, and proof of overseas pension or passive income${country.visa.minimumIncomeUSD > 0 ? ` meeting the stated threshold (about US$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/month; FX reference Dec 2026)` : ''}. Due to international anti-money laundering (AML) rules, U.S. persons only should expect to complete IRS Form W-9 (FATCA). Multi-currency transfer services can reduce foreign exchange spreads when converting into ${country.currency}.`,
       actionableChecklist: [
         `Obtain your local taxpayer identification number and visa residency certificate in ${country.name}`,
         `Prepare 3 to 6 months of certified bank statements from your home country proving regular retirement income`,
@@ -514,9 +514,9 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
       categoryLabel: 'Taxes & Residency',
       hurdleSeverity: 'High',
       shortSummary: isTerritorial
-        ? `${country.name} utilizes a territorial or preferential tax framework: foreign-source retirement pensions and overseas investment income generally enjoy full or partial exemption.`
-        : `Spending 183+ days in ${country.name} generally triggers tax residency, subjecting worldwide income to local tax laws unless protected by Double Taxation Treaties.`,
-      detailedAnswer: `${country.name}’s tax code defines tax residency primarily through the physical presence test (spending 183 days or more in a calendar or rolling 12-month period) or maintaining the center of vital economic interests in the country. ${country.visa.taxStatus} Double Taxation Treaties (DTTs) signed between ${country.name} and your home country provide tax credits and exemptions to prevent the same retirement income from being taxed twice. Remember that US citizens must still file annual IRS Form 1040 and submit FinCEN Form 114 (FBAR) if aggregate overseas bank balances exceed $10,000.`,
+        ? `${country.name} may apply territorial or conditional foreign-income rules depending on residency status, remittance timing, and visa category. Check with the official tax authority. This is general information, not tax advice.`
+        : `Tax residency in ${country.name} generally depends on day count (commonly 182–183+ days) or economic ties, potentially taxing worldwide income subject to Double Taxation Agreements. Check with the official tax authority. This is general information, not tax advice.`,
+      detailedAnswer: `${country.name}’s tax rules generally determine residency by physical presence (verify the exact statutory day-count with the official tax authority) or center of vital interests. ${country.visa.taxStatus} Bilateral Double Taxation Agreements (DTAs), where in force, may reduce double taxation. U.S. persons only remain subject to annual U.S. filing rules and FinCEN Form 114 (FBAR) if aggregate foreign accounts exceed US$10,000. This is general information, not tax advice.`,
       actionableChecklist: [
         `Consult a cross-border international tax advisor prior to completing your 183rd day in ${country.name}`,
         `Review the bilateral Double Taxation Agreement between your home country and ${country.name}`,
@@ -550,7 +550,7 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
       categoryLabel: 'Healthcare & Prescriptions',
       hurdleSeverity: 'Moderate',
       shortSummary: `US Medicare does NOT cover healthcare outside the United States. Retirees rely on private international insurance or local health coverage.`,
-      detailedAnswer: `Neither Medicare Part A nor Part B reimburses medical costs incurred outside US territory. In ${country.name}, healthcare quality is rated ${country.lifestyle.healthcareScore}/100. ${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess} Comprehensive private health insurance policies for expat retirees cost approximately $70 to $180/month depending on age and deductible choices. For prescription medications, carry a 90-day supply in original labeled pharmacy containers alongside a physician’s letter listing the international generic chemical names.`,
+      detailedAnswer: `Neither Medicare Part A nor Part B generally reimburses routine medical costs incurred outside U.S. territory. ${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess} As a rough baseline for budgeting, this guide uses US$${country.costOfLiving.healthcareMonthlyUSD.toLocaleString('en-US')}/month for ${country.name}, though actual private health insurance premiums vary widely by age, preexisting conditions, deductible, and insurer. Check official insurer quotes and local visa mandates. For prescription medications, carry an adequate labeled supply alongside a physician’s letter listing generic chemical names and verify import rules with customs. This is general information, not medical advice.`,
       actionableChecklist: [
         `Maintain Medicare Part B if you anticipate returning to the US in the future to avoid lifelong penalty surcharges`,
         `Secure a private health insurance policy with emergency evacuation and repatriation coverage`,
@@ -567,7 +567,7 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
       categoryLabel: 'Housing & Settling In',
       hurdleSeverity: 'Moderate',
       shortSummary: `Always rent for 6 to 12 months before considering a property purchase. Be prepared to provide 1 to 2 months deposit and verify utility registrations.`,
-      detailedAnswer: `In ${country.name}, monthly rent for a 1-bedroom apartment in city centers averages roughly ${country.currencySymbol}${country.costOfLiving.rent1BedCenterUSD} USD (${country.currencySymbol}${country.costOfLiving.rent1BedOutsideUSD} outside the center). Most landlords require a standard 12-month lease with a security deposit of 1 to 2 months rent. We strongly urge prospective retirees to complete a 6- to 12-month rental lease to test local seasonal weather, evaluate transit accessibility, and experience daily neighbourhood dynamics before committing capital to long-term real estate.`,
+      detailedAnswer: `In ${country.name}, monthly rent for a 1-bedroom apartment in city centers averages roughly US$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} (about US$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} outside the center; FX reference Dec 2026). Many landlords require a 12-month lease with a security deposit of 1 to 2 months of rent. Renting for 6 to 12 months before buying allows you to test seasonal weather, transit access, and daily neighborhood dynamics.`,
       actionableChecklist: [
         `Inspect the property in person before transferring any rental deposit`,
         `Ensure the rental contract is formally registered with local authorities so it can serve as official proof of address for residency`,
