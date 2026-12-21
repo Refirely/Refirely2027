@@ -98,16 +98,16 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'taxes',
       categoryLabel: 'Residency & Citizenship Law (2026)',
       hurdleSeverity: 'High',
-      shortSummary: 'Yes. Under Organic Law No. 1/2026 (effective May 19, 2026), citizenship by naturalization increased from 5 years to a minimum of 7 years (EU/EEA & CPLP) or 10 years (non-EU nationals). Confirm exact clock calculation for your case with a Portuguese immigration lawyer. Permanent Residency remains at 5 years.',
-      detailedAnswer: 'On May 19, 2026, Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026) replaced Portugal’s universal 5-year citizenship rule. Naturalization now requires a minimum of 7 years of legal residence for citizens of EU/EEA states and Portuguese-speaking CPLP nations (e.g., Brazil), and 10 years for other third-country nationals (including US, UK, Canadian, Australian, and Indian citizens). The revised law addresses how periods of legal residence accumulate and removed the prior explicit rule counting pre-approval waiting time between application and issuance. Because transition rules and edge cases (such as permit switches or delayed renewals) can affect individual timelines, have a licensed Portuguese immigration lawyer confirm how your specific residency clock is calculated. Transitional grandfathering (Artigo 7.º.2): nationality applications formally filed with the IRN on or before 18 May 2026 remain processed under the previous 5-year rule. Permanent Residency (with A2 Portuguese) still requires 5 years of legal temporary residence.',
+      shortSummary: 'Yes. Under Organic Law No. 1/2026 (effective May 19, 2026), citizenship by naturalization applies to applications submitted after entry into force (7 years EU/EEA & CPLP; 10 years non-EU), while pending applications retain the prior wording. Permanent Residency stays at 5 years—verify your exact case with a Portuguese immigration lawyer.',
+      detailedAnswer: 'On May 19, 2026, Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026, of May 18) amended Portugal’s Nationality Law (Lei n.º 37/81). Distinguish four separate elements: (1) **Legal residence period** — 7 years for EU/EEA and CPLP nationals, 10 years for other non-EU nationals; (2) **How it is counted** — the law revised prior wording on counting pre-approval waiting time, so switchovers and delayed renewals require individual legal review; (3) **Transitional eligibility** — per Artigo 7.º and the official Diário da República summary, the new rules apply to applications submitted after entry into force, while administrative procedures already pending on May 19, 2026 remain governed by the prior text; and (4) **IRN processing time** — filing eligibility does not guarantee a fast decision. Always have a licensed Portuguese immigration lawyer confirm your timeline before applying.',
       actionableChecklist: [
-        'Plan around a 5-year timeline to Permanent Residency (Título de Residência Permanente), which grants long-term residence rights in Portugal',
-        'Budget at least 7 years (EU/CPLP nationals) or 10 years (US/UK/non-EU nationals) for naturalization, and confirm your exact clock start date with a Portuguese immigration lawyer',
+        'Separate Permanent Residency (5-yr legal residence + A2 Portuguese) from citizenship naturalization eligibility (7–10 yrs under Law 1/2026)',
+        'Have a licensed Portuguese immigration lawyer verify how your exact residency clock and transitional status are counted before applying',
         'Archive every AIMA residence card, renewal receipt, and visa stamp to document continuous accumulated legal residence',
         'Complete your CIPLE A2 Portuguese language exam or accredited 150-hour PLA course ahead of Year 5 Permanent Residency eligibility'
       ],
-      keyAgenciesOrForms: ['Lei Orgânica n.º 1/2026 (May 19, 2026)', 'IRN (Instituto dos Registos e do Notariado)', 'AIMA Residence Card', 'CIPLE A2 Certificate'],
-      estimatedResolutionTime: '5 years for Permanent Residency; 7 to 10 years for Citizenship'
+      keyAgenciesOrForms: ['Lei Orgânica n.º 1/2026 (Art. 7.º transitional rule)', 'Lei n.º 37/81 (Nationality Law)', 'IRN (Instituto dos Registos e do Notariado)', 'AIMA Residence Card'],
+      estimatedResolutionTime: '5 yrs PR eligibility; 7–10 yrs citizenship eligibility (IRN processing times vary separately)'
     }
   ],
 

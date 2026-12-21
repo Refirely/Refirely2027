@@ -247,10 +247,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               whileTap={{ scale: 0.96 }}
               onClick={() => setIsPdfModalOpen(true)}
               className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500 hover:from-teal-600 hover:to-amber-600 text-white transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
-              title={`Export complete 38-page ${country.name} master retirement dossier as a formatted PDF`}
+              title={`Export complete ${country.name} master retirement dossier as a formatted PDF (${freshness.editionVersion})`}
             >
               <Download className="w-3.5 h-3.5" />
-              <span>Export 38-Page Master Dossier PDF</span>
+              <span>Export Master Dossier PDF ({freshness.editionVersion})</span>
             </motion.button>
 
             {journalEntries[country.id] ? (
@@ -632,7 +632,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50 hover:from-teal-100 hover:to-amber-100 text-indigo-950 border border-indigo-200/80 text-xs font-bold transition-all self-start sm:self-auto cursor-pointer shadow-2xs"
                     >
                       <FileText className="w-3.5 h-3.5 text-indigo-600" />
-                      <span>Preview &amp; Export 38-Page {country.name} PDF</span>
+                      <span>Preview &amp; Export {country.name} PDF ({freshness.editionVersion})</span>
                     </motion.button>
                   </div>
                   <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
@@ -1923,6 +1923,35 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 <strong className="text-slate-900">Primary Statutory Sources:</strong> {freshness.primaryAuthority}.{' '}
                 {freshness.latestRegulatoryHighlight}
               </p>
+              <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
+                <strong className="text-slate-700">Update Policy:</strong> {freshness.updatePolicy}{' '}
+                All 0–100 category scores are ReFIREly editorial estimates—not government-issued rankings. Independent publication; not affiliated with any government or consulate.
+              </p>
+              {country.id === 'portugal' && (
+                <div className="flex flex-wrap gap-2 pt-2 text-[11px]">
+                  {[
+                    { label: 'Diário da República (Laws)', href: 'https://diariodarepublica.pt' },
+                    { label: 'AIMA (Migration & Alojamento)', href: 'https://aima.gov.pt' },
+                    { label: 'Portal das Finanças (IRS)', href: 'https://info.portaldasfinancas.gov.pt' },
+                    { label: 'EU ETIAS Portal', href: 'https://travel-europe.europa.eu/etias' },
+                    { label: 'IMT License Exchange', href: 'https://aminhacartadeconducao.imt-ip.pt/' },
+                    { label: 'SNS 24 Health', href: 'https://www.sns24.gov.pt' },
+                    { label: 'Global Peace Index', href: 'https://www.visionofhumanity.org/maps/#/' },
+                    { label: 'Numbeo (Portugal)', href: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Portugal' },
+                  ].map(link => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 hover:bg-indigo-50 text-indigo-800 border border-slate-200 hover:border-indigo-200 font-semibold transition-colors"
+                    >
+                      <span>{link.label}</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

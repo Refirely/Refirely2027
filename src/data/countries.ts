@@ -16,8 +16,8 @@ export const INITIAL_COUNTRIES: Country[] = [
     currency: 'Euro (EUR)',
     currencySymbol: '€',
     language: 'Portuguese',
-    tagline: 'Sun-drenched Atlantic coastline, warm hospitality, and Europe’s premier retirement haven',
-    overview: 'Portugal consistently ranks among Europe’s most appealing retirement destinations, combining over 300 days of sunshine per year, strong personal safety, high English proficiency in coastal hubs, and accessible public and private healthcare. The southern Algarve region is renowned for its golden cliffs, golf courses, and established expat infrastructure, while northern hubs like Porto offer rich wine heritage and European historic charm.',
+    tagline: 'Sun-drenched Atlantic coastline, warm hospitality, and established expat infrastructure',
+    overview: 'Portugal consistently ranks among Europe’s most visited retirement destinations, combining roughly 300 days of sunshine in southern regions, strong Global Peace Index safety rankings, high English proficiency in major hubs, and accessible public and private healthcare. The southern Algarve features coastal towns, golf courses, and established expat networks, while Porto offers historic architecture and wine heritage.',
     costOfLiving: {
       monthlyBudgetSingleUSD: 1950,
       monthlyBudgetCoupleUSD: 2850,
@@ -32,11 +32,11 @@ export const INITIAL_COUNTRIES: Country[] = [
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
       minimumIncomeUSD: 1000,
       processingMonths: 3,
-      pathwayToPR: '5 years for Permanent Residency (with A2 Portuguese). Citizenship: min. 7 yrs (EU/CPLP) or 10 yrs (non-EU) under Lei Orgânica n.º 1/2026; pre-approval waiting rules were revised—confirm clock calculation with a Portuguese immigration lawyer.',
+      pathwayToPR: 'Permanent Residency: 5 yrs legal residence (with A2 Portuguese). Citizenship (Lei Orgânica n.º 1/2026, eff. May 19, 2026): min. 7 yrs legal residence (EU/CPLP) or 10 yrs (non-EU) for applications submitted after entry into force; pending applications retain prior wording. Distinguish legal residence period, counting basis, IRN eligibility, and processing times—verify your timeline with a Portuguese immigration lawyer before applying.',
       difficultyRating: 2,
       keyRequirements: [
-        'D7 Passive Income: €920/mo (~$1,000 USD at ~0.92 EUR/USD; 2026 SMN, Decree-Law 139/2025; +50% spouse, +30% child). 2027 expected: €970/mo (D8 €3,880/mo), pending official decree. Note: passive income is the visa eligibility basis; once the residence permit is issued, Art. 83 (Law 23/2007) generally allows employment and self-employment.',
-        'Portuguese bank account (NIF required) with 12-month living-expense deposit (€11,040 single / €16,560 couple for 2026; 2027 expected: €11,640 single)',
+        'D7 Means of Subsistence (Portaria n.º 1563/2007): 2026 statutory baseline is 100% RMMG = €920/mo (~$1,000 USD) single (+50% spouse, +30% minor child; Decree-Law 139/2025). 2027 exp.: €970/mo (D8 €3,880/mo), pending decree. This is a statutory floor—not a universal approval guarantee; consulates review income stability, dependants, and supporting evidence. Post-permit, Art. 83 (Law 23/2007) generally allows employment and self-employment.',
+        'Bank & Liquidity Evidence: Portuguese bank account (NIF required) typically showing 12-month living-expense savings (€11,040 single / €16,560 couple at 2026 baseline; 2027 exp.: €11,640 single). Exact deposit amount and bank letter format vary by consulate/VFS post—never treat €11,040 as universally sufficient for every applicant.',
         'Accommodation proof — Consular stage: check exact consulate/VFS checklist. AIMA residence-permit stage (Mar 2026 guidance): signed Declaração de Alojamento plus ownership cert (Certidão Predial Permanente), Finanças-registered lease + last rent receipt, or comodato agreement + land registry cert.',
         'Clean FBI or home-country criminal background check with Hague Apostille',
         'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation coverage for visa filing; premiums vary by age, health history & tier)'
@@ -80,7 +80,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     topCities: [
       { name: 'Algarve (Lagos & Tavira)', vibe: 'Sun-drenched coastal golf & beach living', monthlyCostUSD: 1850, highlight: 'Warmest climate and largest English-speaking retiree circle' },
-      { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: 2400, highlight: '30 mins to Lisbon airport, world-class sailing and coastal promenade' },
+      { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: 2400, highlight: '30 mins to Lisbon airport, Atlantic sailing, and coastal promenade' },
       { name: 'Porto & Silver Coast', vibe: 'Historic architectural splendor and wine culture', monthlyCostUSD: 1750, highlight: 'Vibrant dining scene and cooler, verdant Atlantic breeze' },
     ],
     pros: ['Ranked #7 safest country globally (Global Peace Index 2025–2026)', 'High English proficiency across Lisbon, Cascais, Porto, and the Algarve', 'Clear pathway to Permanent Residency (5 yrs) & EU Citizenship (min. 7–10 yrs under 2026 reform)', '300+ annual sunny days along the Atlantic & Algarve coast'],

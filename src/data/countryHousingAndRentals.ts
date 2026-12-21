@@ -56,6 +56,7 @@ export interface ListingPortal {
 export interface BrokerAndFeeStructure {
   whoPaysBrokerFee:
     | 'Landlord Strictly (0% for Tenant)'
+    | 'Typically Landlord (confirm in writing)'
     | 'Tenant Pays (1 Month Rent)'
     | 'Split 50/50 Between Parties'
     | 'Tenant Pays Statutory Capped Fee'
@@ -106,18 +107,18 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       keyNomadOrTourismPressure:
         'Lisbon and Porto central apartments face fierce competition from high-earning remote workers and short-term tourist rentals (Alojamento Local), though suburban areas offer more breathing room.',
       outlookSummary:
-        'Lisbon historic center remains premium, but Cascais, the Silver Coast, and Eastern Algarve offer exceptional value and superior inventory for long-term retirees.',
+        'Lisbon historic center remains higher-priced, while Cascais, the Silver Coast, and Eastern Algarve offer broader inventory and varying price points for long-term retirees. Rental figures reflect a December 2026 market snapshot (Numbeo/INE blend); verify live listings before committing.',
     },
     brokerAndFees: {
-      whoPaysBrokerFee: 'Landlord Strictly (0% for Tenant)',
-      typicalBrokerCommission: 'Paid entirely by property owner (typically 1 month rent or 5% of lease value). Tenants never pay agency finder fees.',
+      whoPaysBrokerFee: 'Typically Landlord (confirm in writing)',
+      typicalBrokerCommission: 'Under common Portuguese market practice, agency commissions (often 1 month rent or ~5% of lease value) are paid by the landlord—confirm fee responsibility in writing before signing.',
       securityDepositRequirement: 'Statutory caps (Civil Code Art. 1076): max 2 months rent as security deposit (caução) and max 2 months advance rent (written agreement), plus month 1 rent.',
       guarantorRequirements:
         'Without a local Portuguese guarantor (fiador), landlords often ask for extra pension/bank statements or upfront payments. Remember: Art. 1076 limits advance rent to 2 months and deposits to 2 months—consider a bank guarantee or consult a Portuguese lawyer before agreeing to anything above statutory caps.',
       utilityRegistrationProcess:
         'Electricity (EDP, Endesa), water (EPAL), and fiber internet (MEO, NOS, Vodafone) require your NIF (Portuguese Tax ID) and registered lease agreement. Transfer takes 3 to 5 business days.',
       keyListingPortals: [
-        { name: 'Idealista.pt', domainUrl: 'idealista.pt', description: 'The gold standard across Portugal with photo verification and English translation.', expatFriendly: true },
+        { name: 'Idealista.pt', domainUrl: 'idealista.pt', description: 'Widely used property portal in Portugal; independently verify ownership and lease registration.', expatFriendly: true },
         { name: 'Imovirtual.com', domainUrl: 'imovirtual.com', description: 'Major agency listings with filter by energy rating and elevator access.', expatFriendly: true },
         { name: 'Casa Sapo', domainUrl: 'casa.sapo.pt', description: 'Traditional portal with direct private landlord listings and regional bargains.', expatFriendly: false },
         { name: 'Uniplaces & Flatio', domainUrl: 'flatio.com', description: 'Mid-term 1 to 6-month furnished rentals ideal for your initial scout trip.', expatFriendly: true },
@@ -177,7 +178,7 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         safetyRating: 98,
         walkabilityScore: 90,
         transitAccess: 'Cascais-Cais do Sodré coastal train line (32 min scenic ride into central Lisbon).',
-        vibeAndHighlights: 'World-renowned coastal resort town with sheltered sandy beaches, scenic seaside promenade (Paredão), golf courses, marina, and Michelin-starred dining.',
+        vibeAndHighlights: 'Popular coastal resort town with sheltered sandy beaches, scenic seaside promenade (Paredão), golf courses, marina, and varied dining.',
         bestFor: 'Seaside lovers seeking clean Atlantic breezes, affluent expat community, and outdoor wellness.',
       },
       {

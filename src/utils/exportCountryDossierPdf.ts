@@ -161,7 +161,7 @@ export function getStructuredVisaRows(c: Country) {
     c.id === 'panama'
       ? 'Permanent status; valid for life with biennial entry'
       : c.id === 'portugal'
-      ? 'Renewable every 2-3 yrs; 5 yrs PR; citizenship 7 yrs (EU/CPLP) or 10 yrs (non-EU) under Lei Orgânica 1/2026'
+      ? 'Renewable 2-3 yrs; 5 yrs PR (+A2). Citizenship (Law 1/2026, eff. May 19, 2026): 7 yrs EU/CPLP or 10 yrs non-EU for new filings (pending retain prior text). Confirm clock with a PT lawyer.'
       : c.id === 'spain' || c.id === 'france' || c.id === 'greece' || c.id === 'italy'
       ? 'Renewable every 2-3 years; eligible for EU Long-Term Permanent Residency after 5 years'
       : c.id === 'costa-rica'
@@ -1283,13 +1283,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     specCardY + 6.2
   );
 
-  const singleFireTarget = country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25;
-  const coupleFireTarget = country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25;
+  const singleFireCore = country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25;
+  const coupleFireCore = country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25;
+  const coverPeriodicSingleYr = (country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
+  const coverPeriodicCoupleYr = (country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
+  const singleFireTarget = Math.round((country.costOfLiving.monthlyBudgetSingleUSD * 12 + coverPeriodicSingleYr) * 25);
+  const coupleFireTarget = Math.round((country.costOfLiving.monthlyBudgetCoupleUSD * 12 + coverPeriodicCoupleYr) * 25);
 
   const leftSpecs: Array<[string, string]> = [
     ['Official Language:', `${country.language.split('(')[0].trim()} (English: ${country.lifestyle.englishProficiency})`],
-    ['Single 4% FIRE Target:', `$${singleFireTarget.toLocaleString('en-US')} USD Nest Egg`],
-    ['1-Bed City Center (Avg):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo`],
+    ['Single 4% Loaded Est.:', `$${singleFireTarget.toLocaleString('en-US')} (core: $${singleFireCore.toLocaleString('en-US')})`],
+    ['1-Bed City Center (Avg):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo (Dec 2026)`],
     ['Public Health System:', hc.routineCare.publicSystemName],
     [
       'Foreign Residents:',
@@ -1300,10 +1304,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   ];
 
   const rightSpecs: Array<[string, string]> = [
-    ['Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Score: ${hc.overallScore}/100)`],
-    ['Couple 4% FIRE Target:', `$${coupleFireTarget.toLocaleString('en-US')} USD Nest Egg`],
-    ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo`],
-    ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
+    ['Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
+    ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
+    ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (Dec 2026)`],
+    ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
     [
       'Key Expat Hubs:',
       country.topCities
@@ -1384,7 +1388,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const leftMeta: Array<[string, string]> = commercialEdition
     ? [
         ['Document Ref ID:', documentControlId],
-        ['Edition:', 'Master Reference Edition (2026)'],
+        ['Edition Version:', 'v2.4 — Q4 2026 Master Edition'],
         ['Data Reviewed:', verifiedDateFormatted],
         ['Publisher:', 'ReFIREly.com'],
       ]
@@ -1861,8 +1865,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           [
             'D7 Passive Income',
             'Retirees & passive income holders',
-            '2026: EUR 920/mo (~$1,000 USD) single (+50% spouse, +30% child) — 1x SMN.\n2027 exp.: EUR 970/mo (pending decree)',
-            'Passive income required for visa qualification; 12-mo buffer: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640). *Post-permit, Art. 83 (Law 23/2007) generally allows employment & self-employment.',
+            '2026: EUR 920/mo (~$1,000 USD) single (+50% spouse, +30% child) — 1x RMMG floor (Portaria 1563/2007).\n2027 exp.: EUR 970/mo (pending decree)',
+            'Statutory floor—NOT a universal approval guarantee. Consulates verify income stability, dependants & evidence. Typical savings shown: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640). *Post-permit, Art. 83 (Law 23/2007) generally allows employment & self-employment.',
           ],
           [
             'D8 Digital Nomad',
@@ -1922,10 +1926,46 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawCalloutBox(
       'PATHWAY FROM TEMPORARY RESIDENCY TO PERMANENT RESIDENCY & CITIZENSHIP',
-      `Upon initial consular approval, retirees receive a visa stamp enabling entry into ${country.name} to register biometrics for their physical residency card. Maintaining status requires respecting the minimum stay/absence rules above. See Chapter 02 for the full PR and citizenship timeline summary.`,
+      country.id === 'portugal'
+        ? 'Separate four legal concepts: (1) Legal residence period (5 yrs PR; 7 yrs EU/CPLP or 10 yrs non-EU citizenship under Law 1/2026); (2) How time is counted (revised rules removed prior explicit waiting-time text); (3) Transitional eligibility (new rules apply to applications filed after May 19, 2026; pending retain prior wording); and (4) IRN/AIMA processing time. Always have a licensed Portuguese immigration lawyer verify your timeline before applying.'
+        : `Upon initial consular approval, retirees receive a visa stamp enabling entry into ${country.name} to register biometrics for their physical residency card. Maintaining status requires respecting the minimum stay/absence rules above. See Chapter 02 for the full PR and citizenship timeline summary.`,
       TEAL_600,
       TEAL_LIGHT
     );
+
+    if (country.id === 'portugal') {
+      autoTable(doc, {
+        startY: currentY,
+        margin: { left: margin, right: margin },
+        head: [['Post-Arrival Step (Portugal)', 'Statutory Window / Rule', 'Official Portal & Practical Note']],
+        body: [
+          [
+            'Driving Licence Exchange (IMT)',
+            '90 days to drive on foreign licence after residency; up to 2 yrs to exchange without practical exam (bilateral/reciprocity countries).',
+            'https://aminhacartadeconducao.imt-ip.pt/  — After 90 days, driving on the foreign licence stops until exchanged; after 2 yrs, a practical test is required.',
+          ],
+          [
+            'Emergency & Health Triage',
+            '112 (EU emergency) · 808 24 24 24 (SNS 24 nurse triage)',
+            'https://www.sns24.gov.pt  — Non-urgent guidance, e-prescriptions, and electronic medical certificates for driving applications.',
+          ],
+          [
+            'Schengen / ETIAS Entry',
+            '90/180-day visa-exempt cap (passport <10 yrs old, 3+ mo validity past exit).',
+            'https://travel-europe.europa.eu/etias  — EUR 20 fee when live (not yet collecting fees; exempt under 18 / over 70).',
+          ],
+        ],
+        theme: 'striped',
+        headStyles: { fillColor: VIOLET_600, textColor: [255, 255, 255], fontSize: 7.4 },
+        columnStyles: {
+          0: { cellWidth: 42, fontStyle: 'bold', textColor: SLATE_900 },
+          1: { cellWidth: 66, textColor: SLATE_700 },
+          2: { cellWidth: contentWidth - 108, textColor: INDIGO_600 },
+        },
+        bodyStyles: { fontSize: 7.0, cellPadding: 1.8 },
+      });
+      currentY = (doc as any).lastAutoTable.finalY + 4;
+    }
   }
 
   // =========================================================================
@@ -2643,7 +2683,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       drawChapterHeader(
         '08',
         'Housing & Rental Market, Neighborhood Tiers & Expat Enclaves',
-        `1-bed and 2-bed neighborhood rents, safety, walkability, transit access, and market velocity in ${country.name}`,
+        `Dec 2026 market snapshot (Numbeo/local listing blend). Safety & walkability ratings are editorial estimates—not official crime statistics.`,
         VIOLET_600,
         VIOLET_LIGHT
       );
@@ -2778,7 +2818,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           0: { cellWidth: 48, fontStyle: 'bold', fillColor: INDIGO_LIGHT, textColor: INDIGO_900 },
           1: { cellWidth: contentWidth - 48, textColor: SLATE_700 },
         },
-        bodyStyles: { fontSize: 6.9, cellPadding: 1.45 },
+        bodyStyles: { fontSize: 7.2, cellPadding: 1.55 },
       });
 
       currentY = (doc as any).lastAutoTable.finalY + 3.0;
@@ -2798,7 +2838,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           0: { cellWidth: 10, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
           1: { cellWidth: contentWidth - 10, textColor: SLATE_700 },
         },
-        bodyStyles: { fontSize: 6.75, cellPadding: 1.3 },
+        bodyStyles: { fontSize: 7.1, cellPadding: 1.45 },
       });
 
       currentY = (doc as any).lastAutoTable.finalY + 3.0;
@@ -2874,14 +2914,21 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
             `4%: $${(leanCouple * 12 * 25).toLocaleString('en-US')}\n3.5%: $${Math.round((leanCouple * 12) / 0.035).toLocaleString('en-US')}`,
           ],
           [
-            'Comfortable Expat Baseline (1.0x)',
+            'Comfortable Core Baseline (1.0x, excl. periodic)',
             `$${singleMo.toLocaleString('en-US')}/mo ($${(singleMo * 12).toLocaleString('en-US')}/yr)`,
             `4%: $${(singleMo * 12 * 25).toLocaleString('en-US')}\n3.5%: $${Math.round((singleMo * 12) / 0.035).toLocaleString('en-US')}`,
             `$${coupleMo.toLocaleString('en-US')}/mo ($${(coupleMo * 12).toLocaleString('en-US')}/yr)`,
             `4%: $${(coupleMo * 12 * 25).toLocaleString('en-US')}\n3.5%: $${Math.round((coupleMo * 12) / 0.035).toLocaleString('en-US')}`,
           ],
           [
-            'Luxury / Fat FIRE Tier (1.50x)',
+            'Fully Loaded Target* (Core + Periodic, matches Cover)',
+            `$${Math.round((singleMo * 12 + coverPeriodicSingleYr) / 12).toLocaleString('en-US')}/mo ($${(singleMo * 12 + coverPeriodicSingleYr).toLocaleString('en-US')}/yr)`,
+            `4%: $${singleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round((singleMo * 12 + coverPeriodicSingleYr) / 0.035).toLocaleString('en-US')}`,
+            `$${Math.round((coupleMo * 12 + coverPeriodicCoupleYr) / 12).toLocaleString('en-US')}/mo ($${(coupleMo * 12 + coverPeriodicCoupleYr).toLocaleString('en-US')}/yr)`,
+            `4%: $${coupleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round((coupleMo * 12 + coverPeriodicCoupleYr) / 0.035).toLocaleString('en-US')}`,
+          ],
+          [
+            'Luxury / Fat FIRE Tier (1.50x Core)',
             `$${luxSingle.toLocaleString('en-US')}/mo ($${(luxSingle * 12).toLocaleString('en-US')}/yr)`,
             `4%: $${(luxSingle * 12 * 25).toLocaleString('en-US')}\n3.5%: $${Math.round((luxSingle * 12) / 0.035).toLocaleString('en-US')}`,
             `$${luxCouple.toLocaleString('en-US')}/mo ($${(luxCouple * 12).toLocaleString('en-US')}/yr)`,
@@ -2889,7 +2936,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           ],
         ],
         theme: 'grid',
-        headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.6 },
+        headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.4 },
         columnStyles: {
           0: { cellWidth: 38, fontStyle: 'bold', textColor: SLATE_900 },
           1: { cellWidth: 34, textColor: SLATE_700 },
@@ -2900,7 +2947,16 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         bodyStyles: { fontSize: 7.4, cellPadding: 2.2 },
       });
 
-      currentY = (doc as any).lastAutoTable.finalY + 5;
+      currentY = (doc as any).lastAutoTable.finalY + 2.5;
+      doc.setFont('helvetica', 'italic');
+      doc.setFontSize(6.5);
+      doc.setTextColor(...SLATE_600);
+      doc.text(
+        '*Recommended Planning Headline: Fully Loaded Target includes annualized periodic reserves (Ch. 07B). 4.0% and 3.5% withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
+        margin,
+        currentY
+      );
+      currentY += 4.5;
 
       const domesticUSCouple = 5400;
       const domesticUSNestEgg = domesticUSCouple * 12 * 25;
@@ -3538,7 +3594,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     drawChapterHeader(
       '13C',
       'Solo Female Travelers: Vetted Neighborhoods & What to Avoid',
-      `Field-vetted safe districts, transit lighting, conscious daily habits, and red-flag avoidances in ${country.name}`,
+      `Curated neighborhoods, transit lighting notes, daily habits, and caution areas in ${country.name} (editorial estimates)`,
       VIOLET_600,
       VIOLET_LIGHT
     );
@@ -4008,7 +4064,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
             country.id === 'portugal'
               ? 'Girl Gone International (Lisbon / Porto) · Algarve Ladies Network'
               : `International women's & newcomer associations in ${country.name}`,
-            'Peer-vetted recommendations for English-speaking doctors, reliable contractors, and safe residential streets.',
+            'Community-shared recommendations for English-speaking doctors, reliable contractors, and residential streets.',
           ],
           [
             'Civic & Volunteer Networks',
@@ -4531,153 +4587,187 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     INDIGO_LIGHT
   );
 
-  const officialSourcesRows: string[][] =
+  const officialSourcesRows: Array<[string, string, string, string]> =
     country.id === 'portugal'
       ? [
           [
-            'Immigration & Foreign Resident Count',
-            'AIMA — Migration & Asylum Report 2025 (1,585,854 foreign residents)',
+            'Foreign Resident Count (2025)',
+            'AIMA — Relatório de Migrações e Asilo 2025 (pub. Sep 2026): 1,585,854 foreign residents (~14%)',
             'https://aima.gov.pt',
+            '2026-12-21',
           ],
           [
-            'Nationality & Citizenship Reform (2026)',
-            'Lei Orgânica n.º 1/2026 — Diário da República (7-yr EU/CPLP, 10-yr non-EU; grandfathered pre-May 19, 2026 filings. Pre-approval clock edge cases: confirm with a PT lawyer)',
+            'Nationality Law Reform (2026)',
+            'Lei Orgânica n.º 1/2026 (18 May, eff. 19 May 2026), Art. 7.º: 7/10-yr periods apply to new filings; pending retain prior text',
             'https://diariodarepublica.pt',
+            '2026-12-21',
           ],
           [
-            'Minimum Wage, D7/D8 & Work Rights',
-            'Decree-Law 139/2025 (2026 SMN EUR 920/mo; 2027 exp. EUR 970/mo pending decree); Lei n.º 23/2007 Art. 83 (residence-permit work rights); AIMA Mar 2026 accommodation guidance',
-            'https://portugal.gov.pt  |  https://aima.gov.pt',
+            'Means of Subsistence & D7/D8',
+            'Decree-Law 139/2025 (2026 RMMG €920/mo) & Portaria n.º 1563/2007 (100% + 50% + 30% legal floor)',
+            'https://www.gov.pt',
+            '2026-12-21',
           ],
           [
-            'Income Tax Brackets (IRS) & IFICI Regime',
-            'Autoridade Tributária — Lei n.º 73-A/2025 (OE 2026: 12.5%–48%) & Decreto-Lei n.º 212/2026 (4 Nov 2026, retroactive cut to 12.2% for brackets 1–6; Código do IRS art. 68). IFICI excludes pensions.',
-            'https://portaldasfinancas.gov.pt',
+            'Work Rights & Accommodation',
+            'Lei n.º 23/2007 Art. 83 (permit work rights) & AIMA Mar 2026 Minuta da Declaração de Alojamento',
+            'https://aima.gov.pt',
+            '2026-12-21',
+          ],
+          [
+            'IRS Tax Brackets & IFICI',
+            'Lei n.º 73-A/2025 (OE 2026: 12.5%–48%) & Decreto-Lei n.º 212/2026 (retroactive 12.2% cut, bkt 1–6); CIRS art. 16 & 68',
+            'https://info.portaldasfinancas.gov.pt',
+            '2026-12-21',
+          ],
+          [
+            'Lease Deposit & Advance Caps',
+            'Código Civil Arts. 1076 (max 2-mo advance + max 2-mo deposit) & 1098 (early termination notice)',
+            'https://diariodarepublica.pt',
+            '2026-12-21',
           ],
           [
             'EU ETIAS Travel Authorization',
-            'European Union ETIAS Official Portal (EUR 20 fee; not yet live, no confirmed start date)',
-            'https://travel-europe.europa.eu',
+            'Official EU ETIAS page: €20 fee, not yet collecting, exempt <18 / >70, passport <10 yrs old',
+            'https://travel-europe.europa.eu/etias',
+            '2026-12-21',
           ],
           [
-            'Safety & Global Peace Ranking',
-            'Institute for Economics & Peace — Global Peace Index 2025–2026 (Portugal ranked #7)',
-            'https://visionofhumanity.org',
+            'Driving Licence Exchange (IMT)',
+            'IMT portal: 90-day driving window post-residency; 2-yr exchange limit without practical exam',
+            'https://aminhacartadeconducao.imt-ip.pt/',
+            '2026-12-21',
           ],
           [
-            'Public Health System & Emergency Line',
-            'Serviço Nacional de Saúde (SNS) & Saúde 24 (Dial 112 emergency / 808 24 24 24 triage)',
-            'https://sns.gov.pt  |  https://sns24.gov.pt',
+            'Safety & Global Peace Index',
+            'Institute for Economics & Peace — Global Peace Index interactive map (Portugal #7)',
+            'https://www.visionofhumanity.org/maps/#/',
+            '2026-12-21',
           ],
           [
-            'Residential Lease & Deposit Law',
-            'Código Civil Arts. 1076 (max 2-mo advance rent + max 2-mo security deposit) & 1098 (early termination notice rules)',
-            'https://diariodarepublica.pt',
+            'Public Health & SNS 24 Triage',
+            'SNS 24 digital portal (Dial 112 emergency / 808 24 24 24 nurse triage)',
+            'https://www.sns24.gov.pt',
+            '2026-12-21',
           ],
           [
-            'Cost of Living & Demographic Benchmarks',
-            'INE Portugal, Numbeo crowd-sourced urban indices, and WHO Global Health Observatory',
-            'https://ine.pt  |  https://numbeo.com',
+            'Rents, Living Costs & Statistics',
+            'Numbeo Portugal crowd-sourced urban index & INE national statistics (Dec 2026 blend)',
+            'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Portugal',
+            '2026-12-21',
           ],
         ]
       : [
           [
-            'Immigration & Visa Requirements',
-            `${country.name} Ministry of Foreign Affairs / Official Immigration Portal (${country.visa.retirementVisaName})`,
-            'Verify latest consular checklist before applying',
+            'Immigration & Visa Rules',
+            `${country.name} Immigration Directorate / consular checklist (${country.visa.retirementVisaName})`,
+            'https://refirely.com/explore',
+            '2026-12-21',
           ],
           [
             'Tax Residency & Treaties',
-            `${country.name} National Tax Authority & bilateral Double Taxation Treaty library`,
-            'General information only — not tax advice',
+            `${country.name} National Tax Authority & bilateral DTT network (general info, not tax advice)`,
+            'https://refirely.com/explore',
+            '2026-12-21',
           ],
           [
-            'Public Health & Emergency Dispatch',
-            `${hc.routineCare.publicSystemName} & national emergency dispatch (${hc.emergencyServices.emergencyNumberPrimary})`,
-            'WHO Global Health Observatory / national ministries',
+            'Public Health & Emergency Line',
+            `${hc.routineCare.publicSystemName} & emergency dispatch (${hc.emergencyServices.emergencyNumberPrimary})`,
+            'https://www.who.int',
+            '2026-12-21',
           ],
           [
-            'Global Peace & Safety Benchmarks',
-            'Institute for Economics & Peace — Global Peace Index',
-            'https://visionofhumanity.org',
+            'Global Peace & Safety Tier',
+            'Institute for Economics & Peace — Global Peace Index interactive map',
+            'https://www.visionofhumanity.org/maps/#/',
+            '2026-12-21',
           ],
           [
-            'Cost of Living & Rental Estimates',
-            `Numbeo urban indices & ReFIREly benchmark synthesis (FX reference: ${currencyInfo.rate} ${currencyInfo.code}/USD)`,
-            'https://numbeo.com',
+            'Living Costs & Rental Snapshot',
+            `Numbeo crowd-sourced urban index & ReFIREly blend (FX: ${currencyInfo.rate} ${currencyInfo.code}/USD)`,
+            'https://www.numbeo.com/cost-of-living/',
+            '2026-12-21',
           ],
         ];
 
   autoTable(doc, {
     startY: currentY,
     margin: { left: margin, right: margin },
-    head: [['Topic / Data Domain', 'Authoritative Source & Scope', 'Official Portal / Reference']],
+    head: [['Topic / Data Domain', 'Statute, Document & Supported Claim', 'Direct Official Link (Clickable)', 'Accessed']],
     body: officialSourcesRows.map(r => r.map(c => sanitizePdfText(c))),
     theme: 'striped',
-    headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.2 },
+    headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 6.8 },
     columnStyles: {
-      0: { cellWidth: 46, fontStyle: 'bold', textColor: SLATE_900 },
-      1: { cellWidth: 82, textColor: SLATE_700 },
-      2: { cellWidth: contentWidth - 128, fontStyle: 'bold', textColor: INDIGO_600 },
+      0: { cellWidth: 36, fontStyle: 'bold', textColor: SLATE_900 },
+      1: { cellWidth: 74, textColor: SLATE_700 },
+      2: { cellWidth: contentWidth - 127, fontStyle: 'bold', textColor: INDIGO_600 },
+      3: { cellWidth: 17, halign: 'center', textColor: SLATE_600 },
     },
-    bodyStyles: { fontSize: 6.7, cellPadding: 1.5 },
+    bodyStyles: { fontSize: 6.1, cellPadding: 1.3 },
+    didDrawCell: data => {
+      if (data.section === 'body' && data.column.index === 2) {
+        const rawUrl = officialSourcesRows[data.row.index]?.[2];
+        if (rawUrl && rawUrl.startsWith('http')) {
+          doc.link(data.cell.x, data.cell.y, data.cell.width, data.cell.height, { url: rawUrl });
+        }
+      }
+    },
   });
 
-  currentY = (doc as any).lastAutoTable.finalY + 4;
+  currentY = (doc as any).lastAutoTable.finalY + 3.5;
 
-  // Editorial Scoring Methodology Table (applies to all 209 countries)
+  // Exact Editorial Scoring Inputs, Formulas & Weights Table (applies to ALL 209 countries)
   autoTable(doc, {
     startY: currentY,
     margin: { left: margin, right: margin },
-    head: [['ReFIREly Editorial Index / Score', 'Scale', 'Underlying Inputs & Weighting Basis', 'Disclaimer']],
+    head: [['Editorial Score / Index', 'Exact Calculation Formula & Inputs', 'Weight']],
     body: [
       [
-        'Cover Lifestyle Index (3-Axis)',
-        '0–100',
-        'Equal-weight mean of Healthcare, Safety, and Walkability ratings for quick city-living screening.',
-        'Editorial estimate',
+        'Affordability Axis (0–100)',
+        'clamp(20, 99, round(115 - (singleMonthlyBudgetUSD / 4200) * 80))',
+        '1/6 of Ch. 01',
       ],
       [
-        'Ch. 01 Composite Suitability (6-Axis)',
-        '0–100',
-        'Balanced blend of Affordability, Safety, Healthcare, Walkability, Visa Ease, and English/Expat Ecosystem.',
-        'Editorial estimate',
+        'Visa Ease Axis (0–100)',
+        'clamp(25, 98, (6 - visaDifficultyRating_1to5) * 19)',
+        '1/6 of Ch. 01',
       ],
       [
-        'Safety & Global Peace Score',
-        '0–100',
-        'Calibrated against Global Peace Index tiers, urban crime surveys, and solo-traveler feedback.',
-        'Indicative only',
+        'Climate Comfort Axis (0–100)',
+        'clamp(40, 98, round((annualSunnyDays / 350) * 95))',
+        '1/6 of Ch. 01',
       ],
       [
-        'Healthcare & Emergency Reliability',
-        '0–100',
-        'Combines public/private access, hospital accreditation density, wait-time profiles, and EMS reach.',
-        'Indicative only',
+        'English / Social Axis (0–100)',
+        'Very High = 95 | High = 82 | Moderate = 68 | Basic/Low = 52',
+        '1/6 of Ch. 01',
       ],
       [
-        'Affordability & Visa Ease Scores',
-        '0–100',
-        'Affordability scaled vs. $4,200/mo benchmark; Visa Ease reflects income threshold & paperwork complexity.',
-        'Relative index',
+        'Healthcare, Safety & Walkability',
+        'ReFIREly editorial baselines (0–100) informed by WHO, GPI & urban survey tiers; NOT official stats.',
+        'Each 1/3 Cover',
+      ],
+      [
+        'Cover 3-Axis vs. Ch. 01 6-Axis',
+        'Cover = round((Health + Safety + Walk) / 3) | Ch. 01 = round((Afford + Health + Safety + Visa + Climate + English) / 6)',
+        'Equal weights',
       ],
     ],
     theme: 'grid',
-    headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.0 },
+    headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 6.8 },
     columnStyles: {
-      0: { cellWidth: 48, fontStyle: 'bold', textColor: SLATE_900 },
-      1: { cellWidth: 14, halign: 'center', fontStyle: 'bold', textColor: INDIGO_600 },
-      2: { cellWidth: contentWidth - 86, textColor: SLATE_700 },
-      3: { cellWidth: 24, halign: 'center', textColor: SLATE_600 },
+      0: { cellWidth: 44, fontStyle: 'bold', textColor: SLATE_900 },
+      1: { cellWidth: contentWidth - 66, textColor: SLATE_700 },
+      2: { cellWidth: 22, halign: 'center', fontStyle: 'bold', textColor: INDIGO_600 },
     },
-    bodyStyles: { fontSize: 6.4, cellPadding: 1.4 },
+    bodyStyles: { fontSize: 6.1, cellPadding: 1.25 },
   });
 
-  currentY = (doc as any).lastAutoTable.finalY + 4;
+  currentY = (doc as any).lastAutoTable.finalY + 3.5;
 
   drawCalloutBox(
-    'EXCHANGE RATE, SCORE METHODOLOGY & REVIEW CADENCE',
-    `All USD conversions use a reference exchange rate of ${currencyInfo.rate} ${currencyInfo.code}/USD (last reviewed ${verifiedDateFormatted}). All 0–100 category ratings, the 6-axis composite score (Ch. 01), and the 3-axis cover badge are ReFIREly editorial estimates—not government-issued rankings. Costs, rents, and insurance quotes vary by city, age, and underwriting; always confirm current legal, tax, and consular rules with official authorities.`,
+    'EDITION v2.4, UPDATE POLICY & METHODOLOGY DISCLAIMER',
+    `FX reference: ${currencyInfo.rate} ${currencyInfo.code}/USD (accessed ${verifiedDateFormatted}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0–100 ratings are ReFIREly editorial estimates—not government-issued rankings. Note: Portugal legislation links route to Diário da República; cite exact diploma numbers shown above to pull the consolidated statutory text.`,
     TEAL_600,
     TEAL_LIGHT
   );
@@ -4741,25 +4831,25 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     body: commercialEdition
       ? [
           ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
+          ['Edition Version', 'v2.4 (Q4 2026 Master Reference)'],
+          ['Update Policy', 'Quarterly FX/rent review + ad-hoc editions on major law reforms'],
           ['Publication Volume', `${totalPages}-Page Master Edition (${totalSections} Sections)`],
           ['Document Reference', documentControlId],
-          ['Issuing Entity', 'ReFIREly Global Relocation Intelligence Unit'],
-          ['Official Website', 'https://refirely.com'],
+          ['ReFIREly Live Tools', 'https://refirely.com/explore  |  https://refirely.com/expats'],
           ['Data Reviewed Date', sanitizePdfText(verifiedDateFormatted)],
           ['Edition Format', 'Public Digital Edition (Unpersonalized)'],
           ['License Classification', 'Standard Single-Buyer Digital License'],
-          ['Edition Reference Code', `REFIRELY-REF-${country.code.toUpperCase()}-2026`],
         ]
       : [
           ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
+          ['Edition Version', 'v2.4 (Q4 2026 Member Edition)'],
+          ['Update Policy', 'Quarterly FX/rent review + ad-hoc editions on major law reforms'],
           ['Publication Volume', `${totalPages}-Page Master Edition (${totalSections} Sections)`],
           ['Document Control ID', documentControlId],
-          ['Issuing Entity', 'ReFIREly Global Relocation Intelligence Unit'],
-          ['Official Website', 'https://refirely.com'],
+          ['ReFIREly Live Tools', 'https://refirely.com/explore  |  https://refirely.com/expats'],
           ['Timestamp of Issuance', sanitizePdfText(`${dateFormatted} at ${timeFormatted}`)],
           ['Licensed Recipient', sanitizePdfText(recipientName)],
           ['License Classification', 'Single Individual Planning License (Non-Commercial)'],
-          ['Digital Verification Seal', `VERIFIED-AUTHENTIC-${country.code.toUpperCase()}-2026`],
         ],
     theme: 'grid',
     headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.8 },
@@ -4767,7 +4857,12 @@ This dossier is licensed exclusively to the individual member who downloaded it 
       0: { cellWidth: 50, fontStyle: 'bold', textColor: SLATE_900 },
       1: { cellWidth: contentWidth - 50, fontStyle: 'bold', textColor: INDIGO_600 },
     },
-    bodyStyles: { fontSize: 7.5, cellPadding: 2 },
+    bodyStyles: { fontSize: 7.5, cellPadding: 1.9 },
+    didDrawCell: data => {
+      if (data.section === 'body' && data.column.index === 1 && data.row.index === 5) {
+        doc.link(data.cell.x, data.cell.y, data.cell.width, data.cell.height, { url: 'https://refirely.com/explore' });
+      }
+    },
   });
 
   currentY = (doc as any).lastAutoTable.finalY + 8;

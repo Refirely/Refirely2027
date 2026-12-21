@@ -78,7 +78,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               <span className="text-xl font-extrabold text-violet-950 font-mono tabular-nums mt-0.5 block">
                 {country.lifestyle.healthcareScore}/100
               </span>
-              <span className="text-[10px] text-violet-800 font-medium">Quality &amp; Infrastructure</span>
+              <span className="text-[10px] text-violet-800 font-medium">Editorial Est. (Quality &amp; Access)</span>
             </motion.div>
 
             <motion.div
@@ -92,7 +92,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               <span className="text-xl font-extrabold text-teal-950 font-mono tabular-nums mt-0.5 block">
                 {routineCare.easeScore}/100
               </span>
-              <span className="text-[10px] text-teal-800 font-medium">Private GP in 24–48h</span>
+              <span className="text-[10px] text-teal-800 font-medium">Indicative Private Access</span>
             </motion.div>
 
             <motion.div

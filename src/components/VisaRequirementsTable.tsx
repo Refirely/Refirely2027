@@ -52,7 +52,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
     const bankBuffer = c.id === 'thailand'
       ? '800,000 THB (~$22,500 USD) deposited in a Thai bank, or pension certification'
       : c.id === 'portugal'
-      ? '€11,040 single / €16,560 couple (12× 2026 €920/mo SMN; 2027 expected: €11,640 single / €17,460 couple pending decree)'
+      ? 'Typical evidence: €11,040 single / €16,560 couple (12× 2026 €920/mo RMMG floor; 2027 exp.: €11,640 / €17,460 pending decree). Statutory floor—consulates review dependants & evidence individually.'
       : c.id === 'spain'
       ? 'Proof of €28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'
@@ -104,7 +104,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
     const renewalCadence = c.id === 'panama' || c.id === 'peru'
       ? 'Permanent status; valid for life with periodic entry'
       : c.id === 'portugal'
-      ? 'Renewable every 2–3 years; 5 yrs to Permanent Residency; min. 7 yrs (EU/CPLP) to 10 yrs (Non-EU) for Citizenship (2026 Law)'
+      ? 'Renewable 2–3 yrs; 5 yrs PR (+A2). Citizenship (Law 1/2026): 7 yrs EU/CPLP or 10 yrs non-EU for post-May 19, 2026 filings (verify clock with a PT lawyer).'
       : c.id === 'spain' || c.id === 'france' || c.id === 'greece' || c.id === 'italy' || c.id === 'czech-republic' || c.id === 'poland' || c.id === 'romania' || c.id === 'estonia' || c.id === 'slovakia'
       ? 'Renewable every 1–3 years; eligible for EU Long-Term / Permanent Residency after 5 years'
       : c.id === 'finland'
@@ -117,7 +117,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
 
     // 6. Physical Stay Obligation
     const stayRequirement = c.id === 'portugal'
-      ? 'Average 8 months/year in-country (or 6 consecutive months)'
+      ? 'Max absence: 6 consecutive or 8 non-consecutive months per permit period. Tax warning: >183 days OR habitual dwelling triggers tax residency; no visa exempts you.'
       : c.id === 'spain'
       ? '183 days per year to maintain residency renewals'
       : c.id === 'andorra'
@@ -135,9 +135,12 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : 'Minimum 3 to 6 months annually to preserve renewal eligibility';
 
     // 7. Work & Economic Rights
-    const workRights = c.visa.allowedToWork
-      ? 'Remote digital work, passive investments, and overseas client freelancing permitted'
-      : 'Strictly passive income only (pensions, dividends, rental income); local employment prohibited';
+    const workRights =
+      c.id === 'portugal'
+        ? 'Qualification vs. permit rights: D7 requires passive income to qualify; once a residence permit is issued, Art. 83 (Law 23/2007) generally allows employment and self-employment.'
+        : c.visa.allowedToWork
+        ? 'Remote digital work, passive investments, and overseas client freelancing permitted'
+        : 'Strictly passive income only (pensions, dividends, rental income); local employment prohibited';
 
     // 8. Health Insurance & Medical Clearances
     const medicalReq = c.id === 'spain'
@@ -203,7 +206,11 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         icon: <Briefcase className="w-4 h-4 text-violet-600" />,
         detail: 'Permitted Economic Activities',
         requirement: workRights,
-        notes: c.visa.allowedToWork ? 'Allows remote international earnings.' : 'Preserves retirement nature of permit.',
+        notes: c.id === 'portugal'
+          ? 'Confirm post-permit scope & tax reporting with a PT lawyer.'
+          : c.visa.allowedToWork
+          ? 'Allows remote international earnings.'
+          : 'Preserves retirement nature of permit.',
       },
       {
         category: 'Medical & Police Clearances',

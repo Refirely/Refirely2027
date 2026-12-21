@@ -12,12 +12,12 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
       allowedActivities: 'Tourism, exploratory neighborhood scouting, attending property viewings, healthcare visits. Local employment prohibited.',
       processingMethod: 'Visa-free stamp on arrival for US, Canada, UK, Australia, EU passport holders.',
       processingTime: 'Instant on border entry',
-      estimatedCost: 'Free ($0) entry stamp; ETIAS fee is €20 (not yet live, no confirmed start date; anticipated 2027; waived under 18 / over 70 — travel-europe.europa.eu)',
+      estimatedCost: 'Free ($0) entry stamp; ETIAS fee is €20 (not yet live; scheduled Q4 2026 / no confirmed active collection date; waived under 18 / over 70 — travel-europe.europa.eu/etias)',
       idealFor: 'Retirees scouting coastal towns in the Algarve, Cascais, or Silver Coast before committing to full residency.',
       keyConditions: [
-        'Strict 90-day cap across the entire European Schengen zone in any 180-day period.',
-        'Must hold valid passport with min. 3 months validity beyond intended exit date.',
-        'Return or onward flight ticket required at border control.',
+        'Strict 90-day cap across the entire European Schengen zone in any 180-day period (verify rules for your exact passport nationality).',
+        'Passport must be less than 10 years old and valid for at least 3 months beyond intended exit date.',
+        'Return or onward flight ticket and proof of sufficient funds may be checked at border control.',
       ],
     },
     {

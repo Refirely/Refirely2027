@@ -1,13 +1,18 @@
 export interface CountryDossierFreshness {
+  editionVersion: string;
   lastCollectedDate: string;
   lastCollectedShort: string;
   auditCycle: string;
+  updatePolicy: string;
   primaryAuthority: string;
   latestRegulatoryHighlight: string;
 }
 
-export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 20, 2026';
-export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 20, 2026';
+export const DOSSIER_EDITION_VERSION = 'v2.4';
+export const DOSSIER_UPDATE_POLICY =
+  'Quarterly benchmark review (FX, rents, living costs) plus ad-hoc editions following major statutory immigration or tax reforms.';
+export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 21, 2026';
+export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 21, 2026';
 
 const LONG_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',
@@ -45,9 +50,9 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   }
 > = {
   portugal: {
-    primaryAuthority: 'AIMA (Agência para a Integração, Migrações e Asilo), Organic Law No. 1/2026 & Autoridade Tributária',
+    primaryAuthority: 'AIMA (RMA 2025 & Declaração de Alojamento), Diário da República (Lei Orgânica n.º 1/2026, Lei n.º 23/2007 Art. 83, Portaria n.º 1563/2007) & Autoridade Tributária',
     latestRegulatoryHighlight:
-      'Enacted under Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026, effective May 19, 2026): Portugal replaced the old 5-year citizenship rule. Citizenship by naturalization now requires a minimum of 7 years of legal residency (EU/EEA & CPLP) or 10 years (US, UK, Canadian & other non-EU nationals), with the clock starting from the first physical residence card issue date. Permanent Residency remains at 5 years (with A2 Portuguese). 2026 D7 baseline: €920/mo (€11,040 single buffer) and D8: €3,680/mo; 2027 expected: €970/mo (D8 €3,880/mo), pending official decree. IFICI (NHR 2.0) excludes foreign and domestic pensions.',
+      'Organic Law No. 1/2026 (eff. May 19, 2026) applies new naturalization periods (7 yrs EU/CPLP; 10 yrs non-EU) to applications submitted after entry into force, while pending applications retain the prior wording—confirm timeline calculation with a Portuguese immigration lawyer. D7 statutory baseline (Portaria n.º 1563/2007): €920/mo (+50% spouse, +30% child) is a legal floor, not a universal approval guarantee. IFICI (NHR 2.0) excludes pensions; IRS brackets per OE 2026 & Decreto-Lei n.º 212/2026.',
   },
   spain: {
     primaryAuthority: 'Ministerio de Inclusión, Seguridad Social y Migraciones & Extranjería',
@@ -115,20 +120,24 @@ export function getCountryDossierFreshness(
   const specific = COUNTRY_REGULATORY_UPDATES[countryId];
   if (specific) {
     return {
+      editionVersion: DOSSIER_EDITION_VERSION,
       lastCollectedDate: formatted.long,
       lastCollectedShort: formatted.short,
-      auditCycle: 'Q4 2026 Statutory & Consular Audit',
+      auditCycle: `Edition ${DOSSIER_EDITION_VERSION} · Q4 2026 Review`,
+      updatePolicy: DOSSIER_UPDATE_POLICY,
       primaryAuthority: specific.primaryAuthority,
       latestRegulatoryHighlight: specific.latestRegulatoryHighlight,
     };
   }
 
   return {
+    editionVersion: DOSSIER_EDITION_VERSION,
     lastCollectedDate: formatted.long,
     lastCollectedShort: formatted.short,
-    auditCycle: 'Q4 2026 Statutory & Consular Audit',
+    auditCycle: `Edition ${DOSSIER_EDITION_VERSION} · Q4 2026 Review`,
+    updatePolicy: DOSSIER_UPDATE_POLICY,
     primaryAuthority: `${countryName || 'National'} Immigration Directorate, Consular Schedules & Bilateral Tax Treaties`,
-    latestRegulatoryHighlight: `Verified on ${formatted.long} against current ${
+    latestRegulatoryHighlight: `Reviewed on ${formatted.long} against ${
       countryName || 'national'
     } consular visa solvency schedules, minimum-wage formulas, permanent residency & naturalization statutes, and Q4 2026 expat cost-of-living benchmarks.`,
   };

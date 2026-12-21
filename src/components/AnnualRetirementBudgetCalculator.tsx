@@ -308,9 +308,9 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
               ≈ {formatLocal(recommendedNestEggUSD)}
             </div>
           </div>
-          <div className="mt-4 pt-3 border-t border-amber-200/70 text-[11px] text-indigo-900 flex items-center justify-between">
-            <span>Rule:</span>
-            <span className="font-bold">4% Safe Perpetual Withdrawal</span>
+          <div className="mt-4 pt-3 border-t border-amber-200/70 text-[11px] text-indigo-900 flex items-center justify-between gap-2">
+            <span>Rule (incl. periodic):</span>
+            <span className="font-bold">4% Planning Assumption (not guaranteed)</span>
           </div>
         </motion.div>
       </div>
