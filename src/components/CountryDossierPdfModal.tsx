@@ -16,6 +16,10 @@ import {
   preloadDossierBrandAssets,
   getActivePdfTypographyInfo,
 } from '../utils/exportCountryDossierPdf';
+import {
+  generateDossierPreviewPdf,
+  generateDossierContentsPdf,
+} from '../utils/exportDossierPreviewAndContentsPdf';
 import { getFaqsForCountry } from '../data/countryFaqs';
 import { getCountryHealthcareProfile } from '../data/countryHealthcare';
 import { getCountryTravelMobility } from '../data/countryTravelMobility';
@@ -53,6 +57,8 @@ import {
   Lock,
   UserCheck,
   Store,
+  Eye,
+  ListTree,
 } from 'lucide-react';
 
 interface CountryDossierPdfModalProps {
@@ -106,6 +112,10 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
 
   const [isGenerating, setIsGenerating] = useState(false);
   const [exportSuccess, setExportSuccess] = useState(false);
+  const [isGeneratingPreview, setIsGeneratingPreview] = useState(false);
+  const [previewSuccess, setPreviewSuccess] = useState(false);
+  const [isGeneratingIndex, setIsGeneratingIndex] = useState(false);
+  const [indexSuccess, setIndexSuccess] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -118,6 +128,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         includeCustomisedForYou: !shouldBeCommercial,
       }));
       setExportSuccess(false);
+      setPreviewSuccess(false);
+      setIndexSuccess(false);
     }
   }, [isOpen, forceCommercialEdition, isOwnerAdmin]);
 
@@ -302,6 +314,34 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     window.print();
   };
 
+  // Free & ungated: 6-page Illustrated Showcase Preview PDF (available to everyone)
+  const handleDownloadFreePreview = async () => {
+    setIsGeneratingPreview(true);
+    setPreviewSuccess(false);
+    try {
+      await generateDossierPreviewPdf(country, options, estimatedPageCount);
+      setPreviewSuccess(true);
+    } catch (err) {
+      console.error('Failed to generate preview PDF:', err);
+    } finally {
+      setIsGeneratingPreview(false);
+    }
+  };
+
+  // Free & ungated: 1-page Master Index / Contents PDF (available to everyone)
+  const handleDownloadFreeIndex = async () => {
+    setIsGeneratingIndex(true);
+    setIndexSuccess(false);
+    try {
+      await generateDossierContentsPdf(country, options, estimatedPageCount);
+      setIndexSuccess(true);
+    } catch (err) {
+      console.error('Failed to generate contents index PDF:', err);
+    } finally {
+      setIsGeneratingIndex(false);
+    }
+  };
+
   const activeSectionsCount = Object.values(options).filter(Boolean).length;
 
   return (
@@ -334,7 +374,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   id="pdf-export-modal-title"
                   className="text-base sm:text-lg font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent"
                 >
-                  {country.flag} {country.name} — Official {estimatedPageCount}-Page Master Dossier Studio
+                  {country.flag} {country.name} — Independent {estimatedPageCount}-Page Master Dossier Studio
                 </h2>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-teal-500/15 via-indigo-500/15 to-amber-500/15 text-indigo-950 border border-indigo-300/80">
                   <Sparkles className="w-3 h-3 text-indigo-600" />
@@ -356,7 +396,43 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={handleDownloadFreeIndex}
+              disabled={isGeneratingIndex}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-indigo-200 bg-white text-indigo-900 hover:bg-indigo-50 disabled:opacity-60 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+              title="Free 1-page Contents & Major Chapters Index PDF (no signup required)"
+            >
+              <ListTree className="w-3.5 h-3.5 text-indigo-600" />
+              <span>
+                {isGeneratingIndex
+                  ? 'Building Index...'
+                  : indexSuccess
+                  ? '1-Page Index ✓'
+                  : 'Free 1-Page Index'}
+              </span>
+            </motion.button>
+
+            <motion.button
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              onClick={handleDownloadFreePreview}
+              disabled={isGeneratingPreview}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 disabled:opacity-60 text-xs font-bold transition-colors shadow-2xs cursor-pointer"
+              title="Free 6-page Illustrated Showcase Preview PDF with charts, photos & infographics (no signup required)"
+            >
+              <Eye className="w-3.5 h-3.5 text-emerald-700" />
+              <span>
+                {isGeneratingPreview
+                  ? 'Building Preview...'
+                  : previewSuccess
+                  ? 'Preview PDF ✓'
+                  : 'Free Preview PDF'}
+              </span>
+            </motion.button>
+
             <motion.button
               whileHover={{ y: -1 }}
               whileTap={{ scale: 0.96 }}
@@ -671,7 +747,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <div className="space-y-2 pt-1">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-800 border border-indigo-200">
                       <Sparkles className="w-3 h-3 text-amber-500" />
-                      Official Master Retirement Dossier · {estimatedPageCount}-Page Edition
+                      Independent Master Retirement Dossier · {estimatedPageCount}-Page Edition
                     </span>
 
                     <div className="flex items-center justify-center gap-3 pt-1">
