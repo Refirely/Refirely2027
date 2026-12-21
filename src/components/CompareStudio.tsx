@@ -1,11 +1,16 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { Country } from '../types';
-import { SHORT_TERM_VISA_DATABASE } from '../data/shortTermVisas';
 import { CountryFlag } from './CountryFlag';
 import { CountryRadarChart, SLOT_THEMES } from './CountryRadarChart';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
-import { Plus, X, ArrowRight, Check, Sun, Shield, HeartHandshake, FileCheck, SlidersHorizontal, Scale, Search, Award, Lock, Sparkles, Loader2, AlertCircle, Radar } from 'lucide-react';
+import {
+  getCountryComparisonMetrics,
+  computeComparisonWinners,
+  generateComparisonPdf,
+} from '../utils/exportComparisonPdf';
+import { DOSSIER_EDITION_VERSION } from '../utils/dossierFreshness';
+import { Plus, X, ArrowRight, Check, SlidersHorizontal, Scale, Search, Award, Lock, Sparkles, Loader2, AlertCircle, Radar, Download, Trophy, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import compareDestinationsHeroImg from '../assets/images/compare_destinations_hero_1797505243016.jpg';
 
@@ -48,6 +53,9 @@ export const CompareStudio: React.FC = () => {
   const [authError, setAuthError] = useState<string | null>(null);
   const [unlockedBanner, setUnlockedBanner] = useState<string | null>(null);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const [pdfSuccess, setPdfSuccess] = useState(false);
+  const [pdfError, setPdfError] = useState<string | null>(null);
 
   const handleToggleCompareWithGate = (countryId: string) => {
     // Always allow removing an already-selected country
@@ -127,6 +135,67 @@ export const CompareStudio: React.FC = () => {
         .filter((c): c is Country => Boolean(c)),
     [countries, comparedCountryIds]
   );
+
+  const comparedMetrics = useMemo(
+    () => comparedCountries.map(c => getCountryComparisonMetrics(c)),
+    [comparedCountries]
+  );
+
+  const comparisonWinners = useMemo(
+    () => computeComparisonWinners(comparedMetrics),
+    [comparedMetrics]
+  );
+
+  const executePdfExport = async () => {
+    if (comparedCountries.length === 0 || isGeneratingPdf) return;
+    setPdfError(null);
+    setPdfSuccess(false);
+    setIsGeneratingPdf(true);
+    try {
+      await generateComparisonPdf(comparedCountries);
+      setPdfSuccess(true);
+      setTimeout(() => setPdfSuccess(false), 4500);
+    } catch {
+      setPdfError('Could not generate the comparison PDF. Please try again.');
+    } finally {
+      setIsGeneratingPdf(false);
+    }
+  };
+
+  const handleDownloadComparisonPdf = () => {
+    if (comparedCountries.length === 0) return;
+    const names = comparedCountries.map(c => c.name);
+    const label =
+      names.length === 1
+        ? names[0]
+        : names.length === 2
+        ? `${names[0]} vs. ${names[1]}`
+        : `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}`;
+
+    if (isGuestUser) {
+      openAuthModal(
+        'signup',
+        {
+          badge: 'FREE VISUAL PDF BRIEFING',
+          title: `Download Your ${label} Visual Comparison PDF`,
+          subtitle: `Unlock a gorgeous, multicolored 6-page landscape report packed with destination photography, overlaid radar charts, FIRE nest-egg graphs, and 50+ side-by-side metrics. Sign up or sign in free to download instantly.`,
+          perks: [
+            'Real destination hero photos & color-coded Category Winner strip',
+            'Retina Radar overlay, Budget/Rent bars & 4% vs. 3.5% FIRE graphs',
+            'Full visa, tenancy, healthcare, safety, reception & climate tables',
+          ],
+          ctaLabel: 'Create Free Account & Download PDF',
+          pageCount: 6,
+        },
+        () => {
+          void executePdfExport();
+        }
+      );
+      return;
+    }
+
+    void executePdfExport();
+  };
 
   const availableCountriesToAdd = useMemo(() => {
     return countries
@@ -260,14 +329,56 @@ export const CompareStudio: React.FC = () => {
               </div>
 
               {comparedCountries.length > 0 && (
-                <button
-                  type="button"
-                  onClick={clearComparedCountries}
-                  className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 hover:text-rose-900 transition-colors cursor-pointer inline-flex items-center gap-1.5"
-                >
-                  <X className="w-3.5 h-3.5" />
-                  <span>Clear All</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleDownloadComparisonPdf}
+                    disabled={isGeneratingPdf}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm disabled:opacity-60 ${
+                      isGuestUser
+                        ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white shadow-indigo-600/20'
+                        : pdfSuccess
+                        ? 'bg-emerald-600 text-white'
+                        : 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 hover:from-teal-500 hover:to-violet-500 text-white shadow-teal-600/20'
+                    }`}
+                    title={
+                      isGuestUser
+                        ? 'Sign up free to download the multicolored visual comparison PDF'
+                        : 'Download multicolored 6-page visual comparison PDF'
+                    }
+                  >
+                    {isGeneratingPdf ? (
+                      <>
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <span>Building PDF...</span>
+                      </>
+                    ) : pdfSuccess ? (
+                      <>
+                        <Check className="w-3.5 h-3.5" />
+                        <span>PDF Downloaded</span>
+                      </>
+                    ) : isGuestUser ? (
+                      <>
+                        <Lock className="w-3.5 h-3.5 text-amber-200" />
+                        <span>Download PDF Report</span>
+                      </>
+                    ) : (
+                      <>
+                        <Download className="w-3.5 h-3.5" />
+                        <span>Download PDF Report</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={clearComparedCountries}
+                    className="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-bold text-rose-700 hover:text-rose-900 transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                    <span>Clear All</span>
+                  </button>
+                </div>
               )}
             </div>
           </div>
@@ -500,179 +611,464 @@ export const CompareStudio: React.FC = () => {
           </div>
         </div>
       ) : (
-        /* Comparison Table Container with Tabular figures */
-        <div className="mt-6 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-xs">
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs sm:text-sm divide-y divide-slate-200">
-              
-              {/* Table Header: Country Cards */}
-              <thead className="bg-slate-50 text-slate-900 font-semibold">
-                <tr>
-                  <th className="py-4 px-4 w-48 text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-100/50">
-                    Empirical Parameter
-                  </th>
-                  {comparedCountries.map((c, idx) => {
-                    const slotTheme = SLOT_THEMES[idx % SLOT_THEMES.length];
-                    return (
-                      <th key={c.id} className="py-4 px-4 min-w-[210px] align-top">
-                        <div className="flex items-start justify-between gap-2 mb-2">
-                          <div className="flex items-center gap-2">
-                            <CountryFlag countryCode={c.code} countryName={c.name} fallbackEmoji={c.flag} size="lg" className="rounded-xs" />
-                            <div>
-                              <div className="flex items-center gap-1.5">
-                                <span
-                                  className={`w-2.5 h-2.5 rounded-full ${slotTheme.dotBg} shrink-0`}
-                                  title={`Radar Overlay Slot ${idx + 1}`}
-                                />
-                                <span className="text-base font-bold text-slate-900 block leading-tight">
-                                  {c.name}
-                                </span>
+        /* Enriched Comparison Studio Matrix */
+        <div className="mt-6 space-y-4">
+          {/* Category Leaders Summary Strip (shown for 2+ destinations) */}
+          {comparedMetrics.length >= 2 && comparisonWinners.length > 0 && (
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+              {comparisonWinners.map(win => {
+                const slotTheme = SLOT_THEMES[win.slotIndex % SLOT_THEMES.length];
+                return (
+                  <div
+                    key={win.label}
+                    className={`p-3 rounded-xl border ${slotTheme.cardBg} shadow-2xs flex flex-col justify-between gap-1`}
+                  >
+                    <div className="flex items-center justify-between gap-1">
+                      <span className={`text-[9.5px] font-extrabold uppercase tracking-wider ${slotTheme.scoreText}`}>
+                        {win.label}
+                      </span>
+                      <Trophy className={`w-3.5 h-3.5 ${slotTheme.scoreText} shrink-0`} />
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-2 h-2 rounded-full ${slotTheme.dotBg} shrink-0`} />
+                      <span className="text-sm font-extrabold text-slate-900 truncate">{win.countryName}</span>
+                    </div>
+                    <span className="text-xs font-mono font-bold text-slate-700 tabular-nums">{win.value}</span>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs">
+            {/* Table Action Toolbar with Gated Multicolored PDF Button */}
+            <div className="px-4 sm:px-5 py-3.5 bg-gradient-to-r from-slate-50 via-indigo-50/40 to-teal-50/40 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900">
+                    Detailed Side-by-Side Matrix
+                  </h3>
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-indigo-100/80 border border-indigo-200 text-[10px] font-bold text-indigo-900">
+                    Edition {DOSSIER_EDITION_VERSION} · 50+ Metrics
+                  </span>
+                </div>
+                <p className="text-[11px] text-slate-600 mt-0.5">
+                  Reconciled Loaded FIRE budgets, tenancy norms, emergency lines, solo-female safety, reception &amp; climate benchmarks.
+                </p>
+              </div>
+
+              <div className="flex flex-col items-start sm:items-end gap-1">
+                <button
+                  type="button"
+                  onClick={handleDownloadComparisonPdf}
+                  disabled={isGeneratingPdf}
+                  className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-2 shadow-sm disabled:opacity-60 ${
+                    isGuestUser
+                      ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white shadow-indigo-600/20'
+                      : pdfSuccess
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-900 hover:bg-indigo-700 text-white'
+                  }`}
+                >
+                  {isGeneratingPdf ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Generating Visual PDF...</span>
+                    </>
+                  ) : pdfSuccess ? (
+                    <>
+                      <Check className="w-3.5 h-3.5" />
+                      <span>Comparison PDF Ready!</span>
+                    </>
+                  ) : isGuestUser ? (
+                    <>
+                      <Lock className="w-3.5 h-3.5 text-amber-200" />
+                      <span>Unlock Comparison PDF (Free)</span>
+                    </>
+                  ) : (
+                    <>
+                      <Download className="w-3.5 h-3.5" />
+                      <span>Download Visual PDF (6 Pages)</span>
+                    </>
+                  )}
+                </button>
+                {pdfError && (
+                  <span className="text-[11px] font-semibold text-rose-600">{pdfError}</span>
+                )}
+              </div>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm divide-y divide-slate-200">
+                {/* Table Header: Country Cards */}
+                <thead className="bg-slate-50 text-slate-900 font-semibold">
+                  <tr>
+                    <th className="py-4 px-4 w-52 text-xs font-semibold text-slate-500 uppercase tracking-wider bg-slate-100/60">
+                      Empirical Parameter
+                    </th>
+                    {comparedMetrics.map((m, idx) => {
+                      const c = m.country;
+                      const slotTheme = SLOT_THEMES[idx % SLOT_THEMES.length];
+                      return (
+                        <th key={c.id} className="py-4 px-4 min-w-[220px] align-top">
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <div className="flex items-center gap-2">
+                              <CountryFlag countryCode={c.code} countryName={c.name} fallbackEmoji={c.flag} size="lg" className="rounded-xs" />
+                              <div>
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className={`w-2.5 h-2.5 rounded-full ${slotTheme.dotBg} shrink-0`}
+                                    title={`Radar Overlay Slot ${idx + 1}`}
+                                  />
+                                  <span className="text-base font-bold text-slate-900 block leading-tight">
+                                    {c.name}
+                                  </span>
+                                </div>
+                                <span className="text-xs font-normal text-slate-500">{c.region} · {c.capital}</span>
                               </div>
-                              <span className="text-xs font-normal text-slate-500">{c.region}</span>
                             </div>
+
+                            <button
+                              onClick={() => toggleCompareCountry(c.id)}
+                              className="text-slate-400 hover:text-rose-600 p-1 cursor-pointer"
+                              title={`Remove ${c.name} from comparison`}
+                            >
+                              <X className="w-4 h-4" />
+                            </button>
                           </div>
 
                           <button
-                            onClick={() => toggleCompareCountry(c.id)}
-                            className="text-slate-400 hover:text-rose-600 p-1"
-                            title={`Remove ${c.name} from comparison`}
+                            onClick={() => navigateToCountry(c.id)}
+                            className="text-xs text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 mt-1 cursor-pointer"
                           >
-                            <X className="w-4 h-4" />
+                            <span>View Full Dossier</span>
+                            <ArrowRight className="w-3 h-3" />
                           </button>
-                        </div>
+                        </th>
+                      );
+                    })}
+                  </tr>
+                </thead>
 
-                        <button
-                          onClick={() => navigateToCountry(c.id)}
-                          className="text-xs text-orange-700 hover:text-orange-900 font-semibold inline-flex items-center gap-1 mt-1"
-                        >
-                          <span>View Full Dossier</span>
-                          <ArrowRight className="w-3 h-3" />
-                        </button>
-                      </th>
-                    );
-                  })}
-                </tr>
-              </thead>
-
-              <tbody className="divide-y divide-slate-100 text-xs">
-                
-                {/* Section: Financials & Cost */}
-                <tr className="bg-orange-50/40 font-semibold text-slate-700">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-orange-950 font-bold">
-                    Economic & Cost Indicators
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Single Monthly Budget</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-bold text-slate-900">
-                      ${c.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()} / mo
+                <tbody className="divide-y divide-slate-100 text-xs">
+                  {/* Section: Editorial Composite Scores & Hubs */}
+                  <tr className="bg-indigo-50/60 font-semibold">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-indigo-950 font-bold">
+                      Editorial Composite Scores &amp; Top Expat Hubs (Estimates)
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Couple Monthly Budget</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ${c.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()} / mo
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>3-Axis Lifestyle Index</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Health, Safety &amp; Walkability est.</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-indigo-700">
+                        {m.lifestyle3AxisScore} / 100
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Rent (1-Bed Center)</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ${c.costOfLiving.rent1BedCenterUSD} / mo
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>6-Axis Composite Score</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Editorial balanced mean</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-teal-700">
+                        {m.composite6AxisScore} / 100
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Rent (Outside Center)</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ${c.costOfLiving.rent1BedOutsideUSD} / mo
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Top Expat Cities / Hubs</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        {m.topHubsSummary}
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Financials, FIRE & Cost */}
+                  <tr className="bg-orange-50/50 font-semibold text-slate-700">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-orange-950 font-bold">
+                      Economic, FIRE Targets &amp; Cost Indicators
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Meal (Inexpensive Diner)</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ${c.costOfLiving.mealInexpensiveUSD.toFixed(2)}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Single Monthly Budget (Core)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-slate-900">
+                        ${m.coreSingleMo.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr className="bg-teal-50/30">
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>Fully Loaded Single Budget</span>
+                      <span className="block text-[10px] text-teal-700 font-normal">Incl. annualized periodic reserve</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-extrabold text-teal-800">
+                        ${m.loadedSingleMo.toLocaleString('en-US')} / mo
+                        <span className="block text-[10px] font-normal text-slate-500">
+                          +${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
 
-                {/* Section: Visa & Immigration */}
-                <tr className="bg-purple-50/40 font-semibold text-slate-700">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-purple-950 font-bold">
-                    Visa & Legal Framework
-                  </td>
-                </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Couple Monthly Budget (Core)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.coreCoupleMo.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Retirement Visa Name</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-medium text-slate-800">
-                      {c.visa.retirementVisaName}
+                  <tr className="bg-teal-50/30">
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>Fully Loaded Couple Budget</span>
+                      <span className="block text-[10px] text-teal-700 font-normal">Incl. annualized periodic reserve</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-teal-800">
+                        ${m.loadedCoupleMo.toLocaleString('en-US')} / mo
+                        <span className="block text-[10px] font-normal text-slate-500">
+                          +${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Min. Monthly Income Required</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-bold text-slate-900">
-                      ${c.visa.minimumIncomeUSD.toLocaleString()} / mo
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>4.0% SWR FIRE (Single, Loaded)</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Planning assumption (25× loaded)</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-indigo-800">
+                        ${m.loadedFire4Single.toLocaleString('en-US')}
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Processing Timeline</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ~{c.visa.processingMonths} months
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>3.5% Conservative FIRE (Single)</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Planning assumption (28.6× loaded)</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.loadedFire35Single.toLocaleString('en-US')}
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Pathway to Permanent Residency</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 text-slate-700">
-                      {c.visa.pathwayToPR}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>4.0% SWR FIRE (Couple, Loaded)</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Planning assumption (25× loaded)</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-semibold text-indigo-800">
+                        ${m.loadedFire4Couple.toLocaleString('en-US')}
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Tax Treatment on Foreign Pension</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
-                      {c.visa.taxStatus}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Rent (1-Bed Center)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Rent (2-Bed Center, avg)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.housing.avgNationalRent2BedCenterUSD.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Rent (Outside Center)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Monthly Utilities (avg)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.country.costOfLiving.utilitiesMonthlyUSD.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Groceries Index (NYC = 100)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        {m.country.costOfLiving.groceriesIndex} / 100
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Meal (Inexpensive Diner)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Verified Fiber Speed &amp; Cost</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        {m.nomad.verifiedInternetMbps} Mbps
+                        <span className="block text-[10px] font-normal text-slate-500">
+                          ~${m.housing.highSpeedInternetUSD.toLocaleString('en-US')} / mo
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Housing & Tenancy */}
+                  <tr className="bg-violet-50/50 font-semibold">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-violet-950 font-bold">
+                      Housing &amp; Tenancy Rules (Dec 2026 Snapshot)
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">
-                    <div>
-                      <span>Short-Stay & Trial Visas</span>
-                      <span className="block text-[10px] text-slate-400 font-normal">Snowbirding & Scouting</span>
-                    </div>
-                  </td>
-                  {comparedCountries.map(c => {
-                    const shorts = SHORT_TERM_VISA_DATABASE[c.id] || [];
-                    return (
-                      <td key={c.id} className="py-3 px-4 text-xs text-slate-700 leading-relaxed align-top">
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Broker Fee Norm</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        {m.housing.brokerAndFees.whoPaysBrokerFee}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Security Deposit &amp; Advance</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-600 leading-snug">
+                        {m.housing.brokerAndFees.securityDepositRequirement}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Rental Trend (YoY)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        <span className="font-mono font-bold text-slate-900 block">
+                          {m.housing.marketTrends.yearOverYearRentChange}
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">
+                          {m.housing.marketTrends.marketVelocity}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Visa & Immigration */}
+                  <tr className="bg-purple-50/50 font-semibold text-slate-700">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-purple-950 font-bold">
+                      Visa, Work Rights &amp; Legal Framework
+                    </td>
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Retirement Visa Name</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-medium text-slate-800">
+                        {m.country.visa.retirementVisaName}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Min. Monthly Income Baseline</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
+                        <span className="font-mono tabular-nums font-bold block">
+                          ${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo
+                        </span>
+                        {m.country.id === 'portugal' && (
+                          <span className="text-[10px] text-amber-800 block mt-0.5">
+                            EUR 920 floor; consulates may require higher buffers
+                          </span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Processing &amp; Consular Difficulty</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ~{m.country.visa.processingMonths} months
+                        <span className="block text-[10px] font-sans font-semibold text-slate-500">
+                          Difficulty: {m.country.visa.difficultyRating} / 5
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Work Rights Nuance</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                        {m.workRightsSummary}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Pathway to Permanent Residency</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-relaxed">
+                        {m.prPathwayDisplay}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Tax Treatment on Foreign Pension</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                        {m.taxSummaryNote}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <div>
+                        <span>Short-Stay &amp; Trial Visas</span>
+                        <span className="block text-[10px] text-slate-400 font-normal">Snowbirding &amp; Scouting</span>
+                      </div>
+                    </td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-700 leading-relaxed align-top">
                         <ul className="space-y-1">
-                          {shorts.map(s => (
+                          {m.shortTermVisas.map(s => (
                             <li key={s.id} className="text-[11px] leading-snug">
                               <span className="font-semibold text-slate-900 block">{s.name}</span>
                               <span className="text-slate-500 font-mono text-[10px]">{s.duration}</span>
@@ -680,175 +1076,363 @@ export const CompareStudio: React.FC = () => {
                           ))}
                         </ul>
                       </td>
-                    );
-                  })}
-                </tr>
+                    ))}
+                  </tr>
 
-                {/* Section: Healthcare & Quality of Life */}
-                <tr className="bg-orange-50/40 font-semibold text-slate-700">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-orange-950 font-bold">
-                    Healthcare & Safety
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Healthcare Quality Index</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
-                      {c.lifestyle.healthcareScore} / 100
+                  {/* Section: Healthcare & Emergency */}
+                  <tr className="bg-teal-50/50 font-semibold text-slate-700">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-teal-950 font-bold">
+                      Healthcare, Insurance &amp; Emergency Services
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Private Health Insurance</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      ~${c.costOfLiving.healthcareMonthlyUSD} / mo
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Healthcare Quality Index (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
+                        {m.country.lifestyle.healthcareScore} / 100
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Public Health System</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        {m.healthcare.routineCare.publicSystemName}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Private Health Insurance (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        ~${m.country.costOfLiving.healthcareMonthlyUSD.toLocaleString('en-US')} / mo
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Public Healthcare Access</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                        {m.country.lifestyle.publicHealthcareAccess}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">
+                      <span>Routine Care Ease &amp; GP Wait</span>
+                      <span className="block text-[10px] text-slate-400 font-normal">Indicative private clinic estimate</span>
                     </td>
-                  ))}
-                </tr>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        <span className="font-mono font-bold text-slate-900 block">
+                          {m.healthcare.routineCare.easeScore} / 100
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">
+                          {m.healthcare.routineCare.gpWaitTimePrivate}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Public Healthcare Access</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 text-xs text-slate-600">
-                      {c.lifestyle.publicHealthcareAccess}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Primary Emergency Numbers</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">
+                        <span className="font-mono font-bold text-rose-700 block">
+                          {m.healthcare.emergencyServices.emergencyNumberPrimary}
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">{m.emergency.englishStatus}</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Emergency Reliability (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        <span className="font-mono font-bold text-slate-900 block">
+                          {m.healthcare.emergencyServices.responseReliabilityScore} / 100
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">
+                          {m.healthcare.emergencyServices.responseVerdict}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Safety, Reception & Mobility */}
+                  <tr className="bg-emerald-50/50 font-semibold">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-emerald-950 font-bold">
+                      Safety, Mobility &amp; Expat Community Integration (Est.)
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Safety Index</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-semibold text-slate-800">
-                      {c.lifestyle.safetyScore} / 100
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Overall Safety Index (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-semibold text-slate-800">
+                        {m.country.lifestyle.safetyScore} / 100
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Solo Female Safety (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">
+                        <span className="font-mono font-bold text-slate-900 block">
+                          {m.soloFemale.soloFemaleSafetyScore} / 100
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">
+                          {m.soloFemale.nightWalkabilityVerdict}
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Couples / Solo Traveler Safety</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        Couples: {m.mobility.couples.safetyRating} / 100
+                        <span className="block">Solo: {m.mobility.solo.safetyRating} / 100</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Public Transit &amp; Walkability</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        Transit: {m.mobility.domesticTransit.publicTransitScore} / 100
+                        <span className="block">Walk: {m.country.lifestyle.walkabilityScore} / 100</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">English Proficiency</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-semibold text-slate-700">
+                        {m.country.lifestyle.englishProficiency}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Expat Reception Warmth</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">
+                        <span className="font-mono font-bold text-slate-900 block">
+                          {m.reception.warmthScore} / 100
+                        </span>
+                        <span className="text-[10.5px] text-slate-500">{m.reception.sentiment}</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Expat / Foreign Resident Size</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        {m.country.lifestyle.expatCommunitySize}
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Climate */}
+                  <tr className="bg-amber-50/50 font-semibold text-slate-700">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-amber-950 font-bold">
+                      Climate &amp; Weather Seasonality
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">English Proficiency</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-semibold text-slate-700">
-                      {c.lifestyle.englishProficiency}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Climate Category</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-800 font-medium">
+                        {m.country.climate.category}
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Annual Sunny Days</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-amber-700">
+                        {m.country.climate.annualSunnyDays} days
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Average Temperature</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
+                        {m.country.climate.averageTempC}°C ({Math.round((m.country.climate.averageTempC * 9) / 5 + 32)}°F)
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Humidity &amp; Rainy Months</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        <span className="font-mono font-semibold">{m.country.climate.humidityPercent}% humidity</span>
+                        <span className="block text-[10.5px] text-slate-500">Rain: {m.country.climate.rainyMonths}</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Best Months to Visit / Scout</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700">
+                        {m.country.climate.bestMonths}
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Food, Water & Gastronomy */}
+                  <tr className="bg-orange-50/40 font-semibold">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-orange-950 font-bold">
+                      Food, Water Safety &amp; Dietary Ease
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                {/* Section: Climate */}
-                <tr className="bg-amber-50/40 font-semibold text-slate-700">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-amber-950 font-bold">
-                    Climate & Weather
-                  </td>
-                </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Tap Water Safety</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 font-medium">
+                        {m.gastronomy.costsAndHygiene.waterSafety}
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Climate Category</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 text-slate-800 font-medium">
-                      {c.climate.category}
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Vegetarian / Vegan Ease</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-600 leading-snug">
+                        <span className="block font-medium text-slate-800">Veg: {m.gastronomy.dietaryRestrictions.vegetarianRating}</span>
+                        <span className="text-[10.5px] text-slate-500">Vegan: {m.gastronomy.dietaryRestrictions.veganRating}</span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Eating-Out Hygiene Score (Est.)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
+                        {m.gastronomy.costsAndHygiene.eatingOutHygieneScore} / 100
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Section: Demographics & Lifestyle */}
+                  <tr className="bg-purple-50/40 font-semibold text-slate-700">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-purple-950 font-bold">
+                      Demographics &amp; Social Culture
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Annual Sunny Days</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-bold text-amber-700">
-                      {c.climate.annualSunnyDays} days
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Median Age</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                        {m.country.demographics.medianAge} years
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Females per 100 Males (F:M Ratio)</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
+                        {m.country.demographics.femalesPer100Males.toFixed(1)} / 100 ({(m.country.demographics.femalesPer100Males / 100).toFixed(2)}:1)
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Youth Under 30 Population</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-semibold text-purple-700">
+                        {m.country.demographics.youngPopulationPercent}%
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Dating Openness Rating</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
+                        {m.country.demographics.datingRating} / 5
+                      </td>
+                    ))}
+                  </tr>
+
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Primary Language &amp; Currency</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                        {m.country.language}
+                        <span className="block text-[10.5px] text-slate-500">
+                          {m.country.currency} ({m.country.currencySymbol})
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+
+                  {/* Permanent Lifestyle & Adult Entertainment Section */}
+                  <tr className="bg-amber-50/50 font-semibold text-amber-900">
+                    <td colSpan={comparedMetrics.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider">
+                      Lifestyle, Nightlife &amp; Entertainment Dynamics
                     </td>
-                  ))}
-                </tr>
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Average Temperature</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
-                      {c.climate.averageTempC}°C ({Math.round((c.climate.averageTempC * 9)/5 + 32)}°F)
-                    </td>
-                  ))}
-                </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Nightlife Vibrancy</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-medium text-slate-800">
+                        {m.country.adultEntertainment.nightlifeVibrancy} ({m.country.adultEntertainment.nightlifeScore}/5)
+                      </td>
+                    ))}
+                  </tr>
 
-                {/* Section: Demographics & Lifestyle */}
-                <tr className="bg-purple-50/40 font-semibold text-slate-700">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider text-purple-950 font-bold">
-                    Demographics & Social Culture
-                  </td>
-                </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Adult Entertainment Score</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
+                        {m.country.adultEntertainment.adultEntertainmentScore} / 5
+                      </td>
+                    ))}
+                  </tr>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Median Age</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                      {c.demographics.medianAge} years
-                    </td>
-                  ))}
-                </tr>
+                  <tr>
+                    <td className="py-3 px-4 font-medium text-slate-900">Regulatory Framework</td>
+                    {comparedMetrics.map(m => (
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600">
+                        {m.country.adultEntertainment.legalStatus}
+                      </td>
+                    ))}
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Females per 100 Males (F:M Ratio)</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
-                      {c.demographics.femalesPer100Males.toFixed(1)} / 100 ♂ ({(c.demographics.femalesPer100Males / 100).toFixed(2)}:1)
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Youth Under 30 Population</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums font-semibold text-purple-700">
-                      {c.demographics.youngPopulationPercent}%
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Dating Openness Rating</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
-                      {c.demographics.datingRating} / 5
-                    </td>
-                  ))}
-                </tr>
-
-                {/* Permanent Lifestyle & Adult Entertainment Section */}
-                <tr className="bg-amber-50/50 font-semibold text-amber-900">
-                  <td colSpan={comparedCountries.length + 1} className="py-2.5 px-4 uppercase text-[11px] tracking-wider">
-                    Lifestyle, Nightlife &amp; Entertainment Dynamics
-                  </td>
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Nightlife Vibrancy</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-medium text-slate-800">
-                      {c.adultEntertainment.nightlifeVibrancy} ({c.adultEntertainment.nightlifeScore}/5)
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Adult Entertainment Score</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
-                      {c.adultEntertainment.adultEntertainmentScore} / 5
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <td className="py-3 px-4 font-medium text-slate-900">Regulatory Framework</td>
-                  {comparedCountries.map(c => (
-                    <td key={c.id} className="py-3 px-4 text-xs text-slate-600">
-                      {c.adultEntertainment.legalStatus}
-                    </td>
-                  ))}
-                </tr>
-
-              </tbody>
-            </table>
+            {/* Data Methodology & Edition v2.4 Caveat Footer */}
+            <div className="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-start gap-2.5 text-[11px] text-slate-600 leading-relaxed">
+              <Info className="w-4 h-4 text-indigo-500 shrink-0 mt-0.5" />
+              <p>
+                <strong className="text-slate-800">Methodology (Edition {DOSSIER_EDITION_VERSION} · Dec 2026 snapshot):</strong>{' '}
+                All 0–100 composite, healthcare, safety, reception, walkability, transit, and hygiene figures are ReFIREly editorial estimates. 4.0% and 3.5% FIRE targets are illustrative planning assumptions on Loaded budgets (incl. indicative periodic annual reserves), not guaranteed safe withdrawal rates. Rental prices reflect blended national medians; major expat neighborhoods often cost more. Verify visa floors, PR/citizenship timelines, post-permit work rights, and tax-residency rules with qualified local counsel before relocating.
+              </p>
+            </div>
           </div>
         </div>
       )}
