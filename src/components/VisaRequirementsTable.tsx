@@ -39,20 +39,20 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : 'Any age with qualifying passive pension / investment income';
 
     // 2. Financial Thresholds
-    const singleIncome = `$${c.visa.minimumIncomeUSD.toLocaleString()} USD / month`;
+    const singleIncome = `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
     const coupleIncome = c.id === 'portugal'
-      ? `$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString()} USD / mo (+50% for spouse)`
+      ? `€1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse)`
       : c.id === 'spain'
-      ? `$${Math.round(c.visa.minimumIncomeUSD * 1.25).toLocaleString()} USD / mo (+100% IPREM for spouse)`
+      ? `$${Math.round(c.visa.minimumIncomeUSD * 1.25).toLocaleString('en-US')} USD / mo (+100% IPREM for spouse)`
       : c.id === 'costa-rica' || c.id === 'panama' || c.id === 'mauritius' || c.id === 'united-arab-emirates'
-      ? `$${c.visa.minimumIncomeUSD.toLocaleString()} USD / mo (covers spouse)`
-      : `$${Math.round(c.visa.minimumIncomeUSD * 1.3).toLocaleString()} USD / mo (+30% dependent buffer)`;
+      ? `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / mo (covers spouse)`
+      : `$${Math.round(c.visa.minimumIncomeUSD * 1.3).toLocaleString('en-US')} USD / mo (+30% dependent buffer)`;
 
     // 3. Bank Deposit / Reserve
     const bankBuffer = c.id === 'thailand'
       ? '800,000 THB (~$22,500 USD) deposited in a Thai bank, or pension certification'
       : c.id === 'portugal'
-      ? 'Recommended €10,500–€15,000 buffer in Portuguese bank account'
+      ? '€11,040 single / €16,560 couple (12× 2026 €920/mo SMN; 2027 expected: €11,640 single / €17,460 couple pending decree)'
       : c.id === 'spain'
       ? 'Proof of €28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'

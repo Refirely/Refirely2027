@@ -45,9 +45,9 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   }
 > = {
   portugal: {
-    primaryAuthority: 'AIMA (Agência para a Integração, Migrações e Asilo) & Organic Law No. 1/2026',
+    primaryAuthority: 'AIMA (Agência para a Integração, Migrações e Asilo), Organic Law No. 1/2026 & Autoridade Tributária',
     latestRegulatoryHighlight:
-      'Enacted under Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026, effective May 19, 2026): Portugal replaced the old 5-year citizenship rule. Citizenship by naturalization now requires a minimum of 7 years of legal residency (for EU/EEA & CPLP Portuguese-speaking nationals) or 10 years (for US, UK, Canadian & other non-EU nationals), with the residency clock starting strictly from the date the first physical residence card is issued (not the application date). Permanent Residency remains available after 5 years of legal stay.',
+      'Enacted under Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026, effective May 19, 2026): Portugal replaced the old 5-year citizenship rule. Citizenship by naturalization now requires a minimum of 7 years of legal residency (EU/EEA & CPLP) or 10 years (US, UK, Canadian & other non-EU nationals), with the clock starting from the first physical residence card issue date. Permanent Residency remains at 5 years (with A2 Portuguese). 2026 D7 baseline: €920/mo (€11,040 single buffer) and D8: €3,680/mo; 2027 expected: €970/mo (D8 €3,880/mo), pending official decree. IFICI (NHR 2.0) excludes foreign and domestic pensions.',
   },
   spain: {
     primaryAuthority: 'Ministerio de Inclusión, Seguridad Social y Migraciones & Extranjería',

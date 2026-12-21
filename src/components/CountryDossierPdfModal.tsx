@@ -30,6 +30,7 @@ import {
   getCountryEmergencyHelpProfile,
   resolveEmbassyHelpForNationality,
 } from '../data/countryEmergencyHelp';
+import { getCountryDossierFreshness } from '../utils/dossierFreshness';
 import { CountryFlag } from './CountryFlag';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -50,6 +51,8 @@ import {
   Flame,
   PhoneCall,
   Lock,
+  UserCheck,
+  Store,
 } from 'lucide-react';
 
 interface CountryDossierPdfModalProps {
@@ -62,6 +65,8 @@ interface CountryDossierPdfModalProps {
   threads: CommunityThread[];
   meetups: ExpatMeetup[];
   discreetLifestyleEnabled: boolean;
+  /** Forces Gumroad-ready (unpersonalized, no name/email/exact timestamp) mode by default. */
+  forceCommercialEdition?: boolean;
 }
 
 export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
@@ -74,11 +79,14 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   threads,
   meetups,
   discreetLifestyleEnabled,
+  forceCommercialEdition = false,
 }) => {
-  const { trackDossierDownload, currentUserId, openAuthModal } = useApp();
+  const { trackDossierDownload, currentUserId, openAuthModal, isOwnerAdmin } = useApp();
+  const defaultCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
+  const [commercialEdition, setCommercialEdition] = useState<boolean>(defaultCommercial);
   const [options, setOptions] = useState<DossierExportOptions>({
     includeExecutiveSummary: true,
-    includePersonalReadinessAndJournal: true,
+    includePersonalReadinessAndJournal: !defaultCommercial,
     includeVisaAndLegal: true,
     includeShortTermVisas: true,
     includeHealthcareAndInsurance: true,
@@ -93,6 +101,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     includeRelocationFaqs: true,
     includeCommunityAndMeetups: true,
     includeEmergencyHelpAndEmbassy: true,
+    includeCustomisedForYou: !defaultCommercial,
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
@@ -101,8 +110,16 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   useEffect(() => {
     if (isOpen) {
       preloadDossierBrandAssets();
+      const shouldBeCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
+      setCommercialEdition(shouldBeCommercial);
+      setOptions(prev => ({
+        ...prev,
+        includePersonalReadinessAndJournal: !shouldBeCommercial,
+        includeCustomisedForYou: !shouldBeCommercial,
+      }));
+      setExportSuccess(false);
     }
-  }, [isOpen]);
+  }, [isOpen, forceCommercialEdition, isOwnerAdmin]);
 
   const faqs = useMemo(() => getFaqsForCountry(country), [country]);
   const shortVisas = useMemo(() => getShortTermVisasForCountry(country), [country]);
@@ -114,37 +131,41 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const housing = useMemo(() => getCountryHousingProfile(country), [country]);
   const gastronomy = useMemo(() => getCountryGastronomyProfile(country), [country]);
   const reception = useMemo(() => getCountryExpatReceptionProfile(country), [country]);
+  const freshness = useMemo(
+    () => getCountryDossierFreshness(country.id, country.name, country.lastVerified),
+    [country.id, country.name, country.lastVerified]
+  );
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
-  const effectiveViewerCountry = (
-    userProfile?.residingCountry ||
-    userProfile?.originCountry ||
-    ''
-  ).trim();
-  const effectiveNationality = (
-    userProfile?.digitalPassport?.nationality ||
-    userProfile?.originCountry ||
-    userProfile?.residingCountry ||
-    ''
-  ).trim();
+  const effectiveViewerCountry = commercialEdition
+    ? ''
+    : (userProfile?.residingCountry || userProfile?.originCountry || '').trim();
+  const effectiveNationality = commercialEdition
+    ? ''
+    : (
+        userProfile?.digitalPassport?.nationality ||
+        userProfile?.originCountry ||
+        userProfile?.residingCountry ||
+        ''
+      ).trim();
   const corridorReception = useMemo(
     () =>
-      isSignedInMember && effectiveViewerCountry
+      !commercialEdition && isSignedInMember && effectiveViewerCountry
         ? getCorridorReceptionNote(country, effectiveViewerCountry)
         : null,
-    [country, isSignedInMember, effectiveViewerCountry]
+    [country, commercialEdition, isSignedInMember, effectiveViewerCountry]
   );
   const embassyContact = useMemo(
     () =>
-      isSignedInMember && effectiveNationality
+      !commercialEdition && isSignedInMember && effectiveNationality
         ? resolveEmbassyHelpForNationality(country, effectiveNationality)
         : null,
-    [country, isSignedInMember, effectiveNationality]
+    [country, commercialEdition, isSignedInMember, effectiveNationality]
   );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
-  // Calculate dynamic page count based on selected sections (38 pages when all sections enabled)
+  // Calculate dynamic page count based on selected sections
   const estimatedPageCount = useMemo(() => {
-    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Page 36 Roadmap Pt1 + Page 37 Roadmap Pt2 + Page 38 Governance/Seal
+    let pages = 5; // Page 1 Cover + Page 2 Master TOC + Roadmap Pt1 + Roadmap Pt2 + Governance/Seal
     if (options.includeExecutiveSummary) pages += 2; // Ch 01 & 01B (2 pages)
     if (options.includeVisaAndLegal) pages += 2; // Ch 02 & 02B (2 pages)
     if (options.includeShortTermVisas) pages += 1; // Ch 03 (1 page)
@@ -159,6 +180,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     if (options.includeRelocationFaqs) pages += faqs.length > 4 ? 3 : 2; // Ch 17, 17B & 17C (3 pages)
     if (options.includeCommunityAndMeetups) pages += 2; // Ch 18 & 18B (2 pages)
     if (options.includeEmergencyHelpAndEmbassy) pages += 1; // Ch 18C (1 page)
+    if (options.includeCustomisedForYou) pages += 1; // Ch 18D (1 page)
     return pages;
   }, [options, faqs.length]);
 
@@ -172,7 +194,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const selectAllOptions = () => {
     setOptions({
       includeExecutiveSummary: true,
-      includePersonalReadinessAndJournal: true,
+      includePersonalReadinessAndJournal: !commercialEdition,
       includeVisaAndLegal: true,
       includeShortTermVisas: true,
       includeHealthcareAndInsurance: true,
@@ -187,6 +209,20 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       includeRelocationFaqs: true,
       includeCommunityAndMeetups: true,
       includeEmergencyHelpAndEmbassy: true,
+      includeCustomisedForYou: !commercialEdition,
+    });
+  };
+
+  const toggleCommercialEdition = () => {
+    setCommercialEdition(prev => {
+      const next = !prev;
+      setOptions(curr => ({
+        ...curr,
+        includePersonalReadinessAndJournal: !next,
+        includeCustomisedForYou: !next,
+      }));
+      setExportSuccess(false);
+      return next;
     });
   };
 
@@ -203,17 +239,24 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       freshSession?.isAuthenticated ?? (forceAuthenticated || isSignedInMember);
 
     // Record the download only after the member is authenticated
-    trackDossierDownload(country.id, country.name, `Comprehensive ${estimatedPageCount}-Page PDF Dossier`);
+    trackDossierDownload(
+      country.id,
+      country.name,
+      commercialEdition
+        ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
+        : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
+    );
     try {
       await generateCountryDossierPdf({
         country,
-        userProfile: activeProfile,
-        isAuthenticated: activeIsAuthenticated,
-        currentUserId: activeUserId,
-        journalEntry: activeJournalEntry,
+        userProfile: commercialEdition ? undefined : activeProfile,
+        isAuthenticated: commercialEdition ? false : activeIsAuthenticated,
+        currentUserId: commercialEdition ? 'commercial' : activeUserId,
+        journalEntry: commercialEdition ? undefined : activeJournalEntry,
         threads,
         meetups,
         options,
+        commercialEdition,
       });
       setExportSuccess(true);
     } finally {
@@ -300,9 +343,15 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200">
                   PDF Font: {activePdfFontInfo.label}
                 </span>
+                {commercialEdition && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300">
+                    <Store className="w-3 h-3 text-emerald-600" />
+                    Gumroad-Ready · No Name / Email / Time
+                  </span>
+                )}
               </div>
               <p className="text-xs text-slate-600 mt-0.5">
-                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing enclaves, food &amp; gastronomy, Solo Female safety &amp; vetted neighborhoods, local foreigner reception, Emergency Help &amp; Embassy contacts, FAQs &amp; 12-month execution roadmap.
+                Complete website intelligence in one vector PDF: 6-axis radar, 10-point visa matrix, 4-page healthcare &amp; insurance, budget calculator, housing enclaves, food &amp; gastronomy, Solo Female safety, local foreigner reception, Emergency Help, optional Customised for You (Embassy &amp; Nationality), FAQs &amp; 12-month execution roadmap.
               </p>
             </div>
           </div>
@@ -356,18 +405,48 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Column: Section Customizer (4 cols) */}
           <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-indigo-100 bg-gradient-to-b from-slate-50/90 via-indigo-50/25 to-teal-50/20 p-5 overflow-y-auto space-y-4">
+            {(isOwnerAdmin || forceCommercialEdition) && (
+              <div
+                className={`p-3.5 rounded-2xl border transition-all ${
+                  commercialEdition
+                    ? 'bg-emerald-50/90 border-emerald-300'
+                    : 'bg-amber-50/80 border-amber-300'
+                }`}
+              >
+                <label className="flex items-start gap-2.5 cursor-pointer select-none">
+                  <input
+                    type="checkbox"
+                    checked={commercialEdition}
+                    onChange={toggleCommercialEdition}
+                    className="mt-0.5 h-4 w-4 rounded accent-emerald-600 cursor-pointer"
+                  />
+                  <div className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
+                      <Store className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
+                      Gumroad-Ready Commercial Edition
+                    </span>
+                    <span className="text-[11px] text-slate-600 block mt-0.5 leading-snug">
+                      {commercialEdition
+                        ? `Removes personal name, email, exact download timestamp, random Control ID & user notes. Uses Data Reviewed (${freshness.lastCollectedDate}) & single-buyer license.`
+                        : 'Off: includes your personal name, email, timestamp, and nationality details.'}
+                    </span>
+                  </div>
+                </label>
+              </div>
+            )}
+
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                  Included Dossier Modules ({activeSectionsCount}/16)
+                  Included Dossier Modules ({activeSectionsCount}/17)
                 </h3>
               </div>
               <button
                 onClick={selectAllOptions}
                 className="text-[11px] font-bold text-indigo-700 hover:text-teal-700 hover:underline cursor-pointer whitespace-nowrap"
               >
-                Select All 16 Modules
+                Select All
               </button>
             </div>
 
@@ -474,16 +553,25 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 {
                   key: 'includeCommunityAndMeetups' as const,
                   label: '15. Expat Mentors, Meetups & Local Reception (2p)',
-                  desc: `${meetups.length} meetups, ${threads.length} discussions, local foreigner reception, sensitivities & residence corridor sentiment (Ch 18 & 18B).`,
+                  desc: `${meetups.length} meetups, ${threads.length} discussions, local foreigner reception & friction sensitivities (Ch 18 & 18B).`,
                   accent: 'border-amber-300 bg-amber-50/40',
                   checkBg: 'from-amber-500 to-orange-600',
                 },
                 {
                   key: 'includeEmergencyHelpAndEmbassy' as const,
-                  label: '16. Emergency Helplines & Official Embassy Contacts (1p)',
-                  desc: `Police (${emergencyHelp.helplines[0]?.number || hc.emergencyServices.emergencyNumberPrimary}), ambulance, Tourist Police, dialing rules & signed-in Embassy contacts (Ch 18C).`,
+                  label: '16. Emergency Helplines & Dialing Protocol (1p)',
+                  desc: `Police (${emergencyHelp.helplines[0]?.number || hc.emergencyServices.emergencyNumberPrimary}), ambulance, Tourist Police & dialing rules (Ch 18C).`,
                   accent: 'border-rose-300 bg-rose-50/40',
                   checkBg: 'from-rose-500 to-indigo-600',
+                },
+                {
+                  key: 'includeCustomisedForYou' as const,
+                  label: '17. Customised for You (Embassy & Nationality) (1p)',
+                  desc: commercialEdition
+                    ? 'Off by default for Gumroad. Strips personal name/email/nationality even if selected.'
+                    : 'Your nationality profile, official Embassy contacts, lost-passport desk & origin-corridor notes (Ch 18D).',
+                  accent: 'border-violet-300 bg-violet-50/40',
+                  checkBg: 'from-violet-600 to-teal-500',
                 },
               ].map(item => {
                 const checked = Boolean(options[item.key]);
@@ -615,8 +703,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                         Monthly Budget
                       </span>
                       <span className="font-mono font-extrabold text-xs sm:text-sm text-slate-900 mt-0.5 block">
-                        ${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()} / $
-                        {country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}
+                        ${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString('en-US')} / $
+                        {country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString('en-US')}
                       </span>
                       <span className="text-[10px] text-slate-500 block">Single / Couple</span>
                     </div>
@@ -625,7 +713,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                         Primary Visa
                       </span>
                       <span className="font-mono font-extrabold text-xs sm:text-sm text-slate-900 mt-0.5 block">
-                        ${country.visa.minimumIncomeUSD.toLocaleString()}/mo
+                        ${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo
                       </span>
                       <span className="text-[10px] text-slate-500 truncate block">
                         {country.visa.retirementVisaName}
@@ -660,11 +748,12 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                     <div className="flex items-center gap-2">
                       <BrandLogo variant="icon" size="sm" />
                       <span className="font-extrabold text-indigo-950">
-                        Provenance &amp; Audit Certificate:
+                        {commercialEdition ? 'Edition Details:' : 'Provenance & Audit Certificate:'}
                       </span>
                       <span>
-                        Prepared for {userProfile?.name || 'Valued ReFIREly Member'} ·{' '}
-                        {new Date().toLocaleDateString()}
+                        {commercialEdition
+                          ? `Master Reference Edition · Data Reviewed ${freshness.lastCollectedDate} · ReFIREly.com`
+                          : `Prepared for ${userProfile?.name || 'Valued ReFIREly Member'} · ${new Date().toLocaleDateString()}`}
                       </span>
                     </div>
                     <span className="font-mono text-[10px] font-extrabold text-indigo-900 bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">
@@ -716,7 +805,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 )}
 
                 {/* Preview Section 2: Personal Readiness & Journal */}
-                {options.includePersonalReadinessAndJournal && (isAuthenticated || journalEntry) && (
+                {!commercialEdition && options.includePersonalReadinessAndJournal && (isAuthenticated || journalEntry) && (
                   <section className="space-y-3">
                     <div className="border-l-4 border-violet-600 bg-gradient-to-r from-violet-50/90 to-indigo-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
@@ -949,10 +1038,10 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                     <div className="p-3.5 rounded-xl bg-amber-50/40 border border-amber-200 text-xs space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="font-bold text-slate-900">
-                          Single 4.0% SWR Capital: <strong className="text-amber-900 font-mono">${(country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25).toLocaleString()}</strong>
+                          Single 4.0% SWR Capital: <strong className="text-amber-900 font-mono">${(country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25).toLocaleString('en-US')}</strong>
                         </span>
                         <span className="font-bold text-slate-900">
-                          Couple 4.0% SWR Capital: <strong className="text-amber-900 font-mono">${(country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25).toLocaleString()}</strong>
+                          Couple 4.0% SWR Capital: <strong className="text-amber-900 font-mono">${(country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25).toLocaleString('en-US')}</strong>
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-600 leading-relaxed">
@@ -1119,32 +1208,21 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                       <p className="text-[11px] text-slate-600 leading-relaxed">
                         {reception.generalAttitude}
                       </p>
-                      {corridorReception ? (
-                        <div className="p-2.5 rounded-lg bg-white border border-indigo-200 text-[11px] text-slate-700">
-                          <span className="font-extrabold text-indigo-900 block">
-                            Embedded Personalized Corridor ({corridorReception.corridorLabel} · {corridorReception.affinityLevel}):
-                          </span>
-                          <span className="line-clamp-2 mt-0.5 block">
-                            {corridorReception.overview}
-                          </span>
-                        </div>
-                      ) : (
-                        <p className="text-[11px] text-slate-500 italic">
-                          Includes everyday openness highlights, housing/tourism friction watchouts, goodwill tips, and personalized corridor section.
-                        </p>
-                      )}
+                      <p className="text-[11px] text-slate-500 italic">
+                        Includes everyday openness highlights, housing/tourism friction watchouts, and practical local goodwill tips.
+                      </p>
                     </div>
                   </section>
                 )}
 
-                {/* Preview Section 16: Emergency Helplines, Dialing Protocol & Official Embassy Contacts */}
+                {/* Preview Section 16: Emergency Helplines & Dialing Protocol (Universal) */}
                 {options.includeEmergencyHelpAndEmbassy && (
                   <section className="space-y-3">
                     <div className="rounded-xl border border-rose-200 border-t-2 border-t-rose-500 bg-gradient-to-r from-rose-50/90 to-indigo-50/50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-2">
                         <PhoneCall className="w-3.5 h-3.5 text-rose-600 shrink-0" />
                         <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                          Chapter 18C · Emergency Helplines, Dialing Protocol &amp; Embassy Contacts (Page 35)
+                          Chapter 18C · Emergency Helplines &amp; Dialing Protocol
                         </h3>
                       </div>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-rose-100 text-rose-900 border border-rose-200">
@@ -1171,10 +1249,30 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                         </span>
                       </div>
                     </div>
+                    <p className="text-[11px] text-slate-500 italic">
+                      Universal numbers and local mobile/eSIM, landline, roaming &amp; VoIP dialing protocols. Nationality-specific Embassy contacts are in Chapter 18D (Customised for You).
+                    </p>
+                  </section>
+                )}
+
+                {/* Preview Section 17: Customised for You (Optional Nationality, Embassy & Corridor Brief) */}
+                {options.includeCustomisedForYou && (
+                  <section className="space-y-3">
+                    <div className="rounded-xl border border-violet-200 border-t-2 border-t-violet-500 bg-gradient-to-r from-violet-50/90 to-teal-50/50 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <UserCheck className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                        <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
+                          Chapter 18D · Customised for You: Embassy &amp; Nationality Brief
+                        </h3>
+                      </div>
+                      <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-violet-100 text-violet-900 border border-violet-200">
+                        Optional Chapter
+                      </span>
+                    </div>
                     {embassyContact ? (
                       <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-200 text-[11px] text-slate-700 space-y-1">
                         <div className="font-extrabold text-indigo-950">
-                          Personalized Consular Desk ({embassyContact.nationality} → {embassyContact.destinationCountry}): {embassyContact.missionName}
+                          Official Consular Desk ({embassyContact.nationality} → {embassyContact.destinationCountry}): {embassyContact.missionName}
                         </div>
                         <div className="font-mono text-slate-800">
                           24/7 Emergency: {embassyContact.emergencyPhone} · Email: {embassyContact.consularEmail} · Portal: {embassyContact.portalUrl}
@@ -1182,8 +1280,20 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                       </div>
                     ) : (
                       <p className="text-[11px] text-slate-500 italic">
-                        Includes local mobile/eSIM, landline, roaming dialing protocols, English Tourist Police numbers, and personalized official Embassy contacts when signed in with Digital Passport nationality.
+                        {commercialEdition
+                          ? 'Gumroad-Ready mode is ON: personal name, email, nationality & embassy data are stripped from this chapter.'
+                          : 'Includes your official Embassy contacts, lost-passport protocol & residence corridor sentiment once your Nationality is saved in Digital Passport.'}
                       </p>
+                    )}
+                    {corridorReception && (
+                      <div className="p-2.5 rounded-lg bg-white border border-indigo-200 text-[11px] text-slate-700">
+                        <span className="font-extrabold text-indigo-900 block">
+                          Residence Corridor ({corridorReception.corridorLabel} · {corridorReception.affinityLevel}):
+                        </span>
+                        <span className="line-clamp-2 mt-0.5 block">
+                          {corridorReception.overview}
+                        </span>
+                      </div>
                     )}
                   </section>
                 )}

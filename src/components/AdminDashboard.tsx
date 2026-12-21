@@ -17,6 +17,7 @@ import { AdminFeedbackManagement } from './AdminFeedbackManagement';
 import { AdminSocialPromoStudio } from './AdminSocialPromoStudio';
 import { AdminAccountingModule } from './AdminAccountingModule';
 import { AdminDossierDownloadsModule } from './AdminDossierDownloadsModule';
+import { CountryDossierPdfModal } from './CountryDossierPdfModal';
 import {
   AdminTasksRoadmapModule,
   loadStoredAdminTasks,
@@ -87,6 +88,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   const [pioneerInput, setPioneerInput] = useState<string>(String(earlyPioneerThreshold));
   const [isSavingThreshold, setIsSavingThreshold] = useState(false);
   const [pendingMentorAppsCount, setPendingMentorAppsCount] = useState<number>(0);
+  const [pdfExportCountry, setPdfExportCountry] = useState<Country | null>(null);
 
   React.useEffect(() => {
     setPioneerInput(String(earlyPioneerThreshold));
@@ -3137,8 +3139,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
 
                           <td className="py-3 px-4 text-right space-x-1 whitespace-nowrap">
                             <button
+                              onClick={() => setPdfExportCountry(c)}
+                              className="inline-flex items-center gap-1 px-2 py-1 rounded text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-[11px] cursor-pointer align-middle"
+                              title={`Download Gumroad-ready ${c.name} PDF dossier (no name, email, or exact timestamp)`}
+                            >
+                              <Download className="w-3.5 h-3.5" />
+                              <span>PDF</span>
+                            </button>
+
+                            <button
                               onClick={() => setEditingCountry(JSON.parse(JSON.stringify(c)))}
-                              className="p-1.5 rounded text-orange-700 hover:bg-orange-50 cursor-pointer"
+                              className="p-1.5 rounded text-orange-700 hover:bg-orange-50 cursor-pointer align-middle"
                               title="Edit Country Data"
                             >
                               <Edit className="w-3.5 h-3.5" />
@@ -3150,7 +3161,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                                   deleteCountry(c.id);
                                 }
                               }}
-                              className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer"
+                              className="p-1.5 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer align-middle"
                               title="Delete Country"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -4470,6 +4481,20 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             </form>
           </div>
         </div>
+      )}
+
+      {pdfExportCountry && (
+        <CountryDossierPdfModal
+          country={pdfExportCountry}
+          isOpen={Boolean(pdfExportCountry)}
+          onClose={() => setPdfExportCountry(null)}
+          userProfile={userProfile}
+          isAuthenticated={true}
+          threads={threads.filter(t => t.countryId === pdfExportCountry.id)}
+          meetups={meetups.filter(m => m.countryId === pdfExportCountry.id)}
+          discreetLifestyleEnabled={true}
+          forceCommercialEdition={true}
+        />
       )}
     </div>
   );

@@ -125,11 +125,11 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
     },
     legalRules: {
       standardLeaseDuration: 'Residential leases (Contrato de Arrendamento) are typically 1 to 3 years, automatically renewable.',
-      earlyTerminationNotice: 'By law, after completing 1/3 of the contract term (e.g. 4 months on a 1-year lease), tenant can exit with 60 to 90 days written registered notice (carta registada com aviso de receção).',
+      earlyTerminationNotice: 'Under Civil Code Art. 1098, after completing 1/3 of the contract or renewal term, a tenant may terminate early with written registered notice (carta registada com aviso de receção): 120 days for leases of 1 year or longer, or 60 days for leases shorter than 1 year.',
       tenantProtectionsAndRentCaps: 'Annual rent updates are legally tied to the National Statistics Institute (INE) inflation index. Landlords cannot arbitrarily raise rent during a multi-year lease.',
-      evictionRegulations: 'Portugal maintains strong tenant protections; arbitrary eviction is strictly illegal. Landlords must give 120 days non-renewal notice.',
+      evictionRegulations: 'Portugal maintains strong tenant protections; arbitrary eviction is strictly illegal. Landlord non-renewal notice depends on lease length under the Civil Code.',
       registrationRequirement: 'Mandatory: The landlord MUST register the lease electronically with the Portuguese Tax Authority (Finanças - Portal das Finanças). You need this official stamped registration to prove legal address for your D7/D8 residency visa!',
-      inventoryAndDepositReturn: 'An initial inventory inspection (auto de receção) must be signed. Landlords are legally required to refund the security deposit within 30 days after check-out minus documented repair invoices.',
+      inventoryAndDepositReturn: 'Sign a joint move-in/move-out inspection report (auto de vistoria). Portuguese Civil Code Art. 1076 caps the security deposit (caução) at 2 months’ rent but sets no statutory return deadline — explicitly specify the return timeline (typically upon key handover after inspection) in the lease.',
     },
     safeExpatNeighborhoods: [
       {

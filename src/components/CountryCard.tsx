@@ -49,6 +49,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     budgetMax,
     trackDossierDownload,
     currentPersona,
+    isOwnerAdmin,
   } = useApp();
 
   const saved = isCountrySaved(country.id);
@@ -77,15 +78,16 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     trackDossierDownload(country.id, country.name, 'Quick Country Card Dossier');
     void generateCountryDossierPdf({
       country,
-      userProfile: activeProfile,
-      isAuthenticated: freshSession?.isAuthenticated ?? true,
-      currentUserId: activeUserId,
-      journalEntry: activeJournalEntry,
+      userProfile: isOwnerAdmin ? undefined : activeProfile,
+      isAuthenticated: isOwnerAdmin ? false : (freshSession?.isAuthenticated ?? true),
+      currentUserId: isOwnerAdmin ? 'commercial' : activeUserId,
+      journalEntry: isOwnerAdmin ? undefined : activeJournalEntry,
       threads: threads.filter(t => t.countryId === country.id),
       meetups: meetups.filter(m => m.countryId === country.id),
+      commercialEdition: isOwnerAdmin,
       options: {
         includeExecutiveSummary: true,
-        includePersonalReadinessAndJournal: true,
+        includePersonalReadinessAndJournal: !isOwnerAdmin,
         includeVisaAndLegal: true,
         includeShortTermVisas: true,
         includeHealthcareAndInsurance: true,
@@ -100,6 +102,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
         includeRelocationFaqs: true,
         includeCommunityAndMeetups: true,
         includeEmergencyHelpAndEmbassy: true,
+        includeCustomisedForYou: !isOwnerAdmin,
       },
     });
   };

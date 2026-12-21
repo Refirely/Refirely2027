@@ -784,7 +784,7 @@ function buildGeneralQuestionPool(
     category: 'visa',
     categoryLabel: 'Visa Rules',
     format: 'multiple-choice',
-    prompt: `Which European haven dropped residential real estate from its Golden Visa program, pushing most retirees to the €870–€920/mo D7 passive income track?`,
+    prompt: `Which European haven dropped residential real estate from its Golden Visa program, pushing most retirees to the €920/mo D7 passive income track?`,
     options: shuffleArray([
       { id: 'portugal', label: 'Portugal', flag: '🇵🇹', countryCode: 'PT' },
       { id: 'greece', label: 'Greece', flag: '🇬🇷', countryCode: 'GR' },
@@ -792,7 +792,7 @@ function buildGeneralQuestionPool(
       { id: 'cyprus', label: 'Cyprus', flag: '🇨🇾', countryCode: 'CY' },
     ]),
     correctOptionId: 'portugal',
-    didYouKnow: `Portugal removed direct residential real estate purchases from Golden Visa eligibility, making the D7 (~$${pt?.visa.minimumIncomeUSD || 990}/mo passive income) and D8 Nomad tracks the top relocation pathways.`,
+    didYouKnow: `Portugal removed direct residential real estate purchases from Golden Visa eligibility, making the D7 (~$${pt?.visa.minimumIncomeUSD || 1000}/mo passive income) and D8 Nomad tracks the top relocation pathways.`,
     highlightCountries: ['Portugal'],
   });
 
@@ -808,7 +808,7 @@ function buildGeneralQuestionPool(
         { id: 'italy', label: 'Italy', subLabel: '7% Mezzogiorno Retiree Regime', flag: it.flag, countryCode: it.code },
         { id: 'france', label: 'France', subLabel: 'Progressive residency tax', flag: fr.flag, countryCode: fr.code },
         { id: 'spain', label: 'Spain', subLabel: 'Worldwide progressive income tax', flag: es.flag, countryCode: es.code },
-        { id: 'portugal', label: 'Portugal', subLabel: 'NHR 2.0 (IFICI+)', flag: pt.flag, countryCode: pt.code },
+        { id: 'portugal', label: 'Portugal', subLabel: 'IFICI (NHR 2.0)', flag: pt.flag, countryCode: pt.code },
       ]),
       correctOptionId: 'italy',
       didYouKnow: `Italy's 7% Flat Tax Regime applies for up to 10 tax years for new residents receiving foreign pensions in qualifying municipalities in Sicily, Calabria, Puglia, Sardinia, and southern regions.`,

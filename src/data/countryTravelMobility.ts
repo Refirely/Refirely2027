@@ -110,7 +110,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
     soloFemale: {
       safetyRating: 93,
       safetyVerdict: 'Exceptionally Safe',
-      femaleSafetyScore: 94,
+      femaleSafetyScore: 93,
       streetHarassmentLevel: 'Very Low',
       easeOfMovement: 'Effortless / Excellent Transit',
       excitementLevel: 'Charming & Scenic',

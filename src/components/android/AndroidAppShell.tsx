@@ -164,6 +164,7 @@ export const AndroidAppShell: React.FC = () => {
     registeredAccounts,
     trackDossierDownload,
     exitAndroidAppPreview,
+    isOwnerAdmin,
   } = useApp();
 
   const isNativeCapacitor =
@@ -3066,14 +3067,15 @@ export const AndroidAppShell: React.FC = () => {
                         trackDossierDownload(dossierCountry.id, dossierCountry.name);
                         void generateCountryDossierPdf({
                           country: dossierCountry,
-                          userProfile: freshSession?.userProfile ?? userProfile,
-                          isAuthenticated: freshSession?.isAuthenticated ?? true,
-                          currentUserId: freshSession?.userId ?? currentUserId,
+                          userProfile: isOwnerAdmin ? undefined : (freshSession?.userProfile ?? userProfile),
+                          isAuthenticated: isOwnerAdmin ? false : (freshSession?.isAuthenticated ?? true),
+                          currentUserId: isOwnerAdmin ? 'commercial' : (freshSession?.userId ?? currentUserId),
                           threads: [],
                           meetups: [],
+                          commercialEdition: isOwnerAdmin,
                           options: {
                             includeExecutiveSummary: true,
-                            includePersonalReadinessAndJournal: true,
+                            includePersonalReadinessAndJournal: !isOwnerAdmin,
                             includeVisaAndLegal: true,
                             includeShortTermVisas: true,
                             includeHealthcareAndInsurance: true,
@@ -3088,6 +3090,7 @@ export const AndroidAppShell: React.FC = () => {
                             includeRelocationFaqs: true,
                             includeCommunityAndMeetups: true,
                             includeEmergencyHelpAndEmbassy: true,
+                            includeCustomisedForYou: !isOwnerAdmin,
                           },
                         });
                       };

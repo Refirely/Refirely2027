@@ -411,7 +411,7 @@ export async function renderCountryHeroBanner(
   ctx.fillStyle = PALETTE.indigo;
   ctx.font = `700 9px ${FONT_STACK}`;
   ctx.textAlign = 'center';
-  ctx.fillText('LIFESTYLE INDEX', w - scoreBadgeW / 2 - 20, h - 43);
+  ctx.fillText('3-AXIS LIFESTYLE', w - scoreBadgeW / 2 - 20, h - 43);
   const avgScore = Math.round(
     (country.lifestyle.healthcareScore +
       country.lifestyle.safetyScore +
@@ -796,7 +796,7 @@ export function renderVisaTimelineAndIncomeChart(
     ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.slate900;
     ctx.font = `800 9.5px ${FONT_STACK}`;
-    ctx.fillText(`$${b.val.toLocaleString()}/mo`, bStartX + fillW + 8, ry);
+    ctx.fillText(`$${b.val.toLocaleString('en-US')}/mo`, bStartX + fillW + 8, ry);
   });
 
   return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
@@ -1009,11 +1009,11 @@ export function renderCashProcedureComparisonChart(
     ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.slate500;
     ctx.font = `600 8.5px ${FONT_STACK}`;
-    ctx.fillText(`$${r.us.toLocaleString()}`, barX + usW + 6, ry - 5);
+    ctx.fillText(`$${r.us.toLocaleString('en-US')}`, barX + usW + 6, ry - 5);
 
     ctx.fillStyle = PALETTE.emerald;
     ctx.font = `800 8.8px ${FONT_STACK}`;
-    ctx.fillText(`$${r.local.toLocaleString()} (-${pctSave}%)`, barX + lW + 6, ry + 5);
+    ctx.fillText(`$${r.local.toLocaleString('en-US')} (-${pctSave}%)`, barX + lW + 6, ry + 5);
   });
 
   return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
@@ -1090,7 +1090,7 @@ export function renderBudgetDonutAndTiersChart(country: Country): RenderedVisual
   ctx.fillText('MONTHLY AVG', dcx, dcy - 9);
   ctx.fillStyle = PALETTE.slate900;
   ctx.font = `800 17px ${FONT_STACK}`;
-  ctx.fillText(`$${single.toLocaleString()}`, dcx, dcy + 10);
+  ctx.fillText(`$${single.toLocaleString('en-US')}`, dcx, dcy + 10);
 
   // Legend right of donut
   slices.forEach((s, idx) => {
@@ -1242,7 +1242,7 @@ export function renderRentComparisonChart(
     ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.slate900;
     ctx.font = `800 9.8px ${FONT_STACK}`;
-    ctx.fillText(`$${it.val.toLocaleString()}/mo`, bx + fw + 8, ry);
+    ctx.fillText(`$${it.val.toLocaleString('en-US')}/mo`, bx + fw + 8, ry);
   });
 
   return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
@@ -1748,7 +1748,7 @@ export function renderExpatHubsBarChart(country: Country): RenderedVisualAsset |
     ctx.textAlign = 'left';
     ctx.fillStyle = PALETTE.slate900;
     ctx.font = `800 9.5px ${FONT_STACK}`;
-    ctx.fillText(`$${ct.monthlyCostUSD.toLocaleString()}/mo`, barX + fw + 8, ry);
+    ctx.fillText(`$${ct.monthlyCostUSD.toLocaleString('en-US')}/mo`, barX + fw + 8, ry);
   });
 
   return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };

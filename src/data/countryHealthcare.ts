@@ -201,7 +201,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       : '3 to 10 days in private hospital outpatient centers';
 
   const publicWaitTimeNote = isEurope
-    ? 'Public GP appointments take 3–14 days; non-urgent public specialists or elective surgeries can take 2–6 months, which is why most expat retirees pair public access with a low-cost private policy.'
+    ? 'Wait times for public GP visits and non-urgent specialist or elective care vary significantly by region, clinic capacity, and triage priority, with non-urgent referrals often involving extended waits. Many expat retirees therefore pair public access with a private health policy.'
     : isAsia
     ? 'Public government hospitals experience heavy morning queues (2–4 hour waits); virtually 100% of foreign retirees bypass public queues and use international private hospital outpatient wings.'
     : 'Public social security clinics (e.g., Caja/IMSS/SUS) often have 3–8 week waits for specialists and 3–9 month queues for elective procedures; retirees use private clinics for immediate consultations and public coverage for catastrophic/chronic care.';
@@ -289,7 +289,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     : `While dialing ${emergencyLookup.number} reaches public or Red Cross dispatch, traffic congestion and public fleet demand mean experienced expats in ${country.name} often subscribe to a local private ambulance service or call the 24/7 ER dispatch of the nearest private hospital in ${country.topCities[0]?.name || country.capital} directly for faster door-to-door transport straight to a private emergency room.`;
 
   const erTriageAndAdmissionProtocol = isEurope
-    ? `Under national emergency laws in ${country.name}, public hospital ERs treat life-threatening emergencies immediately regardless of insurance status. Private hospital ERs perform immediate triage and accept major local policies directly, or take a credit card authorization ($300–$800) for self-pay walk-ins.`
+    ? `Under national emergency laws in ${country.name}, public hospital ERs treat life-threatening emergencies immediately regardless of insurance status. Private hospital ERs perform immediate triage and accept major local policies directly, or may request a card authorization (EUR 500–2,000 available limit, approx. $550–$2,200 USD) for self-pay or inpatient admissions pending insurer Guarantee of Payment.`
     : `Private hospitals in ${country.name} deliver rapid, high-comfort emergency triage with virtually zero wait time for chest pain, fractures, or acute infections. However, before admitting a patient to an inpatient room or operating theater, private hospitals typically require either a direct-billing Guarantee of Payment (GOP) from a recognized insurer or an upfront credit card deposit ($1,500–$5,000 USD). Keep a dedicated high-limit credit card for medical deposits prior to reimbursement.`;
 
   const publicVsPrivateEr = `Use Private Hospital ERs in ${country.topCities[0]?.name || country.capital} for fractures, severe infections, dehydration, urgent diagnostic CT/MRI scans, and English-fluent bedside care. For major multi-system highway trauma, acute stroke, or complex neurovascular emergencies, the flagship public university trauma center in ${country.capital} often holds the deepest 24/7 surgical team bench.`;
@@ -301,7 +301,9 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   const emergencyActionChecklist = [
     `Save ${emergencyLookup.number} and the direct 24/7 Emergency Room landline of your closest private hospital in ${country.topCities[0]?.name || country.capital} in your phone favorites`,
     `Keep a laminated wallet card in ${country.language} and English listing your blood type, drug allergies, chronic medications, and policy number`,
-    'Maintain a dedicated Visa/Mastercard with at least $5,000 USD available credit for instant private hospital ER admission deposits before insurer Guarantee of Payment arrives',
+    isEurope
+      ? 'Maintain a Visa/Mastercard with EUR 500–2,000 available limit (~$550–$2,200 USD) for private hospital admissions pending insurer Guarantee of Payment'
+      : 'Maintain a dedicated Visa/Mastercard with at least $2,500–$5,000 USD available credit for private hospital ER admission deposits before insurer Guarantee of Payment arrives',
     isIsland
       ? 'Maintain active air-ambulance / medical evacuation coverage for island-to-mainland tertiary transfers'
       : `Verify which private hospitals in ${country.topCities[0]?.name || country.capital} have direct cashless billing agreements with your insurer`,

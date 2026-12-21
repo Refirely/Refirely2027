@@ -381,17 +381,22 @@ function safeStorageSet(key: string, value: string): void {
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Load initial state with local storage fallback, ensuring newly added INITIAL_COUNTRIES are always included
+  const COUNTRIES_DATA_REVISION = '2026-12-21-pt-audit-v2';
+
+  // Load initial state with local storage fallback, ensuring newly added & revised INITIAL_COUNTRIES are always refreshed
   const [countries, setCountries] = useState<Country[]>(() => {
     try {
+      const savedRev = safeStorageGet(`${LOCAL_STORAGE_KEY}_countries_rev`);
       const saved =
         safeStorageGet(`${LOCAL_STORAGE_KEY}_countries`) ||
         safeStorageGet('havenroute_app_state_v1_countries');
       if (saved) {
         const parsed: Country[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
+          const isCurrentRevision = savedRev === COUNTRIES_DATA_REVISION;
           const savedMap = new Map(parsed.filter(c => c && c.id).map(c => [c.id, c]));
-          const merged = INITIAL_COUNTRIES.map(initCountry => {
+          const merged = isCurrentRevision
+            ? INITIAL_COUNTRIES.map(initCountry => {
             const savedC = savedMap.get(initCountry.id);
             if (!savedC) return initCountry;
             return {
@@ -436,7 +441,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                   ? savedC.cons
                   : initCountry.cons,
             };
-          });
+          })
+            : INITIAL_COUNTRIES;
           const customAdded = parsed
             .filter(
               c =>
@@ -4138,6 +4144,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     try {
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_countries`, JSON.stringify(countries));
+      localStorage.setItem(`${LOCAL_STORAGE_KEY}_countries_rev`, COUNTRIES_DATA_REVISION);
     } catch {}
   }, [countries]);
 
