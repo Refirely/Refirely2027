@@ -31,11 +31,12 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
       processingMethod: 'Consular application in home country via VFS Global before traveling to Portugal.',
       processingTime: '30 to 60 days',
       estimatedCost: '€90 consular application fee + €80 residence card issuance',
-      idealFor: 'Active pre-retirees retaining consulting income who want a 12-month trial year in Portugal without tax residency lock-in.',
+      idealFor: 'Active pre-retirees retaining remote consulting income who want a 12-month trial stay in Portugal (subject to Portuguese tax-residency rules—see warning below).',
       keyConditions: [
+        'TAX RESIDENCY WARNING: No visa type exempts you from Portuguese tax residency. Under CIRS art. 16, you generally become tax resident if you stay >183 days in any 12-month period OR maintain a dwelling indicating intention to occupy it as your habitual residence—even with a shorter stay.',
         'Must provide employment contract or independent contractor agreements with non-Portuguese entities.',
-        'Requires certified Portuguese bank account and 12-month lease agreement or registered accommodation.',
-        'Does not count toward the 5-year Permanent Residency or 7-to-10-year Citizenship clock (Organic Law No. 1/2026) unless upgraded to a D8 Residence Permit card.',
+        'Requires proof of accommodation per consular checklist and, where applicable, AIMA Declaração de Alojamento (registered lease + receipt, ownership cert, or comodato).',
+        'A Temporary Stay visa is distinct from a Residence Permit; confirm with a Portuguese immigration lawyer how any period counts toward PR or citizenship under Organic Law No. 1/2026.',
       ],
     },
     {

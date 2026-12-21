@@ -185,7 +185,7 @@ export function getStructuredVisaRows(c: Country) {
 
   const workRights =
     c.id === 'portugal'
-      ? 'D7 is strictly passive income (no active employment); remote workers must apply under the separate D8 Digital Nomad Visa (EUR 3,680/mo = 4x 2026 SMN; 2027 exp.: EUR 3,880/mo pending decree)'
+      ? 'Qualification vs. permit rights: D7 requires passive income to qualify, while D8 targets remote work (EUR 3,680/mo = 4x 2026 SMN; 2027 exp.: EUR 3,880/mo pending decree). Once a Portuguese residence permit is issued, Art. 83 (Law 23/2007) generally permits employment and self-employment.'
       : c.visa.allowedToWork
       ? 'Remote digital work, passive investments, and overseas client freelancing permitted'
       : 'Strictly passive income only (pensions, dividends, rental income); local employment prohibited';
@@ -209,8 +209,8 @@ export function getStructuredVisaRows(c: Country) {
     ['Bank Deposit / Reserve Buffer', bankBuffer, 'Held in local or accessible bank account'],
     ['Initial Visa Validity', initialDuration, `Processing time ~${c.visa.processingMonths} months`],
     ['Renewal & PR Timeline', renewalCadence, c.visa.pathwayToPR],
-    ['Minimum Physical Stay', stayRequirement, 'Note: >183 days typically triggers tax residency'],
-    ['Employment & Work Rights', workRights, c.visa.allowedToWork ? 'Remote work friendly' : 'Passive income only'],
+    ['Minimum Physical Stay', stayRequirement, 'Tax warning: >183 days OR habitual dwelling can trigger residency; no visa exempts you'],
+    ['Employment & Work Rights', workRights, c.id === 'portugal' ? 'D7 qual.: passive; Art. 83 permit allows work' : c.visa.allowedToWork ? 'Remote work friendly' : 'Passive income only'],
     ['Health Insurance Mandate', medicalReq, `Est. ~$${c.costOfLiving.healthcareMonthlyUSD}/mo private policy`],
     ['Security & Clearances', backgroundDocs, 'Must be translated and apostilled'],
   ];
@@ -1811,7 +1811,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         sanitizePdfText(country.visa.retirementVisaName),
         `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`,
         `~${country.visa.processingMonths} months`,
-        country.visa.allowedToWork ? 'Yes (Remote / Overseas)' : 'No (Strict Passive Only)',
+        country.id === 'portugal'
+          ? 'Permit Allows (Art. 83)*'
+          : country.visa.allowedToWork
+          ? 'Yes (Remote / Overseas)'
+          : 'No (Strict Passive Only)',
         `${country.visa.difficultyRating} / 5 (${
           country.visa.difficultyRating <= 2
             ? 'Accessible'
@@ -1858,13 +1862,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
             'D7 Passive Income',
             'Retirees & passive income holders',
             '2026: EUR 920/mo (~$1,000 USD) single (+50% spouse, +30% child) — 1x SMN.\n2027 exp.: EUR 970/mo (pending decree)',
-            'Passive only (pension, dividends, rentals); 12-mo buffer: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640 single)',
+            'Passive income required for visa qualification; 12-mo buffer: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640). *Post-permit, Art. 83 (Law 23/2007) generally allows employment & self-employment.',
           ],
           [
             'D8 Digital Nomad',
             'Remote employees & freelancers (non-PT clients)',
             '2026: EUR 3,680/mo (~$4,000 USD) single — 4x SMN.\n2027 exp.: EUR 3,880/mo (pending decree)',
-            'Active foreign remote income; Temporary Stay (1 yr, no PR clock) vs Residency (counts toward PR/citizenship)',
+            'Active foreign remote income. Temporary Stay (1 yr) vs Residency (5-yr PR path). Tax residency warning: no visa exempts you (>183 days or habitual dwelling triggers tax residency). Confirm citizenship clock rules with a lawyer.',
           ],
         ],
         theme: 'striped',
@@ -2542,6 +2546,95 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       },
       bodyStyles: { fontSize: 7.5, cellPadding: 2 },
     });
+
+    currentY = (doc as any).lastAutoTable.finalY + 5;
+
+    // Complete Budget & FIRE Reconciliation Bridge (ties Cover/Ch 07 baseline to realistic burn, SWR, setup & cash reserve)
+    const coreSingleMo = col.monthlyBudgetSingleUSD;
+    const coreCoupleMo = col.monthlyBudgetCoupleUSD;
+    const periodicSingleMo = Math.round(totalOverheadsSingle / 12);
+    const periodicCoupleMo = Math.round(totalOverheadsCouple / 12);
+    const totalRealisticSingleMo = coreSingleMo + periodicSingleMo;
+    const totalRealisticCoupleMo = coreCoupleMo + periodicCoupleMo;
+    const swrRealisticSingle = totalRealisticSingleMo * 12 * 25;
+    const swrRealisticCouple = totalRealisticCoupleMo * 12 * 25;
+    const oneTimeRelocSingle = Math.round(
+      col.rent1BedCenterUSD * 3 + (country.region === 'Americas' ? 950 : 1450) + 1250 + 900
+    );
+    const oneTimeRelocCouple = Math.round(
+      col.rent1BedCenterUSD * 3 + (country.region === 'Americas' ? 1900 : 2900) + 1850 + 1350
+    );
+    const emergencySingle = coreSingleMo * 6;
+    const emergencyCouple = coreCoupleMo * 6;
+
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [[
+        'Budget & FIRE Reconciliation Bridge',
+        'Single',
+        'Couple',
+        'How This Connects to Cover & Ch. 07 Totals',
+      ]],
+      body: [
+        [
+          'Core Monthly Baseline (Cover / Ch. 07)',
+          `$${coreSingleMo.toLocaleString('en-US')} / mo`,
+          `$${coreCoupleMo.toLocaleString('en-US')} / mo`,
+          'Ongoing day-to-day living (rent, groceries, dining, utilities, local transit, basic health).',
+        ],
+        [
+          'Periodic Contingency Reserve (/ 12 mo)',
+          `+$${periodicSingleMo.toLocaleString('en-US')} / mo`,
+          `+$${periodicCoupleMo.toLocaleString('en-US')} / mo`,
+          'Annual return flights, visa renewals/CPA, furnishing replacement, and medical deductibles.',
+        ],
+        [
+          'Total Realistic Monthly Equivalent',
+          `$${totalRealisticSingleMo.toLocaleString('en-US')} / mo`,
+          `$${totalRealisticCoupleMo.toLocaleString('en-US')} / mo`,
+          'Fully loaded ongoing burn rate to stress-test pension or portfolio withdrawals.',
+        ],
+        [
+          '4.0% SWR Portfolio Target (x 300)',
+          `$${swrRealisticSingle.toLocaleString('en-US')}`,
+          `$${swrRealisticCouple.toLocaleString('en-US')}`,
+          'Capital needed at 4.0% safe withdrawal rate (before taxes/Social Security offsets).',
+        ],
+        [
+          'Est. One-Time Relocation Setup',
+          `$${oneTimeRelocSingle.toLocaleString('en-US')}`,
+          `$${oneTimeRelocCouple.toLocaleString('en-US')}`,
+          'Separate one-time cash: move-in deposits/1st mo, one-way flights, legal/apostilles, starter items.',
+        ],
+        [
+          'Liquid Emergency Reserve (6x Core)',
+          `$${emergencySingle.toLocaleString('en-US')}`,
+          `$${emergencyCouple.toLocaleString('en-US')}`,
+          'Held in cash/short-term instruments outside equities for unexpected moves or medical events.',
+        ],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.5 },
+      columnStyles: {
+        0: { cellWidth: 56, fontStyle: 'bold', textColor: SLATE_900 },
+        1: { cellWidth: 28, fontStyle: 'bold', textColor: TEAL_600 },
+        2: { cellWidth: 28, fontStyle: 'bold', textColor: INDIGO_600 },
+        3: { cellWidth: contentWidth - 112, textColor: SLATE_600 },
+      },
+      bodyStyles: { fontSize: 7.1, cellPadding: 1.8 },
+    });
+
+    currentY = (doc as any).lastAutoTable.finalY + 3.5;
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(6.6);
+    doc.setTextColor(...SLATE_600);
+    const reconNote = doc.splitTextToSize(
+      `Reconciliation Note: Headline Cover and Ch. 07 figures ($${coreSingleMo.toLocaleString('en-US')}/mo single; $${coreCoupleMo.toLocaleString('en-US')}/mo couple) represent a balanced national expat baseline. Profiles A–C above model alternative lifestyle tiers (suburban value, city center, upscale villa). One-time relocation setup and the 6-month liquid cash reserve are kept separate from ongoing monthly burn.`,
+      contentWidth
+    );
+    doc.text(reconNote, margin, currentY);
+    currentY += reconNote.length * 3.1 + 2;
 
     // PAGE 14: CHAPTER 08 - HOUSING & RENTAL MARKET, NEIGHBORHOOD TIERS & EXPAT ENCLAVES
     if (options.includeHousingAndRentals !== false) {
@@ -4448,13 +4541,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           ],
           [
             'Nationality & Citizenship Reform (2026)',
-            'Lei Orgânica n.º 1/2026 — Diário da República (7-yr EU/CPLP, 10-yr non-EU)',
+            'Lei Orgânica n.º 1/2026 — Diário da República (7-yr EU/CPLP, 10-yr non-EU; grandfathered pre-May 19, 2026 filings. Pre-approval clock edge cases: confirm with a PT lawyer)',
             'https://diariodarepublica.pt',
           ],
           [
-            'Minimum Wage, D7 & D8 Income Thresholds',
-            'Decree-Law 139/2025 (2026 SMN EUR 920/mo; 2027 expected EUR 970/mo pending decree)',
-            'https://portugal.gov.pt',
+            'Minimum Wage, D7/D8 & Work Rights',
+            'Decree-Law 139/2025 (2026 SMN EUR 920/mo; 2027 exp. EUR 970/mo pending decree); Lei n.º 23/2007 Art. 83 (residence-permit work rights); AIMA Mar 2026 accommodation guidance',
+            'https://portugal.gov.pt  |  https://aima.gov.pt',
           ],
           [
             'Income Tax Brackets (IRS) & IFICI Regime',
@@ -4478,7 +4571,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           ],
           [
             'Residential Lease & Deposit Law',
-            'Código Civil Arts. 1076 (2-mo deposit cap) & 1098 (early termination notice rules)',
+            'Código Civil Arts. 1076 (max 2-mo advance rent + max 2-mo security deposit) & 1098 (early termination notice rules)',
             'https://diariodarepublica.pt',
           ],
           [
@@ -4521,20 +4614,70 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     head: [['Topic / Data Domain', 'Authoritative Source & Scope', 'Official Portal / Reference']],
     body: officialSourcesRows.map(r => r.map(c => sanitizePdfText(c))),
     theme: 'striped',
-    headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.7 },
+    headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.2 },
     columnStyles: {
-      0: { cellWidth: 48, fontStyle: 'bold', textColor: SLATE_900 },
-      1: { cellWidth: 78, textColor: SLATE_700 },
-      2: { cellWidth: contentWidth - 126, fontStyle: 'bold', textColor: INDIGO_600 },
+      0: { cellWidth: 46, fontStyle: 'bold', textColor: SLATE_900 },
+      1: { cellWidth: 82, textColor: SLATE_700 },
+      2: { cellWidth: contentWidth - 128, fontStyle: 'bold', textColor: INDIGO_600 },
     },
-    bodyStyles: { fontSize: 7.2, cellPadding: 2.2 },
+    bodyStyles: { fontSize: 6.7, cellPadding: 1.5 },
   });
 
-  currentY = (doc as any).lastAutoTable.finalY + 5;
+  currentY = (doc as any).lastAutoTable.finalY + 4;
+
+  // Editorial Scoring Methodology Table (applies to all 209 countries)
+  autoTable(doc, {
+    startY: currentY,
+    margin: { left: margin, right: margin },
+    head: [['ReFIREly Editorial Index / Score', 'Scale', 'Underlying Inputs & Weighting Basis', 'Disclaimer']],
+    body: [
+      [
+        'Cover Lifestyle Index (3-Axis)',
+        '0–100',
+        'Equal-weight mean of Healthcare, Safety, and Walkability ratings for quick city-living screening.',
+        'Editorial estimate',
+      ],
+      [
+        'Ch. 01 Composite Suitability (6-Axis)',
+        '0–100',
+        'Balanced blend of Affordability, Safety, Healthcare, Walkability, Visa Ease, and English/Expat Ecosystem.',
+        'Editorial estimate',
+      ],
+      [
+        'Safety & Global Peace Score',
+        '0–100',
+        'Calibrated against Global Peace Index tiers, urban crime surveys, and solo-traveler feedback.',
+        'Indicative only',
+      ],
+      [
+        'Healthcare & Emergency Reliability',
+        '0–100',
+        'Combines public/private access, hospital accreditation density, wait-time profiles, and EMS reach.',
+        'Indicative only',
+      ],
+      [
+        'Affordability & Visa Ease Scores',
+        '0–100',
+        'Affordability scaled vs. $4,200/mo benchmark; Visa Ease reflects income threshold & paperwork complexity.',
+        'Relative index',
+      ],
+    ],
+    theme: 'grid',
+    headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.0 },
+    columnStyles: {
+      0: { cellWidth: 48, fontStyle: 'bold', textColor: SLATE_900 },
+      1: { cellWidth: 14, halign: 'center', fontStyle: 'bold', textColor: INDIGO_600 },
+      2: { cellWidth: contentWidth - 86, textColor: SLATE_700 },
+      3: { cellWidth: 24, halign: 'center', textColor: SLATE_600 },
+    },
+    bodyStyles: { fontSize: 6.4, cellPadding: 1.4 },
+  });
+
+  currentY = (doc as any).lastAutoTable.finalY + 4;
 
   drawCalloutBox(
     'EXCHANGE RATE, SCORE METHODOLOGY & REVIEW CADENCE',
-    `All USD conversions in this edition use a reference exchange rate of ${currencyInfo.rate} ${currencyInfo.code}/USD (last reviewed ${verifiedDateFormatted}). All 0–100 category ratings (Healthcare, Safety, Walkability, Emergency Reliability, Hygiene, Openness) and the 6-axis composite suitability score (Ch. 01) are ReFIREly editorial index estimates—not government-issued scores. The cover badge displays the 3-Axis Lifestyle Index (Health, Safety & Walkability only). Living costs, rents, and insurance quotes fluctuate with inflation, exchange rates, and individual age/underwriting—always verify current consular fees directly with official authorities.`,
+    `All USD conversions use a reference exchange rate of ${currencyInfo.rate} ${currencyInfo.code}/USD (last reviewed ${verifiedDateFormatted}). All 0–100 category ratings, the 6-axis composite score (Ch. 01), and the 3-axis cover badge are ReFIREly editorial estimates—not government-issued rankings. Costs, rents, and insurance quotes vary by city, age, and underwriting; always confirm current legal, tax, and consular rules with official authorities.`,
     TEAL_600,
     TEAL_LIGHT
   );

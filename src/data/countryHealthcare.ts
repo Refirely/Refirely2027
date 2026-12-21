@@ -192,13 +192,13 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   // Wait times based on region & healthcare score
   const gpWaitTimePrivate =
     score >= 82
-      ? 'Same-day or within 24–48 hours (direct online/app booking)'
-      : '1 to 3 business days in major cities; walk-in private clinics available daily';
+      ? 'Often within 24–72 hours via private clinic booking (subject to city, clinic & demand; not a universal guarantee)'
+      : 'Typically 1 to 4 business days in major cities (varies by clinic and specialty)';
 
   const specialistWaitTimePrivate =
     score >= 85
-      ? '2 to 5 days without requiring a primary care referral'
-      : '3 to 10 days in private hospital outpatient centers';
+      ? 'Often several days to 2 weeks in private outpatient centers (varies by specialty & city)'
+      : '1 to 3 weeks in private hospital outpatient centers (varies by specialty)';
 
   const publicWaitTimeNote = isEurope
     ? 'Wait times for public GP visits and non-urgent specialist or elective care vary significantly by region, clinic capacity, and triage priority, with non-urgent referrals often involving extended waits. Many expat retirees therefore pair public access with a private health policy.'
@@ -209,8 +209,8 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   // English speaking medical staff note
   const englishSpeakingStaff =
     country.lifestyle.englishProficiency === 'Very High' || country.lifestyle.englishProficiency === 'High'
-      ? `Fluent English is standard across both private and major public hospitals in ${country.name}. Specialists frequently hold fellowships from the US, UK, or EU.`
-      : `In ${country.capital} and expat hubs like ${country.topCities[0]?.name || country.capital}, private hospital doctors and international patient coordinators speak strong English. In public clinics and rural pharmacies, staff primarily speak ${country.language}, so a translation app or bilingual clinic desk is recommended.`;
+      ? `English is commonly spoken at major private hospitals and international patient desks in ${country.name}'s expat hubs, though fluency is not guaranteed across all public hospitals or clinics—bring a bilingual helper or translation app for public appointments.`
+      : `In ${country.capital} and expat hubs like ${country.topCities[0]?.name || country.capital}, private hospital doctors and international patient coordinators often speak English. In public clinics and rural pharmacies, staff primarily speak ${country.language}, so a translation app or bilingual clinic desk is recommended.`;
 
   // Public system name & overview
   let publicSystemName = `${country.name} National Public Health Service`;
@@ -289,8 +289,8 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     : `While dialing ${emergencyLookup.number} reaches public or Red Cross dispatch, traffic congestion and public fleet demand mean experienced expats in ${country.name} often subscribe to a local private ambulance service or call the 24/7 ER dispatch of the nearest private hospital in ${country.topCities[0]?.name || country.capital} directly for faster door-to-door transport straight to a private emergency room.`;
 
   const erTriageAndAdmissionProtocol = isEurope
-    ? `Under national emergency laws in ${country.name}, public hospital ERs treat life-threatening emergencies immediately regardless of insurance status. Private hospital ERs perform immediate triage and accept major local policies directly, or may request a card authorization (EUR 500–2,000 available limit, approx. $550–$2,200 USD) for self-pay or inpatient admissions pending insurer Guarantee of Payment.`
-    : `Private hospitals in ${country.name} deliver rapid, high-comfort emergency triage with virtually zero wait time for chest pain, fractures, or acute infections. However, before admitting a patient to an inpatient room or operating theater, private hospitals typically require either a direct-billing Guarantee of Payment (GOP) from a recognized insurer or an upfront credit card deposit ($1,500–$5,000 USD). Keep a dedicated high-limit credit card for medical deposits prior to reimbursement.`;
+    ? `Public hospital ERs in ${country.name} triage life-threatening emergencies first regardless of insurance status (non-residents may still be billed for non-covered care). Private hospital ERs accept major local policies directly or may request a card authorization (indicative EUR 500–2,000 available limit, approx. $550–$2,200 USD) for self-pay or inpatient admissions pending insurer Guarantee of Payment.`
+    : `Private hospitals in ${country.name} typically triage emergencies promptly. Before admitting a patient to an inpatient room or operating theater, private hospitals often require either a direct-billing Guarantee of Payment (GOP) from a recognized insurer or an upfront credit card deposit ($1,500–$5,000 USD). Keep a dedicated credit card available for deposits prior to reimbursement.`;
 
   const publicVsPrivateEr = `Use Private Hospital ERs in ${country.topCities[0]?.name || country.capital} for fractures, severe infections, dehydration, urgent diagnostic CT/MRI scans, and English-fluent bedside care. For major multi-system highway trauma, acute stroke, or complex neurovascular emergencies, the flagship public university trauma center in ${country.capital} often holds the deepest 24/7 surgical team bench.`;
 

@@ -111,9 +111,9 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
     brokerAndFees: {
       whoPaysBrokerFee: 'Landlord Strictly (0% for Tenant)',
       typicalBrokerCommission: 'Paid entirely by property owner (typically 1 month rent or 5% of lease value). Tenants never pay agency finder fees.',
-      securityDepositRequirement: 'Standard is 1 to 2 months rent as security deposit (caução) plus 1 to 2 months rent paid in advance.',
+      securityDepositRequirement: 'Statutory caps (Civil Code Art. 1076): max 2 months rent as security deposit (caução) and max 2 months advance rent (written agreement), plus month 1 rent.',
       guarantorRequirements:
-        'Foreign retirees without local Portuguese tax income (fiador) are customarily asked to provide 3 to 6 months of pension/bank statements or offer 3 months rent upfront.',
+        'Without a local Portuguese guarantor (fiador), landlords often ask for extra pension/bank statements or upfront payments. Remember: Art. 1076 limits advance rent to 2 months and deposits to 2 months—consider a bank guarantee or consult a Portuguese lawyer before agreeing to anything above statutory caps.',
       utilityRegistrationProcess:
         'Electricity (EDP, Endesa), water (EPAL), and fiber internet (MEO, NOS, Vodafone) require your NIF (Portuguese Tax ID) and registered lease agreement. Transfer takes 3 to 5 business days.',
       keyListingPortals: [
@@ -128,8 +128,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       earlyTerminationNotice: 'Under Civil Code Art. 1098, after completing 1/3 of the contract or renewal term, a tenant may terminate early with written registered notice (carta registada com aviso de receção): 120 days for leases of 1 year or longer, or 60 days for leases shorter than 1 year.',
       tenantProtectionsAndRentCaps: 'Annual rent updates are legally tied to the National Statistics Institute (INE) inflation index. Landlords cannot arbitrarily raise rent during a multi-year lease.',
       evictionRegulations: 'Portugal maintains strong tenant protections; arbitrary eviction is strictly illegal. Landlord non-renewal notice depends on lease length under the Civil Code.',
-      registrationRequirement: 'Mandatory: The landlord MUST register the lease electronically with the Portuguese Tax Authority (Finanças - Portal das Finanças). You need this official stamped registration to prove legal address for your D7/D8 residency visa!',
-      inventoryAndDepositReturn: 'Sign a joint move-in/move-out inspection report (auto de vistoria). Portuguese Civil Code Art. 1076 caps the security deposit (caução) at 2 months’ rent but sets no statutory return deadline — explicitly specify the return timeline (typically upon key handover after inspection) in the lease.',
+      registrationRequirement: 'For leases, the landlord must register the contract electronically on Portal das Finanças and issue monthly rent receipts (recibos de renda). Per AIMA March 2026 guidance, residence-permit applicants submit the official Declaração de Alojamento plus matching proof (registered lease + last receipt, ownership Certidão Predial Permanente, or comodato + land registry cert); Junta de Freguesia attestations alone are generally not accepted by AIMA.',
+      inventoryAndDepositReturn: 'Sign a joint move-in/move-out inspection report (auto de vistoria). Portuguese Civil Code Art. 1076 caps the security deposit (caução) at 2 months’ rent (and advance rent at 2 months with written agreement) and sets no statutory deposit return deadline—explicitly specify the return timeline (typically upon key handover after inspection) in the lease.',
     },
     safeExpatNeighborhoods: [
       {

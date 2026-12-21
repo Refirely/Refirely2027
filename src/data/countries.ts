@@ -32,14 +32,14 @@ export const INITIAL_COUNTRIES: Country[] = [
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
       minimumIncomeUSD: 1000,
       processingMonths: 3,
-      pathwayToPR: 'Min. 7 years (EU/CPLP) to 10 years (US/UK/Non-EU) for Citizenship under 2026 Law (5 years for Permanent Residency with A2 Portuguese; clock starts on card issuance)',
+      pathwayToPR: '5 years for Permanent Residency (with A2 Portuguese). Citizenship: min. 7 yrs (EU/CPLP) or 10 yrs (non-EU) under Lei Orgânica n.º 1/2026; pre-approval waiting rules were revised—confirm clock calculation with a Portuguese immigration lawyer.',
       difficultyRating: 2,
       keyRequirements: [
-        'D7 Passive Income: €920/mo (~$1,000 USD at ~0.92 EUR/USD; 2026 SMN, Decree-Law 139/2025; +50% spouse, +30% child). 2027 expected: €970/mo (D8 €3,880/mo), pending official decree',
+        'D7 Passive Income: €920/mo (~$1,000 USD at ~0.92 EUR/USD; 2026 SMN, Decree-Law 139/2025; +50% spouse, +30% child). 2027 expected: €970/mo (D8 €3,880/mo), pending official decree. Note: passive income is the visa eligibility basis; once the residence permit is issued, Art. 83 (Law 23/2007) generally allows employment and self-employment.',
         'Portuguese bank account (NIF required) with 12-month living-expense deposit (€11,040 single / €16,560 couple for 2026; 2027 expected: €11,640 single)',
-        'Valid 12-month lease agreement registered on Portal das Finanças or property deed',
+        'Accommodation proof — Consular stage: check exact consulate/VFS checklist. AIMA residence-permit stage (Mar 2026 guidance): signed Declaração de Alojamento plus ownership cert (Certidão Predial Permanente), Finanças-registered lease + last rent receipt, or comodato agreement + land registry cert.',
         'Clean FBI or home-country criminal background check with Hague Apostille',
-        'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation coverage for visa filing)'
+        'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation coverage for visa filing; premiums vary by age, health history & tier)'
       ],
       taxStatus: 'IFICI (NHR 2.0) offers a 20% flat tax only on qualifying scientific/innovation earned income and gives NO benefit on foreign or domestic pensions. Resident retirees pay standard progressive IRS rates (initially 12.5%–48% under Lei n.º 73-A/2025 / OE 2026; brackets 1–6 retroactively lowered to 12.2%–34.6% by Decreto-Lei n.º 212/2026 of 4 Nov 2026; Código do IRS art. 68), offset by 75+ double-taxation treaties.',
       allowedToWork: false,
@@ -54,8 +54,8 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     lifestyle: {
       healthcareScore: 89,
-      healthcareSummary: 'High-standard dual system. Legal residents register for tax-funded SNS public care (nominal copays), while local private policies average ~$80–$160/mo depending on age and tier (mid-tier baseline ~$85/mo).',
-      publicHealthcareAccess: 'Universal tax-funded access after residency approval via SNS registration at your local Centro de Saúde (Número de Utente).',
+      healthcareSummary: 'Strong dual public/private system. Eligible legal residents can register for tax-funded SNS public care (registration timelines vary by health center), while indicative private policies start around ~$80–$160/mo depending on age, medical history, deductible & tier.',
+      publicHealthcareAccess: 'Eligible legal residents may register for SNS access at a local Centro de Saúde (Número de Utente); timing, documentation & family-doctor assignment vary by clinic—not always immediate.',
       safetyScore: 92,
       englishProficiency: 'Very High',
       expatCommunitySize: '1,585,854 Foreign Residents (~14% of population, AIMA 2025 Report)',
