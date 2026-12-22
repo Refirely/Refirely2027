@@ -28,7 +28,7 @@ import type { AppView } from '../context/AppContext';
 import heroCoastalHavenImg from '../assets/images/home_hero_coastal_haven_1795244442300.jpg';
 import scoutHopItineraryImg from '../assets/images/home_scout_hop_itinerary_1795244438884.jpg';
 import expatMeetupImg from '../assets/images/home_expat_community_meetup_1795244439195.jpg';
-import fireLifestyleImg from '../assets/images/home_fire_geoarbitrage_lifestyle_1795244440248.jpg';
+import fireLifestyleImg from '../assets/images/fire_runway_calculator_card_1797918733457.jpg';
 import visaPassportsImg from '../assets/images/visa_passports_infographic_1795241302411.jpg';
 import globalFreedomIqHeroImg from '../assets/images/global_freedom_iq_game_hero_1797649284724.jpg';
 
@@ -681,10 +681,10 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
               {!fireImgErr ? (
                 <img
                   src={fireLifestyleImg}
-                  alt="Bright coastal home balcony opening to turquoise sea and pine hills"
+                  alt="Sunlit coastal work desk with laptop showing portfolio growth and runway bar charts, calculator, savings journal, and passport overlooking the ocean"
                   referrerPolicy="no-referrer"
                   onError={() => setFireImgErr(true)}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center text-orange-600">
