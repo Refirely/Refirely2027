@@ -235,9 +235,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-orange-900 via-amber-950 to-slate-900',
   },
   'colombia': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg/960px-El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Museo_Naval_del_Caribe.JPG/960px-Museo_Naval_del_Caribe.JPG',
-    landmarkLabel: 'El Peñón de Guatapé & Cartagena de Indias',
+    photoUrl: '/assets/countries/colombia.jpg',
+    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg/960px-El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg',
+    landmarkLabel: 'Cartagena de Indias Walled City',
     gradientFallback: 'from-rose-900 via-slate-900 to-indigo-950',
   },
   'comoros': {
@@ -895,9 +895,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-emerald-900 via-teal-950 to-slate-900',
   },
   'portugal': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg/960px-Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/BAR000273_-_Miradouro_da_Senhora_do_Monte.jpg/960px-BAR000273_-_Miradouro_da_Senhora_do_Monte.jpg',
-    landmarkLabel: 'Lisbon Panorama & Porto Ribeira',
+    photoUrl: '/assets/countries/portugal.jpg',
+    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg/960px-Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg',
+    landmarkLabel: 'Alfama, Yellow Tram & Tagus River',
     gradientFallback: 'from-indigo-900 via-slate-900 to-blue-950',
   },
   'puerto-rico': {

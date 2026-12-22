@@ -239,11 +239,21 @@ async function renderCountryCard(country, photoCfg, badgePath, scrimPath, pillPa
 
   let sourceType = 'gradient';
   const candidates = [photoCfg?.photoUrl, photoCfg?.fallbackPhotoUrl, country.imageUrl].filter(
-    u => typeof u === 'string' && u.startsWith('https://')
+    u => typeof u === 'string' && (u.startsWith('https://') || u.startsWith('/'))
   );
 
   for (let i = 0; i < candidates.length; i++) {
-    const ok = await downloadImage(candidates[i], rawPath);
+    const candidate = candidates[i];
+    let ok = false;
+    if (candidate.startsWith('/')) {
+      const localPath = path.join(ROOT_DIR, 'public', candidate.replace(/^\/+/, ''));
+      if (fs.existsSync(localPath)) {
+        fs.copyFileSync(localPath, rawPath);
+        ok = true;
+      }
+    } else {
+      ok = await downloadImage(candidate, rawPath);
+    }
     if (ok) {
       try {
         await execFileAsync('identify', [rawPath]);
