@@ -9,16 +9,16 @@ import {
 } from '../utils/continents';
 import {
   Compass, Sparkles, Flame, ArrowRight, Heart,
-  ShieldCheck, Sun, Globe, Users, CheckCircle2,
+  ShieldCheck, Sun, Globe, CheckCircle2,
   SlidersHorizontal, ChevronRight,
   LogIn, UserPlus, RotateCcw, Wallet, HeartPulse, Plane, Layers,
-  Zap, Wifi, Laptop, Coffee, FileBadge, Search, X, Stamp, Calendar
+  Zap, Wifi, Laptop, Coffee, FileBadge, Search, X
 } from 'lucide-react';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
 import type { AppView } from '../context/AppContext';
 import {
   RelocationEcosystemShowcase,
-  PortalBlueprintInfographic,
+  MemberAccessComparison,
 } from './LandingInfographics';
 import { FreedomMapHeroQuiz } from './FreedomMapHeroQuiz';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
@@ -312,77 +312,7 @@ export const LandingPage: React.FC = () => {
       />
 
       {/* ============================================================ */}
-      {/* 2. MOBILE QUICK SIGN-UP CARD (< md) + ECOSYSTEM SHOWCASE      */}
-      {/* ============================================================ */}
-      {isGuestUser && (
-        <section className="md:hidden max-w-7xl mx-auto px-4">
-          <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-white via-indigo-50/60 to-amber-50/50 border border-indigo-200/90 shadow-md space-y-3">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-indigo-500 to-teal-500" />
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
-                  Free Member Access
-                </span>
-                <h2 className="text-base font-extrabold text-slate-900 leading-snug">
-                  Save Shortlists &amp; Get Your Custom Haven Match
-                </h2>
-              </div>
-              <span className="text-xs font-extrabold text-emerald-700 shrink-0">
-                100% Free
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-1.5 text-xs text-slate-700 font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Personalized visa &amp; budget matches by passport</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                <span>Save FIRE plans, scout trips &amp; join expat meetups</span>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 pt-0.5">
-              <button
-                type="button"
-                onClick={() => openAuthModal('signup')}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>Create Free Account</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => openAuthModal('login')}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white text-slate-800 font-bold text-xs border border-slate-200 shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <LogIn className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Member Log In</span>
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Founding Thailand Insider Corridor Banner (Home Page Theme) */}
-      {thailandMentorsEnabled && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ThailandInsiderBanner theme="landing" compact />
-        </div>
-      )}
-
-      {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
-      <RelocationEcosystemShowcase
-        countriesCount={countries.length}
-        isGuestUser={isGuestUser}
-        onScrollTo={scrollToSection}
-        onNavigateView={handleNavigateView}
-        onOpenExplorer={handleOpenAdvancedExplorer}
-        onOpenBadges={() => openBadgeModal('all')}
-        onOpenAuth={openAuthModal}
-      />
-
-      {/* ============================================================ */}
-      {/* 3. UNIFIED INTERACTIVE MATCH ENGINE & VERIFIED HAVEN DIRECTORY */}
+      {/* 2. UNIFIED INTERACTIVE MATCH ENGINE & VERIFIED HAVEN DIRECTORY */}
       {/* ============================================================ */}
       <section id="haven-matcher" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
         <div
@@ -1003,250 +933,150 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 6. REAL EXPAT VOICES & SOCIAL PROOF                            */}
+      {/* 3. MOBILE QUICK SIGN-UP CARD (< md) + ECOSYSTEM SHOWCASE      */}
       {/* ============================================================ */}
-      <section className="bg-gradient-to-b from-indigo-50/55 via-sky-50/35 to-teal-50/55 border-y border-indigo-200/70 py-10 md:py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 md:space-y-10">
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="max-w-2xl space-y-2">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-amber-800">
-                <Users className="w-4 h-4 text-amber-600" />
-                <span>Boots on the Ground</span>
-                <span aria-hidden="true" className="text-amber-300">·</span>
-                <span className="text-slate-600">Verified Member Stories</span>
-              </div>
-              <h2 className="text-xl md:text-3xl font-extrabold text-slate-950 tracking-tight text-balance">
-                Hear from{' '}
-                <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                  Expats Who Already Made the Leap
+      {isGuestUser && (
+        <section className="md:hidden max-w-7xl mx-auto px-4">
+          <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-white via-indigo-50/60 to-amber-50/50 border border-indigo-200/90 shadow-md space-y-3">
+            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-indigo-500 to-teal-500" />
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
+                  Free Member Access
                 </span>
-              </h2>
-              <p className="hidden md:block text-sm text-slate-600">
-                Honest reflections from early retirees and remote workers living comfortably abroad.
-              </p>
+                <h2 className="text-base font-extrabold text-slate-900 leading-snug">
+                  Save Shortlists &amp; Get Your Custom Haven Match
+                </h2>
+              </div>
+              <span className="text-xs font-extrabold text-emerald-700 shrink-0">
+                100% Free
+              </span>
             </div>
-
-            <div className="hidden md:flex items-center gap-3 shrink-0">
+            <div className="grid grid-cols-1 gap-1.5 text-xs text-slate-700 font-medium">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
+                <span>Personalized visa &amp; budget matches by passport</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                <span>Save FIRE plans, scout trips &amp; join expat meetups</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-2 pt-0.5">
               <button
                 type="button"
-                onClick={() => handleNavigateView('community')}
-                className="px-4 py-2.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-800 font-bold text-xs border border-indigo-200 shadow-2xs inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                onClick={() => openAuthModal('signup')}
+                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Users className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Browse Expat Profiles</span>
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>Create Free Account</span>
               </button>
               <button
                 type="button"
-                onClick={() => handleNavigateView('meetups')}
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold text-xs shadow-sm inline-flex items-center gap-1.5 cursor-pointer transition-all whitespace-nowrap"
+                onClick={() => openAuthModal('login')}
+                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white text-slate-800 font-bold text-xs border border-slate-200 shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
               >
-                <Calendar className="w-3.5 h-3.5" />
-                <span>Join Local Meetups</span>
+                <LogIn className="w-3.5 h-3.5 text-indigo-600" />
+                <span>Member Log In</span>
               </button>
             </div>
           </div>
+        </section>
+      )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <motion.div
-              whileHover={{ y: -5 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="relative overflow-hidden p-5 md:p-6 rounded-2xl md:rounded-3xl bg-gradient-to-br from-white via-amber-50/40 to-orange-50/45 border border-amber-200/85 shadow-sm hover:shadow-xl hover:shadow-amber-950/5 space-y-3.5 flex flex-col justify-between"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500" />
-              <div className="space-y-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">
-                    <span>SM</span>
-                    <span className="absolute -bottom-1 -right-1 rounded-md overflow-hidden shadow-xs ring-2 ring-white">
-                      <CountryFlag countryCode="PT" size="xs" />
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-slate-950 text-sm">Sarah &amp; David M.</h4>
-                    <span className="text-xs text-slate-600">Algarve, Portugal · Relocated 2023</span>
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  &ldquo;Our monthly living cost dropped from $6,200 in Seattle to $2,700 in Lagos. Private health insurance is $92/month each with zero deductible surprises. We retired 7 years earlier than our 401(k) suggested.&rdquo;
-                </p>
-              </div>
-              <div className="pt-3 border-t border-amber-200/60 flex items-center justify-between text-xs font-bold text-orange-800">
-                <span>D7 Passive Income Visa</span>
-                <span className="font-mono tabular-nums">$2,700/mo Couple</span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="hidden md:flex flex-col justify-between relative overflow-hidden p-6 rounded-3xl bg-gradient-to-br from-white via-emerald-50/40 to-teal-50/45 border border-emerald-200/85 shadow-sm hover:shadow-xl hover:shadow-emerald-950/5 space-y-4"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-cyan-500" />
-              <div className="space-y-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">
-                    <span>MR</span>
-                    <span className="absolute -bottom-1 -right-1 rounded-md overflow-hidden shadow-xs ring-2 ring-white">
-                      <CountryFlag countryCode="TH" size="xs" />
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-slate-950 text-sm">Mark R.</h4>
-                    <span className="text-xs text-slate-600">Chiang Mai, Thailand · Relocated 2022</span>
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  &ldquo;Solo retirement here is unbelievably easy. A modern condo with mountain views, daily Thai food, high-speed fiber, and world-class hospital visits for $1,600/month. ReFIREly’s visa &amp; mobility guide was spot on.&rdquo;
-                </p>
-              </div>
-              <div className="pt-3 border-t border-emerald-200/60 flex items-center justify-between text-xs font-bold text-emerald-800">
-                <span>Long Stay O-A Scheme</span>
-                <span className="font-mono tabular-nums">$1,600/mo Solo</span>
-              </div>
-            </motion.div>
-
-            <motion.div
-              whileHover={{ y: -5 }}
-              transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-              className="hidden md:flex flex-col justify-between relative overflow-hidden p-6 rounded-3xl bg-gradient-to-br from-white via-indigo-50/45 to-violet-50/45 border border-indigo-200/85 shadow-sm hover:shadow-xl hover:shadow-indigo-950/5 space-y-4"
-            >
-              <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500" />
-              <div className="space-y-3.5">
-                <div className="flex items-center gap-3">
-                  <div className="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-black text-sm flex items-center justify-center shadow-sm shrink-0">
-                    <span>EC</span>
-                    <span className="absolute -bottom-1 -right-1 rounded-md overflow-hidden shadow-xs ring-2 ring-white">
-                      <CountryFlag countryCode="CR" size="xs" />
-                    </span>
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-slate-950 text-sm">Elena &amp; Carlos T.</h4>
-                    <span className="text-xs text-slate-600">Atenas, Costa Rica · Relocated 2024</span>
-                  </div>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  &ldquo;We wanted eternal spring weather and community meetups. The Pensionado visa process took 4 months, and CAJA health coverage is straightforward. We walk everywhere and host weekly expat game nights.&rdquo;
-                </p>
-              </div>
-              <div className="pt-3 border-t border-indigo-200/60 flex items-center justify-between text-xs font-bold text-indigo-800">
-                <span>Pensionado Visa</span>
-                <span className="font-mono tabular-nums">$2,350/mo Couple</span>
-              </div>
-            </motion.div>
-          </div>
-
+      {/* Founding Thailand Insider Corridor Banner (Home Page Theme) */}
+      {thailandMentorsEnabled && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ThailandInsiderBanner theme="landing" compact />
         </div>
-      </section>
+      )}
+
+      {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
+      <RelocationEcosystemShowcase
+        countriesCount={countries.length}
+        isGuestUser={isGuestUser}
+        onScrollTo={scrollToSection}
+        onNavigateView={handleNavigateView}
+        onOpenExplorer={handleOpenAdvancedExplorer}
+        onOpenBadges={() => openBadgeModal('all')}
+        onOpenAuth={openAuthModal}
+      />
 
       {/* ============================================================ */}
-      {/* 7. SUNLIT HIGH-CONVERSION PORTAL SIGN-UP CALL TO ACTION       */}
+      {/* 4. FREE MEMBERSHIP VS. GUEST ACCESS CONVERSION SECTION        */}
       {/* ============================================================ */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 md:p-10 lg:p-14 rounded-2xl md:rounded-[2rem] bg-gradient-to-br from-indigo-50/95 via-sky-50/90 to-amber-50/85 text-slate-950 shadow-xl shadow-indigo-950/5 relative overflow-hidden border border-indigo-200/90">
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-indigo-500 via-teal-500 to-amber-500" />
-          {/* Soft pastel ambient glow circles */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-96 h-96 bg-teal-300/20 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-80 h-80 bg-indigo-300/20 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4 md:space-y-6">
-              <div className="flex items-center gap-2 text-xs font-extrabold text-indigo-800">
+        <div className="p-6 md:p-10 lg:p-12 rounded-2xl md:rounded-[2rem] bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/80 text-slate-950 shadow-lg shadow-indigo-950/5 relative overflow-hidden border border-indigo-200/80">
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
                 <Compass className="w-4 h-4 text-teal-600" />
                 <span>Free Membership</span>
-                <span aria-hidden="true" className="text-indigo-300">·</span>
-                <span className="text-amber-800">Zero Spam · No Credit Card</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>Zero Spam</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>No Credit Card</span>
               </div>
 
-              <h2 className="text-2xl md:text-4xl lg:text-5xl font-black tracking-tight leading-tight text-slate-950 text-balance">
-                Ready to Turn Your{' '}
-                <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                  Overseas Dream
-                </span>{' '}
-                into an Actionable Blueprint?
-              </h2>
-
-              <p className="md:hidden text-xs text-slate-700 font-medium leading-relaxed">
-                Store your Digital Passport, inspect Solo Female safety &amp; Emergency Embassy contacts, and download {countries.length}-destination PDF dossiers free.
-              </p>
-
-              <p className="hidden md:block text-base sm:text-lg text-slate-700 font-medium leading-relaxed">
-                Create your free account to store your Digital Passport, unlock Solo Female Safety &amp; 209-destination Embassy Emergency contacts, export updated 38-page PDF dossiers, map Scout &amp; Hop trips, earn badges, and join local expat meetups.
-              </p>
-
-              <div className="pt-1 md:pt-2 flex flex-col md:flex-row md:flex-wrap items-stretch md:items-center gap-3 md:gap-3.5">
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.02, y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => openAuthModal('signup')}
-                  className="w-full md:w-auto min-h-[48px] px-6 md:px-7 py-3.5 md:py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white font-black text-sm sm:text-base shadow-lg shadow-indigo-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer whitespace-nowrap"
-                >
-                  <UserPlus className="w-5 h-5 text-amber-300" />
-                  <span>Create Free Member Account</span>
-                </motion.button>
-
-                {!isAuthenticated && (
-                  <motion.button
-                    type="button"
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    onClick={() => openAuthModal('login')}
-                    className="w-full md:w-auto min-h-[46px] px-6 py-3.5 md:py-4 rounded-2xl bg-white hover:bg-indigo-50 text-slate-900 font-bold text-sm sm:text-base border border-indigo-200 shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                  >
-                    <LogIn className="w-5 h-5 text-indigo-600" />
-                    <span>Existing Member Sign In</span>
-                  </motion.button>
-                )}
-
-                <motion.button
-                  type="button"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  onClick={() => handleNavigateView('visa-check')}
-                  className="w-full md:w-auto min-h-[46px] px-5 py-3.5 md:py-4 rounded-2xl bg-teal-50 hover:bg-teal-100 text-teal-900 font-extrabold text-sm border border-teal-300/90 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                >
-                  <Stamp className="w-4 h-4 text-teal-700" />
-                  <span>Try Global Visa Check</span>
-                </motion.button>
-              </div>
-
-              {/* Checklist of Member Features (Desktop Only) */}
-              <div className="hidden md:grid pt-5 border-t border-indigo-200/75 grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm text-slate-700 font-semibold">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-teal-600 shrink-0" />
-                  <span>Digital Passport &amp; Bilateral Treaties</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-indigo-600 shrink-0" />
-                  <span>{countries.length} Country 38-Page PDF Dossiers</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-rose-600 shrink-0" />
-                  <span>Solo Female Travelers &amp; Safe Enclaves</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-orange-600 shrink-0" />
-                  <span>Emergency Numbers &amp; Official Embassy Contacts</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-amber-600 shrink-0" />
-                  <span>Scout &amp; Hop Planner + Profile Badges</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-violet-600 shrink-0" />
-                  <span>Direct Member Messaging &amp; Expat Meetups</span>
-                </div>
-              </div>
+              {isGuestUser ? (
+                <>
+                  <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight text-slate-950 text-balance">
+                    Save Your Progress and{' '}
+                    <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
+                      Personalize Every View
+                    </span>
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                    Browsing stays open without signing in. Creating a free account syncs your research across devices, unlocks full PDF exports, and tailors visa, embassy, and sentiment notes to your passport.
+                  </p>
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <motion.button
+                      type="button"
+                      whileHover={{ scale: 1.02 }}
+                      whileTap={{ scale: 0.98 }}
+                      onClick={() => openAuthModal('signup')}
+                      className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <UserPlus className="w-4 h-4" />
+                      <span>Create Free Account</span>
+                    </motion.button>
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('login')}
+                      className="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm border border-slate-200 transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <LogIn className="w-4 h-4 text-indigo-600" />
+                      <span>Sign In</span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight text-slate-950 text-balance">
+                    Your Relocation Workspace Is{' '}
+                    <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
+                      Synced and Ready
+                    </span>
+                  </h2>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
+                    Your account already includes full PDF exports, passport-tailored views, direct messaging, and synced shortlists across all devices.
+                  </p>
+                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => handleNavigateView('dashboard')}
+                      className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                    >
+                      <span>Open Member Dashboard</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
 
-            {/* Right Column: Interactive Relocation Readiness Blueprint Infographic */}
-            <div className="hidden lg:block lg:col-span-5">
-              <PortalBlueprintInfographic
-                countriesCount={countries.length}
-                onNavigateView={handleNavigateView}
-                onOpenBadges={() => openBadgeModal('all')}
-              />
+            <div className="lg:col-span-6">
+              <MemberAccessComparison countriesCount={countries.length} />
             </div>
           </div>
         </div>
