@@ -381,7 +381,7 @@ function safeStorageSet(key: string, value: string): void {
 }
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const COUNTRIES_DATA_REVISION = '2026-12-21-pt-audit-v4';
+  const COUNTRIES_DATA_REVISION = '2026-12-22-global-dossier-v5';
 
   // Load initial state with local storage fallback, ensuring newly added & revised INITIAL_COUNTRIES are always refreshed
   const [countries, setCountries] = useState<Country[]>(() => {

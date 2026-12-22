@@ -244,7 +244,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     ],
     pros: ['Lower housing and dining costs than Western hubs', 'Extensive English-speaking private hospital network', 'Multiple long-stay options (Non-O, O-A, LTR, DTV for remote work)', 'Active expat communities across major cities'],
     cons: ['Core retirement visas (Non-O, O-A, LTR Wealthy Pensioner) require age 50+', 'TM.30 and 90-day reporting requirements', 'Remitted-income tax rules apply; proposed relief was not yet law as of Oct 28, 2026', 'Seasonal air-quality haze in northern Thailand (typically Feb–Apr)', 'Foreigners generally cannot own freehold land'],
-    lastVerified: '2026-12-21',
+    lastVerified: '2026-12-22',
     exchangeRateNote: 'USD estimates use Dec 2026 reference rates (~36 THB/USD for 800,000 THB ≈ US$22,000–$22,500); verify live THB/USD rates.',
     transportApps: ['Grab', 'Bolt'],
     plugTypes: 'Types A, B, C, O',
@@ -729,7 +729,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     ],
     pros: ['Widespread English in healthcare, banking, and commerce', 'Established private hospital network at moderate costs', 'Separate Federal and Sarawak MM2H residency pathways', 'Diverse Malay, Chinese, and Indian culinary traditions'],
     cons: ['Federal MM2H requires large fixed deposits and property purchases', 'MM2H passes do not provide a direct pathway to permanent residency', 'High year-round tropical humidity and excise taxes on alcohol'],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
     exchangeRateNote: 'USD estimates use Dec 2026 reference rates; verify live MYR/USD rates.',
     sources: [
       { label: 'Ministry of Tourism, Arts and Culture — Federal MM2H', url: 'https://www.motac.gov.my/' },
@@ -894,7 +894,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     ],
     pros: ['English is an official national language', 'Structured SRRV Classic program with multiple age tiers', 'Lower housing and everyday costs outside prime Metro Manila districts', 'Active expat communities in Cebu and Dumaguete'],
     cons: ['Annual typhoon exposure in northern and eastern regions', 'Tap water is generally not potable — use bottled or filtered water', 'Variable internet and power reliability outside major cities', 'SRRV requires ongoing annual PRA fee and fixed bank deposit'],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
     exchangeRateNote: 'USD estimates use Dec 2026 reference rates; verify live PHP/USD rates.',
     sources: [
       { label: 'Philippine Retirement Authority (PRA) — SRRV', url: 'https://pra.gov.ph/' },
@@ -1624,7 +1624,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     ],
     pros: ['Distinct official e-visa codes (E33F, E33E, E33G) via evisa.imigrasi.go.id', 'Lower housing and domestic service costs than Western cities', 'Sanur promenade offers flatter coastal walking paths', 'Direct flights to Singapore (~2h30m–3h05m) for tertiary care'],
     cons: ['Traffic congestion in southern Bali corridors', 'Foreigners generally cannot own freehold land', 'Limited sidewalk infrastructure outside specific areas', 'Verify sponsor reliability and current visa thresholds'],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
     exchangeRateNote: 'USD estimates use Dec 2026 reference rates; verify live IDR/USD rates.',
     sources: [
       { label: 'Directorate General of Immigration — Indonesia e-Visa (E33E/E33F/E33G)', url: 'https://evisa.imigrasi.go.id/' },
@@ -2110,7 +2110,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     ],
     pros: ['USD widely accepted alongside Cambodian Riel', 'Low everyday housing and dining costs', 'ER (Retired) extension pathway available via E-class entry'],
     cons: ['No automatic permanent residency pathway', 'Complex medical care often requires travel to Bangkok', 'Verify current tax residency implications (>182 days) with tax.gov.kh', 'Hot season (March–May) and developing rural infrastructure'],
-    lastVerified: '2026-12-20',
+    lastVerified: '2026-12-22',
     exchangeRateNote: 'USD is widely used alongside KHR (Dec 2026 reference).',
     sources: [
       { label: 'General Department of Taxation (GDT) Cambodia', url: 'https://www.tax.gov.kh/' },

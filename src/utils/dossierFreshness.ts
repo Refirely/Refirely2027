@@ -11,8 +11,8 @@ export interface CountryDossierFreshness {
 export const DOSSIER_EDITION_VERSION = 'v2.4';
 export const DOSSIER_UPDATE_POLICY =
   'Quarterly benchmark review (FX, rents, living costs) plus ad-hoc editions following major statutory immigration or tax reforms.';
-export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 21, 2026';
-export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 21, 2026';
+export const DOSSIER_DEFAULT_LAST_UPDATED = 'December 22, 2026';
+export const DOSSIER_DEFAULT_LAST_UPDATED_SHORT = 'Dec 22, 2026';
 
 const LONG_MONTHS = [
   'January', 'February', 'March', 'April', 'May', 'June',

@@ -508,7 +508,7 @@ function renderCountryPage(country: Country): RenderResult {
       ? country.imageUrl
       : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
 
-  const lastVerifiedDate = country.lastVerified || '2026-12-20';
+  const lastVerifiedDate = country.lastVerified || '2026-12-22';
   const visibleFaqs = faqs.slice(0, 8);
   const faqEntities: Record<string, unknown>[] = visibleFaqs.map(f => ({
     '@type': 'Question',
