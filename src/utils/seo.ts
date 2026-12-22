@@ -10,6 +10,10 @@ import {
 } from '../data/seoRoutes';
 import { DEFAULT_ACCOUNTS } from '../data/userAccounts';
 import { sanitizePublicBio } from './privacySanitizer';
+import {
+  FIRE_CALCULATOR_FAQS,
+  FIRE_CALCULATOR_HOWTO_STEPS,
+} from '../data/fireCalculatorSeoContent';
 
 const PRERENDERED_PROFILE_CANONICAL_MAP: Record<string, string> = (() => {
   const map: Record<string, string> = {};
@@ -654,33 +658,28 @@ function updateStructuredDataJsonLd(
           },
         },
         {
+          '@type': 'HowTo',
+          name: 'How to Calculate Your International FIRE Portfolio Target',
+          description:
+            'Four-step methodology for estimating your required retirement nest egg, inflation resilience, and digital nomad runway across 209 countries.',
+          step: FIRE_CALCULATOR_HOWTO_STEPS.map((s, idx) => ({
+            '@type': 'HowToStep',
+            position: idx + 1,
+            name: s.name,
+            text: s.text,
+            url: `${fullUrl}#how-fire-calculator-works`,
+          })),
+        },
+        {
           '@type': 'FAQPage',
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: 'How does international geo-arbitrage reduce my FIRE number?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Your FIRE nest egg equals Annual Living Expenses divided by your Safe Withdrawal Rate (e.g., 25x at 4% SWR). Relocating from a $4,800/month domestic base ($1.44M nest egg) to a $2,400/month overseas haven ($720k nest egg) cuts required capital by 50% and can shave 5 to 12 years off your retirement timeline.',
-              },
+          mainEntity: FIRE_CALCULATOR_FAQS.map(item => ({
+            '@type': 'Question',
+            name: item.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: item.answer,
             },
-            {
-              '@type': 'Question',
-              name: 'What Safe Withdrawal Rate (SWR) should early retirees abroad use?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Standard 30-year FIRE models use 4.0% SWR (25x annual expenses). Early retirees planning a 40-to-50-year horizon abroad often stress-test at 3.5% SWR (28.6x) or 3.25% SWR to account for currency shifts, healthcare inflation, and sequence-of-returns risk.',
-              },
-            },
-            {
-              '@type': 'Question',
-              name: 'How is Digital Nomad cash runway calculated?',
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: 'Digital Nomad runway divides your liquid cash buffer by your net monthly cash burn (short-term furnished stay, coworking, and living costs minus any monthly remote work or freelance income). When remote inflow matches or exceeds monthly burn, your runway becomes self-sustaining.',
-              },
-            },
-          ],
+          })),
         },
       ],
     };

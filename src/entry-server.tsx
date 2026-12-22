@@ -26,6 +26,11 @@ import {
 import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from './data/userAccounts';
 import { sanitizePublicBio } from './utils/privacySanitizer';
 import { EMBEDDED_OG_ASSETS } from '../scripts/embeddedOgAssets';
+import { FireCalculatorGuideSection } from './components/FireCalculatorGuideSection';
+import {
+  FIRE_CALCULATOR_FAQS,
+  FIRE_CALCULATOR_HOWTO_STEPS,
+} from './data/fireCalculatorSeoContent';
 import type { Country } from './types';
 
 export { EMBEDDED_OG_ASSETS, PUBLIC_SITE_ORIGIN };
@@ -251,25 +256,28 @@ function buildStaticViewJsonLd(cfg: StaticPageSeoConfig): Record<string, unknown
 
   if (cfg.view === 'fire-calculator') {
     graph.push({
+      '@type': 'HowTo',
+      name: 'How to Calculate Your International FIRE Portfolio Target',
+      description:
+        'Four-step methodology for estimating your required retirement nest egg, inflation resilience, and digital nomad runway across 209 countries.',
+      step: FIRE_CALCULATOR_HOWTO_STEPS.map((s, idx) => ({
+        '@type': 'HowToStep',
+        position: idx + 1,
+        name: s.name,
+        text: s.text,
+        url: `${fullUrl}#how-fire-calculator-works`,
+      })),
+    });
+    graph.push({
       '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'How does international geo-arbitrage reduce my FIRE number?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Your FIRE nest egg equals annual living expenses divided by your Safe Withdrawal Rate (25x at 4% SWR). Relocating to a lower-cost haven cuts required capital proportionally and can shave years off your retirement timeline.',
-          },
+      mainEntity: FIRE_CALCULATOR_FAQS.map(item => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
         },
-        {
-          '@type': 'Question',
-          name: 'What Safe Withdrawal Rate (SWR) should early retirees abroad use?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Standard 30-year FIRE models use 4.0% SWR (25x annual expenses). Early retirees with 40–50 year horizons often stress-test at 3.5% or 3.25% SWR.',
-          },
-        },
-      ],
+      })),
     });
   }
 
@@ -1008,6 +1016,12 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
             ))}
           </ul>
         </section>
+      )}
+
+      {viewKey === 'fire-calculator' && (
+        <div className="mt-8">
+          <FireCalculatorGuideSection countries={UNIQUE_COUNTRIES} compactHeader />
+        </div>
       )}
     </SsrShell>
   );

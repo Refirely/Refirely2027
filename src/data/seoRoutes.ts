@@ -135,7 +135,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     path: '/fire-calculator',
     title: 'FIRE Calculator Abroad: Retire Early Map | ReFirely',
     description:
-      'Calculate your international FIRE number and nomad cash runway across 209 countries. See where you can retire today (100%+ funded) with the 4% rule.',
+      'Estimate your international FIRE portfolio across 209 countries. See 4% rule assumptions, inflation, currency & worked examples plus nomad runway.',
     keywords:
       'FIRE calculator abroad, international FIRE calculator, where can I retire right now calculator, geoarbitrage calculator, 4 percent rule retirement abroad, retire early abroad calculator, FIRE calculator India to Thailand, FIRE number by country, countries close to FIRE retirement, 10 year inflation stress test retirement, digital nomad runway calculator, monthly cash burn simulator, safe withdrawal rate SWR calculator, early retirement overseas, ReFirely FIRE calculator',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/fire-calculator.jpg`,

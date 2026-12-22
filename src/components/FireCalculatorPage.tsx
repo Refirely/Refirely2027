@@ -10,6 +10,7 @@ import { GlobalHavenFeasibilityWidget } from './GlobalHavenFeasibilityWidget';
 import { NomadHavenRunwayWidget } from './NomadHavenRunwayWidget';
 import { FireProgressChart, FireTrajectoryPoint } from './FireProgressChart';
 import { CurrencyAmountInput } from './CurrencyAmountInput';
+import { FireCalculatorGuideSection } from './FireCalculatorGuideSection';
 import { calculateUnifiedFireMetrics } from '../utils/fireCalculations';
 import {
   DEFAULT_FINANCIAL_PORTFOLIO,
@@ -5658,95 +5659,23 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
         </section>
 
         {/* ============================================================ */}
-        {/* 2. SEO METHODOLOGY & GEO-ARBITRAGE FAQ + NEXT-STEP LINKS     */}
+        {/* 2. COMPREHENSIVE GUIDE, ASSUMPTIONS, EXAMPLES & FAQ (SSR)    */}
         {/* ============================================================ */}
         {!isEmbeddedInDashboard && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            <div className="rounded-3xl bg-white border border-stone-200/80 p-6 md:p-8 shadow-sm space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-stone-100">
-                <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-green-700">
-                    <HelpCircle className="w-3.5 h-3.5" />
-                    <span>FIRE Abroad Methodology &amp; FAQ</span>
-                  </div>
-                  <h2 className="text-lg md:text-2xl font-extrabold text-stone-900 tracking-tight">
-                    How International Geo-Arbitrage Accelerates Financial Independence
-                  </h2>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={handleOpenAdvancedExplorer}
-                    className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-green-50 text-stone-800 hover:text-green-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <Globe className="w-3.5 h-3.5 text-green-700" />
-                    <span>Explore {countries.length} Havens</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCurrentView('compare');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-3.5 py-2 rounded-xl bg-stone-100 hover:bg-cyan-50 text-stone-800 hover:text-cyan-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <Scale className="w-3.5 h-3.5 text-cyan-700" />
-                    <span>Compare Countries</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setCurrentView('visa-check');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className="px-3.5 py-2 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-900 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <Stamp className="w-3.5 h-3.5 text-cyan-700" />
-                    <span>Global Visa Check</span>
-                  </button>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <article className="p-5 rounded-2xl bg-stone-50/80 border border-stone-200/70 space-y-2">
-                  <h3 className="text-sm font-extrabold text-stone-900">
-                    Why does geo-arbitrage cut my FIRE nest egg by 40%–65%?
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Every $1,000/month trimmed from recurring living costs reduces your
-                    4% SWR retirement target by $300,000. Earning or investing in a
-                    strong currency while enjoying lower housing, dining, and private
-                    healthcare costs abroad compresses both your target nest egg and
-                    accumulation years.
-                  </p>
-                </article>
-
-                <article className="p-5 rounded-2xl bg-stone-50/80 border border-stone-200/70 space-y-2">
-                  <h3 className="text-sm font-extrabold text-stone-900">
-                    Should I model 4.0% SWR or a safer 3.5% SWR abroad?
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    The classic 4.0% rule (25× annual spending) was built for 30-year
-                    horizons. Early retirees relocating in their 30s, 40s, or early
-                    50s often stress-test at 3.25%–3.5% SWR (28.6×–30.8×) to absorb FX
-                    swings, visa renewals, and long-term inflation safely.
-                  </p>
-                </article>
-
-                <article className="p-5 rounded-2xl bg-stone-50/80 border border-stone-200/70 space-y-2">
-                  <h3 className="text-sm font-extrabold text-stone-900">
-                    How does Nomad Runway differ from full FIRE?
-                  </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Full FIRE replaces 100% of spending from portfolio withdrawals
-                    forever. Digital Nomad Runway measures how many months your liquid
-                    cash buffer sustains short-term furnished housing and coworking
-                    burn after offsetting remote client retainers or part-time income.
-                  </p>
-                </article>
-              </div>
-            </div>
-          </section>
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <FireCalculatorGuideSection
+              countries={countries}
+              onNavigateView={view => {
+                if (view === 'explore') {
+                  handleOpenAdvancedExplorer();
+                } else {
+                  setCurrentView(view);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              }}
+              onNavigateCountry={navigateToCountry}
+            />
+          </div>
         )}
       </div>
     </MotionConfig>
