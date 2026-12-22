@@ -18,6 +18,7 @@ interface HavenMatcherPromoCardProps {
   countryName?: string;
   comparedCountryNames?: string[];
   className?: string;
+  embedded?: boolean;
 }
 
 export const HavenMatcherPromoCard: React.FC<HavenMatcherPromoCardProps> = ({
@@ -25,6 +26,7 @@ export const HavenMatcherPromoCard: React.FC<HavenMatcherPromoCardProps> = ({
   countryName,
   comparedCountryNames = [],
   className = '',
+  embedded = false,
 }) => {
   const { isAuthenticated, currentUserId, openAuthModal } = useApp();
 
@@ -52,22 +54,28 @@ export const HavenMatcherPromoCard: React.FC<HavenMatcherPromoCardProps> = ({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: embedded ? 0 : 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-20px' }}
       transition={{ duration: 0.45, ease: 'easeOut' }}
-      className={`relative overflow-hidden rounded-3xl bg-gradient-to-br from-white via-indigo-50/40 to-teal-50/50 text-slate-900 shadow-lg border border-indigo-200/80 ${className}`}
+      className={`relative overflow-hidden bg-gradient-to-br from-white via-indigo-50/40 to-teal-50/50 text-slate-900 ${
+        embedded
+          ? 'border-t border-indigo-200/70'
+          : 'rounded-3xl shadow-lg border border-indigo-200/80'
+      } ${className}`}
     >
-      {/* Top Multi-Colored Spectrum Accent Bar */}
-      <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-600 via-55% to-amber-500" />
+      {/* Top Multi-Colored Spectrum Accent Bar (omitted when seamlessly embedded under hero photo) */}
+      {!embedded && (
+        <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-600 via-55% to-amber-500" />
+      )}
 
       {/* Ambient Radial Color Orbs for Soft Depth */}
       <div className="pointer-events-none absolute -top-20 -right-20 w-80 h-80 rounded-full bg-teal-400/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-indigo-400/10 blur-3xl" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl" />
 
-      <div className="relative z-10 p-6 sm:p-8 lg:p-10">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div className={`relative z-10 ${embedded ? 'p-5 sm:p-6 lg:p-7' : 'p-6 sm:p-8 lg:p-10'}`}>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8">
           
           {/* Left Column: Copy & Value Proposition */}
           <div className="space-y-4 max-w-3xl">

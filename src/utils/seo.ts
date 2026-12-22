@@ -975,12 +975,15 @@ export function updatePageSeo(
     keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}${thailandKeywords}`;
     canonicalUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
     ogUrl = canonicalUrl;
-    const curatedLandmarkUrl = COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]?.photoUrl;
-    activeImage =
-      curatedLandmarkUrl ||
-      (selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
+    const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]);
+    activeImage = hasCuratedCountryOg
+      ? `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`
+      : selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
         ? selectedCountry.imageUrl
-        : STATIC_PAGE_SEO.explore.ogImage);
+        : STATIC_PAGE_SEO.explore.ogImage;
+    activeImageType = 'image/jpeg';
+    activeImageWidth = '1200';
+    activeImageHeight = '630';
     activeImageAlt = isThailand
       ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
       : `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;

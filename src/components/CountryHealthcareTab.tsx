@@ -551,59 +551,157 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
           </div>
 
           {/* 3-Tier Insurance Comparison Matrix */}
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div className="space-y-3">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <h4 className="text-base font-bold text-slate-900">
-                  3-Tier Expat Health Insurance & Monthly Premium Matrix
+                  3-Tier Expat Health Insurance &amp; Monthly Premium Matrix
                 </h4>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-slate-500 mt-0.5">
                   Estimated monthly premiums in USD across age brackets and coverage tiers for {country.name}.
                 </p>
               </div>
+              <span className="text-[11px] font-medium text-slate-500 whitespace-nowrap">
+                Illustrative ranges · verify quotes directly
+              </span>
             </div>
 
-            <div className="overflow-x-auto border border-slate-200 rounded-xl">
-              <table className="w-full text-left border-collapse text-xs">
+            {/* Desktop & Tablet Fixed-Proportion Matrix Table (>= md) */}
+            <div className="hidden md:block overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-2xs">
+              <table className="w-full min-w-[780px] table-fixed text-left border-collapse text-xs">
+                <colgroup>
+                  <col className="w-[27%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[15%]" />
+                  <col className="w-[28%]" />
+                </colgroup>
                 <thead>
-                  <tr className="bg-slate-100/90 text-slate-700 border-b border-slate-200">
-                    <th className="py-3.5 px-4 font-bold">Coverage Tier & Insurers</th>
-                    <th className="py-3.5 px-4 font-bold">Single (Age 55–64)</th>
-                    <th className="py-3.5 px-4 font-bold">Single (Age 65–74)</th>
-                    <th className="py-3.5 px-4 font-bold">Couple (Age ~60)</th>
-                    <th className="py-3.5 px-4 font-bold">Pre-Existing Conditions & Notes</th>
+                  <tr className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                    <th className="py-3.5 px-4 font-bold">Coverage Tier &amp; Insurers</th>
+                    <th className="py-3.5 px-3 font-bold">Single (55–64)</th>
+                    <th className="py-3.5 px-3 font-bold">Single (65–74)</th>
+                    <th className="py-3.5 px-3 font-bold">Couple (~60)</th>
+                    <th className="py-3.5 px-4 font-bold">Pre-Existing Conditions &amp; Notes</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
-                  {insurance.insuranceTiers.map((tier, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/80 transition-colors">
-                      <td className="py-4 px-4 align-top">
-                        <div className="font-bold text-slate-900 text-xs sm:text-sm">
-                          {tier.tierName}
-                        </div>
-                        <div className="text-[11px] text-teal-800 font-medium mt-0.5">
-                          {tier.providerExamples}
-                        </div>
-                        <p className="text-[11px] text-slate-500 mt-1 max-w-xs leading-relaxed">
-                          {tier.coverageHighlights}
-                        </p>
-                      </td>
-                      <td className="py-4 px-4 align-top font-mono tabular-nums font-bold text-slate-900 whitespace-nowrap">
-                        {tier.singleAge55to64MonthlyUSD}
-                      </td>
-                      <td className="py-4 px-4 align-top font-mono tabular-nums font-bold text-purple-900 whitespace-nowrap">
-                        {tier.singleAge65to74MonthlyUSD}
-                      </td>
-                      <td className="py-4 px-4 align-top font-mono tabular-nums font-bold text-orange-900 whitespace-nowrap">
-                        {tier.coupleAge60MonthlyUSD}
-                      </td>
-                      <td className="py-4 px-4 align-top text-slate-600 max-w-xs leading-relaxed">
-                        {tier.preExistingConditionsRule}
-                      </td>
-                    </tr>
-                  ))}
+                  {insurance.insuranceTiers.map((tier, idx) => {
+                    const tierStyles = [
+                      { numBg: 'bg-teal-100 text-teal-900', provider: 'text-teal-800', accentRow: 'bg-teal-50/20' },
+                      { numBg: 'bg-indigo-100 text-indigo-900', provider: 'text-indigo-800', accentRow: 'bg-white' },
+                      { numBg: 'bg-amber-100 text-amber-900', provider: 'text-amber-800', accentRow: 'bg-amber-50/20' },
+                    ][idx % 3];
+                    const cleanTierName = tier.tierName.replace(/^\d+\.\s*/, '');
+
+                    return (
+                      <tr
+                        key={idx}
+                        className={`${tierStyles.accentRow} hover:bg-slate-50/90 transition-colors`}
+                      >
+                        <td className="py-4 px-4 align-top">
+                          <div className="flex items-start gap-2.5">
+                            <span
+                              className={`w-5 h-5 rounded-full text-[10px] font-mono font-bold flex items-center justify-center shrink-0 mt-0.5 ${tierStyles.numBg}`}
+                            >
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="font-bold text-slate-900 text-xs sm:text-[13px] leading-snug">
+                                {cleanTierName}
+                              </div>
+                              <div className={`text-[11px] font-semibold mt-0.5 leading-snug ${tierStyles.provider}`}>
+                                {tier.providerExamples}
+                              </div>
+                              <p className="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                                {tier.coverageHighlights}
+                              </p>
+                            </div>
+                          </div>
+                        </td>
+                        <td className="py-4 px-3 align-top font-mono tabular-nums font-bold text-slate-900 leading-snug break-words">
+                          {tier.singleAge55to64MonthlyUSD}
+                        </td>
+                        <td className="py-4 px-3 align-top font-mono tabular-nums font-bold text-indigo-900 leading-snug break-words">
+                          {tier.singleAge65to74MonthlyUSD}
+                        </td>
+                        <td className="py-4 px-3 align-top font-mono tabular-nums font-bold text-orange-900 leading-snug break-words">
+                          {tier.coupleAge60MonthlyUSD}
+                        </td>
+                        <td className="py-4 px-4 align-top text-slate-600 leading-relaxed break-words">
+                          {tier.preExistingConditionsRule}
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
+            </div>
+
+            {/* Mobile Stacked Tier Cards (< md) */}
+            <div className="grid grid-cols-1 gap-3 md:hidden">
+              {insurance.insuranceTiers.map((tier, idx) => {
+                const tierTop = [
+                  'from-teal-400 to-emerald-500',
+                  'from-indigo-500 to-violet-500',
+                  'from-amber-400 to-orange-500',
+                ][idx % 3];
+                const providerColor = [
+                  'text-teal-800',
+                  'text-indigo-800',
+                  'text-amber-800',
+                ][idx % 3];
+                const cleanTierName = tier.tierName.replace(/^\d+\.\s*/, '');
+
+                return (
+                  <div
+                    key={idx}
+                    className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 space-y-3 shadow-2xs"
+                  >
+                    <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${tierTop}`} />
+                    <div>
+                      <div className="text-[11px] font-mono font-bold text-slate-400">
+                        Tier {idx + 1}
+                      </div>
+                      <h5 className="text-sm font-bold text-slate-900 leading-snug">
+                        {cleanTierName}
+                      </h5>
+                      <p className={`text-xs font-semibold mt-0.5 ${providerColor}`}>
+                        {tier.providerExamples}
+                      </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 py-2.5 border-y border-slate-100 text-xs">
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">Single (55–64)</span>
+                        <span className="font-mono tabular-nums font-bold text-slate-900 text-right">
+                          {tier.singleAge55to64MonthlyUSD}
+                        </span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">Single (65–74)</span>
+                        <span className="font-mono tabular-nums font-bold text-indigo-900 text-right">
+                          {tier.singleAge65to74MonthlyUSD}
+                        </span>
+                      </div>
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="text-slate-500 shrink-0">Couple (~60)</span>
+                        <span className="font-mono tabular-nums font-bold text-orange-900 text-right">
+                          {tier.coupleAge60MonthlyUSD}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="space-y-1.5 text-xs leading-relaxed">
+                      <p className="text-slate-600">{tier.coverageHighlights}</p>
+                      <p className="text-slate-500">
+                        <strong className="text-slate-700">Pre-existing &amp; notes:</strong>{' '}
+                        {tier.preExistingConditionsRule}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
 

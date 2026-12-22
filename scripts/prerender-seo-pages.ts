@@ -625,13 +625,12 @@ function main() {
       ? ', retire in Thailand from India, Thailand DTV visa for Indians, Thailand LTR retirement visa, Indian expats in Bangkok Phuket Chiang Mai, Founding Thailand Insider mentor, Bangkok Sukhumvit condo rent, FEMA LRS remittances Thailand'
       : '';
     const keywords = `retire in ${country.name}, ${country.name} retirement visa, ${visaName}, digital nomad ${country.name}, ${dnvName}, ${country.name} cost of living, ${country.name} monthly cash burn, ${country.name} internet speed Mbps, ${country.name} apartment rent, ${country.name} expat healthcare, ReFirely ${country.name}${thailandExtraKeywords}`;
-    const landmarkPhoto = COUNTRY_LANDMARK_PHOTOS[country.id]?.photoUrl;
-    const ogImage =
-      landmarkPhoto && landmarkPhoto.startsWith('https://')
-        ? landmarkPhoto
-        : country.imageUrl && country.imageUrl.startsWith('https://')
-          ? country.imageUrl
-          : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
+    const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[country.id]);
+    const ogImage = hasCuratedCountryOg
+      ? `${PUBLIC_SITE_ORIGIN}/assets/og/countries/${encodeURIComponent(country.id)}.jpg`
+      : country.imageUrl && country.imageUrl.startsWith('https://')
+        ? country.imageUrl
+        : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
 
     const countryFaqEntities: Record<string, unknown>[] = [
       {
@@ -740,7 +739,6 @@ function main() {
       '@graph': countryGraph,
     };
 
-    const hasCustomHttpsImage = Boolean((landmarkPhoto && landmarkPhoto.startsWith('https://')) || (country.imageUrl && country.imageUrl.startsWith('https://')));
     const pageHtml = injectPageMetadata(templateHtml, {
       outputRelativeDir: `country/${id}`,
       canonicalUrl,
@@ -749,8 +747,8 @@ function main() {
       keywords,
       ogImage,
       ogImageType: 'image/jpeg',
-      ogImageWidth: hasCustomHttpsImage ? '1000' : '1200',
-      ogImageHeight: hasCustomHttpsImage ? '667' : '630',
+      ogImageWidth: hasCuratedCountryOg ? '1200' : '1000',
+      ogImageHeight: hasCuratedCountryOg ? '630' : '667',
       ogImageAlt: isThailand
         ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
         : `${country.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`,

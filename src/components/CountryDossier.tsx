@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Country } from '../types';
 import { useApp } from '../context/AppContext';
 import { CountryRadarComparison } from './CountryRadarComparison';
@@ -14,6 +14,7 @@ import { CountryFoodAndGastronomyTab } from './CountryFoodAndGastronomyTab';
 import { CountryLifestyleAndDatingSection } from './CountryLifestyleAndDatingSection';
 import { CountryDossierPdfModal } from './CountryDossierPdfModal';
 import { CountryFlag } from './CountryFlag';
+import { getCountryPhotoConfig } from './CountryThumbnail';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
@@ -107,6 +108,17 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
 
   const nomadProfile = getCountryNomadProfile(country);
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
+  const [heroPhotoAttempt, setHeroPhotoAttempt] = useState<number>(0);
+
+  useEffect(() => {
+    setHeroPhotoAttempt(0);
+  }, [country.id, country.imageUrl]);
+
+  const activeHeroSrc =
+    heroPhotoAttempt < photoConfig.candidateUrls.length
+      ? photoConfig.candidateUrls[heroPhotoAttempt]
+      : null;
 
   // Active section tab
   const [activeTab, setActiveTab] = useState<
@@ -371,143 +383,192 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
         </div>
       </div>
 
-      {/* Hero Dossier Header - Multi-Colored Luminous Palette & Ambient Glow */}
-      <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50/90 via-white to-amber-50/85 text-slate-900 py-10 border-b border-indigo-200/80 shadow-xs">
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-500 via-indigo-500 via-50% to-amber-500" />
+      {/* Hero Dossier Header - Country Landmark Hero Merged with Personalized Match Evaluation */}
+      <div className="relative overflow-hidden bg-gradient-to-br from-indigo-50/90 via-white to-amber-50/85 text-slate-900 pt-6 pb-8 border-b border-indigo-200/80 shadow-xs">
         <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-indigo-400/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-teal-400/15 blur-3xl" />
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-            <div className="space-y-2">
-              <div className="flex items-center gap-3.5">
-                <CountryFlag
-                  countryCode={country.code}
-                  countryName={country.name}
-                  fallbackEmoji={country.flag}
-                  size="2xl"
-                  className="w-12 h-8 sm:w-14 sm:h-9.5 rounded-xs shrink-0 shadow-xs"
+          {/* Unified Merged Hero Card: Landmark Photo Banner + Match Evaluation (Guests) */}
+          <div className="relative overflow-hidden rounded-3xl border border-indigo-200/90 bg-white shadow-lg">
+            {/* Top Multi-Colored Brand Accent Ribbon */}
+            <div className="h-1.5 w-full bg-gradient-to-r from-teal-500 via-indigo-500 via-55% to-amber-500" />
+
+            {/* Country Hero Photograph Stage */}
+            <div
+              className={`relative w-full min-h-[270px] sm:min-h-[300px] lg:min-h-[320px] flex flex-col justify-between overflow-hidden bg-gradient-to-br ${photoConfig.gradientFallback}`}
+            >
+              {activeHeroSrc && (
+                <img
+                  src={activeHeroSrc}
+                  alt={`${country.name} — ${photoConfig.landmarkLabel}`}
+                  referrerPolicy="no-referrer"
+                  loading="eager"
+                  onError={() => setHeroPhotoAttempt(prev => prev + 1)}
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
-                <div>
-                  <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900">
-                    {country.name}{' '}
-                    <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 bg-clip-text text-transparent">
-                      {currentPersona === 'nomad' ? 'Digital Nomad & Remote Hub' : 'Retirement Guide'}
-                    </span>
-                  </h1>
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 mt-1">
-                    <span className="font-bold text-indigo-900">Capital: {country.capital}</span>
-                    <span aria-hidden="true">·</span>
+              )}
+
+              {/* Balanced Editorial Contrast Scrim for WCAG AA+ Readability */}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/50 to-slate-950/25 pointer-events-none" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-transparent to-slate-950/20 pointer-events-none" />
+
+              {/* Top Overlay Bar: ReFIREly Brand Mark + Landmark Caption | Last Updated */}
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 px-5 pt-4 sm:px-7 sm:pt-5">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md shadow-sm border border-white/80 max-w-full">
+                  <img
+                    src="/assets/aistudio/refirely-icon.png"
+                    alt="ReFIREly"
+                    className="w-5 h-5 object-contain shrink-0"
+                  />
+                  <span className="text-xs font-black tracking-tight shrink-0">
+                    <span className="text-slate-900">Re</span>
+                    <span className="text-orange-600">FIRE</span>
+                    <span className="text-teal-600">ly</span>
+                  </span>
+                  <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
+                  <span className="text-[11px] font-semibold text-slate-700 truncate">
+                    {photoConfig.landmarkLabel}
+                  </span>
+                </div>
+
+                <span
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md text-emerald-100 border border-white/20 font-bold text-[11px] shadow-xs whitespace-nowrap"
+                  title={`Data last collected and verified on ${freshness.lastCollectedDate} (${freshness.auditCycle})`}
+                >
+                  <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                  <span>Last Updated: {freshness.lastCollectedDate}</span>
+                </span>
+              </div>
+
+              {/* Bottom Overlay Bar: Flag, Title, Meta & Tagline | Quick KPI Strip */}
+              <div className="relative z-10 flex flex-col lg:flex-row items-start lg:items-end justify-between gap-5 px-5 pb-5 pt-10 sm:px-7 sm:pb-7 sm:pt-14">
+                <div className="space-y-2.5 max-w-3xl">
+                  <div className="flex items-start sm:items-center gap-3.5">
+                    <CountryFlag
+                      countryCode={country.code}
+                      countryName={country.name}
+                      fallbackEmoji={country.flag}
+                      size="2xl"
+                      className="w-12 h-8 sm:w-14 sm:h-9.5 rounded-xs shrink-0 shadow-md ring-2 ring-white/80"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-amber-300 drop-shadow-xs">
+                        {country.region} Dossier
+                      </p>
+                      <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
+                        {country.name}{' '}
+                        <span className="bg-gradient-to-r from-teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent">
+                          {currentPersona === 'nomad' ? 'Digital Nomad & Remote Hub' : 'Retirement Guide'}
+                        </span>
+                      </h1>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-100/95 drop-shadow-xs">
+                    <span className="font-bold text-white">Capital: {country.capital}</span>
+                    <span aria-hidden="true" className="text-white/50">·</span>
                     <span>Currency: {country.currency}</span>
-                    <span aria-hidden="true">·</span>
+                    <span aria-hidden="true" className="text-white/50">·</span>
                     <span>Language: {country.language}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="text-teal-800 font-bold">
+                    <span aria-hidden="true" className="text-white/50">·</span>
+                    <span className="text-teal-200 font-bold">
                       English: {country.lifestyle.englishProficiency}
                     </span>
-                    <span aria-hidden="true">·</span>
-                    <span
-                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200/90 font-extrabold text-[11px] shadow-2xs"
-                      title={`Data last collected and verified on ${freshness.lastCollectedDate} (${freshness.auditCycle})`}
-                    >
-                      <Clock className="w-3 h-3 text-emerald-600 shrink-0" />
-                      <span>Last Updated: {freshness.lastCollectedDate}</span>
-                    </span>
                   </div>
+
+                  <p className="text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs">
+                    {currentPersona === 'nomad'
+                      ? `Verified remote work infrastructure, short-term furnished living burn ($${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`
+                      : country.tagline}
+                  </p>
+                </div>
+
+                {/* Quick KPI Strip - Dynamic Dual-Persona Metric Cards */}
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 bg-white/95 backdrop-blur-md border border-white/80 rounded-2xl px-4 sm:px-5 py-3.5 shrink-0 shadow-xl w-full lg:w-auto justify-between sm:justify-start">
+                  {currentPersona === 'nomad' ? (
+                    <>
+                      <button
+                        onClick={() => setActiveTab('housing')}
+                        className="text-left group cursor-pointer"
+                        title="Click to view furnished rents & short-term stay rates"
+                      >
+                        <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
+                          Turnkey Burn →
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-indigo-950 whitespace-nowrap">
+                          ${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}
+                          <span className="text-xs font-sans font-normal text-slate-500 ml-1">/mo</span>
+                        </span>
+                      </button>
+                      <div className="hidden sm:block w-px h-9 bg-indigo-100" />
+                      <div>
+                        <span className="text-[11px] text-violet-800 font-bold uppercase tracking-wider block whitespace-nowrap">
+                          6-Mo Runway
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-violet-950 whitespace-nowrap">
+                          ${nomadProfile.sixMonthRunwayUSD.toLocaleString()}
+                        </span>
+                      </div>
+                      <div className="hidden sm:block w-px h-9 bg-indigo-100" />
+                      <div>
+                        <span className="text-[11px] text-teal-800 font-bold uppercase tracking-wider block whitespace-nowrap">
+                          Fiber Speed
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-teal-950 whitespace-nowrap">
+                          {nomadProfile.verifiedInternetMbps} <span className="text-xs font-sans font-normal text-slate-500">Mbps</span>
+                        </span>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <button
+                        onClick={() => setActiveTab('housing')}
+                        className="text-left group cursor-pointer"
+                        title="Click to open full Housing, Neighborhood Rents & Tenancy guide"
+                      >
+                        <span className="text-[11px] text-emerald-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
+                          Single Living →
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-emerald-950 whitespace-nowrap">
+                          ${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()}
+                          <span className="text-xs font-sans font-normal text-slate-500 ml-1">/mo</span>
+                        </span>
+                      </button>
+                      <div className="hidden sm:block w-px h-9 bg-indigo-100" />
+                      <button
+                        onClick={() => setActiveTab('healthcare')}
+                        className="text-left group cursor-pointer"
+                        title="Click to open full Healthcare, Emergency & Insurance guide"
+                      >
+                        <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
+                          Healthcare →
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-indigo-950 whitespace-nowrap">
+                          {country.lifestyle.healthcareScore}/100
+                        </span>
+                      </button>
+                      <div className="hidden sm:block w-px h-9 bg-indigo-100" />
+                      <div>
+                        <span className="text-[11px] text-amber-800 font-bold uppercase tracking-wider block whitespace-nowrap">
+                          Sunny Days
+                        </span>
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-amber-900 whitespace-nowrap">
+                          {country.climate.annualSunnyDays} d/yr
+                        </span>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
-              <p className="text-sm text-slate-600 max-w-3xl leading-relaxed mt-2">
-                {currentPersona === 'nomad'
-                  ? `Verified remote work infrastructure, short-term furnished living burn ($${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`
-                  : country.tagline}
-              </p>
             </div>
 
-            {/* Quick KPI Strip - Dynamic Dual-Persona Metric Cards */}
-            <div className="flex items-center gap-4 sm:gap-6 bg-white/95 backdrop-blur-xs border border-indigo-200/80 rounded-2xl px-5 py-4 shrink-0 shadow-sm">
-              {currentPersona === 'nomad' ? (
-                <>
-                  <button
-                    onClick={() => setActiveTab('housing')}
-                    className="text-left group cursor-pointer"
-                    title="Click to view furnished rents & short-term stay rates"
-                  >
-                    <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline">
-                      Turnkey Burn →
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-indigo-950">
-                      ${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}
-                      <span className="text-xs font-sans font-normal text-slate-400 ml-1">/mo</span>
-                    </span>
-                  </button>
-                  <div className="w-px h-9 bg-indigo-100" />
-                  <div>
-                    <span className="text-[11px] text-violet-800 font-bold uppercase tracking-wider block">
-                      6-Mo Runway
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-violet-950">
-                      ${nomadProfile.sixMonthRunwayUSD.toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="w-px h-9 bg-indigo-100" />
-                  <div>
-                    <span className="text-[11px] text-teal-800 font-bold uppercase tracking-wider block">
-                      Fiber Speed
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-teal-950">
-                      {nomadProfile.verifiedInternetMbps} <span className="text-xs font-sans font-normal text-slate-400">Mbps</span>
-                    </span>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <button
-                    onClick={() => setActiveTab('housing')}
-                    className="text-left group cursor-pointer"
-                    title="Click to open full Housing, Neighborhood Rents & Tenancy guide"
-                  >
-                    <span className="text-[11px] text-emerald-800 font-bold uppercase tracking-wider block group-hover:underline">
-                      Single Living →
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-emerald-950">
-                      ${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()}
-                      <span className="text-xs font-sans font-normal text-slate-400 ml-1">/mo</span>
-                    </span>
-                  </button>
-                  <div className="w-px h-9 bg-indigo-100" />
-                  <button
-                    onClick={() => setActiveTab('healthcare')}
-                    className="text-left group cursor-pointer"
-                    title="Click to open full Healthcare, Emergency & Insurance guide"
-                  >
-                    <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline">
-                      Healthcare Score →
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-indigo-950">
-                      {country.lifestyle.healthcareScore}/100
-                    </span>
-                  </button>
-                  <div className="w-px h-9 bg-indigo-100" />
-                  <div>
-                    <span className="text-[11px] text-amber-800 font-bold uppercase tracking-wider block">
-                      Sunny Days
-                    </span>
-                    <span className="font-mono tabular-nums text-xl font-extrabold text-amber-900">
-                      {country.climate.annualSunnyDays} d/yr
-                    </span>
-                  </div>
-                </>
-              )}
-            </div>
-          </div>
-
-          {/* Under Country Description & Above Tabs: Catchy Haven Matcher Signup Card */}
-          <div className="pt-6">
-            <HavenMatcherPromoCard variant="dossier" countryName={country.name} />
+            {/* Seamlessly Merged Below Hero Photo: Personalized Match Evaluation (Guests Only) */}
+            <HavenMatcherPromoCard variant="dossier" countryName={country.name} embedded />
           </div>
 
           {/* Section Navigation Tabs (Animated Segmented Controls — Full Visibility & Responsive Wrap) */}
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-6 pb-1 border-t border-indigo-100/80 mt-6 text-xs font-medium">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 pt-6 pb-1 mt-2 text-xs font-medium">
             {[
               { id: 'overview', label: 'Overview', title: 'Country Overview, Climate & Core Metrics' },
               { id: 'visa', label: 'Visas', title: 'Visas, Residency & Qualification Rules' },
