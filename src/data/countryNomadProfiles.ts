@@ -33,8 +33,8 @@ export interface CountryNomadProfile {
 const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
   thailand: {
     hasCuratedData: true,
-    monthlyNomadBurnUSD: 1150,
-    furnishedShortTermRentUSD: 580,
+    monthlyNomadBurnUSD: 1520, // Itemized: $620 short-term condo + $110 coworking + $380 food + $85 utilities/5G + $95 transport + $55 insurance + $55 visa buffer + $120 personal/misc
+    furnishedShortTermRentUSD: 620,
     coworkingMonthlyUSD: 110,
     verifiedInternetMbps: 260,
     internetReliability: 'Ultra-Fast Fiber',
@@ -43,13 +43,13 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
     remoteWorkVisaName: 'Destination Thailand Visa (DTV)',
     remoteWorkVisaIncomeUSD: 0, // Solvency 500k THB (~US$14,000+ equivalent deposit), no monthly income threshold
     remoteWorkVisaStay: '5-Year Multi-Entry (180 days/entry + 180-day extension)',
-    remoteWorkVisaDetails: 'Remote-work / soft-power visa issued through Thai embassies/consulates (mfa.go.th). Requires 500,000 THB in savings or financial evidence; verify tax residency rules with Thai Revenue Department (rd.go.th) if staying 180+ days/year.',
+    remoteWorkVisaDetails: 'Mainly for remote workers and approved activities (e.g., Muay Thai, cooking, medical) — NOT a retirement visa. Requires 500,000 THB savings proof plus a criminal record certificate (required since August 31, 2026). Note: visa-exempt tourist stays were cut from 60 to 30 days on Sep 15, 2026 for US, UK, EU, China, India, and most eligible passports. Verify tax residency rules (rd.go.th) if staying 180+ days/year.',
     creatorVibe: 'Established remote-work hubs across Chiang Mai, Bangkok, Phuket, and Koh Phangan with coworking spaces and laptop-friendly cafes.',
     cafeWorkCulture: 'Legendary Laptop Friendly',
     powerAndBackupStability: 'Very Stable',
     travelMedicalInsuranceRecommendation: {
       provider: 'SafetyWing Nomad Insurance (Essential)',
-      estimatedMonthlyUSD: 45,
+      estimatedMonthlyUSD: 55,
       highlight: 'Continuous rolling global medical coverage with motorbike & adventure sports riders',
     },
   },

@@ -435,7 +435,7 @@ export const COUNTRY_HUB_COORDINATES: Record<string, GeoHubCoordinate[]> = {
       lng: 98.9853,
       continentGroup: 'Asia',
       airportCode: 'CNX',
-      highlight: 'Global digital nomad capital, 260Mbps fiber & $1,150/mo turnkey burn',
+      highlight: 'Global digital nomad capital, 260Mbps fiber & $1,520/mo turnkey burn',
     },
     {
       countryId: 'thailand',

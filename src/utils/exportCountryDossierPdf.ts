@@ -24,6 +24,7 @@ import {
   resolveEmbassyHelpForNationality,
 } from '../data/countryEmergencyHelp';
 import { getCountryDossierFreshness } from './dossierFreshness';
+import { getCountryDossierDetail } from '../data/countryDossierDetails';
 import { COUNTRY_EXCHANGE_RATES } from '../components/AnnualRetirementBudgetCalculator';
 import { generateBrandSvgString } from './exportBrandLogo';
 import {
@@ -112,17 +113,25 @@ function sanitizePdfText(input: string | undefined | null): string {
 
 export function getStructuredVisaRows(c: Country) {
   const ageReq =
-    c.id === 'thailand' || c.id === 'malaysia' || c.id === 'philippines'
-      ? 'Age 50 years or older'
+    c.id === 'thailand'
+      ? 'Age 50+ for Non-O / O-A / O-X / LTR Wealthy Pensioner (under-50s: see DTV / Privilege / LTR-WFT note)'
+      : c.id === 'malaysia'
+      ? 'Age 25+ (Federal MM2H), Age 21+ (SEZ / Forest City), or Age 30+ (Sarawak S-MM2H); 90-day stay waived at 50+'
+      : c.id === 'philippines'
+      ? 'Age 40+ (SRRV Classic & Courtesy; higher deposits for ages 40-49 vs. 50+)'
       : 'Any age with qualifying passive pension / investment income';
 
   const singleIncome =
     c.id === 'portugal'
       ? `EUR 920/mo (~$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD at ~0.92 FX; 2027 exp.: EUR 970/mo)`
+      : c.id === 'thailand'
+      ? 'Non-O/O-A: 65,000 THB/mo (~$1,800) OR 800k THB deposit. LTR Pensioner: US$80,000/yr passive (or US$40,000/yr + US$250,000 invested in TH)'
       : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
   const coupleIncome =
     c.id === 'portugal'
       ? `EUR 1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse; 2027 exp.: EUR 1,455/mo)`
+      : c.id === 'thailand'
+      ? 'Non-O/O-A: Separate 800k THB or 65k THB/mo per adult applicant (dependent Non-O option if married to primary visa holder)'
       : c.id === 'spain'
       ? `$${Math.round(c.visa.minimumIncomeUSD * 1.25).toLocaleString('en-US')} USD / mo (+100% IPREM for spouse)`
       : c.id === 'costa-rica' || c.id === 'panama'
@@ -131,7 +140,7 @@ export function getStructuredVisaRows(c: Country) {
 
   const bankBuffer =
     c.id === 'thailand'
-      ? '800,000 THB (~$22,500 USD) deposited in a Thai bank, or pension certification'
+      ? 'Non-O/O-A: 800,000 THB (~$22,000-$22,500) in Thai bank. LTR lower tier: $250k TH investment. DTV: 500,000 THB liquid proof'
       : c.id === 'portugal'
       ? 'EUR 11,040 single / EUR 16,560 couple (12x EUR 920/mo 2026 SMN; 2027 exp.: EUR 11,640 single / EUR 17,460 couple pending decree)'
       : c.id === 'spain'
@@ -180,7 +189,7 @@ export function getStructuredVisaRows(c: Country) {
       : c.id === 'costa-rica'
       ? 'At least 1 day per calendar year in Costa Rica'
       : c.id === 'thailand'
-      ? 'No minimum stay; 90-day address report when in Thailand'
+      ? 'No min. stay for renewal; TM.30 & 90-day report in-country. Visa-exempt tourist stay: 30 days (cut from 60 Sep 15, 2026)'
       : 'Minimum 3 to 6 months annually to preserve renewal eligibility';
 
   const workRights =
@@ -196,11 +205,13 @@ export function getStructuredVisaRows(c: Country) {
       : c.id === 'costa-rica'
       ? 'Mandatory enrollment in CAJA universal healthcare upon residency grant'
       : c.id === 'thailand'
-      ? 'Health insurance with min. $50,000-$100,000 coverage (O-A / LTR)'
+      ? 'O-A: 3M THB (~$100k) Thai-compliant policy. LTR: $50k+ ins., Thai SS, or $100k deposit (12+ mos). In-country Non-O: none mandated'
       : 'Comprehensive private medical insurance covering hospitalization & repatriation';
 
   const backgroundDocs =
-    'Apostilled FBI / national criminal background check (issued within 90-180 days) + birth/marriage certificates';
+    c.id === 'thailand'
+      ? 'O-A / LTR: Criminal background check + medical cert. DTV: Criminal record certificate MANDATORY since Aug 31, 2026 (plus 500k THB funds & activity proof)'
+      : 'Apostilled FBI / national criminal background check (issued within 90-180 days) + birth/marriage certificates';
 
   return [
     ['Minimum Age Eligibility', ageReq, 'Primary applicant requirement'],
@@ -1292,7 +1303,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
   const leftSpecs: Array<[string, string]> = [
     ['Official Language:', `${country.language.split('(')[0].trim()} (English: ${country.lifestyle.englishProficiency})`],
-    ['Single 4% Loaded Est.:', `$${singleFireTarget.toLocaleString('en-US')} (core: $${singleFireCore.toLocaleString('en-US')})`],
+    [
+      'Single 4% Loaded Est.:',
+      country.id === 'thailand'
+        ? `$${singleFireTarget.toLocaleString('en-US')} (+~$22k dep. = ~$518,250)`
+        : `$${singleFireTarget.toLocaleString('en-US')} (core: $${singleFireCore.toLocaleString('en-US')})`,
+    ],
     ['1-Bed City Center (Avg):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo (Dec 2026)`],
     ['Public Health System:', hc.routineCare.publicSystemName],
     [
@@ -1933,6 +1949,29 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       TEAL_LIGHT
     );
 
+    const pdfDossierDetail = getCountryDossierDetail(country);
+    if (pdfDossierDetail.keyRuleRows && pdfDossierDetail.keyRuleRows.length > 0) {
+      autoTable(doc, {
+        startY: currentY,
+        margin: { left: margin, right: margin },
+        head: [[`${country.name} Key Rule / Pathway`, 'Rule & Eligibility Summary', 'Important Planning Caveat']],
+        body: pdfDossierDetail.keyRuleRows.map(r => [
+          sanitizePdfText(r.refNum ? `${r.topic} [${r.refNum}]` : r.topic),
+          sanitizePdfText(r.summary),
+          sanitizePdfText(r.caveat),
+        ]),
+        theme: 'grid',
+        headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.4 },
+        columnStyles: {
+          0: { cellWidth: 40, fontStyle: 'bold', fillColor: TEAL_LIGHT, textColor: SLATE_900 },
+          1: { cellWidth: 74, textColor: SLATE_700 },
+          2: { cellWidth: contentWidth - 114, textColor: INDIGO_900, fontStyle: 'bold' },
+        },
+        bodyStyles: { fontSize: 6.9, cellPadding: 1.55 },
+      });
+      currentY = (doc as any).lastAutoTable.finalY + 4;
+    }
+
     if (country.id === 'portugal') {
       autoTable(doc, {
         startY: currentY,
@@ -2276,6 +2315,38 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       },
       bodyStyles: { fontSize: 7.3, cellPadding: 2 },
     });
+
+    if (hc.insurance.ageBandedQuotes && hc.insurance.ageBandedQuotes.length > 0) {
+      currentY = (doc as any).lastAutoTable.finalY + 4;
+      autoTable(doc, {
+        startY: currentY,
+        margin: { left: margin, right: margin },
+        head: [[
+          'Age Band',
+          'Local Inpatient',
+          'Local Comprehensive',
+          'Intl / Visa-Compliant',
+          'Underwriting Note (Illustrative)',
+        ]],
+        body: hc.insurance.ageBandedQuotes.map(q => [
+          sanitizePdfText(q.age),
+          sanitizePdfText(q.localInpatientUSD),
+          sanitizePdfText(q.localComprehensiveUSD),
+          sanitizePdfText(q.intlOrOaCompliantUSD),
+          sanitizePdfText(q.note),
+        ]),
+        theme: 'grid',
+        headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.2 },
+        columnStyles: {
+          0: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: SLATE_900 },
+          1: { cellWidth: 28, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
+          2: { cellWidth: 32, halign: 'center', fontStyle: 'bold', textColor: INDIGO_600 },
+          3: { cellWidth: 28, halign: 'center', fontStyle: 'bold', textColor: VIOLET_600 },
+          4: { cellWidth: contentWidth - 104, textColor: SLATE_700 },
+        },
+        bodyStyles: { fontSize: 6.7, cellPadding: 1.4 },
+      });
+    }
 
     // PAGE 11: CHAPTER 06B - OUT-OF-POCKET CASH TARIFFS & REGIONAL CITY MEDICAL HUBS
     startNewChapterPage();
@@ -2772,9 +2843,16 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
       currentY = (doc as any).lastAutoTable.finalY + 3.0;
 
+      const pdfSafetyRatings = safeNeighs.map((n: any) => Number(n.safetyRating)).filter((n: number) => !isNaN(n));
+      const pdfMinSafety = pdfSafetyRatings.length ? Math.min(...pdfSafetyRatings) : country.lifestyle.safetyScore;
+      const pdfMaxSafety = pdfSafetyRatings.length ? Math.max(...pdfSafetyRatings) : country.lifestyle.safetyScore;
+      const pdfSafetyRange = pdfMinSafety === pdfMaxSafety ? `${pdfMinSafety}/100` : `${pdfMinSafety}-${pdfMaxSafety}/100`;
+
       drawCalloutBox(
-        'EXPAT NEIGHBORHOOD SELECTION PROTOCOL',
-        sanitizePdfText(housing.marketTrends.outlookSummary),
+        'EXPAT NEIGHBORHOOD SELECTION & SAFETY METHODOLOGY',
+        sanitizePdfText(
+          `${housing.marketTrends.outlookSummary} Methodology note: District safety ratings (${pdfSafetyRange}) are subjective editorial estimates of curated residential expat districts with security presence and active foot traffic - NOT official police statistics. ${country.name}'s national index (${country.lifestyle.safetyScore}/100) blends nationwide road fatalities, petty crime, regional advisories, and rural/urban disparities.`
+        ),
         VIOLET_600,
         VIOLET_LIGHT
       );
@@ -2957,6 +3035,33 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         currentY
       );
       currentY += 4.5;
+
+      const chapter9Detail = getCountryDossierDetail(country);
+      if (chapter9Detail.fireReconciliation || chapter9Detail.nomadBudgetBreakdown) {
+        const parts: string[] = [];
+        if (chapter9Detail.fireReconciliation) {
+          const fr = chapter9Detail.fireReconciliation;
+          parts.push(
+            `${fr.title}: ${fr.coreLabel} = ${fr.coreValue} -> ${fr.loadedLabel} = ${fr.loadedValue}${
+              fr.adjustedLabel && fr.adjustedValue ? ` -> ${fr.adjustedLabel} = ${fr.adjustedValue}` : ''
+            } | ${fr.conservativeLabel} = ${fr.conservativeValue}.${fr.refNum ? ` [${fr.refNum}]` : ''}`
+          );
+        }
+        if (chapter9Detail.nomadBudgetBreakdown) {
+          const nb = chapter9Detail.nomadBudgetBreakdown;
+          parts.push(
+            `${nb.title} ($${nb.totalMonthlyUSD.toLocaleString('en-US')}/mo; 6-mo runway $${nb.sixMonthRunwayUSD.toLocaleString('en-US')}): ${nb.items
+              .map(i => `$${i.amountUSD} ${i.label.toLowerCase()}`)
+              .join(' + ')}.`
+          );
+        }
+        drawCalloutBox(
+          `${country.name.toUpperCase()} RECONCILIATION & BUDGET BREAKDOWN`,
+          sanitizePdfText(parts.join(' ')),
+          TEAL_600,
+          TEAL_LIGHT
+        );
+      }
 
       const domesticUSCouple = 5400;
       const domesticUSNestEgg = domesticUSCouple * 12 * 25;
@@ -4588,112 +4693,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   );
 
   const officialSourcesRows: Array<[string, string, string, string]> =
-    country.id === 'portugal'
-      ? [
-          [
-            'Foreign Resident Count (2025)',
-            'AIMA — Relatório de Migrações e Asilo 2025 (pub. Sep 2026): 1,585,854 foreign residents (~14%)',
-            'https://aima.gov.pt',
-            '2026-12-21',
-          ],
-          [
-            'Nationality Law Reform (2026)',
-            'Lei Orgânica n.º 1/2026 (18 May, eff. 19 May 2026), Art. 7.º: 7/10-yr periods apply to new filings; pending retain prior text',
-            'https://diariodarepublica.pt',
-            '2026-12-21',
-          ],
-          [
-            'Means of Subsistence & D7/D8',
-            'Decree-Law 139/2025 (2026 RMMG €920/mo) & Portaria n.º 1563/2007 (100% + 50% + 30% legal floor)',
-            'https://www.gov.pt',
-            '2026-12-21',
-          ],
-          [
-            'Work Rights & Accommodation',
-            'Lei n.º 23/2007 Art. 83 (permit work rights) & AIMA Mar 2026 Minuta da Declaração de Alojamento',
-            'https://aima.gov.pt',
-            '2026-12-21',
-          ],
-          [
-            'IRS Tax Brackets & IFICI',
-            'Lei n.º 73-A/2025 (OE 2026: 12.5%–48%) & Decreto-Lei n.º 212/2026 (retroactive 12.2% cut, bkt 1–6); CIRS art. 16 & 68',
-            'https://info.portaldasfinancas.gov.pt',
-            '2026-12-21',
-          ],
-          [
-            'Lease Deposit & Advance Caps',
-            'Código Civil Arts. 1076 (max 2-mo advance + max 2-mo deposit) & 1098 (early termination notice)',
-            'https://diariodarepublica.pt',
-            '2026-12-21',
-          ],
-          [
-            'EU ETIAS Travel Authorization',
-            'Official EU ETIAS page: €20 fee, not yet collecting, exempt <18 / >70, passport <10 yrs old',
-            'https://travel-europe.europa.eu/etias',
-            '2026-12-21',
-          ],
-          [
-            'Driving Licence Exchange (IMT)',
-            'IMT portal: 90-day driving window post-residency; 2-yr exchange limit without practical exam',
-            'https://aminhacartadeconducao.imt-ip.pt/',
-            '2026-12-21',
-          ],
-          [
-            'Safety & Global Peace Index',
-            'Institute for Economics & Peace — Global Peace Index interactive map (Portugal #7)',
-            'https://www.visionofhumanity.org/maps/#/',
-            '2026-12-21',
-          ],
-          [
-            'Public Health & SNS 24 Triage',
-            'SNS 24 digital portal (Dial 112 emergency / 808 24 24 24 nurse triage)',
-            'https://www.sns24.gov.pt',
-            '2026-12-21',
-          ],
-          [
-            'Rents, Living Costs & Statistics',
-            'Numbeo Portugal crowd-sourced urban index & INE national statistics (Dec 2026 blend)',
-            'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Portugal',
-            '2026-12-21',
-          ],
-        ]
-      : [
-          [
-            'Immigration & Visa Rules',
-            `${country.name} Immigration Directorate / consular checklist (${country.visa.retirementVisaName})`,
-            'https://refirely.com/explore',
-            '2026-12-21',
-          ],
-          [
-            'Tax Residency & Treaties',
-            `${country.name} National Tax Authority & bilateral DTT network (general info, not tax advice)`,
-            'https://refirely.com/explore',
-            '2026-12-21',
-          ],
-          [
-            'Public Health & Emergency Line',
-            `${hc.routineCare.publicSystemName} & emergency dispatch (${hc.emergencyServices.emergencyNumberPrimary})`,
-            'https://www.who.int',
-            '2026-12-21',
-          ],
-          [
-            'Global Peace & Safety Tier',
-            'Institute for Economics & Peace — Global Peace Index interactive map',
-            'https://www.visionofhumanity.org/maps/#/',
-            '2026-12-21',
-          ],
-          [
-            'Living Costs & Rental Snapshot',
-            `Numbeo crowd-sourced urban index & ReFIREly blend (FX: ${currencyInfo.rate} ${currencyInfo.code}/USD)`,
-            'https://www.numbeo.com/cost-of-living/',
-            '2026-12-21',
-          ],
-        ];
+    getCountryDossierDetail(country).references.map(ref => [
+      `[${ref.num}] ${ref.domain}`,
+      ref.title,
+      ref.url,
+      ref.accessed,
+    ]);
 
   autoTable(doc, {
     startY: currentY,
     margin: { left: margin, right: margin },
-    head: [['Topic / Data Domain', 'Statute, Document & Supported Claim', 'Direct Official Link (Clickable)', 'Accessed']],
+    head: [['Ref & Topic / Domain', 'Statute, Document & Supported Claim', 'Direct Official Link (Clickable)', 'Accessed']],
     body: officialSourcesRows.map(r => r.map(c => sanitizePdfText(c))),
     theme: 'striped',
     headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 6.8 },

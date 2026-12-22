@@ -388,7 +388,7 @@ function evaluateOrdinaryPassport(
     });
     return {
       status: 'visa_free',
-      maxStay: '14–30 days (up to 60 days in Thailand)',
+      maxStay: d === 'TH' ? '30 days (extendable once +30 days; cut from 60 days Sep 15, 2026)' : '14–30 days',
       entryMethod: 'Visa-free entry stamp on arrival',
       estimatedFee: 'Free ($0)',
       agreements,
@@ -746,7 +746,10 @@ function evaluateOrdinaryPassport(
         agreements.push({
           id: `in-${d.toLowerCase()}-waiver`,
           title: `India–${dest.name} Tourist Visa Exemption Arrangement`,
-          summary: `${dest.name} grants visa-free short-stay tourist entry to Indian ordinary passport holders.`,
+          summary:
+            d === 'TH'
+              ? 'Thailand grants 30 days visa-free entry to Indian ordinary passport holders (reduced from 60 to 30 days on September 15, 2026). Confirm current duration and extension rules with official Thai immigration before travel.'
+              : `${dest.name} grants visa-free short-stay tourist entry to Indian ordinary passport holders.`,
           officialUrl: getOfficialPortalForDestination(dest).officialUrl,
           sourceLabel: `${dest.name} Official Immigration`,
           appliesTo: 'Indian Ordinary Passport Holders',
@@ -755,7 +758,7 @@ function evaluateOrdinaryPassport(
       return {
         status: 'visa_free',
         maxStay:
-          d === 'TH' ? '60 days' : d === 'MY' ? '30 days' : d === 'MV' || d === 'MU' || d === 'BB' ? '90 days' : d === 'FJ' ? '120 days' : d === 'KZ' || d === 'IR' ? '14–15 days' : '30 days',
+          d === 'TH' ? '30 days' : d === 'MY' ? '30 days' : d === 'MV' || d === 'MU' || d === 'BB' ? '90 days' : d === 'FJ' ? '120 days' : d === 'KZ' || d === 'IR' ? '14–15 days' : '30 days',
         entryMethod: d === 'KE' ? 'Free/Online Kenya eTA (Visa-Exempt)' : 'Visa-free border stamp on arrival',
         estimatedFee: d === 'KE' ? '$30 USD eTA' : 'Free ($0)',
         agreements,
@@ -804,7 +807,7 @@ function evaluateOrdinaryPassport(
       });
       return {
         status: 'visa_free',
-        maxStay: d === 'TH' ? '60 days' : d === 'SG' || d === 'MY' || d === 'AE' || d === 'QA' || d === 'GE' || d === 'KZ' ? '30 days' : '30–90 days',
+        maxStay: d === 'TH' ? '30 days (extendable +30 days; eff. Sep 15, 2026)' : d === 'SG' || d === 'MY' || d === 'AE' || d === 'QA' || d === 'GE' || d === 'KZ' ? '30 days' : '30–90 days',
         entryMethod: 'Visa-free border entry on arrival',
         estimatedFee: 'Free ($0)',
         agreements,
@@ -973,7 +976,7 @@ function evaluateOrdinaryPassport(
       status: 'visa_free',
       maxStay:
         d === 'MX' || d === 'PA' || d === 'CR' || d === 'PE' ? 'Up to 90–180 days' :
-        d === 'TH' ? '60 days' :
+        d === 'TH' ? '30 days (extendable +30 days; eff. Sep 15, 2026)' :
         d === 'GE' ? 'Up to 1 year (365 days)' :
         'Up to 90 days',
       entryMethod: 'Visa-free entry stamp on arrival',
@@ -997,7 +1000,7 @@ function evaluateOrdinaryPassport(
       }
       return {
         status: 'visa_free',
-        maxStay: d === 'GE' ? 'Up to 1 year' : d === 'TH' ? '60 days' : '30–90 days',
+        maxStay: d === 'GE' ? 'Up to 1 year' : d === 'TH' ? '30 days (extendable +30 days; eff. Sep 15, 2026)' : '30–90 days',
         entryMethod: 'Visa-free entry stamp on arrival',
         estimatedFee: 'Free ($0)',
         agreements,

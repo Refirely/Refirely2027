@@ -52,6 +52,14 @@ export interface OutOfPocketCostItem {
   notes: string;
 }
 
+export interface AgeBandedInsuranceQuote {
+  age: string;
+  localInpatientUSD: string;
+  localComprehensiveUSD: string;
+  intlOrOaCompliantUSD: string;
+  note: string;
+}
+
 export interface HealthcareInsuranceProfile {
   visaInsuranceMandatory: boolean;
   visaRequirementHeadline: string;
@@ -62,6 +70,7 @@ export interface HealthcareInsuranceProfile {
   homeCountryCoverageNote: string;
   preExistingConditionsStrategy: string;
   insuranceTiers: InsuranceTierEstimate[];
+  ageBandedQuotes?: AgeBandedInsuranceQuote[];
   outOfPocketBenchmarks: OutOfPocketCostItem[];
 }
 
@@ -321,6 +330,8 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       ? `Spain's Non-Lucrative Visa strictly requires a private policy from an insurer authorized to operate in Spain (e.g., Sanitas, Adeslas, DKV, Asisa) offering full coverage equivalent to the public system with ZERO copays (sin copagos), ZERO deductibles, and no waiting periods (sin carencias). Travel insurance is rejected.`
       : country.id === 'portugal'
       ? `For the initial D7 consulate appointment, you need travel medical insurance covering €30,000 in medical & repatriation expenses for 4–6 months. For your in-country AIMA residency appointment, you must show an active annual private Portuguese health policy (e.g., Medis, Multicare, Allianz) or SNS registration.`
+      : country.id === 'thailand'
+      ? `Insurance mandates depend strictly on your Thai visa category: Non-Immigrant O-A (abroad, age 50+) requires approved health insurance of at least 3,000,000 THB (~US$85,000); Non-Immigrant O (in-country retirement extension, age 50+) has no mandatory federal health insurance rule; LTR (10-year) requires at least US$50,000 health insurance, Thai Social Security, or a US$100,000 deposit held 12+ months. Note: the $90/mo figure in the headline budget reflects a lean age-45–50 inpatient-only allowance—real comprehensive premiums rise sharply with age (see age-banded quotes below).`
       : country.id === 'costa-rica'
       ? `Temporary residents (Pensionado / Rentista) are legally required to enroll in and contribute monthly to the state Caja (CCSS) system as a condition of residency card (DIMEX) issuance and renewal (typically 9%–13% of declared pension income).`
       : isEurope
@@ -511,8 +522,258 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       preExistingConditionsStrategy:
         'If you have significant pre-existing conditions (prior cardiac stents, cancer history, or insulin-dependent diabetes), private insurers will either exclude those specific conditions or add a premium loading. Your best 2-step strategy is: (1) Use the public healthcare buy-in system (which never excludes pre-existing conditions) for covered chronic care, OR (2) Purchase a high-deductible inpatient policy for new accidents/illnesses and pay cash out-of-pocket for routine specialist management of your pre-existing condition at low local tariffs.',
       insuranceTiers,
+      ...(AGE_BANDED_INSURANCE_QUOTES[country.id]
+        ? { ageBandedQuotes: AGE_BANDED_INSURANCE_QUOTES[country.id] }
+        : {}),
       outOfPocketBenchmarks,
     },
     cityMedicalHubs,
   };
 }
+
+/**
+ * Researched illustrative monthly non-smoker private health insurance bands (ex-USA)
+ * for countries where age-banded underwriting is commonly priced against expat visa mandates.
+ */
+const AGE_BANDED_INSURANCE_QUOTES: Record<string, AgeBandedInsuranceQuote[]> = {
+  thailand: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$55 – $90 / mo',
+      localComprehensiveUSD: '$110 – $165 / mo',
+      intlOrOaCompliantUSD: '$140 – $210 / mo',
+      note: 'Eligible for DTV / Privilege (not Non-O/O-A); broad insurer choice & lowest underwriting loading.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$85 – $140 / mo',
+      localComprehensiveUSD: '$160 – $245 / mo',
+      intlOrOaCompliantUSD: '$210 – $320 / mo',
+      note: 'Lean headline allowance covers basic inpatient-only local plans; Non-O-A requires 3M THB approved policy.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$145 – $225 / mo',
+      localComprehensiveUSD: '$260 – $410 / mo',
+      intlOrOaCompliantUSD: '$340 – $520 / mo',
+      note: 'Good window to lock in guaranteed-renewable coverage before 65+ entry cutoffs; deductibles lower premiums.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$260 – $420 / mo',
+      localComprehensiveUSD: '$440 – $720 / mo',
+      intlOrOaCompliantUSD: '$550 – $900+ / mo',
+      note: 'Many Thai insurers cap new enrollments around age 65–70; retirees often pair Non-O with self-insurance.',
+    },
+  ],
+  portugal: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$85 – $145 / mo',
+      localComprehensiveUSD: '$150 – $250 / mo',
+      intlOrOaCompliantUSD: '$220 – $350 / mo',
+      note: 'Local Portuguese insurers (Médis, Allianz PT, AdvanceCare) keep D7/D8 premiums below global IPMI plans.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$135 – $230 / mo',
+      localComprehensiveUSD: '$250 – $410 / mo',
+      intlOrOaCompliantUSD: '$340 – $550 / mo',
+      note: 'Many residents transition to SNS public healthcare post-residency and keep private plans for faster specialists.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$230 – $380 / mo',
+      localComprehensiveUSD: '$450 – $700 / mo',
+      intlOrOaCompliantUSD: '$580 – $900 / mo',
+      note: 'Watch annual age-step increases at 60/65; check lifetime renewal clauses before switching carriers.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$420 – $680 / mo',
+      localComprehensiveUSD: '$850 – $1,250 / mo',
+      intlOrOaCompliantUSD: '$1,050 – $1,500+ / mo',
+      note: 'New local private policies tighten entry caps near 70–75; SNS public access becomes crucial for chronic care.',
+    },
+  ],
+  spain: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$90 – $155 / mo',
+      localComprehensiveUSD: '$150 – $260 / mo',
+      intlOrOaCompliantUSD: '$230 – $350 / mo',
+      note: 'NLV requires full Spanish private coverage with ZERO copays and ZERO deductibles (Sanitas, Adeslas, ASISA).',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$145 – $240 / mo',
+      localComprehensiveUSD: '$250 – $420 / mo',
+      intlOrOaCompliantUSD: '$360 – $550 / mo',
+      note: 'Zero-copay visa-compliant plans price higher than standard deductible plans; verify consulate acceptance.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$245 – $390 / mo',
+      localComprehensiveUSD: '$450 – $720 / mo',
+      intlOrOaCompliantUSD: '$600 – $900 / mo',
+      note: 'After 1 yr of residency, many expats evaluate regional public buy-in (Convenio Especial) for chronic coverage.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$460 – $720 / mo',
+      localComprehensiveUSD: '$850 – $1,300 / mo',
+      intlOrOaCompliantUSD: '$1,050 – $1,500+ / mo',
+      note: 'Most Spanish private insurers cap new enrollments around age 69–75; verify underwriting before applying.',
+    },
+  ],
+  malaysia: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$65 – $120 / mo',
+      localComprehensiveUSD: '$120 – $205 / mo',
+      intlOrOaCompliantUSD: '$180 – $280 / mo',
+      note: 'Local carriers (AIA, Prudential, Allianz MY) offer competitive inpatient cards accepted across top private hospitals.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$115 – $205 / mo',
+      localComprehensiveUSD: '$220 – $350 / mo',
+      intlOrOaCompliantUSD: '$300 – $480 / mo',
+      note: 'MM2H requires valid Malaysian medical insurance; verify renewal-age guarantees before locking in a policy.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$210 – $350 / mo',
+      localComprehensiveUSD: '$400 – $620 / mo',
+      intlOrOaCompliantUSD: '$520 – $850 / mo',
+      note: 'Premiums step sharply past 60; high-deductible riders paired with low cash hospital fees reduce monthly burn.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$380 – $620 / mo',
+      localComprehensiveUSD: '$750 – $1,100 / mo',
+      intlOrOaCompliantUSD: '$950 – $1,400+ / mo',
+      note: 'Entry age caps commonly apply at 65–70 for domestic cards; confirm exemption/alternative proof rules for MM2H renewals.',
+    },
+  ],
+  philippines: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$60 – $115 / mo',
+      localComprehensiveUSD: '$120 – $210 / mo',
+      intlOrOaCompliantUSD: '$180 – $280 / mo',
+      note: 'Newly eligible for SRRV Classic at age 40; Pacific Cross & Maxicare offer broad local hospital networks.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$110 – $195 / mo',
+      localComprehensiveUSD: '$220 – $360 / mo',
+      intlOrOaCompliantUSD: '$310 – $480 / mo',
+      note: 'No strict federal SRRV insurance mandate, though private coverage is vital for tertiary hubs (Manila/Cebu).',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$205 – $350 / mo',
+      localComprehensiveUSD: '$400 – $640 / mo',
+      intlOrOaCompliantUSD: '$540 – $850 / mo',
+      note: 'Check annual benefit caps and emergency medical evacuation coverage if living on secondary islands.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$390 – $650 / mo',
+      localComprehensiveUSD: '$750 – $1,150 / mo',
+      intlOrOaCompliantUSD: '$950 – $1,400+ / mo',
+      note: 'Domestic plans often cap new entry around age 65–70; international insurers vary up to 74–79.',
+    },
+  ],
+  mexico: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$75 – $135 / mo',
+      localComprehensiveUSD: '$140 – $240 / mo',
+      intlOrOaCompliantUSD: '$200 – $320 / mo',
+      note: 'Domestic insurers (GNP, AXA MX, Seguros Monterrey) offer high-deductible peso plans far below US rates.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$130 – $235 / mo',
+      localComprehensiveUSD: '$240 – $400 / mo',
+      intlOrOaCompliantUSD: '$340 – $550 / mo',
+      note: 'Note FX risk on peso-denominated deductibles vs. USD international policies; ex-US plans save 40–50%.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$230 – $400 / mo',
+      localComprehensiveUSD: '$430 – $720 / mo',
+      intlOrOaCompliantUSD: '$600 – $950 / mo',
+      note: 'Local policies catch up steeply after 60 due to medical inflation; lock in coverage before age 65.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$440 – $750 / mo',
+      localComprehensiveUSD: '$800 – $1,280 / mo',
+      intlOrOaCompliantUSD: '$1,050 – $1,600+ / mo',
+      note: 'New domestic enrollments often close at 64–69; IMSS voluntary public buy-in exists with waiting periods.',
+    },
+  ],
+  'costa-rica': [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$80 – $140 / mo',
+      localComprehensiveUSD: '$140 – $245 / mo',
+      intlOrOaCompliantUSD: '$210 – $320 / mo',
+      note: 'Residency requires mandatory CAJA public enrollment (~7–11% of declared income); private plans are optional add-ons.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$135 – $235 / mo',
+      localComprehensiveUSD: '$240 – $405 / mo',
+      intlOrOaCompliantUSD: '$350 – $550 / mo',
+      note: 'Expats frequently layer INS / MediSmart discount cards on top of CAJA for rapid private clinic access.',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$240 – $410 / mo',
+      localComprehensiveUSD: '$430 – $720 / mo',
+      intlOrOaCompliantUSD: '$600 – $950 / mo',
+      note: 'CAJA covers pre-existing conditions without exclusion, offsetting private age-step premium hikes.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$440 – $760 / mo',
+      localComprehensiveUSD: '$800 – $1,280 / mo',
+      intlOrOaCompliantUSD: '$1,050 – $1,600+ / mo',
+      note: 'Private underwriting caps new entry near 69–75; CAJA remains the primary catastrophic backstop.',
+    },
+  ],
+  panama: [
+    {
+      age: 'Age 40',
+      localInpatientUSD: '$75 – $135 / mo',
+      localComprehensiveUSD: '$140 – $240 / mo',
+      intlOrOaCompliantUSD: '$200 – $320 / mo',
+      note: 'Strong local carriers (ASSA, Mapfre Panama, Bupa Global) cover JCI-accredited Panama City hospitals.',
+    },
+    {
+      age: 'Age 50',
+      localInpatientUSD: '$130 – $230 / mo',
+      localComprehensiveUSD: '$240 – $400 / mo',
+      intlOrOaCompliantUSD: '$340 – $550 / mo',
+      note: 'Pensionado residents gain statutory healthcare discounts (15–20% off hospital bills & consultations).',
+    },
+    {
+      age: 'Age 60',
+      localInpatientUSD: '$235 – $405 / mo',
+      localComprehensiveUSD: '$430 – $720 / mo',
+      intlOrOaCompliantUSD: '$600 – $950 / mo',
+      note: 'Combine a higher inpatient deductible with affordable outpatient cash tariffs at private clinics.',
+    },
+    {
+      age: 'Age 70',
+      localInpatientUSD: '$440 – $750 / mo',
+      localComprehensiveUSD: '$800 – $1,280 / mo',
+      intlOrOaCompliantUSD: '$1,050 – $1,600+ / mo',
+      note: 'Confirm lifetime renewability before age 65; new global policies frequently cap entry at 74–79.',
+    },
+  ],
+};

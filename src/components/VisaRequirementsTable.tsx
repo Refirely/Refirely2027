@@ -24,8 +24,15 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
     // 1. Age Eligibility
-    const ageReq = ['thailand', 'malaysia', 'philippines', 'mauritius', 'curacao'].includes(c.id)
-      ? 'Age 50 years or older'
+    const ageReq =
+      c.id === 'thailand'
+        ? 'Age 50+ (Non-O, O-A & LTR Wealthy Pensioner); under-50 options exist via DTV (remote work/activities), LTR Work-From-Thailand, or Privilege'
+        : c.id === 'malaysia'
+        ? 'Age 25+ (Federal MM2H Silver/Gold/Platinum), Age 21+ (SEZ / Forest City), or Age 30+ (Sarawak S-MM2H); 90-day stay waived at 50+'
+        : c.id === 'philippines'
+        ? 'Age 40+ (SRRV Classic & Courtesy; higher deposits apply for ages 40–49 vs. 50+)'
+        : ['mauritius', 'curacao'].includes(c.id)
+        ? 'Age 50 years or older'
       : ['indonesia', 'switzerland', 'sri-lanka', 'cambodia', 'south-korea', 'united-arab-emirates', 'aruba'].includes(c.id)
       ? 'Age 55 years or older'
       : c.id === 'barbados'
@@ -39,7 +46,10 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : 'Any age with qualifying passive pension / investment income';
 
     // 2. Financial Thresholds
-    const singleIncome = `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
+    const singleIncome =
+      c.id === 'thailand'
+        ? '65,000 THB/mo (~$1,850/mo) for Non-O / O-A; OR LTR Wealthy Pensioner: US$80,000/yr passive income (or US$40,000/yr + US$250,000 invested in Thailand)'
+        : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
     const coupleIncome = c.id === 'portugal'
       ? `€1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse)`
       : c.id === 'spain'
@@ -50,7 +60,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
 
     // 3. Bank Deposit / Reserve
     const bankBuffer = c.id === 'thailand'
-      ? '800,000 THB (~$22,500 USD) deposited in a Thai bank, or pension certification'
+      ? '800,000 THB (~$22,000–$22,500 USD) seasoned Thai bank deposit (Non-O / O-A), OR US$250,000 Thai investment with US$40k/yr income (LTR); DTV requires 500,000 THB'
       : c.id === 'portugal'
       ? 'Typical evidence: €11,040 single / €16,560 couple (12× 2026 €920/mo RMMG floor; 2027 exp.: €11,640 / €17,460 pending decree). Statutory floor—consulates review dependants & evidence individually.'
       : c.id === 'spain'
@@ -130,7 +140,9 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       ? 'Visit at least once every 180 days (or zero minimum stay with 10-Yr UAE Golden Visa)'
       : c.id === 'paraguay'
       ? 'Visit once every 3 years for Permanent Residents (no minimum for Temp)'
-      : c.id === 'thailand' || c.id === 'georgia' || c.id === 'south-africa'
+      : c.id === 'thailand'
+      ? 'No minimum stay for Non-O/O-A renewals (90-day address report & TM.30 apply while in Thailand); visa-exempt tourist stay: 30 days (cut from 60 on Sep 15, 2026)'
+      : c.id === 'georgia' || c.id === 'south-africa'
       ? 'No minimum stay requirement'
       : 'Minimum 3 to 6 months annually to preserve renewal eligibility';
 
@@ -148,7 +160,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : c.id === 'costa-rica'
       ? 'Mandatory enrollment in CAJA universal healthcare upon residency grant'
       : c.id === 'thailand'
-      ? 'Mandatory health policy with min. $100,000 USD inpatient coverage'
+      ? 'Non-O-A: mandatory 3,000,000 THB (~US$85k) approved policy. LTR: US$50,000 insurance, Thai SS, or US$100,000 deposit. Non-O (in-country): no mandatory federal policy.'
       : 'Comprehensive international travel/health insurance covering hospital emergencies';
 
     return [

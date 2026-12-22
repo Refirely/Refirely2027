@@ -1,0 +1,807 @@
+import type { Country } from '../types';
+
+export interface DossierReference {
+  num: number;
+  domain: string;
+  title: string;
+  url: string;
+  accessed: string;
+}
+
+export interface AgeEligibilityItem {
+  program: string;
+  detail: string;
+  refNum?: number;
+}
+
+export interface AgeEligibilityNotice {
+  title: string;
+  body: string;
+  tone: 'amber' | 'indigo';
+  refNum?: number;
+}
+
+export interface AgeEligibilityGuide {
+  eyebrow: string;
+  headline: string;
+  badgeText: string;
+  notEligibleTitle?: string;
+  notEligibleItems?: AgeEligibilityItem[];
+  eligibleTitle: string;
+  eligibleItems: AgeEligibilityItem[];
+  notices?: AgeEligibilityNotice[];
+}
+
+export interface FireReconciliationData {
+  title: string;
+  badgeText: string;
+  coreLabel: string;
+  coreValue: string;
+  loadedLabel: string;
+  loadedValue: string;
+  adjustedLabel?: string;
+  adjustedValue?: string;
+  conservativeLabel: string;
+  conservativeValue: string;
+  footnote: string;
+  refNum?: number;
+}
+
+export interface NomadBudgetBreakdownData {
+  title: string;
+  badgeText: string;
+  totalMonthlyUSD: number;
+  sixMonthRunwayUSD: number;
+  items: Array<{ label: string; amountUSD: number }>;
+  note: string;
+}
+
+export interface DossierKeyRuleRow {
+  topic: string;
+  summary: string;
+  caveat: string;
+  refNum?: number;
+}
+
+export interface CountryDossierDetail {
+  references: DossierReference[];
+  ageEligibilityGuide?: AgeEligibilityGuide;
+  fireReconciliation?: FireReconciliationData;
+  nomadBudgetBreakdown?: NomadBudgetBreakdownData;
+  keyRuleRows?: DossierKeyRuleRow[];
+}
+
+const ACCESSED_DATE = '2026-12-22';
+
+export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
+  thailand: {
+    references: [
+      {
+        num: 1,
+        domain: 'Visa Exemption (2026)',
+        title: 'Royal Gazette (pub. Aug 31, 2026, eff. Sep 15, 2026): Visa-exempt tourist stay cut from 60 to 30 days (extendable once +30 days)',
+        url: 'https://www.thaievisa.go.th',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'LTR Wealthy Pensioner',
+        title: 'Thailand BOI Long-Term Resident (LTR) Visa — age 50+, US$80k/yr passive or US$40k/yr + US$250k TH investment',
+        url: 'https://ltr.boi.go.th',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 3,
+        domain: 'DTV Remote Work Visa',
+        title: 'Thai e-Visa Portal (DTV) — remote work / soft-power activities; criminal record certificate required since Aug 31, 2026',
+        url: 'https://www.thaievisa.go.th',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 4,
+        domain: 'Foreign-Income Tax Rule',
+        title: 'Thai Revenue Department Orders P.161/2566 & P.162/2566 (remitted foreign income; draft relief NOT yet law as of Oct 28, 2026)',
+        url: 'https://www.rd.go.th',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 5,
+        domain: 'Embassy / O-A Rules',
+        title: 'Royal Thai Embassy official visa guidelines — Non-O, O-A (3M THB insurance), and 800,000 THB deposit thresholds',
+        url: 'https://www.thaiembassy.org',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 6,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 7,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Thailand crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Thailand',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility & 2026 Rule Check',
+      headline: 'Under-50 FIRE Guide: What Is & Isn’t Possible Before Age 50',
+      badgeText: 'Updated Dec 2026',
+      notEligibleTitle: 'Not Eligible Under Age 50',
+      notEligibleItems: [
+        {
+          program: 'Non-O (Retirement), Non-O-A & Non-O-X',
+          detail: 'Strictly age 50+ only. Financial thresholds (800,000 THB deposit or 65,000 THB/mo income) do not waive the age floor.',
+          refNum: 5,
+        },
+        {
+          program: 'LTR Wealthy Pensioner (10-yr)',
+          detail: 'Age 50+ only. Requires US$80,000/yr passive/personal income, OR US$40,000/yr + US$250,000 invested in Thailand (bonds, FDI, or property), plus US$50,000+ health insurance / Thai SS / US$100,000 deposit held 12+ months.',
+          refNum: 2,
+        },
+      ],
+      eligibleTitle: 'Viable Pathways Before Age 50',
+      eligibleItems: [
+        {
+          program: 'DTV (5-yr Multi-Entry, 180+180 days/entry)',
+          detail: 'Primarily for remote workers and approved soft-power activities — NOT a retirement visa. Requires 500,000 THB proof of funds and, since August 31, 2026, a criminal record certificate.',
+          refNum: 3,
+        },
+        {
+          program: 'LTR Work-From-Thailand Professionals',
+          detail: 'For remote employees of qualifying overseas firms (US$80k/yr income, or US$40k/yr + Master’s/IP/Series A funding).',
+          refNum: 2,
+        },
+        {
+          program: 'Thailand Privilege (5–20 yrs)',
+          detail: 'Paid residency membership program with no age 50 floor.',
+          refNum: 5,
+        },
+        {
+          program: 'Other Non-Retirement Routes',
+          detail: 'Marriage Non-O (Thai spouse), Education / soft-power enrollment, or Business / Work Permit (Non-B).',
+          refNum: 5,
+        },
+      ],
+      notices: [
+        {
+          title: 'Short-Stay Visa Exemption Rule (Effective Sept 15, 2026)',
+          body: 'Under the Royal Gazette notice published August 31, 2026, Thailand reduced visa-exempt tourist stays from 60 days back down to 30 days for eligible passports (including US, UK, EU, China, India, and most ASEAN/bilateral travelers). A single 30-day in-country extension is available for 1,900 THB.',
+          tone: 'amber',
+          refNum: 1,
+        },
+        {
+          title: 'Remitted Foreign-Income Tax Relief Status',
+          body: 'Thai tax residents (180+ days/yr) remain taxable on remitted foreign-sourced income under Revenue Dept. Order P.161/2566 (pre-2024 income grandfathered under P.162/2566). Proposed relief for remitted income was NOT yet law as of October 28, 2026 — plan conservatively with a Thai tax advisor.',
+          tone: 'indigo',
+          refNum: 4,
+        },
+      ],
+    },
+    fireReconciliation: {
+      title: 'Single Retiree FIRE Reconciliation (Thailand)',
+      badgeText: 'Incl. 800k THB Deposit',
+      coreLabel: 'Core baseline ($1,350/mo × 12 × 25)',
+      coreValue: '$405,000',
+      loadedLabel: 'Fully loaded (+$3,650/yr periodic extras)*',
+      loadedValue: '$496,250',
+      adjustedLabel: '+ Locked 800,000 THB deposit (~$22,000)',
+      adjustedValue: '~$518,250 (4.0% SWR)',
+      conservativeLabel: 'Conservative 3.5% SWR (+~$22,000 deposit)',
+      conservativeValue: '~$589,143 (~$589k)',
+      footnote: '*Periodic extras = $1,400 flights + $450 visa/admin + $1,200 insurance/health buffer + $600 home/misc ($3,650/yr). Rounded planning targets: ~$518,000 (4.0%) or ~$589,000 (3.5%). Withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
+      refNum: 5,
+    },
+    nomadBudgetBreakdown: {
+      title: 'Itemized Nomad Budget vs. Retiree Baseline',
+      badgeText: '$1,520/mo (+$170)',
+      totalMonthlyUSD: 1520,
+      sixMonthRunwayUSD: 9120,
+      items: [
+        { label: 'Short-term condo', amountUSD: 620 },
+        { label: 'Coworking desk', amountUSD: 110 },
+        { label: 'Food & dining', amountUSD: 380 },
+        { label: 'Utilities & 5G SIM', amountUSD: 85 },
+        { label: 'Local transport', amountUSD: 95 },
+        { label: 'Travel/health ins.', amountUSD: 55 },
+        { label: 'Visa-run buffer', amountUSD: 55 },
+        { label: 'Personal & misc', amountUSD: 120 },
+      ],
+      note: 'Reflects furnished flexible leases and coworking, placing nomad burn $170/mo above the $1,350/mo long-lease single retiree baseline.',
+    },
+    keyRuleRows: [
+      {
+        topic: 'Under-50 FIRE Pathways',
+        summary: 'Non-O, O-A, O-X, and LTR Wealthy Pensioner are age 50+ ONLY. Under-50 options: DTV (5-yr), LTR Work-From-Thailand, Thailand Privilege (paid 5-20 yr), Education, Marriage Non-O, Business.',
+        caveat: 'Confirm your income/activity matches the visa category before relocating.',
+        refNum: 5,
+      },
+      {
+        topic: 'DTV Scope & Police Cert.',
+        summary: '5-year multi-entry (180+180 days/entry) for remote workers and approved soft-power activities. Requires 500,000 THB proof of funds.',
+        caveat: 'NOT a retirement visa. Criminal record certificate mandatory since Aug 31, 2026.',
+        refNum: 3,
+      },
+      {
+        topic: 'LTR Wealthy Pensioner',
+        summary: 'Age 50+. Requires US$80,000/yr passive income, OR US$40,000/yr + US$250,000 invested in Thailand (bonds/FDI/property).',
+        caveat: 'Also requires $50k+ health insurance, Thai SS, or $100k deposit held 12+ mos.',
+        refNum: 2,
+      },
+      {
+        topic: 'Visa-Exempt Entry (All Eligible)',
+        summary: '30 days visa-free entry on arrival for US, UK, EU, China, India, and most eligible nationalities (extendable once +30 days, 1,900 THB).',
+        caveat: 'Cut from 60 to 30 days on Sept 15, 2026 (Royal Gazette Aug 31, 2026).',
+        refNum: 1,
+      },
+      {
+        topic: 'Remitted-Income Tax Relief',
+        summary: 'Tax residents (180+ days/yr) are subject to tax on remitted foreign income under Order P.161/2566 (pre-2024 income grandfathered under P.162/2566).',
+        caveat: 'Proposed relief for remitted income was NOT yet law as of Oct 28, 2026.',
+        refNum: 4,
+      },
+    ],
+  },
+
+  portugal: {
+    references: [
+      {
+        num: 1,
+        domain: 'Foreign Resident Count (2025)',
+        title: 'AIMA — Relatório de Migrações e Asilo 2025 (pub. Sep 2026): 1,585,854 foreign residents (~14%)',
+        url: 'https://aima.gov.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Nationality Law Reform (2026)',
+        title: 'Lei Orgânica n.º 1/2026 (eff. May 19, 2026), Art. 7.º: 7/10-yr periods for new filings; pending retain prior text',
+        url: 'https://diariodarepublica.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 3,
+        domain: 'D7/D8 Means of Subsistence',
+        title: 'Decree-Law 139/2025 (2026 RMMG €920/mo) & Portaria n.º 1563/2007 (100% + 50% + 30% legal floor)',
+        url: 'https://www.gov.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 4,
+        domain: 'Work Rights & Accommodation',
+        title: 'Lei n.º 23/2007 Art. 83 (permit work rights) & AIMA Mar 2026 Minuta da Declaração de Alojamento',
+        url: 'https://aima.gov.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 5,
+        domain: 'IRS Tax Brackets & IFICI',
+        title: 'Lei n.º 73-A/2025 (OE 2026) & Decreto-Lei n.º 212/2026; CIRS art. 16 & 68',
+        url: 'https://info.portaldasfinancas.gov.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 6,
+        domain: 'Lease Deposit & Advance Caps',
+        title: 'Código Civil Arts. 1076 (max 2-mo advance + max 2-mo deposit) & 1098 (early termination notice)',
+        url: 'https://diariodarepublica.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 7,
+        domain: 'EU ETIAS Travel Authorization',
+        title: 'Official EU ETIAS portal (€20 fee, exempt <18 / >70, passport <10 yrs old)',
+        url: 'https://travel-europe.europa.eu/etias',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 8,
+        domain: 'Driving Licence Exchange (IMT)',
+        title: 'IMT portal: 90-day driving window post-residency; 2-yr exchange limit without practical exam',
+        url: 'https://aminhacartadeconducao.imt-ip.pt/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 9,
+        domain: 'Public Health & SNS 24',
+        title: 'SNS 24 digital portal (Dial 112 emergency / 808 24 24 24 nurse triage)',
+        url: 'https://www.sns24.gov.pt',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 10,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map (Portugal #7)',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 11,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Portugal crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Portugal',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: No Senior Age Floor for D7 or D8',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'D7 Passive Income Visa',
+          detail: 'Despite being called a retirement visa, there is no senior age minimum. Anyone age 18+ meeting the 2026 minimum wage benchmark (€920/mo single, +50% spouse) in stable passive income qualifies.',
+          refNum: 3,
+        },
+        {
+          program: 'D8 Digital Nomad Visa',
+          detail: 'Remote workers of any adult age earning 4× the 2026 Portuguese minimum wage (€3,680/mo) from non-Portuguese sources qualify.',
+          refNum: 3,
+        },
+      ],
+    },
+  },
+
+  malaysia: {
+    references: [
+      {
+        num: 1,
+        domain: 'Federal MM2H Portal',
+        title: 'Immigration Department of Malaysia (JIM) — Federal MM2H Silver (age 25+), Gold, Platinum & SEZ/Forest City (age 21+) rules',
+        url: 'https://www.imi.gov.my',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 3,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Malaysia crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Malaysia',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility & Tiered Stay Check',
+      headline: 'Under-50 Rules: Lower Age Floors, Stricter Stay & Deposit Rules',
+      badgeText: 'Age-Tiered',
+      eligibleTitle: 'Viable Pathways Under Age 50',
+      eligibleItems: [
+        {
+          program: 'Federal MM2H (Silver / Gold / Platinum — Age 25+)',
+          detail: 'Open from age 25. Requires fixed deposits of US$150k (Silver, 5-yr), US$500k (Gold, 15-yr), or US$1M (Platinum, 20-yr) plus mandatory property purchase (RM 600k / 1M / 2M).',
+          refNum: 1,
+        },
+        {
+          program: 'MM2H SEZ / Forest City Tier (Age 21+)',
+          detail: 'Age 21–49 requires a US$65,000 fixed deposit (drops to US$32,000 at age 50+) plus qualifying developer property inside the zone (min. RM 500,000).',
+          refNum: 1,
+        },
+        {
+          program: 'Sarawak S-MM2H (Separate State Scheme — Age 30+)',
+          detail: 'Open from age 30 (optional property purchase). Requires RM 500,000 fixed deposit + offshore income proof (RM 10,000/mo) and 30 days/yr minimum stay.',
+          refNum: 1,
+        },
+      ],
+      notices: [
+        {
+          title: 'Key Difference at Age 50+ vs. Under 50',
+          body: 'Federal MM2H applicants aged 25–49 (or 21–49 for SEZ) must fulfill a mandatory cumulative stay of 90 days per year in Malaysia. That 90-day stay mandate is waived once the principal applicant turns 50.',
+          tone: 'amber',
+          refNum: 1,
+        },
+      ],
+    },
+    keyRuleRows: [
+      {
+        topic: 'Federal MM2H Age Tiers',
+        summary: 'Silver/Gold/Platinum open at age 25+ (US$150k/$500k/$1M FD + RM 600k/1M/2M property). SEZ/Forest City open at age 21+ (US$65k FD under 50 / US$32k at 50+).',
+        caveat: 'Under-50 applicants must stay 90 days/yr cumulatively; waived at age 50+.',
+        refNum: 1,
+      },
+      {
+        topic: 'Sarawak S-MM2H (State Scheme)',
+        summary: 'Independent East Malaysia scheme open from age 30+ with RM 500k FD, offshore income proof (RM 10k/mo), and 30 days/yr stay.',
+        caveat: 'Property purchase optional; separate from Peninsular Malaysia rules.',
+        refNum: 1,
+      },
+    ],
+  },
+
+  philippines: {
+    references: [
+      {
+        num: 1,
+        domain: 'SRRV Retirement Program',
+        title: 'Philippine Retirement Authority (PRA) — restructured SRRV Classic & Courtesy (minimum age lowered from 50 to 40; Smile phased out)',
+        url: 'https://www.pra.gov.ph',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 3,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Philippines crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Philippines',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility & Deposit Tier Check',
+      headline: 'SRRV Age Floor Lowered to 40 (Higher Deposits for Ages 40–49)',
+      badgeText: 'Age-Tiered (40+)',
+      notEligibleTitle: 'Not Eligible Under Age 40',
+      notEligibleItems: [
+        {
+          program: 'SRRV Classic & SRRV Courtesy',
+          detail: 'Although PRA lowered the SRRV age floor from 50 to 40, applicants under age 40 remain ineligible for SRRV and must use tourist extensions (up to 36 months) or investor/work permits.',
+          refNum: 1,
+        },
+      ],
+      eligibleTitle: 'SRRV Deposit Tiers by Age Band (Ages 40–49 vs. 50+)',
+      eligibleItems: [
+        {
+          program: 'SRRV Classic (Age 50+)',
+          detail: 'US$15,000 deposit with qualifying lifetime pension (US$800/mo single / US$1,000/mo couple), or US$30,000 deposit without pension.',
+          refNum: 1,
+        },
+        {
+          program: 'SRRV Classic (Ages 40–49)',
+          detail: 'US$25,000 deposit with qualifying lifetime pension, or US$50,000 deposit without pension. Legacy SRRV Smile and Human Touch tiers have been phased out for new filings.',
+          refNum: 1,
+        },
+        {
+          program: 'SRRV Courtesy (Eligible Former Citizens / Diplomats / Military)',
+          detail: 'Age 50+: US$1,500 deposit. Ages 40–49: US$3,000 (pensioner / former Filipino) or US$6,000 (non-pensioner).',
+          refNum: 1,
+        },
+      ],
+      notices: [
+        {
+          title: 'Verify Current PRA Processing Fees & Deposit Rules',
+          body: 'Budget US$1,500 application fee (principal) + US$300 per dependent plus annual PRA membership fees (~US$360/yr for Classic covering principal + up to 2 dependents). Always verify circular updates directly with PRA before wiring funds.',
+          tone: 'amber',
+          refNum: 1,
+        },
+      ],
+    },
+    keyRuleRows: [
+      {
+        topic: 'SRRV Restructured Age Floor',
+        summary: 'Minimum age lowered to 40 (was 50). Active tracks: SRRV Classic & SRRV Courtesy. Legacy SRRV Smile / Human Touch phased out.',
+        caveat: 'Ages 40-49 face higher time deposits ($25k/$50k) than 50+ ($15k/$30k).',
+        refNum: 1,
+      },
+      {
+        topic: 'Under-40 Options',
+        summary: 'Standard tourist visa extensions allow stays up to 36 consecutive months without leaving for many visa-exempt nationalities.',
+        caveat: 'No SRRV eligibility below age 40.',
+        refNum: 1,
+      },
+    ],
+  },
+
+  indonesia: {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Indonesia crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Indonesia',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-55 Guide: Retirement KITAS (55+) & Silver Hair (60+) vs. Second Home Visa',
+      badgeText: 'Age-Gated (55+/60+)',
+      notEligibleTitle: 'Not Eligible Under Age 55 / 60',
+      notEligibleItems: [
+        {
+          program: 'Standard Retirement KITAS (Age 55+)',
+          detail: 'Strictly age 55+ only; requires US$1,500/mo pension/income proof, health insurance, local lease, and domestic helper statement.',
+        },
+        {
+          program: 'Silver Hair Visa — E33E (Age 60+)',
+          detail: 'Strictly age 60+ only; 5-year multi-entry permit tied to a ~US$50,000 state-owned Indonesian bank deposit.',
+        },
+      ],
+      eligibleTitle: 'Viable Pathways Under Age 55',
+      eligibleItems: [
+        {
+          program: 'Second Home Visa (5–10 yrs — No Senior Age Floor)',
+          detail: 'Available to adults under 55 willing to hold a large state-owned bank deposit (~IDR 2 billion / ~US$130,000+).',
+        },
+        {
+          program: 'Remote Worker / Investor KITAS',
+          detail: 'Under-55s without Second Home capital generally use remote-worker or PT PMA investor residency pathways.',
+        },
+      ],
+    },
+  },
+
+  cambodia: {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Cambodia crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Cambodia',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'ER Retirement Extension Requires Age 55+',
+      badgeText: 'Age-Gated (55+)',
+      notEligibleTitle: 'Not Eligible Under Age 55',
+      notEligibleItems: [
+        {
+          program: 'ER (Extension of Stay — Retired)',
+          detail: 'Requires age 55+ (official retirement status, no local employment). Under-55s generally cannot renew under ER.',
+        },
+      ],
+      eligibleTitle: 'Under-55 Alternatives',
+      eligibleItems: [
+        {
+          program: 'EB (Business / Employment) or EG (Job Seeker) Extensions',
+          detail: 'Requires entering on an ordinary E-class visa and meeting sponsorship / work-permit documentation.',
+        },
+      ],
+    },
+  },
+
+  spain: {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Spain crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Spain',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: Open from Age 18+ (No Senior Age Floor)',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'Non-Lucrative Visa (NLV)',
+          detail: 'No retirement age floor — any adult meeting 400% IPREM passive income/savings plus zero-copay Spanish private health insurance may apply. Work is strictly prohibited.',
+        },
+        {
+          program: 'Spain Digital Nomad Visa',
+          detail: 'Open to working remote professionals of any adult age earning above the statutory minimum threshold from overseas clients/employers.',
+        },
+      ],
+    },
+  },
+
+  panama: {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Panama crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Panama',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: Pensionado Has No Senior Age Floor',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'Panama Pensionado Visa',
+          detail: 'Despite the name, Panama law has no senior minimum age — any adult age 18+ with a guaranteed lifetime pension of US$1,000+/mo qualifies.',
+        },
+      ],
+    },
+  },
+
+  'costa-rica': {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Costa Rica crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Costa+Rica',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: Pensionado & Rentista Have No Age Floor',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'Pensionado Visa',
+          detail: 'No senior minimum age — requires a certified lifetime pension of at least US$1,000/month regardless of chronological age.',
+        },
+        {
+          program: 'Rentista Visa',
+          detail: 'For under-50s without a lifetime pension, proving US$2,500/mo stable income for 2 years (or US$60,000 bank deposit) provides residency.',
+        },
+      ],
+    },
+  },
+
+  mexico: {
+    references: [
+      {
+        num: 1,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Mexico crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Mexico',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: No Senior Age Floor for Temporary Residency',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'Residente Temporal (Economic Solvency)',
+          detail: 'Mexico has no age-gated retirement visa. Adults of any age meeting consular monthly income or investment/savings balance thresholds qualify.',
+        },
+      ],
+    },
+  },
+
+  colombia: {
+    references: [
+      {
+        num: 1,
+        domain: 'Pensionado Visa Rule',
+        title: 'Cancillería de Colombia — Migrant Pensionado Visa (no senior age floor; 3× monthly legal minimum wage lifetime pension)',
+        url: 'https://www.cancilleria.gov.co',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 2,
+        domain: 'Safety & Global Peace Index',
+        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+        url: 'https://www.visionofhumanity.org/maps/#/',
+        accessed: ACCESSED_DATE,
+      },
+      {
+        num: 3,
+        domain: 'Living Costs & Rents',
+        title: 'Numbeo Colombia crowd-sourced urban cost & rental index',
+        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Colombia',
+        accessed: ACCESSED_DATE,
+      },
+    ],
+    ageEligibilityGuide: {
+      eyebrow: 'Age Eligibility Check',
+      headline: 'Under-50 Eligibility: Pensionado Open to Any Adult with Lifetime Pension',
+      badgeText: 'Open Age 18+',
+      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      eligibleItems: [
+        {
+          program: 'Migrant Pensionado Visa',
+          detail: 'No senior minimum age — requires a certified lifetime pension equal to 3× Colombia’s legal minimum monthly wage.',
+          refNum: 1,
+        },
+        {
+          program: 'Rentista / Digital Nomad Visa',
+          detail: 'Under-50s without a lifetime pension can apply via Rentista (passive/investment income) or Colombia’s Digital Nomad Visa.',
+          refNum: 1,
+        },
+      ],
+    },
+  },
+};
+
+export function getCountryDossierDetail(country: Country): CountryDossierDetail {
+  const curated = COUNTRY_DOSSIER_DETAILS[country.id];
+  if (curated) {
+    return curated;
+  }
+
+  const baseRefs: DossierReference[] = [];
+  if (country.sources && country.sources.length > 0) {
+    country.sources.forEach((src, idx) => {
+      baseRefs.push({
+        num: idx + 1,
+        domain: 'Official Country Source',
+        title: src.label,
+        url: src.url,
+        accessed: country.lastVerified || ACCESSED_DATE,
+      });
+    });
+  } else {
+    baseRefs.push({
+      num: 1,
+      domain: 'Immigration & Visa Rules',
+      title: `${country.name} official immigration / consular checklist (${country.visa.retirementVisaName})`,
+      url: 'https://refirely.com/explore',
+      accessed: country.lastVerified || ACCESSED_DATE,
+    });
+  }
+
+  baseRefs.push(
+    {
+      num: baseRefs.length + 1,
+      domain: 'Safety & Global Peace Index',
+      title: 'Institute for Economics & Peace — Global Peace Index interactive map',
+      url: 'https://www.visionofhumanity.org/maps/#/',
+      accessed: ACCESSED_DATE,
+    },
+    {
+      num: baseRefs.length + 2,
+      domain: 'Living Costs & Rents',
+      title: `Numbeo ${country.name} crowd-sourced urban cost & rental index`,
+      url: `https://www.numbeo.com/cost-of-living/country_result.jsp?country=${encodeURIComponent(country.name)}`,
+      accessed: ACCESSED_DATE,
+    }
+  );
+
+  return {
+    references: baseRefs,
+  };
+}

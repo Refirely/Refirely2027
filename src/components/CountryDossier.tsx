@@ -25,6 +25,7 @@ import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
 import { getCountryDossierFreshness } from '../utils/dossierFreshness';
+import { getCountryDossierDetail } from '../data/countryDossierDetails';
 import {
   ArrowLeft,
   Heart,
@@ -108,6 +109,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
 
   const nomadProfile = getCountryNomadProfile(country);
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const dossierDetail = getCountryDossierDetail(country);
   const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
   const [heroPhotoAttempt, setHeroPhotoAttempt] = useState<number>(0);
 
@@ -715,6 +717,108 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       Verified: {freshness.lastCollectedShort}
                     </span>
                   </div>
+
+                  {/* Unified Global Module: Optional FIRE Target Reconciliation & Itemized Nomad Budget */}
+                  {(dossierDetail.fireReconciliation || dossierDetail.nomadBudgetBreakdown) && (
+                    <div
+                      className={`mt-5 grid grid-cols-1 gap-4 ${
+                        dossierDetail.fireReconciliation && dossierDetail.nomadBudgetBreakdown
+                          ? 'lg:grid-cols-2'
+                          : ''
+                      }`}
+                    >
+                      {dossierDetail.fireReconciliation && (
+                        <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/70 border border-indigo-200/80 shadow-2xs">
+                          <div className="flex items-center justify-between gap-2 mb-2.5">
+                            <h3 className="text-xs font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+                              <Scale className="w-3.5 h-3.5 text-indigo-600" />
+                              <span>{dossierDetail.fireReconciliation.title}</span>
+                              {dossierDetail.fireReconciliation.refNum && (
+                                <a
+                                  href={`#ref-${dossierDetail.fireReconciliation.refNum}`}
+                                  className="text-[10px] font-mono text-indigo-700 hover:underline"
+                                  title="View reference"
+                                >
+                                  [{dossierDetail.fireReconciliation.refNum}]
+                                </a>
+                              )}
+                            </h3>
+                            <span className="text-[10px] font-mono font-bold text-indigo-800 bg-indigo-100/80 px-2 py-0.5 rounded-md">
+                              {dossierDetail.fireReconciliation.badgeText}
+                            </span>
+                          </div>
+                          <div className="space-y-1.5 text-xs text-slate-700">
+                            <div className="flex items-center justify-between py-1 border-b border-indigo-100/80">
+                              <span>{dossierDetail.fireReconciliation.coreLabel}</span>
+                              <span className="font-mono font-bold text-slate-900">
+                                {dossierDetail.fireReconciliation.coreValue}
+                              </span>
+                            </div>
+                            <div className="flex items-center justify-between py-1 border-b border-indigo-100/80">
+                              <span>{dossierDetail.fireReconciliation.loadedLabel}</span>
+                              <span className="font-mono font-bold text-slate-900">
+                                {dossierDetail.fireReconciliation.loadedValue}
+                              </span>
+                            </div>
+                            {dossierDetail.fireReconciliation.adjustedLabel && (
+                              <div className="flex items-center justify-between py-1 border-b border-indigo-100/80">
+                                <span>{dossierDetail.fireReconciliation.adjustedLabel}</span>
+                                <span className="font-mono font-extrabold text-teal-800">
+                                  {dossierDetail.fireReconciliation.adjustedValue}
+                                </span>
+                              </div>
+                            )}
+                            <div className="flex items-center justify-between pt-1">
+                              <span>{dossierDetail.fireReconciliation.conservativeLabel}</span>
+                              <span className="font-mono font-extrabold text-indigo-900">
+                                {dossierDetail.fireReconciliation.conservativeValue}
+                              </span>
+                            </div>
+                          </div>
+                          <p className="mt-2.5 text-[11px] text-slate-500 leading-relaxed">
+                            {dossierDetail.fireReconciliation.footnote}
+                          </p>
+                        </div>
+                      )}
+
+                      {dossierDetail.nomadBudgetBreakdown && (
+                        <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-violet-50/70 border border-amber-200/80 shadow-2xs">
+                          <div className="flex items-center justify-between gap-2 mb-2.5">
+                            <h3 className="text-xs font-extrabold uppercase tracking-wider text-amber-950 flex items-center gap-1.5">
+                              <Laptop className="w-3.5 h-3.5 text-amber-600" />
+                              <span>{dossierDetail.nomadBudgetBreakdown.title}</span>
+                            </h3>
+                            <span className="text-[10px] font-mono font-bold text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md">
+                              {dossierDetail.nomadBudgetBreakdown.badgeText}
+                            </span>
+                          </div>
+                          <div className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs text-slate-700">
+                            {dossierDetail.nomadBudgetBreakdown.items.map(item => (
+                              <div
+                                key={item.label}
+                                className="flex justify-between border-b border-amber-100/80 py-0.5"
+                              >
+                                <span>{item.label}</span>
+                                <span className="font-mono font-bold">${item.amountUSD}</span>
+                              </div>
+                            ))}
+                          </div>
+                          <div className="mt-2.5 pt-2 border-t border-amber-200/70 flex items-center justify-between text-[11px] font-bold text-slate-800">
+                            <span>
+                              Total Nomad Burn (6-mo runway: $
+                              {dossierDetail.nomadBudgetBreakdown.sixMonthRunwayUSD.toLocaleString()})
+                            </span>
+                            <span className="font-mono text-amber-900">
+                              ${dossierDetail.nomadBudgetBreakdown.totalMonthlyUSD.toLocaleString()}/mo
+                            </span>
+                          </div>
+                          <p className="mt-1 text-[11px] text-slate-500 leading-relaxed">
+                            {dossierDetail.nomadBudgetBreakdown.note}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  )}
 
                   {/* Empirical Core Metrics Grid - 4-Color Luminous Cards */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-indigo-100/80">
@@ -1372,6 +1476,123 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </div>
                 </div>
 
+                {/* Unified Global Module: Age Eligibility & Under-50 Guide */}
+                {dossierDetail.ageEligibilityGuide && (
+                  <div className="bg-white rounded-3xl border border-indigo-200/90 shadow-xs p-5 sm:p-7 space-y-5">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-indigo-100">
+                      <div>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-indigo-700 block">
+                          {dossierDetail.ageEligibilityGuide.eyebrow}
+                        </span>
+                        <h3 className="text-lg font-extrabold text-slate-900">
+                          {dossierDetail.ageEligibilityGuide.headline}
+                        </h3>
+                      </div>
+                      <span className="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200 self-start sm:self-auto">
+                        {dossierDetail.ageEligibilityGuide.badgeText}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`grid grid-cols-1 gap-4 ${
+                        dossierDetail.ageEligibilityGuide.notEligibleItems?.length
+                          ? 'md:grid-cols-2'
+                          : ''
+                      }`}
+                    >
+                      {dossierDetail.ageEligibilityGuide.notEligibleItems &&
+                        dossierDetail.ageEligibilityGuide.notEligibleItems.length > 0 && (
+                          <div className="p-4 rounded-2xl bg-rose-50/70 border border-rose-200/80">
+                            <h4 className="text-xs font-extrabold uppercase tracking-wider text-rose-900 flex items-center gap-1.5 mb-2">
+                              <AlertCircle className="w-3.5 h-3.5 text-rose-600" />
+                              <span>
+                                {dossierDetail.ageEligibilityGuide.notEligibleTitle ||
+                                  'Age-Gated Programs'}
+                              </span>
+                            </h4>
+                            <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+                              {dossierDetail.ageEligibilityGuide.notEligibleItems.map(item => (
+                                <li key={item.program}>
+                                  <strong className="text-slate-900">{item.program}:</strong>{' '}
+                                  {item.detail}
+                                  {item.refNum && (
+                                    <a
+                                      href={`#ref-${item.refNum}`}
+                                      className="ml-1 text-[10px] font-mono font-bold text-indigo-700 hover:underline"
+                                      title={`Jump to reference [${item.refNum}]`}
+                                    >
+                                      [{item.refNum}]
+                                    </a>
+                                  )}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        )}
+
+                      <div className="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/80">
+                        <h4 className="text-xs font-extrabold uppercase tracking-wider text-emerald-900 flex items-center gap-1.5 mb-2">
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                          <span>{dossierDetail.ageEligibilityGuide.eligibleTitle}</span>
+                        </h4>
+                        <ul className="space-y-1.5 text-xs text-slate-700 leading-relaxed list-disc pl-4">
+                          {dossierDetail.ageEligibilityGuide.eligibleItems.map(item => (
+                            <li key={item.program}>
+                              <strong className="text-slate-900">{item.program}:</strong>{' '}
+                              {item.detail}
+                              {item.refNum && (
+                                <a
+                                  href={`#ref-${item.refNum}`}
+                                  className="ml-1 text-[10px] font-mono font-bold text-indigo-700 hover:underline"
+                                  title={`Jump to reference [${item.refNum}]`}
+                                >
+                                  [{item.refNum}]
+                                </a>
+                              )}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+
+                    {dossierDetail.ageEligibilityGuide.notices &&
+                      dossierDetail.ageEligibilityGuide.notices.length > 0 && (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                          {dossierDetail.ageEligibilityGuide.notices.map(notice => (
+                            <div
+                              key={notice.title}
+                              className={`p-3.5 rounded-2xl text-xs text-slate-700 leading-relaxed border ${
+                                notice.tone === 'amber'
+                                  ? 'bg-amber-50/80 border-amber-200/80'
+                                  : 'bg-indigo-50/80 border-indigo-200/80'
+                              }`}
+                            >
+                              <strong
+                                className={`block mb-0.5 ${
+                                  notice.tone === 'amber'
+                                    ? 'text-amber-950'
+                                    : 'text-indigo-950'
+                                }`}
+                              >
+                                {notice.title}
+                                {notice.refNum && (
+                                  <a
+                                    href={`#ref-${notice.refNum}`}
+                                    className="ml-1 text-[10px] font-mono font-bold text-indigo-700 hover:underline"
+                                    title={`Jump to reference [${notice.refNum}]`}
+                                  >
+                                    [{notice.refNum}]
+                                  </a>
+                                )}
+                              </strong>
+                              <span>{notice.body}</span>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                  </div>
+                )}
+
                 {/* Dedicated Structured Visa Eligibility, Duration & Financial Matrix */}
                 <VisaRequirementsTable country={country} />
 
@@ -1988,31 +2209,39 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 <strong className="text-slate-700">Update Policy:</strong> {freshness.updatePolicy}{' '}
                 All 0–100 category scores are ReFIREly editorial estimates—not government-issued rankings. Independent publication; not affiliated with any government or consulate.
               </p>
-              {country.id === 'portugal' && (
-                <div className="flex flex-wrap gap-2 pt-2 text-[11px]">
-                  {[
-                    { label: 'Diário da República (Laws)', href: 'https://diariodarepublica.pt' },
-                    { label: 'AIMA (Migration & Alojamento)', href: 'https://aima.gov.pt' },
-                    { label: 'Portal das Finanças (IRS)', href: 'https://info.portaldasfinancas.gov.pt' },
-                    { label: 'EU ETIAS Portal', href: 'https://travel-europe.europa.eu/etias' },
-                    { label: 'IMT License Exchange', href: 'https://aminhacartadeconducao.imt-ip.pt/' },
-                    { label: 'SNS 24 Health', href: 'https://www.sns24.gov.pt' },
-                    { label: 'Global Peace Index', href: 'https://www.visionofhumanity.org/maps/#/' },
-                    { label: 'Numbeo (Portugal)', href: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Portugal' },
-                  ].map(link => (
-                    <a
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-50 hover:bg-indigo-50 text-indigo-800 border border-slate-200 hover:border-indigo-200 font-semibold transition-colors"
+              {/* Unified Global Numbered References & Official Rule Citations */}
+              <div className="pt-3 mt-2 border-t border-slate-100">
+                <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
+                  References &amp; Official Rule Links
+                </h4>
+                <ol className="space-y-1.5 text-[11px] text-slate-600">
+                  {dossierDetail.references.map(ref => (
+                    <li
+                      key={ref.num}
+                      id={`ref-${ref.num}`}
+                      className="scroll-mt-24 flex flex-wrap items-baseline gap-x-1.5 gap-y-0.5 leading-relaxed"
                     >
-                      <span>{link.label}</span>
-                      <ExternalLink className="w-2.5 h-2.5" />
-                    </a>
+                      <span className="font-mono font-extrabold text-indigo-800 shrink-0">
+                        [{ref.num}]
+                      </span>
+                      <strong className="text-slate-800">{ref.domain}:</strong>
+                      <span>{ref.title}</span>
+                      <a
+                        href={ref.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-0.5 text-indigo-700 hover:text-indigo-900 font-semibold hover:underline"
+                      >
+                        <span>{ref.url.replace(/^https?:\/\//, '')}</span>
+                        <ExternalLink className="w-2.5 h-2.5 shrink-0" />
+                      </a>
+                      <span className="text-slate-400 font-mono text-[10px]">
+                        (accessed {ref.accessed})
+                      </span>
+                    </li>
                   ))}
-                </div>
-              )}
+                </ol>
+              </div>
             </div>
           </div>
         </div>

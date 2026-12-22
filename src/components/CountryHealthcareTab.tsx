@@ -705,6 +705,53 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             </div>
           </div>
 
+          {/* Age-Banded Market Quote Estimates (shown when country provides exact age 40/50/60/70 benchmarks) */}
+          {insurance.ageBandedQuotes && insurance.ageBandedQuotes.length > 0 && (
+            <div className="space-y-3 pt-2">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <h4 className="text-base font-bold text-slate-900">
+                    Realistic Private Health Insurance Quotes by Age (40 / 50 / 60 / 70)
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-0.5">
+                    Why the headline ${country.costOfLiving.healthcareMonthlyUSD.toLocaleString()}/mo allowance is only a lean baseline—illustrative monthly non-smoker premiums (Worldwide ex-USA) for {country.name} private hospital networks.
+                  </p>
+                </div>
+                <span className="text-[11px] font-medium text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                  Illustrative quotes · confirm live pricing
+                </span>
+              </div>
+
+              <div className="overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-2xs">
+                <table className="w-full min-w-[680px] text-left border-collapse text-xs">
+                  <thead>
+                    <tr className="bg-slate-50 text-slate-700 border-b border-slate-200">
+                      <th className="py-3 px-4 font-bold">Entry Age</th>
+                      <th className="py-3 px-3 font-bold">Local Inpatient Only</th>
+                      <th className="py-3 px-3 font-bold">Local Comprehensive</th>
+                      <th className="py-3 px-3 font-bold">Intl / Visa-Compliant (ex-US)</th>
+                      <th className="py-3 px-4 font-bold">Underwriting &amp; Visa Notes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {insurance.ageBandedQuotes.map(row => (
+                      <tr key={row.age} className="hover:bg-slate-50/80 transition-colors">
+                        <td className="py-3 px-4 font-extrabold text-slate-900 whitespace-nowrap">{row.age}</td>
+                        <td className="py-3 px-3 font-mono tabular-nums font-semibold text-teal-800 whitespace-nowrap">{row.localInpatientUSD}</td>
+                        <td className="py-3 px-3 font-mono tabular-nums font-semibold text-indigo-800 whitespace-nowrap">{row.localComprehensiveUSD}</td>
+                        <td className="py-3 px-3 font-mono tabular-nums font-semibold text-amber-900 whitespace-nowrap">{row.intlOrOaCompliantUSD}</td>
+                        <td className="py-3 px-4 text-slate-600 leading-relaxed">{row.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Ranges assume standard health (no major pre-existing conditions), non-smoker status, and mid-tier inpatient deductibles where noted. Medical underwriting, renewal caps, and visa-approved policy lists must be verified directly with licensed brokers in {country.name} before applying.
+              </p>
+            </div>
+          )}
+
           {/* Transitional & Scouting Coverage Resource: SafetyWing Nomad Insurance */}
           <motion.div
             whileHover={{ y: -2 }}

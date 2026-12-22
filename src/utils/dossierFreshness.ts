@@ -72,7 +72,7 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   thailand: {
     primaryAuthority: 'Thai Ministry of Foreign Affairs (mfa.go.th), BOI (ltr.boi.go.th) & Revenue Department (rd.go.th)',
     latestRegulatoryHighlight:
-      'Reflects the 5-Year Destination Thailand Visa (DTV — 180+180 days per entry with 500,000 THB savings evidence), Non-O-A (mandatory 3,000,000 THB health insurance) vs. Non-O (in-country extension, no mandatory federal insurance), 10-Year LTR Visa (US$50,000+ insurance, Thai SS, or US$100,000 deposit; Royal Decree No. 743), and Paw 161/2566 & 162/2566 foreign-remittance tax rules.',
+      'Visa-exempt tourist entry dropped from 60 to 30 days on Sep 15, 2026 (Royal Gazette Aug 31, 2026) for US, UK, EU, China, India, and most eligible passports. DTV targets remote workers & approved activities (not retirement) and requires a criminal record certificate since Aug 31, 2026. LTR Wealthy Pensioner (age 50+) requires US$80,000/yr passive income, or US$40,000/yr + US$250,000 invested in Thailand (plus US$50k insurance / Thai SS / US$100k deposit). Proposed tax relief on remitted foreign income was not yet law as of Oct 28, 2026.',
   },
   malaysia: {
     primaryAuthority: 'Ministry of Tourism, Arts and Culture (motac.gov.my) & InvestSarawak (investsarawak.gov.my)',

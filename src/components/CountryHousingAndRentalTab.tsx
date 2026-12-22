@@ -484,6 +484,22 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
             </motion.div>
           ))}
         </div>
+        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+          <strong className="text-slate-900">
+            Standardized Methodology Note — District Ratings vs. National Safety Score ({country.lifestyle.safetyScore}/100):
+          </strong>{' '}
+          {(() => {
+            const ratings = housing.safeExpatNeighborhoods.map(n => n.safetyRating);
+            const minR = ratings.length ? Math.min(...ratings) : country.lifestyle.safetyScore;
+            const maxR = ratings.length ? Math.max(...ratings) : country.lifestyle.safetyScore;
+            const rangeText = minR === maxR ? `${minR}/100` : `${minR}–${maxR}/100`;
+            return (
+              <>
+                The neighborhood ratings above ({rangeText}) are subjective editorial estimates for curated, well-lit residential expat districts with security presence and active foot traffic — <em>not</em> official police crime statistics. {country.name}&apos;s national score ({country.lifestyle.safetyScore}/100) blends nationwide road-safety risk, petty crime, regional advisories, and rural/urban disparities, so enclave scores often sit higher than the national average. Treat both figures as planning context rather than objective safety guarantees.
+              </>
+            );
+          })()}
+        </div>
       </div>
 
       {/* SECTION 4: PLACES & DISTRICTS TO AVOID / EXERCISE CAUTION */}
