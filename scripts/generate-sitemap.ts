@@ -79,9 +79,14 @@ export function generateSitemapXml(todayDate: string): string {
     const isThailand = id === 'thailand';
     const isFlagship = FLAGSHIP_HAVEN_IDS.has(id);
 
+    const verifiedLastMod =
+      country.lastVerified && /^\d{4}-\d{2}-\d{2}$/.test(country.lastVerified)
+        ? country.lastVerified
+        : todayDate;
+
     entries.push({
       loc: `${SITE_ORIGIN}/country/${encodeURIComponent(id)}`,
-      lastmod: todayDate,
+      lastmod: verifiedLastMod,
       changefreq: isThailand || isFlagship ? 'weekly' : 'monthly',
       priority: isThailand ? '0.95' : isFlagship ? '0.9' : '0.8',
     });

@@ -21,23 +21,23 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   landing: {
     view: 'landing',
     path: '/',
-    title: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
+    title: 'Retire Abroad: Compare Costs, Visas & FIRE Plans | ReFirely',
     description:
-      'Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.',
+      'Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad.',
     keywords:
       'where can I retire abroad calculator, retire early abroad (FIRE), FIRE calculator by country, where can I retire with 250k, where can I retire with 500k, 4 percent rule retirement countries, top 12 retirement havens 2026, top 12 digital nomad countries 2026, global visa checker 2026, do I need a visa, visa free countries with US B1 B2 visa, visa free countries with Schengen visa, Indian diplomatic official passport visa free countries, MEA bilateral visa waiver agreement, Turkey green passport visa free countries, retire in Thailand from India, Thailand DTV visa for Indians, Founding Thailand Insider expat mentor, Bangkok Phuket Chiang Mai expats, digital nomad cost of living 2026, nomad cash burn calculator, digital nomad runway simulator, geoarbitrage calculator, Portugal D7 passive income visa, Portugal D8 digital nomad visa, Spain Non-Lucrative Visa NLV, Spain digital nomad visa Beckham law, Thailand DTV visa 5 year, Thailand LTR retirement visa, Costa Rica Pensionado visa, Panama Pensionado visa, Malaysia MM2H DE Rantau visa, Greece FIP 7 percent tax retirement, Italy 7 percent flat tax retiree, France long stay visitor visa retirement, Ecuador Jubilado visa, Uruguay Rentista visa, Bali E33G remote worker visa, Croatia digital nomad visa, Colombia digital nomad visa, Scout and Hop sabbatical trip planner, Global Freedom IQ quiz, geoarbitrage quiz challenge, Freedom Scholar badge, verified expat mentors, expat meetups worldwide',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',
-    ogImageAlt: 'ReFirely – Retire Early Abroad (FIRE), Digital Nomad, Expat Mentors & Global Visa Check',
+    ogImageAlt: 'ReFirely – Retire Abroad, Compare Costs, Visas & FIRE Plans',
     schemaType: 'WebApplication',
-    schemaName: 'ReFirely – Retire Early Abroad, FIRE & Visa Check',
+    schemaName: 'Retire Abroad: Compare Costs, Visas & FIRE Plans | ReFirely',
   },
   'visa-check': {
     view: 'visa-check',
     path: '/visa-check',
-    title: 'Global Visa Checker by Passport & Country | ReFirely',
+    title: 'Global Visa Requirements Checker by Passport | ReFirely',
     description:
       'Check visa rules for 205+ countries by passport class (Ordinary, Official, Diplomatic, Special) and held U.S. or Schengen visas with official links.',
     keywords:
@@ -53,7 +53,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   explore: {
     view: 'explore',
     path: '/explore',
-    title: 'Explore 209 Retirement & Digital Nomad Havens | ReFirely',
+    title: 'Explore Countries to Retire Abroad & Work Remotely | ReFirely',
     description:
       'Filter and rank 209 countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds, safety & care.',
     keywords:
@@ -64,7 +64,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageHeight: '630',
     ogImageAlt: 'Explore 209 Verified Global Retirement & Digital Nomad Havens on ReFirely',
     schemaType: 'CollectionPage',
-    schemaName: 'Explore 209 Global Retirement (FIRE) & Digital Nomad Havens',
+    schemaName: 'Explore Countries to Retire Abroad & Work Remotely',
   },
   compare: {
     view: 'compare',
@@ -133,7 +133,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   'fire-calculator': {
     view: 'fire-calculator',
     path: '/fire-calculator',
-    title: 'FIRE Calculator Abroad: Retire Early Map | ReFirely',
+    title: 'FIRE Calculator for Retiring Abroad | ReFirely',
     description:
       'Estimate your international FIRE portfolio across 209 countries. See 4% rule assumptions, inflation, currency & worked examples plus nomad runway.',
     keywords:
@@ -351,3 +351,42 @@ export function findMatchingFeaturedVisaSlug(params: {
   });
   return match?.slug;
 }
+
+export function getCountrySeoCopy(params: {
+  id: string;
+  name: string;
+  singleBudget: string;
+  coupleBudget: string;
+  visaName: string;
+  nomadBurn: string;
+  fiberMbps: number;
+}): { title: string; description: string } {
+  const { id, name, singleBudget, coupleBudget, visaName, nomadBurn, fiberMbps } = params;
+
+  switch (id.toLowerCase()) {
+    case 'portugal':
+      return {
+        title: 'Retire in Portugal: Costs, D7 Visa & Taxes | ReFirely',
+        description:
+          'Explore Portugal retirement budgets for singles and couples, D7 & D8 visa routes, healthcare, taxes and city comparisons with source links and updated data.',
+      };
+    case 'spain':
+      return {
+        title: 'Retire in Spain: Costs, Visas & Taxes | ReFirely',
+        description:
+          'Explore Spain retirement budgets for singles and couples, Non-Lucrative & Digital Nomad visas, healthcare, taxes and city comparisons with updated data.',
+      };
+    case 'thailand':
+      return {
+        title: 'Retire in Thailand: Costs, Visas & Retirement Guide | ReFirely',
+        description:
+          'Explore Thailand retirement budgets, DTV, LTR & Non-O visas, healthcare, taxes, fiber speeds and verified Founding Thailand Insider mentors.',
+      };
+    default:
+      return {
+        title: `Retire in ${name}: $${singleBudget}/mo, Visas & Costs | ReFirely`,
+        description: `Explore ${name} retirement budgets ($${singleBudget}/mo solo, $${coupleBudget} couple), ${visaName}, healthcare, taxes, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`,
+      };
+  }
+}
+

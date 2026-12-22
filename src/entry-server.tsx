@@ -13,6 +13,7 @@ import {
   PUBLIC_SITE_ORIGIN,
   STATIC_PAGE_SEO,
   FEATURED_VISA_CORRIDORS,
+  getCountrySeoCopy,
   type StaticPageSeoConfig,
 } from './data/seoRoutes';
 import {
@@ -490,12 +491,15 @@ function renderCountryPage(country: Country): RenderResult {
   const faqs = getFaqsForCountry(country);
 
   const isThailand = id === 'thailand';
-  const title = isThailand
-    ? `Retire in Thailand: ${fmtUsd(singleBudget)}/mo, DTV/LTR & Mentors | ReFirely`
-    : `Retire in ${country.name}: ${fmtUsd(singleBudget)}/mo Cost & Visas | ReFirely`;
-  const description = isThailand
-    ? `Retire or move to Thailand: ${fmtUsd(singleBudget)}/mo solo (${fmtUsd(coupleBudget)} couple), DTV/LTR/Non-O visas, ${nomad.verifiedInternetMbps} Mbps fiber & verified Founding Thailand Insider mentors.`
-    : `Retire early or live in ${country.name}: ${fmtUsd(singleBudget)}/mo solo (${fmtUsd(coupleBudget)} couple), ${visaName}, ${fmtUsd(nomad.monthlyNomadBurnUSD)}/mo nomad burn & ${nomad.verifiedInternetMbps} Mbps fiber.`;
+  const { title, description } = getCountrySeoCopy({
+    id,
+    name: country.name,
+    singleBudget: Math.round(singleBudget).toLocaleString('en-US'),
+    coupleBudget: Math.round(coupleBudget).toLocaleString('en-US'),
+    visaName,
+    nomadBurn: Math.round(nomad.monthlyNomadBurnUSD).toLocaleString('en-US'),
+    fiberMbps: nomad.verifiedInternetMbps,
+  });
 
   const landmarkPhoto = COUNTRY_LANDMARK_PHOTOS[country.id]?.photoUrl;
   const hasCustomHttpsImage = Boolean(
@@ -1427,9 +1431,13 @@ export function generateSitemapXml(todayDate: string): string {
   for (const country of UNIQUE_COUNTRIES) {
     const isThailand = country.id === 'thailand';
     const isFlagship = FLAGSHIP_HAVEN_IDS.has(country.id);
+    const verifiedLastMod =
+      country.lastVerified && /^\d{4}-\d{2}-\d{2}$/.test(country.lastVerified)
+        ? country.lastVerified
+        : todayDate;
     entries.push({
       loc: `${PUBLIC_SITE_ORIGIN}/country/${encodeURIComponent(country.id)}`,
-      lastmod: todayDate,
+      lastmod: verifiedLastMod,
       changefreq: isThailand || isFlagship ? 'weekly' : 'monthly',
       priority: isThailand ? '0.95' : isFlagship ? '0.9' : '0.8',
     });

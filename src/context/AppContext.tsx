@@ -601,7 +601,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     if (currentFull !== targetUrl) {
       try {
-        window.history.pushState({ view: currentView, countryId: activeCountryId }, '', targetUrl);
+        const isLegacyQueryRedirect =
+          window.location.pathname === '/' &&
+          (currentParams.has('view') || currentParams.has('country'));
+        if (isLegacyQueryRedirect) {
+          window.history.replaceState({ view: currentView, countryId: activeCountryId }, '', targetUrl);
+        } else {
+          window.history.pushState({ view: currentView, countryId: activeCountryId }, '', targetUrl);
+        }
       } catch {
         // Ignore if history push is restricted in iframe
       }

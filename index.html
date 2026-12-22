@@ -24,6 +24,47 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#4f46e5" />
+    <script>
+      (function () {
+        try {
+          if (typeof window === 'undefined' || window.location.pathname !== '/') return;
+          var params = new URLSearchParams(window.location.search);
+          if (!params.toString() || params.has('p') || params.has('sharedPassport') || params.has('passportShare') || params.has('profile') || params.has('signup')) return;
+          var country = params.get('country');
+          var view = (params.get('view') || '').toLowerCase();
+          var targetPath = '';
+          if (country && /^[a-z0-9-]+$/i.test(country)) {
+            targetPath = '/country/' + encodeURIComponent(country.toLowerCase());
+            params.delete('country');
+          } else if (view) {
+            var map = {
+              explore: '/explore',
+              compare: '/compare',
+              'fire-calculator': '/fire-calculator',
+              fire: '/fire-calculator',
+              'visa-check': '/visa-check',
+              visa: '/visa-check',
+              scout: '/scout',
+              community: '/expats',
+              expats: '/expats',
+              meetups: '/meetups',
+              'become-a-mentor': '/become-a-mentor',
+              'iq-quiz': '/iq-quiz',
+              quiz: '/iq-quiz',
+              'digital-passport': '/digital-passport',
+            };
+            if (map[view]) {
+              targetPath = map[view];
+              params.delete('view');
+            }
+          }
+          if (targetPath) {
+            var rest = params.toString();
+            window.location.replace(targetPath + (rest ? '?' + rest : '') + window.location.hash);
+          }
+        } catch (_) {}
+      })();
+    </script>
 
     <!-- Authentic Favicon & App Icons -->
     <link rel="icon" id="dynamic-favicon" type="image/png" sizes="64x64" href="/favicon.png" />
@@ -46,9 +87,9 @@
     <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" crossorigin="anonymous" defer></script>
 
     <!-- Primary SEO Meta Tags (Optimized for High-Intent Organic Search: FIRE, Digital Nomads, Global Visa Check & Geoarbitrage) -->
-    <title>ReFirely – Retire Early Abroad, FIRE &amp; Visa Check</title>
-    <meta name="title" content="ReFirely – Retire Early Abroad, FIRE &amp; Visa Check" />
-    <meta name="description" content="Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas &amp; connect with expat mentors." />
+    <title>Retire Abroad: Compare Costs, Visas &amp; FIRE Plans | ReFirely</title>
+    <meta name="title" content="Retire Abroad: Compare Costs, Visas &amp; FIRE Plans | ReFirely" />
+    <meta name="description" content="Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad." />
     <meta name="author" content="ReFirely Global Relocation, Visa Mobility &amp; Geoarbitrage Intelligence" />
     <meta name="application-name" content="ReFirely" />
     <meta name="category" content="Finance, Travel, Visa Mobility, Retirement Planning, Digital Nomad, Relocation, Expat Mentorship" />
@@ -64,8 +105,8 @@
     <link rel="alternate" id="hreflang-default" hreflang="x-default" href="https://refirely.com/" />
 
     <!-- Schema.org Microdata for WhatsApp, Google & Social Link Previews -->
-    <meta itemprop="name" content="ReFirely – Retire Early Abroad, FIRE &amp; Visa Check" />
-    <meta itemprop="description" content="Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas &amp; connect with expat mentors." />
+    <meta itemprop="name" content="Retire Abroad: Compare Costs, Visas &amp; FIRE Plans | ReFirely" />
+    <meta itemprop="description" content="Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad." />
     <meta itemprop="image" content="https://refirely.com/assets/og/home-hero.jpg" />
 
     <!-- OpenGraph / Facebook / WhatsApp / Instagram / LinkedIn / iMessage / Discord / Slack -->
@@ -73,8 +114,8 @@
     <meta property="og:site_name" content="ReFirely" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://refirely.com/" />
-    <meta property="og:title" content="ReFirely – Retire Early Abroad, FIRE &amp; Visa Check" />
-    <meta property="og:description" content="Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas &amp; connect with expat mentors." />
+    <meta property="og:title" content="Retire Abroad: Compare Costs, Visas &amp; FIRE Plans | ReFirely" />
+    <meta property="og:description" content="Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad." />
 
     <!-- Primary OpenGraph Image: 1200x630 Hero + ReFIREly Logo Social Share Card -->
     <meta property="og:image" itemprop="image" content="https://refirely.com/assets/og/home-hero.jpg" />
@@ -83,7 +124,7 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="ReFirely – Retire Early Abroad (FIRE), Digital Nomad, Expat Mentors &amp; Global Visa Check across 209 Countries" />
+    <meta property="og:image:alt" content="ReFirely – Retire Abroad, Compare Costs, Visas &amp; FIRE Plans across 209 Countries" />
     <meta property="og:logo" content="https://refirely.com/assets/aistudio/refirely-icon.png" />
 
     <!-- Twitter / X Cards -->
@@ -92,10 +133,10 @@
     <meta name="twitter:creator" content="@ReFirely" />
     <meta name="twitter:domain" content="refirely.com" />
     <meta name="twitter:url" content="https://refirely.com/" />
-    <meta name="twitter:title" content="ReFirely – Retire Early Abroad, FIRE &amp; Visa Check" />
-    <meta name="twitter:description" content="Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas &amp; connect with expat mentors." />
+    <meta name="twitter:title" content="Retire Abroad: Compare Costs, Visas &amp; FIRE Plans | ReFirely" />
+    <meta name="twitter:description" content="Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad." />
     <meta name="twitter:image" content="https://refirely.com/assets/og/home-hero.jpg" />
-    <meta name="twitter:image:alt" content="ReFirely – Retire Early Abroad (FIRE), Digital Nomad, Expat Mentors &amp; Global Visa Check" />
+    <meta name="twitter:image:alt" content="ReFirely – Retire Abroad, Compare Costs, Visas &amp; FIRE Plans" />
 
     <!-- Schema.org Structured Data (JSON-LD) for Search Engine Rankings, Sitelinks & Rich Snippets -->
     <script type="application/ld+json" id="schema-jsonld">
@@ -136,7 +177,7 @@
             "url": "https://refirely.com/",
             "name": "ReFirely",
             "alternateName": "ReFirely - Where Your Freedom Goes Further",
-            "description": "Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.",
+            "description": "Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad.",
             "publisher": {
               "@id": "https://refirely.com/#organization"
             },
@@ -150,9 +191,9 @@
           {
             "@type": "WebApplication",
             "@id": "https://refirely.com/#webapp",
-            "name": "ReFirely – Retire Early Abroad, FIRE & Visa Check",
+            "name": "Retire Abroad: Compare Costs, Visas & FIRE Plans | ReFirely",
             "url": "https://refirely.com/",
-            "description": "Discover where you can retire early (FIRE) or work remotely across 209 countries. Calculate 4% SWR nest eggs, check visas & connect with expat mentors.",
+            "description": "Compare country retirement costs, visa pathways, healthcare and FIRE targets. Explore destination guides and free tools to plan your move abroad.",
             "applicationCategory": "FinanceApplication",
             "applicationSubCategory": "Retirement, Visa Mobility & Relocation Calculator",
             "operatingSystem": "All",

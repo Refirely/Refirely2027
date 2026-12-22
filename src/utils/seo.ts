@@ -7,6 +7,7 @@ import {
   PUBLIC_SITE_ORIGIN,
   STATIC_PAGE_SEO,
   findMatchingFeaturedVisaSlug,
+  getCountrySeoCopy,
 } from '../data/seoRoutes';
 import { DEFAULT_ACCOUNTS } from '../data/userAccounts';
 import { sanitizePublicBio } from './privacySanitizer';
@@ -951,15 +952,21 @@ export function updatePageSeo(
     const dnvName = nomadProfile.remoteWorkVisaName;
 
     const isThailand = selectedCountry.id === 'thailand';
-    if (isThailand && currentPersona !== 'nomad') {
-      title = `Retire in Thailand: $${singleBudget}/mo, DTV/LTR & Mentors | ReFirely`;
-      description = `Retire or move to Thailand: $${singleBudget}/mo solo ($${coupleBudget} couple), DTV/LTR/Non-O visas, ${fiberMbps} Mbps fiber & verified Founding Thailand Insider mentors.`;
-    } else if (currentPersona === 'nomad') {
+    if (currentPersona === 'nomad') {
       title = `${selectedCountry.name} Nomad Guide: $${nomadBurn}/mo, ${fiberMbps}Mbps | ReFirely`;
       description = `Work remotely in ${selectedCountry.name}: $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${dnvName}, $${singleBudget}/mo retiree cost & safety data.`;
     } else {
-      title = `Retire in ${selectedCountry.name}: $${singleBudget}/mo Cost & Visas | ReFirely`;
-      description = `Retire early or live in ${selectedCountry.name}: $${singleBudget}/mo solo ($${coupleBudget} couple), ${visaName}, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`;
+      const seoCopy = getCountrySeoCopy({
+        id: selectedCountry.id,
+        name: selectedCountry.name,
+        singleBudget,
+        coupleBudget,
+        visaName,
+        nomadBurn,
+        fiberMbps,
+      });
+      title = seoCopy.title;
+      description = seoCopy.description;
     }
 
     const thailandKeywords = isThailand
@@ -1004,7 +1011,7 @@ export function updatePageSeo(
           title = `Explore ${countLabel} Digital Nomad Havens: Burn & Visas | ReFirely`;
           description = `Filter ${countLabel} countries by monthly nomad cash burn, 6-month runway, Digital Nomad Visa rules, fiber speeds, coworking hubs & FIRE budgets.`;
         } else {
-          title = `Explore ${countLabel} Retirement & Digital Nomad Havens | ReFirely`;
+          title = STATIC_PAGE_SEO.explore.title;
           description = `Filter and rank ${countLabel} countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds & safety.`;
         }
       } else if (currentView === 'iq-quiz') {
