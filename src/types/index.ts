@@ -1023,3 +1023,15 @@ export interface MentorBooking {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface CloudOrphanRecord {
+  path: string;
+  collectionType: 'savedAccounts' | 'users' | 'legacySubcollection';
+  docId: string;
+  accountId?: string;
+  name: string;
+  email: string;
+  reason: string;
+  updatedAt?: string;
+}
+

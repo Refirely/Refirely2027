@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
-import { Country, Region, UserAccount, ClimateCategory } from '../types';
+import { Country, Region, UserAccount, ClimateCategory, CloudOrphanRecord } from '../types';
 import { CountryFlag } from './CountryFlag';
 import { getWorldCountryFlag } from '../data/userAccounts';
 import {
@@ -63,6 +63,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     deleteAllTestAccounts,
     adminUpdateUserAccount,
     refreshRegisteredUsersFromCloud,
+    auditCloudUserRecords,
+    purgeCloudOrphanRecords,
     syncAllAccountsToCloud,
     signup,
     firebaseUser,
@@ -150,6 +152,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   const [isCreateUserModalOpen, setIsCreateUserModalOpen] = useState(false);
   const [statusBanner, setStatusBanner] = useState<{ type: 'success' | 'info' | 'error'; message: string } | null>(null);
   const [copiedCredentialId, setCopiedCredentialId] = useState<string | null>(null);
+  const [isOrphanAuditModalOpen, setIsOrphanAuditModalOpen] = useState(false);
+  const [isAuditingOrphans, setIsAuditingOrphans] = useState(false);
+  const [isPurgingOrphans, setIsPurgingOrphans] = useState(false);
+  const [orphanRecords, setOrphanRecords] = useState<CloudOrphanRecord[]>([]);
+  const [selectedOrphanPaths, setSelectedOrphanPaths] = useState<Set<string>>(new Set());
 
   // Keep selectedUserAccount live-synced whenever registeredAccounts updates from Firestore (/savedAccounts or /users)
   React.useEffect(() => {
@@ -597,6 +604,49 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       setStatusBanner({
         type: 'info',
         message: res.error || 'Displaying all local & preloaded registered user accounts.',
+      });
+    }
+  };
+
+  const handleOpenOrphanAudit = async () => {
+    setIsOrphanAuditModalOpen(true);
+    setIsAuditingOrphans(true);
+    const res = await auditCloudUserRecords();
+    setIsAuditingOrphans(false);
+    if (res.success) {
+      setOrphanRecords(res.orphans);
+      setSelectedOrphanPaths(new Set(res.orphans.map(o => o.path)));
+    } else {
+      setOrphanRecords([]);
+      setSelectedOrphanPaths(new Set());
+      setStatusBanner({
+        type: 'error',
+        message: res.error || 'Unable to audit Firestore records.',
+      });
+    }
+  };
+
+  const handlePurgeSelectedOrphans = async () => {
+    const targets = orphanRecords.filter(o => selectedOrphanPaths.has(o.path));
+    if (targets.length === 0) return;
+    if (!confirm(`Permanently delete ${targets.length} selected orphan/legacy document(s) directly from Firestore? This cannot be undone.`)) {
+      return;
+    }
+    setIsPurgingOrphans(true);
+    const res = await purgeCloudOrphanRecords(targets);
+    setIsPurgingOrphans(false);
+    if (res.success) {
+      setStatusBanner({
+        type: 'success',
+        message: `Permanently purged ${res.deletedCount} orphan/legacy Firestore document(s) and refreshed users from cloud.`,
+      });
+      setIsOrphanAuditModalOpen(false);
+      setOrphanRecords([]);
+      setSelectedOrphanPaths(new Set());
+    } else {
+      setStatusBanner({
+        type: 'error',
+        message: `Purged ${res.deletedCount}, failed ${res.failedCount}: ${res.errors.join(' | ')}`,
       });
     }
   };
@@ -2161,6 +2211,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                         <span>Refresh Cloud Users</span>
                       </button>
                       <button
+                        onClick={handleOpenOrphanAudit}
+                        disabled={isAuditingOrphans || isPurgingOrphans}
+                        className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                        title="Scan Firestore for orphaned, missing-email, member@refirely.org placeholder, and legacy duplicate subcollection documents"
+                      >
+                        <Trash2 className="w-3.5 h-3.5 text-amber-700" />
+                        <span>Clean Orphan Docs</span>
+                      </button>
+                      <button
                         onClick={handleExportUsersCsv}
                         className="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 flex items-center gap-1.5 transition-colors cursor-pointer"
                       >
@@ -2213,6 +2272,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                                   setStatusBanner({
                                     type: 'success',
                                     message: `Permanently removed ${res.deletedCount} demo persona(s). Primary admin account is preserved and test accounts will never return.`,
+                                  });
+                                } else {
+                                  setStatusBanner({
+                                    type: 'error',
+                                    message: res.error || 'Could not remove all demo test accounts from Firestore.',
                                   });
                                 }
                               }
@@ -2457,7 +2521,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
 
                             {/* Col 2: Email, Role, Occupation */}
                             <td className="py-3.5 px-4">
-                              <div className="font-medium text-slate-900">{acc.email}</div>
+                              <div className="font-medium text-slate-900">
+                                {!acc.email || acc.email.toLowerCase() === 'member@refirely.org' ? (
+                                  <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-[10px] font-bold">
+                                    {acc.email ? `${acc.email} (placeholder)` : 'Missing email (orphan)'}
+                                  </span>
+                                ) : (
+                                  acc.email
+                                )}
+                              </div>
                               <div className="text-[11px] text-slate-500 mt-0.5">
                                 <span
                                   className={
@@ -4479,6 +4551,136 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {isOrphanAuditModalOpen && (
+        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-3xl w-full p-6 shadow-xl border border-slate-200 max-h-[85vh] flex flex-col gap-4">
+            <div className="flex items-start justify-between gap-4 pb-3 border-b border-slate-200">
+              <div>
+                <h3 className="text-base font-bold text-slate-900">Firestore Orphan &amp; Legacy Duplicate Cleanup</h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Scans <code className="font-mono text-[11px]">/savedAccounts</code>, <code className="font-mono text-[11px]">/users</code>, and legacy <code className="font-mono text-[11px]">users/*/savedAccounts</code> subcollections for missing-email, placeholder <code className="font-mono text-[11px]">member@refirely.org</code>, and duplicate copies.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsOrphanAuditModalOpen(false)}
+                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto min-h-[160px]">
+              {isAuditingOrphans ? (
+                <div className="flex items-center justify-center gap-2 py-12 text-xs text-slate-500">
+                  <RefreshCw className="w-4 h-4 animate-spin" />
+                  <span>Scanning Firestore collections…</span>
+                </div>
+              ) : orphanRecords.length === 0 ? (
+                <div className="text-center py-12 space-y-2">
+                  <CheckCircle className="w-8 h-8 text-emerald-600 mx-auto" />
+                  <div className="text-sm font-bold text-slate-900">Database is clean!</div>
+                  <p className="text-xs text-slate-500">
+                    No orphaned, placeholder-email, or legacy duplicate subcollection documents were found.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-xs pb-2 border-b border-slate-100">
+                    <span className="font-semibold text-slate-700">
+                      Found {orphanRecords.length} orphan/legacy document(s) ({selectedOrphanPaths.size} selected)
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (selectedOrphanPaths.size === orphanRecords.length) {
+                          setSelectedOrphanPaths(new Set());
+                        } else {
+                          setSelectedOrphanPaths(new Set(orphanRecords.map(o => o.path)));
+                        }
+                      }}
+                      className="text-orange-600 font-semibold hover:underline cursor-pointer"
+                    >
+                      {selectedOrphanPaths.size === orphanRecords.length ? 'Deselect All' : 'Select All'}
+                    </button>
+                  </div>
+                  {orphanRecords.map(rec => {
+                    const checked = selectedOrphanPaths.has(rec.path);
+                    return (
+                      <label
+                        key={rec.path}
+                        className={`flex items-start gap-3 p-3 rounded-xl border text-xs cursor-pointer transition-colors ${
+                          checked ? 'border-amber-300 bg-amber-50/60' : 'border-slate-200 bg-white hover:bg-slate-50'
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => {
+                            setSelectedOrphanPaths(prev => {
+                              const next = new Set(prev);
+                              if (next.has(rec.path)) next.delete(rec.path);
+                              else next.add(rec.path);
+                              return next;
+                            });
+                          }}
+                          className="mt-0.5 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-bold text-slate-900">{rec.name}</span>
+                            <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">
+                              {rec.email}
+                            </span>
+                            <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">
+                              {rec.collectionType}
+                            </span>
+                          </div>
+                          <div className="font-mono text-[11px] text-slate-600 mt-0.5 break-all">{rec.path}</div>
+                          <div className="text-[11px] text-slate-500 mt-0.5">{rec.reason}</div>
+                        </div>
+                      </label>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-200">
+              <button
+                type="button"
+                onClick={handleOpenOrphanAudit}
+                disabled={isAuditingOrphans || isPurgingOrphans}
+                className="px-3 py-2 text-xs font-semibold rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isAuditingOrphans ? 'animate-spin' : ''}`} />
+                <span>Re-Scan</span>
+              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setIsOrphanAuditModalOpen(false)}
+                  className="px-4 py-2 text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer"
+                >
+                  Close
+                </button>
+                {orphanRecords.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handlePurgeSelectedOrphans}
+                    disabled={isPurgingOrphans || selectedOrphanPaths.size === 0}
+                    className="px-4 py-2 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                    <span>{isPurgingOrphans ? 'Purging…' : `Purge Selected (${selectedOrphanPaths.size})`}</span>
+                  </button>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       )}

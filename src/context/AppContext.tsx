@@ -5,7 +5,7 @@ import {
   UserAccount, CountryJournalEntry, InterestLevel, UserFinancialPortfolio, SortByType,
   InAppMessageNotification, FeedbackReport, FeedbackType, FeedbackStatus, FeedbackPriority,
   FireNumbersRating, DossierDownloadRecord, Persona, BadgeCategory,
-  CommunityMemberRole, UserSocialToggles
+  CommunityMemberRole, UserSocialToggles, CloudOrphanRecord
 } from '../types';
 import type { ShareFireCardPayload } from '../components/ShareableFireCardModal';
 import { INITIAL_COUNTRIES } from '../data/countries';
@@ -143,9 +143,11 @@ interface AppContextType {
   logout: () => void;
   switchAccount: (userId: string) => void;
   deleteUserAccount: (userId: string) => Promise<{ success: boolean; error?: string }>;
-  deleteAllTestAccounts: () => Promise<{ success: boolean; deletedCount: number }>;
+  deleteAllTestAccounts: () => Promise<{ success: boolean; deletedCount: number; error?: string }>;
   adminUpdateUserAccount: (updatedAccount: UserAccount) => Promise<void>;
   refreshRegisteredUsersFromCloud: () => Promise<{ success: boolean; count: number; error?: string }>;
+  auditCloudUserRecords: () => Promise<{ success: boolean; orphans: CloudOrphanRecord[]; error?: string }>;
+  purgeCloudOrphanRecords: (records?: CloudOrphanRecord[]) => Promise<{ success: boolean; deletedCount: number; failedCount: number; errors: string[] }>;
 
   // Modals for Auth, Profile & Firebase Cloud Connection
   isAuthModalOpen: boolean;
@@ -1385,77 +1387,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
-  // Real-time synchronization of expat profiles from Firestore /savedAccounts AND /users
-  // Ensures any expat profile or travelHistory update (e.g. @ganesh-photolife or Tanya Malik)
-  // is immediately reflected across all sessions (User & Admin), browsers, and devices!
+  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+
+  // Real-time synchronization of expat profiles from the single authoritative Firestore collection (/savedAccounts)
+  // Gate collection-wide listing strictly to verified Admin sessions so hardened Firestore rules never block normal visitors
+  // and orphaned /users docs or stale local caches can never resurrect deleted accounts.
   useEffect(() => {
+    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
+    const isAdminSession =
+      Boolean(firebaseUser?.uid) &&
+      (emailLower === 'ganesh.indireddy@gmail.com' || emailLower === 'ganesh.photolife@gmail.com');
+
+    if (!isAdminSession) {
+      return;
+    }
+
     let unsubscribeSavedAccounts: (() => void) | undefined;
-    let unsubscribeUsers: (() => void) | undefined;
-
     try {
-      const buildAccountFromRootUserDoc = (uDocId: string, uData: Record<string, any>): UserAccount | null => {
-        if (!uData || uDocId === 'guest' || uData.id === 'guest') return null;
-        const uEmailRaw = String(uData.email || uData.profile?.email || '').trim();
-        const uEmailLower = uEmailRaw.toLowerCase();
-        const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-        // Never synthesize an account from an orphaned /users doc without a real non-placeholder email
-        if (isGuestPlaceholder(uEmailLower) || !uEmailLower.includes('@')) {
-          return null;
-        }
-        const uActiveAccId = String(uData.activeAccountId || '').trim();
-        let resolvedAccId = '';
-        if (uEmailLower === 'ganesh.indireddy@gmail.com' || uDocId === 'usr-ganesh' || uActiveAccId === 'usr-ganesh') {
-          resolvedAccId = 'usr-ganesh';
-        } else if (uActiveAccId && uActiveAccId !== 'guest') {
-          resolvedAccId = sanitizeAccountId(uActiveAccId);
-        } else if (uDocId.startsWith('usr-')) {
-          resolvedAccId = sanitizeAccountId(uDocId);
-        } else {
-          const prefix = uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-');
-          resolvedAccId = sanitizeAccountId(`usr-${prefix || uDocId.slice(0, 8)}`);
-        }
-        if (!resolvedAccId || resolvedAccId === 'guest') return null;
-
-        const cleanName = !isGuestPlaceholder(uNameRaw)
-          ? uNameRaw
-          : formatNameFromEmail(uEmailRaw || resolvedAccId);
-        const cleanEmail = uEmailRaw;
-        const candidateProfile: Partial<UserProfile> = {
-          ...(uData.profile || {}),
-          ...uData,
-          id: resolvedAccId,
-          name: cleanName,
-          email: cleanEmail,
-          role: resolvedAccId === 'usr-ganesh' || uEmailLower === 'ganesh.indireddy@gmail.com' ? 'admin' : 'member',
-        };
-        const mergedProfile = mergeUserProfiles(null, {
-          ...candidateProfile,
-          finances: candidateProfile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-          languagesKnown: candidateProfile.languagesKnown || [
-            { id: `lang-${resolvedAccId}`, language: 'English', proficiency: 'Native' },
-          ],
-          travelHistory: candidateProfile.travelHistory || [],
-          badges: candidateProfile.badges || [],
-        });
-
-        return {
-          id: resolvedAccId,
-          username: sanitizePublicHandle(uData.username) || resolvedAccId,
-          email: cleanEmail,
-          password: uData.password || 'password123',
-          name: cleanName,
-          createdAt: (uData.createdAt || uData.updatedAt || new Date().toISOString()).slice(0, 10),
-          signupNumber:
-            typeof uData.signupNumber === 'number'
-              ? uData.signupNumber
-              : uData.profile?.signupNumber,
-          profile: mergedProfile,
-          checklist: Array.isArray(uData.checklist) ? uData.checklist : INITIAL_CHECKLIST,
-          cloudSynced: true,
-          lastSyncedAt: uData.updatedAt || uData.createdAt || new Date().toISOString(),
-        };
-      };
-
       const savedAccountsColl = collection(db, 'savedAccounts');
       unsubscribeSavedAccounts = onSnapshot(
         savedAccountsColl,
@@ -1474,8 +1422,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           });
 
           const incomingAccounts: UserAccount[] = [];
-          const legacyEmailBioAccountIds = new Set<string>();
-
           snapshot.forEach((docSnap) => {
             const data = docSnap.data() as any;
             if (
@@ -1487,29 +1433,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             ) {
               return;
             }
-            if (
-              containsEmailAddress(data.profile?.bio) ||
-              containsEmailAddress(data.profile?.aboutMe) ||
-              containsEmailAddress(data.username)
-            ) {
-              legacyEmailBioAccountIds.add(data.id);
-            }
-            const cleanName = !isGuestPlaceholder(data.name)
-              ? data.name
-              : !isGuestPlaceholder(data.profile?.name)
-                ? data.profile.name
-                : formatNameFromEmail(data.email);
-            const cleanEmail = !isGuestPlaceholder(data.email)
-              ? data.email
+            const rawEmail = !isGuestPlaceholder(data.email)
+              ? String(data.email).trim()
               : !isGuestPlaceholder(data.profile?.email)
-                ? data.profile.email
-                : 'member@refirely.org';
+                ? String(data.profile.email).trim()
+                : '';
+            const cleanName = !isGuestPlaceholder(data.name)
+              ? String(data.name).trim()
+              : !isGuestPlaceholder(data.profile?.name)
+                ? String(data.profile.name).trim()
+                : rawEmail
+                  ? formatNameFromEmail(rawEmail)
+                  : String(data.id);
 
             const accountObj: UserAccount = {
               id: data.id,
               username: sanitizePublicHandle(data.username) || data.id,
-              email: cleanEmail,
-              password: data.password || 'password123',
+              email: rawEmail,
               name: cleanName,
               createdAt: data.createdAt || '2026-01-01',
               signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
@@ -1517,7 +1457,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 ...data.profile,
                 id: data.id,
                 name: cleanName,
-                email: cleanEmail,
+                email: rawEmail,
                 finances: data.profile?.finances || DEFAULT_FINANCIAL_PORTFOLIO,
                 languagesKnown: data.profile?.languagesKnown || [
                   { id: `lang-${data.id}`, language: 'English', proficiency: 'Native' },
@@ -1532,315 +1472,77 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             incomingAccounts.push(accountObj);
           });
 
-          if (incomingAccounts.length > 0 || removedIds.size > 0) {
-            const healedToSyncBack: UserAccount[] = [];
-            setRegisteredAccounts((prevAccounts) => {
-              const currentDeletedIds = getDeletedUserAccountIds();
-              const map = new Map<string, UserAccount>();
-              let hasNewOrChanged = false;
+          setRegisteredAccounts((prevAccounts) => {
+            const currentDeletedIds = getDeletedUserAccountIds();
+            const map = new Map<string, UserAccount>();
 
-              prevAccounts.forEach((acc) => {
-                if (acc && acc.id && !currentDeletedIds.has(acc.id) && !removedIds.has(acc.id)) {
-                  map.set(acc.id, acc);
-                } else if (acc && removedIds.has(acc.id)) {
-                  hasNewOrChanged = true;
-                }
+            // Authoritative cloud list: retain only primary admin safety anchor and truly local-only unsynced accounts
+            const localUnsynced = prevAccounts.filter(
+              acc =>
+                acc &&
+                acc.id &&
+                acc.id !== 'guest' &&
+                !acc.cloudSynced &&
+                !currentDeletedIds.has(acc.id) &&
+                !removedIds.has(acc.id)
+            );
+            localUnsynced.forEach(acc => map.set(acc.id, acc));
+
+            incomingAccounts.forEach((remoteAcc) => {
+              if (currentDeletedIds.has(remoteAcc.id) || removedIds.has(remoteAcc.id)) return;
+              const existingLocal = prevAccounts.find(a => a.id === remoteAcc.id);
+              const keepDemoPassword =
+                existingLocal?.password && STATIC_DEMO_ACCOUNT_IDS.has(remoteAcc.id)
+                  ? existingLocal.password
+                  : undefined;
+              map.set(remoteAcc.id, {
+                ...remoteAcc,
+                ...(keepDemoPassword ? { password: keepDemoPassword } : {}),
               });
-
-              incomingAccounts.forEach((remoteAcc) => {
-                if (currentDeletedIds.has(remoteAcc.id)) return;
-                const existing = map.get(remoteAcc.id);
-                if (!existing) {
-                  map.set(remoteAcc.id, remoteAcc);
-                  hasNewOrChanged = true;
-                  if (
-                    legacyEmailBioAccountIds.has(remoteAcc.id) &&
-                    !scrubbedEmailBioIdsRef.current.has(remoteAcc.id)
-                  ) {
-                    scrubbedEmailBioIdsRef.current.add(remoteAcc.id);
-                    healedToSyncBack.push(remoteAcc);
-                  }
-                } else {
-                  const mergedAcc = mergeUserAccounts(existing, remoteAcc);
-                  const prevJson = JSON.stringify(existing.profile);
-                  const nextJson = JSON.stringify(mergedAcc.profile);
-                  if (
-                    prevJson !== nextJson ||
-                    existing.name !== mergedAcc.name ||
-                    existing.signupNumber !== mergedAcc.signupNumber
-                  ) {
-                    map.set(remoteAcc.id, mergedAcc);
-                    hasNewOrChanged = true;
-                  }
-                  const needsEmailBioScrub =
-                    legacyEmailBioAccountIds.has(remoteAcc.id) &&
-                    !scrubbedEmailBioIdsRef.current.has(remoteAcc.id);
-                  if (needsEmailBioScrub) {
-                    scrubbedEmailBioIdsRef.current.add(remoteAcc.id);
-                  }
-                  if (
-                    needsEmailBioScrub ||
-                    (mergedAcc.profile.travelHistory?.length || 0) >
-                      (remoteAcc.profile.travelHistory?.length || 0)
-                  ) {
-                    healedToSyncBack.push(mergedAcc);
-                  }
-                }
-              });
-
-              const merged = Array.from(map.values());
-              if (hasNewOrChanged) {
-                registeredAccountsRef.current = merged;
-                try {
-                  localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(merged));
-                } catch {}
-              }
-
-              // Live cross-device Freedom Map Quiz sync for active signed-in user (covers Email/Password & Google sessions)
-              const activeId = currentUserIdRef.current;
-              if (isAuthenticatedRef.current && activeId && activeId !== 'guest') {
-                const activeRemoteAcc = map.get(activeId);
-                const remoteQuiz = normalizeFreedomQuizState(activeRemoteAcc?.profile?.freedomMapQuiz);
-                const currentQuiz = normalizeFreedomQuizState(userProfileRef.current?.freedomMapQuiz);
-                const newest = pickNewestFreedomQuizState(remoteQuiz, currentQuiz);
-                if (newest && (!currentQuiz || newest.updatedAt !== currentQuiz.updatedAt)) {
-                  setUserProfile(prevProf => {
-                    const nextProf = { ...prevProf, freedomMapQuiz: newest };
-                    userProfileRef.current = nextProf;
-                    return nextProf;
-                  });
-                  saveFreedomQuizState(newest, { preserveTimestamp: true });
-                }
-              }
-
-              return hasNewOrChanged ? merged : prevAccounts;
             });
 
-            if (healedToSyncBack.length > 0) {
-              setTimeout(() => {
-                healedToSyncBack.forEach(acc => {
-                  syncSingleAccountToFirestore(acc).catch(() => {});
-                });
-              }, 300);
+            if (!map.has('usr-ganesh')) {
+              const localAdmin = prevAccounts.find(a => a.id === 'usr-ganesh') || DEFAULT_ACCOUNTS[0];
+              if (localAdmin) map.set('usr-ganesh', localAdmin);
             }
-          }
+
+            const merged = Array.from(map.values());
+            registeredAccountsRef.current = merged;
+            try {
+              localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(merged));
+            } catch {}
+
+            const activeId = currentUserIdRef.current;
+            if (isAuthenticatedRef.current && activeId && activeId !== 'guest') {
+              const activeRemoteAcc = map.get(activeId);
+              const remoteQuiz = normalizeFreedomQuizState(activeRemoteAcc?.profile?.freedomMapQuiz);
+              const currentQuiz = normalizeFreedomQuizState(userProfileRef.current?.freedomMapQuiz);
+              const newest = pickNewestFreedomQuizState(remoteQuiz, currentQuiz);
+              if (newest && (!currentQuiz || newest.updatedAt !== currentQuiz.updatedAt)) {
+                setUserProfile(prevProf => {
+                  const nextProf = { ...prevProf, freedomMapQuiz: newest };
+                  userProfileRef.current = nextProf;
+                  return nextProf;
+                });
+                saveFreedomQuizState(newest, { preserveTimestamp: true });
+              }
+            }
+
+            return merged;
+          });
         },
         (err) => {
           console.warn('Real-time savedAccounts listener notice:', err);
         }
       );
-
-      // Listen to root /users collection so any profile data OR newly re-registered user
-      // saved under /users/{firebaseUid} or /users/{accountId} is automatically discovered, merged into registeredAccounts,
-      // and healed into /savedAccounts/{accountId}!
-      const usersColl = collection(db, 'users');
-      unsubscribeUsers = onSnapshot(
-        usersColl,
-        (snapshot) => {
-          if (snapshot.empty) return;
-          const currentDeleted = getDeletedUserAccountIds();
-          const rootUserDocs: Array<Record<string, any>> = [];
-          snapshot.forEach((docSnap) => {
-            const data = docSnap.data() as Record<string, any>;
-            if (data && (data.id || docSnap.id)) {
-              rootUserDocs.push({ ...data, _docId: docSnap.id });
-            }
-          });
-
-          if (rootUserDocs.length === 0) return;
-
-          const accountsToHealInCloud: UserAccount[] = [];
-          setRegisteredAccounts((prevAccounts) => {
-            let changed = false;
-            const matchedRootDocIds = new Set<string>();
-
-            const nextAccounts = prevAccounts.map((acc) => {
-              if (!acc || !acc.id || acc.id === 'guest' || currentDeleted.has(acc.id)) {
-                return acc;
-              }
-              const accEmailLower = (acc.email || '').trim().toLowerCase();
-              const matchingUserDocs = rootUserDocs.filter((uDoc) => {
-                const uDocId = String(uDoc._docId || uDoc.id || '').trim();
-                const uActiveAccId = String(uDoc.activeAccountId || '').trim();
-                const uEmailLower = String(uDoc.email || '').trim().toLowerCase();
-                const isMatch =
-                  uDocId === acc.id ||
-                  uActiveAccId === acc.id ||
-                  (accEmailLower &&
-                    accEmailLower !== 'member@refirely.org' &&
-                    uEmailLower === accEmailLower &&
-                    (acc.id === 'usr-ganesh' || uEmailLower !== 'ganesh.indireddy@gmail.com'));
-                if (isMatch) {
-                  matchedRootDocIds.add(uDocId);
-                }
-                return isMatch;
-              });
-
-              if (matchingUserDocs.length === 0) return acc;
-
-              let updatedProfile = acc.profile;
-              let updatedChecklist = acc.checklist;
-              for (const uDoc of matchingUserDocs) {
-                const candidateProfile: Partial<UserProfile> = {
-                  ...(uDoc.profile || {}),
-                  ...uDoc,
-                  id: acc.id,
-                  name: !isGuestPlaceholder(acc.profile?.name)
-                    ? acc.profile.name
-                    : !isGuestPlaceholder(acc.name)
-                      ? acc.name
-                      : !isGuestPlaceholder(uDoc.name)
-                        ? uDoc.name
-                        : acc.name,
-                  email: !isGuestPlaceholder(uDoc.email) ? uDoc.email : acc.email,
-                };
-                updatedProfile = mergeUserProfiles(
-                  updatedProfile,
-                  candidateProfile,
-                  false
-                );
-                if (
-                  (!updatedChecklist || updatedChecklist.length === 0) &&
-                  Array.isArray(uDoc.checklist) &&
-                  uDoc.checklist.length > 0
-                ) {
-                  updatedChecklist = uDoc.checklist;
-                }
-              }
-
-              const prevTravelLen = acc.profile.travelHistory?.length || 0;
-              const nextTravelLen = updatedProfile.travelHistory?.length || 0;
-              const prevLangLen = acc.profile.languagesKnown?.length || 0;
-              const nextLangLen = updatedProfile.languagesKnown?.length || 0;
-
-              const prevQuizTs = acc.profile.freedomMapQuiz?.updatedAt || '';
-              const nextQuizTs = updatedProfile.freedomMapQuiz?.updatedAt || '';
-
-              if (
-                nextTravelLen > prevTravelLen ||
-                nextLangLen > prevLangLen ||
-                JSON.stringify(acc.profile.travelHistory || []) !==
-                  JSON.stringify(updatedProfile.travelHistory || []) ||
-                (nextQuizTs && nextQuizTs !== prevQuizTs)
-              ) {
-                changed = true;
-                const healedAcc: UserAccount = {
-                  ...acc,
-                  profile: updatedProfile,
-                  checklist: updatedChecklist,
-                };
-                try {
-                  localStorage.setItem(
-                    `${LOCAL_STORAGE_KEY}_profile_${acc.id}`,
-                    JSON.stringify(updatedProfile)
-                  );
-                } catch {}
-                if (nextTravelLen > prevTravelLen || nextLangLen > prevLangLen) {
-                  accountsToHealInCloud.push(healedAcc);
-                }
-                return healedAcc;
-              }
-              return acc;
-            });
-
-            // Discover any real user documents in /users that are not yet in nextAccounts (e.g. re-signed-up Gmail user!)
-            const existingIds = new Set(nextAccounts.map(a => a.id));
-            const existingEmails = new Set(
-              nextAccounts
-                .map(a => (a.email || '').trim().toLowerCase())
-                .filter(e => e && e !== 'member@refirely.org')
-            );
-            for (const uDoc of rootUserDocs) {
-              const uDocId = String(uDoc._docId || uDoc.id || '').trim();
-              if (!uDocId || matchedRootDocIds.has(uDocId) || currentDeleted.has(uDocId)) continue;
-              const builtAcc = buildAccountFromRootUserDoc(uDocId, uDoc);
-              if (
-                builtAcc &&
-                !currentDeleted.has(builtAcc.id) &&
-                !existingIds.has(builtAcc.id) &&
-                !(builtAcc.email !== 'member@refirely.org' && existingEmails.has(builtAcc.email.toLowerCase()))
-              ) {
-                existingIds.add(builtAcc.id);
-                existingEmails.add(builtAcc.email.toLowerCase());
-                nextAccounts.unshift(builtAcc);
-                // Do NOT auto-write discovered /users docs back into /savedAccounts from onSnapshot,
-                // which previously caused deleted or orphaned docs to resurrect immediately.
-                changed = true;
-              }
-            }
-
-            if (changed) {
-              registeredAccountsRef.current = nextAccounts;
-              try {
-                localStorage.setItem(
-                  `${LOCAL_STORAGE_KEY}_registered_accounts`,
-                  JSON.stringify(nextAccounts)
-                );
-              } catch {}
-              const activeId = currentUserIdRef.current;
-              if (activeId && activeId !== 'guest') {
-                const enrichedActive = nextAccounts.find((a) => a.id === activeId);
-                if (enrichedActive) {
-                  setUserProfile((prevProf) => {
-                    const nextProf = mergeUserProfiles(prevProf, enrichedActive.profile, false);
-                    userProfileRef.current = nextProf;
-                    if (
-                      nextProf.freedomMapQuiz &&
-                      nextProf.freedomMapQuiz.updatedAt !== prevProf.freedomMapQuiz?.updatedAt
-                    ) {
-                      const normalizedRemote = normalizeFreedomQuizState(nextProf.freedomMapQuiz);
-                      if (normalizedRemote) {
-                        saveFreedomQuizState(normalizedRemote, { preserveTimestamp: true });
-                      }
-                    }
-                    return nextProf;
-                  });
-                }
-              }
-              return nextAccounts;
-            }
-            return prevAccounts;
-          });
-
-          if (accountsToHealInCloud.length > 0) {
-            setTimeout(() => {
-              accountsToHealInCloud.forEach((healedAcc) => {
-                syncSingleAccountToFirestore(healedAcc).catch(() => {});
-              });
-            }, 350);
-          }
-        },
-        (err) => {
-          console.warn('Real-time users listener notice:', err);
-        }
-      );
     } catch (e) {
-      console.warn('Real-time savedAccounts/users setup notice:', e);
+      console.warn('Real-time savedAccounts setup notice:', e);
     }
 
     return () => {
       if (unsubscribeSavedAccounts) unsubscribeSavedAccounts();
-      if (unsubscribeUsers) unsubscribeUsers();
     };
-  }, []);
-
-  // Auto-sync routine: pushes any unsynced or enriched locally registered expat accounts up to Firestore server
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const currentList = registeredAccountsRef.current;
-      const deletedIds = getDeletedUserAccountIds();
-      currentList.forEach((acc) => {
-        if (!acc || !acc.id || acc.id === 'guest' || deletedIds.has(acc.id)) return;
-        const emailLower = (acc.email || '').trim().toLowerCase();
-        if (isGuestPlaceholder(emailLower)) return;
-        if (!acc.cloudSynced || (acc.profile?.travelHistory && acc.profile.travelHistory.length > 0)) {
-          syncSingleAccountToFirestore(acc).catch(() => {});
-        }
-      });
-    }, 1800);
-
-    return () => clearTimeout(timer);
-  }, []);
+  }, [firebaseUser?.uid, firebaseUser?.email]);
 
   const updateEarlyPioneerThreshold = async (newThreshold: number): Promise<{ success: boolean; error?: string }> => {
     const val = Math.max(1, Math.min(100000, Math.round(newThreshold)));
@@ -2562,9 +2264,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return docData;
   }, []);
 
-  // Real-time listener on top-level /dossierDownloads collection so downloads across all devices/browsers sync live
+  // Real-time listener on top-level /dossierDownloads collection (Admin only to match hardened Firestore rules)
   useEffect(() => {
     if (!db) return;
+    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
+    const isAdminSession =
+      Boolean(firebaseUser?.uid) &&
+      (emailLower === 'ganesh.indireddy@gmail.com' || emailLower === 'ganesh.photolife@gmail.com');
+    if (!isAdminSession) return;
+
     let unsubscribe: (() => void) | undefined;
     try {
       const downloadsColl = collection(db, 'dossierDownloads');
@@ -2579,7 +2287,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           snapshot.forEach(docSnap => {
             const data = docSnap.data() as DossierDownloadRecord;
             if (data && data.id && data.countryId && data.countryName) {
-              // Normalize any legacy seed records that had future 2026-10 timestamps
               const matchingSeed = INITIAL_DOSSIER_DOWNLOADS.find(s => s.id === data.id);
               remoteRecords.push(
                 matchingSeed && data.id.startsWith('dl-10') ? matchingSeed : data
@@ -2627,7 +2334,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       if (unsubscribe) unsubscribe();
     };
-  }, []);
+  }, [firebaseUser?.uid, firebaseUser?.email]);
 
   // Push local/seed dossier downloads up to Firestore server so all devices share the complete audit trail
   useEffect(() => {
@@ -2729,7 +2436,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
-  const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  // Firebase auth state (declared above admin-gated real-time listeners)
   const [isFirebaseConnected, setIsFirebaseConnected] = useState<boolean>(true);
   const [isFirebaseSyncing, setIsFirebaseSyncing] = useState<boolean>(false);
   const [lastCloudSyncTime, setLastCloudSyncTime] = useState<string | null>(() => {
@@ -2828,15 +2535,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return nowIso;
   };
 
-  // Helper to persist a single UserAccount into Firestore (/users/{accountId}, /savedAccounts/{accountId}, /relocationChecklists/{accountId}, and /users/{uid}/savedAccounts/{accountId})
+  // Single source of truth: persist a UserAccount strictly to /savedAccounts/{safeId} (and optional /relocationChecklists/{safeId})
+  // Never triple-write duplicate copies into /users/{safeId} or /users/{uid}/savedAccounts/{safeId}, and never invent member@refirely.org.
   const syncSingleAccountToFirestore = async (account: UserAccount): Promise<boolean> => {
     const currentUser = auth.currentUser;
-    const currentUid = currentUser?.uid || account.id || 'community-member';
+    if (!currentUser) {
+      return false;
+    }
+    const currentUid = currentUser.uid;
     const safeId = sanitizeAccountId(account.id);
-    let currentAttemptPath = `savedAccounts/${safeId}`;
+    if (!safeId || safeId === 'guest') return false;
     const nowIso = new Date().toISOString();
     const safeName = (account.name?.trim() || account.profile?.name?.trim() || 'Retiree Member').slice(0, 100);
-    const safeEmail = (account.email?.trim() || account.profile?.email?.trim() || currentUser?.email || 'member@refirely.org').slice(0, 150);
+    const rawEmail = (account.email?.trim() || account.profile?.email?.trim() || '').trim();
+    const safeEmail = (isGuestPlaceholder(rawEmail) ? '' : rawEmail).slice(0, 150);
     const accountChecklist = JSON.parse(JSON.stringify(account.checklist || checklistRef.current || []));
     const cleanProfile = JSON.parse(
       JSON.stringify({
@@ -2864,52 +2576,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
 
     try {
-      // 1. Write to top-level /savedAccounts/{safeId} so all computers, browsers, and visitors see it!
-      currentAttemptPath = `savedAccounts/${safeId}`;
       await setDoc(doc(db, 'savedAccounts', safeId), safePayload, { merge: true });
 
-      // 2. Write to root /users/{safeId} so all expat profiles appear in /users
-      currentAttemptPath = `users/${safeId}`;
-      await setDoc(doc(db, 'users', safeId), {
-        ...cleanProfile,
-        id: safeId,
-        userId: currentUid,
-        username: String(account.username || safeId).trim().slice(0, 64) || safeId,
-        name: safeName,
-        email: safeEmail,
-        role: account.profile?.role === 'admin' && (persistedFirestoreRoleRef.current === 'admin' || currentUser?.email === 'ganesh.indireddy@gmail.com') ? 'admin' : 'member',
-        checklist: accountChecklist,
-        updatedAt: nowIso.slice(0, 40),
-      }, { merge: true });
-
-      // 3. Write to subcollection /users/{uid}/savedAccounts/{safeId} if signed in
-      if (currentUser) {
-        currentAttemptPath = `users/${currentUser.uid}/savedAccounts/${safeId}`;
-        await setDoc(doc(db, 'users', currentUser.uid, 'savedAccounts', safeId), safePayload, { merge: true });
+      if (Array.isArray(accountChecklist) && accountChecklist.length > 0) {
+        try {
+          await setDoc(doc(db, 'relocationChecklists', safeId), {
+            id: safeId,
+            userId: currentUid,
+            accountName: safeName,
+            tasks: accountChecklist,
+            updatedAt: nowIso.slice(0, 40),
+          }, { merge: true });
+        } catch {}
       }
-
-      // 4. Write to top-level /relocationChecklists/{safeId}
-      try {
-        currentAttemptPath = `relocationChecklists/${safeId}`;
-        await setDoc(doc(db, 'relocationChecklists', safeId), {
-          id: safeId,
-          userId: currentUid,
-          accountName: safeName,
-          tasks: accountChecklist,
-          updatedAt: nowIso.slice(0, 40),
-        }, { merge: true });
-      } catch {}
 
       recordSyncTimestamp();
       setIsFirebaseConnected(true);
       return true;
     } catch (err) {
-      console.warn(`Cloud sync notice for ${currentAttemptPath}:`, err);
+      console.warn(`Cloud sync failed for savedAccounts/${safeId}:`, err);
       return false;
     }
   };
 
-  // Helper to sync root user document (/users/{uid}) + activeAccountId + active savedAccount
+  // Sync the authenticated Firebase user's own session anchor (/users/{uid}) and their active /savedAccounts/{activeAccId}
   const syncProfileToFirestore = async (
     profileSnapshot: UserProfile,
     checklistSnapshot?: RelocationChecklistTask[],
@@ -2918,9 +2608,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const currentUser = auth.currentUser;
     if (!currentUser) return;
     const activeAccId = sanitizeAccountId(explicitActiveAccountId || currentUserIdRef.current || profileSnapshot.id || currentUser.uid);
-    const docPath = `users/${currentUser.uid}`;
     const safeName = (profileSnapshot.name?.trim() || currentUser.displayName?.trim() || 'Retiree Member').slice(0, 100);
-    const safeEmail = (profileSnapshot.email?.trim() || currentUser.email?.trim() || 'member@refirely.org').slice(0, 150);
+    const rawEmail = (profileSnapshot.email?.trim() || currentUser.email?.trim() || '').trim();
+    const safeEmail = (isGuestPlaceholder(rawEmail) ? '' : rawEmail).slice(0, 150);
     const sanitizedBio = sanitizePublicBio(profileSnapshot.bio);
     const sanitizedAboutMe = sanitizePublicBio(profileSnapshot.aboutMe);
     const safePayload = {
@@ -2938,7 +2628,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
     try {
       await setDoc(doc(db, 'users', currentUser.uid), safePayload);
-      // Also persist into /users/{activeAccId}, /savedAccounts/{activeAccId}, and /users/{uid}/savedAccounts/{activeAccId}
       const matchingAcc = registeredAccountsRef.current.find(a => a.id === activeAccId);
       await syncSingleAccountToFirestore({
         id: activeAccId,
@@ -2951,7 +2640,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       });
       recordSyncTimestamp();
     } catch (err) {
-      handleFirestoreError(err, OperationType.UPDATE, docPath);
+      handleFirestoreError(err, OperationType.UPDATE, `users/${currentUser.uid}`);
     }
   };
 
@@ -3247,7 +2936,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: candidateId,
       username: existingByEmail?.username || emailPrefix || candidateId,
       email: resolvedEmail,
-      password: existingByEmail?.password || 'password123',
+      ...(existingByEmail?.password ? { password: existingByEmail.password } : {}),
       name: resolvedName,
       createdAt: existingByEmail?.createdAt || nowIso.split('T')[0],
       signupNumber: existingByEmail?.signupNumber ?? finalProfile.signupNumber,
@@ -3532,234 +3221,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           const currentDeletedUserIds = getDeletedUserAccountIds();
           const currentDeletedFeedbackIds = getDeletedFeedbackIds();
-
-          // 1. Fetch all saved custom User IDs belonging to this Firebase user from /users/{uid}/savedAccounts
-          const savedAccCollRef = collection(db, 'users', user.uid, 'savedAccounts');
-          const savedAccSnap = await getDocs(savedAccCollRef);
-          const defaultIds = new Set(DEFAULT_ACCOUNTS.map(d => d.id));
           const remoteAccountsMap = new Map<string, UserAccount>();
-          savedAccSnap.forEach(d => {
-            const data = d.data() as any;
-            if (data && data.id && data.id !== 'guest' && data.profile) {
-              if (currentDeletedUserIds.has(data.id)) {
-                return;
-              }
-              if (!isAdminUser && defaultIds.has(data.id)) {
-                return;
-              }
-              const matchingDefault = DEFAULT_ACCOUNTS.find(def => def.id === data.id);
-              const cleanName = !isGuestPlaceholder(data.name)
-                ? data.name
-                : !isGuestPlaceholder(data.profile?.name)
-                  ? data.profile.name
-                  : matchingDefault?.name || immediateGoogleAcc.name;
-              const cleanEmail = matchingDefault
-                ? matchingDefault.email
-                : !isGuestPlaceholder(data.email)
-                  ? data.email
-                  : !isGuestPlaceholder(data.profile?.email)
-                    ? data.profile.email
-                    : immediateGoogleAcc.email;
-              remoteAccountsMap.set(data.id, {
-                id: data.id,
-                username: data.username || data.id,
-                email: cleanEmail,
-                password: data.password || matchingDefault?.password || 'password123',
-                name: cleanName,
-                createdAt: data.createdAt || '2026-01-01',
-                signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
-                profile: mergeUserProfiles(null, {
-                  ...data.profile,
-                  id: data.id,
-                  name: cleanName,
-                  email: cleanEmail,
-                  finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                }),
-                checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
-                cloudSynced: true,
-                lastSyncedAt: data.updatedAt || new Date().toISOString(),
-              });
-            }
-          });
 
-          // Fetch top-level /savedAccounts and /users and smart-merge them (NEVER skip if remoteAccountsMap already has a stale subcollection copy!)
-          try {
-            const topSavedSnap = await getDocs(collection(db, 'savedAccounts'));
-            topSavedSnap.forEach(d => {
-              const data = d.data() as any;
-              if (
-                data &&
-                data.id &&
-                data.id !== 'guest' &&
-                !String(data.id).startsWith('usr-p-') &&
-                data.profile
-              ) {
-                if (currentDeletedUserIds.has(data.id)) {
-                  return;
-                }
-                const cleanName = !isGuestPlaceholder(data.name)
-                  ? data.name
-                  : !isGuestPlaceholder(data.profile?.name)
-                    ? data.profile.name
-                    : formatNameFromEmail(data.email);
-                const cleanEmail = !isGuestPlaceholder(data.email)
-                  ? data.email
-                  : !isGuestPlaceholder(data.profile?.email)
-                    ? data.profile.email
-                    : 'member@refirely.org';
-                const topAcc: UserAccount = {
-                  id: data.id,
-                  username: data.username || data.id,
-                  email: cleanEmail,
-                  password: data.password || 'password123',
-                  name: cleanName,
-                  createdAt: data.createdAt || '2026-01-01',
-                  signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
-                  profile: mergeUserProfiles(null, {
-                    ...data.profile,
-                    id: data.id,
-                    name: cleanName,
-                    email: cleanEmail,
-                    finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                  }),
-                  checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
-                  cloudSynced: true,
-                  lastSyncedAt: data.updatedAt || new Date().toISOString(),
-                };
-                const existingInRemote = remoteAccountsMap.get(data.id);
-                remoteAccountsMap.set(
-                  data.id,
-                  existingInRemote ? mergeUserAccounts(existingInRemote, topAcc) : topAcc
-                );
-              }
-            });
-          } catch (e) {
-            console.warn('Top-level savedAccounts fetch notice:', e);
-          }
-
-          // Also fetch root /users collection to recover any travelHistory or languages saved under /users/{firebaseUid} or /users/{accountId}
-          try {
-            const allUsersSnap = await getDocs(collection(db, 'users'));
-            allUsersSnap.forEach(uSnap => {
-              const uData = uSnap.data() as any;
-              if (!uData) return;
-              const uDocId = uSnap.id;
-              if (currentDeletedUserIds.has(uDocId)) return;
-              // Permanently scrub legacy email-in-bio strings on root /users/{uDocId} docs for existing signups
-              if (
-                (isAdminUser || uDocId === user.uid || uData.userId === user.uid) &&
-                (containsEmailAddress(uData.bio) || containsEmailAddress(uData.aboutMe)) &&
-                !scrubbedEmailBioIdsRef.current.has(`root-user:${uDocId}`)
-              ) {
-                scrubbedEmailBioIdsRef.current.add(`root-user:${uDocId}`);
-                setDoc(
-                  doc(db, 'users', uDocId),
-                  {
-                    ...uData,
-                    id: uDocId,
-                    name: String(uData.name || 'Expat Member').slice(0, 100),
-                    bio: sanitizePublicBio(uData.bio),
-                    aboutMe: sanitizePublicBio(uData.aboutMe),
-                  },
-                  { merge: true }
-                ).catch(() => {});
-              }
-              const uActiveAccId = String(uData.activeAccountId || '').trim();
-              const uEmailLower = String(uData.email || '').trim().toLowerCase();
-
-              let matchedAnyRemote = false;
-              for (const [accId, accObj] of Array.from(remoteAccountsMap.entries())) {
-                const accEmailLower = (accObj.email || '').trim().toLowerCase();
-                const isMatch =
-                  uDocId === accId ||
-                  uActiveAccId === accId ||
-                  (accEmailLower &&
-                    accEmailLower !== 'member@refirely.org' &&
-                    uEmailLower === accEmailLower &&
-                    (accId === 'usr-ganesh' || uEmailLower !== 'ganesh.indireddy@gmail.com'));
-
-                if (isMatch) {
-                  matchedAnyRemote = true;
-                  const candidateProfile: Partial<UserProfile> = {
-                    ...(uData.profile || {}),
-                    ...uData,
-                    id: accId,
-                    name: !isGuestPlaceholder(uData.name) ? uData.name : accObj.name,
-                    email: !isGuestPlaceholder(uData.email) ? uData.email : accObj.email,
-                  };
-                  const mergedProf = mergeUserProfiles(
-                    accObj.profile,
-                    candidateProfile,
-                    Boolean(
-                      (Array.isArray(candidateProfile.travelHistory) &&
-                        candidateProfile.travelHistory.length > (accObj.profile.travelHistory?.length || 0)) ||
-                        (Array.isArray(candidateProfile.languagesKnown) &&
-                          candidateProfile.languagesKnown.length > (accObj.profile.languagesKnown?.length || 0))
-                    )
-                  );
-                  remoteAccountsMap.set(accId, {
-                    ...accObj,
-                    profile: mergedProf,
-                    checklist:
-                      (!accObj.checklist || accObj.checklist.length === 0) &&
-                      Array.isArray(uData.checklist) &&
-                      uData.checklist.length > 0
-                        ? uData.checklist
-                        : accObj.checklist,
-                  });
-                }
-              }
-
-              // If a real user document exists in /users/{uDocId} with a real email but was missing from /savedAccounts, recover it!
-              if (!matchedAnyRemote && uDocId !== 'guest' && uData.id !== 'guest') {
-                const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-                if (!isGuestPlaceholder(uEmailLower) && uEmailLower.includes('@')) {
-                  let recoveredId = '';
-                  if (uEmailLower === 'ganesh.indireddy@gmail.com' || uDocId === 'usr-ganesh' || uActiveAccId === 'usr-ganesh') {
-                    recoveredId = 'usr-ganesh';
-                  } else if (uActiveAccId && uActiveAccId !== 'guest') {
-                    recoveredId = sanitizeAccountId(uActiveAccId);
-                  } else if (uDocId.startsWith('usr-')) {
-                    recoveredId = sanitizeAccountId(uDocId);
-                  } else {
-                    recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
-                  }
-                  if (recoveredId && recoveredId !== 'guest' && !currentDeletedUserIds.has(recoveredId)) {
-                    const cleanName = !isGuestPlaceholder(uNameRaw)
-                      ? uNameRaw
-                      : formatNameFromEmail(uData.email || recoveredId);
-                    const cleanEmail = String(uData.email).trim();
-                    const recProfile = mergeUserProfiles(null, {
-                      ...(uData.profile || {}),
-                      ...uData,
-                      id: recoveredId,
-                      name: cleanName,
-                      email: cleanEmail,
-                      role: recoveredId === 'usr-ganesh' || uEmailLower === 'ganesh.indireddy@gmail.com' ? 'admin' : 'member',
-                      finances: uData.finances || uData.profile?.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                    });
-                    remoteAccountsMap.set(recoveredId, {
-                      id: recoveredId,
-                      username: sanitizePublicHandle(uData.username) || recoveredId,
-                      email: cleanEmail,
-                      password: uData.password || 'password123',
-                      name: cleanName,
-                      createdAt: (uData.createdAt || uData.updatedAt || new Date().toISOString()).slice(0, 10),
-                      signupNumber: typeof uData.signupNumber === 'number' ? uData.signupNumber : uData.profile?.signupNumber,
-                      profile: recProfile,
-                      checklist: Array.isArray(uData.checklist) ? uData.checklist : INITIAL_CHECKLIST,
-                      cloudSynced: false,
-                      lastSyncedAt: uData.updatedAt || new Date().toISOString(),
-                    });
-                  }
-                }
-              }
-            });
-          } catch (e) {
-            console.warn('Top-level users fetch notice:', e);
-          }
-
-          // 2. Read root /users/{uid} document if it exists
+          // 1. Read root /users/{uid} document if it exists (strictly the signed-in user's own session anchor)
           let firestoreRootData: (UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] }) | null = null;
           if (userDocSnap.exists()) {
             firestoreRootData = userDocSnap.data() as UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] };
@@ -3769,49 +3233,116 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             persistedFirestoreRoleRef.current = isAdminUser ? 'admin' : 'member';
           }
 
-          // 3. Build merged accounts map (NEVER force-reinject deleted DEFAULT_ACCOUNTS!)
-          const localAccounts = registeredAccountsRef.current.filter(
-            a => a.id !== 'guest' && !currentDeletedUserIds.has(a.id)
-          );
-          const mergedMap = new Map<string, UserAccount>();
+          // 2. Single source of truth: fetch /savedAccounts
+          //    - Admins load the authoritative full list.
+          //    - Non-admin users load strictly their own activeAccountId document (respecting hardened rules & PII privacy).
+          const parseSavedAccountSnap = (d: any): UserAccount | null => {
+            const data = d.data() as any;
+            if (
+              !data ||
+              !data.id ||
+              data.id === 'guest' ||
+              String(data.id).startsWith('usr-p-') ||
+              !data.profile ||
+              currentDeletedUserIds.has(data.id)
+            ) {
+              return null;
+            }
+            const rawEmail = !isGuestPlaceholder(data.email)
+              ? String(data.email).trim()
+              : !isGuestPlaceholder(data.profile?.email)
+                ? String(data.profile.email).trim()
+                : '';
+            const cleanName = !isGuestPlaceholder(data.name)
+              ? String(data.name).trim()
+              : !isGuestPlaceholder(data.profile?.name)
+                ? String(data.profile.name).trim()
+                : rawEmail
+                  ? formatNameFromEmail(rawEmail)
+                  : String(data.id);
+            return {
+              id: data.id,
+              username: data.username || data.id,
+              email: rawEmail,
+              name: cleanName,
+              createdAt: data.createdAt || '2026-01-01',
+              signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
+              profile: mergeUserProfiles(null, {
+                ...data.profile,
+                id: data.id,
+                name: cleanName,
+                email: rawEmail,
+                finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
+              }),
+              checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
+              cloudSynced: true,
+              lastSyncedAt: data.updatedAt || new Date().toISOString(),
+            };
+          };
 
-          // Ensure primary admin account (usr-ganesh) is retained
+          if (isAdminUser) {
+            try {
+              const topSavedSnap = await getDocs(collection(db, 'savedAccounts'));
+              topSavedSnap.forEach(d => {
+                const parsed = parseSavedAccountSnap(d);
+                if (parsed) remoteAccountsMap.set(parsed.id, parsed);
+              });
+            } catch (e) {
+              console.warn('Top-level savedAccounts fetch notice:', e);
+            }
+          } else {
+            const ownAccountId = sanitizeAccountId(firestoreRootData?.activeAccountId || immediateGoogleAcc.id);
+            if (ownAccountId && ownAccountId !== 'guest') {
+              try {
+                const ownSnap = await getDoc(doc(db, 'savedAccounts', ownAccountId));
+                if (ownSnap.exists()) {
+                  const parsed = parseSavedAccountSnap(ownSnap);
+                  if (parsed) remoteAccountsMap.set(parsed.id, parsed);
+                }
+              } catch (e) {
+                console.warn('Own savedAccount fetch notice:', e);
+              }
+            }
+          }
+
+          // 3. Build authoritative accounts map (for Admin, NEVER resurrect deleted cloud-synced accounts from localStorage!)
+          const mergedMap = new Map<string, UserAccount>();
           const ganeshDefault = DEFAULT_ACCOUNTS[0];
           if (!currentDeletedUserIds.has(ganeshDefault.id)) {
             mergedMap.set(sanitizeAccountId(ganeshDefault.id), ganeshDefault);
           }
 
-          for (const localAcc of localAccounts) {
-            const safeLocalId = sanitizeAccountId(localAcc.id);
-            if (currentDeletedUserIds.has(safeLocalId)) continue;
-            const matchingDefault = DEFAULT_ACCOUNTS.find(d => d.id === safeLocalId);
-            if (matchingDefault) {
-              mergedMap.set(safeLocalId, {
-                ...localAcc,
-                email: matchingDefault.email,
-                profile: mergeUserProfiles(localAcc.profile, { email: matchingDefault.email }, false),
-              });
-            } else {
-              mergedMap.set(safeLocalId, {
-                ...localAcc,
-                profile: mergeUserProfiles(localAcc.profile, null, false),
-              });
+          if (!isAdminUser) {
+            const localAccounts = registeredAccountsRef.current.filter(
+              a => a.id !== 'guest' && !currentDeletedUserIds.has(a.id)
+            );
+            for (const localAcc of localAccounts) {
+              mergedMap.set(sanitizeAccountId(localAcc.id), localAcc);
+            }
+          } else {
+            // For Admin, keep only truly unsynced local-only accounts created in this browser
+            const localUnsynced = registeredAccountsRef.current.filter(
+              a => a.id !== 'guest' && !a.cloudSynced && !currentDeletedUserIds.has(a.id)
+            );
+            for (const localAcc of localUnsynced) {
+              mergedMap.set(sanitizeAccountId(localAcc.id), localAcc);
             }
           }
+
           remoteAccountsMap.forEach((acc, id) => {
             if (!currentDeletedUserIds.has(id)) {
               const existingLocal = mergedMap.get(id);
-              mergedMap.set(id, existingLocal ? mergeUserAccounts(existingLocal, acc) : acc);
+              mergedMap.set(id, existingLocal && STATIC_DEMO_ACCOUNT_IDS.has(id) ? mergeUserAccounts(existingLocal, acc) : acc);
             }
           });
 
-          // Proactively purge only deleted static demo accounts from Firestore
+          // Proactively purge deleted static demo accounts from Firestore
           for (const deadId of Array.from(currentDeletedUserIds)) {
             if (deadId === 'usr-ganesh' || !STATIC_DEMO_ACCOUNT_IDS.has(deadId)) continue;
             const safeDeadId = sanitizeAccountId(deadId);
             try {
-              await deleteDoc(doc(db, 'users', user.uid, 'savedAccounts', safeDeadId));
               await deleteDoc(doc(db, 'savedAccounts', safeDeadId));
+              await deleteDoc(doc(db, 'users', user.uid, 'savedAccounts', safeDeadId));
               if (safeDeadId !== user.uid) {
                 await deleteDoc(doc(db, 'users', safeDeadId));
               }
@@ -3862,8 +3393,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             if (currentDeletedUserIds.has(safeId)) continue;
             const belongsToCurrentUser =
               safeId === resolvedGoogleAccount.id ||
-              (!defaultIds.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
-              (isAdminUser && (!acc.cloudSynced || (acc.profile.travelHistory?.length || 0) > 0));
+              (!STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
+              (isAdminUser && !acc.cloudSynced);
 
             if (belongsToCurrentUser) {
               const synced = await syncSingleAccountToFirestore({ ...acc, id: safeId });
@@ -4238,8 +3769,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
-    const expectedPassword = account.password || 'password123';
-    if (password !== expectedPassword) {
+    if (!account.password) {
+      if (cleanInput.includes('@') && password) {
+        signInWithEmailAndPassword(auth, cleanInput, password).catch(() => {});
+      }
+      return {
+        success: false,
+        error: 'This account uses Google Sign-In or Firebase authentication. Please click "Continue with Google" to sign in.',
+      };
+    }
+    if (password !== account.password) {
       return {
         success: false,
         error: 'Incorrect password. Please enter the valid password for this account.',
@@ -4490,7 +4029,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: newId,
       username: data.customUserId?.trim() || newId,
       email: cleanEmail,
-      password: data.password || 'password123',
+      ...(data.password ? { password: data.password } : {}),
       name: data.name.trim(),
       createdAt: nowIso.split('T')[0],
       profile: newProfile,
@@ -5143,17 +4682,125 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (userId === 'usr-ganesh' || userId === 'ganesh.reddy') {
       return { success: false, error: 'Cannot delete the primary Administrator account (Ganesh Reddy).' };
     }
-    const targetAccount = registeredAccounts.find(a => a.id === userId);
+    const targetAccount = registeredAccountsRef.current.find(a => a.id === userId);
     if (targetAccount?.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' || targetAccount?.profile?.role === 'admin') {
       return { success: false, error: 'Cannot delete an Administrator account.' };
     }
-    if (registeredAccounts.length <= 1) {
+    if (registeredAccountsRef.current.length <= 1) {
       return { success: false, error: 'Cannot delete the only remaining user account.' };
     }
 
-    markUserAccountIdsDeleted([userId]);
+    const safeId = sanitizeAccountId(userId);
+    const targetEmailLower = (targetAccount?.email || targetAccount?.profile?.email || '').trim().toLowerCase();
+    const isRealEmail = Boolean(targetEmailLower && !isGuestPlaceholder(targetEmailLower));
+    const currentAdminUid = auth.currentUser?.uid;
 
-    const nextAccounts = registeredAccounts.filter(a => a.id !== userId);
+    if (!currentAdminUid) {
+      return {
+        success: false,
+        error: 'Please sign in with your Google Admin account to permanently delete users from Firestore.',
+      };
+    }
+
+    const errors: string[] = [];
+    const deleteTasks: Array<{ path: string; promise: Promise<void> }> = [
+      { path: `savedAccounts/${safeId}`, promise: deleteDoc(doc(db, 'savedAccounts', safeId)) },
+      { path: `relocationChecklists/${safeId}`, promise: deleteDoc(doc(db, 'relocationChecklists', safeId)) },
+      { path: `users/${currentAdminUid}/savedAccounts/${safeId}`, promise: deleteDoc(doc(db, 'users', currentAdminUid, 'savedAccounts', safeId)) },
+    ];
+    if (userId !== safeId) {
+      deleteTasks.push({ path: `savedAccounts/${userId}`, promise: deleteDoc(doc(db, 'savedAccounts', userId)) });
+    }
+    if (safeId !== currentAdminUid) {
+      deleteTasks.push({ path: `users/${safeId}`, promise: deleteDoc(doc(db, 'users', safeId)) });
+    }
+
+    // Scan /savedAccounts for any mismatched doc IDs storing the same data.id or real email
+    try {
+      const savedSnap = await getDocs(collection(db, 'savedAccounts'));
+      savedSnap.forEach(sDoc => {
+        const sData = sDoc.data() as any;
+        const sId = String(sData?.id || '').trim();
+        const sEmail = String(sData?.email || sData?.profile?.email || '').trim().toLowerCase();
+        if (sEmail === 'ganesh.indireddy@gmail.com' || sDoc.id === 'usr-ganesh') return;
+        if (
+          sDoc.id === safeId ||
+          sDoc.id === userId ||
+          sId === safeId ||
+          sId === userId ||
+          (isRealEmail && sEmail === targetEmailLower)
+        ) {
+          deleteTasks.push({ path: `savedAccounts/${sDoc.id}`, promise: deleteDoc(doc(db, 'savedAccounts', sDoc.id)) });
+        }
+      });
+    } catch (e: any) {
+      errors.push(`savedAccounts scan failed: ${e?.message || 'permission denied'}`);
+    }
+
+    // Scan /users and every user's legacy /savedAccounts subcollection so zero duplicate/orphan copies survive
+    try {
+      const usersSnap = await getDocs(collection(db, 'users'));
+      usersSnap.forEach(uDoc => {
+        const uData = uDoc.data() as any;
+        const uDocId = uDoc.id;
+        // Also remove any legacy copy inside OTHER users' savedAccounts subcollections
+        deleteTasks.push({
+          path: `users/${uDocId}/savedAccounts/${safeId}`,
+          promise: deleteDoc(doc(db, 'users', uDocId, 'savedAccounts', safeId)),
+        });
+        if (uDocId === 'usr-ganesh' || uDocId === currentAdminUid) return;
+        const uActiveId = String(uData?.activeAccountId || '').trim();
+        const uEmail = String(uData?.email || uData?.profile?.email || '').trim().toLowerCase();
+        if (uEmail === 'ganesh.indireddy@gmail.com') return;
+        if (
+          uDocId === safeId ||
+          uDocId === userId ||
+          uActiveId === safeId ||
+          uActiveId === userId ||
+          (isRealEmail && uEmail === targetEmailLower)
+        ) {
+          activelyDeletingIdsRef.current.add(uDocId);
+          deleteTasks.push({ path: `users/${uDocId}`, promise: deleteDoc(doc(db, 'users', uDocId)) });
+        }
+      });
+    } catch (e: any) {
+      errors.push(`users scan failed: ${e?.message || 'permission denied'}`);
+    }
+
+    // Deduplicate paths before executing
+    const uniqueTasks = new Map<string, Promise<void>>();
+    for (const t of deleteTasks) {
+      if (!uniqueTasks.has(t.path)) uniqueTasks.set(t.path, t.promise);
+    }
+    const entries = Array.from(uniqueTasks.entries());
+    const settled = await Promise.allSettled(entries.map(([, p]) => p));
+    settled.forEach((res, idx) => {
+      if (res.status === 'rejected') {
+        const path = entries[idx][0];
+        const msg = res.reason?.message || String(res.reason);
+        // Only treat failures on authoritative docs as blocking errors (missing optional legacy paths are fine)
+        if (!msg.includes('not-found') && !msg.includes('NOT_FOUND')) {
+          if (path.startsWith('savedAccounts/') || path === `users/${safeId}`) {
+            errors.push(`${path}: ${msg}`);
+          } else {
+            console.warn(`Secondary delete notice (${path}):`, msg);
+          }
+        }
+      }
+    });
+
+    if (errors.length > 0) {
+      return {
+        success: false,
+        error: `Cloud delete failed: ${errors.join(' | ')}`,
+      };
+    }
+
+    markUserAccountIdsDeleted([userId, safeId]);
+    activelyDeletingIdsRef.current.add(safeId);
+    activelyDeletingIdsRef.current.add(userId);
+
+    const nextAccounts = registeredAccountsRef.current.filter(a => a.id !== userId && a.id !== safeId);
     setRegisteredAccounts(nextAccounts);
     registeredAccountsRef.current = nextAccounts;
     try {
@@ -5165,130 +4812,50 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem(`${LOCAL_STORAGE_KEY}_avatar_${userId}`);
     } catch {}
 
-    if (currentUserId === userId) {
+    if (currentUserId === userId && nextAccounts.length > 0) {
       const fallback = nextAccounts.find(a => a.id === 'usr-ganesh') || nextAccounts[0];
       switchAccount(fallback.id);
     }
 
-    const safeId = sanitizeAccountId(userId);
-    const targetEmailLower = (targetAccount?.email || targetAccount?.profile?.email || '').trim().toLowerCase();
-    try {
-      await deleteDoc(doc(db, 'savedAccounts', safeId));
-      if (auth.currentUser) {
-        await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', safeId)).catch(() => {});
-      }
-      if (safeId !== auth.currentUser?.uid) {
-        await deleteDoc(doc(db, 'users', safeId)).catch(() => {});
-      }
-      await deleteDoc(doc(db, 'relocationChecklists', safeId)).catch(() => {});
-
-      // Also delete any root /users/{firebaseAuthUid} documents matching this deleted user's activeAccountId or email
-      try {
-        const usersSnap = await getDocs(collection(db, 'users'));
-        const userDeletePromises: Promise<void>[] = [];
-        usersSnap.forEach(uDoc => {
-          const uData = uDoc.data() as any;
-          const uDocId = uDoc.id;
-          if (uDocId === 'usr-ganesh' || uDocId === auth.currentUser?.uid) return;
-          const uActiveId = String(uData?.activeAccountId || '').trim();
-          const uEmail = String(uData?.email || uData?.profile?.email || '').trim().toLowerCase();
-          if (uEmail === 'ganesh.indireddy@gmail.com') return;
-          if (
-            uDocId === safeId ||
-            uActiveId === safeId ||
-            (targetEmailLower && targetEmailLower !== 'member@refirely.org' && uEmail === targetEmailLower)
-          ) {
-            activelyDeletingIdsRef.current.add(uDocId);
-            userDeletePromises.push(deleteDoc(doc(db, 'users', uDocId)).catch(() => {}));
-          }
-        });
-        await Promise.all(userDeletePromises);
-      } catch {}
-
-      recordSyncTimestamp();
-      // Keep safeId in activelyDeletingIdsRef for the entire session so real-time listeners
-      // cannot resurrect the deleted account from a lagging snapshot; re-signup calls unmarkUserAccountIdsDeleted.
-      return { success: true };
-    } catch (err: any) {
-      console.warn('Cloud delete notice:', err);
-      return {
-        success: false,
-        error: `Removed locally, but failed to delete from Firestore (${err?.message || 'permission or network error'}).`,
-      };
-    }
+    recordSyncTimestamp();
+    return { success: true };
   };
 
-  const deleteAllTestAccounts = async (): Promise<{ success: boolean; deletedCount: number }> => {
-    const testAccounts = registeredAccounts.filter(
+  const deleteAllTestAccounts = async (): Promise<{ success: boolean; deletedCount: number; error?: string }> => {
+    const testAccounts = registeredAccountsRef.current.filter(
       acc =>
         acc.id !== 'guest' &&
         acc.id !== 'usr-ganesh' &&
         acc.id !== currentUserId &&
         acc.profile?.role !== 'admin' &&
-        acc.email?.toLowerCase() !== 'ganesh.indireddy@gmail.com'
+        acc.email?.toLowerCase() !== 'ganesh.indireddy@gmail.com' &&
+        STATIC_DEMO_ACCOUNT_IDS.has(acc.id)
     );
 
     if (testAccounts.length === 0) {
       return { success: true, deletedCount: 0 };
     }
 
-    const testIds = testAccounts.map(a => a.id);
-    const testEmails = new Set(
-      testAccounts
-        .map(a => (a.email || a.profile?.email || '').trim().toLowerCase())
-        .filter(e => e && e !== 'member@refirely.org' && e !== 'ganesh.indireddy@gmail.com')
-    );
-    markUserAccountIdsDeleted(testIds);
-
-    const remainingAccounts = registeredAccounts.filter(acc => !testIds.includes(acc.id));
-    setRegisteredAccounts(remainingAccounts);
-    registeredAccountsRef.current = remainingAccounts;
-    try {
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(remainingAccounts));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_accounts_seeded`, 'true');
-      for (const id of testIds) {
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}_checklist_${id}`);
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}_journal_${id}`);
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}_profile_${id}`);
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}_avatar_${id}`);
+    const failedErrors: string[] = [];
+    let deletedCount = 0;
+    for (const acc of testAccounts) {
+      const res = await deleteUserAccount(acc.id);
+      if (res.success) {
+        deletedCount++;
+      } else if (res.error) {
+        failedErrors.push(`${acc.id}: ${res.error}`);
       }
-    } catch {}
-
-    for (const id of testIds) {
-      const safeId = sanitizeAccountId(id);
-      try {
-        await deleteDoc(doc(db, 'savedAccounts', safeId));
-        if (auth.currentUser) {
-          await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', safeId));
-        }
-        if (safeId !== auth.currentUser?.uid) {
-          await deleteDoc(doc(db, 'users', safeId));
-        }
-        await deleteDoc(doc(db, 'relocationChecklists', safeId));
-      } catch {}
     }
 
-    try {
-      const safeIdSet = new Set(testIds.map(id => sanitizeAccountId(id)));
-      const usersSnap = await getDocs(collection(db, 'users'));
-      const userDeletePromises: Promise<void>[] = [];
-      usersSnap.forEach(uDoc => {
-        const uData = uDoc.data() as any;
-        const uDocId = uDoc.id;
-        if (uDocId === 'usr-ganesh' || uDocId === auth.currentUser?.uid) return;
-        const uActiveId = String(uData?.activeAccountId || '').trim();
-        const uEmail = String(uData?.email || uData?.profile?.email || '').trim().toLowerCase();
-        if (uEmail === 'ganesh.indireddy@gmail.com') return;
-        if (safeIdSet.has(uDocId) || safeIdSet.has(uActiveId) || (uEmail && testEmails.has(uEmail))) {
-          userDeletePromises.push(deleteDoc(doc(db, 'users', uDocId)).catch(() => {}));
-        }
-      });
-      await Promise.all(userDeletePromises);
-    } catch {}
+    if (failedErrors.length > 0) {
+      return {
+        success: false,
+        deletedCount,
+        error: failedErrors.join(' | '),
+      };
+    }
 
-    recordSyncTimestamp();
-
-    return { success: true, deletedCount: testIds.length };
+    return { success: true, deletedCount };
   };
 
   const adminUpdateUserAccount = async (updatedAccount: UserAccount): Promise<void> => {
@@ -5330,199 +4897,75 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     await syncSingleAccountToFirestore(normalizedAcc);
   };
 
+  // Authoritative refresh strictly from /savedAccounts — never merges stale local cloud-synced entries,
+  // never merges legacy /users/{uid}/savedAccounts duplicates, and never invents member@refirely.org.
   const refreshRegisteredUsersFromCloud = async (): Promise<{ success: boolean; count: number; error?: string }> => {
     setIsFirebaseSyncing(true);
     try {
       const currentUser = auth.currentUser;
+      if (!currentUser) {
+        return {
+          success: false,
+          count: registeredAccountsRef.current.length,
+          error: 'Please sign in with your Google Admin account to refresh users from Firestore.',
+        };
+      }
       const deletedUserIds = getDeletedUserAccountIds();
-      const mergedMap = new Map<string, UserAccount>();
+      const cloudMap = new Map<string, UserAccount>();
 
-      for (const acc of registeredAccountsRef.current) {
-        if (acc.id !== 'guest' && !deletedUserIds.has(acc.id)) {
-          mergedMap.set(sanitizeAccountId(acc.id), acc);
+      const topSnap = await getDocs(collection(db, 'savedAccounts'));
+      topSnap.forEach(d => {
+        const data = d.data() as any;
+        if (!data || !data.id || data.id === 'guest' || String(data.id).startsWith('usr-p-') || !data.profile) {
+          return;
         }
-      }
+        const safeId = sanitizeAccountId(data.id);
+        if (deletedUserIds.has(safeId) || deletedUserIds.has(d.id)) {
+          return;
+        }
+        const rawEmail = !isGuestPlaceholder(data.email)
+          ? String(data.email).trim()
+          : !isGuestPlaceholder(data.profile?.email)
+            ? String(data.profile.email).trim()
+            : '';
+        const cleanName = !isGuestPlaceholder(data.name)
+          ? String(data.name).trim()
+          : !isGuestPlaceholder(data.profile?.name)
+            ? String(data.profile.name).trim()
+            : rawEmail
+              ? formatNameFromEmail(rawEmail)
+              : safeId;
 
-      // 1. Fetch top-level /savedAccounts (readable on all devices)
-      try {
-        const topSnap = await getDocs(collection(db, 'savedAccounts'));
-        topSnap.forEach(d => {
-          const data = d.data() as any;
-          if (data && data.id && data.id !== 'guest' && data.profile) {
-            const safeId = sanitizeAccountId(data.id);
-            if (deletedUserIds.has(safeId)) {
-              return;
-            }
-            const cleanName = !isGuestPlaceholder(data.name)
-              ? data.name
-              : !isGuestPlaceholder(data.profile?.name)
-                ? data.profile.name
-                : formatNameFromEmail(data.email);
-            const cleanEmail = !isGuestPlaceholder(data.email)
-              ? data.email
-              : !isGuestPlaceholder(data.profile?.email)
-                ? data.profile.email
-                : 'member@refirely.org';
-
-            const remoteAcc: UserAccount = {
-              id: safeId,
-              username: data.username || safeId,
-              email: cleanEmail,
-              password: data.password || 'password123',
-              name: cleanName,
-              createdAt: data.createdAt || '2026-01-01',
-              signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
-              profile: mergeUserProfiles(null, {
-                ...data.profile,
-                id: safeId,
-                name: cleanName,
-                email: cleanEmail,
-                finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                languagesKnown: data.profile.languagesKnown || [{ id: `lang-${safeId}`, language: 'English', proficiency: 'Native' }],
-                travelHistory: data.profile.travelHistory || [],
-                badges: data.profile.badges || [],
-              }),
-              checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
-              cloudSynced: true,
-              lastSyncedAt: data.updatedAt || new Date().toISOString(),
-            };
-            const existing = mergedMap.get(safeId);
-            mergedMap.set(safeId, existing ? mergeUserAccounts(existing, remoteAcc) : remoteAcc);
-          }
+        cloudMap.set(safeId, {
+          id: safeId,
+          username: data.username || safeId,
+          email: rawEmail,
+          name: cleanName,
+          createdAt: data.createdAt || '2026-01-01',
+          signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
+          profile: mergeUserProfiles(null, {
+            ...data.profile,
+            id: safeId,
+            name: cleanName,
+            email: rawEmail,
+            finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
+            languagesKnown: data.profile.languagesKnown || [{ id: `lang-${safeId}`, language: 'English', proficiency: 'Native' }],
+            travelHistory: data.profile.travelHistory || [],
+            badges: data.profile.badges || [],
+          }),
+          checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
+          cloudSynced: true,
+          lastSyncedAt: data.updatedAt || new Date().toISOString(),
         });
-      } catch (e) {
-        console.warn('top-level savedAccounts fetch notice:', e);
+      });
+
+      // Keep only the primary admin safety anchor and truly local-only unsynced accounts
+      if (!cloudMap.has('usr-ganesh')) {
+        const localAdmin = registeredAccountsRef.current.find(a => a.id === 'usr-ganesh') || DEFAULT_ACCOUNTS[0];
+        if (localAdmin) cloudMap.set('usr-ganesh', localAdmin);
       }
 
-      // 2. Also fetch top-level /users collection so any travelHistory/profile OR re-registered user stored under /users/{uid} is discovered and merged
-      try {
-        const usersSnap = await getDocs(collection(db, 'users'));
-        usersSnap.forEach(uDocSnap => {
-          const uData = uDocSnap.data() as any;
-          if (!uData) return;
-          const uDocId = uDocSnap.id;
-          if (deletedUserIds.has(uDocId)) return;
-          const uActiveAccId = String(uData.activeAccountId || '').trim();
-          const uEmailLower = String(uData.email || '').trim().toLowerCase();
-
-          let matchedExisting = false;
-          for (const [accId, accObj] of Array.from(mergedMap.entries())) {
-            const accEmailLower = (accObj.email || '').trim().toLowerCase();
-            const isMatch =
-              uDocId === accId ||
-              uActiveAccId === accId ||
-              (accEmailLower &&
-                accEmailLower !== 'member@refirely.org' &&
-                uEmailLower === accEmailLower &&
-                (accId === 'usr-ganesh' || uEmailLower !== 'ganesh.indireddy@gmail.com'));
-
-            if (isMatch) {
-              matchedExisting = true;
-              const candidateProfile: Partial<UserProfile> = {
-                ...(uData.profile || {}),
-                ...uData,
-                id: accId,
-                name: !isGuestPlaceholder(uData.name) ? uData.name : accObj.name,
-                email: !isGuestPlaceholder(uData.email) ? uData.email : accObj.email,
-              };
-              const mergedProf = mergeUserProfiles(
-                accObj.profile,
-                candidateProfile,
-                Boolean(
-                  (Array.isArray(candidateProfile.travelHistory) &&
-                    candidateProfile.travelHistory.length > (accObj.profile.travelHistory?.length || 0)) ||
-                    (Array.isArray(candidateProfile.languagesKnown) &&
-                      candidateProfile.languagesKnown.length > (accObj.profile.languagesKnown?.length || 0))
-                )
-              );
-              mergedMap.set(accId, {
-                ...accObj,
-                profile: mergedProf,
-              });
-            }
-          }
-
-          if (!matchedExisting && uDocId !== 'guest' && uData.id !== 'guest') {
-            const uNameRaw = String(uData.name || uData.profile?.name || '').trim();
-            if (!isGuestPlaceholder(uEmailLower) && uEmailLower.includes('@')) {
-              let recoveredId = '';
-              if (uEmailLower === 'ganesh.indireddy@gmail.com' || uDocId === 'usr-ganesh' || uActiveAccId === 'usr-ganesh') {
-                recoveredId = 'usr-ganesh';
-              } else if (uActiveAccId && uActiveAccId !== 'guest') {
-                recoveredId = sanitizeAccountId(uActiveAccId);
-              } else if (uDocId.startsWith('usr-')) {
-                recoveredId = sanitizeAccountId(uDocId);
-              } else {
-                recoveredId = sanitizeAccountId(`usr-${uEmailLower.split('@')[0].replace(/[^a-z0-9]/gi, '-')}`);
-              }
-              if (recoveredId && recoveredId !== 'guest' && !deletedUserIds.has(recoveredId) && !mergedMap.has(recoveredId)) {
-                const cleanName = !isGuestPlaceholder(uNameRaw)
-                  ? uNameRaw
-                  : formatNameFromEmail(uData.email || recoveredId);
-                const cleanEmail = String(uData.email).trim();
-                const recProfile = mergeUserProfiles(null, {
-                  ...(uData.profile || {}),
-                  ...uData,
-                  id: recoveredId,
-                  name: cleanName,
-                  email: cleanEmail,
-                  role: recoveredId === 'usr-ganesh' || uEmailLower === 'ganesh.indireddy@gmail.com' ? 'admin' : 'member',
-                  finances: uData.finances || uData.profile?.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                });
-                const recoveredAcc: UserAccount = {
-                  id: recoveredId,
-                  username: sanitizePublicHandle(uData.username) || recoveredId,
-                  email: cleanEmail,
-                  password: uData.password || 'password123',
-                  name: cleanName,
-                  createdAt: (uData.createdAt || uData.updatedAt || new Date().toISOString()).slice(0, 10),
-                  signupNumber: typeof uData.signupNumber === 'number' ? uData.signupNumber : uData.profile?.signupNumber,
-                  profile: recProfile,
-                  checklist: Array.isArray(uData.checklist) ? uData.checklist : INITIAL_CHECKLIST,
-                  cloudSynced: true,
-                  lastSyncedAt: uData.updatedAt || new Date().toISOString(),
-                };
-                mergedMap.set(recoveredId, recoveredAcc);
-              }
-            }
-          }
-        });
-      } catch {}
-
-      // 3. If signed in to Firebase, also fetch user subcollection
-      if (currentUser) {
-        try {
-          const subSnap = await getDocs(collection(db, 'users', currentUser.uid, 'savedAccounts'));
-          subSnap.forEach(d => {
-            const data = d.data() as any;
-            if (data && data.id && data.id !== 'guest' && data.profile) {
-              const safeId = sanitizeAccountId(data.id);
-              if (deletedUserIds.has(safeId)) return;
-              const subAcc: UserAccount = {
-                id: safeId,
-                username: data.username || safeId,
-                email: data.email || 'member@refirely.org',
-                password: data.password || 'password123',
-                name: data.name || data.profile.name || 'Retiree Member',
-                createdAt: data.createdAt || '2026-01-01',
-                signupNumber: typeof data.signupNumber === 'number' ? data.signupNumber : data.profile?.signupNumber,
-                profile: mergeUserProfiles(null, {
-                  ...data.profile,
-                  id: safeId,
-                  finances: data.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-                }),
-                checklist: Array.isArray(data.checklist) ? data.checklist : undefined,
-                cloudSynced: true,
-                lastSyncedAt: data.updatedAt || new Date().toISOString(),
-              };
-              const existing = mergedMap.get(safeId);
-              mergedMap.set(safeId, existing ? mergeUserAccounts(existing, subAcc) : subAcc);
-            }
-          });
-        } catch {}
-      }
-
-      const nextList = Array.from(mergedMap.values()).filter(a => !deletedUserIds.has(a.id));
+      const nextList = Array.from(cloudMap.values()).filter(a => !deletedUserIds.has(a.id));
       setRegisteredAccounts(nextList);
       registeredAccountsRef.current = nextList;
       try {
@@ -5539,6 +4982,165 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } finally {
       setIsFirebaseSyncing(false);
     }
+  };
+
+  // Scan /savedAccounts, /users, and legacy /users/{uid}/savedAccounts for orphaned, missing-email,
+  // member@refirely.org placeholder, or duplicate subcollection records so Admin can inspect & purge them cleanly.
+  const auditCloudUserRecords = async (): Promise<{ success: boolean; orphans: CloudOrphanRecord[]; error?: string }> => {
+    const currentUser = auth.currentUser;
+    if (!currentUser) {
+      return {
+        success: false,
+        orphans: [],
+        error: 'Please sign in with your Google Admin account to audit Firestore records.',
+      };
+    }
+    try {
+      const orphans: CloudOrphanRecord[] = [];
+      const activeSavedIds = new Set<string>();
+      const activeSavedEmails = new Set<string>();
+
+      const savedSnap = await getDocs(collection(db, 'savedAccounts'));
+      savedSnap.forEach(d => {
+        const data = d.data() as any;
+        const docId = d.id;
+        if (docId.startsWith('usr-p-') || docId === 'usr-ganesh') {
+          activeSavedIds.add(docId);
+          return;
+        }
+        const rawEmail = String(data?.email || data?.profile?.email || '').trim();
+        const emailLower = rawEmail.toLowerCase();
+        const name = String(data?.name || data?.profile?.name || docId).trim();
+        if (isGuestPlaceholder(emailLower) || !emailLower.includes('@')) {
+          orphans.push({
+            path: `savedAccounts/${docId}`,
+            collectionType: 'savedAccounts',
+            docId,
+            accountId: data?.id || docId,
+            name,
+            email: rawEmail || '(missing)',
+            reason: emailLower === 'member@refirely.org'
+              ? 'Placeholder email (member@refirely.org)'
+              : 'Missing or placeholder email',
+            updatedAt: data?.updatedAt,
+          });
+        } else {
+          activeSavedIds.add(docId);
+          if (data?.id) activeSavedIds.add(String(data.id));
+          activeSavedEmails.add(emailLower);
+        }
+      });
+
+      const usersSnap = await getDocs(collection(db, 'users'));
+      const subChecks = usersSnap.docs.map(async uDoc => {
+        const uData = uDoc.data() as any;
+        const uDocId = uDoc.id;
+        const rawEmail = String(uData?.email || uData?.profile?.email || '').trim();
+        const emailLower = rawEmail.toLowerCase();
+        const activeAccId = String(uData?.activeAccountId || '').trim();
+        const name = String(uData?.name || uData?.profile?.name || uDocId).trim();
+
+        const isProtectedAdmin =
+          uDocId === currentUser.uid ||
+          uDocId === 'usr-ganesh' ||
+          emailLower === 'ganesh.indireddy@gmail.com' ||
+          emailLower === 'ganesh.photolife@gmail.com';
+
+        if (!isProtectedAdmin) {
+          if (isGuestPlaceholder(emailLower) || !emailLower.includes('@')) {
+            orphans.push({
+              path: `users/${uDocId}`,
+              collectionType: 'users',
+              docId: uDocId,
+              accountId: activeAccId || uDocId,
+              name,
+              email: rawEmail || '(missing)',
+              reason: emailLower === 'member@refirely.org'
+                ? 'Legacy /users doc with placeholder member@refirely.org email'
+                : 'Orphaned /users doc with missing email',
+              updatedAt: uData?.updatedAt,
+            });
+          } else if (uDocId.startsWith('usr-') && !activeSavedIds.has(uDocId)) {
+            orphans.push({
+              path: `users/${uDocId}`,
+              collectionType: 'users',
+              docId: uDocId,
+              accountId: activeAccId || uDocId,
+              name,
+              email: rawEmail,
+              reason: 'Legacy duplicate /users/usr-* doc (not in /savedAccounts)',
+              updatedAt: uData?.updatedAt,
+            });
+          }
+        }
+
+        // Check legacy subcollection users/{uDocId}/savedAccounts
+        try {
+          const subSnap = await getDocs(collection(db, 'users', uDocId, 'savedAccounts'));
+          subSnap.forEach(subDoc => {
+            const subData = subDoc.data() as any;
+            const sEmail = String(subData?.email || subData?.profile?.email || '').trim();
+            const sName = String(subData?.name || subData?.profile?.name || subDoc.id).trim();
+            orphans.push({
+              path: `users/${uDocId}/savedAccounts/${subDoc.id}`,
+              collectionType: 'legacySubcollection',
+              docId: subDoc.id,
+              accountId: subData?.id || subDoc.id,
+              name: sName,
+              email: sEmail || '(missing)',
+              reason: 'Legacy subcollection copy (no longer used)',
+              updatedAt: subData?.updatedAt,
+            });
+          });
+        } catch {
+          // Skip subcollection if unavailable
+        }
+      });
+
+      await Promise.all(subChecks);
+      return { success: true, orphans };
+    } catch (err: any) {
+      return {
+        success: false,
+        orphans: [],
+        error: err?.message || 'Unable to scan Firestore for orphaned records.',
+      };
+    }
+  };
+
+  const purgeCloudOrphanRecords = async (
+    records?: CloudOrphanRecord[]
+  ): Promise<{ success: boolean; deletedCount: number; failedCount: number; errors: string[] }> => {
+    const targetRecords = records ?? (await auditCloudUserRecords()).orphans;
+    if (targetRecords.length === 0) {
+      return { success: true, deletedCount: 0, failedCount: 0, errors: [] };
+    }
+    const errors: string[] = [];
+    let deletedCount = 0;
+    let failedCount = 0;
+
+    const results = await Promise.allSettled(
+      targetRecords.map(rec => deleteDoc(doc(db, rec.path)))
+    );
+    results.forEach((res, idx) => {
+      const rec = targetRecords[idx];
+      if (res.status === 'fulfilled') {
+        deletedCount++;
+        activelyDeletingIdsRef.current.add(rec.docId);
+        if (rec.accountId) activelyDeletingIdsRef.current.add(rec.accountId);
+      } else {
+        failedCount++;
+        errors.push(`${rec.path}: ${res.reason?.message || String(res.reason)}`);
+      }
+    });
+
+    await refreshRegisteredUsersFromCloud();
+    return {
+      success: failedCount === 0,
+      deletedCount,
+      failedCount,
+      errors,
+    };
   };
 
   const toggleRole = () => {
@@ -6662,6 +6264,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         deleteAllTestAccounts,
         adminUpdateUserAccount,
         refreshRegisteredUsersFromCloud,
+        auditCloudUserRecords,
+        purgeCloudOrphanRecords,
         isAuthModalOpen,
         setIsAuthModalOpen,
         authModalTab,

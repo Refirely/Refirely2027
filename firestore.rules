@@ -7,7 +7,7 @@ service cloud.firestore {
       allow read, write: if false;
     }
 
-    // Helper functions
+    // Core identity & validation helpers
     function isSignedIn() {
       return request.auth != null;
     }
@@ -45,33 +45,39 @@ service cloud.firestore {
       ];
     }
 
+    // Hardened Validation Blueprints (forbid plaintext passwords, enforce size/type/identity integrity)
     function isValidUserProfile(docId, data) {
       return data.id == docId &&
-        (!isSignedIn() || docId == request.auth.uid || data.userId == request.auth.uid || docId.matches('^usr-.*') || isBootstrappedAdmin()) &&
+        !('password' in data) &&
         data.name is string &&
         data.name.size() > 0 &&
         data.name.size() <= 100 &&
+        (!('userId' in data) || (data.userId is string && data.userId.size() <= 128)) &&
         (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
         (!('activeAccountId' in data) || (data.activeAccountId is string && data.activeAccountId.size() <= 128)) &&
         (!('role' in data) || data.role in ['member', 'admin']) &&
         (!('signupNumber' in data) || data.signupNumber is number) &&
-        (!('badges' in data) || (data.badges is list && data.badges.size() <= 50));
+        (!('badges' in data) || (data.badges is list && data.badges.size() <= 50)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40));
     }
 
     function isValidSavedAccount(ownerUid, accountId, data) {
       return data.id == accountId &&
-        (data.userId == ownerUid || isBootstrappedAdmin() || !('userId' in data) || data.userId is string) &&
+        !('password' in data) &&
+        (data.userId == ownerUid || isBootstrappedAdmin()) &&
         data.name is string &&
         data.name.size() > 0 &&
         data.name.size() <= 100 &&
         (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
         (!('username' in data) || (data.username is string && data.username.size() <= 64)) &&
         (!('signupNumber' in data) || data.signupNumber is number) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40)) &&
         data.profile is map;
     }
 
     function isValidSavedAccountDoc(accountId, data) {
       return data.id == accountId &&
+        !('password' in data) &&
         data.name is string &&
         data.name.size() > 0 &&
         data.name.size() <= 100 &&
@@ -79,6 +85,8 @@ service cloud.firestore {
         (!('email' in data) || (data.email is string && data.email.size() <= 150)) &&
         (!('username' in data) || (data.username is string && data.username.size() <= 64)) &&
         (!('signupNumber' in data) || data.signupNumber is number) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 40)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 40)) &&
         data.profile is map;
     }
 
@@ -227,29 +235,38 @@ service cloud.firestore {
         data.createdAt is string && data.createdAt.size() <= 40;
     }
 
-    // 1. Root /users/{userId} collection: stores primary auth session AND all User IDs (usr-ganesh, usr-elena, usr-marcus, etc.)
+    // 1. Root /users/{userId}: strictly the authenticated user's session anchor (NO public listing, NO unauthenticated writes)
     match /users/{userId} {
-      allow get: if isValidId(userId);
-      allow list: if true;
-      allow create: if isValidId(userId) &&
+      allow get: if isValidId(userId) &&
+        (isBootstrappedAdmin() || (isSignedIn() && (userId == request.auth.uid || (resource != null && resource.data.userId == request.auth.uid))));
+      allow list: if isBootstrappedAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
         isValidUserProfile(userId, incoming()) &&
+        (isBootstrappedAdmin() || (userId == request.auth.uid && (!('userId' in incoming()) || incoming().userId == request.auth.uid))) &&
         (!('role' in incoming()) || incoming().role == 'member' || isBootstrappedAdmin());
-      allow update: if isValidId(userId) &&
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
         isValidUserProfile(userId, incoming()) &&
-        (!('role' in incoming()) || incoming().role == 'member' || incoming().role == existing().role || isBootstrappedAdmin()) &&
-        (isBootstrappedAdmin() || !isSignedIn() || userId == request.auth.uid || existing().userId == request.auth.uid || userId.matches('^usr-.*'));
+        (
+          isBootstrappedAdmin() ||
+          (
+            (userId == request.auth.uid || existing().userId == request.auth.uid) &&
+            (!('role' in incoming()) || incoming().role == existing().role || incoming().role == 'member')
+          )
+        );
       allow delete: if isValidId(userId) &&
-        (isBootstrappedAdmin() || (isSignedIn() && (userId == request.auth.uid || resource.data.userId == request.auth.uid)));
+        (isBootstrappedAdmin() || (isSignedIn() && (userId == request.auth.uid || existing().userId == request.auth.uid)));
 
-      // Subcollection: Saved Custom User IDs / Expat Persona Accounts
+      // Legacy subcollection kept strictly owner/admin readable & deletable for orphan cleanup (no longer written to)
       match /savedAccounts/{accountId} {
         allow get: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId) && isValidId(accountId);
         allow list: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId);
-        allow create: if (isOwner(userId) || isBootstrappedAdmin()) &&
+        allow create: if isBootstrappedAdmin() &&
           isValidId(userId) &&
           isValidId(accountId) &&
           isValidSavedAccount(userId, accountId, incoming());
-        allow update: if (isOwner(userId) || isBootstrappedAdmin()) &&
+        allow update: if isBootstrappedAdmin() &&
           isValidId(userId) &&
           isValidId(accountId) &&
           isValidSavedAccount(userId, accountId, incoming());
@@ -309,11 +326,12 @@ service cloud.firestore {
           isValidId(tripId);
       }
 
-      // Subcollection: Earned & Admin-awarded User Badges (e.g. founding_thailand_insider, freedom_scholar)
+      // Subcollection: Earned & Admin-awarded User Badges
       match /badges/{badgeId} {
         allow get: if isValidId(userId) && isValidId(badgeId);
         allow list: if isValidId(userId);
-        allow create, update: if isValidId(userId) &&
+        allow create, update: if isSignedIn() &&
+          isValidId(userId) &&
           isValidId(badgeId) &&
           incoming().id == badgeId &&
           incoming().title is string && incoming().title.size() > 0 && incoming().title.size() <= 120 &&
@@ -340,17 +358,35 @@ service cloud.firestore {
       }
     }
 
-    // 2. Top-level /savedAccounts/{accountId} collection (All expat community member profiles public across devices)
+    // 2. Top-level /savedAccounts/{accountId}: single authoritative member account collection
+    //    NO public directory listing, NO unauthenticated writes, NO plaintext password field allowed.
     match /savedAccounts/{accountId} {
       allow get: if isValidId(accountId);
-      allow list: if true;
-      allow create: if isValidId(accountId) &&
-        isValidSavedAccountDoc(accountId, incoming());
-      allow update: if isValidId(accountId) &&
+      allow list: if isBootstrappedAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+      allow create: if isSignedIn() &&
+        isValidId(accountId) &&
         isValidSavedAccountDoc(accountId, incoming()) &&
-        (isBootstrappedAdmin() || !isSignedIn() || resource == null || !('userId' in resource.data) || resource.data.userId == request.auth.uid || accountId == request.auth.uid || accountId.matches('^usr-.*'));
-      allow delete: if isValidId(accountId) &&
-        (isBootstrappedAdmin() || (isSignedIn() && (resource.data.userId == request.auth.uid || accountId == request.auth.uid)));
+        (
+          isBootstrappedAdmin() ||
+          accountId == request.auth.uid ||
+          incoming().userId == request.auth.uid ||
+          accountId.matches('^usr-p-.*')
+        );
+      allow update: if isSignedIn() &&
+        isValidId(accountId) &&
+        isValidSavedAccountDoc(accountId, incoming()) &&
+        (
+          isBootstrappedAdmin() ||
+          existing().userId == request.auth.uid ||
+          accountId == request.auth.uid
+        );
+      allow delete: if isSignedIn() &&
+        isValidId(accountId) &&
+        (
+          isBootstrappedAdmin() ||
+          existing().userId == request.auth.uid ||
+          accountId == request.auth.uid
+        );
     }
 
     // 3. Top-level /countryJournals/{countryId} collection
@@ -362,7 +398,7 @@ service cloud.firestore {
         isValidJournalEntry(request.auth.uid, countryId, incoming());
       allow delete: if isSignedIn() &&
         isValidId(countryId) &&
-        (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
+        (existing().userId == request.auth.uid || isBootstrappedAdmin());
     }
 
     // 4. Top-level /communityThreads/{threadId} collection
@@ -374,7 +410,7 @@ service cloud.firestore {
         isValidWorkspaceDoc(request.auth.uid, threadId, incoming());
       allow delete: if isSignedIn() &&
         isValidId(threadId) &&
-        (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
+        (existing().userId == request.auth.uid || isBootstrappedAdmin());
     }
 
     // 5. Top-level /expatMeetups/{meetupId} collection
@@ -386,19 +422,19 @@ service cloud.firestore {
         isValidWorkspaceDoc(request.auth.uid, meetupId, incoming());
       allow delete: if isSignedIn() &&
         isValidId(meetupId) &&
-        (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
+        (existing().userId == request.auth.uid || isBootstrappedAdmin());
     }
 
     // 6. Top-level /relocationChecklists/{accountId} collection
     match /relocationChecklists/{accountId} {
-      allow get: if isSignedIn() && isValidId(accountId) && (resource == null || resource.data.userId == request.auth.uid || accountId.matches('^usr-.*') || isBootstrappedAdmin());
+      allow get: if isSignedIn() && isValidId(accountId) && (resource == null || resource.data.userId == request.auth.uid || isBootstrappedAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
       allow create, update: if isSignedIn() &&
         isValidId(accountId) &&
         isValidWorkspaceDoc(request.auth.uid, accountId, incoming());
       allow delete: if isSignedIn() &&
         isValidId(accountId) &&
-        (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
+        (existing().userId == request.auth.uid || isBootstrappedAdmin());
     }
 
     // 7. Top-level /feedbackReports/{reportId} collection
@@ -406,10 +442,10 @@ service cloud.firestore {
       allow get: if isBootstrappedAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
       allow list: if isBootstrappedAdmin();
       allow create: if isValidId(reportId) && isValidFeedbackReport(reportId, incoming());
-      allow update, delete: if isBootstrappedAdmin();
+      allow update, delete: if isBootstrappedAdmin() && isValidId(reportId);
     }
 
-    // 8. Top-level /platformSettings/{settingId} collection (Publicly readable typography & badge config, writable strictly by Bootstrapped Admin)
+    // 8. Top-level /platformSettings/{settingId} (Publicly readable config, strictly Admin-only writes & deletes)
     match /platformSettings/{settingId} {
       allow get: if isValidId(settingId);
       allow list: if false;
@@ -433,19 +469,20 @@ service cloud.firestore {
            incoming().earlyPioneerThreshold <= 100000)
           ||
           (settingId == 'deletedAccounts' &&
-           incoming().deletedUserIds is list)
+           incoming().deletedUserIds is list &&
+           incoming().deletedUserIds.size() <= 200)
           ||
           (settingId == 'features' &&
            incoming().thailandMentorsEnabled is bool)
         );
-      allow delete: if (isBootstrappedAdmin() || isSignedIn()) && isValidId(settingId);
+      allow delete: if isBootstrappedAdmin() && isValidId(settingId);
     }
 
-    // 9. Top-level /dossierDownloads/{downloadId} collection (Real-time cross-device Country Dossier PDF download tracking)
+    // 9. Top-level /dossierDownloads/{downloadId} (Admin-only list & delete; public create for download analytics)
     match /dossierDownloads/{downloadId} {
       allow get: if isValidId(downloadId);
-      allow list: if true;
-      allow create, update: if isValidId(downloadId) &&
+      allow list: if isBootstrappedAdmin();
+      allow create: if isValidId(downloadId) &&
         incoming().id == downloadId &&
         incoming().countryId is string && incoming().countryId.size() > 0 && incoming().countryId.size() <= 64 &&
         incoming().countryName is string && incoming().countryName.size() > 0 && incoming().countryName.size() <= 100 &&
@@ -453,7 +490,8 @@ service cloud.firestore {
         incoming().userName is string && incoming().userName.size() > 0 && incoming().userName.size() <= 120 &&
         incoming().exportFormat is string && incoming().exportFormat.size() > 0 && incoming().exportFormat.size() <= 150 &&
         incoming().downloadedAt is string && incoming().downloadedAt.size() > 0 && incoming().downloadedAt.size() <= 40;
-      allow delete: if isBootstrappedAdmin() || isValidId(downloadId);
+      allow update: if isBootstrappedAdmin() && isValidId(downloadId);
+      allow delete: if isBootstrappedAdmin() && isValidId(downloadId);
     }
 
     // 10. Top-level /mentorApplications/{applicationId} (Strictly private PII: public create, admin-only review & list)
