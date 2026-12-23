@@ -7,6 +7,7 @@ import { CountryFlag } from './CountryFlag';
 import { generateCountryDossierPdf } from '../utils/exportCountryDossierPdf';
 import { getCountryTravelLeisureScore, getCountryTravelMobility } from '../data/countryTravelMobility';
 import { getCountryUrl } from '../utils/seo';
+import { resolveDossierProduct } from '../utils/dossierCatalogService';
 import {
   Sun,
   Heart,
@@ -50,6 +51,10 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     trackDossierDownload,
     currentPersona,
     isOwnerAdmin,
+    navigateToDossierPdf,
+    dossierStoreSettings,
+    dossierCatalogOverrides,
+    dossierDisplayCurrency,
   } = useApp();
 
   const saved = isCountrySaved(country.id);
@@ -109,6 +114,28 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
 
   const handleQuickExportPdf = (e: React.MouseEvent) => {
     e.stopPropagation();
+    const resolved = resolveDossierProduct(
+      country,
+      dossierStoreSettings,
+      dossierCatalogOverrides[country.id]
+    );
+    const activePrice = resolved.prices[dossierDisplayCurrency];
+    const requiresEditionPage =
+      !isOwnerAdmin &&
+      (resolved.status === 'disabled' ||
+        resolved.accessMode === 'preview_only' ||
+        (resolved.accessMode === 'paid_premium' && !activePrice.isFree));
+
+    if (requiresEditionPage) {
+      navigateToDossierPdf(country.id);
+      return;
+    }
+
+    if (resolved.accessMode === 'public_free') {
+      triggerQuickExportPdf();
+      return;
+    }
+
     if (!isAuthenticated || currentUserId === 'guest') {
       openAuthModal(
         'signup',

@@ -16,7 +16,7 @@ import {
 export interface DossierBookShowcaseProps {
   country: Country;
   pageCount: number;
-  variant?: 'hero' | 'cover';
+  variant?: 'hero' | 'cover' | 'shelf';
   /** Called when the user clicks to open the full dedicated Dossier PDF Edition page */
   onOpenEdition?: () => void;
   /** Called when the user clicks to jump straight to the chapters / Table of Contents */
@@ -27,6 +27,10 @@ export interface DossierBookShowcaseProps {
   onSignIn?: () => void;
   /** Optional custom short tagline on the book cover */
   coverSubtitle?: string;
+  /** Optional compact ribbon/badge shown inside the cover top edge in shelf mode */
+  badgeText?: string;
+  /** Staggered animation delay (seconds) so multiple shelf books float organically */
+  floatDelay?: number;
 }
 
 /**
@@ -34,6 +38,7 @@ export interface DossierBookShowcaseProps {
  * - `variant="hero"`: Embedded lower band inside the Country Dossier hero (replaces the old match promo card),
  *   visible to both guests and signed-in members with prominent Preview & Download CTA and refined auth links for guests.
  * - `variant="cover"`: Standalone tactile 3D book cover used inside the dedicated `/dossier/<country>` edition page.
+ * - `variant="shelf"`: Standalone tactile 3D hardcover book scaled for the `/dossiers` storefront bookshelf grid.
  */
 export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
   country,
@@ -45,6 +50,8 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
   onSignUp,
   onSignIn,
   coverSubtitle,
+  badgeText,
+  floatDelay = 0,
 }) => {
   const prefersReducedMotion = useReducedMotion();
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
@@ -62,26 +69,33 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
       : null;
 
   const isStandalone = variant === 'cover';
-  const showGuestAuthLinks = !isStandalone && !isAuthenticated && (onSignUp || onSignIn);
+  const isShelf = variant === 'shelf';
+  const showGuestAuthLinks = !isStandalone && !isShelf && !isAuthenticated && (onSignUp || onSignIn);
+  const floatDuration = isShelf ? 5.6 + (floatDelay % 1.4) : 5.2;
 
   const bookElement = (
     <motion.div
       className={`relative select-none ${
-        isStandalone ? 'w-[228px] sm:w-[264px] mx-auto' : 'w-[172px] sm:w-[196px] mx-auto lg:mx-0'
+        isStandalone
+          ? 'w-[228px] sm:w-[264px] mx-auto'
+          : isShelf
+          ? 'w-[196px] sm:w-[208px] mx-auto'
+          : 'w-[172px] sm:w-[196px] mx-auto lg:mx-0'
       }`}
       style={{ perspective: 1200 }}
       animate={
         prefersReducedMotion
           ? undefined
           : {
-              y: [0, -5, 0],
+              y: isShelf ? [0, -4, 0] : [0, -5, 0],
             }
       }
       transition={
         prefersReducedMotion
           ? undefined
           : {
-              duration: 5.2,
+              duration: floatDuration,
+              delay: isShelf ? floatDelay : 0,
               repeat: Infinity,
               ease: 'easeInOut',
             }
@@ -98,7 +112,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
             ? undefined
             : {
                 scaleX: isHovered ? 0.94 : [1, 0.92, 1],
-                opacity: isHovered ? 0.45 : [0.32, 0.22, 0.32],
+                opacity: isHovered ? 0.48 : [0.34, 0.22, 0.34],
               }
         }
         transition={
@@ -106,7 +120,12 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
             ? undefined
             : isHovered
             ? { duration: 0.3 }
-            : { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
+            : {
+                duration: floatDuration,
+                delay: isShelf ? floatDelay : 0,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }
         }
       />
 
@@ -254,13 +273,24 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
 
           {/* Cover Center/Bottom Editorial Typography */}
           <div className="relative z-10 px-4 pb-4 pt-6 flex flex-col justify-end space-y-2 mt-auto">
+            {badgeText && (
+              <div className="mb-0.5">
+                <span className="inline-block px-2 py-0.5 rounded bg-amber-300 text-slate-950 text-[9px] font-black uppercase tracking-[0.12em] shadow-sm">
+                  {badgeText}
+                </span>
+              </div>
+            )}
             <div className="w-7 h-0.5 bg-amber-300/90 rounded-full" aria-hidden="true" />
             <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-teal-200 drop-shadow-xs">
               {country.region} Dossier
             </p>
             <h3
               className={`font-serif font-extrabold text-white tracking-tight leading-[1.05] drop-shadow-sm ${
-                isStandalone ? 'text-2xl sm:text-[1.75rem]' : 'text-lg sm:text-[1.35rem]'
+                isStandalone
+                  ? 'text-2xl sm:text-[1.75rem]'
+                  : isShelf
+                  ? 'text-xl sm:text-[1.45rem]'
+                  : 'text-lg sm:text-[1.35rem]'
               }`}
             >
               {country.name}
@@ -284,6 +314,15 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
       </motion.button>
     </motion.div>
   );
+
+  // Shelf variant for the `/dossiers` animated 3D bookstore grid
+  if (isShelf) {
+    return (
+      <div className="pt-3 pb-4 px-2 flex flex-col items-center justify-center">
+        {bookElement}
+      </div>
+    );
+  }
 
   // Standalone cover variant for the dedicated `/dossier/<country>` page
   if (isStandalone) {

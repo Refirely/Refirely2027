@@ -91,6 +91,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
   const navItems: { view: typeof currentView; label: string; isActive: boolean; badge?: string; isIqQuiz?: boolean }[] = [
     { view: 'landing', label: 'Home', isActive: currentView === 'landing' },
     { view: 'explore', label: 'Explore Havens', isActive: currentView === 'explore' || currentView === 'country-detail' },
+    { view: 'dossiers', label: 'Dossiers', isActive: currentView === 'dossiers' || currentView === 'dossier-pdf' },
     { view: 'compare', label: 'Compare', isActive: currentView === 'compare' },
     { view: 'fire-calculator', label: 'FIRE', isActive: currentView === 'fire-calculator' },
     { view: 'scout', label: 'Scout & Hop', isActive: currentView === 'scout' },
@@ -120,13 +121,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
         </div>
 
         {/* Zone 2: Primary navigation links with animated active pill */}
-        <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 text-[11px] lg:text-[13px] font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70">
+        <nav className="hidden md:flex items-center gap-0.5 text-[11px] xl:text-[13px] font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70">
           {navItems.map((item) => (
             <a
               key={item.view}
               href={getViewUrl(item.view)}
               onClick={(e) => handleAnchorNav(e, item.view)}
-              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-1.5 lg:px-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-1.5 xl:px-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1 ${
                 item.isActive
                   ? 'text-white font-bold'
                   : item.isIqQuiz
@@ -500,6 +501,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
               }`}
             >
               Explore Havens
+            </button>
+            <button
+              onClick={() => handleNav('dossiers')}
+              className={`text-left px-3 py-2 rounded-lg text-sm font-medium ${
+                currentView === 'dossiers' || currentView === 'dossier-pdf' ? 'bg-indigo-50 text-indigo-950 font-bold' : 'text-slate-700 hover:bg-slate-50'
+              }`}
+            >
+              Dossiers Store
             </button>
             <button
               onClick={() => handleNav('compare')}

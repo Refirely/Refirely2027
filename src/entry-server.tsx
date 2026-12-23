@@ -26,6 +26,7 @@ import {
 } from './data/visaCheckEngine';
 import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from './data/userAccounts';
 import { sanitizePublicBio } from './utils/privacySanitizer';
+import { getCountryContinentLabel } from './utils/continents';
 import { EMBEDDED_OG_ASSETS } from '../scripts/embeddedOgAssets';
 import { FireCalculatorGuideSection } from './components/FireCalculatorGuideSection';
 import { CompliancePage } from './components/CompliancePage';
@@ -136,6 +137,7 @@ const STATIC_VIEWS: StaticPageSeoConfig['view'][] = [
   'visa-check',
   'fire-calculator',
   'explore',
+  'dossiers',
   'compare',
   'scout',
   'digital-passport',
@@ -183,6 +185,7 @@ function SsrShell({ children }: { children: React.ReactNode }) {
           </a>
           <nav aria-label="Primary navigation" className="flex flex-wrap items-center gap-4 text-sm font-medium text-slate-700">
             <a href="/explore" className="hover:text-indigo-600">Explore 209 Countries</a>
+            <a href="/dossiers" className="hover:text-indigo-600">Dossiers</a>
             <a href="/fire-calculator" className="hover:text-indigo-600">FIRE Calculator</a>
             <a href="/visa-check" className="hover:text-indigo-600">Visa Check</a>
             <a href="/compare" className="hover:text-indigo-600">Compare</a>
@@ -201,6 +204,7 @@ function SsrShell({ children }: { children: React.ReactNode }) {
           </div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-4">
             <a href="/explore" className="hover:text-indigo-600">Countries</a>
+            <a href="/dossiers" className="hover:text-indigo-600">Dossiers</a>
             <a href="/fire-calculator" className="hover:text-indigo-600">FIRE Math</a>
             <a href="/visa-check" className="hover:text-indigo-600">Visa Rules</a>
             <a href="/about" className="hover:text-indigo-600">About</a>
@@ -1031,6 +1035,43 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
         </section>
       )}
 
+      {viewKey === 'dossiers' && (
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-2xl font-bold text-slate-900">
+            Country Relocation &amp; FIRE PDF Dossiers ({UNIQUE_COUNTRIES.length} Editions)
+          </h2>
+          <p className="mt-2 text-sm text-slate-600">
+            Free 6-page previews and 1-page indexes are available immediately for every destination. Signed-in members currently unlock full PDF editions free.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-600">
+                <tr>
+                  <th className="px-3 py-2">Country Edition</th>
+                  <th className="px-3 py-2">Continent</th>
+                  <th className="px-3 py-2">Primary Visa</th>
+                  <th className="px-3 py-2">Access</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {UNIQUE_COUNTRIES.map(c => (
+                  <tr key={c.id}>
+                    <td className="px-3 py-2 font-semibold">
+                      <a href={`/dossier/${encodeURIComponent(c.id)}`} className="text-indigo-700 hover:underline">
+                        {c.flag} {c.name} Master Dossier
+                      </a>
+                    </td>
+                    <td className="px-3 py-2 text-slate-600">{getCountryContinentLabel(c)}</td>
+                    <td className="px-3 py-2 text-slate-600">{c.visa.retirementVisaName}</td>
+                    <td className="px-3 py-2 text-emerald-700 font-medium">Free Member Edition</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       {viewKey === 'visa-check' && (
         <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="text-2xl font-bold text-slate-900">Featured Bilateral Visa Corridors</h2>
@@ -1435,6 +1476,7 @@ export function generateSitemapXml(todayDate: string): string {
     { loc: `${PUBLIC_SITE_ORIGIN}/visa-check`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${PUBLIC_SITE_ORIGIN}/fire-calculator`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${PUBLIC_SITE_ORIGIN}/explore`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/dossiers`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/compare`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/scout`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/expats`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },

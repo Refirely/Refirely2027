@@ -46,6 +46,7 @@ const DEFAULT_KEYWORDS = STATIC_PAGE_SEO.landing.keywords;
 const VALID_VIEWS: AppView[] = [
   'landing',
   'explore',
+  'dossiers',
   'country-detail',
   'dossier-pdf',
   'compare',
@@ -1428,6 +1429,7 @@ export function updateVisaCheckRouteSeo(params: {
 const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   landing: ['#14b8a6', '#6366f1', '#d946ef', '#f59e0b'],
   explore: ['#10b981', '#06b6d4', '#6366f1', '#f97316'],
+  dossiers: ['#0d9488', '#4f46e5', '#f59e0b', '#0f172a'],
   'country-detail': ['#f59e0b', '#f43f5e', '#8b5cf6', '#14b8a6'],
   'dossier-pdf': ['#0d9488', '#4f46e5', '#f59e0b', '#0f172a'],
   compare: ['#6366f1', '#a855f7', '#ec4899', '#14b8a6'],

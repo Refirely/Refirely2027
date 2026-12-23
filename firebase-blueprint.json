@@ -970,6 +970,57 @@
         "updatedAt": { "type": "string", "maxLength": 40 }
       },
       "required": ["id", "participantIds", "participantAuthUids", "lastMessage", "lastActivityAt", "messages", "updatedAt"]
+    },
+    "DossierStoreSettings": {
+      "title": "Dossier Store Settings",
+      "description": "Global commercial storefront settings, default currency, access mode, editable INR/USD/EUR pricing tiers, and global promo configuration stored at platformSettings/dossierStore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["dossierStore"] },
+        "defaultCurrency": { "type": "string", "enum": ["INR", "USD", "EUR"] },
+        "storefrontEnabled": { "type": "boolean" },
+        "checkoutEnabled": { "type": "boolean" },
+        "defaultStatus": { "type": "string", "enum": ["draft", "published", "disabled"] },
+        "defaultAccessMode": { "type": "string", "enum": ["public_free", "registered_free", "paid_premium", "preview_only"] },
+        "defaultTierId": { "type": "string", "enum": ["standard", "premium", "master"] },
+        "pricingTiers": { "type": "object" },
+        "globalPromo": { "type": "object" },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "defaultCurrency", "storefrontEnabled", "checkoutEnabled", "defaultStatus", "defaultAccessMode", "defaultTierId", "pricingTiers", "globalPromo", "updatedAt"]
+    },
+    "DossierProductOverride": {
+      "title": "Dossier Product Override",
+      "description": "Sparse per-country commercial override (status, access mode, tier, independent INR/USD/EUR prices including 0, promo, featured flag, edition label, badge) keyed by countryId.",
+      "type": "object",
+      "properties": {
+        "countryId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "published", "disabled"] },
+        "accessMode": { "type": "string", "enum": ["public_free", "registered_free", "paid_premium", "preview_only"] },
+        "tierId": { "type": "string", "enum": ["standard", "premium", "master", "custom"] },
+        "pricing": { "type": "object" },
+        "promo": { "type": "object" },
+        "featured": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "editionLabel": { "type": "string", "maxLength": 80 },
+        "badge": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["countryId", "updatedAt"]
+    },
+    "DossierAdminNotes": {
+      "title": "Dossier Admin Notes",
+      "description": "Strictly admin-only internal operational notes per country dossier stored at adminData/dossierNotes.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["dossierNotes"] },
+        "notesByCountryId": { "type": "object" },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "notesByCountryId", "updatedAt"]
     }
   },
   "firestore": {
@@ -977,13 +1028,17 @@
       "schema": "DmConversation",
       "description": "Shared cross-device direct message conversations readable and writable strictly by participating members or administrators"
     },
+    "/dossierCatalog/{countryId}": {
+      "schema": "DossierProductOverride",
+      "description": "Publicly readable sparse commercial overrides for country dossier products; writable strictly by administrators"
+    },
     "/adminData/{docId}": {
       "schema": "AdminAccountingDoc",
-      "description": "Strictly admin-only shared workspace documents (accounting, adminTasks, promoStudio) synced in real time across all browsers, devices, and locations"
+      "description": "Strictly admin-only shared workspace documents (accounting, adminTasks, promoStudio, dossierNotes) synced in real time across all browsers, devices, and locations"
     },
     "/platformSettings/{settingId}": {
       "schema": "PlatformThemeConfig",
-      "description": "Global platform configuration (such as live website typography) readable by all visitors and writable strictly by administrators"
+      "description": "Global platform configuration (typography, badges, deletedAccounts, features, dossierStore) readable by all visitors and writable strictly by administrators"
     },
     "/dossierDownloads/{downloadId}": {
       "schema": "DossierDownloadRecord",

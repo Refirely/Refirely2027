@@ -42,6 +42,15 @@ import {
 import { CountryFlag } from './CountryFlag';
 import { DossierBookShowcase } from './DossierBookShowcase';
 import {
+  DOSSIER_ACCESS_MODE_META,
+  DOSSIER_CURRENCIES,
+  DOSSIER_CURRENCY_META,
+} from '../data/dossierCatalogDefaults';
+import {
+  formatDossierPrice,
+  resolveDossierProduct,
+} from '../utils/dossierCatalogService';
+import {
   ArrowLeft,
   Download,
   CheckCircle2,
@@ -79,7 +88,39 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     meetups,
     openAuthModal,
     isOwnerAdmin,
+    dossierStoreSettings,
+    dossierCatalogOverrides,
+    dossierDisplayCurrency,
+    setDossierDisplayCurrency,
   } = useApp();
+
+  const resolvedProduct = useMemo(
+    () =>
+      resolveDossierProduct(
+        country,
+        dossierStoreSettings,
+        dossierCatalogOverrides[country.id]
+      ),
+    [country, dossierStoreSettings, dossierCatalogOverrides]
+  );
+
+  const activeCurrencyPrice = resolvedProduct.prices[dossierDisplayCurrency];
+  const isFreeByAccessMode =
+    resolvedProduct.accessMode === 'public_free' ||
+    resolvedProduct.accessMode === 'registered_free';
+  const isFreeByPromo =
+    resolvedProduct.accessMode === 'paid_premium' && activeCurrencyPrice.isFree;
+  const isDownloadBlockedByStatus = resolvedProduct.status === 'disabled' && !isOwnerAdmin;
+  const isPreviewOnlyBlocked = resolvedProduct.accessMode === 'preview_only' && !isOwnerAdmin;
+  const isPaidCheckoutPending =
+    resolvedProduct.accessMode === 'paid_premium' &&
+    !activeCurrencyPrice.isFree &&
+    !resolvedProduct.isCheckoutReady &&
+    !isOwnerAdmin;
+  const isFullPdfDisabled =
+    isDownloadBlockedByStatus || isPreviewOnlyBlocked || isPaidCheckoutPending;
+  const isPublicFreeMode = resolvedProduct.accessMode === 'public_free';
+  const accessMeta = DOSSIER_ACCESS_MODE_META[resolvedProduct.accessMode];
 
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';
@@ -504,6 +545,11 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   });
 
   const handleDownloadPdf = async () => {
+    if (isFullPdfDisabled) return;
+    if (isPublicFreeMode || isOwnerAdmin) {
+      await executeAuthorizedPdfDownload(true);
+      return;
+    }
     if (!isSignedInMember) {
       openAuthModal('signup', buildPdfAuthPrompt(false), session => {
         void executeAuthorizedPdfDownload(true, session);
@@ -514,6 +560,16 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleBrowserPrint = () => {
+    if (isFullPdfDisabled) return;
+    if (isPublicFreeMode || isOwnerAdmin) {
+      trackDossierDownload(
+        country.id,
+        country.name,
+        `Comprehensive ${estimatedPageCount}-Page PDF Dossier (Print)`
+      );
+      window.print();
+      return;
+    }
     if (!isSignedInMember) {
       openAuthModal('signup', buildPdfAuthPrompt(true), () => {
         trackDossierDownload(
@@ -643,6 +699,78 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
               {/* Action Card */}
               <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                {/* Commercial Edition & Pricing Strip */}
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-xs font-extrabold text-slate-900">
+                        {resolvedProduct.editionLabel}
+                      </span>
+                      {resolvedProduct.badge && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                          {resolvedProduct.badge}
+                        </span>
+                      )}
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
+                        {resolvedProduct.status === 'disabled'
+                          ? 'Unavailable'
+                          : accessMeta.label}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-2 pt-0.5">
+                      <span className="text-xl font-black text-slate-900 font-mono tabular-nums">
+                        {resolvedProduct.status === 'disabled'
+                          ? 'Unavailable'
+                          : resolvedProduct.accessMode === 'preview_only'
+                          ? 'Preview Only'
+                          : isFreeByAccessMode || activeCurrencyPrice.isFree
+                          ? 'FREE'
+                          : formatDossierPrice(
+                              activeCurrencyPrice.effective,
+                              dossierDisplayCurrency
+                            )}
+                      </span>
+                      {resolvedProduct.accessMode === 'paid_premium' &&
+                        activeCurrencyPrice.hasPromoDiscount &&
+                        activeCurrencyPrice.base > 0 && (
+                          <span className="text-xs font-semibold text-slate-400 line-through font-mono">
+                            {formatDossierPrice(
+                              activeCurrencyPrice.base,
+                              dossierDisplayCurrency
+                            )}
+                          </span>
+                        )}
+                      {resolvedProduct.activePromoLabel &&
+                        resolvedProduct.accessMode === 'paid_premium' && (
+                          <span className="text-[11px] font-bold text-emerald-700">
+                            {resolvedProduct.activePromoLabel}
+                          </span>
+                        )}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-1 rounded-xl bg-white border border-slate-200 p-1 shrink-0">
+                    {DOSSIER_CURRENCIES.map(cur => {
+                      const active = dossierDisplayCurrency === cur;
+                      return (
+                        <button
+                          key={cur}
+                          type="button"
+                          onClick={() => setDossierDisplayCurrency(cur)}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
+                            active
+                              ? 'bg-slate-900 text-white'
+                              : 'text-slate-600 hover:text-slate-900'
+                          }`}
+                          title={DOSSIER_CURRENCY_META[cur].label}
+                        >
+                          {cur}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Buyer Nationality Selector */}
                 <div className="space-y-3 pb-4 border-b border-slate-200/80">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -723,26 +851,60 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   </label>
                 )}
 
+                {/* Status / Access Notice when full download is paused */}
+                {isFullPdfDisabled && (
+                  <div className="rounded-xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-950 space-y-1">
+                    <p className="font-bold">
+                      {isDownloadBlockedByStatus
+                        ? 'This dossier edition is temporarily unavailable.'
+                        : isPreviewOnlyBlocked
+                        ? 'Preview Only — Full Edition Coming Soon'
+                        : `Paid Edition (${formatDossierPrice(
+                            activeCurrencyPrice.effective,
+                            dossierDisplayCurrency
+                          )}) — Online Checkout Coming Soon`}
+                    </p>
+                    <p className="text-[11px] text-amber-900/90 leading-relaxed">
+                      You can download the free 6-page illustrated preview and 1-page index below right now.
+                    </p>
+                  </div>
+                )}
+
                 {/* Primary Download Button */}
                 <motion.button
                   type="button"
-                  whileHover={{ scale: 1.01 }}
-                  whileTap={{ scale: 0.99 }}
+                  whileHover={isFullPdfDisabled ? undefined : { scale: 1.01 }}
+                  whileTap={isFullPdfDisabled ? undefined : { scale: 0.99 }}
                   onClick={handleDownloadPdf}
-                  disabled={isGenerating || activeSectionsCount === 0}
-                  className="w-full py-3.5 px-5 min-h-[48px] rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-slate-900 hover:from-teal-700 hover:via-indigo-700 hover:to-slate-950 disabled:opacity-50 text-white text-sm font-bold shadow-md shadow-indigo-900/15 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  disabled={isGenerating || activeSectionsCount === 0 || isFullPdfDisabled}
+                  className="w-full py-3.5 px-5 min-h-[48px] rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-slate-900 hover:from-teal-700 hover:via-indigo-700 hover:to-slate-950 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-indigo-900/15 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
-                  {isSignedInMember ? (
-                    <Download className="w-4 h-4 shrink-0" />
-                  ) : (
+                  {isFullPdfDisabled || (!isSignedInMember && !isPublicFreeMode && !isOwnerAdmin) ? (
                     <Lock className="w-4 h-4 shrink-0" />
+                  ) : (
+                    <Download className="w-4 h-4 shrink-0" />
                   )}
                   <span>
                     {isGenerating
                       ? `Preparing ${estimatedPageCount}-Page PDF...`
+                      : isDownloadBlockedByStatus
+                      ? 'Edition Temporarily Unavailable'
+                      : isPreviewOnlyBlocked
+                      ? 'Preview Only — Full Edition Coming Soon'
+                      : isPaidCheckoutPending
+                      ? `Paid Edition (${formatDossierPrice(
+                          activeCurrencyPrice.effective,
+                          dossierDisplayCurrency
+                        )}) — Checkout Coming Soon`
                       : exportSuccess
                       ? `Downloaded ${estimatedPageCount}-Page PDF — Download Again`
-                      : isSignedInMember
+                      : isPublicFreeMode
+                      ? `Download Full ${estimatedPageCount}-Page PDF (Free)`
+                      : isFreeByPromo
+                      ? isSignedInMember
+                        ? `Download Full ${estimatedPageCount}-Page PDF (Promo FREE)`
+                        : `Unlock Promo FREE ${estimatedPageCount}-Page PDF`
+                      : isSignedInMember || isOwnerAdmin
                       ? `Download Full ${estimatedPageCount}-Page PDF`
                       : `Unlock & Download ${estimatedPageCount}-Page PDF (Free)`}
                   </span>
@@ -785,7 +947,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <button
                     type="button"
                     onClick={handleBrowserPrint}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    disabled={isFullPdfDisabled}
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <Printer className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>Print View</span>
@@ -805,7 +968,11 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <div className="flex items-center gap-2 text-[11px] text-slate-500">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>
-                      {isSignedInMember
+                      {isFullPdfDisabled
+                        ? 'Preview and Index PDFs remain free to download while full edition checkout is offline.'
+                        : isPublicFreeMode
+                        ? 'Public free edition — full PDF downloads immediately without sign-up.'
+                        : isSignedInMember
                         ? 'Your free member download is unlocked.'
                         : 'Preview and Index PDFs download immediately. Free sign-up unlocks the complete book.'}
                     </span>
@@ -1002,15 +1169,25 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <button
             type="button"
             onClick={handleDownloadPdf}
-            disabled={isGenerating || activeSectionsCount === 0}
+            disabled={isGenerating || activeSectionsCount === 0 || isFullPdfDisabled}
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-slate-900 text-white text-xs font-bold shadow-sm disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            {isSignedInMember ? (
-              <Download className="w-3.5 h-3.5 shrink-0" />
-            ) : (
+            {isFullPdfDisabled || (!isSignedInMember && !isPublicFreeMode && !isOwnerAdmin) ? (
               <Lock className="w-3.5 h-3.5 shrink-0" />
+            ) : (
+              <Download className="w-3.5 h-3.5 shrink-0" />
             )}
-            <span>{isGenerating ? 'Building...' : 'Download PDF'}</span>
+            <span>
+              {isGenerating
+                ? 'Building...'
+                : isFullPdfDisabled
+                ? resolvedProduct.status === 'disabled'
+                  ? 'Unavailable'
+                  : isPreviewOnlyBlocked
+                  ? 'Preview Only'
+                  : 'Checkout Soon'
+                : 'Download PDF'}
+            </span>
           </button>
         </div>
       </div>

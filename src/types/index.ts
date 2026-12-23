@@ -14,6 +14,7 @@ export type Region =
 export type ViewState =
   | 'landing'
   | 'explore'
+  | 'dossiers'
   | 'country-detail'
   | 'dossier-pdf'
   | 'compare'

@@ -9,6 +9,16 @@ import {
 } from '../types';
 import type { ShareFireCardPayload } from '../components/ShareableFireCardModal';
 import type { BuyerNationalityId } from '../data/buyerNationalityProfiles';
+import type {
+  DossierCurrency,
+  DossierProductOverride,
+  DossierStoreSettings,
+} from '../types/dossierCatalog';
+import {
+  mergeDossierStoreSettings,
+  subscribeDossierCatalogOverrides,
+  subscribeDossierStoreSettings,
+} from '../utils/dossierCatalogService';
 import { INITIAL_COUNTRIES } from '../data/countries';
 import { getCountryTravelLeisureScore } from '../data/countryTravelMobility';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -67,6 +77,7 @@ import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, d
 export type AppView = 
   | 'landing'
   | 'explore' 
+  | 'dossiers'
   | 'country-detail' 
   | 'dossier-pdf'
   | 'compare' 
@@ -128,6 +139,12 @@ interface AppContextType {
   updateCountry: (country: Country) => void;
   addCountry: (country: Country) => void;
   deleteCountry: (id: string) => void;
+
+  // Commercial Dossier Storefront Config (public-read / admin-write)
+  dossierStoreSettings: DossierStoreSettings;
+  dossierCatalogOverrides: Record<string, DossierProductOverride>;
+  dossierDisplayCurrency: DossierCurrency;
+  setDossierDisplayCurrency: (currency: DossierCurrency) => void;
 
   // Authentication & Registered Accounts
   isAuthenticated: boolean;
@@ -489,6 +506,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return INITIAL_COUNTRIES;
     }
   });
+
+  // Shared commercial dossier store config & sparse per-country overrides (single app-wide subscription)
+  const [dossierStoreSettings, setDossierStoreSettings] = useState<DossierStoreSettings>(() =>
+    mergeDossierStoreSettings(null)
+  );
+  const [dossierCatalogOverrides, setDossierCatalogOverrides] = useState<
+    Record<string, DossierProductOverride>
+  >({});
+  const [dossierDisplayCurrency, setDossierDisplayCurrencyState] = useState<DossierCurrency>('INR');
+  const hasUserPickedCurrencyRef = useRef(false);
+
+  const setDossierDisplayCurrency = (currency: DossierCurrency) => {
+    hasUserPickedCurrencyRef.current = true;
+    setDossierDisplayCurrencyState(currency);
+  };
+
+  useEffect(() => {
+    if (!db) return;
+    const unsubSettings = subscribeDossierStoreSettings(
+      next => {
+        setDossierStoreSettings(next);
+        if (!hasUserPickedCurrencyRef.current) {
+          setDossierDisplayCurrencyState(next.defaultCurrency);
+        }
+      },
+      () => {
+        // Fallback silently to safe built-in defaults if offline or rules still deploying
+      }
+    );
+    const unsubOverrides = subscribeDossierCatalogOverrides(
+      next => {
+        setDossierCatalogOverrides(next);
+      },
+      () => {
+        // Fallback silently to empty overrides (all countries inherit global defaults)
+      }
+    );
+    return () => {
+      unsubSettings();
+      unsubOverrides();
+    };
+  }, []);
 
   const initialRoute = React.useMemo(() => parseUrlToRoute(countries), []);
   const [currentView, setCurrentView] = useState<AppView>(() => {
@@ -1419,7 +1478,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
     const isAdminSession =
       Boolean(firebaseUser?.uid) &&
-      (emailLower === 'ganesh.indireddy@gmail.com' || emailLower === 'ganesh.photolife@gmail.com');
+      emailLower === 'ganesh.indireddy@gmail.com';
 
     if (!isAdminSession) {
       return;
@@ -2293,7 +2352,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
     const isAdminSession =
       Boolean(firebaseUser?.uid) &&
-      (emailLower === 'ganesh.indireddy@gmail.com' || emailLower === 'ganesh.photolife@gmail.com');
+      emailLower === 'ganesh.indireddy@gmail.com';
     if (!isAdminSession) return;
 
     let unsubscribe: (() => void) | undefined;
@@ -3759,9 +3818,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
 
     const emailLower = (firebaseUser.email || '').toLowerCase();
-    const isAdminEmail =
-      emailLower === 'ganesh.indireddy@gmail.com' ||
-      emailLower === 'ganesh.photolife@gmail.com';
+    const isAdminEmail = emailLower === 'ganesh.indireddy@gmail.com';
 
     const dmQuery = isAdminEmail
       ? query(collection(db, 'dmConversations'), limit(100))
@@ -5297,8 +5354,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const isProtectedAdmin =
           uDocId === currentUser.uid ||
           uDocId === 'usr-ganesh' ||
-          emailLower === 'ganesh.indireddy@gmail.com' ||
-          emailLower === 'ganesh.photolife@gmail.com';
+          emailLower === 'ganesh.indireddy@gmail.com';
 
         if (!isProtectedAdmin) {
           if (isGuestPlaceholder(emailLower) || !emailLower.includes('@')) {
@@ -6508,6 +6564,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateCountry,
         addCountry,
         deleteCountry,
+        dossierStoreSettings,
+        dossierCatalogOverrides,
+        dossierDisplayCurrency,
+        setDossierDisplayCurrency,
         isAuthenticated,
         currentUserId,
         registeredAccounts,

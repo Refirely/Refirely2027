@@ -3,7 +3,7 @@ import type { HeldVisaId } from '../types/visaCheck';
 export const PUBLIC_SITE_ORIGIN = 'https://refirely.com';
 
 export interface StaticPageSeoConfig {
-  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz' | 'terms' | 'privacy' | 'refund-policy' | 'delivery-policy' | 'about' | 'contact' | 'disclaimer' | 'cookie-policy' | 'methodology';
+  view: 'landing' | 'explore' | 'dossiers' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz' | 'terms' | 'privacy' | 'refund-policy' | 'delivery-policy' | 'about' | 'contact' | 'disclaimer' | 'cookie-policy' | 'methodology';
   path: string;
   title: string;
   description: string;
@@ -65,6 +65,22 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageAlt: 'Explore 209 Verified Global Retirement & Digital Nomad Havens on ReFirely',
     schemaType: 'CollectionPage',
     schemaName: 'Explore Countries to Retire Abroad & Work Remotely',
+  },
+  dossiers: {
+    view: 'dossiers',
+    path: '/dossiers',
+    title: 'Country Relocation & FIRE PDF Dossiers Store | ReFirely',
+    description:
+      'Browse illustrated relocation and retirement PDF dossiers for 209 countries and territories. Preview sample chapters free and view multi-currency editions.',
+    keywords:
+      'retirement country dossiers PDF, relocation ebook store, expat country guide PDF, FIRE relocation dossier, Portugal Spain Thailand retirement PDF, ReFirely dossiers',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFirely Country Relocation & Retirement PDF Dossiers across 209 Countries',
+    schemaType: 'CollectionPage',
+    schemaName: 'Country Relocation & FIRE PDF Dossiers Store',
   },
   compare: {
     view: 'compare',

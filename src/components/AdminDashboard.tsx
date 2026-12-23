@@ -17,6 +17,7 @@ import { AdminFeedbackManagement } from './AdminFeedbackManagement';
 import { AdminSocialPromoStudio } from './AdminSocialPromoStudio';
 import { AdminAccountingModule } from './AdminAccountingModule';
 import { AdminDossierDownloadsModule } from './AdminDossierDownloadsModule';
+import { AdminDossierManagerModule } from './AdminDossierManagerModule';
 import { CountryDossierPdfModal } from './CountryDossierPdfModal';
 import {
   AdminTasksRoadmapModule,
@@ -38,7 +39,7 @@ import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
 import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 
-type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
+type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'dossiers' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
 
 interface AdminDashboardProps {
   onOpenBrandKit?: () => void;
@@ -872,6 +873,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 {activeTab === 'badges' && `Expat Honors & Profile Badges Hub`}
                 {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications (India → Thailand)'}
                 {activeTab === 'countries' && `Country Catalog CMS (${countries.length})`}
+                {activeTab === 'dossiers' && `Dossier Store & Pricing (${countries.length})`}
                 {activeTab === 'community' && 'Expats Forum & Meetups Moderation'}
                 {activeTab === 'feedback' && `User Feedback & Bug Reports (${feedbackReports.length})`}
                 {activeTab === 'accounting' && 'Accounting, Expenses & Revenue Ledger (₹ / $)'}
@@ -887,6 +889,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               {activeTab === 'badges' && 'Expat Honors, Identity Badges & Retention Governance'}
               {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications & 1-Click Verification'}
               {activeTab === 'countries' && 'Global Country Dossier Catalog CMS'}
+              {activeTab === 'dossiers' && 'Dossier Store, Pricing & Access Manager'}
               {activeTab === 'community' && 'Expats Discussion Forum & Meetups'}
               {activeTab === 'feedback' && 'User Feedback, Ideas & Bug Triage'}
               {activeTab === 'accounting' && 'Accounting, Expenses & Revenue Ledger'}
@@ -1111,6 +1114,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               <span
                 className={`font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded ${
                   activeTab === 'countries' ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-700'
+                }`}
+              >
+                {countries.length}
+              </span>
+            </button>
+
+            <button
+              onClick={() => setActiveTab('dossiers')}
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                activeTab === 'dossiers'
+                  ? 'bg-slate-900 text-white shadow-xs'
+                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
+              }`}
+            >
+              <span className="flex items-center gap-2.5">
+                <BookOpen className="w-4 h-4 text-indigo-500" />
+                <span>Dossier Manager</span>
+              </span>
+              <span
+                className={`font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded ${
+                  activeTab === 'dossiers' ? 'bg-white/15 text-white' : 'bg-indigo-50 text-indigo-800'
                 }`}
               >
                 {countries.length}
@@ -3510,6 +3534,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             ========================================================= */}
             {activeTab === 'downloads' && (
               <AdminDossierDownloadsModule />
+            )}
+
+            {/* =========================================================
+                TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
+            ========================================================= */}
+            {activeTab === 'dossiers' && (
+              <AdminDossierManagerModule onOpenPdfModal={c => setPdfExportCountry(c)} />
             )}
 
             {/* =========================================================

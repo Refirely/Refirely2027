@@ -57,6 +57,9 @@ const CountryDossier = lazyWithRetry(() =>
 const CountryDossierPdfPage = lazyWithRetry(() =>
   import('./components/CountryDossierPdfPage').then(m => ({ default: m.CountryDossierPdfPage }))
 );
+const DossiersStorefrontPage = lazyWithRetry(() =>
+  import('./components/DossiersStorefrontPage').then(m => ({ default: m.DossiersStorefrontPage }))
+);
 const CompareStudio = lazyWithRetry(() =>
   import('./components/CompareStudio').then(m => ({ default: m.CompareStudio }))
 );
@@ -253,6 +256,7 @@ const MainContent: React.FC = () => {
               >
                 {currentView === 'landing' && <LandingPage />}
                 {currentView === 'explore' && <DirectoryExplorer />}
+                {currentView === 'dossiers' && <DossiersStorefrontPage />}
                 {currentView === 'country-detail' &&
                   (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}
                 {currentView === 'dossier-pdf' &&
@@ -327,6 +331,7 @@ const MainContent: React.FC = () => {
           currentView !== 'become-a-mentor' &&
           currentView !== 'admin' &&
           currentView !== 'dossier-pdf' &&
+          currentView !== 'dossiers' &&
           !COMPLIANCE_PAGE_IDS.includes(currentView as CompliancePageId) &&
           !(currentView === 'country-detail' && selectedCountry?.id === 'thailand') && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
@@ -422,6 +427,7 @@ const MainContent: React.FC = () => {
               </span>
               <ul className="space-y-1.5">
                 <li><a href={getViewUrl('explore')} onClick={(e) => handleSpaViewClick(e, 'explore')} className="hover:text-orange-600 hover:underline transition-colors">Haven Directory &amp; Filters</a></li>
+                <li><a href={getViewUrl('dossiers')} onClick={(e) => handleSpaViewClick(e, 'dossiers')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Country Dossiers Store</a></li>
                 <li><a href={getViewUrl('compare')} onClick={(e) => handleSpaViewClick(e, 'compare')} className="hover:text-orange-600 hover:underline transition-colors">Side-by-Side Compare Matrix</a></li>
                 <li><a href={getViewUrl('fire-calculator')} onClick={(e) => handleSpaViewClick(e, 'fire-calculator')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-orange-700">FIRE &amp; Geo-Arbitrage Calculator</a></li>
                 <li><a href={getViewUrl('scout')} onClick={(e) => handleSpaViewClick(e, 'scout')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Scout &amp; Hop Trip Planner</a></li>

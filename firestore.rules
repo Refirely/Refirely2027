@@ -19,8 +19,7 @@ service cloud.firestore {
     function isBootstrappedAdmin() {
       return isSignedIn() &&
         request.auth.token.email_verified == true &&
-        (request.auth.token.email.lower() == 'ganesh.indireddy@gmail.com' ||
-         request.auth.token.email.lower() == 'ganesh.photolife@gmail.com');
+        request.auth.token.email.lower() == 'ganesh.indireddy@gmail.com';
     }
 
     function isValidId(id) {
@@ -233,6 +232,105 @@ service cloud.firestore {
         data.topQuestions is list && data.topQuestions.size() >= 1 && data.topQuestions.size() <= 5 &&
         data.priceINR is number && data.priceINR > 0 && data.priceINR <= 100000 &&
         data.createdAt is string && data.createdAt.size() <= 40;
+    }
+
+    function isValidPriceNumber(val) {
+      return val is number && val >= 0 && val <= 1000000;
+    }
+
+    function isValidCurrencyPriceMap(prices) {
+      return prices is map &&
+        prices.keys().hasAll(['INR', 'USD', 'EUR']) &&
+        prices.keys().hasOnly(['INR', 'USD', 'EUR']) &&
+        isValidPriceNumber(prices.INR) &&
+        isValidPriceNumber(prices.USD) &&
+        isValidPriceNumber(prices.EUR);
+    }
+
+    function isValidOptionalCurrencyPriceMap(prices) {
+      return prices is map &&
+        prices.keys().hasOnly(['INR', 'USD', 'EUR']) &&
+        (!('INR' in prices) || isValidPriceNumber(prices.INR)) &&
+        (!('USD' in prices) || isValidPriceNumber(prices.USD)) &&
+        (!('EUR' in prices) || isValidPriceNumber(prices.EUR));
+    }
+
+    function isValidDossierTierConfig(tierId, tier) {
+      return tier is map &&
+        tier.keys().hasAll(['id', 'label', 'description', 'prices']) &&
+        tier.keys().hasOnly(['id', 'label', 'description', 'prices']) &&
+        tier.id == tierId &&
+        tier.label is string && tier.label.size() > 0 && tier.label.size() <= 60 &&
+        tier.description is string && tier.description.size() <= 200 &&
+        isValidCurrencyPriceMap(tier.prices);
+    }
+
+    function isValidDossierGlobalPromo(promo) {
+      return promo is map &&
+        promo.keys().hasAll(['enabled']) &&
+        promo.keys().hasOnly(['enabled', 'label', 'discountPercent', 'makeAllFree', 'endsAt']) &&
+        promo.enabled is bool &&
+        (!('label' in promo) || (promo.label is string && promo.label.size() <= 80)) &&
+        (!('discountPercent' in promo) || (promo.discountPercent is number && promo.discountPercent >= 0 && promo.discountPercent <= 100)) &&
+        (!('makeAllFree' in promo) || promo.makeAllFree is bool) &&
+        (!('endsAt' in promo) || (promo.endsAt is string && promo.endsAt.size() <= 40));
+    }
+
+    function isValidDossierStoreSettings(data) {
+      return data.keys().hasAll([
+          'id', 'defaultCurrency', 'storefrontEnabled', 'checkoutEnabled',
+          'defaultStatus', 'defaultAccessMode', 'defaultTierId',
+          'pricingTiers', 'globalPromo', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'defaultCurrency', 'storefrontEnabled', 'checkoutEnabled',
+          'defaultStatus', 'defaultAccessMode', 'defaultTierId',
+          'pricingTiers', 'globalPromo', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.id == 'dossierStore' &&
+        data.defaultCurrency in ['INR', 'USD', 'EUR'] &&
+        data.storefrontEnabled is bool &&
+        data.checkoutEnabled is bool &&
+        data.defaultStatus in ['draft', 'published', 'disabled'] &&
+        data.defaultAccessMode in ['public_free', 'registered_free', 'paid_premium', 'preview_only'] &&
+        data.defaultTierId in ['standard', 'premium', 'master'] &&
+        data.pricingTiers is map &&
+        data.pricingTiers.keys().hasAll(['standard', 'premium', 'master']) &&
+        data.pricingTiers.keys().hasOnly(['standard', 'premium', 'master']) &&
+        isValidDossierTierConfig('standard', data.pricingTiers.standard) &&
+        isValidDossierTierConfig('premium', data.pricingTiers.premium) &&
+        isValidDossierTierConfig('master', data.pricingTiers.master) &&
+        isValidDossierGlobalPromo(data.globalPromo);
+    }
+
+    function isValidDossierCountryPromo(promo) {
+      return promo is map &&
+        promo.keys().hasAll(['enabled']) &&
+        promo.keys().hasOnly(['enabled', 'label', 'overridePrices', 'endsAt']) &&
+        promo.enabled is bool &&
+        (!('label' in promo) || (promo.label is string && promo.label.size() <= 80)) &&
+        (!('overridePrices' in promo) || isValidOptionalCurrencyPriceMap(promo.overridePrices)) &&
+        (!('endsAt' in promo) || (promo.endsAt is string && promo.endsAt.size() <= 40));
+    }
+
+    function isValidDossierProductOverride(countryId, data) {
+      return data.keys().hasAll(['countryId', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'countryId', 'status', 'accessMode', 'tierId', 'pricing', 'promo',
+          'featured', 'sortOrder', 'editionLabel', 'badge', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.countryId == countryId &&
+        data.updatedAt is string && data.updatedAt.size() > 0 && data.updatedAt.size() <= 40 &&
+        (!('updatedBy' in data) || (data.updatedBy is string && data.updatedBy.size() <= 150)) &&
+        (!('status' in data) || data.status in ['draft', 'published', 'disabled']) &&
+        (!('accessMode' in data) || data.accessMode in ['public_free', 'registered_free', 'paid_premium', 'preview_only']) &&
+        (!('tierId' in data) || data.tierId in ['standard', 'premium', 'master', 'custom']) &&
+        (!('pricing' in data) || isValidOptionalCurrencyPriceMap(data.pricing)) &&
+        (!('promo' in data) || isValidDossierCountryPromo(data.promo)) &&
+        (!('featured' in data) || data.featured is bool) &&
+        (!('sortOrder' in data) || (data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 100000)) &&
+        (!('editionLabel' in data) || (data.editionLabel is string && data.editionLabel.size() > 0 && data.editionLabel.size() <= 80)) &&
+        (!('badge' in data) || (data.badge is string && data.badge.size() > 0 && data.badge.size() <= 40));
     }
 
     // 1. Root /users/{userId}: strictly the authenticated user's session anchor (NO public listing, NO unauthenticated writes)
@@ -474,6 +572,9 @@ service cloud.firestore {
           ||
           (settingId == 'features' &&
            incoming().thailandMentorsEnabled is bool)
+          ||
+          (settingId == 'dossierStore' &&
+           isValidDossierStoreSettings(incoming()))
         );
       allow delete: if isBootstrappedAdmin() && isValidId(settingId);
     }
@@ -552,8 +653,28 @@ service cloud.firestore {
            incoming().discardedIds is list && incoming().discardedIds.size() <= 200 &&
            incoming().customCountryIds is list && incoming().customCountryIds.size() <= 300 &&
            incoming().removedCustomCardIds is list && incoming().removedCustomCardIds.size() <= 1000)
+          ||
+          (docId == 'dossierNotes' &&
+           incoming().keys().hasAll(['id', 'notesByCountryId', 'updatedAt']) &&
+           incoming().keys().hasOnly(['id', 'notesByCountryId', 'updatedAt', 'updatedBy']) &&
+           incoming().notesByCountryId is map &&
+           incoming().notesByCountryId.size() <= 300)
         );
       allow delete: if isBootstrappedAdmin() && isValidId(docId);
+    }
+
+    // 15. Top-level /dossierCatalog/{countryId} (Publicly readable sparse commercial overrides; strictly Admin-only writes)
+    match /dossierCatalog/{countryId} {
+      allow get: if isValidId(countryId);
+      allow list: if true;
+      allow create: if isBootstrappedAdmin() &&
+        isValidId(countryId) &&
+        isValidDossierProductOverride(countryId, incoming());
+      allow update: if isBootstrappedAdmin() &&
+        isValidId(countryId) &&
+        isValidDossierProductOverride(countryId, incoming()) &&
+        incoming().countryId == existing().countryId;
+      allow delete: if isBootstrappedAdmin() && isValidId(countryId);
     }
 
     // 14. Top-level /dmConversations/{conversationId} (Cross-device direct messaging strictly for participants & admins)

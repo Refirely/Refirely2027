@@ -15,6 +15,7 @@ import { DEFAULT_FINANCIAL_PORTFOLIO, WORLD_COUNTRIES } from '../../data/userAcc
 import { getUserEarnedBadges, getAllBadgesProgress } from '../../data/badgeDefinitions';
 import { calculateUnifiedFireMetrics } from '../../utils/fireCalculations';
 import { generateCountryDossierPdf } from '../../utils/exportCountryDossierPdf';
+import { resolveDossierProduct } from '../../utils/dossierCatalogService';
 import {
   DEFAULT_FREEDOM_QUIZ_STATE,
   FREEDOM_PRIORITY_OPTIONS,
@@ -165,6 +166,10 @@ export const AndroidAppShell: React.FC = () => {
     trackDossierDownload,
     exitAndroidAppPreview,
     isOwnerAdmin,
+    navigateToDossierPdf,
+    dossierStoreSettings,
+    dossierCatalogOverrides,
+    dossierDisplayCurrency,
   } = useApp();
 
   const isNativeCapacitor =
@@ -3059,6 +3064,24 @@ export const AndroidAppShell: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => {
+                      const resolved = resolveDossierProduct(
+                        dossierCountry,
+                        dossierStoreSettings,
+                        dossierCatalogOverrides[dossierCountry.id]
+                      );
+                      const activePrice = resolved.prices[dossierDisplayCurrency];
+                      const requiresEditionPage =
+                        !isOwnerAdmin &&
+                        (resolved.status === 'disabled' ||
+                          resolved.accessMode === 'preview_only' ||
+                          (resolved.accessMode === 'paid_premium' && !activePrice.isFree));
+                      if (requiresEditionPage) {
+                        setDossierCountry(null);
+                        exitAndroidAppPreview();
+                        navigateToDossierPdf(dossierCountry.id);
+                        return;
+                      }
+
                       const runMobileDownload = (freshSession?: {
                         userId: string;
                         userProfile: typeof userProfile;
@@ -3094,6 +3117,10 @@ export const AndroidAppShell: React.FC = () => {
                           },
                         });
                       };
+                      if (resolved.accessMode === 'public_free') {
+                        runMobileDownload();
+                        return;
+                      }
                       if (isGuestUser) {
                         openAuthModal(
                           'signup',

@@ -204,7 +204,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
                       {COMPLIANCE_BUSINESS_INFO.supportEmail}
                     </p>
                     <p className="text-[11px] text-slate-500">
-                      Reply within 2 business days
+                      Reply {COMPLIANCE_BUSINESS_INFO.responseSla.toLowerCase()}
                     </p>
                   </a>
 
