@@ -1,0 +1,8 @@
+{
+  "projectId": "demo-refirely",
+  "firestoreDatabaseId": "local-baseline",
+  "authDomain": "localhost",
+  "measurementId": "",
+  "apiKey": "local-demo-only",
+  "appId": "local-demo"
+}

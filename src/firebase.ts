@@ -1,6 +1,6 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, GoogleAuthProvider } from 'firebase/auth';
-import { initializeFirestore, getFirestore, doc, getDocFromServer } from 'firebase/firestore';
+import { connectAuthEmulator, getAuth, GoogleAuthProvider } from 'firebase/auth';
+import { connectFirestoreEmulator, initializeFirestore, getFirestore, doc, getDocFromServer } from 'firebase/firestore';
 import firebaseConfig from '../firebase-applet-config.json';
 
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
@@ -18,6 +18,16 @@ export const db = (() => {
   }
 })();
 export const auth = getAuth(app);
+// The isolated test copy substitutes a demo config before compilation.
+const localDemo = firebaseConfig.projectId === 'demo-refirely';
+if (localDemo) {
+  if (app.options.projectId !== firebaseConfig.projectId ||
+      firebaseConfig.firestoreDatabaseId !== 'local-baseline') {
+    throw new Error('Unexpected local Firebase configuration');
+  }
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099');
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+}
 export const googleProvider = new GoogleAuthProvider();
 
 export enum OperationType {
@@ -78,4 +88,4 @@ export async function testConnection() {
   }
 }
 
-testConnection();
+if (!localDemo) testConnection();
