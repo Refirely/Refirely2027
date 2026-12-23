@@ -42,6 +42,7 @@ import {
 import {
   BuyerNationalityId,
   getBuyerNationalityDossierBundle,
+  getDisplayNationalityName,
 } from '../data/buyerNationalityProfiles';
 import { generateBrandSvgString } from './exportBrandLogo';
 import {
@@ -545,7 +546,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const isSignedInMember = !commercialEdition && Boolean(isAuthenticated && currentUserId !== 'guest');
   const includeHealthcare = options.includeHealthcareAndInsurance ?? true;
   const includeEmergencyHelp = options.includeEmergencyHelpAndEmbassy ?? true;
-  const includeCustomisedForYou = options.includeCustomisedForYou ?? !commercialEdition;
+  const selectedTargetNationality = getDisplayNationalityName(buyerNationality);
+  const includeCustomisedForYou =
+    Boolean(selectedTargetNationality) && (options.includeCustomisedForYou ?? !commercialEdition);
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
   const verifiedDateFormatted = freshness.lastCollectedDate;
   const [{ logoDataUrl, iconDataUrl }, fontBundle, heroBanner] = await Promise.all([
@@ -1153,10 +1156,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const reception = getCountryExpatReceptionProfile(country);
   const soloFemale = getSoloFemaleCountryProfile(country);
   const emergencyHelp = getCountryEmergencyHelpProfile(country);
-  const effectiveViewerCountry = commercialEdition
+  const effectiveViewerCountry = selectedTargetNationality
+    ? selectedTargetNationality
+    : commercialEdition
     ? ''
     : (userProfile?.residingCountry || userProfile?.originCountry || '').trim();
-  const effectiveNationality = commercialEdition
+  const effectiveNationality = selectedTargetNationality
+    ? selectedTargetNationality
+    : commercialEdition
     ? ''
     : (
         userProfile?.digitalPassport?.nationality ||
@@ -1165,11 +1172,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         ''
       ).trim();
   const corridorReception =
-    isSignedInMember && effectiveViewerCountry
+    effectiveViewerCountry && (Boolean(selectedTargetNationality) || isSignedInMember)
       ? getCorridorReceptionNote(country, effectiveViewerCountry)
       : null;
   const embassyContact =
-    isSignedInMember && effectiveNationality
+    effectiveNationality && (Boolean(selectedTargetNationality) || isSignedInMember)
       ? resolveEmbassyHelpForNationality(country, effectiveNationality)
       : null;
   const currencyInfo = CANONICAL_EXCHANGE_RATES[country.id] || {
@@ -4619,13 +4626,28 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawChapterHeader(
       '18D',
-      buyerBundle ? `Customised for You: ${buyerBundle.headline}` : 'Customised for You: Embassy & Nationality Brief',
+      buyerBundle
+        ? `Customised for You: ${buyerBundle.headline}`
+        : selectedTargetNationality
+        ? `Customised for You: ${selectedTargetNationality} → ${country.name} Brief`
+        : 'Customised for You: Embassy & Nationality Brief',
       buyerBundle
         ? `${buyerBundle.nationalityLabel} — synchronized verbatim with the website Customised for You tab`
+        : selectedTargetNationality
+        ? `Consular contacts, lost-passport protocol & host-country reception tailored for ${selectedTargetNationality} citizens in ${country.name}`
         : `Nationality-specific consular contacts, lost-passport protocol & residence-corridor insights for ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );
+
+    if (!buyerBundle && selectedTargetNationality) {
+      drawCalloutBox(
+        `NATIONALITY BRIEF SCOPE — ${selectedTargetNationality.toUpperCase()}`,
+        `This chapter includes official ${selectedTargetNationality} Embassy/Consular contact guidance and ${country.name} host-country reception notes for travelers from ${selectedTargetNationality}. A full home-country tax, remittance, and document-legalisation brief for ${selectedTargetNationality} has not been added yet.`,
+        INDIGO_600,
+        INDIGO_LIGHT
+      );
+    }
 
     if (buyerBundle) {
       drawCalloutBox(

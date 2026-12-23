@@ -36,9 +36,15 @@ import {
 } from '../data/countryEmergencyHelp';
 import { getCountryDossierFreshness } from '../utils/dossierFreshness';
 import {
-  BUYER_NATIONALITY_OPTIONS,
   BuyerNationalityId,
+  GLOBAL_NEUTRAL_ID,
+  UNSET_NATIONALITY_SENTINEL,
+  buildAllCountryNationalityOptions,
   getBuyerNationalityDossierBundle,
+  getDisplayNationalityName,
+  getUserSavedNationality,
+  isGlobalNeutralOrUnset,
+  normalizeNationalitySelection,
 } from '../data/buyerNationalityProfiles';
 import { CountryFlag } from './CountryFlag';
 import { BrandLogo } from './BrandLogo';
@@ -95,7 +101,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   forceCommercialEdition = false,
   initialBuyerNationality = 'none',
 }) => {
-  const { trackDossierDownload, currentUserId, openAuthModal, isOwnerAdmin } = useApp();
+  const { trackDossierDownload, currentUserId, openAuthModal, isOwnerAdmin, countries } = useApp();
   const defaultCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
   const [commercialEdition, setCommercialEdition] = useState<boolean>(defaultCommercial);
   const [options, setOptions] = useState<DossierExportOptions>({
@@ -125,29 +131,33 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const [isGeneratingIndex, setIsGeneratingIndex] = useState(false);
   const [indexSuccess, setIndexSuccess] = useState(false);
   const [buyerNationality, setBuyerNationality] = useState<BuyerNationalityId>(
-    defaultCommercial ? 'none' : initialBuyerNationality
+    defaultCommercial ? GLOBAL_NEUTRAL_ID : normalizeNationalitySelection(initialBuyerNationality)
   );
 
   useEffect(() => {
     if (isOpen) {
       preloadDossierBrandAssets();
       const shouldBeCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
+      const savedNat = !shouldBeCommercial ? getUserSavedNationality(userProfile) : '';
+      const nextNat = shouldBeCommercial
+        ? GLOBAL_NEUTRAL_ID
+        : !isGlobalNeutralOrUnset(initialBuyerNationality)
+        ? normalizeNationalitySelection(initialBuyerNationality)
+        : savedNat
+        ? normalizeNationalitySelection(savedNat)
+        : GLOBAL_NEUTRAL_ID;
       setCommercialEdition(shouldBeCommercial);
-      setBuyerNationality(shouldBeCommercial ? 'none' : initialBuyerNationality);
+      setBuyerNationality(nextNat);
       setOptions(prev => ({
         ...prev,
         includePersonalReadinessAndJournal: !shouldBeCommercial,
-        includeCustomisedForYou: shouldBeCommercial
-          ? false
-          : initialBuyerNationality !== 'none'
-          ? true
-          : !shouldBeCommercial,
+        includeCustomisedForYou: !isGlobalNeutralOrUnset(nextNat),
       }));
       setExportSuccess(false);
       setPreviewSuccess(false);
       setIndexSuccess(false);
     }
-  }, [isOpen, forceCommercialEdition, isOwnerAdmin, initialBuyerNationality]);
+  }, [isOpen, forceCommercialEdition, isOwnerAdmin, initialBuyerNationality, userProfile]);
 
   const faqs = useMemo(() => getFaqsForCountry(country), [country]);
   const shortVisas = useMemo(() => getShortTermVisasForCountry(country), [country]);
@@ -164,37 +174,42 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     [country.id, country.name, country.lastVerified]
   );
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
-  const effectiveViewerCountry = commercialEdition
+  const activeCountryName = isGlobalNeutralOrUnset(buyerNationality)
     ? ''
-    : (userProfile?.residingCountry || userProfile?.originCountry || '').trim();
-  const effectiveNationality = commercialEdition
-    ? ''
-    : (
-        userProfile?.digitalPassport?.nationality ||
-        userProfile?.originCountry ||
-        userProfile?.residingCountry ||
-        ''
-      ).trim();
+    : getDisplayNationalityName(buyerNationality);
+  const showAnyCountryDropdown = Boolean(isOwnerAdmin || forceCommercialEdition || commercialEdition);
+  const savedNationalityRaw = !showAnyCountryDropdown ? getUserSavedNationality(userProfile) : '';
+  const savedNationalityNormalized = savedNationalityRaw
+    ? normalizeNationalitySelection(savedNationalityRaw)
+    : '';
+  const savedNationalityLabel = savedNationalityRaw
+    ? getDisplayNationalityName(savedNationalityRaw)
+    : '';
+  const nationalityDropdownOptions = useMemo(() => {
+    if (showAnyCountryDropdown) {
+      return buildAllCountryNationalityOptions(countries);
+    }
+    return [
+      { id: GLOBAL_NEUTRAL_ID, label: 'Global Neutral (None Selected)' },
+      savedNationalityLabel
+        ? { id: savedNationalityNormalized, label: `Your Nationality (${savedNationalityLabel})` }
+        : { id: UNSET_NATIONALITY_SENTINEL, label: 'Your Nationality (Not set yet)' },
+    ];
+  }, [showAnyCountryDropdown, countries, savedNationalityLabel, savedNationalityNormalized]);
   const corridorReception = useMemo(
-    () =>
-      !commercialEdition && isSignedInMember && effectiveViewerCountry
-        ? getCorridorReceptionNote(country, effectiveViewerCountry)
-        : null,
-    [country, commercialEdition, isSignedInMember, effectiveViewerCountry]
+    () => (activeCountryName ? getCorridorReceptionNote(country, activeCountryName) : null),
+    [country, activeCountryName]
   );
   const embassyContact = useMemo(
-    () =>
-      !commercialEdition && isSignedInMember && effectiveNationality
-        ? resolveEmbassyHelpForNationality(country, effectiveNationality)
-        : null,
-    [country, commercialEdition, isSignedInMember, effectiveNationality]
+    () => (activeCountryName ? resolveEmbassyHelpForNationality(country, activeCountryName) : null),
+    [country, activeCountryName]
   );
   const buyerNationalityBundle = useMemo(
     () =>
-      options.includeCustomisedForYou
+      activeCountryName && options.includeCustomisedForYou
         ? getBuyerNationalityDossierBundle(country, buyerNationality)
         : null,
-    [country, options.includeCustomisedForYou, buyerNationality]
+    [country, activeCountryName, options.includeCustomisedForYou, buyerNationality]
   );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
@@ -222,6 +237,16 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   if (!isOpen) return null;
 
   const toggleOption = (key: keyof DossierExportOptions) => {
+    if (key === 'includeCustomisedForYou') {
+      if (options.includeCustomisedForYou) {
+        setBuyerNationality(GLOBAL_NEUTRAL_ID);
+        setOptions(prev => ({ ...prev, includeCustomisedForYou: false }));
+      } else if (activeCountryName) {
+        setOptions(prev => ({ ...prev, includeCustomisedForYou: true }));
+      }
+      setExportSuccess(false);
+      return;
+    }
     setOptions(prev => ({ ...prev, [key]: !prev[key] }));
     setExportSuccess(false);
   };
@@ -244,7 +269,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       includeRelocationFaqs: true,
       includeCommunityAndMeetups: true,
       includeEmergencyHelpAndEmbassy: true,
-      includeCustomisedForYou: !commercialEdition,
+      includeCustomisedForYou: Boolean(activeCountryName),
     });
   };
 
@@ -254,7 +279,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       setOptions(curr => ({
         ...curr,
         includePersonalReadinessAndJournal: !next,
-        includeCustomisedForYou: !next,
+        includeCustomisedForYou: Boolean(activeCountryName),
       }));
       setExportSuccess(false);
       return next;
@@ -1372,20 +1397,24 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                     </div>
                     <div className="p-3 rounded-xl bg-violet-50/50 border border-violet-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px]">
                       <span className="font-bold text-violet-950">
-                        Reader / Buyer Nationality for Ch. 18D (default: Global Neutral)
+                        {showAnyCountryDropdown
+                          ? 'Target Nationality for Ch. 18D (Global Neutral or any country)'
+                          : 'Reader Nationality for Ch. 18D'}
                       </span>
                       <select
                         value={buyerNationality}
                         onChange={e => {
-                          const next = e.target.value as BuyerNationalityId;
+                          const next = e.target.value;
                           setBuyerNationality(next);
-                          if (next !== 'none' && !options.includeCustomisedForYou) {
-                            setOptions(prev => ({ ...prev, includeCustomisedForYou: true }));
-                          }
+                          setOptions(prev => ({
+                            ...prev,
+                            includeCustomisedForYou: !isGlobalNeutralOrUnset(next),
+                          }));
+                          setExportSuccess(false);
                         }}
-                        className="rounded-lg border border-violet-300 bg-white px-2.5 py-1.5 font-bold text-slate-900"
+                        className="rounded-lg border border-violet-300 bg-white px-2.5 py-1.5 font-bold text-slate-900 max-w-full sm:max-w-[260px]"
                       >
-                        {BUYER_NATIONALITY_OPTIONS.map(opt => (
+                        {nationalityDropdownOptions.map(opt => (
                           <option key={opt.id} value={opt.id}>
                             {opt.label}
                           </option>

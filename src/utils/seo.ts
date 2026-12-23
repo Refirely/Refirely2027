@@ -47,6 +47,7 @@ const VALID_VIEWS: AppView[] = [
   'landing',
   'explore',
   'country-detail',
+  'dossier-pdf',
   'compare',
   'fire-calculator',
   'scout',
@@ -69,6 +70,13 @@ const VALID_VIEWS: AppView[] = [
  */
 export function getCountryUrl(countryId: string): string {
   return `/country/${encodeURIComponent(countryId)}`;
+}
+
+/**
+ * Returns the clean shareable path href for a country's dedicated PDF dossier edition page (`/dossier/<id>`).
+ */
+export function getDossierPdfUrl(countryId: string): string {
+  return `/dossier/${encodeURIComponent(countryId)}`;
 }
 
 export { PUBLIC_SITE_ORIGIN };
@@ -118,6 +126,9 @@ export function getViewUrl(view: AppView, countryId?: string, profileSlug?: stri
   }
   if (view === 'country-detail' && countryId) {
     return getCountryUrl(countryId);
+  }
+  if (view === 'dossier-pdf' && countryId) {
+    return getDossierPdfUrl(countryId);
   }
   if (view === 'landing') {
     return '/';
@@ -200,9 +211,19 @@ export function parseUrlToRoute(countries: Country[]): {
     return { view: 'public-profile', profileSlug: decodeURIComponent(rawPathSegments[1]) };
   }
 
+  if (pathSegments.length >= 2 && (pathSegments[0] === 'dossier' || pathSegments[0] === 'dossiers' || pathSegments[0] === 'pdf')) {
+    const matched = findMatchingCountry(pathSegments[1]);
+    if (matched) {
+      return { view: 'dossier-pdf', countryId: matched.id };
+    }
+  }
+
   if (pathSegments.length >= 2 && (pathSegments[0] === 'country' || pathSegments[0] === 'countries' || pathSegments[0] === 'haven')) {
     const matched = findMatchingCountry(pathSegments[1]);
     if (matched) {
+      if (pathSegments[2] === 'pdf' || pathSegments[2] === 'dossier' || pathSegments[2] === 'edition') {
+        return { view: 'dossier-pdf', countryId: matched.id };
+      }
       return { view: 'country-detail', countryId: matched.id };
     }
   }
@@ -987,13 +1008,30 @@ export function updatePageSeo(
     activeImageAlt = isThailand
       ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
       : `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;
+  } else if (currentView === 'dossier-pdf' && selectedCountry) {
+    title = `${selectedCountry.name} Retirement Dossier PDF Edition | ReFirely`;
+    description = `Preview chapters, table of contents, and download the complete illustrated ${selectedCountry.name} retirement and relocation PDF dossier on ReFirely.`;
+    keywords = `${selectedCountry.name} PDF dossier, ${selectedCountry.name} retirement guide download, ${selectedCountry.name} relocation ebook, ReFirely ${selectedCountry.name} dossier`;
+    canonicalUrl = `${origin}/dossier/${encodeURIComponent(selectedCountry.id)}`;
+    ogUrl = canonicalUrl;
+    const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]);
+    activeImage = hasCuratedCountryOg
+      ? `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`
+      : selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
+        ? selectedCountry.imageUrl
+        : STATIC_PAGE_SEO.explore.ogImage;
+    activeImageType = 'image/jpeg';
+    activeImageWidth = '1200';
+    activeImageHeight = '630';
+    activeImageAlt = `${selectedCountry.name} Illustrated PDF Dossier Edition – ReFirely`;
   } else if (currentView === 'public-profile') {
     // Public profile SEO is managed directly by updatePublicProfileSeo once the member resolves
     return;
   } else if (
     currentView !== 'landing' &&
     currentView !== 'admin' &&
-    currentView !== 'country-detail'
+    currentView !== 'country-detail' &&
+    currentView !== 'dossier-pdf'
   ) {
     const cfg = STATIC_PAGE_SEO[currentView];
     if (cfg) {
@@ -1382,6 +1420,7 @@ const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   landing: ['#14b8a6', '#6366f1', '#d946ef', '#f59e0b'],
   explore: ['#10b981', '#06b6d4', '#6366f1', '#f97316'],
   'country-detail': ['#f59e0b', '#f43f5e', '#8b5cf6', '#14b8a6'],
+  'dossier-pdf': ['#0d9488', '#4f46e5', '#f59e0b', '#0f172a'],
   compare: ['#6366f1', '#a855f7', '#ec4899', '#14b8a6'],
   'fire-calculator': ['#f59e0b', '#ea580c', '#10b981', '#6366f1'],
   scout: ['#14b8a6', '#6366f1', '#f59e0b', '#10b981'],

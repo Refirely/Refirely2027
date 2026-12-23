@@ -1,13 +1,16 @@
 import { Country } from '../types';
 import { CANONICAL_EXCHANGE_RATES } from './dossierDataRegistry';
 
-export type BuyerNationalityId = 'none' | 'india';
+export type BuyerNationalityId = string;
 
 export interface BuyerNationalityOption {
   id: BuyerNationalityId;
   label: string;
   description: string;
 }
+
+export const GLOBAL_NEUTRAL_ID: BuyerNationalityId = 'none';
+export const UNSET_NATIONALITY_SENTINEL: BuyerNationalityId = '__unset__';
 
 export const BUYER_NATIONALITY_OPTIONS: BuyerNationalityOption[] = [
   {
@@ -21,6 +24,72 @@ export const BUYER_NATIONALITY_OPTIONS: BuyerNationalityOption[] = [
     description: 'Adds LRS, TCS, Indian tax residency, DTAA check, MEA apostille/legalisation & Indian passport notes inside the Customised chapter only.',
   },
 ];
+
+export function isIndiaNationality(value?: string | null): boolean {
+  const clean = (value || '').trim().toLowerCase();
+  return clean === 'india' || clean === 'indian' || clean === 'in';
+}
+
+export function isGlobalNeutralOrUnset(value?: string | null): boolean {
+  const clean = (value || '').trim().toLowerCase();
+  return !clean || clean === 'none' || clean === '__unset__';
+}
+
+export function normalizeNationalitySelection(value?: string | null): BuyerNationalityId {
+  const clean = (value || '').trim();
+  if (!clean || clean.toLowerCase() === 'none' || clean === '__unset__') {
+    return 'none';
+  }
+  if (isIndiaNationality(clean)) {
+    return 'india';
+  }
+  return clean;
+}
+
+export function getDisplayNationalityName(value?: string | null): string {
+  const clean = (value || '').trim();
+  if (!clean || clean.toLowerCase() === 'none' || clean === '__unset__') {
+    return '';
+  }
+  if (isIndiaNationality(clean)) {
+    return 'India';
+  }
+  return clean;
+}
+
+export function getUserSavedNationality(userProfile?: {
+  digitalPassport?: { nationality?: string };
+  originCountry?: string;
+  residingCountry?: string;
+} | null): string {
+  if (!userProfile) return '';
+  return (
+    userProfile.digitalPassport?.nationality ||
+    userProfile.originCountry ||
+    userProfile.residingCountry ||
+    ''
+  ).trim();
+}
+
+export function buildAllCountryNationalityOptions(
+  countries: Array<{ name: string }>
+): Array<{ id: string; label: string }> {
+  const uniqueNames = new Set<string>();
+  for (const c of countries) {
+    const trimmed = c?.name?.trim();
+    if (trimmed) uniqueNames.add(trimmed);
+  }
+  const sorted = Array.from(uniqueNames).sort((a, b) => a.localeCompare(b));
+  return [
+    { id: 'none', label: 'Global Neutral (None Selected)' },
+    ...sorted.map(name => ({
+      id: isIndiaNationality(name) ? 'india' : name,
+      label: isIndiaNationality(name)
+        ? 'India (Full Buyer Brief + Embassy & Reception)'
+        : `${name} (Embassy & Host Reception)`,
+    })),
+  ];
+}
 
 export interface NationalitySectionRow {
   category: string;
@@ -135,11 +204,11 @@ export function getBuyerNationalityDossierBundle(
   country: Country,
   nationalityId: BuyerNationalityId = 'none'
 ): BuyerNationalityDossierBundle | null {
-  if (!nationalityId || nationalityId === 'none') {
+  if (isGlobalNeutralOrUnset(nationalityId)) {
     return null;
   }
 
-  if (nationalityId === 'india') {
+  if (isIndiaNationality(nationalityId)) {
     const inr = getInrPerUsdInfo();
     const localFx = CANONICAL_EXCHANGE_RATES[country.id];
     const localRate = localFx?.rate ?? 1;

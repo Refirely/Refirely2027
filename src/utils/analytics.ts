@@ -74,6 +74,8 @@ export function trackPageView(
   const pagePath =
     view === 'country-detail' && selectedCountry
       ? `/country/${encodeURIComponent(selectedCountry.id)}`
+      : view === 'dossier-pdf' && selectedCountry
+      ? `/dossier/${encodeURIComponent(selectedCountry.id)}`
       : view === 'landing'
       ? '/'
       : view === 'visa-check' && typeof window !== 'undefined' && window.location.pathname.startsWith('/visa-check')

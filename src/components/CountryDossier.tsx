@@ -12,17 +12,22 @@ import { CountryFinancesAndTaxesTab } from './CountryFinancesAndTaxesTab';
 import { CountryHousingAndRentalTab } from './CountryHousingAndRentalTab';
 import { CountryFoodAndGastronomyTab } from './CountryFoodAndGastronomyTab';
 import { CountryLifestyleAndDatingSection } from './CountryLifestyleAndDatingSection';
-import { CountryDossierPdfModal } from './CountryDossierPdfModal';
 import { CountryFlag } from './CountryFlag';
 import { getCountryPhotoConfig } from './CountryThumbnail';
-import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
+import { DossierBookShowcase } from './DossierBookShowcase';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import { CountryExpatReceptionCard } from './CountryExpatReceptionCard';
 import { CountrySoloFemaleTab } from './CountrySoloFemaleTab';
 import { CountryEmergencyHelpTab } from './CountryEmergencyHelpTab';
 import { CountryCustomisedForYouTab } from './CountryCustomisedForYouTab';
-import { BuyerNationalityId } from '../data/buyerNationalityProfiles';
+import {
+  BuyerNationalityId,
+  GLOBAL_NEUTRAL_ID,
+  getUserSavedNationality,
+  isGlobalNeutralOrUnset,
+  normalizeNationalitySelection,
+} from '../data/buyerNationalityProfiles';
 import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -91,6 +96,8 @@ const TOWN_CARD_ACCENTS = [
 export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const {
     setCurrentView,
+    navigateToDossierPdf,
+    countries,
     currentPersona,
     setCurrentPersona,
     isCountrySaved,
@@ -104,6 +111,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     userProfile,
     currentUserId,
     isAuthenticated,
+    isOwnerAdmin,
     openAuthModal,
     toggleRsvpMeetup,
     thailandMentorsEnabled,
@@ -142,10 +150,31 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'community'
     | 'customised'
   >('overview');
-  const [selectedBuyerNationality, setSelectedBuyerNationality] =
-    useState<BuyerNationalityId>('none');
-  const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
+  const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
+  const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';
+  const [selectedBuyerNationality, setSelectedBuyerNationality] = useState<BuyerNationalityId>(() => {
+    if (isOwnerAdmin) return GLOBAL_NEUTRAL_ID;
+    return savedUserNationality
+      ? normalizeNationalitySelection(savedUserNationality)
+      : GLOBAL_NEUTRAL_ID;
+  });
   const [copiedLink, setCopiedLink] = useState(false);
+
+  // Auto-select saved nationality when a signed-in member loads or updates their profile
+  useEffect(() => {
+    if (isOwnerAdmin) return;
+    if (savedUserNationality) {
+      setSelectedBuyerNationality(normalizeNationalitySelection(savedUserNationality));
+    } else {
+      setSelectedBuyerNationality(GLOBAL_NEUTRAL_ID);
+    }
+  }, [country.id, isOwnerAdmin, savedUserNationality]);
+
+  const openDossierPdfPage = (nationality?: BuyerNationalityId) => {
+    const raw = nationality ?? selectedBuyerNationality;
+    const resolved = isGlobalNeutralOrUnset(raw) ? GLOBAL_NEUTRAL_ID : raw;
+    navigateToDossierPdf(country.id, resolved);
+  };
 
   const saved = isCountrySaved(country.id);
   const compared = isCountryCompared(country.id);
@@ -264,7 +293,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             <motion.button
               whileHover={{ y: -1, scale: 1.02 }}
               whileTap={{ scale: 0.96 }}
-              onClick={() => setIsPdfModalOpen(true)}
+              onClick={() => openDossierPdfPage()}
               className="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500 hover:from-teal-600 hover:to-amber-600 text-white transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
               title={`Export complete ${country.name} master retirement dossier as a formatted PDF (${freshness.editionVersion})`}
             >
@@ -570,8 +599,17 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               </div>
             </div>
 
-            {/* Seamlessly Merged Below Hero Photo: Personalized Match Evaluation (Guests Only) */}
-            <HavenMatcherPromoCard variant="dossier" countryName={country.name} embedded />
+            {/* Seamlessly Merged Below Hero Photo: Animated 3D E-Book Dossier Showcase */}
+            <DossierBookShowcase
+              country={country}
+              pageCount={38}
+              variant="hero"
+              onOpenEdition={() => openDossierPdfPage()}
+              onOpenContents={() => openDossierPdfPage()}
+              isAuthenticated={Boolean(isAuthenticated && currentUserId !== 'guest')}
+              onSignUp={() => openAuthModal('signup')}
+              onSignIn={() => openAuthModal('login')}
+            />
           </div>
 
           {/* Section Navigation Tabs (Animated Segmented Controls — Full Visibility & Responsive Wrap) */}
@@ -701,7 +739,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     <motion.button
                       whileHover={{ scale: 1.02, y: -1 }}
                       whileTap={{ scale: 0.97 }}
-                      onClick={() => setIsPdfModalOpen(true)}
+                      onClick={() => openDossierPdfPage()}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-teal-50 via-indigo-50 to-amber-50 hover:from-teal-100 hover:to-amber-100 text-indigo-950 border border-indigo-200/80 text-xs font-bold transition-all self-start sm:self-auto cursor-pointer shadow-2xs"
                     >
                       <FileText className="w-3.5 h-3.5 text-indigo-600" />
@@ -1730,9 +1768,14 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 country={country}
                 selectedNationality={selectedBuyerNationality}
                 onChangeNationality={setSelectedBuyerNationality}
-                onOpenPdfModal={() => setIsPdfModalOpen(true)}
+                onOpenPdfModal={() => openDossierPdfPage(selectedBuyerNationality)}
                 savedPassportNationality={userProfile.digitalPassport?.nationality}
-                savedResidenceCountry={userProfile.residingCountry}
+                savedResidenceCountry={userProfile.residingCountry || userProfile.originCountry}
+                isOwnerAdmin={isOwnerAdmin}
+                isAuthenticated={isSignedInMember}
+                countries={countries}
+                onOpenDashboard={() => setCurrentView('dashboard')}
+                onOpenSignIn={() => openAuthModal('login')}
               />
             )}
 
@@ -2259,20 +2302,6 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
           </div>
         </div>
       </main>
-
-      {/* Complete Country Dossier PDF Export & Preview Studio Modal */}
-      <CountryDossierPdfModal
-        country={country}
-        isOpen={isPdfModalOpen}
-        onClose={() => setIsPdfModalOpen(false)}
-        userProfile={userProfile}
-        isAuthenticated={isAuthenticated}
-        journalEntry={journalEntries[country.id]}
-        threads={countryThreads}
-        meetups={countryMeetups}
-        discreetLifestyleEnabled={true}
-        initialBuyerNationality={selectedBuyerNationality}
-      />
     </div>
   );
 };

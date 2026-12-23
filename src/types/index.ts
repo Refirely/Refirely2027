@@ -15,6 +15,7 @@ export type ViewState =
   | 'landing'
   | 'explore'
   | 'country-detail'
+  | 'dossier-pdf'
   | 'compare'
   | 'fire-calculator'
   | 'scout'

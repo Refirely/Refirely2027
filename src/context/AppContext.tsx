@@ -8,6 +8,7 @@ import {
   CommunityMemberRole, UserSocialToggles, CloudOrphanRecord
 } from '../types';
 import type { ShareFireCardPayload } from '../components/ShareableFireCardModal';
+import type { BuyerNationalityId } from '../data/buyerNationalityProfiles';
 import { INITIAL_COUNTRIES } from '../data/countries';
 import { getCountryTravelLeisureScore } from '../data/countryTravelMobility';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -67,6 +68,7 @@ export type AppView =
   | 'landing'
   | 'explore' 
   | 'country-detail' 
+  | 'dossier-pdf'
   | 'compare' 
   | 'fire-calculator'
   | 'scout'
@@ -108,6 +110,8 @@ interface AppContextType {
   activeCountryId: string;
   setActiveCountryId: (id: string) => void;
   navigateToCountry: (id: string) => void;
+  navigateToDossierPdf: (id: string, buyerNationality?: BuyerNationalityId) => void;
+  pendingDossierNationality: BuyerNationalityId;
 
   // Data & Countries
   countries: Country[];
@@ -506,6 +510,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [pendingPublicProfileSlug, setPendingPublicProfileSlug] = useState<string | null>(
     initialRoute.profileSlug || null
   );
+  const [pendingDossierNationality, setPendingDossierNationality] =
+    useState<BuyerNationalityId>('none');
   const isPopStateNavigationRef = React.useRef<boolean>(false);
 
   const [isAndroidApp, setIsAndroidApp] = useState<boolean>(() => checkIsAndroidApp());
@@ -566,7 +572,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isPopStateNavigationRef.current = false;
       return;
     }
-    const baseTargetUrl = getViewUrl(currentView, currentView === 'country-detail' ? activeCountryId : undefined);
+    const baseTargetUrl = getViewUrl(
+      currentView,
+      currentView === 'country-detail' || currentView === 'dossier-pdf' ? activeCountryId : undefined
+    );
     const currentParams = new URLSearchParams(window.location.search);
     const hasAndroidPreviewParam =
       typeof window !== 'undefined' &&
@@ -3956,6 +3965,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const navigateToDossierPdf = (id: string, buyerNationality?: BuyerNationalityId) => {
+    setActiveCountryId(id);
+    setPendingDossierNationality(buyerNationality ?? 'none');
+    setCurrentView('dossier-pdf');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const selectedCountry = countries.find(c => c.id === activeCountryId) || countries[0];
 
   const updateCountry = (updated: Country) => {
@@ -6476,6 +6492,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeCountryId,
         setActiveCountryId,
         navigateToCountry,
+        navigateToDossierPdf,
+        pendingDossierNationality,
         countries,
         selectedCountry,
         updateCountry,

@@ -49,6 +49,9 @@ const DirectoryExplorer = lazyWithRetry(() =>
 const CountryDossier = lazyWithRetry(() =>
   import('./components/CountryDossier').then(m => ({ default: m.CountryDossier }))
 );
+const CountryDossierPdfPage = lazyWithRetry(() =>
+  import('./components/CountryDossierPdfPage').then(m => ({ default: m.CountryDossierPdfPage }))
+);
 const CompareStudio = lazyWithRetry(() =>
   import('./components/CompareStudio').then(m => ({ default: m.CompareStudio }))
 );
@@ -112,6 +115,7 @@ const MainContent: React.FC = () => {
     isOwnerAdmin,
     toggleRole,
     navigateToCountry,
+    pendingDossierNationality,
     isAuthenticated,
     currentUserId,
     currentPersona,
@@ -228,6 +232,8 @@ const MainContent: React.FC = () => {
                 key={
                   currentView === 'country-detail'
                     ? `country-${selectedCountry?.id}`
+                    : currentView === 'dossier-pdf'
+                    ? `dossier-pdf-${selectedCountry?.id}`
                     : currentView === 'public-profile'
                     ? `profile-${selectedPublicProfileId || pendingPublicProfileSlug || 'view'}`
                     : currentView
@@ -241,6 +247,15 @@ const MainContent: React.FC = () => {
                 {currentView === 'explore' && <DirectoryExplorer />}
                 {currentView === 'country-detail' &&
                   (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}
+                {currentView === 'dossier-pdf' &&
+                  (selectedCountry ? (
+                    <CountryDossierPdfPage
+                      country={selectedCountry}
+                      initialBuyerNationality={pendingDossierNationality}
+                    />
+                  ) : (
+                    <DirectoryExplorer />
+                  ))}
                 {currentView === 'compare' && <CompareStudio />}
                 {currentView === 'fire-calculator' && <FireCalculatorPage />}
                 {currentView === 'scout' && <ScoutHopPlanner />}
@@ -290,6 +305,7 @@ const MainContent: React.FC = () => {
           currentView !== 'community' &&
           currentView !== 'become-a-mentor' &&
           currentView !== 'admin' &&
+          currentView !== 'dossier-pdf' &&
           !(currentView === 'country-detail' && selectedCountry?.id === 'thailand') && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
               <ThailandInsiderBanner
