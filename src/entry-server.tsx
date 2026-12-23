@@ -28,6 +28,12 @@ import { DEFAULT_ACCOUNTS, isPublicMemberAccount } from './data/userAccounts';
 import { sanitizePublicBio } from './utils/privacySanitizer';
 import { EMBEDDED_OG_ASSETS } from '../scripts/embeddedOgAssets';
 import { FireCalculatorGuideSection } from './components/FireCalculatorGuideSection';
+import { CompliancePage } from './components/CompliancePage';
+import {
+  COMPLIANCE_PAGE_IDS,
+  COMPLIANCE_BUSINESS_INFO,
+  type CompliancePageId,
+} from './data/complianceContent';
 import {
   FIRE_CALCULATOR_FAQS,
   FIRE_CALCULATOR_HOWTO_STEPS,
@@ -139,6 +145,15 @@ const STATIC_VIEWS: StaticPageSeoConfig['view'][] = [
   'iq-quiz',
   'dashboard',
   'messages',
+  'about',
+  'contact',
+  'methodology',
+  'terms',
+  'privacy',
+  'refund-policy',
+  'delivery-policy',
+  'disclaimer',
+  'cookie-policy',
 ];
 
 function escapeXml(unsafe: string): string {
@@ -188,10 +203,20 @@ function SsrShell({ children }: { children: React.ReactNode }) {
             <a href="/explore" className="hover:text-indigo-600">Countries</a>
             <a href="/fire-calculator" className="hover:text-indigo-600">FIRE Math</a>
             <a href="/visa-check" className="hover:text-indigo-600">Visa Rules</a>
-            <a href="/become-a-mentor" className="hover:text-indigo-600">Become a Mentor</a>
-            <a href="/meetups" className="hover:text-indigo-600">Meetups</a>
+            <a href="/about" className="hover:text-indigo-600">About</a>
+            <a href="/contact" className="hover:text-indigo-600">Contact</a>
+            <a href="/methodology" className="hover:text-indigo-600">Methodology</a>
+            <a href="/terms" className="hover:text-indigo-600">Terms</a>
+            <a href="/privacy" className="hover:text-indigo-600">Privacy</a>
+            <a href="/refund-policy" className="hover:text-indigo-600">Refunds</a>
+            <a href="/delivery-policy" className="hover:text-indigo-600">Delivery</a>
+            <a href="/disclaimer" className="hover:text-indigo-600">Disclaimer</a>
+            <a href="/cookie-policy" className="hover:text-indigo-600">Cookies</a>
             <a href="/sitemap.xml" className="hover:text-indigo-600">Sitemap</a>
           </nav>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 pb-6 text-xs text-slate-500">
+          {COMPLIANCE_BUSINESS_INFO.businessStructure} · {COMPLIANCE_BUSINESS_INFO.supportEmail}
         </div>
       </footer>
     </div>
@@ -954,9 +979,13 @@ function renderCountryPage(country: Country): RenderResult {
 function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResult {
   const cfg = STATIC_PAGE_SEO[viewKey];
   const isPrivateView = viewKey === 'dashboard' || viewKey === 'messages';
+  const isComplianceView = COMPLIANCE_PAGE_IDS.includes(viewKey as CompliancePageId);
   const canonicalUrl = `${PUBLIC_SITE_ORIGIN}${cfg.path}`;
 
   const html = renderToString(
+    isComplianceView ? (
+      <CompliancePage pageId={viewKey as CompliancePageId} />
+    ) : (
     <SsrShell>
       <section className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
         <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">{cfg.schemaName}</h1>
@@ -1023,6 +1052,7 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
         </div>
       )}
     </SsrShell>
+    )
   );
 
   return {
@@ -1412,6 +1442,15 @@ export function generateSitemapXml(todayDate: string): string {
     { loc: `${PUBLIC_SITE_ORIGIN}/digital-passport`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
     { loc: `${PUBLIC_SITE_ORIGIN}/iq-quiz`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/meetups`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/about`, lastmod: todayDate, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/contact`, lastmod: todayDate, changefreq: 'monthly', priority: '0.75' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/methodology`, lastmod: todayDate, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/terms`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/privacy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/refund-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/delivery-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/disclaimer`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/cookie-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.5' },
   ];
 
   for (const corridor of FEATURED_VISA_CORRIDORS) {

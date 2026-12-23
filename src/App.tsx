@@ -18,6 +18,11 @@ import { ShareableFireCardModal } from './components/ShareableFireCardModal';
 import { updatePageSeo, getCountryUrl, getViewUrl } from './utils/seo';
 import { initGoogleAnalytics, trackPageView } from './utils/analytics';
 import { initGlobalRangeSliderFill, syncAllRangeInputs } from './utils/rangeSliderFill';
+import {
+  COMPLIANCE_BUSINESS_INFO,
+  COMPLIANCE_PAGE_IDS,
+  type CompliancePageId,
+} from './data/complianceContent';
 import { Download, Award } from 'lucide-react';
 
 function lazyWithRetry<T extends React.ComponentType<any>>(
@@ -93,6 +98,9 @@ const BecomeMentorPage = lazyWithRetry(() =>
 );
 const GlobalFreedomIqQuiz = lazyWithRetry(() =>
   import('./components/GlobalFreedomIqQuiz').then(m => ({ default: m.GlobalFreedomIqQuiz }))
+);
+const CompliancePage = lazyWithRetry(() =>
+  import('./components/CompliancePage').then(m => ({ default: m.CompliancePage }))
 );
 const AndroidAppShell = lazyWithRetry(() =>
   import('./components/android/AndroidAppShell').then(m => ({ default: m.AndroidAppShell }))
@@ -287,6 +295,19 @@ const MainContent: React.FC = () => {
                     <LandingPage />
                   )
                 )}
+                {COMPLIANCE_PAGE_IDS.includes(currentView as CompliancePageId) && (
+                  <CompliancePage
+                    pageId={currentView as CompliancePageId}
+                    onNavigate={targetId => {
+                      setCurrentView(targetId);
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    onBackHome={() => {
+                      setCurrentView('landing');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                  />
+                )}
                 {currentView === 'admin' && (
                   isOwnerAdmin ? (
                     <AdminDashboard onOpenBrandKit={() => setBrandKitOpen(true)} />
@@ -306,6 +327,7 @@ const MainContent: React.FC = () => {
           currentView !== 'become-a-mentor' &&
           currentView !== 'admin' &&
           currentView !== 'dossier-pdf' &&
+          !COMPLIANCE_PAGE_IDS.includes(currentView as CompliancePageId) &&
           !(currentView === 'country-detail' && selectedCountry?.id === 'thailand') && (
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-12">
               <ThailandInsiderBanner
@@ -341,10 +363,10 @@ const MainContent: React.FC = () => {
       <footer className="relative bg-white text-slate-600 border-t border-indigo-100 text-xs py-12 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-500 via-50% to-amber-500" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-slate-100">
             
             {/* Col 1: Wordmark & Purpose */}
-            <div className="space-y-3">
+            <div className="space-y-3 sm:col-span-2 lg:col-span-1">
               <a
                 href={getViewUrl(isOwnerAdmin ? 'admin' : 'landing')}
                 onClick={(e) => handleSpaViewClick(e, isOwnerAdmin ? 'admin' : 'landing')}
@@ -354,11 +376,30 @@ const MainContent: React.FC = () => {
                 <BrandLogo variant="full" size="md" showTagline />
               </a>
               <p className="text-slate-500 text-xs leading-relaxed">
-                Objective empirical guidance and expat community connections for prospective retirees evaluating relocation worldwide.
+                Independent relocation research, interactive planning tools, and digital country dossiers for retirees and remote professionals worldwide.
+              </p>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Support:{' '}
+                <a
+                  href={`mailto:${COMPLIANCE_BUSINESS_INFO.supportEmail}`}
+                  className="font-semibold text-indigo-700 hover:underline"
+                >
+                  {COMPLIANCE_BUSINESS_INFO.supportEmail}
+                </a>
+                <br />
+                Phone / WhatsApp:{' '}
+                <a
+                  href={COMPLIANCE_BUSINESS_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-slate-700 hover:text-emerald-700 hover:underline"
+                >
+                  {COMPLIANCE_BUSINESS_INFO.supportPhoneDisplay}
+                </a>
               </p>
             </div>
 
-            {/* Col 2: Havens by Region */}
+            {/* Col 2: Top Havens */}
             <div className="space-y-2">
               <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
@@ -373,83 +414,87 @@ const MainContent: React.FC = () => {
               </ul>
             </div>
 
-            {/* Col 3: Explore, Quiz & Community */}
+            {/* Col 3: Explore & Community */}
             <div className="space-y-2">
               <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
-                <span>Explore &amp; Community</span>
+                <span>Explore</span>
               </span>
               <ul className="space-y-1.5">
-                <li>
-                  <a
-                    href={getViewUrl('iq-quiz')}
-                    onClick={(e) => handleSpaViewClick(e, 'iq-quiz')}
-                    className="hover:text-indigo-700 hover:underline transition-colors flex items-center gap-1.5 font-bold text-indigo-700"
-                  >
-                    <span>Global Freedom IQ Quiz 🧠</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={getViewUrl('digital-passport')}
-                    onClick={(e) => handleSpaViewClick(e, 'digital-passport')}
-                    className="hover:text-rose-600 hover:underline transition-colors flex items-center gap-1.5 font-bold text-rose-700"
-                  >
-                    <span>Digital Passport &amp; Stamp Booklet 🛂</span>
-                  </a>
-                </li>
-                <li>
-                  <button
-                    onClick={() => openBadgeModal('all')}
-                    className="hover:text-amber-600 hover:underline transition-colors flex items-center gap-1.5 font-bold text-amber-700 cursor-pointer"
-                  >
-                    <Award className="w-3.5 h-3.5 text-amber-500" />
-                    <span>Expat Badges &amp; Honors Guide 🏅</span>
-                  </button>
-                </li>
-                <li><a href={getViewUrl('landing')} onClick={(e) => handleSpaViewClick(e, 'landing')} className="hover:text-orange-600 hover:underline transition-colors">Home / Overview</a></li>
                 <li><a href={getViewUrl('explore')} onClick={(e) => handleSpaViewClick(e, 'explore')} className="hover:text-orange-600 hover:underline transition-colors">Haven Directory &amp; Filters</a></li>
                 <li><a href={getViewUrl('compare')} onClick={(e) => handleSpaViewClick(e, 'compare')} className="hover:text-orange-600 hover:underline transition-colors">Side-by-Side Compare Matrix</a></li>
-                <li><a href={getViewUrl('fire-calculator')} onClick={(e) => handleSpaViewClick(e, 'fire-calculator')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-orange-700">FIRE &amp; Geo-Arbitrage Calculator 🔥</a></li>
-                <li><a href={getViewUrl('scout')} onClick={(e) => handleSpaViewClick(e, 'scout')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Scout &amp; Hop Trip Planner ✨</a></li>
-                <li><a href={getViewUrl('visa-check')} onClick={(e) => handleSpaViewClick(e, 'visa-check')} className="hover:text-teal-700 hover:underline transition-colors font-semibold text-teal-700">Global Visa Check &amp; Passport Explorer</a></li>
+                <li><a href={getViewUrl('fire-calculator')} onClick={(e) => handleSpaViewClick(e, 'fire-calculator')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-orange-700">FIRE &amp; Geo-Arbitrage Calculator</a></li>
+                <li><a href={getViewUrl('scout')} onClick={(e) => handleSpaViewClick(e, 'scout')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Scout &amp; Hop Trip Planner</a></li>
+                <li><a href={getViewUrl('visa-check')} onClick={(e) => handleSpaViewClick(e, 'visa-check')} className="hover:text-teal-700 hover:underline transition-colors font-semibold text-teal-700">Global Visa Check</a></li>
+                <li><a href={getViewUrl('iq-quiz')} onClick={(e) => handleSpaViewClick(e, 'iq-quiz')} className="hover:text-indigo-700 hover:underline transition-colors">Global Freedom IQ Quiz</a></li>
+                <li><a href={getViewUrl('digital-passport')} onClick={(e) => handleSpaViewClick(e, 'digital-passport')} className="hover:text-rose-600 hover:underline transition-colors">Digital Passport Studio</a></li>
                 <li><a href={getViewUrl('community')} onClick={(e) => handleSpaViewClick(e, 'community')} className="hover:text-orange-600 hover:underline transition-colors">Expats &amp; Discussion Forum</a></li>
-                {thailandMentorsEnabled && (
-                  <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-bold text-emerald-700">Become a Founding Thailand Insider 🇹🇭</a></li>
-                )}
-                <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-slate-700">Meetups &amp; Expat Socials</a></li>
+                <li><a href={getViewUrl('meetups')} onClick={(e) => handleSpaViewClick(e, 'meetups')} className="hover:text-orange-600 hover:underline transition-colors">Meetups &amp; Expat Socials</a></li>
                 <li><a href={getViewUrl('messages')} onClick={(e) => handleSpaViewClick(e, 'messages')} className="hover:text-orange-600 hover:underline transition-colors">Direct Member Messaging</a></li>
                 {isAuthenticated && !isOwnerAdmin && (
-                  <li><a href={getViewUrl('dashboard')} onClick={(e) => handleSpaViewClick(e, 'dashboard')} className="hover:text-orange-600 hover:underline transition-colors">My Relocation Dashboard &amp; Checklist</a></li>
+                  <li><a href={getViewUrl('dashboard')} onClick={(e) => handleSpaViewClick(e, 'dashboard')} className="hover:text-orange-600 hover:underline transition-colors">My Dashboard &amp; Checklist</a></li>
                 )}
               </ul>
             </div>
 
-            {/* Col 4: Platform Governance */}
-            <div className="space-y-3">
-              <span className="font-bold text-slate-900 block uppercase tracking-wider text-[11px] flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
-                <span>Data &amp; Governance</span>
+            {/* Col 4: Company */}
+            <div className="space-y-2">
+              <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-teal-600" />
+                <span>Company</span>
               </span>
+              <ul className="space-y-1.5">
+                <li><a href={getViewUrl('about')} onClick={(e) => handleSpaViewClick(e, 'about')} className="hover:text-indigo-700 hover:underline transition-colors">About Us</a></li>
+                <li><a href={getViewUrl('contact')} onClick={(e) => handleSpaViewClick(e, 'contact')} className="hover:text-indigo-700 hover:underline transition-colors">Contact Us</a></li>
+                <li><a href={getViewUrl('methodology')} onClick={(e) => handleSpaViewClick(e, 'methodology')} className="hover:text-indigo-700 hover:underline transition-colors">Data Sources &amp; Methodology</a></li>
+                {thailandMentorsEnabled && (
+                  <li><a href={getViewUrl('become-a-mentor')} onClick={(e) => handleSpaViewClick(e, 'become-a-mentor')} className="hover:text-emerald-700 hover:underline transition-colors font-semibold text-emerald-700">Become a Thailand Insider</a></li>
+                )}
+                <li>
+                  <button
+                    onClick={() => openBadgeModal('all')}
+                    className="hover:text-amber-600 hover:underline transition-colors flex items-center gap-1.5 font-semibold text-amber-700 cursor-pointer"
+                  >
+                    <Award className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Expat Badges &amp; Honors</span>
+                  </button>
+                </li>
+              </ul>
               {isOwnerAdmin && (
-                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
-                  <div className="flex items-center justify-between text-xs">
+                <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
                     <span className="text-slate-500">Active Role:</span>
-                    <span className="font-bold px-2 py-0.5 rounded text-[11px] bg-amber-100 text-amber-900 border border-amber-300">
-                      Platform Admin
+                    <span className="font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
+                      Admin
                     </span>
                   </div>
                   <button
                     onClick={() => setBrandKitOpen(true)}
-                    className="w-full py-1.5 px-2.5 text-center text-xs font-bold rounded-lg bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white hover:from-indigo-700 hover:to-teal-700 transition-all shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full py-1.5 px-2 text-center text-[11px] font-bold rounded-lg bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 text-white hover:from-indigo-700 hover:to-teal-700 transition-all shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>4K Brand &amp; Logo Kit (Admin Only)</span>
+                    <Download className="w-3 h-3" />
+                    <span>4K Brand Kit</span>
                   </button>
                 </div>
               )}
-              <p className="text-[11px] text-slate-500 leading-relaxed">
-                Empirical indicators calibrated against national immigration authorities, Numbeo cost-of-living indexes, and WHO healthcare reports.
+            </div>
+
+            {/* Col 5: Legal */}
+            <div className="space-y-2">
+              <span className="font-bold text-slate-900 block mb-2 uppercase tracking-wider text-[11px] flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-600" />
+                <span>Legal</span>
+              </span>
+              <ul className="space-y-1.5">
+                <li><a href={getViewUrl('terms')} onClick={(e) => handleSpaViewClick(e, 'terms')} className="hover:text-indigo-700 hover:underline transition-colors">Terms &amp; Conditions</a></li>
+                <li><a href={getViewUrl('privacy')} onClick={(e) => handleSpaViewClick(e, 'privacy')} className="hover:text-indigo-700 hover:underline transition-colors">Privacy Policy</a></li>
+                <li><a href={getViewUrl('refund-policy')} onClick={(e) => handleSpaViewClick(e, 'refund-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Refund &amp; Cancellation Policy</a></li>
+                <li><a href={getViewUrl('delivery-policy')} onClick={(e) => handleSpaViewClick(e, 'delivery-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Digital Delivery Policy</a></li>
+                <li><a href={getViewUrl('disclaimer')} onClick={(e) => handleSpaViewClick(e, 'disclaimer')} className="hover:text-indigo-700 hover:underline transition-colors">Disclaimer</a></li>
+                <li><a href={getViewUrl('cookie-policy')} onClick={(e) => handleSpaViewClick(e, 'cookie-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Cookie Policy</a></li>
+              </ul>
+              <p className="text-[11px] text-slate-500 leading-relaxed pt-2">
+                General information only — not legal, tax, financial, or immigration advice.
               </p>
             </div>
 
@@ -480,8 +525,8 @@ const MainContent: React.FC = () => {
             </div>
           </nav>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-3">
-            <span>© 2026 ReFirely Global Relocation Intelligence. All rights reserved.</span>
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
+            <span>© 2026 ReFIREly · Operated by {COMPLIANCE_BUSINESS_INFO.legalProprietor} (India). All rights reserved.</span>
             <div className="flex flex-wrap items-center gap-3">
               {(isOwnerAdmin ||
                 userProfile.role === 'admin' ||

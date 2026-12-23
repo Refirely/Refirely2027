@@ -55,6 +55,15 @@ export function generateSitemapXml(todayDate: string): string {
     { loc: `${SITE_ORIGIN}/digital-passport`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
     { loc: `${SITE_ORIGIN}/iq-quiz`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/meetups`, lastmod: todayDate, changefreq: 'weekly', priority: '0.85' },
+    { loc: `${SITE_ORIGIN}/about`, lastmod: todayDate, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE_ORIGIN}/contact`, lastmod: todayDate, changefreq: 'monthly', priority: '0.75' },
+    { loc: `${SITE_ORIGIN}/methodology`, lastmod: todayDate, changefreq: 'monthly', priority: '0.7' },
+    { loc: `${SITE_ORIGIN}/terms`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_ORIGIN}/privacy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_ORIGIN}/refund-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_ORIGIN}/delivery-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_ORIGIN}/disclaimer`, lastmod: todayDate, changefreq: 'monthly', priority: '0.6' },
+    { loc: `${SITE_ORIGIN}/cookie-policy`, lastmod: todayDate, changefreq: 'monthly', priority: '0.5' },
   ];
 
   const entries: SitemapEntry[] = [...primaryEntries];

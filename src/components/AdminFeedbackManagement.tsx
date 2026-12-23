@@ -184,7 +184,7 @@ export const AdminFeedbackManagement: React.FC = () => {
     setCustomEmailReplyBody(
       `Hi ${report.userName || 'there'},\n\nThank you for reaching out to ReFIREly with your ${
         report.type === 'bug' ? 'bug report' : 'feedback'
-      } regarding ${report.countryName || 'our havens'}.\n\nReference Ticket: #${report.id}\nYour note: "${report.message}"\n\nWe have reviewed your submission and wanted to follow up:\n\n[Write resolution details here...]\n\nWarm regards,\nReFIREly Relocation Intelligence Team\nhttps://refirely.app`
+      } regarding ${report.countryName || 'our havens'}.\n\nReference Ticket: #${report.id}\nYour note: "${report.message}"\n\nWe have reviewed your submission and wanted to follow up:\n\n[Write resolution details here...]\n\nWarm regards,\nReFIREly Relocation Intelligence Team\nhttps://refirely.com`
     );
   };
 

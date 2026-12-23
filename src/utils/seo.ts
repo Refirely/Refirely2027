@@ -60,6 +60,15 @@ const VALID_VIEWS: AppView[] = [
   'dashboard',
   'become-a-mentor',
   'iq-quiz',
+  'terms',
+  'privacy',
+  'refund-policy',
+  'delivery-policy',
+  'about',
+  'contact',
+  'disclaimer',
+  'cookie-policy',
+  'methodology',
   'admin',
 ];
 
@@ -1433,6 +1442,15 @@ const VIEW_RING_PALETTES: Record<AppView, [string, string, string, string]> = {
   dashboard: ['#10b981', '#6366f1', '#f59e0b', '#f43f5e'],
   'become-a-mentor': ['#f59e0b', '#10b981', '#0d9488', '#eab308'],
   'iq-quiz': ['#6366f1', '#8b5cf6', '#14b8a6', '#f59e0b'],
+  terms: ['#14b8a6', '#4f46e5', '#f59e0b', '#334155'],
+  privacy: ['#0d9488', '#4f46e5', '#6366f1', '#0f172a'],
+  'refund-policy': ['#14b8a6', '#4f46e5', '#f59e0b', '#475569'],
+  'delivery-policy': ['#06b6d4', '#4f46e5', '#10b981', '#0f172a'],
+  about: ['#14b8a6', '#4f46e5', '#f59e0b', '#6366f1'],
+  contact: ['#0d9488', '#4f46e5', '#10b981', '#f59e0b'],
+  disclaimer: ['#f59e0b', '#4f46e5', '#334155', '#14b8a6'],
+  'cookie-policy': ['#6366f1', '#0d9488', '#f59e0b', '#334155'],
+  methodology: ['#0d9488', '#4f46e5', '#06b6d4', '#f59e0b'],
   admin: ['#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6'],
 };
 

@@ -81,6 +81,15 @@ export type AppView =
   | 'dashboard' 
   | 'become-a-mentor'
   | 'iq-quiz'
+  | 'terms'
+  | 'privacy'
+  | 'refund-policy'
+  | 'delivery-policy'
+  | 'about'
+  | 'contact'
+  | 'disclaimer'
+  | 'cookie-policy'
+  | 'methodology'
   | 'admin';
 
 export interface AuthModalPrompt {

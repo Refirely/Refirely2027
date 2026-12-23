@@ -3,7 +3,7 @@ import type { HeldVisaId } from '../types/visaCheck';
 export const PUBLIC_SITE_ORIGIN = 'https://refirely.com';
 
 export interface StaticPageSeoConfig {
-  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz';
+  view: 'landing' | 'explore' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz' | 'terms' | 'privacy' | 'refund-policy' | 'delivery-policy' | 'about' | 'contact' | 'disclaimer' | 'cookie-policy' | 'methodology';
   path: string;
   title: string;
   description: string;
@@ -224,6 +224,141 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageAlt: "What's Your Global Freedom IQ? – ReFirely 10-Question Geoarbitrage, Visa & FIRE Challenge",
     schemaType: 'WebApplication',
     schemaName: 'ReFirely Global Freedom IQ Interactive Challenge',
+  },
+  terms: {
+    view: 'terms',
+    path: '/terms',
+    title: 'Terms and Conditions | ReFIREly',
+    description:
+      'Terms and conditions governing use of ReFIREly, free relocation research tools, member accounts, and planned digital PDF country dossier purchases.',
+    keywords: 'ReFIREly terms and conditions, digital dossier license, terms of service',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Terms and Conditions',
+    schemaType: 'WebPage',
+    schemaName: 'Terms and Conditions',
+  },
+  privacy: {
+    view: 'privacy',
+    path: '/privacy',
+    title: 'Privacy Policy | ReFIREly',
+    description:
+      'How ReFIREly collects, uses, stores, and protects personal information across Firebase Authentication, Cloud Firestore, Google services, and planned Razorpay payments.',
+    keywords: 'ReFIREly privacy policy, data protection, GDPR, DPDP',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Privacy Policy',
+    schemaType: 'WebPage',
+    schemaName: 'Privacy Policy',
+  },
+  'refund-policy': {
+    view: 'refund-policy',
+    path: '/refund-policy',
+    title: 'Refund and Cancellation Policy | ReFIREly',
+    description:
+      'ReFIREly refund and cancellation policy for digital PDF retirement and relocation dossiers, duplicate payments, failed delivery, and consumer rights.',
+    keywords: 'ReFIREly refund policy, cancellation policy, digital PDF downloads',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Refund and Cancellation Policy',
+    schemaType: 'WebPage',
+    schemaName: 'Refund and Cancellation Policy',
+  },
+  'delivery-policy': {
+    view: 'delivery-policy',
+    path: '/delivery-policy',
+    title: 'Digital Product Delivery Policy | ReFIREly',
+    description:
+      'How ReFIREly delivers digital PDF country retirement and relocation dossiers electronically with no physical shipping.',
+    keywords: 'ReFIREly digital delivery policy, PDF download delivery',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Digital Product Delivery Policy',
+    schemaType: 'WebPage',
+    schemaName: 'Digital Product Delivery Policy',
+  },
+  about: {
+    view: 'about',
+    path: '/about',
+    title: 'About Us | ReFIREly',
+    description:
+      'Learn about ReFIREly, an independent relocation and retirement research platform operated by V SREE LAKSHMI as an Indian sole proprietorship.',
+    keywords: 'about ReFIREly, V SREE LAKSHMI, retirement relocation research platform',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'About ReFIREly',
+    schemaType: 'WebPage',
+    schemaName: 'About ReFIREly',
+  },
+  contact: {
+    view: 'contact',
+    path: '/contact',
+    title: 'Contact Us | ReFIREly',
+    description:
+      'Contact ReFIREly customer support and Grievance Officer V SREE LAKSHMI via email, phone, WhatsApp, or postal mail in Kadapa, Andhra Pradesh, India.',
+    keywords: 'contact ReFIREly, customer support, grievance officer, hola@refirely.com',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'Contact ReFIREly',
+    schemaType: 'WebPage',
+    schemaName: 'Contact Us',
+  },
+  disclaimer: {
+    view: 'disclaimer',
+    path: '/disclaimer',
+    title: 'Financial, Tax, Legal & Immigration Disclaimer | ReFIREly',
+    description:
+      'Important disclaimer explaining the informational limits of ReFIREly calculators, visa rules, tax summaries, healthcare notes, safety scores, and PDF dossiers.',
+    keywords: 'ReFIREly disclaimer, financial disclaimer, immigration disclaimer, tax disclaimer',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Disclaimer',
+    schemaType: 'WebPage',
+    schemaName: 'Financial, Tax, Legal and Immigration Disclaimer',
+  },
+  'cookie-policy': {
+    view: 'cookie-policy',
+    path: '/cookie-policy',
+    title: 'Cookie Policy | ReFIREly',
+    description:
+      'Transparent breakdown of cookies, local storage, session storage, Firebase authentication tokens, Google Analytics 4, GTM, and Google Ads tags used on ReFIREly.',
+    keywords: 'ReFIREly cookie policy, analytics cookies, localStorage',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Cookie Policy',
+    schemaType: 'WebPage',
+    schemaName: 'Cookie Policy',
+  },
+  methodology: {
+    view: 'methodology',
+    path: '/methodology',
+    title: 'Data Sources and Methodology | ReFIREly',
+    description:
+      'How ReFIREly compiles country costs, exchange rates, visa requirements, healthcare/safety indicators, and FIRE projections across 209 destinations.',
+    keywords: 'ReFIREly methodology, data sources, FIRE calculation methodology',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/home-hero.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly Data Sources and Methodology',
+    schemaType: 'WebPage',
+    schemaName: 'Data Sources and Methodology',
   },
 };
 
