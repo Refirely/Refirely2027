@@ -254,7 +254,7 @@ export interface UserAccount {
   id: string;
   username?: string;
   email: string;
-  password?: string;
+  firebaseUid?: string;
   name: string;
   createdAt: string;
   signupNumber?: number;

@@ -21,7 +21,6 @@ export const FirebaseConnectionModal: React.FC = () => {
     testFirestoreConnection,
     registeredAccounts,
     currentUserId,
-    switchAccount,
     deleteUserAccount,
     openAuthModal,
     journalEntries,
@@ -272,7 +271,7 @@ export const FirebaseConnectionModal: React.FC = () => {
                   </div>
                   <div className="p-2.5 rounded-lg bg-white border border-orange-200/80 flex items-center justify-between">
                     <div>
-                      <code className="font-mono font-bold text-slate-900 text-[11px]">/countryJournals</code>
+                      <code className="font-mono font-bold text-slate-900 text-[11px]">/users/{'{uid}'}/journalEntries</code>
                       <span className="block text-[10px] text-slate-500">{Object.keys(journalEntries).length} Country Dossier Notes</span>
                     </div>
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
@@ -554,14 +553,6 @@ export const FirebaseConnectionModal: React.FC = () => {
                       </div>
 
                       <div className="flex items-center gap-2 shrink-0">
-                        {!isActive && (
-                          <button
-                            onClick={() => switchAccount(acc.id)}
-                            className="px-3 py-1.5 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-semibold text-xs transition-colors cursor-pointer"
-                          >
-                            Switch to User ID
-                          </button>
-                        )}
                         {registeredAccounts.length > 1 && (
                           <button
                             onClick={() => deleteUserAccount(acc.id)}

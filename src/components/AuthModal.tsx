@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { auth } from '../firebase';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { CommunityMemberRole, UserSocialToggles } from '../types';
@@ -62,9 +64,40 @@ export const AuthModal: React.FC = () => {
   const [signupError, setSignupError] = useState<string | null>(null);
   const [signupStep, setSignupStep] = useState<1 | 2>(1);
 
+  const [resetNotice, setResetNotice] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  useEffect(() => {
+    if (!isAuthModalOpen) {
+      setLoginPassword('');
+      setSignupForm(prev => ({...prev, password: ''}));
+      setResetNotice('');
+    }
+  }, [isAuthModalOpen]);
   if (!isAuthModalOpen) return null;
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const recover = async () => {
+    setLoginError(null);
+    setResetNotice('');
+    const email = loginIdentifier.trim();
+    if (!email.includes('@')) {
+      setLoginError('Enter your email address above to request a reset.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      await sendPasswordResetEmail(auth, email);
+    } catch (error) {
+      if ((error as {code?: string}).code !== 'auth/user-not-found') {
+        setLoginError('Could not request a reset. Check the email address and try again later.');
+        return;
+      }
+    } finally {
+      setSubmitting(false);
+    }
+    setResetNotice('If you have a Firebase password account, check your email. For Google accounts, use Google sign-in. For a browser-only profile, contact support before creating another account.');
+  };
+
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError(null);
     if (!loginIdentifier.trim()) {
@@ -75,7 +108,9 @@ export const AuthModal: React.FC = () => {
       setLoginError('Please enter your password to sign in.');
       return;
     }
-    const result = login(loginIdentifier, loginPassword);
+    setSubmitting(true);
+    const result = await login(loginIdentifier, loginPassword);
+    setSubmitting(false);
     if (result.success) {
       completeAuthModalSuccess();
       setLoginIdentifier('');
@@ -88,7 +123,9 @@ export const AuthModal: React.FC = () => {
   const handleGoogleSignIn = async () => {
     setLoginError(null);
     setSignupError(null);
+    setSubmitting(true);
     const result = await loginWithGoogle();
+    setSubmitting(false);
     if (result.success) {
       completeAuthModalSuccess();
     } else {
@@ -98,7 +135,7 @@ export const AuthModal: React.FC = () => {
     }
   };
 
-  const handleSignupSubmit = (e: React.FormEvent) => {
+  const handleSignupSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSignupError(null);
 
@@ -119,7 +156,8 @@ export const AuthModal: React.FC = () => {
       signupForm.customUserId.trim() ||
       `usr-${signupForm.name.trim().toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
 
-    const result = signup({
+    setSubmitting(true);
+    const result = await signup({
       customUserId: autoSuggestedId,
       name: signupForm.name.trim(),
       email: signupForm.email.trim().toLowerCase(),
@@ -133,6 +171,7 @@ export const AuthModal: React.FC = () => {
       avatarUrl: signupForm.avatarUrl,
     });
 
+    setSubmitting(false);
     if (result.success) {
       completeAuthModalSuccess();
       setSignupForm({
@@ -367,7 +406,7 @@ export const AuthModal: React.FC = () => {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. usr-elena, usr-arthur, or email"
+                    placeholder="Email or a User ID saved on this device"
                     value={loginIdentifier}
                     onChange={e => setLoginIdentifier(e.target.value)}
                     className="w-full pl-9 pr-3 py-2 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500"
@@ -396,13 +435,17 @@ export const AuthModal: React.FC = () => {
               </div>
 
               <button
-                type="submit"
+                type="submit" disabled={submitting}
                 className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-purple-600 hover:from-orange-700 hover:to-purple-700 text-white font-bold text-xs transition-all flex items-center justify-center gap-2 shadow-xs cursor-pointer"
               >
                 <LogIn className="w-4 h-4" />
                 <span>{authModalPrompt ? 'Sign In & Download PDF' : 'Sign In with Password'}</span>
               </button>
             </form>
+
+            <button type="button" disabled={submitting} onClick={recover}
+              className="text-xs font-semibold text-indigo-700">Forgot password? Email a reset link</button>
+            {resetNotice && <p role="status" className="text-xs text-slate-600">{resetNotice}</p>}
 
             {/* Switch to Sign Up */}
             <div className="pt-3 border-t border-slate-100 text-center">
@@ -451,7 +494,7 @@ export const AuthModal: React.FC = () => {
                   ? 'Connecting...'
                   : authModalPrompt
                   ? '1-Click Google Signup & Instant Download'
-                  : 'Link Google Auth for Automatic Cloud Sync'}
+                  : 'Continue with Google'}
               </span>
             </button>
 
@@ -763,7 +806,7 @@ export const AuthModal: React.FC = () => {
                   <div className="p-3 rounded-xl bg-purple-50/70 border border-purple-200 text-[11px] text-purple-950 flex items-center gap-2">
                     <Cloud className="w-4 h-4 text-purple-600 shrink-0" />
                     <span>
-                      Your User ID (<code className="font-mono font-bold">{signupForm.customUserId || 'usr-custom'}</code>) will be saved to your account registry{firebaseUser ? ' and immediately synced to Firestore cloud!' : ' and synced to Firestore when Google Auth is connected.'}
+                      Your User ID is linked to your Firebase account. Use your email address when signing in on a new device.
                     </span>
                   </div>
 
@@ -776,7 +819,7 @@ export const AuthModal: React.FC = () => {
                       ← Back
                     </button>
                     <button
-                      type="submit"
+                      type="submit" disabled={submitting}
                       className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 via-amber-500 to-purple-600 text-white font-bold text-xs hover:from-orange-700 hover:to-purple-700 transition-all flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       <UserPlus className="w-4 h-4" />

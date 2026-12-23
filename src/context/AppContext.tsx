@@ -1,3 +1,4 @@
+import { verifiedOwner, cleanAccounts, loginEmail, emailSession, provisionMember } from '../utils/memberAuth';
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { 
   Country, UserProfile, CommunityThread, ExpatMeetup, DirectMessageThread, 
@@ -66,8 +67,7 @@ import {
   onAuthStateChanged,
   signInWithPopup,
   signOut,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
+
   getAdditionalUserInfo,
   updateProfile,
   User as FirebaseUser
@@ -150,7 +150,7 @@ interface AppContextType {
   isAuthenticated: boolean;
   currentUserId: string;
   registeredAccounts: UserAccount[];
-  login: (identifier: string, password?: string) => { success: boolean; error?: string };
+  login: (identifier: string, password?: string) => Promise<{ success: boolean; error?: string }>;
   signup: (data: {
     customUserId?: string;
     name: string;
@@ -174,9 +174,9 @@ interface AppContextType {
     languagesKnown?: KnownLanguage[];
     travelHistory?: VisitedCountry[];
     skipAnalytics?: boolean;
-  }) => { success: boolean; error?: string; createdUserId?: string };
+  }) => Promise<{ success: boolean; error?: string; createdUserId?: string }>;
   logout: () => void;
-  switchAccount: (userId: string) => void;
+
   deleteUserAccount: (userId: string) => Promise<{ success: boolean; error?: string }>;
   deleteAllTestAccounts: () => Promise<{ success: boolean; deletedCount: number; error?: string }>;
   adminUpdateUserAccount: (updatedAccount: UserAccount) => Promise<void>;
@@ -565,11 +565,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return 'digital-passport';
         }
       }
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      if (explicitAuth === 'true' && savedUserId === 'usr-ganesh' && initialRoute.view === 'landing') {
-        return 'admin';
-      }
+
     } catch {}
     return initialRoute.view;
   });
@@ -1157,7 +1153,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         '';
       const saved = safeStorageGet(`${LOCAL_STORAGE_KEY}_registered_accounts`);
       if (saved) {
-        const parsed: UserAccount[] = JSON.parse(saved);
+        const parsed = cleanAccounts(saved);
+        try { localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(parsed)); } catch {}
         if (Array.isArray(parsed) && parsed.length > 0) {
           // Strictly exclude any accounts marked deleted
           const nonDeleted = parsed.filter(
@@ -1229,23 +1226,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return DEFAULT_ACCOUNTS.filter(d => !deletedUserIds.has(d.id));
   });
 
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      return explicitAuth === 'true';
-    } catch {}
-    return false; // Always require explicit login with password or Google Auth
-  });
-
-  const [currentUserId, setCurrentUserId] = useState<string>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      if (explicitAuth !== 'true') return 'guest';
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      if (saved) return saved;
-    } catch {}
-    return 'guest';
-  });
+  // Browser preferences and cached profiles cannot establish a session.
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState('guest');
+  const pendingRegistration = useRef<UserAccount | null>(null);
+  const authBusy = useRef(false);
 
   // Auth, Profile, and Firebase Cloud Modals state
   const [isAuthModalOpen, setIsAuthModalOpenRaw] = useState(false);
@@ -1273,12 +1258,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const completeAuthModalSuccess = () => {
+    const sessionUid = auth.currentUser?.uid;
     const callback = pendingAuthSuccessRef.current;
     pendingAuthSuccessRef.current = null;
     setAuthModalPrompt(null);
     setIsAuthModalOpenRaw(false);
     if (callback) {
       window.setTimeout(() => {
+        if (!sessionUid || auth.currentUser?.uid !== sessionUid || !isAuthenticatedRef.current) return;
         const latestUserId = currentUserIdRef.current;
         const latestProfile = userProfileRef.current;
         callback({
@@ -1475,10 +1462,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Gate collection-wide listing strictly to verified Admin sessions so hardened Firestore rules never block normal visitors
   // and orphaned /users docs or stale local caches can never resurrect deleted accounts.
   useEffect(() => {
-    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
-    const isAdminSession =
-      Boolean(firebaseUser?.uid) &&
-      emailLower === 'ganesh.indireddy@gmail.com';
+    const isAdminSession = verifiedOwner(firebaseUser);
 
     if (!isAdminSession) {
       return;
@@ -1529,6 +1513,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                   : String(data.id);
 
             const accountObj: UserAccount = {
+              firebaseUid: data.userId,
               id: data.id,
               username: sanitizePublicHandle(data.username) || data.id,
               email: rawEmail,
@@ -1572,15 +1557,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
             incomingAccounts.forEach((remoteAcc) => {
               if (currentDeletedIds.has(remoteAcc.id) || removedIds.has(remoteAcc.id)) return;
-              const existingLocal = prevAccounts.find(a => a.id === remoteAcc.id);
-              const keepDemoPassword =
-                existingLocal?.password && STATIC_DEMO_ACCOUNT_IDS.has(remoteAcc.id)
-                  ? existingLocal.password
-                  : undefined;
-              map.set(remoteAcc.id, {
-                ...remoteAcc,
-                ...(keepDemoPassword ? { password: keepDemoPassword } : {}),
-              });
+              map.set(remoteAcc.id, remoteAcc);
             });
 
             if (!map.has('usr-ganesh')) {
@@ -1624,7 +1601,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       if (unsubscribeSavedAccounts) unsubscribeSavedAccounts();
     };
-  }, [firebaseUser?.uid, firebaseUser?.email]);
+  }, [firebaseUser?.uid, firebaseUser?.email, firebaseUser?.emailVerified]);
 
   const updateEarlyPioneerThreshold = async (newThreshold: number): Promise<{ success: boolean; error?: string }> => {
     const val = Math.max(1, Math.min(100000, Math.round(newThreshold)));
@@ -1680,64 +1657,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Role and profile
-  const [userProfile, setUserProfile] = useState<UserProfile>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      if (explicitAuth !== 'true') {
-        return GUEST_PROFILE;
-      }
-      const savedAdminGooglePhoto =
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_ganesh.indireddy@gmail.com`) ||
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_usr-ganesh`) ||
-        '';
-
-      const savedAccountsRaw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_registered_accounts`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      const savedPerUserProfRaw = savedUserId
-        ? localStorage.getItem(`${LOCAL_STORAGE_KEY}_profile_${savedUserId}`)
-        : null;
-      const savedPerUserProf = savedPerUserProfRaw ? JSON.parse(savedPerUserProfRaw) : null;
-
-      if (savedAccountsRaw && savedUserId) {
-        const parsedAccounts: UserAccount[] = JSON.parse(savedAccountsRaw);
-        const matchedAcc = parsedAccounts.find(a => a.id === savedUserId);
-        if (matchedAcc && matchedAcc.profile) {
-          const mergedProf = mergeUserProfiles(matchedAcc.profile, savedPerUserProf, true);
-          const isAdminAcc =
-            matchedAcc.id === 'usr-ganesh' ||
-            matchedAcc.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-            mergedProf.role === 'admin';
-          const rawAvatar = mergedProf.avatarUrl || '';
-          const cleanedAvatar =
-            isAdminAcc && isSampleStockAvatar(rawAvatar) ? savedAdminGooglePhoto : rawAvatar;
-          return {
-            ...mergedProf,
-            avatarUrl: cleanedAvatar,
-            role: isAdminAcc ? 'admin' : mergedProf.role || 'member',
-          };
-        }
-      }
-      const saved =
-        savedPerUserProfRaw ||
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_profile`) ||
-        localStorage.getItem('havenroute_app_state_v1_profile');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        const isAdminProf =
-          parsed.id === 'usr-ganesh' ||
-          parsed.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-          parsed.role === 'admin';
-        const rawAvatar = parsed.avatarUrl || '';
-        const cleanedAvatar =
-          isAdminProf && isSampleStockAvatar(rawAvatar) ? savedAdminGooglePhoto : rawAvatar;
-        return mergeUserProfiles(null, {
-          ...parsed,
-          avatarUrl: cleanedAvatar,
-        });
-      }
-    } catch {}
-    return GUEST_PROFILE;
-  });
+  const [userProfile, setUserProfile] = useState<UserProfile>(GUEST_PROFILE);
 
   // Public Member Profile full-page state (excludes admin role / admin user)
   const [selectedPublicProfileId, setSelectedPublicProfileId] = useState<string | null>(null);
@@ -2068,14 +1988,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [comparedCountryIds, setComparedCountryIds] = useState<string[]>(['portugal', 'spain']);
 
   // Checklist
-  const [checklist, setChecklist] = useState<RelocationChecklistTask[]>(() => {
-    try {
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_checklist`) || localStorage.getItem('havenroute_app_state_v1_checklist');
-      return saved ? JSON.parse(saved) : INITIAL_CHECKLIST;
-    } catch {
-      return INITIAL_CHECKLIST;
-    }
-  });
+  const [checklist, setChecklist] = useState<RelocationChecklistTask[]>(INITIAL_CHECKLIST);
 
   // Helper to strip any Admin-authored threads or comments from public community state
   const sanitizePublicThreads = (list: CommunityThread[]): CommunityThread[] => {
@@ -2108,27 +2021,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   // Direct Messages
-  const [dmThreads, setDmThreads] = useState<DirectMessageThread[]>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`) || 'guest';
-      if (explicitAuth === 'true' && savedUserId !== 'guest') {
-        return loadUserDmThreads(savedUserId, DEFAULT_ACCOUNTS);
-      }
-    } catch {}
-    return loadUserDmThreads('usr-ganesh', DEFAULT_ACCOUNTS);
-  });
-  const [activeDmThreadId, setActiveDmThreadId] = useState<string | null>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`) || 'guest';
-      if (explicitAuth === 'true' && savedUserId !== 'guest') {
-        const loaded = loadUserDmThreads(savedUserId, DEFAULT_ACCOUNTS);
-        return loaded[0]?.id || null;
-      }
-    } catch {}
-    return 'dm-arthur';
-  });
+  const [dmThreads, setDmThreads] = useState<DirectMessageThread[]>([]);
+  const [activeDmThreadId, setActiveDmThreadId] = useState<string | null>(null);
 
   // Notifications & Auto-Reply configuration state
   const [incomingNotification, setIncomingNotification] = useState<InAppMessageNotification | null>(null);
@@ -2173,7 +2067,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const getDeletedJournalIds = (): Set<string> => {
     try {
-      const raw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids`);
+      const raw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids_${auth.currentUser?.uid || 'guest'}`);
       if (raw) {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed)) return new Set(parsed);
@@ -2183,29 +2077,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Country Journal state with local storage fallback
-  const [journalEntries, setJournalEntries] = useState<Record<string, CountryJournalEntry>>(() => {
-    const deletedIds = getDeletedJournalIds();
-    try {
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_journal_entries`);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (parsed && typeof parsed === 'object') {
-          const filtered: Record<string, CountryJournalEntry> = {};
-          Object.entries(parsed).forEach(([k, v]) => {
-            if (!deletedIds.has(k) && v) {
-              filtered[k] = v as CountryJournalEntry;
-            }
-          });
-          return filtered;
-        }
-      }
-    } catch {}
-    const seeded: Record<string, CountryJournalEntry> = {};
-    Object.entries(INITIAL_JOURNAL_ENTRIES).forEach(([k, v]) => {
-      if (!deletedIds.has(k)) seeded[k] = v;
-    });
-    return seeded;
-  });
+  const [journalEntries, setJournalEntries] = useState<Record<string, CountryJournalEntry>>({});
 
   // Persistent tombstone set of deleted feedback report IDs so deleted sample/testing tickets never reload
   const getDeletedFeedbackIds = (): Set<string> => {
@@ -2349,10 +2221,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Real-time listener on top-level /dossierDownloads collection (Admin only to match hardened Firestore rules)
   useEffect(() => {
     if (!db) return;
-    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
-    const isAdminSession =
-      Boolean(firebaseUser?.uid) &&
-      emailLower === 'ganesh.indireddy@gmail.com';
+    const isAdminSession = verifiedOwner(firebaseUser);
     if (!isAdminSession) return;
 
     let unsubscribe: (() => void) | undefined;
@@ -2416,7 +2285,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       if (unsubscribe) unsubscribe();
     };
-  }, [firebaseUser?.uid, firebaseUser?.email]);
+  }, [firebaseUser?.uid, firebaseUser?.email, firebaseUser?.emailVerified]);
 
   // Push local/seed dossier downloads up to Firestore server so all devices share the complete audit trail
   useEffect(() => {
@@ -2530,51 +2399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
   const persistedFirestoreRoleRef = React.useRef<'member' | 'admin'>('member');
 
-  // One-time Admin Firestore cleanup of retired Thailand mentor test accounts & demo mentor cards
-  useEffect(() => {
-    const emailLower = (auth.currentUser?.email || '').toLowerCase();
-    if (!auth.currentUser || emailLower !== 'ganesh.indireddy@gmail.com') return;
-    const cleanupKey = `${LOCAL_STORAGE_KEY}_thailand_test_users_purged_v1`;
-    try {
-      if (localStorage.getItem(cleanupKey) === 'true') return;
-    } catch {}
-
-    const runPurge = async () => {
-      const testAccountIds = [
-        'usr-pimchanok-th',
-        'usr-arthit-th',
-        'usr-kanya-th',
-        'usr-rohan-bkk',
-        'usr-ananya-hkt',
-        'usr-vikram-cnx',
-      ];
-      const testMentorDocIds = [
-        'mentor-rohan-bangkok',
-        'mentor-ananya-phuket',
-        'mentor-vikram-chiangmai',
-      ];
-      try {
-        await Promise.all(
-          testAccountIds.flatMap(id => [
-            deleteDoc(doc(db, 'savedAccounts', id)).catch(() => {}),
-            deleteDoc(doc(db, 'users', id)).catch(() => {}),
-            auth.currentUser
-              ? deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', id)).catch(() => {})
-              : Promise.resolve(),
-          ])
-        );
-        await Promise.all(
-          testMentorDocIds.map(mId => deleteDoc(doc(db, 'thailandMentors', mId)).catch(() => {}))
-        );
-        markUserAccountIdsDeleted(testAccountIds);
-        localStorage.setItem(cleanupKey, 'true');
-      } catch {
-        // Non-fatal; will retry next Admin login
-      }
-    };
-    runPurge();
-  }, [firebaseUser?.uid]);
-
+  // Account maintenance must never run automatically on sign-in.
   // Live refs to prevent stale closures inside onAuthStateChanged, timers & async Firestore handlers
   const registeredAccountsRef = React.useRef<UserAccount[]>(registeredAccounts);
   const currentUserIdRef = React.useRef<string>(currentUserId);
@@ -2625,6 +2450,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return false;
     }
     const currentUid = currentUser.uid;
+    if (!verifiedOwner(currentUser) && account.firebaseUid !== currentUid) return false;
     const safeId = sanitizeAccountId(account.id);
     if (!safeId || safeId === 'guest') return false;
     const nowIso = new Date().toISOString();
@@ -2646,7 +2472,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       sanitizePublicHandle(String(account.username || safeId)).slice(0, 64) || safeId;
     const safePayload = {
       id: safeId,
-      userId: currentUid,
+      userId: verifiedOwner(currentUser) && account.firebaseUid ? account.firebaseUid : currentUid,
       username: safeUsername,
       name: safeName,
       email: safeEmail,
@@ -2664,7 +2490,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         try {
           await setDoc(doc(db, 'relocationChecklists', safeId), {
             id: safeId,
-            userId: currentUid,
+            userId: safePayload.userId,
             accountName: safeName,
             tasks: accountChecklist,
             updatedAt: nowIso.slice(0, 40),
@@ -2820,36 +2646,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Build or resolve a complete UserAccount + UserProfile for any Google Auth user (admin or general Gmail user)
-  const resolveGoogleAccountForUser = (
+  const resolveFirebaseAccount = (
     user: FirebaseUser,
     accountsList: UserAccount[],
     firestoreRootData?: (Partial<UserProfile> & { activeAccountId?: string; checklist?: RelocationChecklistTask[] }) | null
   ): UserAccount => {
     const googleEmail = (user.email || '').trim().toLowerCase();
-    const isAdminEmail = googleEmail === 'ganesh.indireddy@gmail.com';
+    const isAdminEmail = verifiedOwner(user);
     const defaultIds = new Set(DEFAULT_ACCOUNTS.map(d => d.id));
-
-    // 1. Check if there is already a non-guest account matching this Google email
-    // Non-admin Google users never match the 3 preloaded default IDs (usr-ganesh, usr-elena, usr-marcus)
-    const existingByEmail = accountsList.find(
-      a =>
-        a.id !== 'guest' &&
-        (isAdminEmail || !defaultIds.has(a.id)) &&
-        a.email &&
-        a.email.trim().toLowerCase() === googleEmail
-    );
-
-    // 2. Generate a clean human-readable User ID from the Gmail handle (e.g., usr-ganesh-photolife)
-    const emailPrefix = googleEmail ? googleEmail.split('@')[0].replace(/[^a-z0-9]/g, '-') : '';
-    let candidateId = existingByEmail?.id
-      ? sanitizeAccountId(existingByEmail.id)
-      : isAdminEmail
-        ? 'usr-ganesh'
-        : sanitizeAccountId(emailPrefix ? `usr-${emailPrefix}` : `usr-${user.uid.slice(0, 10)}`);
-
-    // Ensure a non-admin Gmail user NEVER collides with the 3 preloaded default IDs
-    if (!isAdminEmail && defaultIds.has(candidateId)) {
-      candidateId = sanitizeAccountId(`usr-${emailPrefix || user.uid.slice(0, 8).toLowerCase()}-${user.uid.slice(0, 4).toLowerCase()}`);
+    const pending = pendingRegistration.current;
+    const existingByEmail = pending?.email === googleEmail ? pending : accountsList.find(a =>
+      a.id !== 'guest' && !defaultIds.has(a.id) &&
+      a.email?.trim().toLowerCase() === googleEmail &&
+      (a.firebaseUid === user.uid || (!a.firebaseUid && user.emailVerified)));
+    const emailPrefix = googleEmail.split('@')[0];
+    let candidateId = isAdminEmail ? 'usr-ganesh' :
+      sanitizeAccountId(firestoreRootData?.activeAccountId || existingByEmail?.id || 'usr-' + user.uid);
+    if (!isAdminEmail && (defaultIds.has(candidateId) || candidateId === 'guest' || !candidateId)) {
+      candidateId = sanitizeAccountId('usr-' + user.uid);
     }
 
     // 3. Resolve display name prioritizing user-edited custom name in localStorage/profile/Firestore over default Google Auth displayName
@@ -2974,7 +2788,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       existingByEmail && existingByEmail.id !== 'guest'
         ? { ...existingByEmail.profile, id: candidateId }
         : {
-            ...DEFAULT_ACCOUNTS[0].profile,
+            ...GUEST_PROFILE,
             id: candidateId,
             name: resolvedName,
             email: resolvedEmail,
@@ -3010,7 +2824,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       email: resolvedEmail,
       avatarUrl: resolvedAvatar,
       finances: mergedBaseProfile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-      role: isAdminEmail ? (mergedBaseProfile.role || 'admin') : 'member',
+      role: isAdminEmail ? 'admin' : 'member',
     };
 
     const nowIso = new Date().toISOString();
@@ -3018,7 +2832,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: candidateId,
       username: existingByEmail?.username || emailPrefix || candidateId,
       email: resolvedEmail,
-      ...(existingByEmail?.password ? { password: existingByEmail.password } : {}),
+      firebaseUid: user.uid,
       name: resolvedName,
       createdAt: existingByEmail?.createdAt || nowIso.split('T')[0],
       signupNumber: existingByEmail?.signupNumber ?? finalProfile.signupNumber,
@@ -3061,7 +2875,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (currentUser) {
         await syncProfileToFirestore(userProfileRef.current, checklistRef.current, currentUserIdRef.current);
 
-        // Sync all Country Journal entries to /countryJournals/{countryId} and /users/{uid}/journalEntries/{countryId}
+        // Store journals only in the signed-in member’s private collection.
         const entries = Object.values(journalEntriesRef.current);
         for (const entry of entries) {
           if (!entry || !entry.countryId) continue;
@@ -3078,7 +2892,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
           try {
             await setDoc(doc(db, 'users', currentUser.uid, 'journalEntries', safeCountryId), journalPayload);
-            await setDoc(doc(db, 'countryJournals', safeCountryId), journalPayload);
           } catch {}
         }
 
@@ -3103,6 +2916,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Cleanly reset local & Firestore user state and re-seed fresh defaults
   const resetCloudAndLocalState = async (): Promise<{ success: boolean; message: string }> => {
+    if (!verifiedOwner(auth.currentUser)) return {success:false, message:'Administrator sign-in required.'};
     setIsFirebaseSyncing(true);
     try {
       // Clear local storage keys
@@ -3139,7 +2953,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setDmThreads(INITIAL_DM_THREADS);
       setJournalEntries(INITIAL_JOURNAL_ENTRIES);
       journalEntriesRef.current = INITIAL_JOURNAL_ENTRIES;
-      setIsAuthenticated(true);
+
 
       // If signed in to Firebase, clean and re-seed Firestore documents for this user
       const currentUser = auth.currentUser;
@@ -3218,16 +3032,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Sync journal entries to local storage and active account
   useEffect(() => {
     try {
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_journal_entries`, JSON.stringify(journalEntries));
-      if (currentUserId && currentUserId !== 'guest') {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_journal_${currentUserId}`, JSON.stringify(journalEntries));
+      if (isAuthenticated && firebaseUser && firebaseUser.uid === auth.currentUser?.uid) {
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_journal_uid_${firebaseUser.uid}`, JSON.stringify(journalEntries));
       }
     } catch {}
-  }, [journalEntries, currentUserId]);
+  }, [journalEntries, isAuthenticated, firebaseUser]);
 
   // Sync with Firebase Authentication & Firestore WITHOUT overwriting custom created User IDs!
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      const syncEpoch = ++logoutEpochRef.current;
       if (user) {
         // If user explicitly logged out, do not auto-restore session from cached Firebase IndexedDB state
         try {
@@ -3240,34 +3054,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         } catch {}
 
-        const syncEpoch = logoutEpochRef.current;
+        const stale = () => logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid;
         setFirebaseUser(user);
         setIsFirebaseSyncing(true);
 
-        // Immediately resolve and activate the Google user's account BEFORE any Firestore network calls
-        // so the UI immediately shows their real Google Name, Gmail ID, and usr-<gmail> User ID (never "Guest")!
-        const googleEmail = (user.email || '').trim().toLowerCase();
-        const isAdminUser = googleEmail === 'ganesh.indireddy@gmail.com';
-        const immediateGoogleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, null);
+        // Establish identity before loading private workspace data.
+        const isAdminUser = verifiedOwner(user);
+        const initialAccount = resolveFirebaseAccount(user, registeredAccountsRef.current, null);
+        persistedFirestoreRoleRef.current = isAdminUser ? 'admin' : 'member';
+        const cached = registeredAccountsRef.current.find(a => a.id === initialAccount.id && a.firebaseUid === user.uid);
+        let personalJournal: Record<string, CountryJournalEntry> = {};
+        let personalChecklist = cached?.checklist || INITIAL_CHECKLIST;
+        try {
+          personalJournal = JSON.parse(localStorage.getItem(`${LOCAL_STORAGE_KEY}_journal_uid_${user.uid}`) || 'null') || personalJournal;
+          if (cached) personalChecklist = JSON.parse(localStorage.getItem(`${LOCAL_STORAGE_KEY}_checklist_${cached.id}`) || 'null') || personalChecklist;
+        } catch {}
+        setJournalEntries(personalJournal);
+        journalEntriesRef.current = personalJournal;
+        setChecklist(personalChecklist);
+        checklistRef.current = personalChecklist;
+        setDmThreads([]);
+        setActiveDmThreadId(null);
+        registeredAccountsRef.current = [initialAccount, ...registeredAccountsRef.current.filter(a => a.id !== initialAccount.id)];
+        setRegisteredAccounts(registeredAccountsRef.current);
 
-        setCurrentUserId(immediateGoogleAcc.id);
-        currentUserIdRef.current = immediateGoogleAcc.id;
-        setUserProfile(immediateGoogleAcc.profile);
-        userProfileRef.current = immediateGoogleAcc.profile;
+        setCurrentUserId(initialAccount.id);
+        currentUserIdRef.current = initialAccount.id;
+        setUserProfile(initialAccount.profile);
+        userProfileRef.current = initialAccount.profile;
         setIsAuthenticated(true);
         isAuthenticatedRef.current = true;
         const hasPendingQuiz = hasPendingFreedomQuizHydration();
         if (
           !hasPendingQuiz &&
-          (isAdminUser || immediateGoogleAcc.id === 'usr-ganesh' || immediateGoogleAcc.profile.role === 'admin') &&
+          isAdminUser &&
           (currentViewRef.current === 'landing' || currentViewRef.current === 'dashboard')
         ) {
           setCurrentView('admin');
           currentViewRef.current = 'admin';
         }
         try {
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, immediateGoogleAcc.id);
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(immediateGoogleAcc.profile));
+          localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, initialAccount.id);
+          localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(initialAccount.profile));
           localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
           localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
         } catch {}
@@ -3275,10 +3103,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         try {
           const userDocRef = doc(db, 'users', user.uid);
           const userDocSnap = await getDoc(userDocRef);
+          if (stale()) return;
 
           // Load any remote tombstones for deleted users and feedback
           try {
             const delAccDocSnap = await getDoc(doc(db, 'users', user.uid, 'workspace', 'deletedAccounts'));
+            if (stale()) return;
             if (delAccDocSnap.exists()) {
               const data = delAccDocSnap.data() as any;
               if (Array.isArray(data.deletedUserIds)) {
@@ -3291,6 +3121,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           try {
             const delFbDocSnap = await getDoc(doc(db, 'users', user.uid, 'workspace', 'deletedFeedbacks'));
+            if (stale()) return;
             if (delFbDocSnap.exists()) {
               const data = delFbDocSnap.data() as any;
               if (Array.isArray(data.deletedFeedbackIds)) {
@@ -3309,10 +3140,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           let firestoreRootData: (UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] }) | null = null;
           if (userDocSnap.exists()) {
             firestoreRootData = userDocSnap.data() as UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] };
-            persistedFirestoreRoleRef.current =
-              isAdminUser || firestoreRootData.role === 'admin' ? 'admin' : 'member';
-          } else {
-            persistedFirestoreRoleRef.current = isAdminUser ? 'admin' : 'member';
           }
 
           // 2. Single source of truth: fetch /savedAccounts
@@ -3344,6 +3171,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                   : String(data.id);
             return {
               id: data.id,
+              firebaseUid: data.userId,
               username: data.username || data.id,
               email: rawEmail,
               name: cleanName,
@@ -3365,6 +3193,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (isAdminUser) {
             try {
               const topSavedSnap = await getDocs(collection(db, 'savedAccounts'));
+              if (stale()) return;
               topSavedSnap.forEach(d => {
                 const parsed = parseSavedAccountSnap(d);
                 if (parsed) remoteAccountsMap.set(parsed.id, parsed);
@@ -3373,10 +3202,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               console.warn('Top-level savedAccounts fetch notice:', e);
             }
           } else {
-            const ownAccountId = sanitizeAccountId(firestoreRootData?.activeAccountId || immediateGoogleAcc.id);
+            const ownAccountId = sanitizeAccountId(firestoreRootData?.activeAccountId || initialAccount.id);
             if (ownAccountId && ownAccountId !== 'guest') {
               try {
                 const ownSnap = await getDoc(doc(db, 'savedAccounts', ownAccountId));
+                if (stale()) return;
                 if (ownSnap.exists()) {
                   const parsed = parseSavedAccountSnap(ownSnap);
                   if (parsed) remoteAccountsMap.set(parsed.id, parsed);
@@ -3418,26 +3248,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           });
 
-          // Proactively purge deleted static demo accounts from Firestore
-          for (const deadId of Array.from(currentDeletedUserIds)) {
-            if (deadId === 'usr-ganesh' || !STATIC_DEMO_ACCOUNT_IDS.has(deadId)) continue;
-            const safeDeadId = sanitizeAccountId(deadId);
-            try {
-              await deleteDoc(doc(db, 'savedAccounts', safeDeadId));
-              await deleteDoc(doc(db, 'users', user.uid, 'savedAccounts', safeDeadId));
-              if (safeDeadId !== user.uid) {
-                await deleteDoc(doc(db, 'users', safeDeadId));
-              }
-              await deleteDoc(doc(db, 'relocationChecklists', safeDeadId));
-            } catch {}
-          }
-
-          // Proactively purge any tombstoned feedback tickets from Firestore and clean up active state
-          for (const deadFbId of Array.from(currentDeletedFeedbackIds)) {
-            try {
-              await deleteDoc(doc(db, 'feedbackReports', deadFbId));
-            } catch {}
-          }
+          if (stale()) return;
           setFeedbackReports(prev => {
             const cleaned = prev.filter(r => !currentDeletedFeedbackIds.has(r.id));
             try {
@@ -3446,8 +3257,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             return cleaned;
           });
 
-          // 4. Resolve the signed-in Google user's dedicated UserAccount (e.g. usr-<gmail-handle>) with their Google Name, Gmail ID, and Avatar
-          let resolvedGoogleAccount = resolveGoogleAccountForUser(
+          let resolvedAccount = resolveFirebaseAccount(
             user,
             Array.from(mergedMap.values()),
             firestoreRootData
@@ -3455,31 +3265,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           // Automatically hydrate any pending homepage Freedom Map Quiz answers from localStorage into Firestore
           const quizHydrationResult = hydrateUserProfileFromFreedomQuiz(
-            resolvedGoogleAccount.profile,
+            resolvedAccount.profile,
             countries,
             DEFAULT_FINANCIAL_PORTFOLIO
           );
           if (quizHydrationResult.hydrated) {
-            resolvedGoogleAccount = {
-              ...resolvedGoogleAccount,
+            resolvedAccount = {
+              ...resolvedAccount,
               profile: quizHydrationResult.profile,
               cloudSynced: false,
             };
             setCurrentPersona(quizHydrationResult.persona);
           }
-          mergedMap.set(resolvedGoogleAccount.id, resolvedGoogleAccount);
+          mergedMap.set(resolvedAccount.id, resolvedAccount);
 
           // 5. Sync accounts to Firestore:
           const nowIso = new Date().toISOString();
           for (const [safeId, acc] of Array.from(mergedMap.entries())) {
             if (currentDeletedUserIds.has(safeId)) continue;
             const belongsToCurrentUser =
-              safeId === resolvedGoogleAccount.id ||
-              (!STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
-              (isAdminUser && !acc.cloudSynced);
+              safeId === resolvedAccount.id;
 
             if (belongsToCurrentUser) {
+              if (stale()) return;
               const synced = await syncSingleAccountToFirestore({ ...acc, id: safeId });
+              if (stale()) return;
               mergedMap.set(safeId, {
                 ...acc,
                 id: safeId,
@@ -3501,10 +3311,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           } catch {}
 
           // 6. Reconcile cross-device Freedom Map Quiz from Firestore workspace, root user doc, saved account, and localStorage
-          let activeAccount = mergedMap.get(resolvedGoogleAccount.id) || resolvedGoogleAccount;
+          let activeAccount = mergedMap.get(resolvedAccount.id) || resolvedAccount;
           let workspaceFreedomQuiz: FreedomQuizState | null = null;
           try {
             const quizWorkspaceSnap = await getDoc(doc(db, 'users', user.uid, 'workspace', 'freedomMapQuiz'));
+            if (stale()) return;
             if (quizWorkspaceSnap.exists()) {
               const qData = quizWorkspaceSnap.data() as any;
               workspaceFreedomQuiz = normalizeFreedomQuizState(qData?.quiz || qData);
@@ -3544,7 +3355,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           }
 
-          // Activate the signed-in Google user's User ID and profile
+          if (stale()) return;
+          // Reconcile the signed-in member with their Firebase profile.
           setCurrentUserId(activeAccount.id);
           currentUserIdRef.current = activeAccount.id;
           setUserProfile({
@@ -3564,7 +3376,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(activeAccount.profile));
           } catch {}
 
-          // 7. Always write/repair root /users/{uid} document with the real Google Name, Email, and activeAccountId (healing any old "Guest" record)
+          // Keep the member's custom ID on their Firebase profile.
+          if (stale()) return;
           await setDoc(userDocRef, {
             ...activeAccount.profile,
             id: user.uid,
@@ -3583,13 +3396,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             clearPendingFreedomQuizHydration();
           }
 
-          // 4. Fetch user's journal entries from Firestore and sync all entries to top-level /countryJournals
+          // Merge the UID-scoped journal with the signed-in member’s cloud entries.
           const journalCollRef = collection(db, 'users', user.uid, 'journalEntries');
           const journalSnap = await getDocs(journalCollRef);
+          if (stale()) return;
           const deletedJournalIds = getDeletedJournalIds();
           const mergedJournal: Record<string, CountryJournalEntry> = {};
           Object.entries({
-            ...INITIAL_JOURNAL_ENTRIES,
+
             ...journalEntriesRef.current,
           }).forEach(([k, v]) => {
             if (!deletedJournalIds.has(k) && v) {
@@ -3603,6 +3417,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               }
             });
           }
+          if (stale()) return;
           setJournalEntries(mergedJournal);
           for (const entry of Object.values(mergedJournal)) {
             if (!entry?.countryId) continue;
@@ -3617,13 +3432,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               tags: Array.isArray(entry.tags) ? entry.tags.slice(0, 20) : [],
               scoutingTimeline: (entry.scoutingTimeline || '').slice(0, 100),
             };
+            if (stale()) return;
             await setDoc(doc(db, 'users', user.uid, 'journalEntries', safeCountryId), journalPayload);
-            await setDoc(doc(db, 'countryJournals', safeCountryId), journalPayload);
           }
 
           // 5. Fetch or seed workspace community data (/users/{uid}/workspace/community, /communityThreads, /expatMeetups)
           const commDocRef = doc(db, 'users', user.uid, 'workspace', 'community');
           const commSnap = await getDoc(commDocRef);
+          if (stale()) return;
           let nextThreads = threadsRef.current;
           let nextMeetups = meetupsRef.current;
           let nextDmThreads = dmThreadsRef.current;
@@ -3646,6 +3462,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             nextDmThreads = userDmThreads;
             setDmThreads(userDmThreads);
           }
+          if (stale()) return;
           await syncWorkspaceToFirestore('community', {
             threads: nextThreads,
             meetups: nextMeetups,
@@ -3658,21 +3475,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           recordSyncTimestamp();
           setIsFirebaseConnected(true);
-          setIsAuthenticated(true);
-          try {
-            localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
-          } catch {}
+
         } catch (error) {
-          console.warn('Firestore initial sync notice:', error);
+          if (!stale()) console.warn('Firebase profile sync did not complete.');
         } finally {
-          setIsFirebaseSyncing(false);
+          if (!stale()) setIsFirebaseSyncing(false);
         }
       } else {
         setFirebaseUser(null);
+        setIsAuthenticated(false);
+        isAuthenticatedRef.current = false;
+        setCurrentUserId('guest');
+        currentUserIdRef.current = 'guest';
+        setUserProfile(GUEST_PROFILE);
+        userProfileRef.current = GUEST_PROFILE;
+        setJournalEntries({});
+        journalEntriesRef.current = {};
+        setChecklist(INITIAL_CHECKLIST);
+        setDmThreads([]);
+        dmThreadsRef.current = [];
+        setActiveDmThreadId(null);
+        setIncomingNotification(null);
+        persistedFirestoreRoleRef.current = 'member';
+        setIsFirebaseSyncing(false);
       }
     });
 
-    return () => unsubscribe();
+    return () => { logoutEpochRef.current++; unsubscribe(); };
   }, []);
 
   // Real-time cross-device listener for Freedom Map Quiz stored in /users/{uid}/workspace/freedomMapQuiz
@@ -3817,8 +3646,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
 
-    const emailLower = (firebaseUser.email || '').toLowerCase();
-    const isAdminEmail = emailLower === 'ganesh.indireddy@gmail.com';
+    const isAdminEmail = verifiedOwner(firebaseUser);
 
     const dmQuery = isAdminEmail
       ? query(collection(db, 'dmConversations'), limit(100))
@@ -4052,176 +3880,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setCountries(prev => prev.filter(c => c.id !== id));
   };
 
-  // Auth operations: supports login by User ID (id), Username, OR Email Address with strict password verification
-  const login = (identifier: string, password?: string) => {
-    const cleanInput = identifier.trim().toLowerCase();
-    if (!password || !password.trim()) {
-      return {
-        success: false,
-        error: 'Please enter your password to sign in.',
-      };
-    }
-
-    const account = registeredAccounts.find(
-      a =>
-        a.email.toLowerCase() === cleanInput ||
-        a.id.toLowerCase() === cleanInput ||
-        (a.username && a.username.toLowerCase() === cleanInput)
-    );
-
-    if (!account) {
-      // Also attempt Firebase Email/Password sign-in in the background if it looks like an email
-      if (cleanInput.includes('@') && password) {
-        signInWithEmailAndPassword(auth, cleanInput, password).catch(() => {});
-      }
-      return {
-        success: false,
-        error: `No User ID or email matching "${identifier.trim()}" was found. Please check your User ID or create a new account.`,
-      };
-    }
-
-    if (!account.password) {
-      if (cleanInput.includes('@') && password) {
-        signInWithEmailAndPassword(auth, cleanInput, password).catch(() => {});
-      }
-      return {
-        success: false,
-        error: 'This account uses Google Sign-In or Firebase authentication. Please click "Continue with Google" to sign in.',
-      };
-    }
-    if (password !== account.password) {
-      return {
-        success: false,
-        error: 'Incorrect password. Please enter the valid password for this account.',
-      };
-    }
-
-    const isAccountOwnerAdmin =
-      account.id === 'usr-ganesh' ||
-      account.email.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-      account.profile.role === 'admin';
-
-    // If logging in as Admin or a Google-linked account, prefer any saved Google photo or live auth.currentUser.photoURL over sample Unsplash photos
-    let effectiveAvatar = account.profile.avatarUrl || '';
-    if (isSampleStockAvatar(effectiveAvatar)) {
-      try {
-        const storedGooglePhoto =
-          localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_${account.email.toLowerCase()}`) ||
-          localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_${account.id}`) ||
-          (auth.currentUser?.email?.toLowerCase() === account.email.toLowerCase() ? auth.currentUser?.photoURL : '') ||
-          '';
-        if (storedGooglePhoto) {
-          effectiveAvatar = storedGooglePhoto;
-        } else if (isAccountOwnerAdmin) {
-          effectiveAvatar = '';
-        }
-      } catch {}
-    }
-
-    const mergedAccountProfile = mergeUserProfiles(account.profile, null, false);
-    const restoredProfile: UserProfile = {
-      ...mergedAccountProfile,
-      id: account.id,
-      avatarUrl: effectiveAvatar || mergedAccountProfile.avatarUrl,
-      role: isAccountOwnerAdmin ? 'admin' : mergedAccountProfile.role || 'member',
-      finances: mergedAccountProfile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-    };
-
-    const updatedAccountForLogin: UserAccount = {
-      ...account,
-      profile: restoredProfile,
-      name: restoredProfile.name,
-      email: restoredProfile.email,
-    };
-    const nextAccountsOnLogin = registeredAccountsRef.current.map(a =>
-      a.id === account.id ? updatedAccountForLogin : a
-    );
-    registeredAccountsRef.current = nextAccountsOnLogin;
-    setRegisteredAccounts(nextAccountsOnLogin);
-
-    setCurrentUserId(account.id);
-    currentUserIdRef.current = account.id;
-    setUserProfile(restoredProfile);
-    userProfileRef.current = restoredProfile;
-    if (restoredProfile.freedomMapQuiz) {
-      const normalizedQuiz = normalizeFreedomQuizState(restoredProfile.freedomMapQuiz);
-      if (normalizedQuiz) {
-        saveFreedomQuizState(normalizedQuiz, { preserveTimestamp: true });
-      }
-    }
-    setIsAuthenticated(true);
-    isAuthenticatedRef.current = true;
-    if (
-      currentViewRef.current === 'visa-check' ||
-      currentViewRef.current === 'explore' ||
-      currentViewRef.current === 'compare' ||
-      currentViewRef.current === 'fire-calculator' ||
-      currentViewRef.current === 'iq-quiz'
-    ) {
-      // Keep user right on Visa Check, Explore Havens, Compare Studio, or FIRE Calculator so gated features unlock in place
-    } else if (isAccountOwnerAdmin) {
-      setCurrentView('admin');
-      currentViewRef.current = 'admin';
-    } else if (currentViewRef.current === 'admin') {
-      setCurrentView('dashboard');
-      currentViewRef.current = 'dashboard';
-    }
-
-    // Restore per-account checklist & journal if stored
-    try {
-      localStorage.removeItem(`${LOCAL_STORAGE_KEY}_logged_out_explicitly`);
-      const savedChecklist = localStorage.getItem(`${LOCAL_STORAGE_KEY}_checklist_${account.id}`);
-      if (savedChecklist) {
-        setChecklist(JSON.parse(savedChecklist));
-      } else if (account.checklist) {
-        setChecklist(account.checklist);
-      }
-      const savedJournal = localStorage.getItem(`${LOCAL_STORAGE_KEY}_journal_${account.id}`);
-      if (savedJournal) {
-        setJournalEntries(JSON.parse(savedJournal));
-      } else if (account.journalEntries) {
-        setJournalEntries(account.journalEntries);
-      }
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(nextAccountsOnLogin));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, account.id);
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(restoredProfile));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile_${account.id}`, JSON.stringify(restoredProfile));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
-    } catch {}
-
-    // Load account-specific DM threads and check for pending notification alerts
-    try {
-      if (currentUserIdRef.current && currentUserIdRef.current !== 'guest' && currentUserIdRef.current !== account.id) {
-        saveUserDmThreads(currentUserIdRef.current, dmThreadsRef.current);
-      }
-      const userThreads = loadUserDmThreads(account.id, nextAccountsOnLogin);
-      setDmThreads(userThreads);
-      setActiveDmThreadId(userThreads[0]?.id || null);
-
-      const pendingNotif = popPendingNotificationForUser(account.id);
-      if (pendingNotif) {
-        setIncomingNotification(pendingNotif);
-        if (notificationSoundEnabledRef.current) {
-          playNotificationChime();
-        }
-      }
-    } catch (e) {
-      console.warn('Notice loading user inbox on signin:', e);
-    }
-
-    // Always sync the logged-in account (including travelHistory) to /savedAccounts/{account.id}
-    syncSingleAccountToFirestore(updatedAccountForLogin).catch(() => {});
-
-    // If connected to Firebase, persist activeAccountId to Firestore so page refresh keeps this User ID active
-    if (auth.currentUser) {
-      syncProfileToFirestore(restoredProfile, account.checklist || checklist, account.id);
-    }
-
-    return { success: true };
+  const beginSignIn = () => {
+    if (authBusy.current || auth.currentUser) return false;
+    authBusy.current = true;
+    try { localStorage.removeItem(`${LOCAL_STORAGE_KEY}_logged_out_explicitly`); } catch {}
+    return true;
   };
 
-  const signup = (data: {
+  const login = async (identifier: string, password?: string) => {
+    const email = loginEmail(identifier, registeredAccountsRef.current);
+    if (!email || !password) return {success:false, error:'Use the email address associated with your account and enter your password.'};
+    if (!beginSignIn()) return {success:false, error:'A session is already active or starting.'};
+    try {
+      await emailSession(auth, 'login', email, password);
+      return {success:true};
+    } catch {
+      return {success:false, error:'Sign-in failed. Check your email and password, use Google, or contact support for an older local account.'};
+    } finally {
+      authBusy.current = false;
+    }
+  };
+
+  const signup = async (data: {
     customUserId?: string;
     name: string;
     email: string;
@@ -4259,7 +3939,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (existing) {
       return {
         success: false,
-        error: `An account with this User ID ("${existing.id}") or email ("${existing.email}") already exists. Please sign in or pick a different User ID.`,
+        error: 'This email or User ID is already saved. Sign in or contact support to recover an older local profile.',
       };
     }
 
@@ -4328,88 +4008,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const newProfile: UserProfile = signupQuizHydration.hydrated
       ? signupQuizHydration.profile
       : baseNewProfile;
-    if (signupQuizHydration.hydrated) {
-      setCurrentPersona(signupQuizHydration.persona);
-      clearPendingFreedomQuizHydration();
-    }
-
-    const isCloudReady = Boolean(auth.currentUser);
     const nowIso = new Date().toISOString();
 
     const newAccount: UserAccount = {
       id: newId,
       username: data.customUserId?.trim() || newId,
       email: cleanEmail,
-      ...(data.password ? { password: data.password } : {}),
+
       name: data.name.trim(),
       createdAt: nowIso.split('T')[0],
       profile: newProfile,
       checklist: INITIAL_CHECKLIST,
-      journalEntries: INITIAL_JOURNAL_ENTRIES,
-      cloudSynced: isCloudReady,
-      lastSyncedAt: isCloudReady ? nowIso : undefined,
+      journalEntries: {},
+      cloudSynced: false,
     };
 
-    const nextAccounts = [newAccount, ...registeredAccounts];
-    setRegisteredAccounts(nextAccounts);
-    registeredAccountsRef.current = nextAccounts;
-    setCurrentUserId(newId);
-    currentUserIdRef.current = newId;
-    setUserProfile(newProfile);
-    userProfileRef.current = newProfile;
-    setChecklist(INITIAL_CHECKLIST);
-    setIsAuthenticated(true);
-    isAuthenticatedRef.current = true;
-    if (currentViewRef.current === 'admin') {
-      setCurrentView('dashboard');
-      currentViewRef.current = 'dashboard';
+    if (!data.password || data.password.length < 6 || !cleanEmail || !newId || newId === 'guest' || STATIC_DEMO_ACCOUNT_IDS.has(newId)) {
+      return {success:false, error:'Use a valid email, a non-reserved User ID and a password of at least six characters.'};
     }
-
+    const adminCreating = data.skipAnalytics === true && verifiedOwner(auth.currentUser);
+    if (adminCreating ? authBusy.current : !beginSignIn()) return {success:false, error:'A session is already active or starting.'};
+    authBusy.current = true;
     try {
-      localStorage.removeItem(`${LOCAL_STORAGE_KEY}_logged_out_explicitly`);
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(nextAccounts));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, newId);
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(newProfile));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_checklist_${newId}`, JSON.stringify(INITIAL_CHECKLIST));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
-    } catch {}
-
-    unmarkUserAccountIdsDeleted([newId]);
-
-    // Immediately persist the newly created User ID to Firestore server so all devices & browsers see it!
-    syncSingleAccountToFirestore(newAccount).catch(err => {
-      console.warn('Initial cloud sync notice for new account:', err);
-    });
-
-    const fireEmailSignUpAndAdsConversion = (userIdOverride?: string) => {
-      if (data.skipAnalytics) return;
-      trackSignupConversion({
-        method: 'Email',
-        userId: userIdOverride || newId,
-        source: currentViewRef.current || 'email_form',
-      });
-    };
-
-    if (auth.currentUser) {
-      fireEmailSignUpAndAdsConversion(newId);
-      syncProfileToFirestore(newProfile, INITIAL_CHECKLIST, newId);
-    } else if (data.password && data.password.length >= 6) {
-      // Fire conversion immediately for this newly created account (deduplicated by newId)
-      fireEmailSignUpAndAdsConversion(newId);
-      // Attempt Firebase Email/Password creation if enabled in Firebase Console
-      createUserWithEmailAndPassword(auth, cleanEmail, data.password)
-        .then(async () => {
-          await syncProfileToFirestore(newProfile, INITIAL_CHECKLIST, newId);
-        })
-        .catch(() => {
-          // Email/password provider not enabled in Firebase Console; new account is stored in Firestore /savedAccounts
-        });
-    } else {
-      fireEmailSignUpAndAdsConversion(newId);
+      if (adminCreating) {
+        const provisioned = await provisionMember(auth, cleanEmail, data.password, newAccount);
+        newAccount.firebaseUid = provisioned.uid;
+        if (!provisioned.initialized || !verifiedOwner(auth.currentUser) || !await syncSingleAccountToFirestore(newAccount)) {
+          return {success:false, error:'Firebase account created, but the profile did not sync. Check the directory before retrying.'};
+        }
+        setRegisteredAccounts(prev => [newAccount, ...prev.filter(a => a.id !== newId)]);
+      } else {
+        pendingRegistration.current = newAccount;
+        const user = await emailSession(auth, 'signup', cleanEmail, data.password);
+        if (!data.skipAnalytics) {
+          try { trackSignupConversion({method:'Email', userId:user.uid, source:currentViewRef.current || 'email_form'}); } catch {}
+        }
+      }
+      return {success:true, createdUserId:newId};
+    } catch {
+      return {success:false, error:'Firebase registration failed. Check your details or sign in if you already have an account.'};
+    } finally {
+      pendingRegistration.current = null;
+      authBusy.current = false;
     }
-
-    return { success: true, createdUserId: newId };
   };
 
   const logout = async () => {
@@ -4433,10 +4074,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
       registeredAccountsRef.current = updatedAccounts;
       setRegisteredAccounts(updatedAccounts);
-      const activeAccToSync = updatedAccounts.find(a => a.id === activeId);
-      if (activeAccToSync) {
-        await syncSingleAccountToFirestore(activeAccToSync).catch(() => {});
-      }
+
       try {
         localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(updatedAccounts));
         localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile_${activeId}`, JSON.stringify(latestProfile));
@@ -4455,6 +4093,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     logoutEpochRef.current += 1;
 
     // Immediately clear local storage auth state & active session refs before async Firebase signOut
+    setJournalEntries({});
+    journalEntriesRef.current = {};
+    setChecklist(INITIAL_CHECKLIST);
     setIsAuthenticated(false);
     isAuthenticatedRef.current = false;
     setFirebaseUser(null);
@@ -4492,151 +4133,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {}
 
     try {
-      if (auth.currentUser) {
-        await signOut(auth);
-      }
+      await signOut(auth);
     } catch (e) {
       console.warn('Firebase sign-out notice:', e);
     }
   };
 
   const loginWithGoogle = async (): Promise<{ success: boolean; error?: string }> => {
+    if (!beginSignIn()) return {success:false, error:'A session is already active or starting.'};
     try {
-      try {
-        localStorage.removeItem(`${LOCAL_STORAGE_KEY}_logged_out_explicitly`);
-      } catch {}
-      setIsFirebaseSyncing(true);
       const result = await signInWithPopup(auth, googleProvider);
-      const user = result.user;
-      const additionalUserInfo = getAdditionalUserInfo(result);
-
-      // Detect user country via GeoIP for new Google/Gmail signup
-      const detectedCountry = await detectUserCountryAsync();
-      try {
-        localStorage.setItem('refirely_detected_country', detectedCountry);
-      } catch {}
-
-      const googleEmail = (user.email || '').trim().toLowerCase();
-      const hadExistingLocalAccount = registeredAccountsRef.current.some(
-        a => a.id !== 'guest' && a.email && a.email.trim().toLowerCase() === googleEmail
-      );
-
-      // Pre-fetch user document from Firestore if it exists so custom avatar & profile are instantly resolved
-      let firestoreRootData: (UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] }) | null = null;
-      try {
-        const docSnap = await getDoc(doc(db, 'users', user.uid));
-        if (docSnap.exists()) {
-          firestoreRootData = docSnap.data() as any;
-        }
-      } catch {}
-
-      const isBrandNewGoogleSignup =
-        Boolean(additionalUserInfo?.isNewUser) || (!firestoreRootData && !hadExistingLocalAccount);
-
-      // Immediately create/resolve the Google user's dedicated User ID (e.g., usr-<gmail-handle>) and profile
-      let googleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, firestoreRootData);
-      const googleQuizHydration = hydrateUserProfileFromFreedomQuiz(
-        googleAcc.profile,
-        countries,
-        DEFAULT_FINANCIAL_PORTFOLIO
-      );
-      if (googleQuizHydration.hydrated) {
-        googleAcc = {
-          ...googleAcc,
-          profile: googleQuizHydration.profile,
-        };
-        setCurrentPersona(googleQuizHydration.persona);
+      if (result.user.uid !== auth.currentUser?.uid) return {success:false, error:'Session changed. Sign in again.'};
+      if (getAdditionalUserInfo(result)?.isNewUser) {
+        trackSignupConversion({method:'Google', userId:result.user.uid, source:currentViewRef.current || 'google_oauth'});
       }
-
-      const nextAccounts = [
-        googleAcc,
-        ...registeredAccountsRef.current.filter(a => a.id !== googleAcc.id && a.id !== 'guest'),
-      ];
-
-      setFirebaseUser(user);
-      setRegisteredAccounts(nextAccounts);
-      registeredAccountsRef.current = nextAccounts;
-      setCurrentUserId(googleAcc.id);
-      currentUserIdRef.current = googleAcc.id;
-      setUserProfile(googleAcc.profile);
-      userProfileRef.current = googleAcc.profile;
-      const syncedGoogleQuiz = pickNewestFreedomQuizState(
-        googleAcc.profile.freedomMapQuiz,
-        firestoreRootData?.freedomMapQuiz
-      );
-      if (syncedGoogleQuiz) {
-        saveFreedomQuizState(syncedGoogleQuiz, { preserveTimestamp: true });
-      }
-      setIsAuthenticated(true);
-      isAuthenticatedRef.current = true;
-      if (
-        googleQuizHydration.hydrated ||
-        currentViewRef.current === 'visa-check' ||
-        currentViewRef.current === 'explore' ||
-        currentViewRef.current === 'compare' ||
-        currentViewRef.current === 'fire-calculator' ||
-        currentViewRef.current === 'iq-quiz'
-      ) {
-        // Stay right on the Freedom Map Reveal screen, Visa Check, Explore Havens, Compare Studio, or FIRE Calculator
-        // so both new signups and returning members immediately view unlocked results in place.
-      } else if (googleAcc.id === 'usr-ganesh' || googleAcc.profile.role === 'admin') {
-        setCurrentView('admin');
-        currentViewRef.current = 'admin';
-      } else if (currentViewRef.current === 'admin') {
-        setCurrentView('dashboard');
-        currentViewRef.current = 'dashboard';
-      }
-
-      if (isBrandNewGoogleSignup) {
-        trackSignupConversion({
-          method: 'Google',
-          userId: user.uid,
-          source: currentViewRef.current || 'google_oauth',
-        });
-      }
-
-      try {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(nextAccounts));
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, googleAcc.id);
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(googleAcc.profile));
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile_${googleAcc.id}`, JSON.stringify(googleAcc.profile));
-        if (googleAcc.profile.avatarUrl) {
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_avatar_${googleAcc.id}`, googleAcc.profile.avatarUrl);
-          if (googleAcc.email) {
-            localStorage.setItem(`${LOCAL_STORAGE_KEY}_avatar_${googleAcc.email.trim().toLowerCase()}`, googleAcc.profile.avatarUrl);
-          }
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_avatar_${user.uid}`, googleAcc.profile.avatarUrl);
-        }
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
-      } catch {}
-
-      // Clear any previous deletion tombstone for this re-registering/signing-in Google user and sync immediately to Firestore
-      unmarkUserAccountIdsDeleted([googleAcc.id, user.uid]);
-      syncSingleAccountToFirestore(googleAcc).catch(() => {});
-      syncProfileToFirestore(googleAcc.profile, googleAcc.checklist || checklistRef.current, googleAcc.id).catch(() => {});
-      if (googleQuizHydration.hydrated && googleAcc.profile.freedomMapQuiz) {
-        syncWorkspaceToFirestore('freedomMapQuiz', { quiz: googleAcc.profile.freedomMapQuiz }).catch(() => {});
-      }
-
-      // Load Google user's DM inbox and pop pending notifications
-      try {
-        const userThreads = loadUserDmThreads(googleAcc.id, nextAccounts);
-        setDmThreads(userThreads);
-        setActiveDmThreadId(userThreads[0]?.id || null);
-
-        const pendingNotif = popPendingNotificationForUser(googleAcc.id);
-        if (pendingNotif) {
-          setIncomingNotification(pendingNotif);
-          if (notificationSoundEnabledRef.current) {
-            playNotificationChime();
-          }
-        }
-      } catch {}
-
-      return { success: true };
+      return {success:true};
     } catch (err: any) {
-      console.error('Google Sign-in error:', err);
       const code = err?.code || '';
       if (code === 'auth/unauthorized-domain') {
         const host = typeof window !== 'undefined' ? window.location.hostname : 'this domain';
@@ -4648,9 +4160,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (code === 'auth/popup-closed-by-user') {
         return { success: false, error: 'Google sign-in popup was closed before completing.' };
       }
-      return { success: false, error: err?.message || 'Google sign-in was not completed.' };
+      return { success: false, error: 'Google sign-in was not completed.' };
     } finally {
-      setIsFirebaseSyncing(false);
+      authBusy.current = false;
     }
   };
 
@@ -4696,7 +4208,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const deletedIds = getDeletedJournalIds();
       if (deletedIds.has(entry.countryId)) {
         deletedIds.delete(entry.countryId);
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids`, JSON.stringify(Array.from(deletedIds)));
+        localStorage.setItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids_${auth.currentUser?.uid || 'guest'}`, JSON.stringify(Array.from(deletedIds)));
       }
     } catch {}
 
@@ -4706,9 +4218,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ...prev,
         [entry.countryId]: updatedEntry,
       };
-      try {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_journal_entries`, JSON.stringify(next));
-      } catch {}
       // Also attach to active account in registeredAccounts
       setRegisteredAccounts(accs =>
         accs.map(a => (a.id === currentUserId ? { ...a, journalEntries: next } : a))
@@ -4728,7 +4237,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
       try {
         await setDoc(doc(db, 'users', auth.currentUser.uid, 'journalEntries', safeCountryId), journalPayload);
-        await setDoc(doc(db, 'countryJournals', safeCountryId), journalPayload);
         recordSyncTimestamp();
       } catch (err) {
         handleFirestoreError(err, OperationType.WRITE, docPath);
@@ -4743,15 +4251,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       const deletedIds = getDeletedJournalIds();
       deletedIds.add(countryId);
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids`, JSON.stringify(Array.from(deletedIds)));
+      localStorage.setItem(`${LOCAL_STORAGE_KEY}_deleted_journal_ids_${auth.currentUser?.uid || 'guest'}`, JSON.stringify(Array.from(deletedIds)));
     } catch {}
 
     setJournalEntries(prev => {
       const copy = { ...prev };
       delete copy[countryId];
-      try {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_journal_entries`, JSON.stringify(copy));
-      } catch {}
       setRegisteredAccounts(accs =>
         accs.map(a => (a.id === currentUserId ? { ...a, journalEntries: copy } : a))
       );
@@ -4763,7 +4268,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const docPath = `users/${auth.currentUser.uid}/journalEntries/${safeCountryId}`;
       try {
         await deleteDoc(doc(db, 'users', auth.currentUser.uid, 'journalEntries', safeCountryId));
-        await deleteDoc(doc(db, 'countryJournals', safeCountryId));
         recordSyncTimestamp();
       } catch (err) {
         handleFirestoreError(err, OperationType.DELETE, docPath);
@@ -4905,89 +4409,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return { success: true, deletedCount: testTicketIds.length };
   };
 
-  const switchAccount = (userId: string) => {
-    // Admin user cannot switch into a normal/retiree user view
-    const isCurrentlyAdmin =
-      currentUserIdRef.current === 'usr-ganesh' ||
-      userProfileRef.current.role === 'admin' ||
-      userProfileRef.current.email?.toLowerCase() === 'ganesh.indireddy@gmail.com';
-    if (isCurrentlyAdmin && userId !== 'usr-ganesh') {
-      return;
-    }
-
-    const acc = registeredAccounts.find(a => a.id === userId);
-    if (acc) {
-      const isAccAdmin =
-        acc.id === 'usr-ganesh' ||
-        acc.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-        acc.profile.role === 'admin';
-      const restoredProfile: UserProfile = {
-        ...acc.profile,
-        id: acc.id,
-        role: isAccAdmin ? 'admin' : acc.profile.role || 'member',
-        finances: acc.profile.finances || DEFAULT_FINANCIAL_PORTFOLIO,
-      };
-      setCurrentUserId(acc.id);
-      currentUserIdRef.current = acc.id;
-      setUserProfile(restoredProfile);
-      userProfileRef.current = restoredProfile;
-      if (restoredProfile.freedomMapQuiz) {
-        const normalizedQuiz = normalizeFreedomQuizState(restoredProfile.freedomMapQuiz);
-        if (normalizedQuiz) {
-          saveFreedomQuizState(normalizedQuiz, { preserveTimestamp: true });
-        }
-      } else {
-        clearFreedomQuizState();
-      }
-      setIsAuthenticated(true);
-      if (isAccAdmin) {
-        setCurrentView('admin');
-      }
-
-      try {
-        const savedChecklist = localStorage.getItem(`${LOCAL_STORAGE_KEY}_checklist_${acc.id}`);
-        if (savedChecklist) {
-          setChecklist(JSON.parse(savedChecklist));
-        } else if (acc.checklist) {
-          setChecklist(acc.checklist);
-        }
-        const savedJournal = localStorage.getItem(`${LOCAL_STORAGE_KEY}_journal_${acc.id}`);
-        if (savedJournal) {
-          setJournalEntries(JSON.parse(savedJournal));
-        } else if (acc.journalEntries) {
-          setJournalEntries(acc.journalEntries);
-        }
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, acc.id);
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(restoredProfile));
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_is_authenticated`, 'true');
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`, 'true');
-      } catch {}
-
-      // Load user-scoped direct message inbox & pop any pending cross-account notifications
-      try {
-        if (currentUserIdRef.current && currentUserIdRef.current !== 'guest' && currentUserIdRef.current !== acc.id) {
-          saveUserDmThreads(currentUserIdRef.current, dmThreadsRef.current);
-        }
-        const userThreads = loadUserDmThreads(acc.id, registeredAccountsRef.current);
-        setDmThreads(userThreads);
-        setActiveDmThreadId(userThreads[0]?.id || null);
-
-        const pendingNotif = popPendingNotificationForUser(acc.id);
-        if (pendingNotif) {
-          setIncomingNotification(pendingNotif);
-          if (notificationSoundEnabledRef.current) {
-            playNotificationChime();
-          }
-        }
-      } catch (e) {
-        console.warn('Notice switching user inbox:', e);
-      }
-
-      if (auth.currentUser) {
-        syncProfileToFirestore(restoredProfile, acc.checklist || checklist, acc.id);
-      }
-    }
-  };
 
   const deleteUserAccount = async (userId: string): Promise<{ success: boolean; error?: string }> => {
     if (userId === 'usr-ganesh' || userId === 'ganesh.reddy') {
@@ -5123,10 +4544,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       localStorage.removeItem(`${LOCAL_STORAGE_KEY}_avatar_${userId}`);
     } catch {}
 
-    if (currentUserId === userId && nextAccounts.length > 0) {
-      const fallback = nextAccounts.find(a => a.id === 'usr-ganesh') || nextAccounts[0];
-      switchAccount(fallback.id);
-    }
+    if (currentUserId === userId) await logout();
 
     recordSyncTimestamp();
     return { success: true };
@@ -6527,13 +5945,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return 0; // Default recommended
   });
 
-  const isOwnerAdmin = Boolean(
-    isAuthenticated &&
-      (userProfile.role === 'admin' ||
-        currentUserId === 'usr-ganesh' ||
-        userProfile.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-        firebaseUser?.email?.toLowerCase() === 'ganesh.indireddy@gmail.com')
-  );
+  const isOwnerAdmin = isAuthenticated && verifiedOwner(firebaseUser) && auth.currentUser?.uid === firebaseUser?.uid;
 
   // Enforce role-based view guards:
   // 1. If not Admin (or after logout), never stay on 'admin' view.
@@ -6574,7 +5986,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         login,
         signup,
         logout,
-        switchAccount,
+
         deleteUserAccount,
         deleteAllTestAccounts,
         adminUpdateUserAccount,

@@ -39,12 +39,6 @@ import { ScoutRouteMap, CandidateMapCountry } from './ScoutRouteMap';
 import { CountryFlag } from './CountryFlag';
 import { CountryThumbnail } from './CountryThumbnail';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase';
-import { trackSignupConversion } from '../utils/analytics';
-import {
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  getAdditionalUserInfo,
-} from 'firebase/auth';
 import {
   doc,
   setDoc,
@@ -2120,7 +2114,7 @@ export const ScoutHopPlanner: React.FC = () => {
             .replace(/\b\w/g, l => l.toUpperCase());
 
         const primaryStopCountry = tripDraft.stops[0]?.countryName || activeCountryObj?.name || 'Portugal';
-        const signupRes = signup({
+        const signupRes = await signup({
           name: displayName,
           email: cleanEmail,
           password: authPassword,
@@ -2128,48 +2122,18 @@ export const ScoutHopPlanner: React.FC = () => {
           relocationStatus: 'Scouting In-Person',
         });
 
-        let loggedInExistingAccount = false;
-        if (!signupRes.success && signupRes.error) {
-          const loginFallback = login(cleanEmail, authPassword);
-          if (!loginFallback.success) {
-            setAuthError(signupRes.error);
-            setIsSubmittingAuth(false);
-            return;
-          }
-          loggedInExistingAccount = true;
-        }
-
-        let fbUid = auth.currentUser?.uid;
-        if (!signupRes.success && !loggedInExistingAccount) {
-          try {
-            const cred = await createUserWithEmailAndPassword(auth, cleanEmail, authPassword);
-            fbUid = cred.user.uid;
-            if (getAdditionalUserInfo(cred)?.isNewUser) {
-              trackSignupConversion({
-                method: 'Email',
-                userId: fbUid,
-                source: 'scout_hop_planner',
-              });
-            }
-          } catch {
-            try {
-              const signInCred = await signInWithEmailAndPassword(auth, cleanEmail, authPassword);
-              fbUid = signInCred.user.uid;
-            } catch {}
-          }
+        const fbUid = auth.currentUser?.uid;
+        if (!signupRes.success || !fbUid) {
+          setAuthError(signupRes.error || "Please sign in again.");
+          return;
         }
 
         setIsConversionModalOpen(false);
         await persistDraftToUserTrips(fbUid, signupRes.createdUserId || cleanEmail);
       } else {
-        const loginRes = login(cleanEmail, authPassword);
-        let fbUid = auth.currentUser?.uid;
-        try {
-          const cred = await signInWithEmailAndPassword(auth, cleanEmail, authPassword);
-          fbUid = cred.user.uid;
-        } catch {}
-
-        if (!loginRes.success && !fbUid) {
+        const loginRes = await login(cleanEmail, authPassword);
+        const fbUid = auth.currentUser?.uid;
+        if (!loginRes.success || !fbUid) {
           setAuthError(loginRes.error || 'Invalid email or password. Try creating a free account.');
           setIsSubmittingAuth(false);
           return;

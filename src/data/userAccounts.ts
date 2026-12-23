@@ -738,7 +738,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-ganesh',
     username: 'ganesh.reddy',
     email: 'ganesh.indireddy@gmail.com',
-    password: 'password123',
     name: 'Ganesh Reddy',
     createdAt: '2025-08-14',
     profile: {
@@ -861,7 +860,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-elena',
     username: 'elena.rostova',
     email: 'elena.rostova@nomadretiree.org',
-    password: 'password123',
     name: 'Elena Rostova',
     createdAt: '2025-06-20',
     profile: {
@@ -960,7 +958,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-marcus',
     username: 'marcus.vance',
     email: 'marcus.vance@expats.io',
-    password: 'password123',
     name: 'Marcus Vance',
     createdAt: '2024-11-05',
     profile: {
@@ -1057,7 +1054,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-arthur',
     username: 'arthur.sterling',
     email: 'arthur.sterling@expats.io',
-    password: 'password123',
     name: 'Arthur Sterling',
     createdAt: '2024-05-12',
     profile: {
@@ -1152,7 +1148,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-margaret',
     username: 'margaret.oconnor',
     email: 'margaret.oconnor@expats.io',
-    password: 'password123',
     name: 'Margaret O’Connor',
     createdAt: '2024-09-18',
     profile: {
@@ -1228,7 +1223,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-david',
     username: 'david.chen',
     email: 'david.chen@expats.io',
-    password: 'password123',
     name: 'David Chen',
     createdAt: '2024-07-03',
     profile: {
@@ -1323,7 +1317,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-carlos',
     username: 'carlos.mendonza',
     email: 'carlos.mendonza@expats.io',
-    password: 'password123',
     name: 'Carlos Mendonza',
     createdAt: '2025-01-19',
     profile: {
@@ -1405,7 +1398,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-iberia-haven',
     username: 'iberia.haven.relocation',
     email: 'sofia@iberiahaven.pt',
-    password: 'password123',
     name: 'Sofia Almeida · Iberia Haven',
     createdAt: '2025-02-10',
     profile: {
@@ -1480,7 +1472,6 @@ export const DEFAULT_ACCOUNTS: UserAccount[] = [
     id: 'usr-siam-relocate',
     username: 'siam.fire.advisory',
     email: 'niran@siamfireadvisory.th',
-    password: 'password123',
     name: 'Niran Patel · Siam FIRE Advisory',
     createdAt: '2025-03-04',
     profile: {
