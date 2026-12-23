@@ -534,3 +534,126 @@ export const popPendingNotificationForUser = (userId: string): InAppMessageNotif
   } catch {}
   return null;
 };
+
+// ============================================================================
+// SHARED FIRESTORE CLOUD SYNC HELPERS (/dmConversations/{conversationId})
+// ============================================================================
+
+export function sanitizeIdSegment(raw: string): string {
+  return (raw || 'user').replace(/[^a-zA-Z0-9_-]/g, '-').slice(0, 50);
+}
+
+/**
+ * Produces a deterministic, Firestore-rule-valid conversation ID shared by both participants.
+ */
+export function buildDmConversationId(userIdA: string, userIdB: string): string {
+  const [first, second] = [sanitizeIdSegment(userIdA), sanitizeIdSegment(userIdB)].sort();
+  return `dm_${first}__${second}`.slice(0, 128);
+}
+
+export function sanitizeDmMessageForCloud(msg: DirectMessage): DirectMessage {
+  const clean: DirectMessage = {
+    id: msg.id,
+    sender: msg.sender,
+    text: String(msg.text || '').slice(0, 4000),
+    timestamp: String(msg.timestamp || '').slice(0, 40),
+  };
+  if (msg.senderUserId) clean.senderUserId = msg.senderUserId;
+  if (msg.senderName) clean.senderName = String(msg.senderName).slice(0, 120);
+  if (msg.recipientUserId) clean.recipientUserId = msg.recipientUserId;
+  if (msg.recipientName) clean.recipientName = String(msg.recipientName).slice(0, 120);
+  if (msg.createdAt) clean.createdAt = String(msg.createdAt).slice(0, 40);
+  if (typeof msg.read === 'boolean') clean.read = msg.read;
+  return clean;
+}
+
+export function mergeDmMessagesForViewer(
+  lists: DirectMessage[][],
+  viewerUserId: string
+): DirectMessage[] {
+  const map = new Map<string, DirectMessage>();
+  lists.forEach(list => {
+    if (!Array.isArray(list)) return;
+    list.forEach(msg => {
+      if (!msg || !msg.id) return;
+      const clean = sanitizeDmMessageForCloud(msg);
+      const isMe = clean.senderUserId ? clean.senderUserId === viewerUserId : clean.sender === 'user';
+      map.set(clean.id, {
+        ...clean,
+        sender: isMe ? 'user' : 'peer',
+      });
+    });
+  });
+  return Array.from(map.values())
+    .sort((a, b) => {
+      const aTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const bTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      if (aTime && bTime && aTime !== bTime) return aTime - bTime;
+      return 0;
+    })
+    .slice(-500);
+}
+
+export interface CloudDmConversationDoc {
+  id: string;
+  participantIds: string[];
+  participantAuthUids: string[];
+  participants?: Record<
+    string,
+    {
+      name?: string;
+      avatar?: string;
+      country?: string;
+      city?: string;
+      status?: string;
+    }
+  >;
+  lastMessage: string;
+  lastMessageTime?: string;
+  lastActivityAt: string;
+  unreadCounts?: Record<string, number>;
+  messages: DirectMessage[];
+  updatedAt: string;
+}
+
+export function cloudDocToDmThread(
+  data: CloudDmConversationDoc,
+  viewerUserId: string,
+  accounts: UserAccount[]
+): DirectMessageThread | null {
+  if (!data || !Array.isArray(data.participantIds)) return null;
+  const peerId = data.participantIds.find(id => id !== viewerUserId) || data.participantIds[0];
+  if (!peerId) return null;
+
+  const matched = accounts.find(a => a.id === peerId);
+  const storedMeta = data.participants?.[peerId];
+  const mergedMessages = mergeDmMessagesForViewer([data.messages || []], viewerUserId);
+  const unread =
+    data.unreadCounts && typeof data.unreadCounts[viewerUserId] === 'number'
+      ? Math.max(0, data.unreadCounts[viewerUserId])
+      : 0;
+
+  return {
+    id: data.id,
+    peerUserId: peerId,
+    peerName: matched?.profile.name || matched?.name || storedMeta?.name || 'Expat Member',
+    peerAvatar:
+      matched?.profile.avatarUrl ||
+      storedMeta?.avatar ||
+      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=256&q=80',
+    peerCountry:
+      matched?.profile.residingCountry ||
+      matched?.profile.targetCountry ||
+      storedMeta?.country ||
+      'Global',
+    peerCity: matched?.profile.originCity || storedMeta?.city || 'Expat Hub',
+    peerStatus: matched?.profile.relocationStatus || storedMeta?.status || 'Community Member',
+    lastMessage: data.lastMessage || mergedMessages[mergedMessages.length - 1]?.text || '',
+    lastMessageTime: data.lastMessageTime || 'Recently',
+    lastActivityAt: data.lastActivityAt || data.updatedAt || new Date().toISOString(),
+    unreadCount: unread,
+    messages: mergedMessages,
+    participants: data.participantIds,
+  };
+}
+

@@ -21,6 +21,8 @@ import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import { CountryExpatReceptionCard } from './CountryExpatReceptionCard';
 import { CountrySoloFemaleTab } from './CountrySoloFemaleTab';
 import { CountryEmergencyHelpTab } from './CountryEmergencyHelpTab';
+import { CountryCustomisedForYouTab } from './CountryCustomisedForYouTab';
+import { BuyerNationalityId } from '../data/buyerNationalityProfiles';
 import { getFullCountryUrl } from '../utils/seo';
 import { trackAnalyticsEvent } from '../utils/analytics';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
@@ -138,7 +140,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'lifestyle'
     | 'cities'
     | 'community'
+    | 'customised'
   >('overview');
+  const [selectedBuyerNationality, setSelectedBuyerNationality] =
+    useState<BuyerNationalityId>('none');
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
@@ -610,6 +615,11 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 title: `Top Expat Cities, Mentors, Forum Discussions & Meetups (${
                   country.topCities.length + countryThreads.length + countryMeetups.length
                 })`,
+              },
+              {
+                id: 'customised',
+                label: 'Customised for You',
+                title: 'Optional Buyer Nationality Profile (India LRS/TCS/Tax/DTAA/Apostille), Embassy Desk & Corridor Notes — Matches PDF Ch. 18D',
               },
             ].map(tab => {
               const isActive =
@@ -1714,6 +1724,18 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               />
             )}
 
+            {/* TAB 4.9: CUSTOMISED FOR YOU (MATCHES PDF CHAPTER 18D) */}
+            {activeTab === 'customised' && (
+              <CountryCustomisedForYouTab
+                country={country}
+                selectedNationality={selectedBuyerNationality}
+                onChangeNationality={setSelectedBuyerNationality}
+                onOpenPdfModal={() => setIsPdfModalOpen(true)}
+                savedPassportNationality={userProfile.digitalPassport?.nationality}
+                savedResidenceCountry={userProfile.residingCountry}
+              />
+            )}
+
             {/* TAB 5: PRE-RETIREMENT FAQS & RELOCATION HURDLES */}
             {activeTab === 'faq' && (
               <div className="space-y-8">
@@ -1840,22 +1862,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </div>
 
                   <div className="space-y-4 mt-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="p-4 rounded-2xl bg-gradient-to-br from-amber-50/80 to-white border border-amber-200/80">
                         <span className="text-xs font-bold text-amber-800 block">
-                          Nightlife Vibrancy
+                          Evening &amp; Cultural Vibrancy
                         </span>
                         <span className="text-sm font-extrabold text-slate-900 mt-1 block">
                           {country.adultEntertainment.nightlifeVibrancy}
-                        </span>
-                      </div>
-
-                      <div className="p-4 rounded-2xl bg-gradient-to-br from-rose-50/80 to-white border border-rose-200/80">
-                        <span className="text-xs font-bold text-rose-800 block">
-                          Adult Venue Score
-                        </span>
-                        <span className="font-mono tabular-nums text-lg font-extrabold text-rose-950 mt-1 block">
-                          {country.adultEntertainment.adultEntertainmentScore} / 5
                         </span>
                       </div>
 
@@ -2258,6 +2271,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
         threads={countryThreads}
         meetups={countryMeetups}
         discreetLifestyleEnabled={true}
+        initialBuyerNationality={selectedBuyerNationality}
       />
     </div>
   );

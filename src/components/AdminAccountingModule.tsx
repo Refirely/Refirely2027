@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   IndianRupee,
   DollarSign,
@@ -25,7 +25,8 @@ import {
   Sparkles,
   CloudUpload,
 } from 'lucide-react';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase';
 
 export type TransactionType = 'expense' | 'revenue';
@@ -49,10 +50,65 @@ export interface AccountingTransaction {
 }
 
 const STORAGE_KEY_TRANSACTIONS = 'refirely_admin_accounting_transactions_v1';
+const STORAGE_KEY_DELETED_IDS = 'refirely_admin_accounting_deleted_ids_v1';
 const STORAGE_KEY_VENDORS = 'refirely_admin_accounting_vendors_v1';
 const STORAGE_KEY_EXPENSE_CATEGORIES = 'refirely_admin_accounting_expense_cats_v1';
 const STORAGE_KEY_REVENUE_CATEGORIES = 'refirely_admin_accounting_revenue_cats_v1';
 const STORAGE_KEY_FX_RATE = 'refirely_admin_accounting_usd_inr_rate_v1';
+const SHARED_ACCOUNTING_DOC_PATH = 'adminData/accounting';
+
+function sanitizeTransaction(tx: AccountingTransaction): AccountingTransaction {
+  const clean: AccountingTransaction = {
+    id: tx.id,
+    date: tx.date,
+    type: tx.type,
+    currency: tx.currency,
+    amount: Number(tx.amount) || 0,
+    exchangeRateAtEntry: Number(tx.exchangeRateAtEntry) || 94.5,
+    amountINR: Number(tx.amountINR) || 0,
+    amountUSD: Number(tx.amountUSD) || 0,
+    vendor: tx.vendor || 'Direct Vendor',
+    category: tx.category || (tx.type === 'expense' ? 'Miscellaneous Website Expense' : 'Other Website Revenue'),
+    description: tx.description || '',
+    paymentMode: tx.paymentMode || 'UPI / GPay / PhonePe',
+    createdAt: tx.createdAt || new Date().toISOString(),
+  };
+  if (tx.referenceNo && tx.referenceNo.trim()) {
+    clean.referenceNo = tx.referenceNo.trim();
+  }
+  return clean;
+}
+
+function mergeTransactions(
+  lists: AccountingTransaction[][],
+  deletedIds: Set<string>
+): AccountingTransaction[] {
+  const map = new Map<string, AccountingTransaction>();
+  lists.forEach(list => {
+    if (!Array.isArray(list)) return;
+    list.forEach(item => {
+      if (!item || typeof item !== 'object' || !item.id || deletedIds.has(item.id)) return;
+      const clean = sanitizeTransaction(item);
+      const existing = map.get(clean.id);
+      if (!existing) {
+        map.set(clean.id, clean);
+      } else {
+        const existingStamp = existing.createdAt || existing.date || '';
+        const incomingStamp = clean.createdAt || clean.date || '';
+        if (incomingStamp >= existingStamp) {
+          map.set(clean.id, clean);
+        }
+      }
+    });
+  });
+  return Array.from(map.values())
+    .sort((a, b) => {
+      const dateCmp = (b.date || '').localeCompare(a.date || '');
+      if (dateCmp !== 0) return dateCmp;
+      return (b.createdAt || '').localeCompare(a.createdAt || '');
+    })
+    .slice(0, 1500);
+}
 
 const DEFAULT_VENDORS: string[] = [
   'Google Cloud / Firebase',
@@ -180,6 +236,16 @@ export const AdminAccountingModule: React.FC = () => {
     }
   });
 
+  // Deletion tombstones so deleted expenses never resurrect across devices
+  const [deletedTxIds, setDeletedTxIds] = useState<string[]>(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY_DELETED_IDS);
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
   // Entry Form State
   const todayStr = new Date().toISOString().split('T')[0];
   const [txType, setTxType] = useState<TransactionType>('expense');
@@ -212,18 +278,46 @@ export const AdminAccountingModule: React.FC = () => {
   // Status feedback
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [isSyncingCloud, setIsSyncingCloud] = useState(false);
+  const [cloudStatus, setCloudStatus] = useState<'loading' | 'synced' | 'signed_out' | 'error'>('loading');
+  const [authUserId, setAuthUserId] = useState<string | null>(() => auth.currentUser?.uid || null);
+  const hasHydratedCloudRef = useRef(false);
+  const localRef = useRef({
+    transactions,
+    deletedTxIds,
+    vendors,
+    expenseCategories,
+    revenueCategories,
+    usdToInrRate,
+  });
+
+  useEffect(() => {
+    localRef.current = {
+      transactions,
+      deletedTxIds,
+      vendors,
+      expenseCategories,
+      revenueCategories,
+      usdToInrRate,
+    };
+  }, [transactions, deletedTxIds, vendors, expenseCategories, revenueCategories, usdToInrRate]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 3500);
   };
 
-  // Persist to localStorage on change
+  // Persist to localStorage cache on change
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_TRANSACTIONS, JSON.stringify(transactions));
     } catch {}
   }, [transactions]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY_DELETED_IDS, JSON.stringify(deletedTxIds));
+    } catch {}
+  }, [deletedTxIds]);
 
   useEffect(() => {
     try {
@@ -263,99 +357,268 @@ export const AdminAccountingModule: React.FC = () => {
     }
   }, [txType, expenseCategories, revenueCategories, editingTxId, txCategory]);
 
-  // Sync with Firebase Cloud (/users/{uid}/workspace/accounting)
-  const syncAccountingToCloud = async (
-    txList = transactions,
-    vendorList = vendors,
-    expCats = expenseCategories,
-    revCats = revenueCategories,
-    fxRate = usdToInrRate
-  ) => {
-    const currentUser = auth.currentUser;
-    if (!currentUser) {
-      showToast('Saved locally. Sign in with Google in Admin Cloud tab to sync across devices.');
-      return;
-    }
-    setIsSyncingCloud(true);
-    const docPath = `users/${currentUser.uid}/workspace/accounting`;
-    try {
-      await setDoc(doc(db, 'users', currentUser.uid, 'workspace', 'accounting'), {
-        id: 'accounting',
-        userId: currentUser.uid,
-        transactions: txList,
-        vendors: vendorList,
-        expenseCategories: expCats,
-        revenueCategories: revCats,
-        usdToInrRate: fxRate,
-        updatedAt: new Date().toISOString().slice(0, 40),
-      });
-      showToast('Accounting ledger & categories synced to Firebase Cloud!');
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, docPath);
-    } finally {
-      setIsSyncingCloud(false);
-    }
-  };
+  // Sync with shared Firebase Cloud doc (/adminData/accounting)
+  const syncAccountingToCloud = useCallback(
+    async (
+      txList = localRef.current.transactions,
+      vendorList = localRef.current.vendors,
+      expCats = localRef.current.expenseCategories,
+      revCats = localRef.current.revenueCategories,
+      fxRate = localRef.current.usdToInrRate,
+      deletedIds = localRef.current.deletedTxIds,
+      silent = false
+    ) => {
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        setCloudStatus('signed_out');
+        if (!silent) {
+          showToast('Saved locally. Sign in with Google in Admin Cloud tab to sync across devices.');
+        }
+        return;
+      }
+      setIsSyncingCloud(true);
+      try {
+        const cleanDeleted = Array.from(new Set(deletedIds)).slice(-1000);
+        const deletedSet = new Set(cleanDeleted);
+        const cleanTxs = mergeTransactions([txList], deletedSet);
+        const safeRate = Math.min(500, Math.max(1, Number(fxRate) || 94.5));
+        await setDoc(doc(db, 'adminData', 'accounting'), {
+          id: 'accounting',
+          transactions: cleanTxs,
+          deletedTxIds: cleanDeleted,
+          vendors: Array.from(new Set([...DEFAULT_VENDORS, ...vendorList])).slice(0, 300),
+          expenseCategories: Array.from(new Set([...DEFAULT_EXPENSE_CATEGORIES, ...expCats])).slice(0, 200),
+          revenueCategories: Array.from(new Set([...DEFAULT_REVENUE_CATEGORIES, ...revCats])).slice(0, 200),
+          usdToInrRate: safeRate,
+          updatedAt: new Date().toISOString().slice(0, 40),
+          updatedBy: (currentUser.email || currentUser.uid).slice(0, 150),
+        });
+        setCloudStatus('synced');
+        if (!silent) {
+          showToast('Accounting ledger synced to shared Firebase Cloud across all devices!');
+        }
+      } catch (error) {
+        setCloudStatus('error');
+        handleFirestoreError(error, OperationType.WRITE, SHARED_ACCOUNTING_DOC_PATH);
+      } finally {
+        setIsSyncingCloud(false);
+      }
+    },
+    []
+  );
 
-  // Load from Firebase Cloud on mount if authenticated
+  // Track Firebase Auth readiness reliably on every device/browser
   useEffect(() => {
-    const currentUser = auth.currentUser;
-    if (!currentUser) return;
-    const docPath = `users/${currentUser.uid}/workspace/accounting`;
-    getDoc(doc(db, 'users', currentUser.uid, 'workspace', 'accounting'))
-      .then(snap => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (Array.isArray(data.transactions) && data.transactions.length > 0 && transactions.length === 0) {
-            setTransactions(data.transactions);
+    const unsubscribe = onAuthStateChanged(auth, user => {
+      setAuthUserId(user?.uid || null);
+      if (!user) {
+        hasHydratedCloudRef.current = false;
+        setCloudStatus('signed_out');
+      }
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Live real-time listener on shared /adminData/accounting + safe one-time migration
+  useEffect(() => {
+    if (!authUserId) return;
+    setCloudStatus('loading');
+    const sharedRef = doc(db, 'adminData', 'accounting');
+
+    const unsubscribe = onSnapshot(
+      sharedRef,
+      async snap => {
+        const cloudExists = snap.exists();
+        const cloudData = cloudExists ? snap.data() : null;
+        const cloudTxs: AccountingTransaction[] = Array.isArray(cloudData?.transactions)
+          ? cloudData!.transactions
+          : [];
+        const cloudDeleted: string[] = Array.isArray(cloudData?.deletedTxIds)
+          ? cloudData!.deletedTxIds
+          : [];
+        const cloudVendors: string[] = Array.isArray(cloudData?.vendors)
+          ? cloudData!.vendors
+          : [];
+        const cloudExpCats: string[] = Array.isArray(cloudData?.expenseCategories)
+          ? cloudData!.expenseCategories
+          : [];
+        const cloudRevCats: string[] = Array.isArray(cloudData?.revenueCategories)
+          ? cloudData!.revenueCategories
+          : [];
+        const cloudRate =
+          typeof cloudData?.usdToInrRate === 'number' && cloudData.usdToInrRate >= 1 && cloudData.usdToInrRate <= 500
+            ? cloudData.usdToInrRate
+            : null;
+
+        // First snapshot after sign-in: safely merge any home-browser localStorage & legacy per-UID records
+        if (!hasHydratedCloudRef.current) {
+          hasHydratedCloudRef.current = true;
+          let legacyTxs: AccountingTransaction[] = [];
+          let legacyVendors: string[] = [];
+          let legacyExpCats: string[] = [];
+          let legacyRevCats: string[] = [];
+          let legacyRate: number | null = null;
+
+          try {
+            const legacySnap = await getDoc(doc(db, 'users', authUserId, 'workspace', 'accounting'));
+            if (legacySnap.exists()) {
+              const ld = legacySnap.data();
+              if (Array.isArray(ld.transactions)) legacyTxs = ld.transactions;
+              if (Array.isArray(ld.vendors)) legacyVendors = ld.vendors;
+              if (Array.isArray(ld.expenseCategories)) legacyExpCats = ld.expenseCategories;
+              if (Array.isArray(ld.revenueCategories)) legacyRevCats = ld.revenueCategories;
+              if (typeof ld.usdToInrRate === 'number' && ld.usdToInrRate >= 1 && ld.usdToInrRate <= 500 && ld.usdToInrRate !== 84.5) {
+                legacyRate = ld.usdToInrRate;
+              }
+            }
+          } catch {
+            // Legacy doc may not exist; safe to continue
           }
-          if (Array.isArray(data.vendors) && data.vendors.length > 0) {
-            setVendors(Array.from(new Set([...DEFAULT_VENDORS, ...data.vendors])));
-          }
-          if (Array.isArray(data.expenseCategories) && data.expenseCategories.length > 0) {
-            setExpenseCategories(
-              Array.from(new Set([...DEFAULT_EXPENSE_CATEGORIES, ...data.expenseCategories]))
+
+          const mergedDeleted = Array.from(
+            new Set([...cloudDeleted, ...localRef.current.deletedTxIds])
+          ).slice(-1000);
+          const deletedSet = new Set(mergedDeleted);
+
+          const mergedTxs = mergeTransactions(
+            [cloudTxs, legacyTxs, localRef.current.transactions],
+            deletedSet
+          );
+          const mergedVendors = Array.from(
+            new Set([...DEFAULT_VENDORS, ...cloudVendors, ...legacyVendors, ...localRef.current.vendors])
+          ).slice(0, 300);
+          const mergedExpCats = Array.from(
+            new Set([
+              ...DEFAULT_EXPENSE_CATEGORIES,
+              ...cloudExpCats,
+              ...legacyExpCats,
+              ...localRef.current.expenseCategories,
+            ])
+          ).slice(0, 200);
+          const mergedRevCats = Array.from(
+            new Set([
+              ...DEFAULT_REVENUE_CATEGORIES,
+              ...cloudRevCats,
+              ...legacyRevCats,
+              ...localRef.current.revenueCategories,
+            ])
+          ).slice(0, 200);
+          const mergedRate = cloudRate ?? legacyRate ?? localRef.current.usdToInrRate ?? 94.5;
+
+          setDeletedTxIds(mergedDeleted);
+          setTransactions(mergedTxs);
+          setVendors(mergedVendors);
+          setExpenseCategories(mergedExpCats);
+          setRevenueCategories(mergedRevCats);
+          setUsdToInrRate(mergedRate);
+          setCloudStatus('synced');
+
+          const cloudTxIds = new Set(cloudTxs.map(t => t?.id).filter(Boolean));
+          const hasUnsyncedTx = mergedTxs.some(t => !cloudTxIds.has(t.id));
+          const hasNewDeleted = mergedDeleted.length > cloudDeleted.length;
+          const hasNewMeta =
+            mergedVendors.length > Array.from(new Set([...DEFAULT_VENDORS, ...cloudVendors])).length ||
+            mergedExpCats.length > Array.from(new Set([...DEFAULT_EXPENSE_CATEGORIES, ...cloudExpCats])).length ||
+            mergedRevCats.length > Array.from(new Set([...DEFAULT_REVENUE_CATEGORIES, ...cloudRevCats])).length;
+
+          if (!cloudExists || hasUnsyncedTx || hasNewDeleted || hasNewMeta) {
+            await syncAccountingToCloud(
+              mergedTxs,
+              mergedVendors,
+              mergedExpCats,
+              mergedRevCats,
+              mergedRate,
+              mergedDeleted,
+              true
             );
+            if (hasUnsyncedTx) {
+              showToast('Synced your locally saved expenses to shared cloud storage.');
+            }
           }
-          if (Array.isArray(data.revenueCategories) && data.revenueCategories.length > 0) {
-            setRevenueCategories(
-              Array.from(new Set([...DEFAULT_REVENUE_CATEGORIES, ...data.revenueCategories]))
-            );
+          return;
+        }
+
+        // Subsequent real-time pushes from other devices: trust cloud authoritatively
+        if (cloudExists) {
+          const deletedSet = new Set(cloudDeleted);
+          const cleanTxs = mergeTransactions([cloudTxs], deletedSet);
+          setDeletedTxIds(cloudDeleted);
+          setTransactions(cleanTxs);
+          if (cloudVendors.length > 0) {
+            setVendors(Array.from(new Set([...DEFAULT_VENDORS, ...cloudVendors])));
           }
-          if (typeof data.usdToInrRate === 'number' && data.usdToInrRate > 0 && data.usdToInrRate !== 84.5) {
-            setUsdToInrRate(data.usdToInrRate);
+          if (cloudExpCats.length > 0) {
+            setExpenseCategories(Array.from(new Set([...DEFAULT_EXPENSE_CATEGORIES, ...cloudExpCats])));
+          }
+          if (cloudRevCats.length > 0) {
+            setRevenueCategories(Array.from(new Set([...DEFAULT_REVENUE_CATEGORIES, ...cloudRevCats])));
+          }
+          if (cloudRate !== null) {
+            setUsdToInrRate(cloudRate);
           }
         }
-      })
-      .catch(err => {
-        console.warn('Could not fetch cloud accounting doc:', err, docPath);
-      });
-  }, []);
+        setCloudStatus('synced');
+      },
+      err => {
+        setCloudStatus('error');
+        console.warn('Could not subscribe to shared accounting doc:', err, SHARED_ACCOUNTING_DOC_PATH);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [authUserId, syncAccountingToCloud]);
 
   const handleAddNewVendor = () => {
     const clean = newVendorInput.trim();
     if (!clean) return;
+    let updated = vendors;
     if (!vendors.includes(clean)) {
-      const updated = [clean, ...vendors];
+      updated = [clean, ...vendors];
       setVendors(updated);
+      if (auth.currentUser) {
+        syncAccountingToCloud(
+          transactions,
+          updated,
+          expenseCategories,
+          revenueCategories,
+          usdToInrRate,
+          deletedTxIds,
+          true
+        );
+      }
     }
     setTxVendor(clean);
     setNewVendorInput('');
     setIsAddingNewVendor(false);
-    showToast(`Added vendor "${clean}" to your vendor list.`);
+    showToast(`Added vendor "${clean}" & synced to cloud.`);
   };
 
   const handleAddNewCategory = () => {
     const clean = newCategoryInput.trim();
     if (!clean) return;
+    let nextExp = expenseCategories;
+    let nextRev = revenueCategories;
     if (txType === 'expense') {
       if (!expenseCategories.includes(clean)) {
-        setExpenseCategories([clean, ...expenseCategories]);
+        nextExp = [clean, ...expenseCategories];
+        setExpenseCategories(nextExp);
       }
     } else {
       if (!revenueCategories.includes(clean)) {
-        setRevenueCategories([clean, ...revenueCategories]);
+        nextRev = [clean, ...revenueCategories];
+        setRevenueCategories(nextRev);
       }
+    }
+    if (auth.currentUser && (nextExp !== expenseCategories || nextRev !== revenueCategories)) {
+      syncAccountingToCloud(
+        transactions,
+        vendors,
+        nextExp,
+        nextRev,
+        usdToInrRate,
+        deletedTxIds,
+        true
+      );
     }
     setTxCategory(clean);
     setNewCategoryInput('');
@@ -380,7 +643,7 @@ export const AdminAccountingModule: React.FC = () => {
       txCategory.trim() ||
       (txType === 'expense' ? 'Miscellaneous Website Expense' : 'Other Website Revenue');
 
-    const newRecord: AccountingTransaction = {
+    const newRecord = sanitizeTransaction({
       id: editingTxId || `tx-${Date.now()}`,
       date: txDate || todayStr,
       type: txType,
@@ -395,7 +658,12 @@ export const AdminAccountingModule: React.FC = () => {
       paymentMode: txPaymentMode,
       referenceNo: txReferenceNo.trim() || undefined,
       createdAt: new Date().toISOString(),
-    };
+    });
+
+    const nextDeleted = deletedTxIds.filter(id => id !== newRecord.id);
+    if (nextDeleted.length !== deletedTxIds.length) {
+      setDeletedTxIds(nextDeleted);
+    }
 
     let nextTransactions: AccountingTransaction[];
     if (editingTxId) {
@@ -421,7 +689,15 @@ export const AdminAccountingModule: React.FC = () => {
     setTxReferenceNo('');
 
     if (auth.currentUser) {
-      syncAccountingToCloud(nextTransactions);
+      syncAccountingToCloud(
+        nextTransactions,
+        vendors,
+        expenseCategories,
+        revenueCategories,
+        rate,
+        nextDeleted,
+        true
+      );
     }
   };
 
@@ -441,7 +717,9 @@ export const AdminAccountingModule: React.FC = () => {
 
   const handleDeleteTransaction = (id: string) => {
     const next = transactions.filter(t => t.id !== id);
+    const nextDeleted = Array.from(new Set([...deletedTxIds, id])).slice(-1000);
     setTransactions(next);
+    setDeletedTxIds(nextDeleted);
     if (editingTxId === id) {
       setEditingTxId(null);
       setTxAmount('');
@@ -449,7 +727,15 @@ export const AdminAccountingModule: React.FC = () => {
     }
     showToast('Deleted transaction entry.');
     if (auth.currentUser) {
-      syncAccountingToCloud(next);
+      syncAccountingToCloud(
+        next,
+        vendors,
+        expenseCategories,
+        revenueCategories,
+        usdToInrRate,
+        nextDeleted,
+        true
+      );
     }
   };
 
@@ -740,10 +1026,24 @@ export const AdminAccountingModule: React.FC = () => {
                 type="number"
                 step="0.25"
                 min="1"
+                max="500"
                 value={usdToInrRate}
-                onChange={e => setUsdToInrRate(Math.max(1, parseFloat(e.target.value) || 94.5))}
+                onChange={e => setUsdToInrRate(Math.min(500, Math.max(1, parseFloat(e.target.value) || 94.5)))}
+                onBlur={() => {
+                  if (auth.currentUser) {
+                    syncAccountingToCloud(
+                      transactions,
+                      vendors,
+                      expenseCategories,
+                      revenueCategories,
+                      usdToInrRate,
+                      deletedTxIds,
+                      true
+                    );
+                  }
+                }}
                 className="w-16 font-mono font-bold text-indigo-950 bg-white border border-slate-300 rounded-lg px-2 py-0.5 text-xs focus:outline-none focus:border-indigo-500"
-                title="USD to INR conversion rate used for unified totals"
+                title="USD to INR conversion rate used for unified totals (syncs on blur)"
               />
             </div>
 
@@ -778,10 +1078,20 @@ export const AdminAccountingModule: React.FC = () => {
               onClick={() => syncAccountingToCloud()}
               disabled={isSyncingCloud}
               className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-950 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
-              title="Save Accounting Ledger to Firebase Cloud"
+              title="Force sync Accounting Ledger to shared Firebase Cloud"
             >
               <CloudUpload className={`w-3.5 h-3.5 text-indigo-600 ${isSyncingCloud ? 'animate-bounce' : ''}`} />
-              <span>Sync Cloud</span>
+              <span>
+                {isSyncingCloud
+                  ? 'Syncing…'
+                  : cloudStatus === 'synced'
+                  ? 'Live Synced'
+                  : cloudStatus === 'signed_out'
+                  ? 'Sign In to Sync'
+                  : cloudStatus === 'error'
+                  ? 'Sync Error'
+                  : 'Sync Cloud'}
+              </span>
             </button>
 
             <button

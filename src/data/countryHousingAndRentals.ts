@@ -362,12 +362,12 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       ],
     },
     legalRules: {
-      standardLeaseDuration: '1-year fixed lease is standard. 6-month leases are available at a 10–15% premium. Condos come 100% fully furnished with appliances and smart TVs.',
-      earlyTerminationNotice: 'Breaking a lease before 12 months typically forfeits your 2-month security deposit unless a specific diplomatic relocation clause is written in.',
-      tenantProtectionsAndRentCaps: 'No government rent caps, but high housing supply prevents landlords from making large rent increases upon renewal.',
-      evictionRegulations: 'Clear and commercial: if rent is unpaid after 15 days, landlords can lock doors after written notice.',
-      registrationRequirement: 'CRITICAL: The landlord MUST file the TM.30 Foreigner Notification form with Thai Immigration within 24 hours of your move-in. Ensure this is explicitly stated in your contract so your 90-day reporting and annual retirement visa extensions proceed smoothly!',
-      inventoryAndDepositReturn: 'Detailed photographic inventory before handover. Deposit is refunded within 14 to 30 days after deducting final water and electric utility bills.',
+      standardLeaseDuration: '1-year fixed lease is standard (6-month leases often carry a 10–15% premium). Most condos come furnished. Note: OCPB Notification B.E. 2568 (effective Sept 4, 2025) lowered the controlled-contract landlord threshold from 5 units down to 3 residential units.',
+      earlyTerminationNotice: 'Regulated landlords (3+ units): tenants have a statutory right to terminate early after completing 50% of the lease term with 30 days’ written notice. Private landlords (1–2 units): breaking early typically risks forfeiting the deposit unless an early-break clause is written in.',
+      tenantProtectionsAndRentCaps: 'For landlords renting 3+ units (OCPB B.E. 2568): combined security deposit + advance rent is capped at 3 months’ rent; no mid-term rent increases; utilities must be billed at official government/authority rates (no markup); violations carry fines/penalties (OCPB hotline 1166). Private landlords (1–2 units) fall under the Civil and Commercial Code.',
+      evictionRegulations: 'Formal written notice and contract/judicial procedures govern non-payment disputes; avoid informal self-help lockouts and keep rent receipts and signed agreements.',
+      registrationRequirement: 'CRITICAL: The landlord MUST file the TM.30 Foreigner Notification form with Thai Immigration within 24 hours of your move-in. Ensure this is explicitly stated in your contract so your 90-day reporting and annual retirement visa extensions proceed smoothly.',
+      inventoryAndDepositReturn: 'Attach a signed, photographed move-in condition sheet. Regulated landlords (3+ units) must refund the security deposit within 7 days after handover (deducting only documented damage beyond normal wear and final utilities). Private landlords (1–2 units) commonly agree on 14–30 days in writing.',
     },
     safeExpatNeighborhoods: [
       {

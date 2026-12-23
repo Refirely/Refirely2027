@@ -525,5 +525,81 @@ service cloud.firestore {
         incoming().status in ['new', 'scheduled', 'completed', 'cancelled'];
       allow delete: if isBootstrappedAdmin() && isValidId(bookingId);
     }
+
+    // 13. Top-level /adminData/{docId} (Strictly Admin-only shared workspace for Accounting, Tasks & Promo Studio)
+    match /adminData/{docId} {
+      allow get: if isBootstrappedAdmin() && isValidId(docId);
+      allow list: if isBootstrappedAdmin();
+      allow create, update: if isBootstrappedAdmin() &&
+        isValidId(docId) &&
+        incoming().id == docId &&
+        incoming().updatedAt is string && incoming().updatedAt.size() > 0 && incoming().updatedAt.size() <= 40 &&
+        (!('updatedBy' in incoming()) || (incoming().updatedBy is string && incoming().updatedBy.size() <= 150)) &&
+        (
+          (docId == 'accounting' &&
+           incoming().transactions is list && incoming().transactions.size() <= 1500 &&
+           (!('deletedTxIds' in incoming()) || (incoming().deletedTxIds is list && incoming().deletedTxIds.size() <= 1000)) &&
+           incoming().vendors is list && incoming().vendors.size() <= 300 &&
+           incoming().expenseCategories is list && incoming().expenseCategories.size() <= 200 &&
+           incoming().revenueCategories is list && incoming().revenueCategories.size() <= 200 &&
+           incoming().usdToInrRate is number && incoming().usdToInrRate >= 1 && incoming().usdToInrRate <= 500)
+          ||
+          (docId == 'adminTasks' &&
+           incoming().tasks is list && incoming().tasks.size() <= 500 &&
+           (!('deletedTaskIds' in incoming()) || (incoming().deletedTaskIds is list && incoming().deletedTaskIds.size() <= 500)))
+          ||
+          (docId == 'promoStudio' &&
+           incoming().discardedIds is list && incoming().discardedIds.size() <= 200 &&
+           incoming().customCountryIds is list && incoming().customCountryIds.size() <= 300 &&
+           incoming().removedCustomCardIds is list && incoming().removedCustomCardIds.size() <= 1000)
+        );
+      allow delete: if isBootstrappedAdmin() && isValidId(docId);
+    }
+
+    // 14. Top-level /dmConversations/{conversationId} (Cross-device direct messaging strictly for participants & admins)
+    match /dmConversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) &&
+        (
+          isBootstrappedAdmin() ||
+          resource == null ||
+          request.auth.uid in resource.data.participantAuthUids ||
+          request.auth.uid in resource.data.participantIds
+        );
+      allow list: if isSignedIn() &&
+        (
+          isBootstrappedAdmin() ||
+          request.auth.uid in resource.data.participantAuthUids ||
+          request.auth.uid in resource.data.participantIds
+        );
+      allow create: if isSignedIn() &&
+        isValidId(conversationId) &&
+        incoming().id == conversationId &&
+        incoming().participantIds is list && incoming().participantIds.size() == 2 &&
+        incoming().participantAuthUids is list && incoming().participantAuthUids.size() >= 1 && incoming().participantAuthUids.size() <= 4 &&
+        incoming().messages is list && incoming().messages.size() <= 500 &&
+        incoming().lastMessage is string && incoming().lastMessage.size() <= 4000 &&
+        incoming().lastActivityAt is string && incoming().lastActivityAt.size() > 0 && incoming().lastActivityAt.size() <= 40 &&
+        incoming().updatedAt is string && incoming().updatedAt.size() > 0 && incoming().updatedAt.size() <= 40 &&
+        (
+          isBootstrappedAdmin() ||
+          request.auth.uid in incoming().participantAuthUids ||
+          request.auth.uid in incoming().participantIds
+        );
+      allow update: if isSignedIn() &&
+        isValidId(conversationId) &&
+        incoming().id == conversationId &&
+        incoming().participantIds is list && incoming().participantIds.size() == 2 &&
+        incoming().participantAuthUids is list && incoming().participantAuthUids.size() >= 1 && incoming().participantAuthUids.size() <= 4 &&
+        incoming().messages is list && incoming().messages.size() <= 500 &&
+        incoming().lastMessage is string && incoming().lastMessage.size() <= 4000 &&
+        incoming().lastActivityAt is string && incoming().lastActivityAt.size() > 0 && incoming().lastActivityAt.size() <= 40 &&
+        incoming().updatedAt is string && incoming().updatedAt.size() > 0 && incoming().updatedAt.size() <= 40 &&
+        (
+          isBootstrappedAdmin() ||
+          request.auth.uid in existing().participantAuthUids ||
+          request.auth.uid in existing().participantIds
+        );
+      allow delete: if isBootstrappedAdmin() && isValidId(conversationId);
+    }
   }
 }

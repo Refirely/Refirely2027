@@ -25,7 +25,24 @@ import {
 } from '../data/countryEmergencyHelp';
 import { getCountryDossierFreshness } from './dossierFreshness';
 import { getCountryDossierDetail } from '../data/countryDossierDetails';
-import { COUNTRY_EXCHANGE_RATES } from '../components/AnnualRetirementBudgetCalculator';
+import {
+  CANONICAL_EXCHANGE_RATES,
+  getTravelAdvisoryForCountry,
+  getRoadSafetyForCountry,
+  getLocalRideAppsText,
+  getDossierLicenseAudit,
+  findPdfPlaceholders,
+} from '../data/dossierDataRegistry';
+import {
+  loadRequiredScriptFonts,
+  getPdfFontForText,
+  stripUnsupportedNonLatin,
+  hasUnsupportedCjkScript,
+} from './pdfScriptFonts';
+import {
+  BuyerNationalityId,
+  getBuyerNationalityDossierBundle,
+} from '../data/buyerNationalityProfiles';
 import { generateBrandSvgString } from './exportBrandLogo';
 import {
   RenderedVisualAsset,
@@ -78,15 +95,18 @@ export interface DossierExportContext {
   options: DossierExportOptions;
   /** When true (default for Admin / Gumroad exports), removes personal name, email, exact timestamp, and all user-personalized content. */
   commercialEdition?: boolean;
+  /** Optional buyer nationality profile for Chapter 18D (defaults to 'none' / Global Neutral). */
+  buyerNationality?: BuyerNationalityId;
 }
 
 /**
- * Sanitizes text for standard PDF fonts (Helvetica) so non-Latin glyphs or emojis
- * do not render as garbled characters while keeping European accents and punctuation clean.
+ * Sanitizes text for PDF rendering so emojis do not garble layout while
+ * preserving Latin-1 accents and all bundled Noto Sans local scripts
+ * (Thai, Devanagari, Arabic, Khmer, Lao, Myanmar, etc.).
  */
 function sanitizePdfText(input: string | undefined | null): string {
   if (!input) return '';
-  return input
+  const normalized = input
     .replace(/€/g, 'EUR ')
     .replace(/£/g, 'GBP ')
     .replace(/฿/g, 'THB ')
@@ -105,10 +125,8 @@ function sanitizePdfText(input: string | undefined | null): string {
     .replace(/♂/g, 'M')
     .replace(/♀/g, 'F')
     .replace(/→/g, '->')
-    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '')
-    .replace(/[^\x00-\xFF]/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, '');
+  return stripUnsupportedNonLatin(normalized).replace(/\s+/g, ' ').trim();
 }
 
 export function getStructuredVisaRows(c: Country) {
@@ -522,6 +540,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     meetups,
     options,
     commercialEdition = false,
+    buyerNationality = 'none',
   } = ctx;
   const isSignedInMember = !commercialEdition && Boolean(isAuthenticated && currentUserId !== 'guest');
   const includeHealthcare = options.includeHealthcareAndInsurance ?? true;
@@ -584,6 +603,52 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   if (customFontLoaded) {
     doc.setFont(PDF_FONT_FAMILY, 'normal');
   }
+
+  // Lazy-load any Noto Sans local script fonts required for this country (Thai, Devanagari, Arabic, etc.)
+  const dossierDetailForScan = getCountryDossierDetail(country);
+  const preflightCorpusSegments = [
+    { section: 'Country Overview', text: `${country.name} ${country.region} ${country.language} ${country.tagline} ${country.overview}` },
+    { section: 'Visa Profile', text: `${country.visa.retirementVisaName} ${country.visa.pathwayToPR} ${country.visa.taxStatus} ${country.visa.keyRequirements.join(' ')}` },
+    { section: 'Lifestyle & Community', text: `${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess} ${country.lifestyle.expatCommunitySize}` },
+    { section: 'Cities', text: country.topCities.map(c => `${c.name} ${c.vibe} ${c.highlight}`).join(' ') },
+    { section: 'Key Rules', text: (dossierDetailForScan.keyRuleRows || []).map(r => `${r.topic} ${r.summary} ${r.caveat}`).join(' ') },
+    { section: 'Demographics', text: `${country.demographics.datingCultureSummary} ${country.demographics.socialAtmosphere}` },
+  ];
+
+  const placeholderHits = findPdfPlaceholders(preflightCorpusSegments);
+  if (placeholderHits.length > 0) {
+    const summary = placeholderHits
+      .slice(0, 5)
+      .map(h => `[${h.section}] ${h.label}: "${h.snippet}"`)
+      .join('\n');
+    throw new Error(
+      `PDF export blocked: unresolved editorial placeholder(s) found for ${country.name}.\n${summary}\nPlease resolve these before exporting.`
+    );
+  }
+
+  const fullScriptSample = preflightCorpusSegments.map(s => s.text).join(' ');
+  const loadedScriptIds = await loadRequiredScriptFonts(doc, fullScriptSample);
+  if (hasUnsupportedCjkScript(fullScriptSample)) {
+    console.warn(
+      `[ReFIREly PDF] CJK characters detected in ${country.name} dossier; Noto Sans CJK TTF is not yet bundled in /public/fonts/noto/.`
+    );
+  }
+
+  // Transparently switch font when rendering strings containing loaded local scripts (e.g., Thai, Devanagari, Arabic)
+  const originalDocText = doc.text.bind(doc);
+  doc.text = ((text: string | string[], x: number, y: number, options?: any, transform?: any) => {
+    const sample = Array.isArray(text) ? text.join(' ') : String(text ?? '');
+    const activeBase = customFontLoaded ? PDF_FONT_FAMILY : 'helvetica';
+    const scriptFont = getPdfFontForText(sample, activeBase, loadedScriptIds);
+    const prevFont = doc.getFont();
+    if (scriptFont !== activeBase && prevFont?.fontName !== scriptFont) {
+      originalSetFont(scriptFont, prevFont?.fontStyle || 'normal');
+      const out = originalDocText(text as any, x, y, options, transform);
+      originalSetFont(prevFont.fontName, prevFont.fontStyle || 'normal');
+      return out;
+    }
+    return originalDocText(text as any, x, y, options, transform);
+  }) as typeof doc.text;
 
   // Helper to round sharp corners of any drawn rectangle using white exterior Bezier corner fillets
   // plus a crisp outer rounded border stroke. Handles multi-page table breaks flawlessly.
@@ -687,6 +752,16 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       bodyStyles: {
         font: activeFont,
         ...(tableOptions.bodyStyles || {}),
+      },
+      didParseCell: data => {
+        if (loadedScriptIds.size > 0) {
+          const cellText = Array.isArray(data.cell.text) ? data.cell.text.join(' ') : String(data.cell.text ?? '');
+          const cellFont = getPdfFontForText(cellText, activeFont, loadedScriptIds);
+          if (cellFont !== activeFont) {
+            data.cell.styles.font = cellFont;
+          }
+        }
+        if (tableOptions.didParseCell) tableOptions.didParseCell(data);
       },
       didDrawCell: data => {
         const absPage =
@@ -820,8 +895,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       italy: 'Anagrafe (municipal residency office)',
       germany: 'Anmeldung (Bürgeramt)',
       france: 'Mairie / proof of domicile registration',
+      thailand: 'TM.30 landlord address notification (Thai Immigration Bureau)',
     };
-    return map[c.id] || 'local municipal address registration office';
+    return map[c.id] || 'local address registration office';
   };
   const getEveningStrollLabel = (c: Country): string => {
     if (c.id === 'portugal' || c.id === 'brazil') return 'passeio';
@@ -834,8 +910,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     const l = proText.toLowerCase();
     if (l.includes('safe') || l.includes('peace')) return 'Supports daily walking confidence, lower stress, and favorable personal-security planning.';
     if (l.includes('english')) return 'Reduces early-settlement friction with doctors, bankers, landlords, and daily services.';
-    if (l.includes('citizenship') || l.includes('residency') || l.includes('pr')) return 'Provides a structured legal horizon for long-term settlement and EU/regional mobility.';
-    if (l.includes('sun') || l.includes('climate') || l.includes('weather')) return 'Encourages year-round outdoor activity, social connection, and lower winter heating costs.';
+    if (l.includes('citizenship') || l.includes('residency') || l.includes('pr')) return 'Provides a structured legal horizon for long-term settlement planning (confirm rules locally).';
+    if (l.includes('sun') || l.includes('climate') || l.includes('weather')) {
+      return country.climate.averageTempC < 20
+        ? 'Encourages outdoor activity, social connection, and lower winter heating costs.'
+        : 'Encourages year-round outdoor activity and daylight; budget for air conditioning in hot months.';
+    }
     if (l.includes('health') || l.includes('hospital') || l.includes('medical')) return 'Protects retirement budgets against severe out-of-pocket medical events.';
     if (l.includes('cost') || l.includes('tax') || l.includes('dollar') || l.includes('discount')) return 'Extends portfolio runway by reducing recurring fixed household outlays.';
     if (l.includes('rail') || l.includes('train') || l.includes('walk') || l.includes('transit')) return 'Lowers or removes car-ownership expenses while simplifying regional travel.';
@@ -844,13 +924,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const getConMitigationProtocol = (conText: string): string => {
     const l = conText.toLowerCase();
     if (l.includes('nationality') || l.includes('citizenship') || l.includes('lei orgânica')) {
-      return 'Mitigation: Plan around the 5-year PR milestone first; consult an immigration lawyer on filing dates and language exams.';
+      return 'Mitigation: Verify exact residency clock, filing dates, and language requirements with a licensed local immigration lawyer.';
     }
     if (l.includes('rent') || l.includes('housing') || l.includes('market') || l.includes('price')) {
       return 'Mitigation: Scout secondary coastal or inland hubs outside peak tourist cores and sign a 30–60 day trial stay before a 12-month lease.';
     }
     if (l.includes('bureaucracy') || l.includes('aima') || l.includes('paperwork') || l.includes('visa') || l.includes('delay')) {
-      return 'Mitigation: Pre-assemble apostilled records early, keep digital backups, and consider a local solicitador/immigration specialist.';
+      return 'Mitigation: Pre-assemble legalized or apostilled records early, keep digital backups, and consider a licensed local immigration specialist.';
     }
     if (l.includes('language')) {
       return 'Mitigation: Start conversational tutoring 6 months before departure and use certified translators for tax/legal appointments.';
@@ -927,7 +1007,24 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         startPage: doc.getNumberOfPages(),
       });
     }
-    const bannerH = subtitle ? 16.0 : 11.2;
+    const titleText = sanitizePdfText(`${chapterNum}. ${title.toUpperCase()}`);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.6);
+    const titleLines = doc.splitTextToSize(titleText, contentWidth - 13);
+
+    const subLines = subtitle
+      ? (() => {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.6);
+          return doc.splitTextToSize(sanitizePdfText(subtitle), contentWidth - 13);
+        })()
+      : [];
+
+    const bannerH = Math.max(
+      subtitle ? 16.0 : 11.2,
+      6.0 + titleLines.length * 4.4 + (subLines.length > 0 ? 1.4 + subLines.length * 3.3 : 0) + 2.4
+    );
+
     // 1. Soft luminous banner background fill
     doc.setFillColor(...bgColor);
     doc.roundedRect(margin, currentY, contentWidth, bannerH, 3, 3, 'F');
@@ -945,19 +1042,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     doc.roundedRect(margin, currentY, contentWidth, bannerH, 3, 3, 'D');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(11.2);
+    doc.setFontSize(10.6);
     doc.setTextColor(...SLATE_900);
-    doc.text(sanitizePdfText(`${chapterNum}. ${title.toUpperCase()}`), margin + 8.5, currentY + 7.2);
+    doc.text(titleLines, margin + 8.5, currentY + 6.9);
 
-    if (subtitle) {
+    if (subLines.length > 0) {
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(8.0);
+      doc.setFontSize(7.6);
       doc.setTextColor(...SLATE_600);
-      doc.text(sanitizePdfText(subtitle), margin + 8.5, currentY + 12.8);
-      currentY += 20.0;
-    } else {
-      currentY += 15.2;
+      doc.text(subLines, margin + 8.5, currentY + 6.9 + titleLines.length * 4.4 + 0.8);
     }
+    currentY += bannerH + 3.6;
   };
 
   // Helper to draw formatted paragraphs
@@ -1077,11 +1172,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     isSignedInMember && effectiveNationality
       ? resolveEmbassyHelpForNationality(country, effectiveNationality)
       : null;
-  const currencyInfo = COUNTRY_EXCHANGE_RATES[country.id] || {
+  const currencyInfo = CANONICAL_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
     code: country.currency || 'USD',
     name: 'Local Currency',
+    dateChecked: verifiedDateFormatted,
+    source: 'Needs live FX verification',
+    verified: false,
   };
 
   // =========================================================================
@@ -1333,41 +1431,43 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     ],
   ];
 
-  const truncateCoverValue = (text: string, maxW: number): string => {
+  const drawFittedCoverValue = (text: string, x: number, y: number, maxW: number) => {
     const clean = sanitizePdfText(text);
-    if (doc.getTextWidth(clean) <= maxW) return clean;
-    let out = clean;
-    while (out.length > 4 && doc.getTextWidth(`${out}...`) > maxW) {
-      out = out.slice(0, -1);
+    doc.setFontSize(6.2);
+    const wrapped = doc.splitTextToSize(clean, maxW);
+    if (wrapped.length === 1) {
+      doc.text(wrapped[0], x, y);
+      return;
     }
-    return `${out}...`;
+    // Step down slightly and render up to 2 clean wrapped lines (no "..." truncation!)
+    doc.setFontSize(5.4);
+    const wrappedSmall = doc.splitTextToSize(clean, maxW).slice(0, 2);
+    doc.text(wrappedSmall, x, y - 1.1, { lineHeightFactor: 1.05 });
   };
 
   leftSpecs.forEach(([label, val], idx) => {
     const rowY = specCardY + 14.2 + idx * 7.0;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(6.4);
     doc.setTextColor(...INDIGO_900);
     doc.text(sanitizePdfText(label), kpiStartX + 4.5, rowY);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.4);
     doc.setTextColor(...SLATE_700);
-    doc.text(truncateCoverValue(val, 49.0), kpiStartX + 33.5, rowY);
+    drawFittedCoverValue(val, kpiStartX + 33.5, rowY, 49.0);
   });
 
   rightSpecs.forEach(([label, val], idx) => {
     const rowY = specCardY + 14.2 + idx * 7.0;
     const col2X = kpiStartX + kpiTotalW / 2 + 1.5;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.5);
+    doc.setFontSize(6.4);
     doc.setTextColor(...TEAL_600);
     doc.text(sanitizePdfText(label), col2X, rowY);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(6.4);
     doc.setTextColor(...SLATE_700);
-    doc.text(truncateCoverValue(val, 50.0), col2X + 29.0, rowY);
+    drawFittedCoverValue(val, col2X + 29.0, rowY, 50.0);
   });
 
   // --- SECTION E: DOCUMENT PROVENANCE, DOWNLOAD AUDIT & LICENSE CARD ---
@@ -1404,93 +1504,91 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const leftMeta: Array<[string, string]> = commercialEdition
     ? [
         ['Document Ref ID:', documentControlId],
-        ['Edition Version:', 'v2.4 — Q4 2026 Master Edition'],
-        ['Data Reviewed:', verifiedDateFormatted],
-        ['Publisher:', 'ReFIREly.com'],
+        ['Edition Version:', 'v2.4 - Q4 2026 Master Edition'],
+        ['Data checked on:', verifiedDateFormatted],
+        ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
       ]
     : [
         ['Document Control ID:', documentControlId],
-        ['Downloaded On:', `${dateFormatted} at ${timeFormatted}`],
-        ['Prepared For:', recipientName],
-        ['Account License:', userProfile?.email || 'Individual Planning Session'],
+        ['Data checked on:', verifiedDateFormatted],
+        ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
+        ['Prepared For:', `${recipientName} (${dateFormatted})`],
       ];
 
   // Note: Publication Volume is dynamically stamped on Page 1 once all pages are built
   const rightMeta: Array<[string, string]> = [
     ['Publication Volume:', ''], // Populated dynamically at end of generation
-    ['Issuing Authority:', 'ReFIREly Global Intelligence Unit'],
+    ['Publisher:', 'ReFIREly.com'],
     ['Permitted Usage:', commercialEdition ? 'Single-Buyer Digital Edition' : 'Personal Non-Commercial Planning'],
     [
       'Primary Sources:',
       country.id === 'portugal'
-        ? 'AIMA, Financas, EU, GPI, WHO & Numbeo'
-        : 'Official Ministries, GPI, WHO & Numbeo',
+        ? 'AIMA, Financas, EU, GPI, WHO (see Ch. 19C)'
+        : 'Official Ministries, GPI, WHO (see Ch. 19C)',
     ],
   ];
 
   leftMeta.forEach(([label, val], idx) => {
     const rowY = metaCardY + 15.8 + idx * 6.9;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.9);
+    doc.setFontSize(6.8);
     doc.setTextColor(...SLATE_700);
     doc.text(sanitizePdfText(label), kpiStartX + 5.5, rowY);
 
     doc.setFont('helvetica', 'normal');
     doc.setTextColor(...SLATE_600);
-    doc.text(truncateCoverValue(val, 46.5), kpiStartX + 34, rowY);
+    drawFittedCoverValue(val, kpiStartX + 34, rowY, 46.5);
   });
 
   rightMeta.forEach(([label, val], idx) => {
     const rowY = metaCardY + 15.8 + idx * 6.9;
     const col2X = kpiStartX + kpiTotalW / 2 + 1.5;
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(6.9);
+    doc.setFontSize(6.8);
     doc.setTextColor(...SLATE_700);
     doc.text(sanitizePdfText(label), col2X, rowY);
 
     if (val) {
       doc.setFont('helvetica', 'normal');
       doc.setTextColor(...SLATE_600);
-      doc.text(truncateCoverValue(val, 47), col2X + 30.5, rowY);
+      drawFittedCoverValue(val, col2X + 30.5, rowY, 47);
     }
   });
 
   // --- SECTION F: CLEAN BOTTOM COLOPHON INSIDE FRAME ---
-  drawMultiColorRibbon(centerX - 35, 257, 70, 0.9);
+  drawMultiColorRibbon(centerX - 35, 255.5, 70, 0.9);
 
   doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.5);
+  doc.setFontSize(7.1);
   doc.setTextColor(...INDIGO_600);
   doc.text(
-    commercialEdition
-      ? 'GLOBAL RELOCATION INTELLIGENCE   |   MASTER MULTI-DIMENSIONAL EDITION'
-      : 'PERSONAL RELOCATION INTELLIGENCE   |   MASTER MULTI-DIMENSIONAL EDITION',
+    sanitizePdfText(`Data checked on ${verifiedDateFormatted}  |  General information only - not legal, tax, medical, or financial advice.`),
     centerX,
-    263.5,
+    261.8,
     { align: 'center' }
   );
 
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(6.9);
+  doc.setFontSize(6.7);
   doc.setTextColor(...SLATE_600);
   doc.text(
     commercialEdition
       ? '(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). All rights reserved. Unauthorized redistribution prohibited.'
       : '(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). All rights reserved. Commercial resale prohibited.',
     centerX,
-    268.2,
+    266.8,
     { align: 'center' }
   );
 
   doc.setFont('helvetica', 'italic');
-  doc.setFontSize(6.2);
+  doc.setFontSize(6.1);
   doc.setTextColor(...SLATE_600);
   doc.text(
     country.id === 'portugal'
       ? 'Independent publication; not affiliated with the Portuguese government, AIMA, or any consulate.'
       : 'Independent publication; not affiliated with any government, immigration agency, or consulate.',
     centerX,
-    272.8,
+    271.5,
     { align: 'center' }
   );
 
@@ -1944,7 +2042,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       'PATHWAY FROM TEMPORARY RESIDENCY TO PERMANENT RESIDENCY & CITIZENSHIP',
       country.id === 'portugal'
         ? 'Separate four legal concepts: (1) Legal residence period (5 yrs PR; 7 yrs EU/CPLP or 10 yrs non-EU citizenship under Law 1/2026); (2) How time is counted (revised rules removed prior explicit waiting-time text); (3) Transitional eligibility (new rules apply to applications filed after May 19, 2026; pending retain prior wording); and (4) IRN/AIMA processing time. Always have a licensed Portuguese immigration lawyer verify your timeline before applying.'
-        : `Upon initial consular approval, retirees receive a visa stamp enabling entry into ${country.name} to register biometrics for their physical residency card. Maintaining status requires respecting the minimum stay/absence rules above. See Chapter 02 for the full PR and citizenship timeline summary.`,
+        : `Upon visa approval, confirm in-country registration, reporting, and renewal procedures directly with ${country.name}'s immigration authority. Do not assume temporary retirement or long-stay permits lead to permanent residency or citizenship—verify eligibility and required stay days under current statutory law.`,
       TEAL_600,
       TEAL_LIGHT
     );
@@ -2248,7 +2346,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     drawChapterHeader(
       '06',
       'Expat Health Insurance Tiers, Consular Rules & Pre-Existing Strategy',
-      `Consular insurance compliance, age-banded monthly premiums, Medicare portability, and chronic care strategy`,
+      `Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2262,17 +2360,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           sanitizePdfText(hc.insurance.visaInsuranceDetails),
         ],
         [
-          'Public Healthcare Eligibility & Buy-In Timeline',
+          'Public Healthcare Eligibility & Enrollment',
           sanitizePdfText(
-            `${hc.insurance.publicHealthcareEligibility} | Buy-In Timeline: ${hc.insurance.publicBuyInTimeline} | Est. Cost: ${hc.insurance.publicMonthlyCostEstimate}`
+            `${hc.insurance.publicHealthcareEligibility} | Enrollment Timing: ${hc.insurance.publicBuyInTimeline} | Est. Cost: ${hc.insurance.publicMonthlyCostEstimate}`
           ),
         ],
         [
-          'Pre-Existing Conditions 2-Step Strategy',
+          'Pre-Existing Conditions Strategy',
           sanitizePdfText(hc.insurance.preExistingConditionsStrategy),
         ],
         [
-          'US Medicare / Home-Country Coverage Warning',
+          'Home-Country Coverage & Portability Check',
           sanitizePdfText(hc.insurance.homeCountryCoverageNote),
         ],
       ],
@@ -2497,7 +2595,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           'Casual Restaurant Dining (Per Meal Benchmark)',
           `$${col.mealInexpensiveUSD.toFixed(2)} (${toLocalStr(col.mealInexpensiveUSD)})`,
           `~$${Math.round(col.mealInexpensiveUSD * 104).toLocaleString('en-US')} / yr (2x/wk)`,
-          'Menu del dia, local bistro lunch, or casual neighborhood eatery',
+          'Everyday local lunch or casual neighborhood eatery',
         ],
       ],
       theme: 'striped',
@@ -2754,7 +2852,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       drawChapterHeader(
         '08',
         'Housing & Rental Market, Neighborhood Tiers & Expat Enclaves',
-        `Dec 2026 market snapshot (Numbeo/local listing blend). Safety & walkability ratings are editorial estimates—not official crime statistics.`,
+        `Market snapshot (see Ch. 19C data-licensing note). Safety & walkability ratings are editorial estimates - not official crime statistics.`,
         VIOLET_600,
         VIOLET_LIGHT
       );
@@ -2947,8 +3045,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       }
 
       drawCalloutBox(
-        'CRITICAL LEASE REGISTRATION FOR RESIDENCY & IMMIGRATION',
-        `Always ensure your lease is registered with the tax authority (${housing.legalRules.registrationRequirement}). In most European and Latin American jurisdictions, an unregistered private contract cannot be used as proof of accommodation at your consular or in-country immigration appointment.`,
+        'LEASE & ADDRESS REGISTRATION FOR IMMIGRATION COMPLIANCE',
+        `Confirm local lease and address-registration requirements in ${country.name} (${housing.legalRules.registrationRequirement}). In many jurisdictions, proof of a properly executed lease or landlord registration receipt is required for visa filing, renewals, or banking.`,
         INDIGO_600,
         INDIGO_LIGHT
       );
@@ -3693,6 +3791,45 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       bodyStyles: { fontSize: 7.1, cellPadding: 1.8 },
     });
 
+    currentY = (doc as any).lastAutoTable.finalY + 4.5;
+
+    // 1.9 Government Travel Advisory & Road Safety (no invented metrics)
+    const advisory = getTravelAdvisoryForCountry(country);
+    const roadSafety = getRoadSafetyForCountry(country);
+    ensureSpace(38);
+    autoTable(doc, {
+      startY: currentY,
+      margin: { left: margin, right: margin },
+      head: [['Travel Advisory & Road Safety Check', 'Current Status / Data', 'Date Checked & Source']],
+      body: [
+        [
+          'Government Travel Advisory',
+          sanitizePdfText(`${advisory.level}. ${advisory.summary}`),
+          sanitizePdfText(`${advisory.dateChecked} | ${advisory.sourceName} (${advisory.sourceUrl})`),
+        ],
+        [
+          'Border Crossings & Regional Alerts',
+          sanitizePdfText(advisory.borderStatus),
+          sanitizePdfText(`Confirm live prior to departure`),
+        ],
+        [
+          'Road Traffic Safety (per 100k)',
+          roadSafety.status === 'verified' && roadSafety.deathsPer100k !== undefined
+            ? `${roadSafety.deathsPer100k} deaths / 100,000 (${roadSafety.year ?? 'latest'})`
+            : sanitizePdfText(roadSafety.note),
+          sanitizePdfText(`${roadSafety.sourceName} (${roadSafety.sourceUrl})`),
+        ],
+      ],
+      theme: 'grid',
+      headStyles: { fillColor: INDIGO_900, textColor: [255, 255, 255], fontSize: 7.2 },
+      columnStyles: {
+        0: { cellWidth: 44, fontStyle: 'bold', fillColor: INDIGO_LIGHT, textColor: SLATE_900 },
+        1: { cellWidth: 82, textColor: SLATE_700 },
+        2: { cellWidth: contentWidth - 126, textColor: INDIGO_600 },
+      },
+      bodyStyles: { fontSize: 6.7, cellPadding: 1.6 },
+    });
+
     // PAGE 25: CHAPTER 13C - VETTED SAFE NEIGHBORHOODS & WHAT TO DO / AVOID
     startNewChapterPage();
 
@@ -3812,11 +3949,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           'Ensure bedroom split-unit A/C; schedule outdoor exercise before 10 AM or after 6 PM.',
         ],
         [
-          '2. Winter Low / Mild Season',
-          `Crisp evenings and mild afternoons (~${Math.max(8, country.climate.averageTempC - 6)}C / ${Math.round(
-            (Math.max(8, country.climate.averageTempC - 6) * 9) / 5 + 32
-          )}F).`,
-          'Older masonry homes can feel cool indoors—verify reverse-cycle heating or radiant heaters.',
+          country.climate.averageTempC < 20 ? '2. Winter Low / Mild Season' : '2. Cooler / Dry Season',
+          country.climate.averageTempC < 20
+            ? `Crisp evenings and mild afternoons (~${Math.max(8, country.climate.averageTempC - 6)}C / ${Math.round(
+                (Math.max(8, country.climate.averageTempC - 6) * 9) / 5 + 32
+              )}F).`
+            : `Warm, generally lower-humidity days (~${Math.max(18, country.climate.averageTempC - 3)}C / ${Math.round(
+                (Math.max(18, country.climate.averageTempC - 3) * 9) / 5 + 32
+              )}F).`,
+          country.climate.averageTempC < 20
+            ? 'Older masonry homes can feel cool indoors - check insulation and heating options.'
+            : 'Peak comfortable outdoor season; prioritize cross-ventilation, shade, and reliable A/C for warmer afternoons.',
         ],
         [
           '3. Wet / Green Season',
@@ -3932,7 +4075,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       ],
       [
         'Cross-Cultural Etiquette Protocols',
-        `Punctuality is relaxed for social gatherings. Greeting with double cheek-kisses or formal handshakes varies regionally; warm respect is reciprocated.`,
+        `Observe local greeting customs, dress codes at religious or civic sites, and regional dining etiquette in ${country.name}. Confirm local expectations with residents on arrival.`,
       ],
     ];
 
@@ -3959,13 +4102,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       VIOLET_LIGHT
     );
 
-    // PAGE 28: CHAPTER 16B - SENIOR NIGHTLIFE VIBRANCY, ENTERTAINMENT DISTRICTS & SAFETY RULES
+    // PAGE 28: CHAPTER 16B - EVENING DINING, CULTURAL VENUES & NIGHTTIME SAFETY
     startNewChapterPage();
 
     drawChapterHeader(
       '16B',
-      'Senior Nightlife Vibrancy, Entertainment Districts & Safety Rules',
-      `Evening entertainment, rooftop lounges, cultural venues, licensing laws, and nighttime safety in ${country.name}`,
+      'Evening Dining, Cultural Venues & Nighttime Safety',
+      `Evening entertainment, cultural venues, local licensing rules, and nighttime transport in ${country.name}`,
       ROSE_600,
       ROSE_LIGHT
     );
@@ -3974,15 +4117,15 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
-      head: [['Nightlife Dimension', 'Empirical Telemetry & Government Regulatory Standard']],
+      head: [['Evening Lifestyle Dimension', 'Local Overview & Regulatory Standard']],
       body: [
         [
-          'Nightlife Vibrancy & Venue Scores',
-          `${sanitizePdfText(ae.nightlifeVibrancy)} (Overall Nightlife Score: ${ae.nightlifeScore}/5 | Adult Venue Score: ${ae.adultEntertainmentScore}/5)`,
+          'Evening & Cultural Vibrancy',
+          `${sanitizePdfText(ae.nightlifeVibrancy)} (Editorial Evening Vibrancy Rating: ${ae.nightlifeScore}/5)`,
         ],
         ['Regulatory Framework & Legal Status', sanitizePdfText(`${ae.legalStatus} - ${ae.overview}`)],
         ['Primary Entertainment & Cultural Districts', sanitizePdfText(ae.topVenuesOrDistricts.join('   |   '))],
-        ['Evening Transit & Safe Movement', 'Licensed radio/app taxis (Uber/Bolt/FreeNow) are recommended after midnight.'],
+        ['Evening Transit & Safe Movement', sanitizePdfText(getLocalRideAppsText(country.id))],
         ['Evening Scams & Nighttime Safety Guidance', sanitizePdfText(ae.safetyGuidance)],
       ],
       theme: 'grid',
@@ -3998,7 +4141,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawCalloutBox(
       'RESPECTFUL & LAWFUL EVENING CONDUCT ABROAD',
-      `Establishments in ${country.name} operate under strict statutory age and licensing controls. Expat retirees enjoy a welcoming, dignified nightlife culture centered on outdoor tapas plazas, live jazz clubs, classical concert halls, and waterfront promenade lounges. Always avoid unregulated street venues.`,
+      `Entertainment venues in ${country.name} operate under local statutory age, closing-hour, and licensing controls. Stick to licensed, well-lit establishments, verify metered fares or in-app quotes before late-night rides, and avoid unregulated street venues.`,
       ROSE_600,
       ROSE_LIGHT
     );
@@ -4472,13 +4615,72 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   if (includeCustomisedForYou) {
     startNewChapterPage();
 
+    const buyerBundle = getBuyerNationalityDossierBundle(country, buyerNationality);
+
     drawChapterHeader(
       '18D',
-      'Customised for You: Embassy & Nationality Brief',
-      `Nationality-specific consular contacts, lost-passport protocol & residence-corridor insights for ${country.name}`,
+      buyerBundle ? `Customised for You: ${buyerBundle.headline}` : 'Customised for You: Embassy & Nationality Brief',
+      buyerBundle
+        ? `${buyerBundle.nationalityLabel} — synchronized verbatim with the website Customised for You tab`
+        : `Nationality-specific consular contacts, lost-passport protocol & residence-corridor insights for ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );
+
+    if (buyerBundle) {
+      drawCalloutBox(
+        'BUYER NATIONALITY PROFILE SCOPE & REVIEW NOTICE',
+        buyerBundle.disclaimer,
+        AMBER_600,
+        AMBER_LIGHT
+      );
+
+      if (buyerBundle.currencySnapshot) {
+        const snap = buyerBundle.currencySnapshot;
+        autoTable(doc, {
+          startY: currentY,
+          margin: { left: margin, right: margin },
+          head: [['Budget Benchmark', 'USD', 'Local Currency', `INR (1 USD = INR ${snap.inrPerUsd}, ${snap.dateChecked})`]],
+          body: [
+            ['Single Monthly Budget', `$${snap.singleMonthlyUSD.toLocaleString('en-US')}`, sanitizePdfText(snap.localMonthlySingle), sanitizePdfText(snap.singleMonthlyINR)],
+            ['Couple Monthly Budget', `$${snap.coupleMonthlyUSD.toLocaleString('en-US')}`, sanitizePdfText(snap.localMonthlyCouple), sanitizePdfText(snap.coupleMonthlyINR)],
+            ['Core 25x Single Corpus', `$${snap.singleFireCoreUSD.toLocaleString('en-US')}`, '-', sanitizePdfText(snap.singleFireCoreINR)],
+          ],
+          theme: 'grid',
+          headStyles: { fillColor: TEAL_600, textColor: [255, 255, 255], fontSize: 7.4 },
+          bodyStyles: { fontSize: 7.3, cellPadding: 1.8 },
+        });
+        currentY = (doc as any).lastAutoTable.finalY + 4.5;
+      }
+
+      autoTable(doc, {
+        startY: currentY,
+        margin: { left: margin, right: margin },
+        head: [['Section', `${buyerBundle.nationalityLabel} Rules & ${country.name} Notes`, 'Status & Source']],
+        body: buyerBundle.rows.map(row => [
+          sanitizePdfText(`${row.code.toUpperCase()}. ${row.category}\n${row.title}`),
+          sanitizePdfText(row.summary),
+          sanitizePdfText(`${row.status === 'verified' ? 'Verified' : 'Needs human review'}\n${row.sourceLabel || ''}\n${row.sourceUrl || ''}`),
+        ]),
+        theme: 'grid',
+        headStyles: { fillColor: VIOLET_600, textColor: [255, 255, 255], fontSize: 7.2 },
+        columnStyles: {
+          0: { cellWidth: 42, fontStyle: 'bold', fillColor: VIOLET_LIGHT, textColor: SLATE_900 },
+          1: { cellWidth: 96, textColor: SLATE_700 },
+          2: { cellWidth: contentWidth - 138, textColor: INDIGO_600 },
+        },
+        bodyStyles: { fontSize: 6.4, cellPadding: 1.5, overflow: 'linebreak' },
+        didDrawCell: data => {
+          if (data.section === 'body' && data.column.index === 2) {
+            const url = buyerBundle.rows[data.row.index]?.sourceUrl;
+            if (url && url.startsWith('http')) {
+              doc.link(data.cell.x, data.cell.y, data.cell.width, data.cell.height, { url });
+            }
+          }
+        },
+      });
+      currentY = (doc as any).lastAutoTable.finalY + 4.5;
+    }
 
     if (!commercialEdition && (effectiveNationality || effectiveViewerCountry)) {
       autoTable(doc, {
@@ -4775,11 +4977,23 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
   currentY = (doc as any).lastAutoTable.finalY + 3.5;
 
+  const licenseAudit = getDossierLicenseAudit(country);
   drawCalloutBox(
-    'EDITION v2.4, UPDATE POLICY & METHODOLOGY DISCLAIMER',
-    `FX reference: ${currencyInfo.rate} ${currencyInfo.code}/USD (accessed ${verifiedDateFormatted}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0–100 ratings are ReFIREly editorial estimates—not government-issued rankings. Note: Portugal legislation links route to Diário da República; cite exact diploma numbers shown above to pull the consolidated statutory text.`,
+    'EDITION v2.4, FX REFERENCE & METHODOLOGY DISCLAIMER',
+    `FX reference: 1 USD = ${currencyInfo.rate} ${currencyInfo.code} (date recorded: ${currencyInfo.dateChecked}; source: ${currencyInfo.source}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0-100 ratings are ReFIREly editorial estimates - not government-issued rankings.${
+      country.id === 'portugal'
+        ? ' Note: Portugal legislation links route to Diario da Republica; cite exact diploma numbers shown above to pull consolidated statutory text.'
+        : ''
+    }`,
     TEAL_600,
     TEAL_LIGHT
+  );
+
+  drawCalloutBox(
+    'COMMERCIAL DATA & MEDIA LICENSING REVIEW',
+    licenseAudit.notes.join(' '),
+    AMBER_600,
+    AMBER_LIGHT
   );
 
   // =========================================================================
@@ -4796,8 +5010,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   );
 
   drawCalloutBox(
-    'AUDIENCE SCOPE & HOME-COUNTRY TAX FRAMING',
-    `Where home-country examples are referenced (such as FATCA, FBAR, IRS Form W-9, US Medicare, or US/UK metro cost benchmarks), this dossier is framed primarily for US and UK expatriates and retirees. Citizens of other jurisdictions should confirm equivalent tax-reporting, healthcare, and visa-filing requirements with a licensed cross-border advisor in their home country.`,
+    'GLOBAL AUDIENCE SCOPE & HOME-COUNTRY RULES',
+    `This dossier separates destination-country facts from home-country tax, remittance, and consular rules. Readers of every nationality should confirm home-country tax residency, foreign-asset reporting, health-insurance portability, and document legalization requirements with a licensed cross-border advisor in their country of citizenship or residence.`,
     TEAL_600,
     TEAL_LIGHT
   );
@@ -4990,30 +5204,46 @@ This dossier is licensed exclusively to the individual member who downloaded it 
       doc.addImage(iconDataUrl, 'PNG', margin, 5, 4.5, 4.5, 'refirely-header-icon', 'SLOW');
     }
 
-    // Top running text
+    // Running Header — width-guarded so left and right never overlap on any country
+    const headerLeftX = margin + (iconDataUrl ? 6 : 0);
+    const headerLeftText = sanitizePdfText(`ReFIREly  |  ${country.name} Master Dossier`);
+    const headerRightText = sanitizePdfText(`${country.region}  |  Health ${hc.overallScore}/100  |  Checked ${verifiedDateFormatted}`);
+
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(7.4);
+    doc.setFontSize(7.2);
     doc.setTextColor(...INDIGO_900);
-    doc.text(
-      sanitizePdfText(`ReFIREly Global Relocation Atlas  |  ${country.name} Master Dossier`),
-      margin + (iconDataUrl ? 6 : 0),
-      8.6
-    );
+    const leftMaxW = contentWidth * 0.50;
+    const fittedLeft = doc.getTextWidth(headerLeftText) > leftMaxW
+      ? sanitizePdfText(`${country.name} Master Dossier`)
+      : headerLeftText;
+    doc.text(fittedLeft, headerLeftX, 8.6);
+    const leftActualEnd = headerLeftX + doc.getTextWidth(fittedLeft);
 
     doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.9);
     doc.setTextColor(...SLATE_600);
-    doc.text(
-      sanitizePdfText(`${country.region}  |  Visa: ${country.visa.retirementVisaName}  |  Health: ${hc.overallScore}/100`),
-      pageWidth - margin,
-      8.6,
-      { align: 'right' }
-    );
+    const availableRightW = pageWidth - margin - leftActualEnd - 8;
+    const rightCandidates = [
+      headerRightText,
+      sanitizePdfText(`${country.region}  |  Checked ${verifiedDateFormatted}`),
+      sanitizePdfText(country.region),
+    ];
+    let fittedRight = rightCandidates[rightCandidates.length - 1];
+    for (const candidate of rightCandidates) {
+      if (doc.getTextWidth(candidate) <= availableRightW) {
+        fittedRight = candidate;
+        break;
+      }
+    }
+    if (availableRightW > 14) {
+      doc.text(fittedRight, pageWidth - margin, 8.6, { align: 'right' });
+    }
 
     doc.setDrawColor(...SLATE_200);
     doc.setLineWidth(0.35);
     doc.line(margin, 11.5, pageWidth - margin, 11.5);
 
-    // Running Footer on Pages 2..totalPages
+    // Running Footer on Pages 2..totalPages (width-guarded against Page X of Y)
     doc.setDrawColor(...SLATE_200);
     doc.setLineWidth(0.35);
     doc.line(margin, pageHeight - 11.5, pageWidth - margin, pageHeight - 11.5);
@@ -5021,24 +5251,24 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     // Bottom Multi-Color Accent Line
     drawMultiColorRibbon(0, pageHeight - 1.8, pageWidth, 1.8);
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.1);
-    doc.setTextColor(...SLATE_600);
-    doc.text(
-      sanitizePdfText(
-        commercialEdition
-          ? `(c) 2026 ReFIREly.com Global Intelligence  |  ${country.name} ${totalPages}-Page Master Dossier  |  Reviewed ${verifiedDateFormatted}`
-          : `(c) 2026 ReFIREly.com Global Intelligence  |  ${country.name} ${totalPages}-Page Master Dossier  |  Issued ${dateFormatted}`
-      ),
-      margin,
-      pageHeight - 6.8
-    );
-
+    const pageCountText = `Page ${p} of ${totalPages}`;
     doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.0);
+    const pageCountW = doc.getTextWidth(pageCountText);
     doc.setTextColor(...INDIGO_600);
-    doc.text(`Page ${p} of ${totalPages}`, pageWidth - margin, pageHeight - 6.8, {
-      align: 'right',
-    });
+    doc.text(pageCountText, pageWidth - margin, pageHeight - 6.8, { align: 'right' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(6.7);
+    doc.setTextColor(...SLATE_600);
+    const footerMaxW = contentWidth - pageCountW - 8;
+    const footerFull = sanitizePdfText(
+      commercialEdition
+        ? `(c) 2026 ReFIREly.com  |  ${country.name} (${totalPages}p)  |  Data checked ${verifiedDateFormatted}`
+        : `(c) 2026 ReFIREly.com  |  ${country.name} (${totalPages}p)  |  Issued ${dateFormatted}`
+    );
+    const footerShort = sanitizePdfText(`(c) 2026 ReFIREly.com  |  ${country.name}`);
+    doc.text(doc.getTextWidth(footerFull) <= footerMaxW ? footerFull : footerShort, margin, pageHeight - 6.8);
   }
 
   const safeSlug = country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');

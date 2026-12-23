@@ -35,6 +35,11 @@ import {
   resolveEmbassyHelpForNationality,
 } from '../data/countryEmergencyHelp';
 import { getCountryDossierFreshness } from '../utils/dossierFreshness';
+import {
+  BUYER_NATIONALITY_OPTIONS,
+  BuyerNationalityId,
+  getBuyerNationalityDossierBundle,
+} from '../data/buyerNationalityProfiles';
 import { CountryFlag } from './CountryFlag';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -73,6 +78,8 @@ interface CountryDossierPdfModalProps {
   discreetLifestyleEnabled: boolean;
   /** Forces Gumroad-ready (unpersonalized, no name/email/exact timestamp) mode by default. */
   forceCommercialEdition?: boolean;
+  /** Optional buyer nationality pre-selected from the website Customised for You tab (defaults to 'none'). */
+  initialBuyerNationality?: BuyerNationalityId;
 }
 
 export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
@@ -86,6 +93,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   meetups,
   discreetLifestyleEnabled,
   forceCommercialEdition = false,
+  initialBuyerNationality = 'none',
 }) => {
   const { trackDossierDownload, currentUserId, openAuthModal, isOwnerAdmin } = useApp();
   const defaultCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
@@ -116,22 +124,30 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const [previewSuccess, setPreviewSuccess] = useState(false);
   const [isGeneratingIndex, setIsGeneratingIndex] = useState(false);
   const [indexSuccess, setIndexSuccess] = useState(false);
+  const [buyerNationality, setBuyerNationality] = useState<BuyerNationalityId>(
+    defaultCommercial ? 'none' : initialBuyerNationality
+  );
 
   useEffect(() => {
     if (isOpen) {
       preloadDossierBrandAssets();
       const shouldBeCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
       setCommercialEdition(shouldBeCommercial);
+      setBuyerNationality(shouldBeCommercial ? 'none' : initialBuyerNationality);
       setOptions(prev => ({
         ...prev,
         includePersonalReadinessAndJournal: !shouldBeCommercial,
-        includeCustomisedForYou: !shouldBeCommercial,
+        includeCustomisedForYou: shouldBeCommercial
+          ? false
+          : initialBuyerNationality !== 'none'
+          ? true
+          : !shouldBeCommercial,
       }));
       setExportSuccess(false);
       setPreviewSuccess(false);
       setIndexSuccess(false);
     }
-  }, [isOpen, forceCommercialEdition, isOwnerAdmin]);
+  }, [isOpen, forceCommercialEdition, isOwnerAdmin, initialBuyerNationality]);
 
   const faqs = useMemo(() => getFaqsForCountry(country), [country]);
   const shortVisas = useMemo(() => getShortTermVisasForCountry(country), [country]);
@@ -172,6 +188,13 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         ? resolveEmbassyHelpForNationality(country, effectiveNationality)
         : null,
     [country, commercialEdition, isSignedInMember, effectiveNationality]
+  );
+  const buyerNationalityBundle = useMemo(
+    () =>
+      options.includeCustomisedForYou
+        ? getBuyerNationalityDossierBundle(country, buyerNationality)
+        : null,
+    [country, options.includeCustomisedForYou, buyerNationality]
   );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
@@ -269,6 +292,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         meetups,
         options,
         commercialEdition,
+        buyerNationality,
       });
       setExportSuccess(true);
     } finally {
@@ -642,10 +666,11 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 },
                 {
                   key: 'includeCustomisedForYou' as const,
-                  label: '17. Customised for You (Embassy & Nationality) (1p)',
-                  desc: commercialEdition
-                    ? 'Off by default for Gumroad. Strips personal name/email/nationality even if selected.'
-                    : 'Your nationality profile, official Embassy contacts, lost-passport desk & origin-corridor notes (Ch 18D).',
+                  label: '17. Customised for You (Nationality & Embassy) (1–2p)',
+                  desc:
+                    buyerNationality === 'india'
+                      ? 'Includes the India Buyer Brief (INR lakh/crore, LRS, TCS, tax residency, DTAA check, apostille/legalisation) + embassy desk (Ch 18D).'
+                      : 'Global Neutral by default. Select a buyer nationality below to include home-country rules & embassy desk (Ch 18D).',
                   accent: 'border-violet-300 bg-violet-50/40',
                   checkBg: 'from-violet-600 to-teal-500',
                 },
@@ -1345,6 +1370,39 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                         Optional Chapter
                       </span>
                     </div>
+                    <div className="p-3 rounded-xl bg-violet-50/50 border border-violet-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px]">
+                      <span className="font-bold text-violet-950">
+                        Reader / Buyer Nationality for Ch. 18D (default: Global Neutral)
+                      </span>
+                      <select
+                        value={buyerNationality}
+                        onChange={e => {
+                          const next = e.target.value as BuyerNationalityId;
+                          setBuyerNationality(next);
+                          if (next !== 'none' && !options.includeCustomisedForYou) {
+                            setOptions(prev => ({ ...prev, includeCustomisedForYou: true }));
+                          }
+                        }}
+                        className="rounded-lg border border-violet-300 bg-white px-2.5 py-1.5 font-bold text-slate-900"
+                      >
+                        {BUYER_NATIONALITY_OPTIONS.map(opt => (
+                          <option key={opt.id} value={opt.id}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    {buyerNationalityBundle && (
+                      <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-[11px] text-slate-800 space-y-1">
+                        <div className="font-extrabold text-amber-950">
+                          {buyerNationalityBundle.headline} ({buyerNationalityBundle.rows.length} sections)
+                        </div>
+                        <p className="text-slate-600 leading-relaxed">
+                          Matches the website&apos;s Customised for You tab verbatim — includes{' '}
+                          {buyerNationalityBundle.rows.map(r => r.category).join(', ')}.
+                        </p>
+                      </div>
+                    )}
                     {embassyContact ? (
                       <div className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-200 text-[11px] text-slate-700 space-y-1">
                         <div className="font-extrabold text-indigo-950">
@@ -1354,13 +1412,13 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                           24/7 Emergency: {embassyContact.emergencyPhone} · Email: {embassyContact.consularEmail} · Portal: {embassyContact.portalUrl}
                         </div>
                       </div>
-                    ) : (
+                    ) : !buyerNationalityBundle ? (
                       <p className="text-[11px] text-slate-500 italic">
                         {commercialEdition
-                          ? 'Gumroad-Ready mode is ON: personal name, email, nationality & embassy data are stripped from this chapter.'
-                          : 'Includes your official Embassy contacts, lost-passport protocol & residence corridor sentiment once your Nationality is saved in Digital Passport.'}
+                          ? 'Gumroad-Ready mode is ON with Global Neutral nationality selected — zero home-country assumptions included.'
+                          : 'Select a buyer nationality above (or save your Nationality in Digital Passport) to customize Chapter 18D.'}
                       </p>
-                    )}
+                    ) : null}
                     {corridorReception && (
                       <div className="p-2.5 rounded-lg bg-white border border-indigo-200 text-[11px] text-slate-700">
                         <span className="font-extrabold text-indigo-900 block">

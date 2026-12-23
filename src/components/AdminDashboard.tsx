@@ -35,7 +35,7 @@ import {
 import { BadgePill } from './BadgePill';
 import { BadgeShowcaseCard } from './BadgeShowcase';
 import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
-import { collection, onSnapshot, query, where } from 'firebase/firestore';
+import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 
 type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
@@ -90,6 +90,27 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   const [pioneerInput, setPioneerInput] = useState<string>(String(earlyPioneerThreshold));
   const [isSavingThreshold, setIsSavingThreshold] = useState(false);
   const [pendingMentorAppsCount, setPendingMentorAppsCount] = useState<number>(0);
+  const [cloudAccounting, setCloudAccounting] = useState<{
+    fxRate: number;
+    transactions: {
+      id: string;
+      date: string;
+      type: 'expense' | 'revenue';
+      currency: 'INR' | 'USD';
+      amount: number;
+      amountINR: number;
+      amountUSD: number;
+      vendor: string;
+      category: string;
+      description: string;
+    }[];
+  } | null>(null);
+  const [cloudTasks, setCloudTasks] = useState<ReturnType<typeof loadStoredAdminTasks> | null>(null);
+  const [cloudPromo, setCloudPromo] = useState<{
+    discardedIds: string[];
+    customCountryIds: string[];
+    removedCustomCardIds: string[];
+  } | null>(null);
   const [pdfExportCountry, setPdfExportCountry] = useState<Country | null>(null);
 
   React.useEffect(() => {
@@ -113,6 +134,62 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       }
     );
     return () => unsubscribe();
+  }, [firebaseUser?.uid]);
+
+  // Live cross-device listeners for Admin Overview KPI cards (/adminData/*)
+  React.useEffect(() => {
+    if (!firebaseUser?.uid) {
+      setCloudAccounting(null);
+      setCloudTasks(null);
+      setCloudPromo(null);
+      return;
+    }
+    const unsubAcc = onSnapshot(
+      doc(db, 'adminData', 'accounting'),
+      snap => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        const deletedSet = new Set<string>(Array.isArray(d.deletedTxIds) ? d.deletedTxIds : []);
+        const txs = Array.isArray(d.transactions)
+          ? d.transactions.filter((t: { id?: string }) => t && t.id && !deletedSet.has(t.id))
+          : [];
+        const fx =
+          typeof d.usdToInrRate === 'number' && d.usdToInrRate >= 1 ? d.usdToInrRate : 94.5;
+        setCloudAccounting({ fxRate: fx, transactions: txs });
+      },
+      () => {}
+    );
+    const unsubTasks = onSnapshot(
+      doc(db, 'adminData', 'adminTasks'),
+      snap => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        const deletedSet = new Set<string>(Array.isArray(d.deletedTaskIds) ? d.deletedTaskIds : []);
+        const list = Array.isArray(d.tasks)
+          ? d.tasks.filter((t: { id?: string }) => t && t.id && !deletedSet.has(t.id))
+          : [];
+        setCloudTasks(list);
+      },
+      () => {}
+    );
+    const unsubPromo = onSnapshot(
+      doc(db, 'adminData', 'promoStudio'),
+      snap => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        setCloudPromo({
+          discardedIds: Array.isArray(d.discardedIds) ? d.discardedIds : [],
+          customCountryIds: Array.isArray(d.customCountryIds) ? d.customCountryIds : [],
+          removedCustomCardIds: Array.isArray(d.removedCustomCardIds) ? d.removedCustomCardIds : [],
+        });
+      },
+      () => {}
+    );
+    return () => {
+      unsubAcc();
+      unsubTasks();
+      unsubPromo();
+    };
   }, [firebaseUser?.uid]);
 
   const handleSavePioneerThreshold = async (valToSave?: number | string) => {
@@ -377,7 +454,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     };
   }, [registeredAccounts]);
 
-  // Live Accounting Snapshot (reads from Accounting module localStorage keys)
+  // Live Accounting Snapshot (reads authoritatively from Firestore /adminData/accounting with local fallback)
   const accountingSnapshot = useMemo(() => {
     let fxRate = 94.5;
     let txs: {
@@ -392,17 +469,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       category: string;
       description: string;
     }[] = [];
-    try {
-      const savedRate = localStorage.getItem('refirely_admin_accounting_usd_inr_rate_v1');
-      if (savedRate && !isNaN(parseFloat(savedRate)) && parseFloat(savedRate) > 0) {
-        fxRate = parseFloat(savedRate);
-      }
-      const savedTxs = localStorage.getItem('refirely_admin_accounting_transactions_v1');
-      if (savedTxs) {
-        const parsed = JSON.parse(savedTxs);
-        if (Array.isArray(parsed)) txs = parsed;
-      }
-    } catch {}
+    if (cloudAccounting) {
+      fxRate = cloudAccounting.fxRate;
+      txs = cloudAccounting.transactions;
+    } else {
+      try {
+        const savedRate = localStorage.getItem('refirely_admin_accounting_usd_inr_rate_v1');
+        if (savedRate && !isNaN(parseFloat(savedRate)) && parseFloat(savedRate) > 0) {
+          fxRate = parseFloat(savedRate);
+        }
+        const savedTxs = localStorage.getItem('refirely_admin_accounting_transactions_v1');
+        if (savedTxs) {
+          const parsed = JSON.parse(savedTxs);
+          if (Array.isArray(parsed)) txs = parsed;
+        }
+      } catch {}
+    }
 
     const expenses = txs.filter(t => t.type === 'expense');
     const revenues = txs.filter(t => t.type === 'revenue');
@@ -423,37 +505,46 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       netBalanceINR: totalRevenueINR - totalExpenseINR,
       recentTransactions: txs.slice(0, 3),
     };
-  }, [activeTab]);
+  }, [activeTab, cloudAccounting]);
 
-  // Live Social Promo Studio Snapshot
+  // Live Social Promo Studio Snapshot (reads authoritatively from Firestore /adminData/promoStudio)
   const promoSnapshot = useMemo(() => {
     let discardedIds: string[] = [];
-    let customIds: string[] = [];
-    try {
-      const savedDiscarded = localStorage.getItem('refirely_admin_discarded_promo_cards_v1');
-      if (savedDiscarded) {
-        const parsed = JSON.parse(savedDiscarded);
-        if (Array.isArray(parsed)) discardedIds = parsed;
-      }
-      const savedCustom = localStorage.getItem('refirely_admin_custom_country_promos_v1');
-      if (savedCustom) {
-        const parsed = JSON.parse(savedCustom);
-        if (Array.isArray(parsed)) customIds = parsed;
-      }
-    } catch {}
-    const totalGenerated = 8 + Math.min(6, countries.length) + customIds.length;
+    let customPackCount = 0;
+    if (cloudPromo) {
+      discardedIds = cloudPromo.discardedIds;
+      customPackCount = Math.max(
+        0,
+        cloudPromo.customCountryIds.length * 8 - cloudPromo.removedCustomCardIds.length
+      );
+    } else {
+      try {
+        const savedDiscarded = localStorage.getItem('refirely_admin_discarded_snapshots_v2');
+        if (savedDiscarded) {
+          const parsed = JSON.parse(savedDiscarded);
+          if (Array.isArray(parsed)) discardedIds = parsed;
+        }
+        const savedCustom = localStorage.getItem('refirely_admin_custom_country_packs_v3');
+        if (savedCustom) {
+          const parsed = JSON.parse(savedCustom);
+          if (Array.isArray(parsed)) customPackCount = parsed.length;
+        }
+      } catch {}
+    }
+    const coreModulesCount = 8;
+    const totalGenerated = coreModulesCount + customPackCount;
     const activeCount = Math.max(0, totalGenerated - discardedIds.length);
     return {
       activeCount,
       discardedCount: discardedIds.length,
-      coreModulesCount: 8,
-      countryCoversCount: Math.min(6, countries.length) + customIds.length,
+      coreModulesCount,
+      countryCoversCount: customPackCount,
     };
-  }, [activeTab, countries.length]);
+  }, [activeTab, cloudPromo]);
 
-  // Live Admin Tasks & Roadmap Snapshot
+  // Live Admin Tasks & Roadmap Snapshot (reads authoritatively from Firestore /adminData/adminTasks)
   const tasksSnapshot = useMemo(() => {
-    const list = loadStoredAdminTasks();
+    const list = cloudTasks !== null ? cloudTasks : loadStoredAdminTasks();
     const total = list.length;
     const finishedCount = list.filter(t => t.status === 'finished').length;
     const inProgressCount = list.filter(t => t.status === 'in_progress' || t.status === 'testing').length;
@@ -478,7 +569,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       avgProgress,
       recentTasks: list.slice(0, 4),
     };
-  }, [activeTab]);
+  }, [activeTab, cloudTasks]);
 
   // Live Dossier Downloads Snapshot
   const downloadStats = useMemo(() => {

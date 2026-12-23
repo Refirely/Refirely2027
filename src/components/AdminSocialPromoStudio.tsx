@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Country } from '../types';
 import { getCountryPhotoConfig } from './CountryThumbnail';
 import {
@@ -26,7 +26,10 @@ import {
   Film,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, onSnapshot, setDoc } from 'firebase/firestore';
 import { AdminPromoVideoStudio } from './AdminPromoVideoStudio';
+import { auth, db, handleFirestoreError, OperationType } from '../firebase';
 
 export type PortraitAspect = '9:16' | '4:5';
 
@@ -2939,6 +2942,9 @@ async function renderPortraitPromoToDataUrl(
 
 const DISCARDED_STORAGE_KEY = 'refirely_admin_discarded_snapshots_v2';
 const CUSTOM_COUNTRY_STORAGE_KEY = 'refirely_admin_custom_country_packs_v3';
+const CUSTOM_COUNTRY_IDS_STORAGE_KEY = 'refirely_admin_custom_country_ids_v1';
+const REMOVED_CUSTOM_CARDS_STORAGE_KEY = 'refirely_admin_removed_custom_cards_v1';
+const SHARED_PROMO_DOC_PATH = 'adminData/promoStudio';
 
 export type ViralCaptionStyle = 'viral-hook' | 'carousel-guide' | 'fire-arbitrage' | 'reel-short';
 
@@ -3201,24 +3207,159 @@ export const AdminSocialPromoStudio: React.FC<AdminSocialPromoStudioProps> = ({ 
       return [];
     }
   });
-  const [customSpecs, setCustomSpecs] = useState<SocialPromoCardSpec[]>(() => {
+  const [customCountryIds, setCustomCountryIds] = useState<string[]>(() => {
     try {
-      const raw = localStorage.getItem(CUSTOM_COUNTRY_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
+      const rawIds = localStorage.getItem(CUSTOM_COUNTRY_IDS_STORAGE_KEY);
+      if (rawIds) {
+        const parsedIds = JSON.parse(rawIds);
+        if (Array.isArray(parsedIds)) return parsedIds;
+      }
+      // Migrate from legacy full-spec cache if present
+      const rawSpecs = localStorage.getItem(CUSTOM_COUNTRY_STORAGE_KEY);
+      if (rawSpecs) {
+        const parsed = JSON.parse(rawSpecs);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed;
+          const ids = Array.from(
+            new Set(
+              parsed
+                .map((s: SocialPromoCardSpec) => s?.countryId)
+                .filter((id): id is string => typeof id === 'string' && id.length > 0)
+            )
+          );
+          if (ids.length > 0) return ids;
         }
       }
-      // Pre-seed initial 8-slide Country Dossier Pack for the first country (e.g., Portugal)
-      if (countries.length > 0) {
-        return buildCountryDossierPackSpecs(countries[0]);
-      }
-      return [];
+      return countries.length > 0 ? [countries[0].id] : [];
     } catch {
-      return countries.length > 0 ? buildCountryDossierPackSpecs(countries[0]) : [];
+      return countries.length > 0 ? [countries[0].id] : [];
     }
   });
+  const [removedCustomCardIds, setRemovedCustomCardIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(REMOVED_CUSTOM_CARDS_STORAGE_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [authUserId, setAuthUserId] = useState<string | null>(() => auth.currentUser?.uid || null);
+  const hasHydratedCloudRef = useRef(false);
+  const localRef = useRef({ discardedIds, customCountryIds, removedCustomCardIds });
+
+  useEffect(() => {
+    localRef.current = { discardedIds, customCountryIds, removedCustomCardIds };
+  }, [discardedIds, customCountryIds, removedCustomCardIds]);
+
+  // Reconstruct lightweight live specs from country data & synced IDs
+  const customSpecs = useMemo<SocialPromoCardSpec[]>(() => {
+    const removedSet = new Set(removedCustomCardIds);
+    const out: SocialPromoCardSpec[] = [];
+    customCountryIds.forEach(cId => {
+      const target = countries.find(c => c.id === cId);
+      if (!target) return;
+      buildCountryDossierPackSpecs(target).forEach(spec => {
+        if (!removedSet.has(spec.id)) out.push(spec);
+      });
+    });
+    return out;
+  }, [customCountryIds, removedCustomCardIds, countries]);
+
+  // Persist local cache whenever IDs change
+  useEffect(() => {
+    try {
+      localStorage.setItem(DISCARDED_STORAGE_KEY, JSON.stringify(discardedIds));
+      localStorage.setItem(CUSTOM_COUNTRY_IDS_STORAGE_KEY, JSON.stringify(customCountryIds));
+      localStorage.setItem(REMOVED_CUSTOM_CARDS_STORAGE_KEY, JSON.stringify(removedCustomCardIds));
+      localStorage.setItem(CUSTOM_COUNTRY_STORAGE_KEY, JSON.stringify(customSpecs));
+    } catch {}
+  }, [discardedIds, customCountryIds, removedCustomCardIds, customSpecs]);
+
+  const syncPromoToCloud = useCallback(
+    async (
+      nextDiscarded = localRef.current.discardedIds,
+      nextCountryIds = localRef.current.customCountryIds,
+      nextRemovedCards = localRef.current.removedCustomCardIds
+    ) => {
+      const currentUser = auth.currentUser;
+      if (!currentUser) return;
+      try {
+        await setDoc(doc(db, 'adminData', 'promoStudio'), {
+          id: 'promoStudio',
+          discardedIds: Array.from(new Set(nextDiscarded)).slice(0, 200),
+          customCountryIds: Array.from(new Set(nextCountryIds)).slice(0, 300),
+          removedCustomCardIds: Array.from(new Set(nextRemovedCards)).slice(0, 1000),
+          updatedAt: new Date().toISOString().slice(0, 40),
+          updatedBy: (currentUser.email || currentUser.uid).slice(0, 150),
+        });
+      } catch (error) {
+        handleFirestoreError(error, OperationType.WRITE, SHARED_PROMO_DOC_PATH);
+      }
+    },
+    []
+  );
+
+  // Track Auth state reliably across devices
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, user => {
+      setAuthUserId(user?.uid || null);
+      if (!user) hasHydratedCloudRef.current = false;
+    });
+    return () => unsubscribe();
+  }, []);
+
+  // Live real-time listener on /adminData/promoStudio
+  useEffect(() => {
+    if (!authUserId) return;
+    const unsubscribe = onSnapshot(
+      doc(db, 'adminData', 'promoStudio'),
+      async snap => {
+        const cloudExists = snap.exists();
+        const data = cloudExists ? snap.data() : null;
+        const cloudDiscarded: string[] = Array.isArray(data?.discardedIds) ? data!.discardedIds : [];
+        const cloudCountryIds: string[] = Array.isArray(data?.customCountryIds) ? data!.customCountryIds : [];
+        const cloudRemoved: string[] = Array.isArray(data?.removedCustomCardIds)
+          ? data!.removedCustomCardIds
+          : [];
+
+        if (!hasHydratedCloudRef.current) {
+          hasHydratedCloudRef.current = true;
+          const mergedDiscarded = Array.from(
+            new Set([...cloudDiscarded, ...localRef.current.discardedIds])
+          ).slice(0, 200);
+          const mergedCountries = Array.from(
+            new Set([...cloudCountryIds, ...localRef.current.customCountryIds])
+          ).slice(0, 300);
+          const mergedRemoved = Array.from(
+            new Set([...cloudRemoved, ...localRef.current.removedCustomCardIds])
+          ).slice(0, 1000);
+
+          setDiscardedIds(mergedDiscarded);
+          setCustomCountryIds(mergedCountries);
+          setRemovedCustomCardIds(mergedRemoved);
+
+          const needsWrite =
+            !cloudExists ||
+            mergedDiscarded.length > cloudDiscarded.length ||
+            mergedCountries.length > cloudCountryIds.length ||
+            mergedRemoved.length > cloudRemoved.length;
+          if (needsWrite) {
+            await syncPromoToCloud(mergedDiscarded, mergedCountries, mergedRemoved);
+          }
+          return;
+        }
+
+        if (cloudExists) {
+          setDiscardedIds(cloudDiscarded);
+          setCustomCountryIds(cloudCountryIds);
+          setRemovedCustomCardIds(cloudRemoved);
+        }
+      },
+      err => {
+        console.warn('Could not subscribe to shared promoStudio doc:', err, SHARED_PROMO_DOC_PATH);
+      }
+    );
+    return () => unsubscribe();
+  }, [authUserId, syncPromoToCloud]);
 
   const [selectedCountryId, setSelectedCountryId] = useState<string>(
     countries[0]?.id || 'portugal'
@@ -3362,17 +3503,13 @@ export const AdminSocialPromoStudio: React.FC<AdminSocialPromoStudioProps> = ({ 
 
   const handleDiscardCard = (spec: SocialPromoCardSpec) => {
     if (spec.id.startsWith('promo-country-')) {
-      const nextCustom = customSpecs.filter(c => c.id !== spec.id);
-      setCustomSpecs(nextCustom);
-      try {
-        localStorage.setItem(CUSTOM_COUNTRY_STORAGE_KEY, JSON.stringify(nextCustom));
-      } catch {}
+      const nextRemoved = Array.from(new Set([...removedCustomCardIds, spec.id])).slice(0, 1000);
+      setRemovedCustomCardIds(nextRemoved);
+      syncPromoToCloud(discardedIds, customCountryIds, nextRemoved);
     } else {
-      const nextDiscarded = [...discardedIds, spec.id];
+      const nextDiscarded = Array.from(new Set([...discardedIds, spec.id])).slice(0, 200);
       setDiscardedIds(nextDiscarded);
-      try {
-        localStorage.setItem(DISCARDED_STORAGE_KEY, JSON.stringify(nextDiscarded));
-      } catch {}
+      syncPromoToCloud(nextDiscarded, customCountryIds, removedCustomCardIds);
     }
     if (previewSpec?.id === spec.id) {
       setPreviewSpec(null);
@@ -3381,11 +3518,18 @@ export const AdminSocialPromoStudio: React.FC<AdminSocialPromoStudioProps> = ({ 
   };
 
   const handleDeleteCountryPack = (countryName: string) => {
-    const nextCustom = customSpecs.filter(c => (c.countryName || c.category) !== countryName);
-    setCustomSpecs(nextCustom);
-    try {
-      localStorage.setItem(CUSTOM_COUNTRY_STORAGE_KEY, JSON.stringify(nextCustom));
-    } catch {}
+    const target = countries.find(c => c.name === countryName);
+    const nextCountryIds = customCountryIds.filter(id => {
+      if (target && id === target.id) return false;
+      const match = countries.find(c => c.id === id);
+      return match ? match.name !== countryName : true;
+    });
+    const nextRemoved = target
+      ? removedCustomCardIds.filter(id => !id.startsWith(`promo-country-${target.id}-`))
+      : removedCustomCardIds;
+    setCustomCountryIds(nextCountryIds);
+    setRemovedCustomCardIds(nextRemoved);
+    syncPromoToCloud(discardedIds, nextCountryIds, nextRemoved);
     if (activeCategoryFilter === countryName) {
       setActiveCategoryFilter('ALL');
     }
@@ -3394,9 +3538,7 @@ export const AdminSocialPromoStudio: React.FC<AdminSocialPromoStudioProps> = ({ 
 
   const handleRestoreDefaults = () => {
     setDiscardedIds([]);
-    try {
-      localStorage.removeItem(DISCARDED_STORAGE_KEY);
-    } catch {}
+    syncPromoToCloud([], customCountryIds, removedCustomCardIds);
     showToast('Restored all default website module snapshots.');
   };
 
@@ -3408,18 +3550,14 @@ export const AdminSocialPromoStudio: React.FC<AdminSocialPromoStudioProps> = ({ 
     const target = countries.find(c => c.id === selectedCountryId);
     if (!target) return;
 
-    const newPackSpecs = buildCountryDossierPackSpecs(target);
-    // Replace any existing pack for this same country so slides stay fresh and organized
-    const remainingCustom = customSpecs.filter(
-      c => c.countryId !== target.id && (c.countryName || c.category) !== target.name
+    const nextCountryIds = [target.id, ...customCountryIds.filter(id => id !== target.id)].slice(0, 300);
+    const nextRemoved = removedCustomCardIds.filter(
+      id => !id.startsWith(`promo-country-${target.id}-`)
     );
-    const nextCustom = [...newPackSpecs, ...remainingCustom];
-    setCustomSpecs(nextCustom);
+    setCustomCountryIds(nextCountryIds);
+    setRemovedCustomCardIds(nextRemoved);
     setActiveCategoryFilter(target.name);
-
-    try {
-      localStorage.setItem(CUSTOM_COUNTRY_STORAGE_KEY, JSON.stringify(nextCustom));
-    } catch {}
+    syncPromoToCloud(discardedIds, nextCountryIds, nextRemoved);
 
     showToast(
       `Generated 8-Slide Dossier Pack & Viral Instagram Post for ${target.flag} ${target.name}!`

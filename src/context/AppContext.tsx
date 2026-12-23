@@ -32,7 +32,12 @@ import {
   saveUserDmThreads,
   dispatchMessageToRecipient,
   popPendingNotificationForUser,
-  sortDmThreadsByLatest
+  sortDmThreadsByLatest,
+  buildDmConversationId,
+  sanitizeDmMessageForCloud,
+  mergeDmMessagesForViewer,
+  cloudDocToDmThread,
+  CloudDmConversationDoc,
 } from '../utils/messagingMultiUser';
 import {
   FreedomQuizState,
@@ -56,7 +61,7 @@ import {
   updateProfile,
   User as FirebaseUser
 } from 'firebase/auth';
-import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, deleteField, collection, onSnapshot } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, deleteField, collection, onSnapshot, query, where, limit } from 'firebase/firestore';
 
 export type AppView = 
   | 'landing'
@@ -3628,6 +3633,230 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => unsubscribe();
   }, [firebaseUser]);
 
+  // Helper: persist a single DM conversation document to shared /dmConversations/{convId}
+  const hasHydratedCloudDmsRef = useRef(false);
+  const lastSeenDmTimestampsRef = useRef<Record<string, string>>({});
+
+  const upsertDmConversationInCloud = React.useCallback(
+    async (
+      thread: DirectMessageThread,
+      options?: { incrementRecipientUnread?: boolean; markViewerRead?: boolean }
+    ) => {
+      const authUser = auth.currentUser;
+      const viewerId = currentUserIdRef.current;
+      const peerId = thread.peerUserId;
+      if (!authUser || !viewerId || viewerId === 'guest' || !peerId || peerId === viewerId || peerId === 'guest') {
+        return;
+      }
+
+      const convId = buildDmConversationId(viewerId, peerId);
+      const docRef = doc(db, 'dmConversations', convId);
+      const nowIso = new Date().toISOString().slice(0, 40);
+
+      try {
+        const existingSnap = await getDoc(docRef);
+        const existingData = existingSnap.exists() ? (existingSnap.data() as CloudDmConversationDoc) : null;
+
+        const peerAcc = registeredAccountsRef.current.find(a => a.id === peerId);
+        const viewerAcc = registeredAccountsRef.current.find(a => a.id === viewerId);
+
+        const participantAuthUids = Array.from(
+          new Set(
+            [
+              ...(existingData?.participantAuthUids || []),
+              authUser.uid,
+              peerAcc?.id,
+              viewerAcc?.id,
+            ].filter((uid): uid is string => typeof uid === 'string' && uid.length > 0 && uid.length <= 128)
+          )
+        ).slice(0, 4);
+
+        const mergedMsgs = mergeDmMessagesForViewer(
+          [existingData?.messages || [], thread.messages || []],
+          viewerId
+        ).map(sanitizeDmMessageForCloud);
+
+        const lastMsgObj = mergedMsgs[mergedMsgs.length - 1];
+        const lastMessage = (thread.lastMessage || lastMsgObj?.text || '').slice(0, 4000);
+        const lastMessageTime = (thread.lastMessageTime || lastMsgObj?.timestamp || 'Just now').slice(0, 40);
+        const lastActivityAt = (thread.lastActivityAt || lastMsgObj?.createdAt || nowIso).slice(0, 40);
+
+        const unreadCounts: Record<string, number> = {
+          ...(existingData?.unreadCounts || {}),
+        };
+        if (options?.markViewerRead) {
+          unreadCounts[viewerId] = 0;
+        }
+        if (options?.incrementRecipientUnread) {
+          unreadCounts[peerId] = (unreadCounts[peerId] || 0) + 1;
+        }
+
+        const payload: CloudDmConversationDoc = {
+          id: convId,
+          participantIds: [viewerId, peerId].sort(),
+          participantAuthUids,
+          participants: {
+            ...(existingData?.participants || {}),
+            [viewerId]: {
+              name: (userProfileRef.current.name || 'Expat Member').slice(0, 120),
+              avatar: (userProfileRef.current.avatarUrl || '').slice(0, 500),
+              country: (
+                userProfileRef.current.residingCountry ||
+                userProfileRef.current.targetCountry ||
+                userProfileRef.current.originCountry ||
+                'Global'
+              ).slice(0, 100),
+              city: (userProfileRef.current.originCity || 'Expat Hub').slice(0, 100),
+              status: (userProfileRef.current.relocationStatus || 'Community Member').slice(0, 100),
+            },
+            [peerId]: {
+              name: (thread.peerName || peerAcc?.profile.name || 'Expat Member').slice(0, 120),
+              avatar: (thread.peerAvatar || peerAcc?.profile.avatarUrl || '').slice(0, 500),
+              country: (thread.peerCountry || peerAcc?.profile.residingCountry || 'Global').slice(0, 100),
+              city: (thread.peerCity || peerAcc?.profile.originCity || 'Expat Hub').slice(0, 100),
+              status: (thread.peerStatus || peerAcc?.profile.relocationStatus || 'Community Member').slice(0, 100),
+            },
+          },
+          lastMessage,
+          lastMessageTime,
+          lastActivityAt,
+          unreadCounts,
+          messages: mergedMsgs,
+          updatedAt: nowIso,
+        };
+
+        await setDoc(docRef, payload);
+      } catch (err) {
+        console.warn('Could not sync DM conversation to Firestore:', err, convId);
+      }
+    },
+    []
+  );
+
+  // Real-time cross-device & cross-user listener for /dmConversations
+  useEffect(() => {
+    if (!firebaseUser?.uid || !isAuthenticated || !currentUserId || currentUserId === 'guest') {
+      hasHydratedCloudDmsRef.current = false;
+      return;
+    }
+
+    const emailLower = (firebaseUser.email || '').toLowerCase();
+    const isAdminEmail =
+      emailLower === 'ganesh.indireddy@gmail.com' ||
+      emailLower === 'ganesh.photolife@gmail.com';
+
+    const dmQuery = isAdminEmail
+      ? query(collection(db, 'dmConversations'), limit(100))
+      : query(
+          collection(db, 'dmConversations'),
+          where('participantAuthUids', 'array-contains', firebaseUser.uid),
+          limit(50)
+        );
+
+    const unsubscribe = onSnapshot(
+      dmQuery,
+      snapshot => {
+        const cloudThreads: DirectMessageThread[] = [];
+        snapshot.docs.forEach(d => {
+          const data = d.data() as CloudDmConversationDoc;
+          if (!data || !Array.isArray(data.participantIds)) return;
+          if (!isAdminEmail && !data.participantIds.includes(currentUserId)) return;
+          if (isAdminEmail && !data.participantIds.includes(currentUserId)) return;
+          const converted = cloudDocToDmThread(data, currentUserId, registeredAccountsRef.current);
+          if (converted) cloudThreads.push(converted);
+        });
+
+        // One-time safe migration: push any local threads that have timestamped real messages not yet in cloud
+        if (!hasHydratedCloudDmsRef.current) {
+          hasHydratedCloudDmsRef.current = true;
+          const cloudConvIds = new Set(cloudThreads.map(t => t.id));
+          cloudThreads.forEach(ct => {
+            lastSeenDmTimestampsRef.current[ct.id] = ct.lastActivityAt || '';
+          });
+
+          dmThreadsRef.current.forEach(localT => {
+            if (!localT.peerUserId || localT.peerUserId === currentUserId) return;
+            const convId = buildDmConversationId(currentUserId, localT.peerUserId);
+            const hasRealMessages = (localT.messages || []).some(m => Boolean(m.createdAt));
+            if (hasRealMessages && !cloudConvIds.has(convId)) {
+              upsertDmConversationInCloud(localT, { markViewerRead: true });
+            }
+          });
+        } else {
+          // Detect newly arrived peer messages for subtle notification chime & banner
+          cloudThreads.forEach(ct => {
+            const prevStamp = lastSeenDmTimestampsRef.current[ct.id] || '';
+            const nextStamp = ct.lastActivityAt || '';
+            const latestMsg = ct.messages[ct.messages.length - 1];
+            if (
+              nextStamp &&
+              nextStamp > prevStamp &&
+              latestMsg &&
+              latestMsg.sender === 'peer'
+            ) {
+              const isViewingThisThread =
+                currentViewRef.current === 'messages' &&
+                (activeDmThreadIdRef.current === ct.id ||
+                  activeDmThreadIdRef.current === `dm-${ct.peerUserId}`);
+              if (!isViewingThisThread) {
+                setIncomingNotification({
+                  id: `notif-${latestMsg.id}`,
+                  threadId: ct.id,
+                  peerName: ct.peerName,
+                  peerAvatar: ct.peerAvatar,
+                  peerCountry: ct.peerCountry,
+                  peerCity: ct.peerCity,
+                  text: latestMsg.text,
+                  timestamp: latestMsg.timestamp,
+                });
+                if (notificationSoundEnabledRef.current) {
+                  playNotificationChime();
+                }
+              }
+            }
+            lastSeenDmTimestampsRef.current[ct.id] = nextStamp;
+          });
+        }
+
+        if (cloudThreads.length > 0) {
+          setDmThreads(prev => {
+            const map = new Map<string, DirectMessageThread>();
+            // Keep existing local threads keyed by peer ID (to preserve initial non-empty chats)
+            prev.forEach(t => {
+              const key = t.peerUserId ? buildDmConversationId(currentUserId, t.peerUserId) : t.id;
+              map.set(key, t);
+            });
+            // Cloud threads win authoritatively and merge message histories cleanly
+            cloudThreads.forEach(ct => {
+              const existing = map.get(ct.id);
+              if (existing) {
+                const mergedMsgs = mergeDmMessagesForViewer(
+                  [existing.messages || [], ct.messages || []],
+                  currentUserId
+                );
+                map.set(ct.id, {
+                  ...ct,
+                  id: ct.id,
+                  messages: mergedMsgs,
+                });
+              } else {
+                map.set(ct.id, ct);
+              }
+            });
+            const merged = sortDmThreadsByLatest(Array.from(map.values()));
+            saveUserDmThreads(currentUserId, merged);
+            return merged;
+          });
+        }
+      },
+      err => {
+        console.warn('Real-time dmConversations listener notice:', err);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [firebaseUser?.uid, firebaseUser?.email, isAuthenticated, currentUserId, upsertDmConversationInCloud]);
+
   // Sync to local storage
   useEffect(() => {
     try {
@@ -5688,18 +5917,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const markThreadAsRead = (threadId: string) => {
     setDmThreads(prev => {
-      const hasUnread = prev.some(t => t.id === threadId && (t.unreadCount || 0) > 0);
+      const target = prev.find(t => t.id === threadId);
+      const hasUnread = Boolean(target && (target.unreadCount || 0) > 0);
       if (!hasUnread) return prev;
       const next = prev.map(t => (t.id === threadId ? { ...t, unreadCount: 0 } : t));
-      try {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_dmThreads`, JSON.stringify(next));
-      } catch {}
-      if (auth.currentUser) {
-        syncWorkspaceToFirestore('community', {
-          threads: threadsRef.current,
-          meetups: meetupsRef.current,
-          dmThreads: next,
-        });
+      saveUserDmThreads(currentUserIdRef.current, next);
+      if (auth.currentUser && target?.peerUserId) {
+        upsertDmConversationInCloud({ ...target, unreadCount: 0 }, { markViewerRead: true });
       }
       return next;
     });
@@ -5708,15 +5932,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const markAllThreadsAsRead = () => {
     setDmThreads(prev => {
+      const unreadTargets = prev.filter(t => (t.unreadCount || 0) > 0);
       const next = prev.map(t => ({ ...t, unreadCount: 0 }));
-      try {
-        localStorage.setItem(`${LOCAL_STORAGE_KEY}_dmThreads`, JSON.stringify(next));
-      } catch {}
+      saveUserDmThreads(currentUserIdRef.current, next);
       if (auth.currentUser) {
-        syncWorkspaceToFirestore('community', {
-          threads: threadsRef.current,
-          meetups: meetupsRef.current,
-          dmThreads: next,
+        unreadTargets.forEach(t => {
+          if (t.peerUserId) {
+            upsertDmConversationInCloud({ ...t, unreadCount: 0 }, { markViewerRead: true });
+          }
         });
       }
       return next;
@@ -5861,16 +6084,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const next = sortDmThreadsByLatest([targetThread, ...otherThreads]);
       saveUserDmThreads(currentUserIdRef.current, next);
       if (auth.currentUser) {
-        syncWorkspaceToFirestore('community', {
-          threads: threadsRef.current,
-          meetups: meetupsRef.current,
-          dmThreads: next,
+        upsertDmConversationInCloud(targetThread, {
+          incrementRecipientUnread: Boolean(recipientUserId && recipientUserId !== currentUserIdRef.current),
+          markViewerRead: true,
         });
       }
       return next;
     });
 
-    // Cross-user dispatch to recipient's inbox and pending alert queue:
+    // Cross-user local dispatch for instant same-browser feedback
     if (recipientUserId && recipientUserId !== currentUserIdRef.current && recipientUserId !== 'guest') {
       dispatchMessageToRecipient(
         currentUserIdRef.current,
@@ -6033,8 +6255,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     saveUserDmThreads(currentUserIdRef.current, nextThreads);
     setActiveDmThreadId(newId);
 
-    // If initial note, dispatch to recipient
+    // If initial note, sync to shared Firestore /dmConversations and dispatch locally
     if (initialNote?.trim() && targetPeerId && targetPeerId !== currentUserIdRef.current) {
+      if (auth.currentUser) {
+        upsertDmConversationInCloud(newThread, {
+          incrementRecipientUnread: true,
+          markViewerRead: true,
+        });
+      }
       dispatchMessageToRecipient(
         currentUserIdRef.current,
         userProfileRef.current.name,

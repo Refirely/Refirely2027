@@ -7,40 +7,9 @@ import {
   Sparkles, PiggyBank, ShieldCheck, Plane, FileCheck, Layers, ExternalLink
 } from 'lucide-react';
 
-export const COUNTRY_EXCHANGE_RATES: Record<string, { rate: number; symbol: string; code: string; name: string }> = {
-  portugal: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  spain: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  thailand: { rate: 36.5, symbol: '฿', code: 'THB', name: 'Thai Baht' },
-  'costa-rica': { rate: 520, symbol: '₡', code: 'CRC', name: 'Costa Rican Colón' },
-  panama: { rate: 1.0, symbol: '$', code: 'USD', name: 'US Dollar' },
-  mexico: { rate: 18.2, symbol: '$', code: 'MXN', name: 'Mexican Peso' },
-  greece: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  italy: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  malaysia: { rate: 4.65, symbol: 'RM', code: 'MYR', name: 'Malaysian Ringgit' },
-  colombia: { rate: 4050, symbol: 'COP $', code: 'COP', name: 'Colombian Peso' },
-  philippines: { rate: 56.5, symbol: '₱', code: 'PHP', name: 'Philippine Peso' },
-  vietnam: { rate: 25400, symbol: '₫', code: 'VND', name: 'Vietnamese Dong' },
-  france: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  cyprus: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  ecuador: { rate: 1.0, symbol: '$', code: 'USD', name: 'US Dollar' },
-  'united-arab-emirates': { rate: 3.67, symbol: 'AED ', code: 'AED', name: 'UAE Dirham' },
-  morocco: { rate: 9.85, symbol: 'DH ', code: 'MAD', name: 'Moroccan Dirham' },
-  'south-africa': { rate: 17.8, symbol: 'R', code: 'ZAR', name: 'South African Rand' },
-  fiji: { rate: 2.24, symbol: 'FJ$', code: 'FJD', name: 'Fijian Dollar' },
-  'st-kitts-and-nevis': { rate: 2.70, symbol: 'EC$', code: 'XCD', name: 'East Caribbean Dollar' },
-  aruba: { rate: 1.79, symbol: 'Afl.', code: 'AWG', name: 'Aruban Florin' },
-  'cayman-islands': { rate: 0.83, symbol: 'CI$', code: 'KYD', name: 'Cayman Islands Dollar' },
-  jamaica: { rate: 157.0, symbol: 'J$', code: 'JMD', name: 'Jamaican Dollar' },
-  'saint-lucia': { rate: 2.70, symbol: 'EC$', code: 'XCD', name: 'East Caribbean Dollar' },
-  grenada: { rate: 2.70, symbol: 'EC$', code: 'XCD', name: 'East Caribbean Dollar' },
-  'antigua-and-barbuda': { rate: 2.70, symbol: 'EC$', code: 'XCD', name: 'East Caribbean Dollar' },
-  bermuda: { rate: 1.0, symbol: 'BD$', code: 'BMD', name: 'Bermudian Dollar' },
-  seychelles: { rate: 14.2, symbol: 'SR ', code: 'SCR', name: 'Seychellois Rupee' },
-  serbia: { rate: 108.5, symbol: 'дин ', code: 'RSD', name: 'Serbian Dinar' },
-  slovakia: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro' },
-  india: { rate: 94.5, symbol: '₹', code: 'INR', name: 'Indian Rupee' },
-  nepal: { rate: 151.2, symbol: 'रू', code: 'NPR', name: 'Nepalese Rupee' },
-};
+import { CANONICAL_EXCHANGE_RATES } from '../data/dossierDataRegistry';
+
+export const COUNTRY_EXCHANGE_RATES = CANONICAL_EXCHANGE_RATES;
 
 interface AnnualRetirementBudgetCalculatorProps {
   country: Country;

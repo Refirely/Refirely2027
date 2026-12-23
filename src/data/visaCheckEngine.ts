@@ -1227,7 +1227,7 @@ function applyPassportTypeRules(
       if (['AF', 'IR', 'TM', 'HR', 'LK', 'LA'].includes(destCode)) return 'Up to 30 days';
       if (['KH', 'KW', 'UZ'].includes(destCode)) return 'Up to 60 days';
       if (SCHENGEN_CODES.has(destCode)) return 'Up to 90 days in any 180-day period';
-      return 'Up to 90 days (verify exact treaty duration)';
+      return 'Per bilateral treaty (confirm exact stay duration with MEA / embassy)';
     };
 
     if (qualifies && STATUS_EASE_RANK[ordinaryBaseline.status] > STATUS_EASE_RANK.visa_free) {

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import {
   CheckSquare,
   Plus,
@@ -27,7 +27,8 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { onAuthStateChanged } from 'firebase/auth';
+import { doc, getDoc, onSnapshot, setDoc } from 'firebase/firestore';
 import { motion } from 'motion/react';
 import { auth, db, handleFirestoreError, OperationType } from '../firebase';
 
@@ -299,6 +300,27 @@ export const DEFAULT_ADMIN_TASKS: AdminRoadmapTask[] = [
   },
 ];
 
+export const STORAGE_KEY_ADMIN_TASKS_DELETED_IDS = 'refirely_admin_tasks_deleted_ids_v1';
+const SHARED_TASKS_DOC_PATH = 'adminData/adminTasks';
+
+function mergeAdminTasks(
+  lists: AdminRoadmapTask[][],
+  deletedIds: Set<string>
+): AdminRoadmapTask[] {
+  const map = new Map<string, AdminRoadmapTask>();
+  lists.forEach(list => {
+    if (!Array.isArray(list)) return;
+    list.forEach(task => {
+      if (!task || typeof task !== 'object' || !task.id || deletedIds.has(task.id)) return;
+      const existing = map.get(task.id);
+      if (!existing || (task.updatedAt || '') >= (existing.updatedAt || '')) {
+        map.set(task.id, task);
+      }
+    });
+  });
+  return Array.from(map.values()).slice(0, 500);
+}
+
 export function loadStoredAdminTasks(): AdminRoadmapTask[] {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_ADMIN_TASKS);
@@ -344,81 +366,168 @@ export const AdminTasksRoadmapModule: React.FC = () => {
   const [expandedTaskIds, setExpandedTaskIds] = useState<Record<string, boolean>>({});
   const [inlineSubtaskInputs, setInlineSubtaskInputs] = useState<Record<string, string>>({});
 
+  // Deletion tombstones so deleted tasks never resurrect across devices
+  const [deletedTaskIds, setDeletedTaskIds] = useState<string[]>(() => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_ADMIN_TASKS_DELETED_IDS);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
   // Toast & Cloud Sync state
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [isSyncingCloud, setIsSyncingCloud] = useState(false);
+  const [cloudStatus, setCloudStatus] = useState<'loading' | 'synced' | 'signed_out' | 'error'>('loading');
+  const [authUserId, setAuthUserId] = useState<string | null>(() => auth.currentUser?.uid || null);
+  const hasHydratedCloudRef = useRef(false);
+  const localRef = useRef({ tasks, deletedTaskIds });
+
+  useEffect(() => {
+    localRef.current = { tasks, deletedTaskIds };
+  }, [tasks, deletedTaskIds]);
 
   const showToast = (msg: string) => {
     setToastMsg(msg);
     setTimeout(() => setToastMsg(null), 3500);
   };
 
-  // Persist to localStorage whenever tasks change
+  // Persist local cache whenever tasks or tombstones change
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY_ADMIN_TASKS, JSON.stringify(tasks));
     } catch {}
   }, [tasks]);
 
-  // Sync to Firebase Cloud (/users/{uid}/workspace/adminTasks)
-  const syncTasksToCloud = async (tasksToSave = tasks, silent = false) => {
-    const currentUser = auth.currentUser;
-    if (!currentUser) {
-      if (!silent) {
-        showToast('Saved locally. Sign in with Google in Admin Cloud tab to sync across devices.');
-      }
-      return;
-    }
-    setIsSyncingCloud(true);
-    const docPath = `users/${currentUser.uid}/workspace/adminTasks`;
-    try {
-      await setDoc(doc(db, 'users', currentUser.uid, 'workspace', 'adminTasks'), {
-        id: 'adminTasks',
-        userId: currentUser.uid,
-        tasks: tasksToSave,
-        updatedAt: new Date().toISOString().slice(0, 40),
-      });
-      if (!silent) {
-        showToast('Admin tasks & roadmap milestones synced to Firebase Cloud!');
-      }
-    } catch (error) {
-      handleFirestoreError(error, OperationType.WRITE, docPath);
-    } finally {
-      setIsSyncingCloud(false);
-    }
-  };
-
-  // Load from Firebase Cloud on mount if authenticated
   useEffect(() => {
-    const currentUser = auth.currentUser;
-    if (!currentUser) return;
-    getDoc(doc(db, 'users', currentUser.uid, 'workspace', 'adminTasks'))
-      .then(snap => {
-        if (snap.exists()) {
-          const data = snap.data();
-          if (Array.isArray(data.tasks) && data.tasks.length > 0) {
-            // Merge cloud tasks with local tasks by ID, preferring latest updatedAt
-            const map = new Map<string, AdminRoadmapTask>();
-            tasks.forEach(t => map.set(t.id, t));
-            data.tasks.forEach((cloudTask: AdminRoadmapTask) => {
-              if (!cloudTask || !cloudTask.id) return;
-              const existing = map.get(cloudTask.id);
-              if (!existing || (cloudTask.updatedAt || '') >= (existing.updatedAt || '')) {
-                map.set(cloudTask.id, cloudTask);
-              }
-            });
-            const merged = Array.from(map.values());
-            setTasks(merged);
-            try {
-              localStorage.setItem(STORAGE_KEY_ADMIN_TASKS, JSON.stringify(merged));
-            } catch {}
-          }
+    try {
+      localStorage.setItem(STORAGE_KEY_ADMIN_TASKS_DELETED_IDS, JSON.stringify(deletedTaskIds));
+    } catch {}
+  }, [deletedTaskIds]);
+
+  // Sync to shared Firebase Cloud (/adminData/adminTasks)
+  const syncTasksToCloud = useCallback(
+    async (
+      tasksToSave = localRef.current.tasks,
+      silent = false,
+      deletedIds = localRef.current.deletedTaskIds
+    ) => {
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        setCloudStatus('signed_out');
+        if (!silent) {
+          showToast('Saved locally. Sign in with Google in Admin Cloud tab to sync across devices.');
         }
-      })
-      .catch(err => {
-        console.warn('Could not load cloud adminTasks doc:', err);
-      });
+        return;
+      }
+      setIsSyncingCloud(true);
+      try {
+        const cleanDeleted = Array.from(new Set(deletedIds)).slice(-500);
+        const deletedSet = new Set(cleanDeleted);
+        const cleanTasks = mergeAdminTasks([tasksToSave], deletedSet);
+        await setDoc(doc(db, 'adminData', 'adminTasks'), {
+          id: 'adminTasks',
+          tasks: cleanTasks,
+          deletedTaskIds: cleanDeleted,
+          updatedAt: new Date().toISOString().slice(0, 40),
+          updatedBy: (currentUser.email || currentUser.uid).slice(0, 150),
+        });
+        setCloudStatus('synced');
+        if (!silent) {
+          showToast('Admin tasks & roadmap synced to shared Firebase Cloud!');
+        }
+      } catch (error) {
+        setCloudStatus('error');
+        handleFirestoreError(error, OperationType.WRITE, SHARED_TASKS_DOC_PATH);
+      } finally {
+        setIsSyncingCloud(false);
+      }
+    },
+    []
+  );
+
+  // Track Firebase Auth readiness reliably across browsers/devices
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, user => {
+      setAuthUserId(user?.uid || null);
+      if (!user) {
+        hasHydratedCloudRef.current = false;
+        setCloudStatus('signed_out');
+      }
+    });
+    return () => unsubscribe();
   }, []);
+
+  // Live real-time listener on shared /adminData/adminTasks + safe one-time migration
+  useEffect(() => {
+    if (!authUserId) return;
+    setCloudStatus('loading');
+    const sharedRef = doc(db, 'adminData', 'adminTasks');
+
+    const unsubscribe = onSnapshot(
+      sharedRef,
+      async snap => {
+        const cloudExists = snap.exists();
+        const cloudData = cloudExists ? snap.data() : null;
+        const cloudTasks: AdminRoadmapTask[] = Array.isArray(cloudData?.tasks)
+          ? cloudData!.tasks
+          : [];
+        const cloudDeleted: string[] = Array.isArray(cloudData?.deletedTaskIds)
+          ? cloudData!.deletedTaskIds
+          : [];
+
+        if (!hasHydratedCloudRef.current) {
+          hasHydratedCloudRef.current = true;
+          let legacyTasks: AdminRoadmapTask[] = [];
+          try {
+            const legacySnap = await getDoc(doc(db, 'users', authUserId, 'workspace', 'adminTasks'));
+            if (legacySnap.exists() && Array.isArray(legacySnap.data()?.tasks)) {
+              legacyTasks = legacySnap.data()!.tasks;
+            }
+          } catch {
+            // Legacy doc may not exist
+          }
+
+          const mergedDeleted = Array.from(
+            new Set([...cloudDeleted, ...localRef.current.deletedTaskIds])
+          ).slice(-500);
+          const deletedSet = new Set(mergedDeleted);
+          const mergedTasks = mergeAdminTasks(
+            [cloudTasks, legacyTasks, localRef.current.tasks],
+            deletedSet
+          );
+
+          setDeletedTaskIds(mergedDeleted);
+          setTasks(mergedTasks);
+          setCloudStatus('synced');
+
+          const cloudIds = new Set(cloudTasks.map(t => t?.id).filter(Boolean));
+          const hasUnsynced = mergedTasks.some(t => !cloudIds.has(t.id));
+          const hasNewDeleted = mergedDeleted.length > cloudDeleted.length;
+
+          if (!cloudExists || hasUnsynced || hasNewDeleted) {
+            await syncTasksToCloud(mergedTasks, true, mergedDeleted);
+          }
+          return;
+        }
+
+        if (cloudExists) {
+          const deletedSet = new Set(cloudDeleted);
+          const cleanTasks = mergeAdminTasks([cloudTasks], deletedSet);
+          setDeletedTaskIds(cloudDeleted);
+          setTasks(cleanTasks);
+        }
+        setCloudStatus('synced');
+      },
+      err => {
+        setCloudStatus('error');
+        console.warn('Could not subscribe to shared adminTasks doc:', err, SHARED_TASKS_DOC_PATH);
+      }
+    );
+
+    return () => unsubscribe();
+  }, [authUserId, syncTasksToCloud]);
 
   // ============================================================================
   // OVERALL SNAPSHOT & INFOGRAPHIC METRICS
@@ -814,8 +923,10 @@ export const AdminTasksRoadmapModule: React.FC = () => {
 
   const handleDeleteTask = (task: AdminRoadmapTask) => {
     const updated = tasks.filter(t => t.id !== task.id);
+    const nextDeleted = Array.from(new Set([...deletedTaskIds, task.id])).slice(-500);
     setTasks(updated);
-    syncTasksToCloud(updated, true);
+    setDeletedTaskIds(nextDeleted);
+    syncTasksToCloud(updated, true, nextDeleted);
     showToast(`Deleted task "${task.title}".`);
   };
 
@@ -914,7 +1025,17 @@ export const AdminTasksRoadmapModule: React.FC = () => {
               className="px-3.5 py-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-900 border border-indigo-200 font-bold text-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-50 whitespace-nowrap"
             >
               <CloudUpload className="w-3.5 h-3.5 text-indigo-600" />
-              <span>{isSyncingCloud ? 'Syncing...' : 'Sync to Cloud'}</span>
+              <span>
+                {isSyncingCloud
+                  ? 'Syncing…'
+                  : cloudStatus === 'synced'
+                  ? 'Live Synced'
+                  : cloudStatus === 'signed_out'
+                  ? 'Sign In to Sync'
+                  : cloudStatus === 'error'
+                  ? 'Sync Error'
+                  : 'Sync to Cloud'}
+              </span>
             </button>
             <button
               type="button"

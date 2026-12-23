@@ -1537,9 +1537,8 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       ['Dating Openness Rating', ...metrics.map(m => `${m.country.demographics.datingRating} / 5`)],
       ['Primary Language & Currency', ...metrics.map(m => cleanText(`${m.country.language}  •  ${m.country.currency} (${m.country.currencySymbol})`))],
 
-      sectionRow('NIGHTLIFE & ADULT ENTERTAINMENT DYNAMICS', colSpanAll, AMBER_LIGHT, [120, 53, 15]),
-      ['Nightlife Vibrancy & Score', ...metrics.map(m => cleanText(`${m.country.adultEntertainment.nightlifeVibrancy} (${m.country.adultEntertainment.nightlifeScore}/5)`))],
-      ['Adult Entertainment Score', ...metrics.map(m => `${m.country.adultEntertainment.adultEntertainmentScore} / 5`)],
+      sectionRow('EVENING DINING, CULTURAL VENUES & REGULATION', colSpanAll, AMBER_LIGHT, [120, 53, 15]),
+      ['Evening & Cultural Vibrancy', ...metrics.map(m => cleanText(`${m.country.adultEntertainment.nightlifeVibrancy} (${m.country.adultEntertainment.nightlifeScore}/5)`))],
       ['Regulatory Framework', ...metrics.map(m => cleanText(m.country.adultEntertainment.legalStatus))],
     ],
     columnStyles: colStyles,

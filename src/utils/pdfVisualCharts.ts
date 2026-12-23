@@ -658,11 +658,21 @@ export function renderVisaTimelineAndIncomeChart(
     25
   );
 
+  const prTextLower = (country.visa.pathwayToPR || '').toLowerCase();
+  const hasNoDirectPr =
+    country.id === 'thailand' ||
+    country.id === 'united-arab-emirates' ||
+    prTextLower.includes('does not') ||
+    prTextLower.includes('no direct') ||
+    prTextLower.includes('renewable only') ||
+    prTextLower.includes('non-immigrant') ||
+    prTextLower.includes('not lead');
+
   const steps = [
     {
       step: 'STEP 1',
       title: 'Consular Dossier',
-      sub: `Apostille & bank proof`,
+      sub: `Apostille / legalize`,
       time: `Month 1`,
       color: PALETTE.teal,
     },
@@ -675,25 +685,53 @@ export function renderVisaTimelineAndIncomeChart(
     },
     {
       step: 'STEP 3',
-      title: 'Biometrics & Card',
-      sub: 'Initial residency permit',
-      time: 'Arrival + 30d',
+      title: 'Initial Permit',
+      sub: 'Local registration',
+      time: 'Post-Arrival',
       color: PALETTE.violet,
     },
-    {
-      step: 'STEP 4',
-      title: 'PR Eligibility',
-      sub: country.id === 'costa-rica' ? '3 yrs temp status' : country.id === 'panama' ? 'Direct PR pathway' : '3-5 yrs renewals',
-      time: country.id === 'panama' ? 'Year 0-1' : country.id === 'costa-rica' ? 'Year 3' : 'Year 5',
-      color: PALETTE.amber,
-    },
-    {
-      step: 'STEP 5',
-      title: 'Long-Term Goal',
-      sub: 'Citizenship / Indefinite',
-      time: country.id === 'portugal' ? '7-10 Yrs' : '5-10 Yrs',
-      color: PALETTE.emerald,
-    },
+    hasNoDirectPr
+      ? {
+          step: 'STEP 4',
+          title: 'Ongoing Renewal',
+          sub: 'Check annual rules',
+          time: 'Per Visa',
+          color: PALETTE.amber,
+        }
+      : {
+          step: 'STEP 4',
+          title: 'PR Eligibility',
+          sub:
+            country.id === 'costa-rica'
+              ? '3 yrs temp status'
+              : country.id === 'panama'
+              ? 'Check PR route'
+              : 'Verify stay rule',
+          time:
+            country.id === 'panama'
+              ? 'Varies'
+              : country.id === 'costa-rica'
+              ? 'Year 3'
+              : country.id === 'portugal'
+              ? 'Year 5'
+              : 'Verify',
+          color: PALETTE.amber,
+        },
+    hasNoDirectPr
+      ? {
+          step: 'STEP 5',
+          title: 'PR / Citizenship',
+          sub: 'Separate route req.',
+          time: 'Verify Law',
+          color: PALETTE.emerald,
+        }
+      : {
+          step: 'STEP 5',
+          title: 'Long-Term Goal',
+          sub: 'Citizenship review',
+          time: country.id === 'portugal' ? '7-10 Yrs*' : 'Verify Law',
+          color: PALETTE.emerald,
+        },
   ];
 
   const startX = 76;

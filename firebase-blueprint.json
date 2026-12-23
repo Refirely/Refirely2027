@@ -908,9 +908,79 @@
         "status",
         "createdAt"
       ]
+    },
+    "AdminAccountingDoc": {
+      "title": "Admin Accounting Ledger",
+      "description": "Shared administrator accounting ledger syncing expenses, revenue, vendors, categories, and FX rate across all devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["accounting"] },
+        "transactions": { "type": "array" },
+        "deletedTxIds": { "type": "array" },
+        "vendors": { "type": "array" },
+        "expenseCategories": { "type": "array" },
+        "revenueCategories": { "type": "array" },
+        "usdToInrRate": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "transactions", "vendors", "expenseCategories", "revenueCategories", "usdToInrRate", "updatedAt"]
+    },
+    "AdminTasksDoc": {
+      "title": "Admin Tasks & Roadmap",
+      "description": "Shared administrator roadmap tasks and milestones with deletion tombstones synced across all devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["adminTasks"] },
+        "tasks": { "type": "array" },
+        "deletedTaskIds": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "tasks", "updatedAt"]
+    },
+    "AdminPromoStudioDoc": {
+      "title": "Admin Social Promo Studio",
+      "description": "Compact shared administrator promo gallery state storing discarded default IDs, generated country pack IDs, and individually removed slide IDs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["promoStudio"] },
+        "discardedIds": { "type": "array" },
+        "customCountryIds": { "type": "array" },
+        "removedCustomCardIds": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 40 },
+        "updatedBy": { "type": "string", "maxLength": 150 }
+      },
+      "required": ["id", "discardedIds", "customCountryIds", "removedCustomCardIds", "updatedAt"]
+    },
+    "DmConversation": {
+      "title": "Direct Message Conversation",
+      "description": "Shared real-time direct message thread synced across both participants' browsers, devices, and locations.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "participantIds": { "type": "array" },
+        "participantAuthUids": { "type": "array" },
+        "participants": { "type": "object" },
+        "lastMessage": { "type": "string", "maxLength": 4000 },
+        "lastMessageTime": { "type": "string", "maxLength": 40 },
+        "lastActivityAt": { "type": "string", "maxLength": 40 },
+        "unreadCounts": { "type": "object" },
+        "messages": { "type": "array" },
+        "updatedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "participantIds", "participantAuthUids", "lastMessage", "lastActivityAt", "messages", "updatedAt"]
     }
   },
   "firestore": {
+    "/dmConversations/{conversationId}": {
+      "schema": "DmConversation",
+      "description": "Shared cross-device direct message conversations readable and writable strictly by participating members or administrators"
+    },
+    "/adminData/{docId}": {
+      "schema": "AdminAccountingDoc",
+      "description": "Strictly admin-only shared workspace documents (accounting, adminTasks, promoStudio) synced in real time across all browsers, devices, and locations"
+    },
     "/platformSettings/{settingId}": {
       "schema": "PlatformThemeConfig",
       "description": "Global platform configuration (such as live website typography) readable by all visitors and writable strictly by administrators"
