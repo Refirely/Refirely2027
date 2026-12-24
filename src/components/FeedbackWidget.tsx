@@ -221,7 +221,7 @@ export const FeedbackWidget: React.FC = () => {
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-slate-950 animate-pulse" />
             </div>
 
-            <span className={`tracking-wide bg-gradient-to-r from-white via-indigo-100 to-amber-200 bg-clip-text text-transparent font-extrabold ${currentView === 'dossier-pdf' ? 'hidden lg:inline' : ''}`}>
+            <span className={`tracking-wide bg-gradient-to-r from-white via-indigo-100 to-amber-200 bg-clip-text text-transparent font-extrabold ${currentView === 'dossier-pdf' ? 'hidden 2xl:inline' : ''}`}>
               Feedback &amp; Bugs
             </span>
           </motion.button>

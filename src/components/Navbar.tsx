@@ -116,18 +116,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             className="flex items-center gap-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl group shrink-0 py-1"
             aria-label="ReFIREly Home"
           >
-            <BrandLogo variant="full" size="md" />
+            {currentView === "dossier-pdf" ? (<>
+              <span className="min-[380px]:hidden"><BrandLogo variant="icon" size="md" /></span>
+              <span className="hidden min-[380px]:block"><BrandLogo variant="full" size="md" /></span>
+            </>) : <BrandLogo variant="full" size="md" />}
           </a>
         </div>
 
         {/* Zone 2: Primary navigation links with animated active pill */}
-        <nav className="hidden md:flex items-center gap-0.5 text-[11px] xl:text-[13px] font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70">
+        <nav className={`hidden ${currentView === 'dossier-pdf' ? 'xl:flex' : 'md:flex'} items-center gap-0.5 text-[11px] ${currentView === 'dossier-pdf' ? 'xl:text-xs' : 'xl:text-[13px]'} font-semibold text-slate-600 min-w-0 p-1 rounded-2xl bg-slate-100/80 border border-slate-200/70`}>
           {navItems.map((item) => (
             <a
               key={item.view}
               href={getViewUrl(item.view)}
               onClick={(e) => handleAnchorNav(e, item.view)}
-              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-1.5 xl:px-2.5 rounded-xl cursor-pointer inline-flex items-center gap-1 ${
+              className={`relative whitespace-nowrap shrink-0 transition-colors py-1.5 px-1.5 ${currentView === 'dossier-pdf' ? '' : 'xl:px-2.5'} rounded-xl cursor-pointer inline-flex items-center gap-1 ${
                 item.isActive
                   ? 'text-white font-bold'
                   : 'text-slate-600 hover:text-indigo-950 hover:bg-white/60'
@@ -168,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             >
               <span>📱</span>
               <span className="hidden xl:inline">Android</span>
-              <span>App</span>
+              <span className={currentView === "dossier-pdf" ? "max-[410px]:sr-only" : undefined}>App</span>
             </button>
           )}
 
@@ -467,7 +470,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-xl text-slate-800 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-200/90 transition-all shrink-0 flex items-center justify-center cursor-pointer shadow-2xs"
+            className={`${currentView === 'dossier-pdf' ? 'xl:hidden' : 'md:hidden'} p-2 rounded-xl text-slate-800 bg-slate-100 hover:bg-slate-200 active:bg-slate-300 border border-slate-200/90 transition-all shrink-0 flex items-center justify-center cursor-pointer shadow-2xs`}
             aria-label="Toggle navigation menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5 text-slate-900" /> : <Menu className="w-5 h-5 text-slate-900" />}
@@ -477,7 +480,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-4 pt-2 pb-6 bg-white border-b border-slate-200 shadow-xl space-y-3 max-h-[85vh] overflow-y-auto">
+        <div className={`${currentView === 'dossier-pdf' ? 'xl:hidden' : 'md:hidden'} px-4 pt-2 pb-6 bg-white border-b border-slate-200 shadow-xl space-y-3 max-h-[85vh] overflow-y-auto`}>
           <div className="flex flex-col space-y-1">
             <button
               onClick={() => handleNav('landing')}

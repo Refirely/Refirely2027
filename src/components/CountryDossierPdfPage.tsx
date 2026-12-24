@@ -7,7 +7,6 @@ import {
   generateCountryDossierPdf,
   getShortTermVisasForCountry,
   preloadDossierBrandAssets,
-  getActivePdfTypographyInfo,
 } from '../utils/exportCountryDossierPdf';
 import {
   generateDossierPreviewPdf,
@@ -222,7 +221,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     () => getCountryDossierFreshness(country.id, country.name, country.lastVerified),
     [country.id, country.name, country.lastVerified]
   );
-  const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [country.id]);
 
   const activeCountryName = isGlobalNeutralOrUnset(buyerNationality)
     ? ''
@@ -627,10 +625,10 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <button
             type="button"
             onClick={() => navigateToCountry(country.id)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-indigo-700 transition-colors cursor-pointer whitespace-nowrap min-h-[44px]"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-indigo-700 transition-colors cursor-pointer text-left min-w-0 min-h-[44px]"
           >
             <ArrowLeft className="w-4 h-4 shrink-0" />
-            <span>Back to {country.name} Dossier</span>
+            <span className="truncate">Back to {country.name} Dossier</span>
           </button>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -649,69 +647,109 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           aria-hidden="true"
           className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500"
         />
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* Left: Large Interactive 3D E-Book Cover */}
-            <div className="lg:col-span-5 flex flex-col items-center">
-              <DossierBookShowcase
-                country={country}
-                pageCount={estimatedPageCount}
-                variant="cover"
-                coverSubtitle={resolvedProduct.editionLabel}
-                onOpenEdition={handleDownloadPdf}
-              />
-              <div className="mt-6 w-full max-w-sm rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 p-5 text-white">
-                <h2 className="text-xs font-extrabold uppercase tracking-widest text-teal-200">Inside the guide</h2>
-                <ul className="my-4 space-y-3 text-sm">
-                  <li><strong className="text-amber-200">Residency</strong> · {country.visa.retirementVisaName}</li>
-                  <li><strong className="text-amber-200">Healthcare</strong> · Routine care, insurance and emergency contacts</li>
-                  <li><strong className="text-amber-200">Living costs</strong> · Compare single and couple budgets across three lifestyles</li>
-                </ul>
-                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">Choose chapters for your PDF ↓</a>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-5 lg:gap-x-12">
+            <div className="min-w-0 space-y-3 text-center lg:text-left lg:col-start-6 lg:col-span-7">
+              <div className="flex items-center justify-center lg:justify-start gap-2.5">
+                <CountryFlag
+                  countryCode={country.code}
+                  countryName={country.name}
+                  fallbackEmoji={country.flag}
+                  size="lg"
+                  className="w-7 h-5 rounded-[2px] ring-1 ring-slate-200 shrink-0"
+                />
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-700">
+                  {country.region} · {resolvedProduct.editionLabel}
+                </span>
+              </div>
+
+              <h1 className="text-balance text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+                {country.name} Retirement &amp; Relocation Dossier
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                {country.tagline.trim().replace(/([^.!?])$/, '$1.')} Use this illustrated guide to compare monthly budgets, review
+                healthcare options and plan your first stay in {country.name}.
+              </p>
+
+              {/* Quiet editorial metadata strip */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
+                <span className="font-semibold text-slate-900">About {estimatedPageCount} pages</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>{activeSectionsCount} chapters selected</span>
+                <span aria-hidden="true" className="text-slate-300">·</span>
+                <span>A4 PDF</span>
               </div>
             </div>
 
-            {/* Right: Contiguous Purchase / Download Module */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-3 text-center lg:text-left">
-                <div className="flex items-center justify-center lg:justify-start gap-2.5">
-                  <CountryFlag
-                    countryCode={country.code}
-                    countryName={country.name}
-                    fallbackEmoji={country.flag}
-                    size="lg"
-                    className="w-7 h-5 rounded-[2px] ring-1 ring-slate-200 shrink-0"
-                  />
-                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-700">
-                    {country.region} · {resolvedProduct.editionLabel}
-                  </span>
-                </div>
+            <div className="min-w-0 lg:col-start-1 lg:col-span-5 lg:row-start-1 lg:row-span-2">
+              <div className="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-indigo-100 bg-gradient-to-br from-teal-50 via-indigo-50 to-amber-50 px-3 pt-5 pb-4 sm:px-6 sm:pt-8 lg:h-full">
+                <div aria-hidden="true" className="pointer-events-none absolute -z-10 top-12 size-80 rounded-full border border-white/90 shadow-[0_0_0_36px_rgba(255,255,255,0.28),0_0_0_72px_rgba(255,255,255,0.22)]" />
+                <DossierBookShowcase
+                  country={country}
+                  pageCount={estimatedPageCount}
+                  variant="cover"
+                  coverSubtitle={resolvedProduct.editionLabel}
+                  onOpenEdition={handleDownloadPdf}
+                />
+                <div className="w-full max-w-sm mt-5 border-t border-slate-300/60 pt-4">
+                  <p className="mb-3 text-center text-xs font-semibold text-slate-700">Try a sample without signing in</p>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={handleDownloadFreePreview}
+                      disabled={isGeneratingPreview}
+                      className="inline-flex items-center justify-center gap-1.5 px-1.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-indigo-950 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 leading-tight"
+                    >
+                      <Eye className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                      <span>
+                        {isGeneratingPreview
+                          ? 'Building...'
+                          : previewSuccess
+                          ? 'Preview Ready ✓'
+                          : 'Free 6-Page Preview'}
+                      </span>
+                    </button>
 
-                <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
-                  {country.name} Retirement &amp; Relocation Dossier
-                </h1>
+                    <button
+                      type="button"
+                      onClick={handleDownloadFreeIndex}
+                      disabled={isGeneratingIndex}
+                      className="inline-flex items-center justify-center gap-1.5 px-1.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-indigo-950 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 leading-tight"
+                    >
+                      <ListTree className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
+                      <span>
+                        {isGeneratingIndex
+                          ? 'Building...'
+                          : indexSuccess
+                          ? 'Index Ready ✓'
+                          : 'Free 1-Page Index'}
+                      </span>
+                    </button>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  {country.tagline.trim().replace(/([^.!?])$/, '$1.')} Use this illustrated guide to compare monthly budgets, review
-                  healthcare options and plan your first stay in {country.name}.
-                </p>
-
-                {/* Quiet editorial metadata strip */}
-                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
-                  <span className="font-semibold text-slate-900">About {estimatedPageCount} pages</span>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span>{activeSectionsCount} Modules Selected</span>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span>A4 Vector PDF</span>
-                  <span aria-hidden="true" className="text-slate-300">·</span>
-                  <span>Font: {activePdfFontInfo.label}</span>
+                  </div>
                 </div>
               </div>
-
+            </div>
+            <div className="min-w-0 lg:col-start-6 lg:col-span-7">
               {/* Action Card */}
-              <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
+              <div className="rounded-2xl bg-white border border-slate-200 p-4 sm:p-5 space-y-3 shadow-sm">
                 {/* Commercial Edition & Pricing Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
+                  {isFreeByAccessMode && resolvedProduct.status === 'published' ? (
+                    <div className="space-y-1.5">
+                      <p className="flex items-center gap-2 font-bold text-teal-800">
+                        <CheckCircle2 className="size-5" />
+                        {isPublicFreeMode ? 'Free today without sign-in' : 'Free for members today'}
+                      </p>
+                      {activeCurrencyPrice.base > 0 && (
+                        <p aria-live="polite" className="text-xs font-medium text-slate-600">
+                          Planned list price · {formatDossierPrice(activeCurrencyPrice.base, dossierDisplayCurrency)} {dossierDisplayCurrency}
+                        </p>
+                      )}
+                      {resolvedProduct.badge && <p className="text-xs font-bold text-indigo-700">{resolvedProduct.badge}</p>}
+                    </div>
+                  ) : (
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-extrabold text-slate-900">
@@ -760,7 +798,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-1 rounded-xl bg-white border border-slate-200 p-1 shrink-0">
+                  )}
+                  <div className="flex items-center gap-1 rounded-xl bg-slate-50 border border-slate-200 p-1 shrink-0">
                     {DOSSIER_CURRENCIES.map(cur => {
                       const active = dossierDisplayCurrency === cur;
                       return (
@@ -782,18 +821,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     })}
                   </div>
                 </div>
-
-                {isFreeByAccessMode && resolvedProduct.status === 'published' && activeCurrencyPrice.base > 0 && (
-                  <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-950">
-                    <p className="font-bold">
-                      {isPublicFreeMode ? 'Free today without sign-in' : 'Free today with a member account'}
-                    </p>
-                    <p className="mt-1 text-xs">
-                      Planned list price · {formatDossierPrice(activeCurrencyPrice.base, dossierDisplayCurrency)} {dossierDisplayCurrency}.
-                      No payment is required.
-                    </p>
-                  </div>
-                )}
 
                 {/* Buyer Nationality Selector */}
                 <div className="space-y-3 pb-4 border-b border-slate-200/80">
@@ -889,7 +916,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                           )}) — Online Checkout Coming Soon`}
                     </p>
                     <p className="text-[11px] text-amber-900/90 leading-relaxed">
-                      You can download the free 6-page illustrated preview and 1-page index below right now.
+                      Find the free preview and index below the book cover.
                     </p>
                   </div>
                 )}
@@ -934,46 +961,15 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   </span>
                 </motion.button>
 
-                <p className="text-sm font-bold text-slate-800">Try a sample without signing in</p>
-                <p className="text-xs text-slate-600 leading-relaxed">Read six illustrated pages or download the one-page contents list to check which chapters you need.</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={handleDownloadFreePreview}
-                    disabled={isGeneratingPreview}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-                  >
-                    <Eye className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                    <span>
-                      {isGeneratingPreview
-                        ? 'Building...'
-                        : previewSuccess
-                        ? 'Preview Ready ✓'
-                        : 'Free 6-Page Preview'}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleDownloadFreeIndex}
-                    disabled={isGeneratingIndex}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-slate-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
-                  >
-                    <ListTree className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                    <span>
-                      {isGeneratingIndex
-                        ? 'Building...'
-                        : indexSuccess
-                        ? 'Index Ready ✓'
-                        : 'Free 1-Page Index'}
-                    </span>
-                  </button>
-
+                <div className="flex flex-wrap justify-between items-center gap-2 text-xs">
+                  <a href="#chapters" className="inline-flex items-center gap-2 py-2 font-bold text-indigo-700 hover:underline">
+                    <SlidersHorizontal className="size-4" /> Choose chapters for your PDF
+                  </a>
                   <button
                     type="button"
                     onClick={handleBrowserPrint}
                     disabled={isFullPdfDisabled}
-                    className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 hover:underline text-slate-600 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <Printer className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>Print View</span>
@@ -999,7 +995,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         ? 'Public free edition — full PDF downloads immediately without sign-up.'
                         : isSignedInMember
                         ? 'Your free member download is unlocked.'
-                        : 'Preview and Index PDFs download immediately. Free sign-up unlocks the complete book.'}
+                        : 'Sign in or create a free account to download the complete book.'}
                     </span>
                   </div>
                 )}
@@ -1009,6 +1005,25 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         </div>
       </section>
 
+      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 text-white">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-7">
+          <h2 className="flex items-center gap-2 text-teal-200 font-bold text-xs uppercase tracking-[0.16em]">
+            <BookOpen className="size-4" /> Inside the guide
+          </h2>
+          <div className="mt-4 grid sm:grid-cols-3 gap-5 sm:gap-8">
+            {[
+              ['Residency', country.visa.retirementVisaName],
+              ['Healthcare', 'Routine care, insurance and emergency contacts'],
+              ['Living costs', 'Single and couple budgets across three lifestyles'],
+            ].map(([title, detail], index) => (
+              <div key={title} className="flex gap-3">
+                <span className="text-amber-300 font-mono text-sm mt-0.5">0{index+1}</span>
+                <div><h3 className="font-bold">{title}</h3><p className="mt-1 text-sm text-slate-200">{detail}</p></div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* Main Content: Snapshot + Interactive Table of Contents */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 grid gap-5 md:grid-cols-2">
