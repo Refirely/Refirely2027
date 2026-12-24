@@ -3,7 +3,7 @@ const form = (action,label,key,value) => `<form method="post">
   ${key ? `<input type="hidden" name="${key}" value="${value}">` : ''}
   <button name="action" value="${action}">${label}</button></form>`;
 
-export function page(member, preview, detail, editions, plans) {
+export function page(member, preview, detail, editions, plans, testOffer) {
   const s = member?.account.status();
   const offers = Object.entries(plans).filter(([k]) => k === 'portugal' ?
     !(s?.countryEnd > s?.now) : !s?.plan);
@@ -23,14 +23,14 @@ export function page(member, preview, detail, editions, plans) {
   button{background:#145a48;color:white;cursor:pointer;border:0;padding:11px 15px}
   button:hover{background:#083b30}aside{border-left:4px solid #cf914e;padding-left:16px;margin:24px 0}
   </style>
-  <header><b>ReFIREly / Country intelligence</b><small>LOCAL DEMO · NO CHARGES</small>
+  <header><b>ReFIREly / Country intelligence</b><small>${testOffer ? 'RAZORPAY TEST MODE' : 'LOCAL DEMO'} · NO CHARGES</small>
   ${member ? member.name+form('logout','Sign out') : ''}</header>
   <section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
   <p>${preview[0][1]}</p><a href="/preview">Download free 5-page preview</a></section>
   ${member ? `<aside>Demo date ${date(s.now)} · ${s.plan ? 'Premium '+s.plan+' · '+s.credits+' credits remaining · '+(s.cancelled?'Ends ':'Renews ')+date(s.end)+' · Credit boundary '+date(s.reset) : 'Free Explorer'}
   ${s.countryEnd>s.now ? '<br>Portugal access until '+date(s.countryEnd) : ''}
   ${s.plan && !s.cancelled ? form('cancel','Cancel renewal') : ''}
-  ${s.access ? form('advance','Simulate next billing or expiry date') : ''}</aside>` :
+  ${s.access && !testOffer ? form('advance','Simulate next billing or expiry date') : ''}</aside>` :
   `<article><b>Use a fictional account only</b>
   <form method="post"><input required name="name" aria-label="Alias" placeholder="Alias (3–20 lowercase letters)" pattern="[a-z]{3,20}">
   <input required type="password" name="password" aria-label="Test password" minlength="8" placeholder="Test password (8+ characters)">
@@ -41,13 +41,14 @@ export function page(member, preview, detail, editions, plans) {
     ['Healthcare','Preview · Check for coverage gaps.'],
     ['Tax','Preview · Organise cross-border income records.']
   ]).map(([title,body,task])=>`<article><small>${task?'UNLOCKED':'PREMIUM'}</small><h2>${title}</h2><p>${body}</p>${task||'Unlock with Portugal or Premium.'}</article>`).join('')}</div>
-  ${offers.length ? '<h2>Explore access</h2><div class="grid">'+offers.map(([k,price])=>
-    `<article>${labels[k]}<p>USD ${(price/100).toFixed(2)} · illustrative</p>${member?form('buy','Simulate '+k,'plan',k):'Sign in to simulate'}</article>`).join('')+'</div>':''}
-  ${member ? `<article><h2>Test orders</h2>
+  ${testOffer || (offers.length ? '<h2>Explore access</h2><div class="grid">'+offers.map(([k,price])=>
+    `<article>${labels[k]}<p>USD ${(price/100).toFixed(2)} · illustrative</p>${member?form('buy','Simulate '+k,'plan',k):'Sign in to simulate'}</article>`).join('')+'</div>':'')}
+  ${member && !testOffer ? `<article><h2>Test orders</h2>
   ${member.history.map(o=>`<p>${o.plan} · ${o.currency} ${(o.amount/100).toFixed(2)} · ${o.id.slice(0,8)}</p>
   ${o.fulfilled ? 'Completed' : o.expires <= Date.now() ? 'Expired' :
     form('confirm','Confirm simulated '+o.plan+' payment','order',o.id)}`).join('') || 'No orders yet.'}
-  </article><article><h2>My Library</h2>Repeat downloads use no credits. The versions below are test editions.
+  </article>`:''}
+  ${member ? `<article><h2>My Library</h2>Repeat downloads use no credits. The versions below are test editions.
   ${editions.map(id=>s.library.includes(id)?`<p><a href="/library/${id}">Download ${id}</a></p>`:
     s.credits ? form('redeem','Redeem '+id+' · 1 credit','edition',id):'').join('')}
   ${!s.library.length?' <p>No editions saved yet.</p>':''}</article>`:''}

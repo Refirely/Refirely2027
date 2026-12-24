@@ -1,3 +1,6 @@
+import { testGateway, TestOrders } from './razorpay.mjs';
+import { checkout, offer } from './checkout.mjs';
+import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { Store } from "./store.mjs";
@@ -10,7 +13,10 @@ if (process.env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:9099' ||
 const host = '127.0.0.1:5186';
 const sessions = new Map();
 process.umask(0o077);
-const store = new Store(process.env.RF_DEMO_DB || 'orders.sqlite');
+const test = process.argv[2] === '--razorpay-test';
+const gateway = test && testGateway(JSON.parse(readFileSync('test-config.json','utf8')));
+const store = new Store(test ? (process.env.RF_TEST_STATE || '.') + '/razorpay-test.sqlite' : process.env.RF_DEMO_DB || 'orders.sqlite');
+const orders = test && new TestOrders(store,gateway);
 
 async function login(action, name, password) {
   requireThat(/^[a-z]{3,20}$/.test(name) && password.length >= 8);
@@ -39,9 +45,15 @@ const server = createServer(async (req,res) => {
     const render = id => pdf(id, member.name);
     if (req.method === 'GET') {
       const account = uid && store.read(uid);
+      if (req.url === '/checkout' && test && uid) {
+        const nonce = randomUUID();
+        res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
+        res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}' https://checkout.razorpay.com; frame-src https://*.razorpay.com; img-src data: https://*.razorpay.com; connect-src https://*.razorpay.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`);
+        return res.end(checkout(orders.latest(uid),gateway.id,nonce));
+      }
       if (req.url === '/') {
         const detail = account?.status().access ? privateSections : [];
-        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans));
+        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null));
       }
       const id = req.url.slice('/library/'.length);
       const free = req.url === '/preview';
@@ -67,7 +79,12 @@ const server = createServer(async (req,res) => {
       res.setHeader('Set-Cookie','rf_demo='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600');
     } else {
       requireThat(member);
-      switch (action) {
+      if (test && action !== 'logout') {
+        requireThat(['start','verify','sync'].includes(action));
+        if (action === 'start') await orders.start(uid);
+        else await orders.finish(uid,form.get('order'),
+          action === 'verify' ? Object.fromEntries(form) : null,render);
+      } else switch (action) {
         case 'logout':
           sessions.delete(token);
           res.setHeader('Set-Cookie','rf_demo=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
@@ -84,7 +101,7 @@ const server = createServer(async (req,res) => {
     res.end();
   } catch {
     res.writeHead(403);
-    res.end('Request declined. Check your demo sign-in, access and credits. <a href="/">Return to Portugal</a>');
+    res.end('Request could not be confirmed. Check your sign-in and order status before retrying. <a href="/">Return to Portugal</a>');
   }
 });
 server.listen(5186,'127.0.0.1',()=>console.log('Local demo http://'+host));
