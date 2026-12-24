@@ -95,7 +95,7 @@ const server = createServer(async (req,res) => {
       }
       if (req.url === '/' || req.url === '/?signin=library') {
         const detail = account?.status().access ? privateSections : [];
-        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null, null, req.url === '/?signin=library'));
+        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null, null, req.url === '/?signin=library',store.db.prepare('SELECT monthly,annual FROM membership_settings').get()));
       }
       const id = req.url.slice('/library/'.length);
       const free = req.url === '/preview';
@@ -116,6 +116,7 @@ const server = createServer(async (req,res) => {
     if (action === 'register' || action === 'login') {
       requireThat(!member);
       const user = await login(action, form.get('name') || '', form.get('password') || '');
+      if (!test) store.db.prepare("INSERT OR IGNORE INTO accounts VALUES (?, '{}')").run(user.uid);
       const id = randomUUID();
       sessions.set(id,user);
       res.setHeader('Set-Cookie','rf_demo='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600');
@@ -136,6 +137,8 @@ const server = createServer(async (req,res) => {
           sessions.delete(token);
           res.setHeader('Set-Cookie','rf_demo=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
           break;
+        case 'claim': store.change(uid,a=>a.claim()); break;
+        case 'upgrade': store.change(uid,a=>a.upgrade()); break;
         case 'buy': store.start(uid, form.get('plan')); break;
         case 'confirm': store.confirm(uid, form.get('order'), render); break;
         case 'redeem': store.change(uid, a=>a.redeem(form.get('edition'), render)); break;

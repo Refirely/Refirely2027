@@ -23,12 +23,27 @@ export class Account {
   library = new Map();
   countryEnd = 0;
   subscription = null;
+  settings = { monthly:1, annual:1, promo:0 };
+  claimed = false;
+
+  claim() {
+    requireThat(this.status().canClaim);
+    this.claimed = true;
+    this.subscription = {plan:'complimentary', start:this.now, end:this.now+90*86400000, cancelled:true};
+  }
+
+  upgrade() {
+    requireThat(this.status().canUpgrade);
+    this.subscription.upgrade = true;
+    this.subscription.cancelled = false;
+  }
 
   status() {
     const s = this.subscription;
     const active = s && this.now < s.end;
     let reset = null;
-    if (active) {
+    if (active && s.plan === 'complimentary') reset = s.end;
+    else if (active) {
       let month = 1;
       while (anniversary(s.start, month) <= this.now) month++;
       reset = Math.min(anniversary(s.start, month), s.end);
@@ -38,14 +53,18 @@ export class Account {
       now: this.now, countryEnd: this.countryEnd,
       access: Boolean(active || this.now < this.countryEnd),
       plan: active ? s.plan : null, end: s?.end, cancelled: s?.cancelled,
-      credits: active ? (s.plan === 'annual' ? 5 : 3) - spent : 0, reset,
+      canClaim: Boolean(!active && this.settings.promo && this.eligible && !this.claimed),
+      canUpgrade: Boolean(active && s.plan==='monthly' && !s.cancelled && !s.upgrade && this.settings.annual),
+      upgrading: Boolean(active && s.upgrade),
+      credits: active && s.plan !== 'complimentary' ? (s.plan === 'annual' ? 5 : 3) - spent : 0, reset,
       library: [...this.library.keys()]
     };
   }
 
   check(plan) {
     requireThat(Object.hasOwn(plans, plan), 'Unknown product');
-    requireThat(plan === 'portugal' ? this.now >= this.countryEnd : !this.status().plan,
+    requireThat(plan === 'portugal' || this.settings[plan]);
+    requireThat(plan === 'portugal' ? this.now >= this.countryEnd : !this.status().plan || this.status().plan==='complimentary',
       'Already active');
   }
 
@@ -89,6 +108,7 @@ export class Account {
 
   cancel() {
     requireThat(this.status().plan);
+    this.subscription.upgrade = false;
     this.subscription.cancelled = true;
   }
 
@@ -100,6 +120,10 @@ export class Account {
     if (next === end && !this.subscription.cancelled) {
       // Simulate a successful recurring charge anchored on the original day.
       const s = this.subscription;
+      if (s.upgrade) {
+        this.subscription = {plan:'annual', start:next, end:anniversary(next,12), cancelled:false};
+        return;
+      }
       const step = s.plan === 'annual' ? 12 : 1;
       s.months = (s.months || step) + step;
       s.end = anniversary(s.start, s.months);

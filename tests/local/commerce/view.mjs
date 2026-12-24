@@ -4,10 +4,10 @@ const form = (action,label,key,value) => `<form method="post" action="/">
   ${key ? `<input type="hidden" name="${key}" value="${value}">` : ''}
   <button name="action" value="${action}">${label}</button></form>`;
 
-export function page(member, preview, detail, editions, plans, testOffer, content=null, libraryLogin=false) {
+export function page(member, preview, detail, editions, plans, testOffer, content=null, libraryLogin=false, settings=member?.account.settings) {
   const s = member?.account.status();
   const offers = Object.entries(plans).filter(([k]) => k === 'portugal' ?
-    !(s?.countryEnd > s?.now) : !s?.plan);
+    !(s?.countryEnd > s?.now) : (!s?.plan || s.plan==='complimentary') && (!settings || settings[k]));
   const labels = {portugal:'Portugal v1 + 12 months online', monthly:'Monthly · 3 PDFs per month', annual:'Annual · 5 PDFs per month'};
   return `<!doctype html><html lang="en"><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -30,8 +30,11 @@ export function page(member, preview, detail, editions, plans, testOffer, conten
   <a href="/library">${member ? "My Library" : "Member sign-in"}</a>${member?'<a href="/inbox">Demo inbox</a>':''}</nav>
   ${content ?? `<section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
   <p>${preview[0][1]}</p><a href="/preview">Download free 5-page preview</a></section>
-  ${member ? `<aside>Demo date ${date(s.now)} · ${s.plan ? 'Premium '+s.plan+' · '+s.credits+' credits remaining · '+(s.cancelled?'Ends ':'Renews ')+date(s.end)+' · Credit boundary '+date(s.reset) : 'Free Explorer'}
+  ${member ? `<aside>Demo date ${date(s.now)} · ${s.plan==='complimentary' ? 'Complimentary online access until '+date(s.end)+' · No automatic billing. Starting a paid plan ends the offer.' : s.plan ? 'Premium '+s.plan+' · '+s.credits+' credits remaining · '+(s.cancelled?'Ends ':'Renews ')+date(s.end)+' · Credit boundary '+date(s.reset) : 'Free Explorer'}
   ${s.countryEnd>s.now ? '<br>Portugal access until '+date(s.countryEnd) : ''}
+  ${!testOffer && s.canClaim ? form('claim','Claim 90 days online · no PDF credits') : ''}
+  ${!testOffer && s.canUpgrade ? form('upgrade','Switch to annual at renewal · USD 99 simulated') : ''}
+  ${s.upgrading ? '<p>Annual starts '+date(s.end)+'. Cancel renewal to stop the switch.</p>' : ''}
   ${s.plan && !s.cancelled ? form('cancel','Cancel renewal') : ''}
   ${s.access && !testOffer ? form('advance','Simulate next billing or expiry date') : ''}</aside>` :
   `<article><b>Use a fictional account only</b>

@@ -1,3 +1,4 @@
+import { initializeMembership } from './membership.mjs';
 import { initializeDelivery } from './delivery.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { Account, requireThat } from './ledger.mjs';
@@ -25,6 +26,7 @@ export class Store {
       );
     `);
     initializeDelivery(this.db);
+    initializeMembership(this.db);
   }
 
   read(uid) {
@@ -35,6 +37,8 @@ export class Store {
     for (const item of this.db.prepare('SELECT * FROM files WHERE uid=?').all(uid)) {
       a.library.set(item.edition, {period:item.period, bytes:Buffer.from(item.pdf)});
     }
+    a.settings = this.db.prepare('SELECT * FROM membership_settings').get();
+    a.eligible = Boolean(this.db.prepare('SELECT uid FROM eligible_members WHERE uid=?').get(uid));
     return a;
   }
 
@@ -50,7 +54,7 @@ export class Store {
       const previous = new Set(a.library.keys());
       const result = fn(a);
       requireThat(!result?.then);
-      const state = JSON.stringify({now:a.now, countryEnd:a.countryEnd, subscription:a.subscription});
+      const state = JSON.stringify({now:a.now, countryEnd:a.countryEnd, subscription:a.subscription,claimed:a.claimed});
       this.db.prepare('INSERT INTO accounts VALUES (?,?) ON CONFLICT(uid) DO UPDATE SET state=excluded.state').run(uid,state);
       for (const [edition, item] of a.library) {
         if (!previous.has(edition)) this.db.prepare('INSERT INTO files VALUES (?,?,?,?)')

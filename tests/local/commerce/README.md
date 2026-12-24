@@ -69,3 +69,18 @@ The automated test uses the local app on 5187 and disposable Auth emulator on 91
 3. Compare /countries/portugal and /countries/spain before purchase, after purchase and under simulated membership. The temporary server catalogue contains selected fields from 209 records. The server checks access before including visa, healthcare and tax details in responses.
 
 This exercise does not restrict the existing public site. Before launch, isolate paid fields from public bundles, static exports and other routes, verify permissions in staging, and connect verified payment events to durable private storage. Test sender authentication and retries before enabling email.
+
+## Phase 3B | Offline memberships
+
+Use demo mode only. In another terminal from the repository root, inspect or change local settings with these commands.
+
+    node tests/local/commerce/membership-admin.mjs
+    node tests/local/commerce/membership-admin.mjs promo on
+    node tests/local/commerce/membership-admin.mjs monthly off
+    node tests/local/commerce/membership-admin.mjs annual on
+
+Each setting accepts on or off. Only a local operator with filesystem access can use these controls. They target the demo database and have no web route. A plan pause blocks new sales, pending confirmations and new upgrade requests. Existing renewals and already scheduled switches continue.
+
+Create a fictional account before first enabling the promotion. Only accounts present in the offline accounts table at that moment qualify. Older emulator identities with no saved state must sign in before that snapshot. Switching the offer off pauses claims. Switching it back on keeps the original list. Each eligible account without a current subscription can claim once. Its 90 days start on claim and give online access only. Paid conversion immediately replaces the offer. No automatic billing follows a trial.
+
+Monthly members receive three credits per month. Annual members receive five per month. Unspent credits expire at each monthly boundary. Schedule an annual upgrade during an active monthly term and advance the clock to simulate a successful renewal. Cancellation stops both the upgrade and renewal. Saved files remain available. Simulated renewals assume success and do not create provider transactions. Before launch require verified billing events, failed renewal handling and an audited admin interface.

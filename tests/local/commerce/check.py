@@ -115,6 +115,19 @@ try:
         assert 'PT-R7' not in other.content()
         assert other.locator('a[href^="/library/"]').count()==3
         print('PASS concurrent credit limit, mobile width, cancellation and retained editions')
+        subprocess.run(['node','--input-type=module','-e',
+            "import {Store} from './store.mjs'; import {configure} from './membership.mjs'; configure(new Store('orders.sqlite').db,'promo','on')"],check=True)
+        other.reload()
+        click(other,'Claim 90 days online · no PDF credits')
+        assert 'Complimentary online access' in other.content()
+        click(other,'Simulate next billing or expiry date')
+        assert 'Claim 90 days' not in other.content() and 'Free Explorer' in other.content()
+        click(other,'Simulate monthly')
+        click(other,'Confirm simulated monthly payment')
+        click(other,'Switch to annual at renewal · USD 99 simulated')
+        click(other,'Simulate next billing or expiry date')
+        assert 'Premium annual · 5 credits' in other.content()
+        print('PASS one-time offer, expiry and scheduled annual upgrade')
         b.close()
 finally:
     server.terminate()
