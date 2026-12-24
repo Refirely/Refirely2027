@@ -299,13 +299,6 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       freshSession?.isAuthenticated ?? (forceAuthenticated || isSignedInMember);
 
     // Record the download only after the member is authenticated
-    trackDossierDownload(
-      country.id,
-      country.name,
-      commercialEdition
-        ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
-        : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
-    );
     try {
       await generateCountryDossierPdf({
         country,
@@ -319,6 +312,13 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         commercialEdition,
         buyerNationality,
       });
+      trackDossierDownload(
+        country.id,
+        country.name,
+        commercialEdition
+          ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
+          : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
+      );
       setExportSuccess(true);
     } finally {
       setIsGenerating(false);

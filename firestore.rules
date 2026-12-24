@@ -350,6 +350,7 @@ service cloud.firestore {
           isBootstrappedAdmin() ||
           (
             (userId == request.auth.uid || existing().userId == request.auth.uid) &&
+            incoming().userId == request.auth.uid &&
             (!('role' in incoming()) || incoming().role == existing().role || incoming().role == 'member')
           )
         );
@@ -459,32 +460,15 @@ service cloud.firestore {
     // 2. Top-level /savedAccounts/{accountId}: single authoritative member account collection
     //    NO public directory listing, NO unauthenticated writes, NO plaintext password field allowed.
     match /savedAccounts/{accountId} {
-      allow get: if isValidId(accountId);
-      allow list: if isBootstrappedAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
-      allow create: if isSignedIn() &&
-        isValidId(accountId) &&
-        isValidSavedAccountDoc(accountId, incoming()) &&
-        (
-          isBootstrappedAdmin() ||
-          accountId == request.auth.uid ||
-          incoming().userId == request.auth.uid ||
-          accountId.matches('^usr-p-.*')
-        );
-      allow update: if isSignedIn() &&
-        isValidId(accountId) &&
-        isValidSavedAccountDoc(accountId, incoming()) &&
-        (
-          isBootstrappedAdmin() ||
-          existing().userId == request.auth.uid ||
-          accountId == request.auth.uid
-        );
-      allow delete: if isSignedIn() &&
-        isValidId(accountId) &&
-        (
-          isBootstrappedAdmin() ||
-          existing().userId == request.auth.uid ||
-          accountId == request.auth.uid
-        );
+      function ownsAccount() {
+        return isSignedIn() && resource.data.userId == request.auth.uid;
+      }
+      allow get, list: if isBootstrappedAdmin() || ownsAccount();
+      allow create: if isValidId(accountId) && isValidSavedAccountDoc(accountId, incoming()) &&
+        (isBootstrappedAdmin() || (isSignedIn() && incoming().userId == request.auth.uid));
+      allow update: if isValidId(accountId) && isValidSavedAccountDoc(accountId, incoming()) &&
+        (isBootstrappedAdmin() || (ownsAccount() && incoming().userId == request.auth.uid));
+      allow delete: if isBootstrappedAdmin() || ownsAccount();
     }
 
     // 3. Top-level /countryJournals/{countryId} collection
@@ -492,6 +476,7 @@ service cloud.firestore {
       allow get: if isSignedIn() && isValidId(countryId) && (resource == null || resource.data.userId == request.auth.uid || isBootstrappedAdmin());
       allow list: if isSignedIn() && (resource.data.userId == request.auth.uid || isBootstrappedAdmin());
       allow create, update: if isSignedIn() &&
+        (resource == null || existing().userId == request.auth.uid) &&
         isValidId(countryId) &&
         isValidJournalEntry(request.auth.uid, countryId, incoming());
       allow delete: if isSignedIn() &&
@@ -579,20 +564,16 @@ service cloud.firestore {
       allow delete: if isBootstrappedAdmin() && isValidId(settingId);
     }
 
-    // 9. Top-level /dossierDownloads/{downloadId} (Admin-only list & delete; public create for download analytics)
+    // Client-reported activity only. Never use it as proof of purchase.
     match /dossierDownloads/{downloadId} {
-      allow get: if isValidId(downloadId);
-      allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(downloadId) &&
-        incoming().id == downloadId &&
-        incoming().countryId is string && incoming().countryId.size() > 0 && incoming().countryId.size() <= 64 &&
+      allow read, delete: if isBootstrappedAdmin();
+      allow create: if isSignedIn() && isValidId(downloadId) &&
+        downloadId.matches('^dl-[0-9]{13}-[a-z0-9]+$') &&
+        incoming().keys().hasOnly(['id', 'countryId', 'countryName', 'userId', 'exportFormat', 'recordedAt']) &&
+        incoming().id == downloadId && incoming().userId == request.auth.uid &&
+        incoming().recordedAt == request.time && isValidId(incoming().countryId) &&
         incoming().countryName is string && incoming().countryName.size() > 0 && incoming().countryName.size() <= 100 &&
-        incoming().isRegisteredUser is bool &&
-        incoming().userName is string && incoming().userName.size() > 0 && incoming().userName.size() <= 120 &&
-        incoming().exportFormat is string && incoming().exportFormat.size() > 0 && incoming().exportFormat.size() <= 150 &&
-        incoming().downloadedAt is string && incoming().downloadedAt.size() > 0 && incoming().downloadedAt.size() <= 40;
-      allow update: if isBootstrappedAdmin() && isValidId(downloadId);
-      allow delete: if isBootstrappedAdmin() && isValidId(downloadId);
+        incoming().exportFormat is string && incoming().exportFormat.size() > 0 && incoming().exportFormat.size() <= 150;
     }
 
     // 10. Top-level /mentorApplications/{applicationId} (Strictly private PII: public create, admin-only review & list)

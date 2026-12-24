@@ -501,13 +501,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     const activeIsAuthenticated =
       freshSession?.isAuthenticated ?? (forceAuthenticated || isSignedInMember);
 
-    trackDossierDownload(
-      country.id,
-      country.name,
-      commercialEdition
-        ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
-        : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
-    );
     try {
       await generateCountryDossierPdf({
         country,
@@ -521,6 +514,13 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         commercialEdition,
         buyerNationality,
       });
+      trackDossierDownload(
+        country.id,
+        country.name,
+        commercialEdition
+          ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
+          : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
+      );
       setExportSuccess(true);
     } catch (err) {
       console.error('Failed to generate dossier PDF:', err);

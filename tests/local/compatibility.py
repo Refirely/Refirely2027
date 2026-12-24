@@ -131,6 +131,19 @@ def checks(browser, section):
         text=subprocess.check_output(['pdftotext',pdf,'-'],stderr=subprocess.DEVNULL).decode()
         assert 'Aster' in text and 'Portugal' in text
         print('PASS personalised PDF',text.count(chr(12)),'pages')
+        for _ in range(40):
+            with urllib.request.urlopen(urllib.request.Request(store+'dossierDownloads',
+                    headers={'Authorization':'Bearer owner'}),timeout=5) as response:
+                events=json.load(response).get('documents',[])
+            if events: break
+            page.wait_for_timeout(250)
+        assert len(events)==1
+        fields=events[0]['fields']
+        assert fields['countryId']['stringValue']=='portugal'
+        assert fields['userId']['stringValue']==provider('uid')
+        assert 'recordedAt' in fields and not {'userName','userEmail','deviceInfo'}.intersection(fields)
+        assert not page.evaluate("localStorage.getItem('refirely_app_state_v1_dossier_downloads')")
+        print('PASS one member activity record without sample rows or contact details')
         provider('logout')
         signed('false')
     if section == 'public':

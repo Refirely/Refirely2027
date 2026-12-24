@@ -80,7 +80,6 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     const activeUserId = freshSession?.userId ?? currentUserId;
     const activeJournalEntry =
       freshSession?.journalEntries?.[country.id] ?? journalEntries[country.id];
-    trackDossierDownload(country.id, country.name, 'Quick Country Card Dossier');
     void generateCountryDossierPdf({
       country,
       userProfile: isOwnerAdmin ? undefined : activeProfile,
@@ -109,7 +108,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
         includeEmergencyHelpAndEmbassy: true,
         includeCustomisedForYou: !isOwnerAdmin,
       },
-    });
+    }).then(() => trackDossierDownload(country.id, country.name, 'Quick Country Card Dossier'));
   };
 
   const handleQuickExportPdf = (e: React.MouseEvent) => {

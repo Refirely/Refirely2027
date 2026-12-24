@@ -262,7 +262,7 @@ export const AdminDossierDownloadsModule: React.FC = () => {
               Country Dossier Downloads &amp; Expat Interest Tracker
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
-              Real-time audit log of country dossier exports. Track which destinations generate the highest conversion, analyze registered member vs. guest downloads, and visualize top haven demand trends.
+              New entries show signed-in PDF exports and print requests. Guest counts and contact details come from older records. These figures cannot confirm payment or delivery.
             </p>
           </div>
 

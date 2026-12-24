@@ -3087,7 +3087,6 @@ export const AndroidAppShell: React.FC = () => {
                         userProfile: typeof userProfile;
                         isAuthenticated: boolean;
                       }) => {
-                        trackDossierDownload(dossierCountry.id, dossierCountry.name);
                         void generateCountryDossierPdf({
                           country: dossierCountry,
                           userProfile: isOwnerAdmin ? undefined : (freshSession?.userProfile ?? userProfile),
@@ -3115,7 +3114,7 @@ export const AndroidAppShell: React.FC = () => {
                             includeEmergencyHelpAndEmbassy: true,
                             includeCustomisedForYou: !isOwnerAdmin,
                           },
-                        });
+                        }).then(() => trackDossierDownload(dossierCountry.id, dossierCountry.name));
                       };
                       if (resolved.accessMode === 'public_free') {
                         runMobileDownload();
