@@ -10,7 +10,7 @@ export const db = (() => {
   try {
     return initializeFirestore(
       app,
-      { ignoreUndefinedProperties: true },
+      { ignoreUndefinedProperties: true, ...(firebaseConfig.projectId === "demo-refirely" ? {experimentalForceLongPolling:true} : {}) },
       firebaseConfig.firestoreDatabaseId
     );
   } catch {

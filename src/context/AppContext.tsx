@@ -2539,6 +2539,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const matchingAcc = registeredAccountsRef.current.find(a => a.id === activeAccId);
       await syncSingleAccountToFirestore({
         id: activeAccId,
+        firebaseUid: currentUser.uid,
         username: matchingAcc?.username || activeAccId,
         email: safeEmail,
         name: safeName,
@@ -2658,7 +2659,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const existingByEmail = pending?.email === googleEmail ? pending : accountsList.find(a =>
       a.id !== 'guest' && !defaultIds.has(a.id) &&
       a.email?.trim().toLowerCase() === googleEmail &&
-      (a.firebaseUid === user.uid || (!a.firebaseUid && user.emailVerified)));
+      a.firebaseUid === user.uid);
     const emailPrefix = googleEmail.split('@')[0];
     let candidateId = isAdminEmail ? 'usr-ganesh' :
       sanitizeAccountId(firestoreRootData?.activeAccountId || existingByEmail?.id || 'usr-' + user.uid);
@@ -3196,7 +3197,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               if (stale()) return;
               topSavedSnap.forEach(d => {
                 const parsed = parseSavedAccountSnap(d);
-                if (parsed) remoteAccountsMap.set(parsed.id, parsed);
+                if (parsed && (isAdminUser || parsed.firebaseUid === user.uid)) remoteAccountsMap.set(parsed.id, parsed);
               });
             } catch (e) {
               console.warn('Top-level savedAccounts fetch notice:', e);
@@ -3209,7 +3210,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                 if (stale()) return;
                 if (ownSnap.exists()) {
                   const parsed = parseSavedAccountSnap(ownSnap);
-                  if (parsed) remoteAccountsMap.set(parsed.id, parsed);
+                  if (parsed && (isAdminUser || parsed.firebaseUid === user.uid)) remoteAccountsMap.set(parsed.id, parsed);
                 }
               } catch (e) {
                 console.warn('Own savedAccount fetch notice:', e);
@@ -3932,7 +3933,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     const existing = registeredAccounts.find(
       a =>
-        a.email.toLowerCase() === cleanEmail ||
+        (a.firebaseUid && a.email.toLowerCase() === cleanEmail) ||
         a.id.toLowerCase() === desiredIdRaw.toLowerCase() ||
         (a.username && a.username.toLowerCase() === desiredIdRaw.toLowerCase())
     );

@@ -1,3 +1,4 @@
+import { LegacyRecovery } from './components/LegacyRecovery';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
@@ -210,6 +211,7 @@ const MainContent: React.FC = () => {
         {/* Global Shared Modals & Notifications */}
         <MessageNotificationToast />
         <AuthModal />
+        <LegacyRecovery />
         <EditProfileModal />
         <FirebaseConnectionModal />
         <PublicProfileModal />
@@ -348,6 +350,7 @@ const MainContent: React.FC = () => {
 
       {/* Global Auth, Profile & Brand Kit Modals */}
       <AuthModal />
+      <LegacyRecovery />
       <EditProfileModal />
       <FirebaseConnectionModal />
       <BrandKitModal isOpen={brandKitOpen} onClose={() => setBrandKitOpen(false)} />
@@ -535,7 +538,6 @@ const MainContent: React.FC = () => {
             <span>© 2026 ReFIREly · Operated by {COMPLIANCE_BUSINESS_INFO.legalProprietor} (India). All rights reserved.</span>
             <div className="flex flex-wrap items-center gap-3">
               {(isOwnerAdmin ||
-                userProfile.role === 'admin' ||
                 (typeof window !== 'undefined' &&
                   (window.location.hostname.includes('run.app') ||
                     window.location.hostname === 'localhost' ||

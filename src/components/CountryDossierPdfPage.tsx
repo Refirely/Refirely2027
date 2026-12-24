@@ -533,7 +533,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const buildPdfAuthPrompt = (isPrintAction = false) => ({
     badge: isPrintAction ? 'FREE MEMBER PRINT & PDF' : 'FREE MEMBER DOWNLOAD',
     title: `Unlock Your ${country.name} Illustrated Master Dossier`,
-    subtitle: `Your custom ${estimatedPageCount}-page edition is ready with ${activeSectionsCount} selected chapters, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
+    subtitle: `Your custom PDF of about ${estimatedPageCount} pages is ready with ${activeSectionsCount} selected chapters, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
     perks: [
       'Instant vector PDF packed with visual charts, gauges & infographics',
       'Personalized with your 4% FIRE math, journal notes & embassy contacts',
@@ -638,7 +638,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.lastCollectedDate}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-800">{estimatedPageCount} Pages</span>
+            <span className="font-semibold text-slate-800">About {estimatedPageCount} Pages</span>
           </div>
         </div>
       </div>
@@ -687,7 +687,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
                 {/* Quiet editorial metadata strip */}
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
-                  <span className="font-semibold text-slate-900">{estimatedPageCount} Pages</span>
+                  <span className="font-semibold text-slate-900">About {estimatedPageCount} Pages</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>{activeSectionsCount} Modules Selected</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
@@ -886,7 +886,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   )}
                   <span>
                     {isGenerating
-                      ? `Preparing ${estimatedPageCount}-Page PDF...`
+                      ? `Preparing PDF...`
                       : isDownloadBlockedByStatus
                       ? 'Edition Temporarily Unavailable'
                       : isPreviewOnlyBlocked
@@ -897,16 +897,16 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                           dossierDisplayCurrency
                         )}) — Checkout Coming Soon`
                       : exportSuccess
-                      ? `Downloaded ${estimatedPageCount}-Page PDF — Download Again`
+                      ? `Downloaded PDF — Download Again`
                       : isPublicFreeMode
-                      ? `Download Full ${estimatedPageCount}-Page PDF (Free)`
+                      ? `Download Full PDF (Free)`
                       : isFreeByPromo
                       ? isSignedInMember
-                        ? `Download Full ${estimatedPageCount}-Page PDF (Promo FREE)`
-                        : `Unlock Promo FREE ${estimatedPageCount}-Page PDF`
+                        ? `Download Full PDF (Promo FREE)`
+                        : `Unlock Promo FREE PDF`
                       : isSignedInMember || isOwnerAdmin
-                      ? `Download Full ${estimatedPageCount}-Page PDF`
-                      : `Unlock & Download ${estimatedPageCount}-Page PDF (Free)`}
+                      ? `Download Full PDF`
+                      : `Unlock & Download PDF (Free)`}
                   </span>
                 </motion.button>
 
@@ -962,7 +962,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 {exportSuccess ? (
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Your {estimatedPageCount}-page {country.name} PDF dossier has been downloaded.</span>
+                    <span>Your {country.name} PDF dossier has been downloaded.</span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 text-[11px] text-slate-500">
@@ -1163,7 +1163,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               {country.name} Dossier
             </p>
             <p className="text-[11px] text-slate-500">
-              {estimatedPageCount} pages · {activeSectionsCount} modules
+              About {estimatedPageCount} pages · {activeSectionsCount} modules
             </p>
           </div>
           <button

@@ -293,7 +293,7 @@ export const AuthModal: React.FC = () => {
               </span>
               {authModalPrompt.pageCount ? (
                 <span className="text-[10px] font-bold text-teal-800 bg-white/90 px-2 py-0.5 rounded-full border border-teal-200">
-                  {authModalPrompt.pageCount}-Page Illustrated PDF
+                  Illustrated PDF · About {authModalPrompt.pageCount} pages
                 </span>
               ) : null}
             </div>

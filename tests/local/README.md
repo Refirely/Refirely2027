@@ -28,3 +28,9 @@ bash tests/local/prepare.sh session
 This extra command opens an ephemeral browser on a local test harness that mounts the real React AppProvider. It allows only the Vite server on 127.0.0.1:5178 and local Firebase emulators. It tests restored flags, legacy password cleanup, signup, failed login, cached aliases, journal separation, reload, logout and switching between fictional members. It does not render the full storefront.
 
 The security command replaces the bootstrap owner email with a fictional address in the temporary rules and helper copies only. It verifies an unconfirmed address has no admin access, then confirms the email through the emulator and tests catalogue updates and member provisioning. Emulator verification links are local test artifacts. Keep command logs private. See [member transition](ACCOUNT-TRANSITION.md) for release checks.
+
+## Phase 1B browser checks
+
+Run `bash tests/local/prepare.sh compatibility` with Python 3, Playwright for Python, Chromium (set CHROMIUM if outside /usr/bin/chromium) and Poppler's pdftotext. Leave port 5178 free too. Keep Python assertions enabled. The suite uses a fresh demo copy and blocks external browser HTTP requests. Only the temporary rules copy includes recovery.rules.
+
+The tests check a simulated Google identity, an unlinked browser profile, an independently seeded approval, manual field selection, a conflicting journal and a completed receipt after reload. They also exercise the admin product count and settings, password registration and login, a personalised Portugal PDF, two FIRE targets, the Nomad tab, Spain and Portugal comparison, and cover interaction. They do not verify live Google consent, email delivery, every PDF or payment processing.

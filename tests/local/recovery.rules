@@ -1,0 +1,9 @@
+    // Only the local fixture loader can issue a grant. Each verified owner can consume it once.
+    match /legacyRecovery/{uid} {
+      allow get: if isOwner(uid) && request.auth.token.email_verified == true;
+      allow update: if isOwner(uid) && request.auth.token.email_verified == true &&
+        resource.data.email == request.auth.token.email.lower() &&
+        resource.data.expiresAt > request.time && resource.data.status == 'approved' &&
+        request.resource.data.status == 'completed' &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }

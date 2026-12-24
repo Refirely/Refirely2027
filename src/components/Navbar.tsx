@@ -50,7 +50,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
   }, []);
 
   const totalUnreadDms = dmThreads.reduce((sum, t) => sum + (t.unreadCount || 0), 0);
-  const canAccessAdmin = isOwnerAdmin || userProfile.role === 'admin';
+  const canAccessAdmin = isOwnerAdmin;
   const isPreviewHost =
     typeof window !== 'undefined' &&
     (window.location.hostname.includes('run.app') ||
@@ -59,9 +59,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
   const showAndroidPreviewToggle = canAccessAdmin || isPreviewHost;
 
   const handleNav = (view: typeof currentView) => {
-    if (view === 'admin' && userProfile.role !== 'admin' && isOwnerAdmin) {
-      updateUserProfile({ role: 'admin' });
-    }
     setCurrentView(view);
     setMobileMenuOpen(false);
     setUserMenuOpen(false);
