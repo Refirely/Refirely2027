@@ -53,6 +53,7 @@ try:
             a.get_by_text('Download portugal-v1').click()
         assert 'maple' in subprocess.check_output(['pdftotext',result.value.path(),'-']).decode()
         print('PASS offline Test Mode UI, simulator disabled, failed checkout locked, verified PDF delivered')
+        assert 'Your Portugal dossier is ready' in a.request.get(base+'/inbox').text()
         body=b'{"event":"refund.processed","payload":{"refund":{"entity":{"payment_id":"pay_ABC"}}}}'
         sig=hmac.digest(Path('fixture-hook').read_bytes(),body,'sha256').hex()
         def notify(raw):
@@ -68,6 +69,7 @@ try:
         a.reload()
         assert 'Full test refund processed' in a.content() and 'PT-R7' not in a.content()
         assert a.request.get(base+'/library/portugal-v1').status==403
+        assert 'No messages yet' in a.request.get(base+'/inbox').text()
         print('PASS webhook HTTP signature, duplicate acknowledgement and confirmed refund revocation')
         b.close()
 finally:

@@ -30,6 +30,7 @@ if [[ "${1:-test}" == razorpay-test ]]; then
   trap 'jobs -pr | grep -qx "$writer" && kill "$writer" || true; rm -rf "$work"' EXIT
 fi
 unset RAZORPAY_TEST_KEY_ID RAZORPAY_TEST_KEY_SECRET RAZORPAY_TEST_WEBHOOK_SECRET
+node --import tsx export-catalogue.mjs "$work/private-catalogue.json"
 cp *.mjs *.py "$work/"
 ln -s "$PWD/../../../node_modules" "$work/node_modules"
 cd "$work"

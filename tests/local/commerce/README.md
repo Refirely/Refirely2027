@@ -59,3 +59,13 @@ Run `node tests/local/commerce/report.mjs` from the repository root under the sa
 Confirm the integration with external Test Mode events before rollout. The current subscription buttons only simulate periods and do not implement recurring mandates.
 
 A production release also needs verified Firebase sessions, shared durable storage, private file delivery, monitoring and removal of premium fields from public outputs. The existing site, full free PDF, admin tools and 90-day transition remain unchanged.
+
+## Phase 2C and 3A | Local delivery and country access
+
+The automated test uses the local app on 5187 and disposable Auth emulator on 9198. Use demo mode above for a manual walkthrough.
+
+1. Sign in with a fictional alias and confirm a simulated Portugal purchase. Visit /inbox and follow the notice to /library. Sign out and reopen /library to check the return after sign-in.
+2. Check the saved edition from another account. Only its owner can download it. A file insert queues a notice in the same SQLite transaction. The worker captures notices locally with bounded retries. File removal cancels access. The inbox simulates hola@refirely.com without sending mail or attaching a PDF.
+3. Compare /countries/portugal and /countries/spain before purchase, after purchase and under simulated membership. The temporary server catalogue contains selected fields from 209 records. The server checks access before including visa, healthcare and tax details in responses.
+
+This exercise does not restrict the existing public site. Before launch, isolate paid fields from public bundles, static exports and other routes, verify permissions in staging, and connect verified payment events to durable private storage. Test sender authentication and retries before enabling email.

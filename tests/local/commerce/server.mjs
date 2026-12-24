@@ -1,3 +1,6 @@
+import { countriesPage } from './catalogue.mjs';
+import { inbox, processDelivery, resend } from './delivery.mjs';
+import { libraryPage, inboxPage } from './view.mjs';
 import { receive } from './webhook.mjs';
 import { testGateway, TestOrders } from './razorpay.mjs';
 import { checkout, offer } from './checkout.mjs';
@@ -22,6 +25,12 @@ if (webhook) requireThat(webhook.length >= 16 && webhook !== config.RAZORPAY_TES
 const webhookKey = webhook && Buffer.from(webhook);
 const store = new Store(test ? (process.env.RF_TEST_STATE || '.') + '/razorpay-test.sqlite' : process.env.RF_DEMO_DB || 'orders.sqlite');
 const orders = test && new TestOrders(store,gateway);
+
+function deliver() {
+  try { processDelivery(store.db); } catch { console.warn('Local email preview queue unavailable'); }
+}
+setInterval(deliver,5000).unref();
+deliver();
 
 function reconcile() {
   orders.sweep(pdf).catch(()=>console.warn('Test reconciliation needs review'));
@@ -70,9 +79,23 @@ const server = createServer(async (req,res) => {
         res.setHeader('Content-Security-Policy',`default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}' https://checkout.razorpay.com; frame-src https://*.razorpay.com; img-src data: https://*.razorpay.com; connect-src https://*.razorpay.com; form-action 'self'; frame-ancestors 'none'; base-uri 'none'`);
         return res.end(checkout(orders.latest(uid),gateway.id,nonce));
       }
-      if (req.url === '/') {
+      const content = body=>page(member && {...member,account},preview,[],editions,plans,
+        test ? 'Test Mode' : null,body);
+      if (req.url === '/countries' || req.url.startsWith('/countries/')) {
+        return res.end(content(countriesPage(req.url.split('/')[2], account)));
+      }
+      if (req.url === '/library' || req.url === '/inbox') {
+        if (!member) {
+          res.writeHead(303,{Location:'/?signin=library'});
+          return res.end();
+        }
+        if (req.url === '/library') return res.end(content(libraryPage(account.status())));
+        deliver();
+        return res.end(content(inboxPage(inbox(store.db,uid))));
+      }
+      if (req.url === '/' || req.url === '/?signin=library') {
         const detail = account?.status().access ? privateSections : [];
-        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null));
+        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null, null, req.url === '/?signin=library'));
       }
       const id = req.url.slice('/library/'.length);
       const free = req.url === '/preview';
@@ -98,6 +121,11 @@ const server = createServer(async (req,res) => {
       res.setHeader('Set-Cookie','rf_demo='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600');
     } else {
       requireThat(member);
+      if (action === 'resend') {
+        resend(store.db,uid,form.get('edition'));
+        res.writeHead(303,{Location:'/inbox'});
+        return res.end();
+      }
       if (test && action !== 'logout') {
         requireThat(['start','verify','sync'].includes(action));
         if (action === 'start') await orders.start(uid,member.name);
@@ -116,7 +144,7 @@ const server = createServer(async (req,res) => {
         default: throw Error();
       }
     }
-    res.writeHead(303,{Location:'/'});
+    res.writeHead(303,{Location:action === 'login' && form.get('library') === 'yes' ? '/library' : '/'});
     res.end();
   } catch {
     res.writeHead(403);

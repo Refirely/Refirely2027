@@ -1,9 +1,10 @@
+import { escapeText } from './catalogue.mjs';
 const date = n => new Date(n).toISOString().slice(0,10);
-const form = (action,label,key,value) => `<form method="post">
+const form = (action,label,key,value) => `<form method="post" action="/">
   ${key ? `<input type="hidden" name="${key}" value="${value}">` : ''}
   <button name="action" value="${action}">${label}</button></form>`;
 
-export function page(member, preview, detail, editions, plans, testOffer) {
+export function page(member, preview, detail, editions, plans, testOffer, content=null, libraryLogin=false) {
   const s = member?.account.status();
   const offers = Object.entries(plans).filter(([k]) => k === 'portugal' ?
     !(s?.countryEnd > s?.now) : !s?.plan);
@@ -25,14 +26,16 @@ export function page(member, preview, detail, editions, plans, testOffer) {
   </style>
   <header><b>ReFIREly / Country intelligence</b><small>${testOffer ? 'RAZORPAY TEST MODE' : 'LOCAL DEMO'} · NO CHARGES</small>
   ${member ? member.name+form('logout','Sign out') : ''}</header>
-  <section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
+  <nav class="row"><a href="/">Portugal</a><a href="/countries">Explore 209 destinations</a>
+  <a href="/library">${member ? "My Library" : "Member sign-in"}</a>${member?'<a href="/inbox">Demo inbox</a>':''}</nav>
+  ${content ?? `<section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
   <p>${preview[0][1]}</p><a href="/preview">Download free 5-page preview</a></section>
   ${member ? `<aside>Demo date ${date(s.now)} · ${s.plan ? 'Premium '+s.plan+' · '+s.credits+' credits remaining · '+(s.cancelled?'Ends ':'Renews ')+date(s.end)+' · Credit boundary '+date(s.reset) : 'Free Explorer'}
   ${s.countryEnd>s.now ? '<br>Portugal access until '+date(s.countryEnd) : ''}
   ${s.plan && !s.cancelled ? form('cancel','Cancel renewal') : ''}
   ${s.access && !testOffer ? form('advance','Simulate next billing or expiry date') : ''}</aside>` :
   `<article><b>Use a fictional account only</b>
-  <form method="post"><input required name="name" aria-label="Alias" placeholder="Alias (3–20 lowercase letters)" pattern="[a-z]{3,20}">
+  <form method="post" action="/">${libraryLogin?'<p>Sign in to open My Library.</p><input type="hidden" name="library" value="yes">':''}<input required name="name" aria-label="Alias" placeholder="Alias (3–20 lowercase letters)" pattern="[a-z]{3,20}">
   <input required type="password" name="password" aria-label="Test password" minlength="8" placeholder="Test password (8+ characters)">
   <button name="action" value="register">Create demo account</button>
   <button name="action" value="login">Sign in</button></form></article>`}
@@ -52,5 +55,27 @@ export function page(member, preview, detail, editions, plans, testOffer) {
   ${editions.map(id=>s.library.includes(id)?`<p><a href="/library/${id}">Download ${id}</a></p>`:
     s.credits ? form('redeem','Redeem '+id+' · 1 credit','edition',id):'').join('')}
   ${!s.library.length?' <p>No editions saved yet.</p>':''}</article>`:''}
-  </html>`;
+  `} </html>`;
+}
+
+export function libraryPage(s) {
+  return `<section><small>YOUR SAVED EDITIONS</small><h1>My Library</h1>
+  <p>Download again without using a credit.</p></section>
+  ${s.library.length ? s.library.map(id=>`<article><small>PORTUGAL · ${id.split('-')[1]}</small>
+  <h2>Retirement dossier</h2>
+  <p>${s.countryEnd>s.now ? 'Country access until '+date(s.countryEnd) : s.plan ? 'Online access through Premium' : 'Saved PDF only'}</p>
+  <p><a href="/library/${id}">Download ${id}</a></p>
+  ${form('resend','Resend to demo inbox','edition',id)}</article>`).join('') : '<article>No saved editions yet.</article>'}
+  <p>One reminder per edition per minute. Messages stay in this demo.</p>`;
+}
+
+export function inboxPage(rows) {
+  return `<h2>Demo inbox</h2><p>Local previews only. No email was sent.</p>${rows.length ? rows.map(row=>{
+    if (!row.ready) return row.attempts>=5 ? '<article>Preview needs review. Your file remains in My Library.</article>' :
+      '<article>Preparing your message…</article>';
+    const m=JSON.parse(row.message);
+    return `<article><small>FROM · ${escapeText(m.sender)}</small>
+    <h2>${escapeText(m.subject)}</h2><p>${escapeText(m.body)}</p>
+    <a href="/library">Open My Library</a><p>Questions? Reply to hola@refirely.com.</p></article>`;
+  }).join('') : '<article>No messages yet.</article>'}`;
 }

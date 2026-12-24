@@ -68,10 +68,29 @@ try:
         auth(other,'birch')
         assert other.request.get(url).status==403 and 'PT-R7' not in other.content()
         assert other.request.post(base+'/',form={'action':'redeem','edition':'portugal-v1'}).status==403
+        a.goto(base+'/inbox')
+        assert a.get_by_text('Your Portugal dossier is ready').count()==1
+        assert 'hola@refirely.com' in a.content()
+        a.get_by_text('Open My Library',exact=True).click()
+        assert a.url==base+'/library'
+        assert pdf(a,'Download portugal-v1')==text
+        other.goto(base+'/inbox')
+        assert 'No messages yet' in other.content()
+        other.goto(base+'/library')
+        assert 'Download portugal-v1' not in other.content()
+        other.goto(base)
+        assert a.request.get(base+'/private-catalogue.json').status==403
+        assert 'Premium section' in a.request.get(base+'/countries/spain').text()
+        assert 'Premium section' not in a.request.get(base+'/countries/portugal').text()
+        print('PASS private inbox, library, repeated PDF and country boundaries')
         cookie=a.context.cookies()[0]
         click(a,'Sign out')
         assert a.request.get(url,headers={'Cookie':cookie['name']+'='+cookie['value']}).status==403
+        a.goto(base+'/library')
+        assert 'Sign in to open My Library' in a.content()
         auth(a,'aster','Sign in')
+        assert a.url==base+'/library'
+        a.goto(base)
         click(a,'Simulate next billing or expiry date')
         assert 'PT-R7' not in a.content() and pdf(a,'Download portugal-v1')==text
         print('PASS public preview, cross-account denial, revoked session, expiry and library')

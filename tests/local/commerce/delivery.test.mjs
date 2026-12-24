@@ -1,0 +1,33 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { Store } from './store.mjs';
+import { inbox, processDelivery, resend } from './delivery.mjs';
+
+test('a committed file creates one recoverable notice with an account-only link',t=>{
+  const store=new Store(':memory:');
+  const db=store.db;
+  t.after(()=>db.close());
+  const id=store.start('buyer','portugal');
+  assert.throws(()=>store.confirm('buyer',id,()=>null));
+  assert.equal(inbox(db,'buyer').length,0);
+  store.confirm('buyer',id,()=>Buffer.of(1));
+  store.confirm('buyer',id,()=>assert.fail());
+  const now=Date.now();
+  processDelivery(db,()=>{throw Error('Temporary failure')},now);
+  assert.equal(store.read('buyer').library.size,1);
+  assert.equal(inbox(db,'buyer')[0].attempts,1);
+  processDelivery(db,undefined,now+31000);
+  processDelivery(db,undefined,now+32000);
+  const messages=inbox(db,'buyer');
+  assert.equal(messages.length,1);
+  const m=JSON.parse(messages[0].message);
+  assert.equal(m.sender,'ReFIREly <hola@refirely.com>');
+  assert.equal(m.path,'/library');
+  assert.equal(inbox(db,'other').length,0);
+  assert.throws(()=>resend(db,'other','portugal-v1',now+62000));
+  assert.throws(()=>resend(db,'buyer','portugal-v1',now));
+  resend(db,'buyer','portugal-v1',now+62000);
+  assert.equal(inbox(db,'buyer').length,2);
+  db.exec('DELETE FROM files');
+  assert.equal(inbox(db,'buyer').length,0);
+});

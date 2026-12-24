@@ -1,3 +1,4 @@
+import { initializeDelivery } from './delivery.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { Account, requireThat } from './ledger.mjs';
 import { simulator } from './gateway.mjs';
@@ -23,6 +24,7 @@ export class Store {
         PRIMARY KEY(uid,edition)
       );
     `);
+    initializeDelivery(this.db);
   }
 
   read(uid) {
