@@ -14,7 +14,7 @@ export function countryFor(id,account) {
   return allowed ? record : {basic:record.basic};
 }
 
-export function countriesPage(id,account) {
+export function countriesPage(id,account,offline=true) {
   if (!id) {
     return `<h1>Explore</h1><p>209 countries and territories · Local preview</p><div class="grid">${records
       .map(r=>r.basic).sort((a,b)=>a.name.localeCompare(b.name))
@@ -28,6 +28,7 @@ export function countriesPage(id,account) {
     ${sections.map(label=>`<article><h2>${label}</h2>${detail ?
       detail[label].map(line=>`<p>${escapeText(line)}</p>`).join('') :
       '<p>Premium section · Sign in with an eligible account to read the details.</p>'}</article>`).join('')}
+    ${!detail && account && offline?'<a href="/member#plans">Compare subscriptions and PDF access</a>':''}
     <p>${id==='portugal' ? '<a href="/">View Portugal offers</a>' : 'Only Portugal is available for individual purchase in this pilot.'}</p>`;
 }
 

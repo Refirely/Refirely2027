@@ -1,3 +1,4 @@
+import { memberPage } from "./member.mjs";
 import { countriesPage } from './catalogue.mjs';
 import { inbox, processDelivery, resend } from './delivery.mjs';
 import { libraryPage, inboxPage } from './view.mjs';
@@ -83,7 +84,11 @@ const server = createServer(async (req,res) => {
       const content = body=>page(member && {...member,account},preview,[],editions,plans,
         test ? 'Test Mode' : null,body);
       if (req.url === '/countries' || req.url.startsWith('/countries/')) {
-        return res.end(content(countriesPage(req.url.split('/')[2], account)));
+        return res.end(content(countriesPage(req.url.split('/')[2], account, !test)));
+      }
+      if (req.url === '/member' && !test) {
+        requireThat(member);
+        return res.end(memberPage(account,store.history(uid)));
       }
       if (req.url === '/library' || req.url === '/inbox') {
         if (!member) {
@@ -151,7 +156,9 @@ const server = createServer(async (req,res) => {
         default: throw Error();
       }
     }
-    res.writeHead(303,{Location:action === 'login' && form.get('library') === 'yes' ? '/library' : '/'});
+    res.writeHead(303,{Location:!test && member && action!=='logout' && form.get('return')==='member'
+      ? '/member'+(action==='buy'?'#orders':action==='redeem'?'#library':'')
+      : action === 'login' && form.get('library') === 'yes' ? '/library' : '/'});
     res.end();
   } catch {
     res.writeHead(403);

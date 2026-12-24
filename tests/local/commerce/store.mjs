@@ -43,7 +43,7 @@ export class Store {
   }
 
   history(uid) {
-    return this.db.prepare('SELECT id,plan,amount,currency,expires,fulfilled FROM orders WHERE uid=? ORDER BY rowid DESC').all(uid);
+    return this.db.prepare('SELECT id,plan,amount,currency,created,expires,fulfilled FROM orders WHERE uid=? ORDER BY rowid DESC').all(uid);
   }
 
   // No asynchronous operations inside the write lock. The provider here is local only.

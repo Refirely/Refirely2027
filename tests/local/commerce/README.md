@@ -94,3 +94,11 @@ The dashboard shares only the offline orders.sqlite demo. It does not connect to
 Reports show simulated gross completed orders in USD. Automatic renewals and switches have no checkout record. Download history starts with this version and records completed HTTP responses. Resend queues another local inbox notice after a one-minute cooldown. No external email is sent.
 
 Run python tests/local/commerce/dashboard-check.py with port 5190 free for the separate operator browser test. Before production use, replace local operator authentication with verified admin roles, add an audit trail and reconcile payments and refunds with the provider.
+
+## Phase 3D | Customer membership dashboard
+
+Sign in to the offline demo and select My membership (/member). This route uses the current session only and is disabled in the separate Razorpay test server. The demo date drives benefits and the complimentary countdown. Checkout dates use UTC wall time. History lists simulated orders only, excluding automatic renewals and plan switches.
+
+Compare plans, choose an offer, then confirm the simulation under My purchases. Redeem a credit in My Library. Manage subscription lets you cancel renewal, including a scheduled switch. Advancing the demo clock tests expiry. Locked country sections link back to plan choices. Only Portugal has an individual PDF offer.
+
+Run node tests/local/commerce/member-preview.mjs > member-preview.html to generate a standalone five-account illustration from in-memory fictional data. The selector changes the view and commercial actions are disabled.
