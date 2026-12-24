@@ -77,7 +77,7 @@ import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, d
 export type AppView = 
   | 'landing'
   | 'explore' 
-  | 'dossiers'
+  | 'pricing' | 'dossiers'
   | 'country-detail' 
   | 'dossier-pdf'
   | 'compare' 

@@ -1,3 +1,4 @@
+import { PricingPage } from './components/PricingPage';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { INITIAL_COUNTRIES } from './data/countries';
@@ -137,6 +138,7 @@ const STATIC_VIEWS: StaticPageSeoConfig['view'][] = [
   'visa-check',
   'fire-calculator',
   'explore',
+  'pricing',
   'dossiers',
   'compare',
   'scout',
@@ -987,7 +989,7 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
   const canonicalUrl = `${PUBLIC_SITE_ORIGIN}${cfg.path}`;
 
   const html = renderToString(
-    isComplianceView ? (
+    viewKey === 'pricing' ? <SsrShell><PricingPage /></SsrShell> : isComplianceView ? (
       <CompliancePage pageId={viewKey as CompliancePageId} />
     ) : (
     <SsrShell>
@@ -1041,7 +1043,7 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
             Country Relocation &amp; FIRE PDF Dossiers ({UNIQUE_COUNTRIES.length} Editions)
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Free 6-page previews and 1-page indexes are available immediately for every destination. Signed-in members currently unlock full PDF editions free. Paid checkout is coming soon. See the <a href="/delivery-policy">digital delivery</a> and <a href="/refund-policy">refund policies</a>.
+            Free 6-page previews and 1-page indexes are available immediately for every destination. Signed-in members currently unlock full PDF editions free. Paid checkout is coming soon. <a href="/pricing">Compare memberships</a>. See the <a href="/delivery-policy">digital delivery</a> and <a href="/refund-policy">refund policies</a>.
           </p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -1477,6 +1479,7 @@ export function generateSitemapXml(todayDate: string): string {
     { loc: `${PUBLIC_SITE_ORIGIN}/fire-calculator`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${PUBLIC_SITE_ORIGIN}/explore`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/dossiers`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${PUBLIC_SITE_ORIGIN}/pricing`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/compare`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/scout`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${PUBLIC_SITE_ORIGIN}/expats`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },

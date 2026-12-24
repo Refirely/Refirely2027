@@ -1,3 +1,4 @@
+import { PricingPage } from './components/PricingPage';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { AppProvider, useApp } from './context/AppContext';
@@ -142,6 +143,7 @@ const MainContent: React.FC = () => {
     selectedPublicProfileId,
     pendingPublicProfileSlug,
     thailandMentorsEnabled,
+    dossierStoreSettings,
   } = useApp();
 
   const [brandKitOpen, setBrandKitOpen] = useState(false);
@@ -256,6 +258,7 @@ const MainContent: React.FC = () => {
               >
                 {currentView === 'landing' && <LandingPage />}
                 {currentView === 'explore' && <DirectoryExplorer />}
+                {currentView === 'pricing' && <PricingPage tiers={dossierStoreSettings.pricingTiers} />}
                 {currentView === 'dossiers' && <DossiersStorefrontPage />}
                 {currentView === 'country-detail' &&
                   (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}
@@ -331,6 +334,7 @@ const MainContent: React.FC = () => {
           currentView !== 'become-a-mentor' &&
           currentView !== 'admin' &&
           currentView !== 'dossier-pdf' &&
+          currentView !== 'pricing' &&
           currentView !== 'dossiers' &&
           !COMPLIANCE_PAGE_IDS.includes(currentView as CompliancePageId) &&
           !(currentView === 'country-detail' && selectedCountry?.id === 'thailand') && (
@@ -427,6 +431,7 @@ const MainContent: React.FC = () => {
               </span>
               <ul className="space-y-1.5">
                 <li><a href={getViewUrl('explore')} onClick={(e) => handleSpaViewClick(e, 'explore')} className="hover:text-orange-600 hover:underline transition-colors">Haven Directory &amp; Filters</a></li>
+                <li><a href={getViewUrl('pricing')} onClick={(e) => handleSpaViewClick(e, 'pricing')} className="hover:text-indigo-600 hover:underline">Pricing &amp; Membership</a></li>
                 <li><a href={getViewUrl('dossiers')} onClick={(e) => handleSpaViewClick(e, 'dossiers')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Country Dossiers Store</a></li>
                 <li><a href={getViewUrl('compare')} onClick={(e) => handleSpaViewClick(e, 'compare')} className="hover:text-orange-600 hover:underline transition-colors">Side-by-Side Compare Matrix</a></li>
                 <li><a href={getViewUrl('fire-calculator')} onClick={(e) => handleSpaViewClick(e, 'fire-calculator')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-orange-700">FIRE &amp; Geo-Arbitrage Calculator</a></li>

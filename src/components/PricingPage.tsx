@@ -1,0 +1,89 @@
+import React from 'react';
+import { DEFAULT_DOSSIER_PRICING_TIERS, DOSSIER_PRICING_TIER_IDS } from '../data/dossierCatalogDefaults';
+import { BookOpen, Check, Compass, Globe2, Sparkles, ArrowRight } from 'lucide-react';
+
+// Planning figures only. No checkout, entitlements or payment provider calls.
+const monthly = 1499;
+const annual = 9900;
+const year = monthly * 12;
+const money = (cents: number) => '$' + (cents / 100).toFixed(2);
+const plans = [
+  { name: 'Free Explorer', Icon: Compass, price: '$0', period: 'today', benefits: [
+    'Browse country guides and compare costs', 'Try the FIRE calculator and visa checker',
+    'Sign in to download free member editions',
+  ] },
+  { name: 'Monthly', Icon: BookOpen, price: money(monthly), period: 'per month', benefits: [
+    'Premium research across 209 destinations', '3 PDF credits each month', 'Cancel before the next monthly renewal',
+  ] },
+  { name: 'Annual', Icon: Globe2, price: money(annual), period: 'per year', benefits: [
+    'All the premium research in Monthly', '5 PDF credits each month', 'One payment for 12 months',
+  ] },
+];
+
+const faq = [
+  ['Can I join a paid plan now?', 'Paid plans and individual sales are coming soon. There is no checkout on this page. Free member editions are still available when you sign in.'],
+  ['What would a PDF credit cover?', 'One credit would unlock one dossier edition. Downloading that edition again would use no additional credits. Unused credits would expire at the next monthly reset, including on the annual plan.'],
+  ['What research would membership include?', 'Both paid plans would include detailed visa, healthcare and tax information for all 209 countries and territories. You would only use credits for PDFs.'],
+  ['What happens if I cancel?', 'Under the proposed terms, cancellation would stop the next renewal. Online access would continue through the paid period, and you could keep your redeemed PDFs.'],
+  ['Can I buy a single dossier instead?', 'We plan to offer one-time purchases with the PDF edition and 12 months of online access to that destination. No subscription would be required.'],
+];
+
+export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-[#faf8f4] to-slate-50 text-slate-900 pb-16">
+      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 text-white">
+        <div className="mx-auto max-w-6xl px-5 pt-12 pb-24 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-teal-200">
+            <Sparkles size={15} className="text-amber-300" /> Pricing &amp; membership
+          </div>
+          <h1 className="my-4 text-3xl sm:text-5xl font-black tracking-tight">Plan your move abroad</h1>
+          <p className="mx-auto max-w-2xl text-slate-200 leading-relaxed">Explore for free today. Compare upcoming options for researching one country or shortlisting several destinations.</p>
+          <p className="mt-4 text-sm text-amber-200 font-semibold">Proposed prices in USD · Paid checkout is not yet available</p>
+        </div>
+      </section>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
+        <section aria-label="Compare memberships" className="relative -mt-14 grid gap-4 md:grid-cols-3">
+          {plans.map(({name,Icon,price,period,benefits},i) => (
+            <article key={name} className={`rounded-2xl p-5 lg:p-7 bg-white shadow-sm border motion-safe:transition-transform motion-safe:hover:-translate-y-1 ${i===2?'border-teal-500 ring-1 ring-teal-500':'border-slate-200'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <Icon className="text-indigo-700" aria-hidden="true" />
+                <span className={`text-xs font-bold rounded-full px-3 py-1 ${i?'bg-amber-50 text-amber-900':'bg-emerald-50 text-emerald-800'}`}>{i?'Coming soon':'Available now'}</span>
+              </div>
+              <h2 className="mt-5 text-xl font-extrabold">{name}</h2>
+              <p className="mt-2 text-sm text-slate-600"><strong className="text-3xl font-black tracking-tight text-slate-950">{price}</strong> {period}</p>
+              <ul className="mt-5 space-y-3 border-t border-slate-100 pt-5 text-sm text-slate-700">
+                {benefits.map(item=><li key={item} className="flex gap-2"><Check size={17} className="shrink-0 mt-0.5 text-teal-700" aria-hidden="true"/>{item}</li>)}
+              </ul>
+              {i===0 && <a className="inline-flex items-center gap-2 mt-5 text-sm font-bold text-indigo-700 hover:underline" href="/explore">Explore destinations <ArrowRight size={16}/></a>}
+            </article>
+          ))}
+        </section>
+        <aside className="rounded-2xl border border-teal-200 bg-teal-50 p-5 text-teal-950 sm:flex items-center justify-between gap-5">
+          <strong className="text-lg">Save {money(year-annual)} over a year</strong>
+          <p className="text-sm mt-1 sm:mt-0">12 monthly payments total {money(year)}. Annual works out to {money(annual/12)} a month, billed yearly.</p>
+        </aside>
+        <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:flex gap-6 items-center justify-between">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-black">Focused on one country?</h2>
+            <p className="text-slate-600 text-sm leading-relaxed mt-2">A one-time dossier purchase would include a PDF to keep and 12 months of online access for that country. Planned USD list prices before offers vary by edition.</p>
+            <ul className="mt-3 flex flex-wrap gap-2">{DOSSIER_PRICING_TIER_IDS.map(id => (
+              <li className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-bold" key={id}>{tiers[id].label} {money(Math.round(tiers[id].prices.USD * 100))}</li>
+            ))}</ul>
+            <p className="mt-2 text-sm font-semibold text-teal-800">Free six-page previews and contents indexes are available now.</p>
+          </div>
+          <a className="inline-flex gap-2 items-center mt-4 sm:mt-0 shrink-0 px-5 py-3 rounded-xl bg-indigo-700 hover:bg-indigo-800 font-bold text-white text-sm" href="/dossiers">Browse dossiers <ArrowRight size={16}/></a>
+        </section>
+        <section className="rounded-2xl bg-white border border-slate-200 p-6">
+          <h2 className="text-xl font-black mb-3">Membership questions</h2>
+          {faq.map(([question,answer])=><details key={question} className="border-t border-slate-200 py-3 text-sm">
+            <summary className="cursor-pointer font-bold text-indigo-900">{question}</summary>
+            <p className="mt-2 text-slate-600">{answer}</p>
+          </details>)}
+          <div className="flex gap-4 flex-wrap text-indigo-700 font-bold text-sm mt-4">
+            <a href="/delivery-policy">Digital delivery</a><a href="/refund-policy">Refunds &amp; cancellations</a><a href="/contact">Contact us</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
+}

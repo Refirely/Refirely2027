@@ -429,6 +429,7 @@ export const DossiersStorefrontPage: React.FC = () => {
             Free member editions remain free when you sign in.
           </p>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-indigo-700">
+            <a href="/pricing" className="hover:underline">Compare memberships →</a>
             <a href="/delivery-policy" className="hover:underline">Digital delivery</a>
             <a href="/refund-policy" className="hover:underline">Refunds &amp; cancellations</a>
             <a href="#dossier-faq" className="hover:underline">Common questions</a>

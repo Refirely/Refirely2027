@@ -3,7 +3,7 @@ import type { HeldVisaId } from '../types/visaCheck';
 export const PUBLIC_SITE_ORIGIN = 'https://refirely.com';
 
 export interface StaticPageSeoConfig {
-  view: 'landing' | 'explore' | 'dossiers' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz' | 'terms' | 'privacy' | 'refund-policy' | 'delivery-policy' | 'about' | 'contact' | 'disclaimer' | 'cookie-policy' | 'methodology';
+  view: 'landing' | 'explore' | 'pricing' | 'dossiers' | 'compare' | 'fire-calculator' | 'scout' | 'visa-check' | 'digital-passport' | 'community' | 'meetups' | 'dashboard' | 'messages' | 'become-a-mentor' | 'iq-quiz' | 'terms' | 'privacy' | 'refund-policy' | 'delivery-policy' | 'about' | 'contact' | 'disclaimer' | 'cookie-policy' | 'methodology';
   path: string;
   title: string;
   description: string;
@@ -65,6 +65,20 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     ogImageAlt: 'Explore 209 Verified Global Retirement & Digital Nomad Havens on ReFirely',
     schemaType: 'CollectionPage',
     schemaName: 'Explore Countries to Retire Abroad & Work Remotely',
+  },
+  pricing: {
+    view: 'pricing',
+    path: '/pricing',
+    title: 'Pricing & Membership | ReFIREly',
+    description: 'Compare free access, proposed monthly and annual memberships, PDF credits and upcoming one-time country dossiers. Paid checkout is not yet available.',
+    keywords: 'ReFIREly pricing, retirement membership, relocation dossiers, PDF credits',
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
+    ogImageType: 'image/jpeg',
+    ogImageWidth: '1200',
+    ogImageHeight: '630',
+    ogImageAlt: 'ReFIREly country research and membership plans',
+    schemaType: 'WebPage',
+    schemaName: 'Pricing & Membership',
   },
   dossiers: {
     view: 'dossiers',

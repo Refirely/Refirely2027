@@ -49,6 +49,7 @@ export function generateSitemapXml(todayDate: string): string {
     { loc: `${SITE_ORIGIN}/fire-calculator`, lastmod: todayDate, changefreq: 'weekly', priority: '0.95' },
     { loc: `${SITE_ORIGIN}/explore`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/dossiers`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
+    { loc: `${SITE_ORIGIN}/pricing`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/compare`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/scout`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
     { loc: `${SITE_ORIGIN}/expats`, lastmod: todayDate, changefreq: 'weekly', priority: '0.9' },
