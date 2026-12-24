@@ -1,0 +1,10 @@
+import { adminServer } from './admin-server.mjs';
+import { Store } from './store.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { homedir } from 'node:os';
+const path=join(process.env.XDG_STATE_HOME || join(homedir(),'.local/state'),'refirely-demo-2b','orders.sqlite');
+if(!existsSync(path)) throw Error('Start the offline demo first');
+const password=readFileSync(0,'utf8').trim();
+if(!/^[!-~]{16,128}$/.test(password)) throw Error('Use 16–128 printable ASCII characters without spaces');
+adminServer(new Store(path),password).listen(5190,'127.0.0.1',()=>console.log('Demo dashboard http://127.0.0.1:5190 · user admin'));

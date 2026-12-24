@@ -84,3 +84,13 @@ Each setting accepts on or off. Only a local operator with filesystem access can
 Create a fictional account before first enabling the promotion. Only accounts present in the offline accounts table at that moment qualify. Older emulator identities with no saved state must sign in before that snapshot. Switching the offer off pauses claims. Switching it back on keeps the original list. Each eligible account without a current subscription can claim once. Its 90 days start on claim and give online access only. Paid conversion immediately replaces the offer. No automatic billing follows a trial.
 
 Monthly members receive three credits per month. Annual members receive five per month. Unspent credits expire at each monthly boundary. Schedule an annual upgrade during an active monthly term and advance the clock to simulate a successful renewal. Cancellation stops both the upgrade and renewal. Saved files remain available. Simulated renewals assume success and do not create provider transactions. Before launch require verified billing events, failed renewal handling and an audited admin interface.
+
+## Phase 3C | Local commercial dashboard
+
+Start the offline demo with bash tests/local/commerce/run.sh demo. In a second terminal under the same local account, run bash tests/local/commerce/admin.sh and choose a unique temporary password of 16–128 printable ASCII characters without spaces. Open http://127.0.0.1:5190 in a private browser window with username admin and that password. Stop with Ctrl+C and close the private window to clear cached credentials. Keep the server on loopback. Never publish it or reuse a real password.
+
+The dashboard shares only the offline orders.sqlite demo. It does not connect to the separate Razorpay test store. Refresh after customer activity. The first promotion activation snapshots eligible demo accounts. Exclude or restore individual members within that group. Terms apply to new orders, new upgrade requests and new claims. Pending checkout terms and existing allowances are preserved. The seven sample editions limit the configurable monthly allowance to seven.
+
+Reports show simulated gross completed orders in USD. Automatic renewals and switches have no checkout record. Download history starts with this version and records completed HTTP responses. Resend queues another local inbox notice after a one-minute cooldown. No external email is sent.
+
+Run python tests/local/commerce/dashboard-check.py with port 5190 free for the separate operator browser test. Before production use, replace local operator authentication with verified admin roles, add an audit trail and reconcile payments and refunds with the provider.

@@ -8,6 +8,7 @@ import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { Store } from "./store.mjs";
+import { settings } from './membership.mjs';
 import { editions, plans, requireThat } from './ledger.mjs';
 import { pdf, preview, privateSections } from './dossier.mjs';
 import { page } from './view.mjs';
@@ -94,8 +95,10 @@ const server = createServer(async (req,res) => {
         return res.end(content(inboxPage(inbox(store.db,uid))));
       }
       if (req.url === '/' || req.url === '/?signin=library') {
+        const config = settings(store.db);
+        const prices = Object.fromEntries(Object.keys(plans).map(k=>[k,config[k+'Price']]));
         const detail = account?.status().access ? privateSections : [];
-        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null, null, req.url === '/?signin=library',store.db.prepare('SELECT monthly,annual FROM membership_settings').get()));
+        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, prices, test ? (member ? offer(orders.latest(uid)) : 'Sign in for Razorpay Test Mode') : null, null, req.url === '/?signin=library',config));
       }
       const id = req.url.slice('/library/'.length);
       const free = req.url === '/preview';
@@ -103,6 +106,7 @@ const server = createServer(async (req,res) => {
       requireThat(free || (req.url.startsWith('/library/') && editions.includes(id) && bytes));
       res.setHeader('Content-Type','application/pdf');
       res.setHeader('Content-Disposition','attachment; filename="'+(free?'portugal-preview':id)+'.pdf"');
+      if (!free && !test) res.once('finish',()=>store.db.prepare('INSERT INTO downloads VALUES (?,?,?)').run(uid,id,Date.now()));
       return res.end(bytes);
     }
     requireThat(req.method === 'POST' && req.url === '/' && req.headers.origin === 'http://'+host);

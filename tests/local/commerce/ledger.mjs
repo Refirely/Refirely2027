@@ -29,12 +29,13 @@ export class Account {
   claim() {
     requireThat(this.status().canClaim);
     this.claimed = true;
-    this.subscription = {plan:'complimentary', start:this.now, end:this.now+90*86400000, cancelled:true};
+    this.subscription = {plan:'complimentary', start:this.now, end:this.now+(this.settings.days ?? 90)*86400000, cancelled:true};
   }
 
   upgrade() {
     requireThat(this.status().canUpgrade);
     this.subscription.upgrade = true;
+    this.subscription.nextAllowance = this.settings.annualCredits ?? 5;
     this.subscription.cancelled = false;
   }
 
@@ -56,14 +57,14 @@ export class Account {
       canClaim: Boolean(!active && this.settings.promo && this.eligible && !this.claimed),
       canUpgrade: Boolean(active && s.plan==='monthly' && !s.cancelled && !s.upgrade && this.settings.annual),
       upgrading: Boolean(active && s.upgrade),
-      credits: active && s.plan !== 'complimentary' ? (s.plan === 'annual' ? 5 : 3) - spent : 0, reset,
+      credits: active && s.plan !== 'complimentary' ? (s.allowance ?? (s.plan === 'annual' ? 5 : 3)) - spent : 0, reset,
       library: [...this.library.keys()]
     };
   }
 
   check(plan) {
     requireThat(Object.hasOwn(plans, plan), 'Unknown product');
-    requireThat(plan === 'portugal' || this.settings[plan]);
+    requireThat(this.settings[plan] ?? (plan === 'portugal'));
     requireThat(plan === 'portugal' ? this.now >= this.countryEnd : !this.status().plan || this.status().plan==='complimentary',
       'Already active');
   }
@@ -71,7 +72,7 @@ export class Account {
   order(plan) {
     this.check(plan);
     const id = randomUUID();
-    this.orders.set(id, {plan, amount: plans[plan], currency: 'USD', expires: this.now + 900000});
+    this.orders.set(id, {plan, amount: this.settings[plan+'Price'] ?? plans[plan], allowance:this.settings[plan+'Credits'], currency: 'USD', expires: this.now + 900000});
     return id;
   }
 
@@ -86,7 +87,7 @@ export class Account {
       if (!this.library.has(editions[0])) this.issue(editions[0], null, render);
       this.countryEnd = anniversary(this.now, 12);
     } else {
-      this.subscription = {plan: order.plan, start: this.now,
+      this.subscription = {plan: order.plan, allowance:order.allowance, start: this.now,
         end: anniversary(this.now, order.plan === 'annual' ? 12 : 1), cancelled: false};
     }
     order.done = true;
@@ -121,7 +122,7 @@ export class Account {
       // Simulate a successful recurring charge anchored on the original day.
       const s = this.subscription;
       if (s.upgrade) {
-        this.subscription = {plan:'annual', start:next, end:anniversary(next,12), cancelled:false};
+        this.subscription = {plan:'annual', allowance:s.nextAllowance, start:next, end:anniversary(next,12), cancelled:false};
         return;
       }
       const step = s.plan === 'annual' ? 12 : 1;

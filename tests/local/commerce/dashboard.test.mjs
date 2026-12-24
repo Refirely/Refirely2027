@@ -1,0 +1,52 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
+import { Store } from './store.mjs';
+import { adminServer } from './admin-server.mjs';
+import { dashboard, apply } from './dashboard.mjs';
+import { processDelivery } from './delivery.mjs';
+
+const terms='action=terms&monthlyPrice=20.25&annualPrice=120&portugalPrice=6&monthlyCredits=4&annualCredits=6&days=45';
+test('terms apply prospectively, sales controls and totals match completed orders',()=>{
+  const store=new Store(':memory:');
+  const save=q=>apply(store.db,new URLSearchParams(q));
+  const id=store.start('old','monthly');
+  save(terms);
+  assert.throws(()=>save(terms.replace('days=45','days=0')));
+  store.confirm('old',id);
+  assert.equal(store.read('old').status().credits,3);
+  store.confirm('new',store.start('new','monthly'));
+  assert.equal(store.read('new').status().credits,4);
+  store.start('pending','annual');
+  assert.match(dashboard(store),/\$35.24/);
+  save('action=portugal&value=off');
+  assert.throws(()=>store.start('new','portugal'));
+  save('action=promo&value=on');
+  save('action=exclude&member=3');
+  assert.throws(()=>store.change('pending',a=>a.claim()));
+  save('action=restore&member=3');
+  store.change('pending',a=>a.claim());
+  const s=store.read('pending').status();
+  assert.equal(s.end-s.now,45*86400000);
+  store.db.close();
+});
+
+test('admin requires operator authentication and same-origin writes, throttles resend',async t=>{
+  const store=new Store(':memory:');
+  store.confirm('demo',store.start('demo','portugal'),()=>Buffer.from('demo'));
+  processDelivery(store.db);
+  const password=randomUUID();
+  const server=adminServer(store,password);
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>{server.close(); store.db.close();});
+  const url='http://127.0.0.1:'+server.address().port;
+  const authorization='Basic '+Buffer.from('admin:'+password).toString('base64');
+  assert.equal((await fetch(url)).status,401);
+  const post=origin=>fetch(url,{method:'POST',headers:{authorization,origin},body:'action=resend&notice=1',redirect:'manual'});
+  assert.equal((await post('https://example.org')).status,400);
+  assert.equal((await post(url)).status,400);
+  store.db.exec('UPDATE delivery_queue SET created=0');
+  assert.equal((await post(url)).status,303);
+  assert.equal((await post(url)).status,400);
+  assert.equal((await store.db.prepare('SELECT count(*) AS n FROM delivery_queue').get()).n,2);
+});

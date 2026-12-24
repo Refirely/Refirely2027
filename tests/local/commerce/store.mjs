@@ -1,4 +1,4 @@
-import { initializeMembership } from './membership.mjs';
+import { initializeMembership, settings } from './membership.mjs';
 import { initializeDelivery } from './delivery.mjs';
 import { DatabaseSync } from 'node:sqlite';
 import { Account, requireThat } from './ledger.mjs';
@@ -37,8 +37,8 @@ export class Store {
     for (const item of this.db.prepare('SELECT * FROM files WHERE uid=?').all(uid)) {
       a.library.set(item.edition, {period:item.period, bytes:Buffer.from(item.pdf)});
     }
-    a.settings = this.db.prepare('SELECT * FROM membership_settings').get();
-    a.eligible = Boolean(this.db.prepare('SELECT uid FROM eligible_members WHERE uid=?').get(uid));
+    a.settings = settings(this.db);
+    a.eligible = Boolean(this.db.prepare('SELECT uid FROM eligible_members WHERE uid=? AND uid NOT IN (SELECT uid FROM exclusions)').get(uid));
     return a;
   }
 
@@ -80,6 +80,7 @@ export class Store {
       const created = Date.now();
       this.db.prepare('INSERT INTO orders(id,uid,plan,amount,currency,provider,created,expires) VALUES (?,?,?,?,?,?,?,?)')
         .run(id,uid,plan,order.amount,order.currency,provider,created,created+900000);
+      this.db.prepare('INSERT INTO order_terms VALUES (?,?)').run(id,order.allowance ?? null);
       return id;
     });
   }
@@ -94,7 +95,7 @@ export class Store {
       const {payment,event} = this.gateway.confirm(order);
       requireThat(payment && event);
       // Payment deadline uses wall time. Membership periods use the demonstration clock.
-      a.orders.set(id,{...order,expires:a.now+1});
+      a.orders.set(id,{...order,allowance:this.db.prepare("SELECT allowance FROM order_terms WHERE id=?").get(id)?.allowance,expires:a.now+1});
       a.capture(id, order.amount, order.currency, render);
       this.db.prepare('UPDATE orders SET payment=?,event=?,fulfilled=? WHERE id=?')
         .run(payment,event,Date.now(),id);
