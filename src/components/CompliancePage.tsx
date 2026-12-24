@@ -57,7 +57,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-16">
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
           <a
             href="/"
             onClick={handleHomeClick}
@@ -187,6 +187,16 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
                   <ShieldCheck className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
                   <p>{page.summaryHighlight}</p>
                 </div>
+              )}
+
+              {page.id !== 'cookie-policy' && page.id !== 'methodology' && (
+                <nav aria-label="Dossier and membership information" className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-indigo-700">
+                  <a href="/pricing" className="hover:underline">Pricing &amp; membership</a>
+                  <a href="/dossiers" className="hover:underline">Browse dossiers</a>
+                  {page.id !== 'delivery-policy' && <a href="/delivery-policy" className="hover:underline">Digital delivery</a>}
+                  {page.id !== 'refund-policy' && <a href="/refund-policy" className="hover:underline">Refunds &amp; cancellations</a>}
+                  {page.id !== 'contact' && <a href="/contact" className="hover:underline">Contact support</a>}
+                </nav>
               )}
 
               {/* Direct Interactive Contact Cards for /contact */}

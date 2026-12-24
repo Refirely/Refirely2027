@@ -73,9 +73,9 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'Terms and conditions governing use of ReFIREly, free relocation research tools, member accounts, and planned digital PDF country dossier purchases.',
     subtitle:
       'These terms govern your access to refirely.com, our relocation research tools, community features, and any digital PDF dossiers made available for download or future purchase.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     summaryHighlight:
-      'ReFIREly is an Indian sole proprietorship operated by V SREE LAKSHMI under the brand name ReFIREly. Paid checkout via Razorpay is planned and is not yet live; current PDF downloads and web tools operate as shown on the site.',
+      'Free member downloads remain available. Individual sales and paid memberships are proposed. Viewing prices, signing up or downloading a free edition creates no payment obligation.',
     sections: [
       {
         id: 'operator',
@@ -95,18 +95,27 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       },
       {
         id: 'current-vs-planned',
-        heading: '3. Currently Available Services vs. Planned Paid Products',
+        heading: '3. Free access and proposed purchases',
         paragraphs: [
-          'ReFIREly currently provides online country retirement and relocation research pages, comparison tools, FIRE and visa-check calculators, community forums, a Digital Passport studio, and downloadable PDF country dossiers as currently shown on the platform.',
-          'ReFIREly plans to offer paid premium digital country retirement and relocation dossier PDFs through Razorpay in the future. Until payment checkout is officially activated on the website, no online card, UPI, or net-banking transactions are processed through Razorpay on refirely.com.',
-          'When paid dossiers launch, the applicable price, included edition/chapters, and GST status (currently not registered under GST) will be clearly displayed prior to checkout.',
+          'You can use the country guides, comparison tools and calculators for free. Preview a six-page sample or a one-page contents index without an account. Sign in to download free member editions.',
+          'Paid checkout is unavailable. We plan to use Razorpay for payments. A one-time purchase would include the selected PDF edition and 12 months of online access to that destination, with no automatic renewal. You could keep the PDF after online access ends.',
+          'Prices on the membership page are estimates in USD. Before any payment, review the edition or plan, total price, currency, taxes, discounts and any renewal terms at checkout. We will ask for separate consent before setting up automatic payments.',
+        ],
+      },
+      {
+        id: 'membership',
+        heading: '3A. Proposed memberships and PDF credits',
+        paragraphs: [
+          'Monthly and annual plans would include premium online research across all 209 destinations. Monthly members would receive 3 PDF credits per month and annual members 5 per month, including the first month.',
+          'One credit would unlock one PDF edition. Reading online and downloading the same edition again would use no credits. Unused credits would expire at each monthly reset, including for members who pay annually.',
+          'If you opt into renewal, billing would repeat monthly or annually according to the plan. You could cancel renewal in My Membership before the next billing date. Access would continue through the paid term. You could keep redeemed PDFs for personal use.',
         ],
       },
       {
         id: 'licensing',
         heading: '4. Digital Dossier Licence (Personal Use Only)',
         paragraphs: [
-          'When you download or purchase a ReFIREly PDF dossier, you are granted a limited, non-exclusive, non-transferable, revocable licence to download, save, and use the dossier solely for your own personal, non-commercial relocation research.',
+          'You may save and print a dossier for your own personal, non-commercial research. This licence covers free, purchased and redeemed editions. It does not transfer copyright or include future editions. Expiry of online access alone would not end your right to use a legitimately acquired copy.',
         ],
         bullets: [
           'You may not resell, redistribute, sublicense, republish, share publicly, or upload ReFIREly PDF dossiers to file-sharing sites, public drives, marketplaces, or social groups.',
@@ -185,7 +194,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'Learn how ReFIREly collects, uses, stores, and protects personal information across Firebase Authentication, Cloud Firestore, Google services, and planned Razorpay payments.',
     subtitle:
       'This Privacy Policy explains what information ReFIREly actually collects, the third-party services that power the website, how planned payment processing will work, and how you can access or delete your data.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     summaryHighlight:
       'ReFIREly is not GDPR-certified and does not claim third-party security certifications. We collect only the data needed to run accounts, saved research features, community tools, feedback, analytics, and future digital orders.',
     sections: [
@@ -242,8 +251,9 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'planned-razorpay',
         heading: '5. Planned Payment Processing (Razorpay)',
         paragraphs: [
-          'Online payment checkout is not currently active on ReFIREly. When paid PDF dossiers are launched in the future, payments are planned to be processed by Razorpay Software Private Limited (or its applicable entity).',
-          'Under that planned setup, payment card numbers, UPI credentials, net-banking details, and CVV information will be collected directly by Razorpay on its hosted checkout—ReFIREly will not store your full card or banking credentials. We will receive only transaction reference details (such as payment ID, order ID, status, amount, currency, and customer email/name) required to confirm payment, deliver the digital dossier, handle support or refund requests, and maintain accounting records.',
+          'ReFIREly does not currently take online payments. If paid checkout launches, Razorpay would process payment credentials. ReFIREly would not store full card numbers, security codes, UPI PINs or banking passwords.',
+          'We would link your account and email to the order, plan or edition, amount, currency, payment reference and status. For subscriptions we would also record renewal consent, billing dates, cancellation status and credit use. These records would help us verify payments, deliver access, prevent duplicate charges, handle refunds and meet accounting obligations.',
+          'A delivery email would include a link to sign in. We would use your email address and order details to send service notices through our email provider. We would retain billing and dispute records as needed for those purposes and applicable legal obligations.',
         ],
       },
       {
@@ -299,24 +309,25 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
     seoDescription:
       'ReFIREly refund and cancellation policy for digital PDF retirement and relocation dossiers, duplicate payments, failed delivery, and statutory consumer rights.',
     subtitle:
-      'Because ReFIREly supplies digital PDF research dossiers delivered electronically without physical shipping, purchases are generally non-refundable once delivered—subject to the exceptions and consumer rights below.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+      'Learn how to stop future renewals, report a payment problem or request a refund if paid services launch.',
+    lastUpdated: '24 December 2026',
     summaryHighlight:
-      'Paid checkout via Razorpay is planned and is not yet live. This policy sets out the terms that will apply once paid digital dossier downloads are enabled.',
+      'Paid checkout and recurring billing are unavailable. The proposed terms below preserve your rights under applicable consumer law.',
     sections: [
       {
         id: 'scope',
         heading: '1. Scope & Current Status',
         paragraphs: [
-          'This policy applies to digital country retirement and relocation dossier PDFs sold on https://refirely.com once paid checkout (planned via Razorpay) is launched.',
+          'These proposed terms cover one-time PDF purchases and monthly or annual memberships. No payment is due for free member downloads.',
           'Free web tools, free 1-page dossier index PDFs, and free 6-page preview PDFs involve no charge and no refund obligation. We encourage reviewing the free website dossier and sample preview PDFs before any paid purchase.',
         ],
       },
       {
         id: 'general-rule',
-        heading: '2. General Rule: Non-Refundable Digital Downloads',
+        heading: '2. Delivered PDFs and membership cancellations',
         paragraphs: [
-          'Digital PDF dossiers cannot be physically returned once accessed or downloaded. Accordingly, orders for digital dossiers are generally non-refundable and cannot be cancelled once payment is confirmed and digital delivery or download access has been successfully provided.',
+          'Once you receive working access to a purchased PDF, a change of mind generally would not qualify for a refund. The exceptions below apply.',
+          'For subscriptions, cancel renewal in My Membership before the next billing date. If you cannot sign in, contact support promptly and keep a copy of your request. Cancellation would stop future renewals while preserving access through the paid period. It would not automatically refund the current period. You could keep redeemed editions.',
           'Nothing in this policy limits or removes any mandatory statutory consumer rights you may have under applicable Indian law or the laws of your jurisdiction.',
         ],
       },
@@ -324,21 +335,21 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'exceptions',
         heading: '3. Eligible Refund Exceptions',
         paragraphs: [
-          'We will review and approve refunds where any of the following is verified:',
+          'If paid services launch, we would approve refunds for the following verified problems. Contact support if you believe a charge was unauthorised.',
         ],
         bullets: [
-          'Duplicate Payment: You were accidentally charged more than once for the same dossier order.',
-          'Failed or Incomplete Delivery: Payment succeeded, you did not receive working download access, and our support team is unable to deliver a usable copy of the PDF dossier after being notified.',
-          'Defective / Corrupted File: The delivered PDF file is materially corrupted or unreadable and we cannot provide a working replacement file.',
+          'A duplicate charge for the same order or billing period, or a renewal charged after timely cancellation.',
+          'Payment succeeded but we could not provide the purchased PDF, membership access or included credits after you reported the problem.',
+          'The delivered edition was materially different from its description, corrupted or unreadable and we could not provide a suitable replacement.',
         ],
       },
       {
         id: 'not-eligible',
-        heading: '4. Situations Not Eligible for Refunds',
+        heading: '4. When a refund would generally not apply',
         bullets: [
           'Change of mind after successfully downloading the dossier.',
           'Disagreement with independent estimates, opinions, or publicly sourced country benchmarks, or subsequent changes in government visa/tax rules after the dossier’s published data-reviewed date.',
-          'Failure to review product descriptions, chapter lists, or free previews prior to purchasing.',
+          'Unused subscription time or expired credits when the promised service was available, subject to your legal rights.',
         ],
         paragraphs: [],
       },
@@ -346,7 +357,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'how-to-request',
         heading: '5. How to Request Support or a Refund',
         paragraphs: [
-          `If you experience a duplicate charge, failed delivery, or corrupted file, please contact us at ${COMPLIANCE_BUSINESS_INFO.supportEmail} or ${COMPLIANCE_BUSINESS_INFO.supportPhoneDisplay} (Phone / WhatsApp) with your payment reference/order ID, the email used, and the country dossier name.`,
+          `Email ${COMPLIANCE_BUSINESS_INFO.supportEmail} from your account address with the order or payment reference, country or plan, transaction date and a brief description. For renewal disputes, include the date you requested cancellation. Never send passwords, one-time codes, PINs or full card details.`,
           `Support hours: ${COMPLIANCE_BUSINESS_INFO.supportHours}. We aim to respond ${COMPLIANCE_BUSINESS_INFO.responseSla.toLowerCase()}.`,
         ],
       },
@@ -371,9 +382,9 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'How ReFIREly delivers digital PDF country retirement and relocation dossiers electronically with no physical shipping.',
     subtitle:
       'ReFIREly provides digital research products only. We do not manufacture, sell, or ship physical books, printed copies, or merchandise.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     summaryHighlight:
-      'Delivery is 100% digital (PDF downloads via web browser and, once paid checkout launches, confirmation email delivery if needed). There are no shipping fees or courier deliveries.',
+      'Download free PDFs in your browser today. My Library and delivery emails for paid orders are planned. No physical items are shipped.',
     sections: [
       {
         id: 'digital-only',
@@ -391,14 +402,14 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       },
       {
         id: 'planned-paid-delivery',
-        heading: '3. Planned Paid Dossier Delivery (Future Razorpay Launch)',
+        heading: '3. Planned delivery after payment verification',
         paragraphs: [
-          'Once paid PDF dossier checkout launches via Razorpay (not yet active), digital delivery will work as follows:',
+          'Paid checkout is not available yet. The proposed process for purchases and redemptions is described below.',
         ],
         bullets: [
-          'Instant Download: After payment confirmation is verified, download access for your PDF dossier will be made available immediately on-screen (or via your order confirmation email, depending on the checkout flow displayed at launch).',
-          'Backup Manual Resolution: If payment succeeds but you do not receive a working download due to a network interruption, browser issue, or payment-webhook delay, contact support and we will manually verify the transaction and send the PDF by email.',
-          'Resolution Target: If manual verification or email delivery is needed, we work to resolve it during published business hours (Monday to Friday, 10:00 AM – 6:00 PM IST), typically within 2–3 business days.',
+          'Once we verify payment, we aim to make the purchased edition available immediately in My Library. For subscriptions, verification would activate online access and credits. Redeeming one credit would add the selected edition to My Library.',
+          'We plan to send a confirmation from hola@refirely.com with a link to My Library. Sign in with the account used for the order. We would not attach the PDF. If the email is delayed, check your library directly.',
+          'If your account was charged and access is missing, avoid paying again. Send support the order reference so we can check the payment and restore access. We aim to resolve delivery issues within 2–3 business days. If delivery fails, see the refund policy.',
         ],
       },
       {
@@ -413,7 +424,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'troubleshooting',
         heading: '5. Delayed or Failed Downloads',
         paragraphs: [
-          `If a download fails, appears blank, or does not arrive after payment confirmation (once paid orders are live), please check your spam/junk folder, confirm your browser allows downloads, and email ${COMPLIANCE_BUSINESS_INFO.supportEmail} or message ${COMPLIANCE_BUSINESS_INFO.supportPhoneDisplay} (Phone / WhatsApp) with your order/payment reference so we can re-deliver your copy.`,
+          `For a free download, allow browser downloads, check your Downloads folder and try again. If the file is blank or still missing, email ${COMPLIANCE_BUSINESS_INFO.supportEmail} with the country, edition and browser. Free downloads have no payment reference.`,
         ],
       },
     ],
@@ -429,7 +440,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'Learn about ReFIREly, an independent relocation and retirement research platform operated by V SREE LAKSHMI as an Indian sole proprietorship.',
     subtitle:
       'ReFIREly ("Where Your Freedom Goes Further") helps prospective retirees, early-retirement (FIRE) planners, and remote professionals research destinations worldwide with structured, transparent data.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     sections: [
       {
         id: 'who-operates',
@@ -455,7 +466,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'planned-offerings',
         heading: 'Planned Future Offerings',
         paragraphs: [
-          'We are preparing premium, paid digital country retirement and relocation dossier PDFs for individuals in India and internationally. Online checkout via Razorpay is currently planned and under verification—it is not yet live on the website.',
+          'We plan to offer individual country PDFs with 12 months of country access and monthly or annual memberships with PDF credits. Our pricing page explains the proposals. Paid checkout through Razorpay is not yet available.',
         ],
       },
       {
@@ -479,7 +490,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'Contact ReFIREly customer support and Grievance Officer V SREE LAKSHMI via email, phone, WhatsApp, or postal mail in Kadapa, Andhra Pradesh, India.',
     subtitle:
       'Reach us for dossier support, data corrections, privacy/deletion requests, licensing inquiries, or grievance redressal.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     sections: [
       {
         id: 'support-channels',
@@ -507,7 +518,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'grievance',
         heading: 'Grievance Officer & Complaint Resolution',
         paragraphs: [
-          `In line with applicable Indian e-commerce and information technology rules, complaints or grievances regarding website content, privacy, or future digital product orders may be directed to our Grievance Officer:`,
+          'For unresolved service, privacy or billing concerns, contact the Grievance Officer below. Include a short description, any previous support reference and the outcome you are seeking.',
         ],
         bullets: [
           `Name: ${COMPLIANCE_BUSINESS_INFO.grievanceOfficerName}`,
@@ -521,6 +532,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         heading: 'Before You Email Us',
         paragraphs: [
           'Please do not send sensitive identity documents (such as PAN cards, Aadhaar cards, passport scans, or bank statements) unsolicited by email or WhatsApp. Share only the details needed to resolve your question—such as the country dossier name, page/section, or order/payment reference ID.',
+          'We will never ask for your password, one-time code, UPI PIN, card security code or full card number. If someone requests payment for a free download, stop and contact us directly.',
         ],
       },
     ],
@@ -536,7 +548,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
       'Important disclaimer explaining the informational limits of ReFIREly calculators, visa rules, tax summaries, healthcare notes, safety scores, and PDF dossiers.',
     subtitle:
       'Please read this disclaimer carefully before relying on any figure, calculator output, visa pathway, tax summary, or country dossier published on ReFIREly.',
-    lastUpdated: COMPLIANCE_BUSINESS_INFO.lastUpdated,
+    lastUpdated: '24 December 2026',
     summaryHighlight:
       'ReFIREly is NOT a registered investment adviser, tax consultant, law firm, medical provider, or licensed immigration consultancy. All content is general information only.',
     sections: [
@@ -545,6 +557,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         heading: '1. General Information Only',
         paragraphs: [
           'All content published on https://refirely.com and inside ReFIREly PDF dossiers is provided strictly for general educational, informational, and preliminary research purposes. Nothing on this platform constitutes personalized financial, investment, tax, legal, accounting, medical, insurance, or immigration advice.',
+          'The same limits apply to free content, proposed paid editions and memberships. Before moving or committing money, check current immigration rules with the relevant authority, discuss tax and investment decisions with qualified advisers, and confirm medical care and coverage with your clinician and insurer.',
         ],
       },
       {
