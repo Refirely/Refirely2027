@@ -23,6 +23,12 @@ export function page(member, preview, detail, editions, plans, testOffer, conten
   input,button{font:inherit;padding:10px;border:1px solid #bacbc3;border-radius:9px;max-width:100%;margin:4px 0}
   button{background:#145a48;color:white;cursor:pointer;border:0;padding:11px 15px}
   button:hover{background:#083b30}aside{border-left:4px solid #cf914e;padding-left:16px;margin:24px 0}
+  body:has(.primary){background:#f6f8fc;color:#14213c;overflow-wrap:anywhere}
+  body:has(.primary) section,.primary{background:linear-gradient(115deg,#007f78,#3536ad,#101933);color:white}
+  body:has(.primary) article{border:1px solid #dce4f1;box-shadow:0 6px 20px #182c5308}
+  body:has(.primary) h1,body:has(.primary) h2{font:750 clamp(24px,4vw,36px)/1.2 system-ui}
+  .primary{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700}
+  @media(max-width:500px){body:has(.primary){padding:14px}}
   </style>
   <header><b>ReFIREly / Country intelligence</b><small>${testOffer ? 'RAZORPAY TEST MODE' : 'LOCAL DEMO'} · NO CHARGES</small>
   ${member ? member.name+form('logout','Sign out') : ''}</header>
@@ -61,13 +67,19 @@ export function page(member, preview, detail, editions, plans, testOffer, conten
   `} </html>`;
 }
 
-export function libraryPage(s) {
+export function libraryPage(s,rows=[]) {
+  function status(id) {
+    const row=rows.find(r=>r.edition===id);
+    if (row?.ready) return 'Delivery notice ready in your demo inbox.';
+    if (row?.attempts>=5) return 'Email preview failed. Download now or request another notice.';
+    return 'Preparing your notice. Your PDF is already available.';
+  }
   return `<section><small>YOUR SAVED EDITIONS</small><h1>My Library</h1>
   <p>Download again without using a credit.</p></section>
-  ${s.library.length ? s.library.map(id=>`<article><small>PORTUGAL · ${id.split('-')[1]}</small>
-  <h2>Retirement dossier</h2>
+  ${s.library.length ? s.library.map(id=>`<article id="${id}"><small>PORTUGAL · ${id.split('-')[1]}</small>
+  <h2>Retirement dossier</h2><strong>PDF ready</strong> · ${status(id)}
   <p>${s.countryEnd>s.now ? 'Country access until '+date(s.countryEnd) : s.plan ? 'Online access through Premium' : 'Saved PDF only'}</p>
-  <p><a href="/library/${id}">Download ${id}</a></p>
+  <p><a class="primary" href="/library/${id}">Download ${id}</a></p>
   ${form('resend','Resend to demo inbox','edition',id)}</article>`).join('') : '<article>No saved editions yet.</article>'}
   <p>One reminder per edition per minute. Messages stay in this demo.</p>`;
 }
@@ -79,6 +91,6 @@ export function inboxPage(rows) {
     const m=JSON.parse(row.message);
     return `<article><small>FROM · ${escapeText(m.sender)}</small>
     <h2>${escapeText(m.subject)}</h2><p>${escapeText(m.body)}</p>
-    <a href="/library">Open My Library</a><p>Questions? Reply to hola@refirely.com.</p></article>`;
+    <a class="primary" href="/library">Open My Library</a><p>Questions? Reply to hola@refirely.com.</p></article>`;
   }).join('') : '<article>No messages yet.</article>'}`;
 }

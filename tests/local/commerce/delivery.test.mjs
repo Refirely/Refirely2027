@@ -31,3 +31,26 @@ test('a committed file creates one recoverable notice with an account-only link'
   db.exec('DELETE FROM files');
   assert.equal(inbox(db,'buyer').length,0);
 });
+
+test('an exhausted notice allows one owner retry without regenerating the file',t=>{
+  const store=new Store(':memory:');
+  const db=store.db;
+  t.after(()=>db.close());
+  const id=store.start('buyer','portugal');
+  store.confirm('buyer',id,()=>Buffer.of(42));
+  const now=Date.now()+1000;
+  const fail=()=>{throw Error('offline')};
+  processDelivery(db,fail,now);
+  assert.throws(()=>resend(db,'buyer','portugal-v1',now+61000));
+  for(const seconds of [30,90,210,450]) processDelivery(db,fail,now+seconds*1000);
+  assert.equal(inbox(db,'buyer')[0].attempts,5);
+  const retry=now+451000;
+  assert.throws(()=>resend(db,'other','portugal-v1',retry));
+  resend(db,'buyer','portugal-v1',retry);
+  processDelivery(db,undefined,retry);
+  assert.throws(()=>resend(db,'buyer','portugal-v1',retry+1));
+  const notices=inbox(db,'buyer').filter(x=>x.ready);
+  assert.equal(notices.length,1);
+  assert.equal(JSON.parse(notices[0].message).replyTo,'hola@refirely.com');
+  assert.equal(store.read('buyer').library.get('portugal-v1').bytes[0],42);
+});

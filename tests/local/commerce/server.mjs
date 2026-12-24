@@ -109,8 +109,8 @@ const server = createServer(async (req,res) => {
           res.writeHead(303,{Location:'/?signin=library'});
           return res.end();
         }
-        if (req.url === '/library') return res.end(content(libraryPage(account.status())));
         deliver();
+        if (req.url === '/library') return res.end(content(libraryPage(account.status(),inbox(store.db,uid))));
         return res.end(content(inboxPage(inbox(store.db,uid))));
       }
       if (req.url === '/' || req.url === '/?signin=library') {

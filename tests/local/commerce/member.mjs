@@ -65,7 +65,8 @@ export function overview(account,history){
     ${paid && !s.cancelled?`<details><summary>Manage subscription</summary><p>Cancellation stops renewal${s.upgrading?' and your scheduled switch':''}. Your plan remains active until ${date(s.end)}.</p>${action('cancel','Cancel renewal')}</details>`:''}</article>
     <article id="orders"><h2>My purchases</h2><p>Simulated checkouts only. Automatic renewals and plan switches are excluded.</p>
     ${history.map(o=>`<div class="row line"><div><b>${names[o.plan]}</b> · ${money(o.amount)}<br>Order ${esc(o.id.slice(0,8))} · ${date(o.created)} UTC</div>
-    ${o.fulfilled?'Paid · '+date(o.fulfilled):!pending(o)?'Expired':available(o.plan)?action('confirm','Confirm demo payment','order',o.id):'Pending · unavailable'}</div>`).join('') || 'No orders yet.'}</article>
+    ${o.fulfilled?'Paid · '+date(o.fulfilled)+(o.plan==='portugal' && s.library.includes('portugal-v1')
+      ? ' <a href="/library#portugal-v1">View purchased PDF</a>' : ''):!pending(o)?'Expired':available(o.plan)?action('confirm','Confirm demo payment','order',o.id):'Pending · unavailable'}</div>`).join('') || 'No orders yet.'}</article>
     <footer>Offline simulation · No real charges. Order dates use the checkout clock. Membership dates use the demo clock.
     ${s.access?action('advance','Advance to next demo date'):''}</footer>`;
 }

@@ -110,3 +110,11 @@ Open /pricing in the offline demo. Sign in from the Portugal page and return via
 Annual savings compare one annual payment against twelve monthly payments. Whole percentages round down. The comparison disappears if either plan is paused. Prices are illustrative USD amounts.
 
 Run node tests/local/commerce/storefront-preview.mjs > storefront-preview.html for an offline walkthrough with fictional data and embedded sample PDFs. The illustration saves no state and performs no authentication or billing.
+
+## Phase 4F — offline delivery rehearsal
+
+Run `bash run.sh test` with Node 24, project dependencies, Firebase CLI, Python Playwright, Chromium and Poppler. For a disposable Firebase CLI configuration use `XDG_CONFIG_HOME="$(mktemp -d)" bash run.sh test`. Use only fictional identities. The Portugal demo uses a short fixture PDF and demo terms. Never publish this test server or use its prices as the live catalogue.
+
+A fulfilled Portugal order links from My purchases to the saved edition in My Library. The file insert also queues a notice. A worker prepares the local inbox preview. The customer can download independently of email. After five failed attempts the owner can request another notice, subject to the one-minute limit. The notice points to the library and carries no file link or sign-in credentials.
+
+Before production, reconcile terms with the live catalogue, verify the buyer email, check payment capture and order ownership on a trusted backend, store the actual edition privately and recheck access on each download. Test full refunds and independent rights. Establish a real authenticated library route before using an absolute HTTPS link in email. Configure a send-only Workspace integration for hola@refirely.com and verify sender authentication, duplicate prevention, bounce handling and delivery to an approved test inbox. The local inbox has no outbound transport.

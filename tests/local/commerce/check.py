@@ -68,9 +68,16 @@ try:
         auth(other,'birch')
         assert other.request.get(url).status==403 and 'PT-R7' not in other.content()
         assert other.request.post(base+'/',form={'action':'redeem','edition':'portugal-v1'}).status==403
+        a.goto(base+'/member')
+        a.get_by_text('View purchased PDF',exact=True).click(timeout=4000)
+        assert a.url==base+'/library#portugal-v1'
+        assert 'PDF ready' in a.content() and 'Delivery notice ready' in a.content()
+        assert pdf(a,'Download portugal-v1')==text
         a.goto(base+'/inbox')
         assert a.get_by_text('Your Portugal dossier is ready').count()==1
         assert 'hola@refirely.com' in a.content()
+        assert not a.locator('a[href^="/library/"]').count()
+        assert 'PT-R7' not in a.content()
         a.get_by_text('Open My Library',exact=True).click()
         assert a.url==base+'/library'
         assert pdf(a,'Download portugal-v1')==text

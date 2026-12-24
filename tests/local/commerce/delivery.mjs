@@ -19,15 +19,15 @@ export function resend(db,uid,edition,now=Date.now()) {
   requireThat(editions.includes(edition));
   const result=db.prepare(`INSERT INTO delivery_queue(uid,edition,created)
     SELECT uid,edition,? FROM files WHERE uid=? AND edition=? AND NOT EXISTS
-    (SELECT 1 FROM delivery_queue WHERE uid=? AND edition=? AND (ready IS NULL OR created>?))`)
+    (SELECT 1 FROM delivery_queue WHERE uid=? AND edition=? AND ((ready IS NULL AND attempts<5) OR created>?))`)
     .run(now,uid,edition,uid,edition,now-60000);
   requireThat(result.changes===1,'Wait one minute or check access');
 }
 
 export function notice(edition) {
   requireThat(editions.includes(edition));
-  return {sender:'ReFIREly <hola@refirely.com>',subject:'Your Portugal dossier is ready',
-    body:`Portugal · Edition ${edition.split('-')[1]}. Sign in with the account you used at checkout. You can download your saved edition again without using another credit.`,
+  return {sender:'ReFIREly <hola@refirely.com>',replyTo:'hola@refirely.com',subject:'Your Portugal dossier is ready',
+    body:`Portugal · Edition ${edition.split('-')[1]}. Sign in to the account you used to save this dossier. Open My Library to download your PDF whenever you need it. Repeat downloads are free.`,
     path:'/library'};
 }
 
