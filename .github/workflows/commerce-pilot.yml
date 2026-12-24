@@ -1,0 +1,61 @@
+name: Private commerce pilot
+on:
+  push:
+    branches: [staging/commerce-test]
+    paths: ['services/commerce/**', '.github/workflows/commerce-pilot.yml', 'src/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - working-directory: services/commerce
+        env:
+          METADATA_SERVER_DETECTION: none
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          npm ci --ignore-scripts --no-audit
+          node --check pilot.mjs
+          npx --yes firebase-tools@14.27.0 emulators:exec --project demo-refirely --only firestore "npm test"
+          docker build -f Dockerfile.pilot -t pilot-check .
+  deploy:
+    if: github.repository_id == '1493963818' && github.ref == 'refs/heads/staging/commerce-test' && vars.PILOT_RELEASE_SHA == github.sha
+    needs: verify
+    environment: commerce-pilot
+    concurrency: commerce-pilot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      IMAGE: asia-south1-docker.pkg.dev/refirely2026/commerce-pilot/reader
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: docker build -f services/commerce/Dockerfile.pilot -t "$IMAGE:$GITHUB_SHA" services/commerce
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.PILOT_PROVIDER }}
+          service_account: commerce-pilot-deployer@refirely2026.iam.gserviceaccount.com
+          project_id: refirely2026
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - run: |
+          gcloud auth configure-docker asia-south1-docker.pkg.dev --quiet
+          docker push "$IMAGE:$GITHUB_SHA"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:$GITHUB_SHA")
+          [[ "$digest" == "$IMAGE@sha256:"* ]]
+          gcloud run deploy commerce-pilot-reader --project=refirely2026 --region=asia-south1 \
+            --service-account=refirely-commerce@refirely2026.iam.gserviceaccount.com \
+            --image="$digest" --ingress=internal --no-allow-unauthenticated \
+            --min-instances=0 --max-instances=1 --quiet
