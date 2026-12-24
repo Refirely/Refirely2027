@@ -1,3 +1,4 @@
+import {ReadingList} from './ReadingList';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { ScoutTrip, ScoutScheduledItineraryItem, UserAccount } from '../types';
@@ -33,6 +34,7 @@ import {
 import { motion } from 'motion/react';
 
 export type UserDashboardTab =
+  | 'library'
   | 'overview'
   | 'financials'
   | 'matcher'
@@ -185,7 +187,7 @@ export const UserDashboard: React.FC = () => {
       const saved = localStorage.getItem('refirely_user_dashboard_tab') as string | null;
       if (
         saved &&
-        ['overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(saved)
+        ['overview', 'library', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(saved)
       ) {
         return saved as UserDashboardTab;
       }
@@ -199,7 +201,7 @@ export const UserDashboard: React.FC = () => {
       const requestedTab = customEvent.detail;
       if (
         requestedTab &&
-        ['overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(
+        ['overview', 'library', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(
           requestedTab
         )
       ) {
@@ -599,6 +601,11 @@ export const UserDashboard: React.FC = () => {
       activeClass: 'bg-slate-900 text-white shadow-sm',
     },
     {
+      id: 'library', label: 'My Library', shortLabel: 'Library', badge: 'PDF',
+      icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
+      activeClass: 'bg-teal-700 text-white shadow-sm',
+    },
+    {
       id: 'financials',
       label: 'Financials',
       shortLabel: 'Financials',
@@ -834,6 +841,7 @@ export const UserDashboard: React.FC = () => {
             <span aria-hidden="true">/</span>
             <span className="text-slate-900 font-bold truncate">
               {activeTab === 'overview' && 'Executive Overview'}
+              {activeTab === 'library' && 'Saved dossiers & purchase history'}
               {activeTab === 'financials' && '5-Scheme Financial Portfolio & Net Worth Ledger'}
               {activeTab === 'matcher' && 'Haven Matcher AI & Visa Eligibility'}
               {activeTab === 'scout' && `Saved Scout & Hop Roadmaps (${savedScoutTrips.length})`}
@@ -921,6 +929,7 @@ export const UserDashboard: React.FC = () => {
       </div>
 
       {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}
+      {(activeTab === 'library' || activeTab === 'all') && <ReadingList dashboard/>}
       {(activeTab === 'overview' || activeTab === 'profile' || activeTab === 'all') && (
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 text-white p-4 sm:p-5 shadow-md shadow-indigo-950/15">
           <div className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-400/20 blur-2xl" />

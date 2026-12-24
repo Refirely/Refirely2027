@@ -773,6 +773,14 @@ export const AdminDossierManagerModule: React.FC<AdminDossierManagerModuleProps>
         </div>
       )}
 
+      <aside className="rounded-2xl border border-indigo-100 bg-indigo-50 p-4 text-sm text-indigo-950">
+        <strong>Storefront preview · Payments unavailable</strong>
+        <p className="mt-1">{resolvedProducts.filter(p=>p.isVisibleOnStorefront).length} visible editions · {resolvedProducts.filter(p=>p.isVisibleOnStorefront && p.accessMode==='paid_premium').length} listed as Premium. Catalogue settings do not process payments.</p>
+        <div className="mt-2 flex flex-wrap gap-4 font-bold text-indigo-700">
+          <a href="/dossiers" target="_blank" rel="noopener noreferrer">Review storefront ↗</a>
+          <a href="/pricing" target="_blank" rel="noopener noreferrer">Review proposed plans ↗</a>
+        </div>
+      </aside>
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">

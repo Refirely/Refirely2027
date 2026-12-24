@@ -116,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             className="flex items-center gap-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl group shrink-0 py-1"
             aria-label="ReFIREly Home"
           >
-            {currentView === "dossier-pdf" ? (<>
+            {currentView === "dossier-pdf" || showAndroidPreviewToggle ? (<>
               <span className="min-[380px]:hidden"><BrandLogo variant="icon" size="md" /></span>
               <span className="hidden min-[380px]:block"><BrandLogo variant="full" size="md" /></span>
             </>) : <BrandLogo variant="full" size="md" />}
@@ -171,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             >
               <span>📱</span>
               <span className="hidden xl:inline">Android</span>
-              <span className={currentView === "dossier-pdf" ? "max-[410px]:sr-only" : undefined}>App</span>
+              <span className="max-[410px]:sr-only">App</span>
             </button>
           )}
 
