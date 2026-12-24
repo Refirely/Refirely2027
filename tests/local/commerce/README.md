@@ -1,6 +1,6 @@
-# Phase 2B.2 | Portugal sandbox
+# Phase 2B.3 | Portugal sandbox
 
-Run from the repository root with Node 24, installed project dependencies, Firebase CLI 14.27, Python 3 with Playwright, /usr/bin/chromium and pdftotext. Leave 9099 and 5186 free.
+Run from the repository root with Node 24, installed project dependencies, Firebase CLI 14.27, Python 3 with Playwright, /usr/bin/chromium and pdftotext. Interactive sessions use 9099 and 5186. Automated checks use 9198 and 5187 in a disposable copy.
 
     bash tests/local/commerce/run.sh test
     bash tests/local/commerce/run.sh demo
@@ -34,12 +34,28 @@ The separate launcher connects to Razorpay for one fictional Portugal purchase a
 3. Open http://127.0.0.1:5186 in the same machine’s browser. Create a disposable fictional account, choose Create Razorpay test order and Open Test Mode checkout. Use [Razorpay test methods](https://razorpay.com/docs/payments/payment-gateway/web-integration/standard/integration-steps/) exclusively. Exercise failure first and verify the library remains locked. Then use a successful test method. Use Check payment status if the callback is lost or payment is still authorized. Access requires a matching captured payment with zero refunds.
 4. Verify the personal PDF and sign out. Stop the server with Ctrl+C and allow export to finish. All local Auth accounts and test reports are fictional. Real Razorpay test orders remain in the merchant’s Test Mode history.
 
-The dedicated checkout page uses Razorpay Standard Checkout and a server-signed response check. The server creates orders via POST /v1/orders and verifies capture via GET /v1/payments/{id} or GET /v1/orders/{id}/payments. Secrets stay server-side. The simulator confirmation routes are disabled. If order creation times out or returns an invalid response, check the merchant test records by receipt before retrying. The local order stays blocked for manual reconciliation. After 15 minutes the checkout page stops opening, while status checks remain available. File generation can be retried for an already verified purchase.
+The dedicated checkout page uses Razorpay Standard Checkout and a server-signed response check. The server creates orders via POST /v1/orders and verifies capture via GET /v1/payments/{id} or GET /v1/orders/{id}/payments. Secrets stay server-side. The simulator confirmation routes are disabled. If creation is interrupted, the worker looks up the original receipt. Zero or ambiguous matches require manual review. No second order is posted. After 15 minutes the checkout page stops opening, while status checks remain available. File generation can be retried for an already verified purchase.
 
 Automated tests replace both the external script and API with fixtures. They cannot confirm merchant activation, hosted Checkout compatibility, actual capture settings or network access. Do not run fixture.mjs outside the disposable test harness.
 
-## Next stage
+## Phase 2B.3 | Recovery while the test server runs
 
-Verify real Test Mode responses, then add asynchronous webhook processing, reconciliation for ambiguous creation, refunds and dispute states. The current subscription buttons only simulate periods and do not implement recurring mandates.
+The worker checks up to 20 due orders per sweep, on startup and every 15 seconds. New checkouts are polled about every 30 seconds. Delivered and older orders normally refresh every 15 minutes. Errors back off to 15 minutes. Stopping the server pauses recovery. Confirmed captures are saved before rendering. If a PDF fails, the next attempt rechecks payment and retries delivery. Closing the browser requires no new purchase. Only one Portugal package per account and test key is supported. Repurchase after a refund needs a new fictional account.
+
+The worker only looks up local test receipts, provider orders and payments. The API determines access. An authorization alone grants nothing. Multiple captures need review. Processed refunds must match the payment ID, currency and aggregate refunded amount. Ambiguous data, including more refunds than the first 100 can reconcile, requires review. Partial refunds preserve previously issued access pending review. A full processed refund ends the single-country right and removes the stored library file. Copies already downloaded cannot be recalled. This service never initiates a refund.
+
+### Test notifications
+
+Optional private runtime variable `RAZORPAY_TEST_WEBHOOK_SECRET` must be distinct from the API secret and at least 16 characters. Without it the local POST /webhooks/razorpay-test endpoint returns 503. Verify signatures over unmodified request bytes. The database stores an event ID and payload digest and schedules a provider check in one transaction. Repeated notifications cannot grant access directly. Polling covers dropped, early and out-of-order events.
+
+The endpoint is loopback only. No merchant dashboard configuration or public forwarding is included. Before external testing, authorize a dedicated HTTPS test endpoint exposing only this handler and preserving the expected upstream host and raw bytes. Never expose the demo server or emulator. In the merchant's Test Mode only, subscribe to payment.captured, payment.failed, order.paid, refund.created, refund.processed and refund.failed. Verify real notifications, retries, a closed checkout and test refunds against a dedicated fictional order before release.
+
+### Private local report
+
+Run `node tests/local/commerce/report.mjs` from the repository root under the same OS account and state directory after starting the upgraded Test Mode server. For an offline report use `(umask 077; node tests/local/commerce/report.mjs --html > "$HOME/refirely-test-orders.html")`. It reads the local SQLite file in read-only mode. No customer-facing report URL exists. The report spans local test runs and shows truncated receipts, amounts, delivery, last check and review flags. Net excludes fees and taxes. It is not a settlement report.
+
+## Remaining work
+
+Confirm the integration with external Test Mode events before rollout. The current subscription buttons only simulate periods and do not implement recurring mandates.
 
 A production release also needs verified Firebase sessions, shared durable storage, private file delivery, monitoring and removal of premium fields from public outputs. The existing site, full free PDF, admin tools and 90-day transition remain unchanged.

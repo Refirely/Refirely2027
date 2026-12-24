@@ -22,14 +22,14 @@ if [[ "${1:-test}" == razorpay-test ]]; then
   (
     export RAZORPAY_TEST_KEY_ID RAZORPAY_TEST_KEY_SECRET
     exec node --input-type=module -e '
-      const {RAZORPAY_TEST_KEY_ID,RAZORPAY_TEST_KEY_SECRET} = process.env;
-      process.stdout.write(JSON.stringify({RAZORPAY_TEST_KEY_ID,RAZORPAY_TEST_KEY_SECRET}));
+      const {RAZORPAY_TEST_KEY_ID,RAZORPAY_TEST_KEY_SECRET,RAZORPAY_TEST_WEBHOOK_SECRET} = process.env;
+      process.stdout.write(JSON.stringify({RAZORPAY_TEST_KEY_ID,RAZORPAY_TEST_KEY_SECRET,RAZORPAY_TEST_WEBHOOK_SECRET}));
     ' > "$work/test-config.json"
   ) &
   writer=$!
   trap 'jobs -pr | grep -qx "$writer" && kill "$writer" || true; rm -rf "$work"' EXIT
 fi
-unset RAZORPAY_TEST_KEY_ID RAZORPAY_TEST_KEY_SECRET
+unset RAZORPAY_TEST_KEY_ID RAZORPAY_TEST_KEY_SECRET RAZORPAY_TEST_WEBHOOK_SECRET
 cp *.mjs *.py "$work/"
 ln -s "$PWD/../../../node_modules" "$work/node_modules"
 cd "$work"
@@ -38,7 +38,10 @@ export CI=true GCLOUD_PROJECT=demo-refirely
 unset RF_DEMO_DB RF_TEST_STATE
 opts=()
 case "${1:-test}" in
-  test) node --test *.test.mjs; task="python check.py && python checkout.py" ;;
+  test)
+    # Only alter the disposable test copy. Keep interactive sessions isolated.
+    sed -i 's/5186/5187/g;s/9099/9198/g' server.mjs fixture.mjs check.py checkout.py firebase.json
+    node --test *.test.mjs; task="python check.py && python checkout.py" ;;
   razorpay-test)
     state="$state-razorpay"
     mkdir -p "$state"

@@ -3,7 +3,7 @@ import { createHmac, timingSafeEqual, randomUUID, randomBytes } from 'node:crypt
 import { requireThat } from './ledger.mjs';
 
 const sign = (key, bytes) => createHmac('sha256', key).update(bytes).digest();
-function verify(key, bytes, signature) {
+export function verify(key, bytes, signature) {
   requireThat(Buffer.isBuffer(key) && key.length > 0 && typeof signature === 'string'
     && /^[a-f0-9]{64}$/.test(signature));
   requireThat(timingSafeEqual(sign(key, bytes), Buffer.from(signature, 'hex')));

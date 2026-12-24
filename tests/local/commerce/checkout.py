@@ -1,5 +1,5 @@
 """Run only in the disposable copy, with fictional API and browser fixtures."""
-import secrets, subprocess, time, urllib.request
+import hmac, secrets, subprocess, time, urllib.request
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -53,6 +53,22 @@ try:
             a.get_by_text('Download portugal-v1').click()
         assert 'maple' in subprocess.check_output(['pdftotext',result.value.path(),'-']).decode()
         print('PASS offline Test Mode UI, simulator disabled, failed checkout locked, verified PDF delivered')
+        body=b'{"event":"refund.processed","payload":{"refund":{"entity":{"payment_id":"pay_ABC"}}}}'
+        sig=hmac.digest(Path('fixture-hook').read_bytes(),body,'sha256').hex()
+        def notify(raw):
+            return a.request.post(base+'/webhooks/razorpay-test',data=raw,headers={
+                'content-type':'application/json','x-razorpay-event-id':'evt_fixture','x-razorpay-signature':sig}).status
+        assert notify(body+b' ')==403
+        assert a.request.get(base+'/library/portugal-v1').status==200
+        Path('processed-fixture').touch()
+        assert notify(body)==204 and notify(body)==204
+        for _ in range(30):
+            if a.request.get(base+'/library/portugal-v1').status==403: break
+            a.wait_for_timeout(100)
+        a.reload()
+        assert 'Full test refund processed' in a.content() and 'PT-R7' not in a.content()
+        assert a.request.get(base+'/library/portugal-v1').status==403
+        print('PASS webhook HTTP signature, duplicate acknowledgement and confirmed refund revocation')
         b.close()
 finally:
     server.terminate()

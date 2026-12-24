@@ -50,7 +50,9 @@ test('Test Mode order ownership, deduplication, callback and retry after render 
   await orders.finish('one',id,null,()=>Buffer.of(1));
   await orders.finish('one',id,callback,()=>assert.fail());
   assert.equal(store.read('one').library.size,1);
-  assert.equal(calls.length,2);
+  assert.equal(calls.length,3);
+  assert.equal(calls[1],calls[2]);
+  assert.ok(calls[2].endsWith('/payments/pay_ABC'));
 });
 
 test('lost callback recovered using provider order payments',async t=>{

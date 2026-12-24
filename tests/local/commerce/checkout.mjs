@@ -1,11 +1,15 @@
 import { requireThat } from './ledger.mjs';
 
 export function offer(order) {
+  if (order?.state === 'refunded') return '<article>Full test refund processed. Portugal access and downloads have ended.</article>';
+  if (order?.state === 'partial') return '<article>Partial refund under review. Please do not pay again.</article>';
   if (order?.delivered) return '<article>Test payment verified. Your Portugal edition is in My Library.</article>';
   const button = (action,text) => `<form method="post"><input type="hidden" name="order" value="${order?.id || ''}"><button name="action" value="${action}">${text}</button></form>`;
   const actions = !order ? button('start','Create Razorpay test order') :
     !order.provider ? 'Order creation needs review. Do not pay again.' :
     order.payment ? button('sync','Retry PDF delivery') :
+    order.state === 'authorized' || Date.now()-order.created >= 900000 ?
+    'Check the existing order before any further payment.'+button('sync','Check payment status') :
     '<a href="/checkout">Open Test Mode checkout</a>'+button('sync','Check payment status');
   return `<article><h2>Portugal · ₹499 test amount</h2>
     <p>One PDF and 12 months of simulated access. Only use fictional details and Razorpay test methods.</p>
@@ -13,7 +17,7 @@ export function offer(order) {
 }
 
 export function checkout(order,key,nonce) {
-  requireThat(order?.provider && !order.payment && Date.now()-order.created < 900000);
+  requireThat(order?.provider && order.state !== 'authorized' && !order.payment && Date.now()-order.created < 900000);
   const options = {key,order_id:order.provider,amount:order.amount,currency:order.currency,
     name:'ReFIREly Test Mode',description:'Portugal demonstration',retry:{enabled:false}};
   return `<!doctype html><html lang="en"><meta charset="utf-8">
@@ -41,7 +45,7 @@ export function checkout(order,key,nonce) {
         }
         form.submit();
       };
-      options.modal={ondismiss:()=>message.textContent='Checkout closed. Check the order before trying again.'};
+      options.modal={ondismiss:()=>{if(!message.textContent.startsWith('Payment failed')) message.textContent='Checkout closed. Check the order before trying again.';}};
       button.disabled=false; message.textContent='Ready for test payment';
       button.onclick=()=>{
         button.disabled=true;

@@ -1,3 +1,4 @@
+import { receive } from './webhook.mjs';
 import { testGateway, TestOrders } from './razorpay.mjs';
 import { checkout, offer } from './checkout.mjs';
 import { readFileSync } from 'node:fs';
@@ -14,9 +15,21 @@ const host = '127.0.0.1:5186';
 const sessions = new Map();
 process.umask(0o077);
 const test = process.argv[2] === '--razorpay-test';
-const gateway = test && testGateway(JSON.parse(readFileSync('test-config.json','utf8')));
+const config = test && JSON.parse(readFileSync('test-config.json','utf8'));
+const gateway = test && testGateway(config);
+const webhook = config.RAZORPAY_TEST_WEBHOOK_SECRET;
+if (webhook) requireThat(webhook.length >= 16 && webhook !== config.RAZORPAY_TEST_KEY_SECRET);
+const webhookKey = webhook && Buffer.from(webhook);
 const store = new Store(test ? (process.env.RF_TEST_STATE || '.') + '/razorpay-test.sqlite' : process.env.RF_DEMO_DB || 'orders.sqlite');
 const orders = test && new TestOrders(store,gateway);
+
+function reconcile() {
+  orders.sweep(pdf).catch(()=>console.warn('Test reconciliation needs review'));
+}
+if (test) {
+  setInterval(reconcile,15000).unref();
+  reconcile();
+}
 
 async function login(action, name, password) {
   requireThat(/^[a-z]{3,20}$/.test(name) && password.length >= 8);
@@ -37,6 +50,12 @@ const server = createServer(async (req,res) => {
   res.setHeader('Content-Type','text/html; charset=utf-8');
   try {
     requireThat(req.headers.host === host);
+    if (test && req.method === 'POST' && req.url === '/webhooks/razorpay-test') {
+      if (!webhookKey) { res.writeHead(503); return res.end(); }
+      if (await receive(req,orders,webhookKey)) setImmediate(reconcile);
+      res.writeHead(204);
+      return res.end();
+    }
     const token = req.headers.cookie?.match(/(?:^|; )rf_demo=([a-f0-9-]+)/)?.[1];
     const session = sessions.get(token);
     if (session && session.expires <= Date.now()) sessions.delete(token);
@@ -81,7 +100,7 @@ const server = createServer(async (req,res) => {
       requireThat(member);
       if (test && action !== 'logout') {
         requireThat(['start','verify','sync'].includes(action));
-        if (action === 'start') await orders.start(uid);
+        if (action === 'start') await orders.start(uid,member.name);
         else await orders.finish(uid,form.get('order'),
           action === 'verify' ? Object.fromEntries(form) : null,render);
       } else switch (action) {
