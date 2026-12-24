@@ -1041,7 +1041,7 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
             Country Relocation &amp; FIRE PDF Dossiers ({UNIQUE_COUNTRIES.length} Editions)
           </h2>
           <p className="mt-2 text-sm text-slate-600">
-            Free 6-page previews and 1-page indexes are available immediately for every destination. Signed-in members currently unlock full PDF editions free.
+            Free 6-page previews and 1-page indexes are available immediately for every destination. Signed-in members currently unlock full PDF editions free. Paid checkout is coming soon. See the <a href="/delivery-policy">digital delivery</a> and <a href="/refund-policy">refund policies</a>.
           </p>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -1058,7 +1058,7 @@ function renderStaticViewPage(viewKey: StaticPageSeoConfig['view']): RenderResul
                   <tr key={c.id}>
                     <td className="px-3 py-2 font-semibold">
                       <a href={`/dossier/${encodeURIComponent(c.id)}`} className="text-indigo-700 hover:underline">
-                        {c.flag} {c.name} Master Dossier
+                        {c.flag} {c.name} Dossier
                       </a>
                     </td>
                     <td className="px-3 py-2 text-slate-600">{getCountryContinentLabel(c)}</td>

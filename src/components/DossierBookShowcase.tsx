@@ -134,7 +134,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
         type="button"
         onClick={onOpenEdition}
         disabled={!onOpenEdition}
-        aria-label={`Open ${country.name} ${pageCount}-page PDF dossier preview and download page`}
+        aria-label={`Open ${country.name} approximately ${pageCount}-page PDF dossier preview and download page`}
         className={`relative block w-full aspect-[3/4] text-left rounded-r-xl rounded-l-[4px] ${
           onOpenEdition ? 'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2' : 'cursor-default'
         }`}
@@ -307,7 +307,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
             {/* Quiet footer stripe inside the cover */}
             <div className="pt-2.5 mt-1 border-t border-white/20 flex items-center justify-between gap-2 text-[9px] font-semibold text-slate-200/95">
               <span className="font-mono tracking-tight">{freshness.editionVersion}</span>
-              <span className="whitespace-nowrap">{pageCount} Pages · PDF</span>
+              <span className="whitespace-nowrap">About {pageCount} Pages · PDF</span>
             </div>
           </div>
         </div>
@@ -370,7 +370,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
 
           {/* Quiet zero-pill editorial specs */}
           <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600">
-            <span className="font-semibold text-slate-900">{pageCount} Formatted Pages</span>
+            <span className="font-semibold text-slate-900">About {pageCount} Formatted Pages</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span>Charts &amp; Infographics</span>
             <span aria-hidden="true" className="text-slate-300">·</span>

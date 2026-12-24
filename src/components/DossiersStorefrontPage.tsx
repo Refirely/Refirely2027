@@ -26,6 +26,8 @@ import {
 } from '../data/dossierCatalogDefaults';
 import {
   formatDossierPrice,
+  isPromoCurrentlyActive,
+  plannedTierPrice,
   resolveAllDossierProducts,
 } from '../utils/dossierCatalogService';
 import { DossierBookShowcase } from './DossierBookShowcase';
@@ -47,25 +49,26 @@ const StorefrontBookCard: React.FC<{
 }> = ({ product, currency, index, onOpen }) => {
   const { country } = product;
   const priceInfo = product.prices[currency];
+  const freeAccess = product.accessMode === 'public_free' || product.accessMode === 'registered_free';
   const isPaidHolding =
     product.accessMode === 'paid_premium' && !priceInfo.isFree && !product.isCheckoutReady;
 
   const ctaLabel =
     product.accessMode === 'public_free'
-      ? 'Free Download'
+      ? 'Open free edition'
       : product.accessMode === 'registered_free'
-      ? 'Member Free PDF'
+      ? 'Open free member edition'
       : product.accessMode === 'preview_only'
       ? 'Preview Edition'
       : priceInfo.isFree
       ? 'Free Promo Offer'
       : product.isCheckoutReady
-      ? 'View & Buy PDF'
-      : 'Preview / Soon';
+      ? 'View edition'
+      : 'Preview edition';
 
   const badgeText =
     product.badge ||
-    (priceInfo.hasPromoDiscount && priceInfo.promoLabel
+    (!freeAccess && priceInfo.hasPromoDiscount && priceInfo.promoLabel
       ? priceInfo.promoLabel
       : product.featured
       ? 'Featured'
@@ -104,13 +107,14 @@ const StorefrontBookCard: React.FC<{
           >
             {formatDossierPrice(priceInfo.effective, currency)}
           </span>
-          {priceInfo.hasPromoDiscount && (
+          {!freeAccess && priceInfo.hasPromoDiscount && (
             <span className="text-[11px] text-slate-400 line-through tabular-nums font-mono">
               {formatDossierPrice(priceInfo.base, currency)}
             </span>
           )}
         </div>
 
+        <p className="text-xs text-slate-600 font-medium">{product.editionLabel} · Digital PDF</p>
         {isPaidHolding && (
           <p className="text-[10px] font-semibold text-amber-700 flex items-center justify-center gap-1">
             <Lock className="w-2.5 h-2.5" />
@@ -131,6 +135,10 @@ const StorefrontBookCard: React.FC<{
               <ArrowRight className="w-3.5 h-3.5 shrink-0" />
             )}
             <span>{ctaLabel}</span>
+          </button>
+          <button type="button" onClick={onOpen} aria-label={`Preview and contents for ${country.name}`}
+            className="block mx-auto py-2 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer">
+            Free preview &amp; contents →
           </button>
         </div>
       </div>
@@ -165,14 +173,23 @@ export const DossiersStorefrontPage: React.FC = () => {
     return map;
   }, [dossierDownloads]);
 
+  const promo = dossierStoreSettings.globalPromo;
+  const [now, setNow] = useState(Date.now);
+  React.useEffect(() => {
+    const timer = window.setInterval(() => setNow(Date.now()), 60000);
+    return () => window.clearInterval(timer);
+  }, []);
+  const promoActive = isPromoCurrentlyActive(promo, now);
+  const discount = promoActive ? (promo.makeAllFree ? 100 : promo.discountPercent ?? 0) : 0;
+
   const publishedProducts = useMemo(
     () =>
       resolveAllDossierProducts(
         countries,
         dossierStoreSettings,
-        dossierCatalogOverrides
+        dossierCatalogOverrides, now
       ).filter(p => p.isVisibleOnStorefront),
-    [countries, dossierStoreSettings, dossierCatalogOverrides]
+    [countries, dossierStoreSettings, dossierCatalogOverrides, now]
   );
 
   const continents = useMemo(() => {
@@ -299,10 +316,9 @@ export const DossiersStorefrontPage: React.FC = () => {
               </h1>
 
               <p className="text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">
-                Illustrated, printable PDF research editions covering visas, living budgets,
-                healthcare, housing, taxation, safety advisories, and city guides across{' '}
-                {publishedProducts.length} countries and territories. Instant digital delivery—no
-                physical shipping.
+                Compare living costs, visas, healthcare and taxes across {publishedProducts.length} countries
+                and territories. Open any edition for a free six-page preview and one-page contents index.
+                No sign-in needed for either sample.
               </p>
 
               {/* Currency Switcher + Quick Notes */}
@@ -315,6 +331,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                   {DOSSIER_CURRENCIES.map(curr => (
                     <button
                       key={curr}
+                      aria-pressed={dossierDisplayCurrency === curr}
                       type="button"
                       onClick={() => setDossierDisplayCurrency(curr)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
@@ -331,7 +348,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 {!dossierStoreSettings.checkoutEnabled && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Paid checkout launching soon — free member PDFs active</span>
+                    <span>Paid checkout coming soon · Free member editions available</span>
                   </span>
                 )}
               </div>
@@ -343,7 +360,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="lg:col-span-5 flex flex-col items-center"
+                className="lg:col-span-5 flex flex-col items-center [&_p.text-slate-500]:text-slate-300"
               >
                 <DossierBookShowcase
                   country={featuredProducts[0].country}
@@ -359,7 +376,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 >
                   <Star className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
                   <span>
-                    Inspect {featuredProducts[0].country.name} Edition (
+                    Preview {featuredProducts[0].country.name} Edition (
                     {formatDossierPrice(
                       featuredProducts[0].prices[dossierDisplayCurrency].effective,
                       dossierDisplayCurrency
@@ -375,21 +392,48 @@ export const DossiersStorefrontPage: React.FC = () => {
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
-        {/* Global Promo Banner if active */}
-        {dossierStoreSettings.globalPromo.enabled &&
-          dossierStoreSettings.globalPromo.label && (
-            <div className="rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-              <div className="flex items-center gap-2 text-xs sm:text-sm font-bold">
-                <Sparkles className="w-4 h-4 text-amber-300 shrink-0" />
-                <span>{dossierStoreSettings.globalPromo.label}</span>
-              </div>
-              {dossierStoreSettings.globalPromo.makeAllFree && (
-                <span className="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white text-emerald-800">
-                  All Dossiers FREE
-                </span>
+        <section aria-labelledby="edition-prices" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="edition-prices" className="text-xl font-black tracking-tight text-slate-900">
+              {dossierStoreSettings.checkoutEnabled ? 'Edition prices' : 'Planned edition prices'}
+            </h2>
+            <span className="text-xs text-slate-600 font-bold">Per dossier · {dossierDisplayCurrency}</span>
+          </div>
+          {discount > 0 && (
+            <div className="rounded-xl bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-700 text-white px-4 py-3 text-sm font-bold">
+              {promo.label || 'Introductory offer'} · {discount}% off listed prices
+              {promo.endsAt && Number.isFinite(Date.parse(promo.endsAt)) && (
+                <span> · Ends {new Date(promo.endsAt).toLocaleString()}</span>
               )}
             </div>
           )}
+          <div className="grid gap-3 sm:grid-cols-3" aria-live="polite">
+            {DOSSIER_PRICING_TIER_IDS.map(id => {
+              const tier = dossierStoreSettings.pricingTiers[id];
+              const base = tier.prices[dossierDisplayCurrency];
+              const price = plannedTierPrice(base, dossierDisplayCurrency, discount);
+              return (
+                <div key={id} className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-teal-800">{tier.label}</p>
+                  <p className="my-1 flex flex-wrap items-baseline gap-2">
+                    <strong className="text-xl font-black tabular-nums">{formatDossierPrice(price, dossierDisplayCurrency)}</strong>
+                    {price < base && <s className="text-sm text-slate-500">{formatDossierPrice(base, dossierDisplayCurrency)}</s>}
+                  </p>
+                  <p className="text-xs text-slate-600 leading-relaxed">{tier.description}</p>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-sm text-slate-600">
+            Editions and offers vary by destination. Check the label below each cover for current access.
+            Free member editions remain free when you sign in.
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-bold text-indigo-700">
+            <a href="/delivery-policy" className="hover:underline">Digital delivery</a>
+            <a href="/refund-policy" className="hover:underline">Refunds &amp; cancellations</a>
+            <a href="#dossier-faq" className="hover:underline">Common questions</a>
+          </div>
+        </section>
 
         {/* Filter & Search Bar */}
         <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs space-y-3">
@@ -540,6 +584,21 @@ export const DossiersStorefrontPage: React.FC = () => {
             </button>
           </div>
         )}
+
+        <section id="dossier-faq" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6">
+          <h2 className="text-xl font-black mb-3">Before you download</h2>
+          {[
+            ['What can I preview?', 'Open a country edition and choose the six-page preview or one-page contents index. Both are free without signing in.'],
+            ['Why do I see prices and free editions?', 'The three tiers describe planned pricing. A free member edition costs nothing when you sign in. No payment details are needed for a free download.'],
+            ['How do I receive my dossier?', 'Download the PDF directly in your browser. Save a copy for offline reading or printing. No physical book is shipped.'],
+            ['What if my download fails?', 'Try the download again with the same account. If you still need help, contact hola@refirely.com with the country and edition.'],
+          ].map(([question, answer]) => (
+            <details key={question} className="border-t border-slate-200 py-3 text-sm">
+              <summary className="cursor-pointer font-bold text-indigo-900">{question}</summary>
+              <p className="mt-2 text-slate-600">{answer}</p>
+            </details>
+          ))}
+        </section>
 
         {/* Transparent Digital-Product Footer Notice */}
         <section className="bg-white border border-slate-200/90 rounded-2xl p-5 text-xs text-slate-600 flex flex-col sm:flex-row sm:items-center justify-between gap-4">

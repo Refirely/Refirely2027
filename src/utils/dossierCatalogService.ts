@@ -83,6 +83,10 @@ function isEnumValue<T extends string>(value: unknown, allowed: readonly T[]): v
 /**
  * Checks whether a promo configuration is currently enabled and not past `endsAt`.
  */
+export function plannedTierPrice(base: number, currency: DossierCurrency, discount: number): number {
+  return roundCurrencyValue(base * (1 - discount / 100), currency);
+}
+
 export function isPromoCurrentlyActive(
   promo: { enabled?: boolean; endsAt?: string } | undefined,
   nowMs: number = Date.now()
@@ -90,7 +94,7 @@ export function isPromoCurrentlyActive(
   if (!promo?.enabled) return false;
   if (!promo.endsAt) return true;
   const endMs = Date.parse(promo.endsAt);
-  if (Number.isNaN(endMs)) return true;
+  if (Number.isNaN(endMs)) return false;
   return nowMs <= endMs;
 }
 
@@ -290,8 +294,7 @@ export function resolveDossierProduct(
         effective = 0;
         promoLabel = safeSettings.globalPromo.label;
       } else if ((safeSettings.globalPromo.discountPercent ?? 0) > 0) {
-        const factor = 1 - (safeSettings.globalPromo.discountPercent ?? 0) / 100;
-        effective = roundCurrencyValue(base * factor, currency);
+        effective = plannedTierPrice(base, currency, safeSettings.globalPromo.discountPercent ?? 0);
         promoLabel = safeSettings.globalPromo.label;
       }
     }
