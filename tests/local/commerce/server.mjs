@@ -1,0 +1,92 @@
+import { createServer } from 'node:http';
+import { randomUUID } from 'node:crypto';
+import { Account, editions, plans, requireThat } from './ledger.mjs';
+import { pdf, preview, privateSections } from './dossier.mjs';
+import { page } from './view.mjs';
+
+if (process.env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:9099' ||
+    process.env.GCLOUD_PROJECT !== 'demo-refirely') throw Error('Local emulator required');
+const host = '127.0.0.1:5186';
+const sessions = new Map();
+const accounts = new Map();
+
+async function login(action, name, password) {
+  requireThat(/^[a-z]{3,20}$/.test(name) && password.length >= 8);
+  const method = action === 'register' ? 'signUp' : 'signInWithPassword';
+  const response = await fetch('http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1/accounts:' + method + '?key=demo', {
+    method:'POST', redirect:'error', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({email:name+'@example.invalid', password, returnSecureToken:true})
+  });
+  const {localId} = await response.json();
+  requireThat(response.ok && localId, 'Check fictional account or password');
+  if (!accounts.has(localId)) accounts.set(localId, new Account());
+  return {name, account:accounts.get(localId), expires:Date.now()+3600000};
+}
+
+const server = createServer(async (req,res) => {
+  res.setHeader('Cache-Control','private, no-store');
+  res.setHeader('X-Content-Type-Options','nosniff');
+  res.setHeader('Content-Security-Policy',"default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
+  res.setHeader('Content-Type','text/html; charset=utf-8');
+  try {
+    requireThat(req.headers.host === host);
+    const token = req.headers.cookie?.match(/(?:^|; )rf_demo=([a-f0-9-]+)/)?.[1];
+    const session = sessions.get(token);
+    if (session && session.expires <= Date.now()) sessions.delete(token);
+    const member = sessions.get(token);
+    const account = member?.account;
+    const render = id => pdf(id, member.name);
+    if (req.method === 'GET') {
+      if (req.url === '/') {
+        const detail = account?.status().access ? privateSections : [];
+        return res.end(page(member, preview, detail, editions, plans));
+      }
+      const id = req.url.slice('/library/'.length);
+      const free = req.url === '/preview';
+      const bytes = free ? pdf(null, member?.name) : account?.library.get(id)?.bytes;
+      requireThat(free || (req.url.startsWith('/library/') && editions.includes(id) && bytes));
+      res.setHeader('Content-Type','application/pdf');
+      res.setHeader('Content-Disposition','attachment; filename="'+(free?'portugal-preview':id)+'.pdf"');
+      return res.end(bytes);
+    }
+    requireThat(req.method === 'POST' && req.url === '/' && req.headers.origin === 'http://'+host);
+    let data = '';
+    for await (const chunk of req) {
+      data += chunk;
+      requireThat(data.length <= 2048);
+    }
+    const form = new URLSearchParams(data);
+    const action = form.get('action');
+    if (action === 'register' || action === 'login') {
+      requireThat(!member);
+      const user = await login(action, form.get('name') || '', form.get('password') || '');
+      const id = randomUUID();
+      sessions.set(id,user);
+      res.setHeader('Set-Cookie','rf_demo='+id+'; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600');
+    } else {
+      requireThat(member);
+      switch (action) {
+        case 'logout':
+          sessions.delete(token);
+          res.setHeader('Set-Cookie','rf_demo=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
+          break;
+        case 'buy': {
+          const plan = form.get('plan');
+          const id = account.order(plan);
+          account.capture(id, plans[plan], 'USD', render);
+          break;
+        }
+        case 'redeem': account.redeem(form.get('edition'), render); break;
+        case 'cancel': account.cancel(); break;
+        case 'advance': account.advance(); break;
+        default: throw Error();
+      }
+    }
+    res.writeHead(303,{Location:'/'});
+    res.end();
+  } catch {
+    res.writeHead(403);
+    res.end('Request declined. Check your demo sign-in, access and credits. <a href="/">Return to Portugal</a>');
+  }
+});
+server.listen(5186,'127.0.0.1',()=>console.log('Local demo http://'+host));

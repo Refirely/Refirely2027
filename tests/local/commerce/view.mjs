@@ -1,0 +1,51 @@
+const date = n => new Date(n).toISOString().slice(0,10);
+const form = (action,label,key,value) => `<form method="post">
+  ${key ? `<input type="hidden" name="${key}" value="${value}">` : ''}
+  <button name="action" value="${action}">${label}</button></form>`;
+
+export function page(member, preview, detail, editions, plans) {
+  const s = member?.account.status();
+  const offers = Object.entries(plans).filter(([k]) => k === 'portugal' ?
+    !(s?.countryEnd > s?.now) : !s?.plan);
+  const labels = {portugal:'Portugal v1 + 12 months online', monthly:'Monthly · 3 PDFs per month', annual:'Annual · 5 PDFs per month'};
+  return `<!doctype html><html lang="en"><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portugal | ReFIREly demo</title>
+  <style>
+  *{box-sizing:border-box}body{margin:auto;background:#f7f6ef;color:#133e35;font:16px/1.55 system-ui;max-width:1060px;padding:24px}
+  header,.row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  section,article{padding:22px;border-radius:16px;background:white;margin:14px 0}
+  section{background:#103831;color:#fff;padding:32px}section a{color:#bcf2d2}
+  h1,h2{font:normal 32px Georgia;margin:8px 0}h1{font-size:clamp(42px,8vw,86px)}
+  small{font-weight:bold;letter-spacing:1px}a{color:#086455}
+  .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr))}
+  input,button{font:inherit;padding:10px;border:1px solid #bacbc3;border-radius:9px;max-width:100%;margin:4px 0}
+  button{background:#145a48;color:white;cursor:pointer;border:0;padding:11px 15px}
+  button:hover{background:#083b30}aside{border-left:4px solid #cf914e;padding-left:16px;margin:24px 0}
+  </style>
+  <header><b>ReFIREly / Country intelligence</b><small>LOCAL DEMO · NO CHARGES</small>
+  ${member ? member.name+form('logout','Sign out') : ''}</header>
+  <section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
+  <p>${preview[0][1]}</p><a href="/preview">Download free 5-page preview</a></section>
+  ${member ? `<aside>Demo date ${date(s.now)} · ${s.plan ? 'Premium '+s.plan+' · '+s.credits+' credits remaining · '+(s.cancelled?'Ends ':'Renews ')+date(s.end)+' · Credit boundary '+date(s.reset) : 'Free Explorer'}
+  ${s.countryEnd>s.now ? '<br>Portugal access until '+date(s.countryEnd) : ''}
+  ${s.plan && !s.cancelled ? form('cancel','Cancel renewal') : ''}
+  ${s.access ? form('advance','Simulate next billing or expiry date') : ''}</aside>` :
+  `<article><b>Use a fictional account only</b>
+  <form method="post"><input required name="name" aria-label="Alias" placeholder="Alias (3–20 lowercase letters)" pattern="[a-z]{3,20}">
+  <input required type="password" name="password" aria-label="Test password" minlength="8" placeholder="Test password (8+ characters)">
+  <button name="action" value="register">Create demo account</button>
+  <button name="action" value="login">Sign in</button></form></article>`}
+  <div class="grid">${(detail.length ? detail : [
+    ['Residency','Preview · Plan your documents before moving.'],
+    ['Healthcare','Preview · Check for coverage gaps.'],
+    ['Tax','Preview · Organise cross-border income records.']
+  ]).map(([title,body,task])=>`<article><small>${task?'UNLOCKED':'PREMIUM'}</small><h2>${title}</h2><p>${body}</p>${task||'Unlock with Portugal or Premium.'}</article>`).join('')}</div>
+  ${offers.length ? '<h2>Explore access</h2><div class="grid">'+offers.map(([k,price])=>
+    `<article>${labels[k]}<p>USD ${(price/100).toFixed(2)} · illustrative</p>${member?form('buy','Simulate '+k,'plan',k):'Sign in to simulate'}</article>`).join('')+'</div>':''}
+  ${member ? `<article><h2>My Library</h2>Repeat downloads use no credits. The versions below are test editions.
+  ${editions.map(id=>s.library.includes(id)?`<p><a href="/library/${id}">Download ${id}</a></p>`:
+    s.credits ? form('redeem','Redeem '+id+' · 1 credit','edition',id):'').join('')}
+  ${!s.library.length?' <p>No editions saved yet.</p>':''}</article>`:''}
+  </html>`;
+}
