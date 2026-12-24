@@ -29,6 +29,7 @@ export function countriesPage(id,account,offline=true) {
       detail[label].map(line=>`<p>${escapeText(line)}</p>`).join('') :
       '<p>Premium section · Sign in with an eligible account to read the details.</p>'}</article>`).join('')}
     ${!detail && account && offline?'<a href="/member#plans">Compare subscriptions and PDF access</a>':''}
+    ${!detail && offline?'<a href="/pricing">View prices and previews</a>':''}
     <p>${id==='portugal' ? '<a href="/">View Portugal offers</a>' : 'Only Portugal is available for individual purchase in this pilot.'}</p>`;
 }
 

@@ -102,3 +102,11 @@ Sign in to the offline demo and select My membership (/member). This route uses 
 Compare plans, choose an offer, then confirm the simulation under My purchases. Redeem a credit in My Library. Manage subscription lets you cancel renewal, including a scheduled switch. Advancing the demo clock tests expiry. Locked country sections link back to plan choices. Only Portugal has an individual PDF offer.
 
 Run node tests/local/commerce/member-preview.mjs > member-preview.html to generate a standalone five-account illustration from in-memory fictional data. The selector changes the view and commercial actions are disabled.
+
+## Phase 3E | Offline storefront
+
+Open /pricing in the offline demo. Sign in from the Portugal page and return via Prices. Reviews use the stored order price and allowance. Only the owner can open /purchase/{order ID}. Refreshing the receipt reads the order without submitting another payment. The standalone storefront and review routes are disabled in the separate Razorpay test server.
+
+Annual savings compare one annual payment against twelve monthly payments. Whole percentages round down. The comparison disappears if either plan is paused. Prices are illustrative USD amounts.
+
+Run node tests/local/commerce/storefront-preview.mjs > storefront-preview.html for an offline walkthrough with fictional data and embedded sample PDFs. The illustration saves no state and performs no authentication or billing.

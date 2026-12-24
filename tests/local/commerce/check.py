@@ -154,6 +154,26 @@ try:
         click(a,'Sign out')
         assert a.request.get(base+'/member').status==403
         print('PASS membership dashboard, trial conversion, credit, switch, cancellation and sign-out')
+        a.goto(base+'/pricing')
+        assert 'Save USD 80.88' in a.content()
+        a.goto(base)
+        auth(a,'cedar')
+        a.goto(base+'/pricing')
+        assert a.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        click(a,'Review Portugal dossier')
+        receipt=a.url
+        assert 'Review your order' in a.content()
+        assert other.request.get(receipt).status==403
+        click(a,'Confirm simulated purchase')
+        assert 'Demo payment confirmed' in a.content()
+        a.get_by_text('Open My Library').click()
+        assert 'Download portugal-v1' in a.content()
+        a.goto(base+'/pricing')
+        click(a,'Review Annual')
+        assert '5 PDF credits per month' in a.content()
+        click(a,'Confirm simulated purchase')
+        assert 'Membership purchase recorded' in a.content()
+        print('PASS pricing, private order review, Portugal delivery and annual receipt')
         b.close()
 finally:
     server.terminate()

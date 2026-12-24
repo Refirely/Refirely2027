@@ -1,3 +1,4 @@
+import { shell, offers, purchase } from './storefront.mjs';
 import { memberPage } from "./member.mjs";
 import { countriesPage } from './catalogue.mjs';
 import { inbox, processDelivery, resend } from './delivery.mjs';
@@ -75,6 +76,19 @@ const server = createServer(async (req,res) => {
     const render = id => pdf(id, member.name);
     if (req.method === 'GET') {
       const account = uid && store.read(uid);
+      if (!test && req.url === '/pricing') {
+        return res.end(shell(offers(settings(store.db),account?.status()),!!member));
+      }
+      if (!test && req.url.startsWith('/purchase/')) {
+        requireThat(member);
+        const order=store.db.prepare(`SELECT o.id,o.plan,o.amount,o.expires,o.fulfilled,t.allowance
+          FROM orders o LEFT JOIN order_terms t ON o.id=t.id WHERE o.uid=? AND o.id=?`)
+          .get(uid,req.url.slice('/purchase/'.length));
+        requireThat(order);
+        order.enabled=account.settings[order.plan];
+        order.allowance ??= order.plan==='annual'?5:3;
+        return res.end(shell(purchase(order,account.status()),true));
+      }
       if (req.url === '/checkout' && test && uid) {
         const nonce = randomUUID();
         res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
@@ -148,6 +162,13 @@ const server = createServer(async (req,res) => {
           break;
         case 'claim': store.change(uid,a=>a.claim()); break;
         case 'upgrade': store.change(uid,a=>a.upgrade()); break;
+        case 'review':
+        case 'complete': {
+          const id=action==='review'?store.start(uid,form.get('plan')):form.get('order');
+          if(action==='complete') store.confirm(uid,id,render);
+          res.writeHead(303,{Location:'/purchase/'+id});
+          return res.end();
+        }
         case 'buy': store.start(uid, form.get('plan')); break;
         case 'confirm': store.confirm(uid, form.get('order'), render); break;
         case 'redeem': store.change(uid, a=>a.redeem(form.get('edition'), render)); break;

@@ -26,7 +26,7 @@ export function page(member, preview, detail, editions, plans, testOffer, conten
   </style>
   <header><b>ReFIREly / Country intelligence</b><small>${testOffer ? 'RAZORPAY TEST MODE' : 'LOCAL DEMO'} · NO CHARGES</small>
   ${member ? member.name+form('logout','Sign out') : ''}</header>
-  <nav class="row">${member && !testOffer?'<a href="/member">My membership</a>':''}<a href="/">Portugal</a><a href="/countries">Explore 209 destinations</a>
+  <nav class="row">${!testOffer?'<a href="/pricing">Prices</a>':''}${member && !testOffer?'<a href="/member">My membership</a>':''}<a href="/">Portugal</a><a href="/countries">Explore 209 destinations</a>
   <a href="/library">${member ? "My Library" : "Member sign-in"}</a>${member?'<a href="/inbox">Demo inbox</a>':''}</nav>
   ${content ?? `<section><small>EUROPE &nbsp; / &nbsp; ATLANTIC COAST</small><h1>Portugal</h1>
   <p>${preview[0][1]}</p><a href="/preview">Download free 5-page preview</a></section>

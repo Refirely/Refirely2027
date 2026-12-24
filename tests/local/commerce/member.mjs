@@ -74,6 +74,6 @@ export function memberPage(account,history){
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>My membership | ReFIREly</title><style>${style}</style>
   <header><b>ReFIREly</b><small>LOCAL DEMO</small>${action('logout','Sign out')}</header>
-  <nav><a href="/">Portugal</a><a href="#library">My Library</a><a href="#plans">Plans</a><a href="#orders">My purchases</a><a href="/inbox">Demo inbox</a></nav>
+  <nav><a href="/pricing">Compare prices</a><a href="/">Portugal</a><a href="#library">My Library</a><a href="#plans">Plans</a><a href="#orders">My purchases</a><a href="/inbox">Demo inbox</a></nav>
   ${overview(account,history)}</html>`;
 }
