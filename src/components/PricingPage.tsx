@@ -13,17 +13,17 @@ const plans = [
     'Sign in to download free member editions',
   ] },
   { name: 'Monthly', Icon: BookOpen, price: money(monthly), period: 'per month', benefits: [
-    'Premium research across 209 destinations', '3 PDF credits each month', 'Cancel before the next monthly renewal',
+    'Premium research across 209 destinations', 'Full comparison reports included · Country PDFs sold separately', 'Cancel before the next monthly renewal',
   ] },
   { name: 'Annual', Icon: Globe2, price: money(annual), period: 'per year', benefits: [
-    'All the premium research in Monthly', '5 PDF credits each month', 'One payment for 12 months',
+    'All the premium research in Monthly', '3 Standard dossier credits per year', 'One payment for 12 months',
   ] },
 ];
 
 const faq = [
   ['Can I join a paid plan now?', 'Paid plans and individual sales are coming soon. There is no checkout on this page. Free member editions are still available when you sign in.'],
-  ['What would a PDF credit cover?', 'One credit would unlock one dossier edition. Downloading that edition again would use no additional credits. Unused credits would expire at the next monthly reset, including on the annual plan.'],
-  ['What research would membership include?', 'Both paid plans would include detailed visa, healthcare and tax information for all 209 countries and territories. You would only use credits for PDFs.'],
+  ['What would a PDF credit cover?', 'Annual would include three Standard dossier editions per paid year. Choose them any time during that year. Unused credits expire at year end. Repeat downloads are free. Monthly includes online research and comparison reports.'],
+  ['What research would membership include?', 'Both paid plans would include detailed visa, healthcare and tax information for all 209 countries and territories. Both would include unlimited comparison PDF exports for up to four countries without using dossier credits.'],
   ['What happens if I cancel?', 'Under the proposed terms, cancellation would stop the next renewal. Online access would continue through the paid period, and you could keep your redeemed PDFs.'],
   ['Can I buy a single dossier instead?', 'We plan to offer one-time purchases with the PDF edition and 12 months of online access to that destination. No subscription would be required.'],
 ];

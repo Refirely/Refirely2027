@@ -106,8 +106,8 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'membership',
         heading: '3A. Proposed memberships and PDF credits',
         paragraphs: [
-          'Monthly and annual plans would include premium online research across all 209 destinations. Monthly members would receive 3 PDF credits per month and annual members 5 per month, including the first month.',
-          'One credit would unlock one PDF edition. Reading online and downloading the same edition again would use no credits. Unused credits would expire at each monthly reset, including for members who pay annually.',
+          'Monthly and annual plans would include premium online research across all 209 destinations. Both would include unlimited comparison PDF exports for up to four destinations. Monthly members could purchase individual dossiers separately. Annual members would receive three Standard dossier credits per paid year.',
+          'One credit would unlock one Standard PDF edition. Reading online, exporting comparisons and downloading the same edition again would use no credits. Unused credits would expire at the end of the paid year.',
           'If you opt into renewal, billing would repeat monthly or annually according to the plan. You could cancel renewal in My Membership before the next billing date. Access would continue through the paid term. You could keep redeemed PDFs for personal use.',
         ],
       },
@@ -466,7 +466,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'planned-offerings',
         heading: 'Planned Future Offerings',
         paragraphs: [
-          'We plan to offer individual country PDFs with 12 months of country access and monthly or annual memberships with PDF credits. Our pricing page explains the proposals. Paid checkout through Razorpay is not yet available.',
+          'We plan to offer individual country PDFs with 12 months of country access and monthly or annual memberships with Standard dossier credits included on Annual. Our pricing page explains the proposals. Paid checkout through Razorpay is not yet available.',
         ],
       },
       {
