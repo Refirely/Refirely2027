@@ -43,7 +43,11 @@ export function page(member, preview, detail, editions, plans) {
   ]).map(([title,body,task])=>`<article><small>${task?'UNLOCKED':'PREMIUM'}</small><h2>${title}</h2><p>${body}</p>${task||'Unlock with Portugal or Premium.'}</article>`).join('')}</div>
   ${offers.length ? '<h2>Explore access</h2><div class="grid">'+offers.map(([k,price])=>
     `<article>${labels[k]}<p>USD ${(price/100).toFixed(2)} · illustrative</p>${member?form('buy','Simulate '+k,'plan',k):'Sign in to simulate'}</article>`).join('')+'</div>':''}
-  ${member ? `<article><h2>My Library</h2>Repeat downloads use no credits. The versions below are test editions.
+  ${member ? `<article><h2>Test orders</h2>
+  ${member.history.map(o=>`<p>${o.plan} · ${o.currency} ${(o.amount/100).toFixed(2)} · ${o.id.slice(0,8)}</p>
+  ${o.fulfilled ? 'Completed' : o.expires <= Date.now() ? 'Expired' :
+    form('confirm','Confirm simulated '+o.plan+' payment','order',o.id)}`).join('') || 'No orders yet.'}
+  </article><article><h2>My Library</h2>Repeat downloads use no credits. The versions below are test editions.
   ${editions.map(id=>s.library.includes(id)?`<p><a href="/library/${id}">Download ${id}</a></p>`:
     s.credits ? form('redeem','Redeem '+id+' · 1 credit','edition',id):'').join('')}
   ${!s.library.length?' <p>No editions saved yet.</p>':''}</article>`:''}

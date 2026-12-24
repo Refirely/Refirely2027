@@ -42,9 +42,28 @@ try:
         auth(a,'aster')
         assert 'PT-R7' not in a.content()
         click(a,'Simulate portugal')
+        assert 'PT-R7' not in a.content()
+        def restart():
+            global server
+            server.terminate()
+            server.wait()
+            server=subprocess.Popen(['node','server.mjs'])
+            for _ in range(60):
+                try:
+                    urllib.request.urlopen(base,timeout=1).close()
+                    break
+                except OSError: time.sleep(.2)
+            a.goto(base)
+            assert 'My Library' not in a.content()
+            auth(a,'aster','Sign in')
+        restart()
+        click(a,'Confirm simulated portugal payment')
         assert 'PT-R7' in a.content() and '2029-01-31' in a.content()
         text=pdf(a,'Download portugal-v1')
         assert 'aster' in text and 'PT-R7' in text and text.count(chr(12))==8
+        restart()
+        assert 'Completed' in a.content() and pdf(a,'Download portugal-v1')==text
+        print('PASS pending order and completed purchase across server restarts')
         other=visit()
         auth(other,'birch')
         assert other.request.get(url).status==403 and 'PT-R7' not in other.content()
@@ -57,6 +76,7 @@ try:
         assert 'PT-R7' not in a.content() and pdf(a,'Download portugal-v1')==text
         print('PASS public preview, cross-account denial, revoked session, expiry and library')
         click(other,'Simulate monthly')
+        click(other,'Confirm simulated monthly payment')
         assert 'PT-R7' in other.content()
         session=other.context.cookies()[0]
         def redeem(n):

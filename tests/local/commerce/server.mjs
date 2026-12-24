@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { randomUUID } from 'node:crypto';
-import { Account, editions, plans, requireThat } from './ledger.mjs';
+import { Store } from "./store.mjs";
+import { editions, plans, requireThat } from './ledger.mjs';
 import { pdf, preview, privateSections } from './dossier.mjs';
 import { page } from './view.mjs';
 
@@ -8,7 +9,8 @@ if (process.env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:9099' ||
     process.env.GCLOUD_PROJECT !== 'demo-refirely') throw Error('Local emulator required');
 const host = '127.0.0.1:5186';
 const sessions = new Map();
-const accounts = new Map();
+process.umask(0o077);
+const store = new Store(process.env.RF_DEMO_DB || 'orders.sqlite');
 
 async function login(action, name, password) {
   requireThat(/^[a-z]{3,20}$/.test(name) && password.length >= 8);
@@ -19,8 +21,7 @@ async function login(action, name, password) {
   });
   const {localId} = await response.json();
   requireThat(response.ok && localId, 'Check fictional account or password');
-  if (!accounts.has(localId)) accounts.set(localId, new Account());
-  return {name, account:accounts.get(localId), expires:Date.now()+3600000};
+  return {name, uid:localId, expires:Date.now()+3600000};
 }
 
 const server = createServer(async (req,res) => {
@@ -34,12 +35,13 @@ const server = createServer(async (req,res) => {
     const session = sessions.get(token);
     if (session && session.expires <= Date.now()) sessions.delete(token);
     const member = sessions.get(token);
-    const account = member?.account;
+    const uid = member?.uid;
     const render = id => pdf(id, member.name);
     if (req.method === 'GET') {
+      const account = uid && store.read(uid);
       if (req.url === '/') {
         const detail = account?.status().access ? privateSections : [];
-        return res.end(page(member, preview, detail, editions, plans));
+        return res.end(page(member && {...member, account, history:store.history(uid)}, preview, detail, editions, plans));
       }
       const id = req.url.slice('/library/'.length);
       const free = req.url === '/preview';
@@ -70,15 +72,11 @@ const server = createServer(async (req,res) => {
           sessions.delete(token);
           res.setHeader('Set-Cookie','rf_demo=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0');
           break;
-        case 'buy': {
-          const plan = form.get('plan');
-          const id = account.order(plan);
-          account.capture(id, plans[plan], 'USD', render);
-          break;
-        }
-        case 'redeem': account.redeem(form.get('edition'), render); break;
-        case 'cancel': account.cancel(); break;
-        case 'advance': account.advance(); break;
+        case 'buy': store.start(uid, form.get('plan')); break;
+        case 'confirm': store.confirm(uid, form.get('order'), render); break;
+        case 'redeem': store.change(uid, a=>a.redeem(form.get('edition'), render)); break;
+        case 'cancel': store.change(uid, a=>a.cancel()); break;
+        case 'advance': store.change(uid, a=>a.advance()); break;
         default: throw Error();
       }
     }
