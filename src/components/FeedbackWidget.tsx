@@ -187,7 +187,9 @@ export const FeedbackWidget: React.FC = () => {
       {/* Persistent Multi-Colored Floating Widget Trigger Button */}
       <div
         className={`fixed z-40 flex items-center gap-2 ${
-          hasMobileStickyAuthBar
+          currentView === 'dossier-pdf'
+            ? 'bottom-[calc(5rem_+_env(safe-area-inset-bottom))] right-3 lg:bottom-6 lg:right-6'
+            : hasMobileStickyAuthBar
             ? 'bottom-[calc(4.5rem_+_max(0.625rem,env(safe-area-inset-bottom)))] right-3 md:bottom-6 md:right-6'
             : 'bottom-5 right-5 sm:bottom-6 sm:right-6'
         }`}
@@ -219,7 +221,7 @@ export const FeedbackWidget: React.FC = () => {
               <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-emerald-400 rounded-full ring-2 ring-slate-950 animate-pulse" />
             </div>
 
-            <span className="tracking-wide bg-gradient-to-r from-white via-indigo-100 to-amber-200 bg-clip-text text-transparent font-extrabold">
+            <span className={`tracking-wide bg-gradient-to-r from-white via-indigo-100 to-amber-200 bg-clip-text text-transparent font-extrabold ${currentView === 'dossier-pdf' ? 'hidden lg:inline' : ''}`}>
               Feedback &amp; Bugs
             </span>
           </motion.button>

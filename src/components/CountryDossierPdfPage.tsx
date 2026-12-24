@@ -532,8 +532,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
   const buildPdfAuthPrompt = (isPrintAction = false) => ({
     badge: isPrintAction ? 'FREE MEMBER PRINT & PDF' : 'FREE MEMBER DOWNLOAD',
-    title: `Unlock Your ${country.name} Illustrated Master Dossier`,
-    subtitle: `Your custom ${estimatedPageCount}-page edition is ready with ${activeSectionsCount} selected chapters, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
+    title: `Unlock Your ${country.name} Illustrated Dossier`,
+    subtitle: `Your custom edition includes ${activeSectionsCount} selected chapters, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
     perks: [
       'Instant vector PDF packed with visual charts, gauges & infographics',
       'Personalized with your 4% FIRE math, journal notes & embassy contacts',
@@ -638,7 +638,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.lastCollectedDate}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-800">{estimatedPageCount} Pages</span>
+            <span className="font-semibold text-slate-800">About {estimatedPageCount} pages</span>
           </div>
         </div>
       </div>
@@ -657,8 +657,18 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 country={country}
                 pageCount={estimatedPageCount}
                 variant="cover"
+                coverSubtitle={resolvedProduct.editionLabel}
                 onOpenEdition={handleDownloadPdf}
               />
+              <div className="mt-6 w-full max-w-sm rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 p-5 text-white">
+                <h2 className="text-xs font-extrabold uppercase tracking-widest text-teal-200">Inside the guide</h2>
+                <ul className="my-4 space-y-3 text-sm">
+                  <li><strong className="text-amber-200">Residency</strong> · {country.visa.retirementVisaName}</li>
+                  <li><strong className="text-amber-200">Healthcare</strong> · Routine care, insurance and emergency contacts</li>
+                  <li><strong className="text-amber-200">Living costs</strong> · Compare single and couple budgets across three lifestyles</li>
+                </ul>
+                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">Choose chapters for your PDF ↓</a>
+              </div>
             </div>
 
             {/* Right: Contiguous Purchase / Download Module */}
@@ -673,7 +683,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     className="w-7 h-5 rounded-[2px] ring-1 ring-slate-200 shrink-0"
                   />
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-700">
-                    {country.region} · Master Dossier Edition
+                    {country.region} · {resolvedProduct.editionLabel}
                   </span>
                 </div>
 
@@ -682,12 +692,13 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 </h1>
 
                 <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                  {country.tagline} Download the complete illustrated PDF book, preview sample pages free, or customize chapters before exporting.
+                  {country.tagline.trim().replace(/([^.!?])$/, '$1.')} Use this illustrated guide to compare monthly budgets, review
+                  healthcare options and plan your first stay in {country.name}.
                 </p>
 
                 {/* Quiet editorial metadata strip */}
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
-                  <span className="font-semibold text-slate-900">{estimatedPageCount} Pages</span>
+                  <span className="font-semibold text-slate-900">About {estimatedPageCount} pages</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>{activeSectionsCount} Modules Selected</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
@@ -755,6 +766,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       return (
                         <button
                           key={cur}
+                          aria-pressed={active}
                           type="button"
                           onClick={() => setDossierDisplayCurrency(cur)}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
@@ -770,6 +782,18 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     })}
                   </div>
                 </div>
+
+                {isFreeByAccessMode && resolvedProduct.status === 'published' && activeCurrencyPrice.base > 0 && (
+                  <div className="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-950">
+                    <p className="font-bold">
+                      {isPublicFreeMode ? 'Free today without sign-in' : 'Free today with a member account'}
+                    </p>
+                    <p className="mt-1 text-xs">
+                      Planned list price · {formatDossierPrice(activeCurrencyPrice.base, dossierDisplayCurrency)} {dossierDisplayCurrency}.
+                      No payment is required.
+                    </p>
+                  </div>
+                )}
 
                 {/* Buyer Nationality Selector */}
                 <div className="space-y-3 pb-4 border-b border-slate-200/80">
@@ -886,7 +910,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   )}
                   <span>
                     {isGenerating
-                      ? `Preparing ${estimatedPageCount}-Page PDF...`
+                      ? `Preparing PDF...`
                       : isDownloadBlockedByStatus
                       ? 'Edition Temporarily Unavailable'
                       : isPreviewOnlyBlocked
@@ -897,21 +921,22 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                           dossierDisplayCurrency
                         )}) — Checkout Coming Soon`
                       : exportSuccess
-                      ? `Downloaded ${estimatedPageCount}-Page PDF — Download Again`
+                      ? `Downloaded PDF — Download Again`
                       : isPublicFreeMode
-                      ? `Download Full ${estimatedPageCount}-Page PDF (Free)`
+                      ? `Download Full PDF (Free)`
                       : isFreeByPromo
                       ? isSignedInMember
-                        ? `Download Full ${estimatedPageCount}-Page PDF (Promo FREE)`
-                        : `Unlock Promo FREE ${estimatedPageCount}-Page PDF`
+                        ? `Download Full PDF (Promo FREE)`
+                        : `Unlock Promo FREE PDF`
                       : isSignedInMember || isOwnerAdmin
-                      ? `Download Full ${estimatedPageCount}-Page PDF`
-                      : `Unlock & Download ${estimatedPageCount}-Page PDF (Free)`}
+                      ? `Download Full PDF`
+                      : `Unlock & Download PDF (Free)`}
                   </span>
                 </motion.button>
 
-                {/* Free Ungated Preview & Index Buttons */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <p className="text-sm font-bold text-slate-800">Try a sample without signing in</p>
+                <p className="text-xs text-slate-600 leading-relaxed">Read six illustrated pages or download the one-page contents list to check which chapters you need.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={handleDownloadFreePreview}
@@ -948,7 +973,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     type="button"
                     onClick={handleBrowserPrint}
                     disabled={isFullPdfDisabled}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+                    className="sm:col-span-2 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
                   >
                     <Printer className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>Print View</span>
@@ -962,7 +987,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 {exportSuccess ? (
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
-                    <span>Your {estimatedPageCount}-page {country.name} PDF dossier has been downloaded.</span>
+                    <span>Your {country.name} PDF is ready. Check your browser downloads.</span>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2 text-[11px] text-slate-500">
@@ -986,6 +1011,26 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
       {/* Main Content: Snapshot + Interactive Table of Contents */}
       <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 grid gap-5 md:grid-cols-2">
+          <div>
+            <h2 className="font-bold text-slate-900">Download and keep your copy</h2>
+            <p className="my-2 text-sm leading-relaxed text-slate-600">
+              Save the PDF from your browser for personal reading or printing. Please keep private notes private and do not redistribute or resell the file.
+            </p>
+            <div className="flex flex-wrap gap-4 text-xs font-bold text-indigo-700">
+              <a className="hover:underline" href="/delivery-policy">Digital delivery</a>
+              <a className="hover:underline" href="/terms">Personal licence</a>
+              <a className="hover:underline" href="/refund-policy">Refund policy</a>
+            </div>
+          </div>
+          <div className="md:border-l md:border-slate-200 md:pl-6">
+            <h2 className="font-bold text-slate-900">Comparing several destinations?</h2>
+            <p className="my-2 text-sm leading-relaxed text-slate-600">
+              Compare the proposed one-time purchase for {country.name} with monthly and annual plans covering 209 destinations. Paid checkout is coming soon.
+            </p>
+            <a className="text-sm font-bold text-indigo-700 hover:underline" href="/pricing">Compare membership plans →</a>
+          </div>
+        </section>
         {/* Compact Key Benchmarks Strip */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="rounded-2xl bg-white border border-slate-200/80 p-4">
@@ -1071,7 +1116,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         )}
 
         {/* Interactive Chapter Selector / Table of Contents */}
-        <section id="chapters" className="space-y-4">
+        <section id="chapters" className="space-y-4 scroll-mt-24">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 text-indigo-700">
@@ -1156,14 +1201,14 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
       </main>
 
       {/* Mobile Sticky Bottom Download Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-3 shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 pt-3 pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] shadow-[0_-4px_20px_rgba(15,23,42,0.08)]">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="text-xs font-extrabold text-slate-900 truncate">
               {country.name} Dossier
             </p>
-            <p className="text-[11px] text-slate-500">
-              {estimatedPageCount} pages · {activeSectionsCount} modules
+            <p className="text-[11px] text-slate-500 truncate">
+              About {estimatedPageCount} pages · {activeSectionsCount} modules
             </p>
           </div>
           <button

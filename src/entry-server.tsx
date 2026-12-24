@@ -1373,6 +1373,34 @@ export function render(url: string): RenderResult {
     return renderLandingPage();
   }
 
+  const dossier = cleanPath.match(/^\/dossier\/([^/]+)$/i);
+  if (dossier) {
+    const country = COUNTRY_BY_ID.get(decodeURIComponent(dossier[1]).toLowerCase());
+    if (country) {
+      const canonicalUrl = `${PUBLIC_SITE_ORIGIN}/dossier/${encodeURIComponent(country.id)}`;
+      const title = `${country.name} Retirement Dossier PDF Edition | ReFirely`;
+      const description = `Explore living costs, healthcare and residency options in ${country.name}. Preview six pages or download the contents index for free.`;
+      return {
+        html: renderToString(
+          <SsrShell>
+            <article className="space-y-4 rounded-2xl bg-white p-6">
+              <h1 className="text-3xl font-black">{country.name} Retirement &amp; Relocation Dossier</h1>
+              <p>{country.tagline}</p>
+              <p>{description}</p>
+              <p>Open this page with JavaScript enabled to select chapters and download samples.</p>
+              <a href="/dossiers">Browse dossiers</a> · <a href="/pricing">Compare membership plans</a>
+            </article>
+          </SsrShell>
+        ),
+        head: {
+          title, description, canonicalUrl,
+          ogImage: STATIC_PAGE_SEO.dossiers.ogImage, ogImageAlt: STATIC_PAGE_SEO.dossiers.ogImageAlt,
+          jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonicalUrl },
+        },
+      };
+    }
+  }
+
   // Country routes: /country/<id>
   const countryMatch = cleanPath.match(/^\/country\/([^/]+)$/i);
   if (countryMatch) {
@@ -1444,6 +1472,11 @@ export function getPrerenderRoutes(): PrerenderRouteEntry[] {
 
   for (const country of UNIQUE_COUNTRIES) {
     routes.push({
+      urlPath: `/dossier/${country.id}`,
+      outputRelativeDir: `dossier/${country.id}`,
+      writeFlatHtml: true,
+    });
+    routes.push({
       urlPath: `/country/${country.id}`,
       outputRelativeDir: `country/${country.id}`,
       writeFlatHtml: true,
@@ -1514,6 +1547,12 @@ export function generateSitemapXml(todayDate: string): string {
       country.lastVerified && /^\d{4}-\d{2}-\d{2}$/.test(country.lastVerified)
         ? country.lastVerified
         : todayDate;
+    entries.push({
+      loc: `${PUBLIC_SITE_ORIGIN}/dossier/${encodeURIComponent(country.id)}`,
+      lastmod: verifiedLastMod,
+      changefreq: 'monthly',
+      priority: '0.7',
+    });
     entries.push({
       loc: `${PUBLIC_SITE_ORIGIN}/country/${encodeURIComponent(country.id)}`,
       lastmod: verifiedLastMod,

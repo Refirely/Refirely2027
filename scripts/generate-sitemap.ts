@@ -96,6 +96,12 @@ export function generateSitemapXml(todayDate: string): string {
         : todayDate;
 
     entries.push({
+      loc: `${SITE_ORIGIN}/dossier/${encodeURIComponent(id)}`,
+      lastmod: verifiedLastMod,
+      changefreq: 'monthly',
+      priority: '0.7',
+    });
+    entries.push({
       loc: `${SITE_ORIGIN}/country/${encodeURIComponent(id)}`,
       lastmod: verifiedLastMod,
       changefreq: isThailand || isFlagship ? 'weekly' : 'monthly',
