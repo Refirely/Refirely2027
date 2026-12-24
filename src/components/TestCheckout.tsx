@@ -29,7 +29,7 @@ export function TestCheckout({children}:React.PropsWithChildren){
   const [busy,setBusy]=useState(false);
   const [version,refresh]=useState(0);
   const enabled=user?.emailVerified && sessionStorage.getItem('refirely-private-test')==='yes' && /^https:\/\/[a-z0-9-]+\.run\.app$/.test(origin)
-    && location.origin==='https://refirely.com' && (currentView==='dashboard'||currentView==='dossiers');
+    && location.origin==='https://refirely.com' && (currentView==='dashboard'||currentView==='dossiers'||currentView==='compare');
   useEffect(()=>{
     load(undefined);
     if(!enabled||!user)return;
@@ -130,5 +130,12 @@ export function TestCheckout({children}:React.PropsWithChildren){
       <button className="mt-2 bg-indigo-700 text-white px-4 py-3 rounded-xl" disabled={busy} onClick={buy}>Test Portugal checkout · ₹999</button>}
     <button className="p-3 underline" disabled={busy} onClick={()=>refresh(x=>x+1)}>Refresh purchases</button>
   </div>;
-  return <CommerceContext.Provider value={{data,dashboard:banner,storefront:banner}}>{children}</CommerceContext.Provider>;
+  const comparison=data.plans ? async (ids:string[],signal:AbortSignal)=>{
+    const response=await fetch(origin+'/api/comparison',{method:'POST',signal,credentials:'omit',redirect:'error',
+      headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/json'},
+      body:JSON.stringify({ids})});
+    if(!response.ok||auth.currentUser!==user)throw Error();
+    return response.json();
+  } : undefined;
+  return <CommerceContext.Provider value={{data,comparison,dashboard:banner,storefront:banner}}>{children}</CommerceContext.Provider>;
 }

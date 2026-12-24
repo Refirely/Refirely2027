@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
+import { CommerceContext } from './CommerceContext';
 import { useApp } from '../context/AppContext';
 import { Country } from '../types';
 import { CountryFlag } from './CountryFlag';
@@ -38,13 +39,21 @@ export const CompareStudio: React.FC = () => {
     clearComparedCountries,
     navigateToCountry,
     isAuthenticated,
-    currentUserId,
+    currentUserId, setCurrentView,
     loginWithGoogle,
     openAuthModal,
   } = useApp();
 
   const isGuestUser = !isAuthenticated || currentUserId === 'guest';
 
+  const pilot = React.useContext(CommerceContext);
+  const [now,tick]=useState(Date.now);
+  useEffect(()=>{
+    if(!pilot?.comparison)return;
+    const timer=setInterval(()=>tick(Date.now()),1000);
+    return ()=>clearInterval(timer);
+  },[pilot?.comparison]);
+  const restricted=!!pilot?.comparison && (!pilot.data?.plan || !(Number(pilot.data.end)>now));
   const [selectorSearch, setSelectorSearch] = useState('');
   const [compareGateOpen, setCompareGateOpen] = useState(false);
   const [emailGatePending, setEmailGatePending] = useState(false);
@@ -64,6 +73,10 @@ export const CompareStudio: React.FC = () => {
       return;
     }
 
+    if(restricted && comparedCountryIds.length>=2){
+      setCurrentView('dashboard');
+      return;
+    }
     // Gate adding a 3rd (or 4th) country for guests
     if (isGuestUser && comparedCountryIds.length >= 2) {
       const targetCountry = countries.find(c => c.id === countryId) || null;
@@ -130,10 +143,10 @@ export const CompareStudio: React.FC = () => {
 
   const comparedCountries = useMemo(
     () =>
-      comparedCountryIds
+      comparedCountryIds.slice(0,restricted?2:4)
         .map(id => countries.find(c => c.id === id))
         .filter((c): c is Country => Boolean(c)),
-    [countries, comparedCountryIds]
+    [countries, comparedCountryIds, restricted]
   );
 
   const comparedMetrics = useMemo(
@@ -152,6 +165,10 @@ export const CompareStudio: React.FC = () => {
     setPdfSuccess(false);
     setIsGeneratingPdf(true);
     try {
+      if(pilot?.comparison){
+        const access=await pilot.comparison(comparedCountries.map(c=>c.id),AbortSignal.timeout(12000));
+        if(access.subscription!==true)throw Error();
+      }
       await generateComparisonPdf(comparedCountries);
       setPdfSuccess(true);
       setTimeout(() => setPdfSuccess(false), 4500);
@@ -231,6 +248,10 @@ export const CompareStudio: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       
+      {pilot?.comparison && <div className="mb-4 rounded-2xl bg-teal-50 p-4 text-sm font-semibold text-indigo-950">
+        {restricted ? <>Private preview · Compare two countries for free. Monthly and annual plans include four countries and PDF reports. <button className="underline" onClick={()=>setCurrentView('dashboard')}>View test plans</button></>
+          : 'Private preview · Your membership includes four countries and comparison PDFs. No dossier credits used.'}
+      </div>}
       {/* Editorial Split Hero Header — Modeled on Expats Page */}
       <motion.section
         initial={{ opacity: 0, y: 14 }}
@@ -323,7 +344,7 @@ export const CompareStudio: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
                 <span>
                   {comparedCountries.length > 0
-                    ? `${comparedCountries.length} of 4 comparison slots active`
+                    ? `${comparedCountries.length} of ${restricted?2:4} comparison slots active`
                     : 'Select destinations below to begin comparing'}
                 </span>
               </div>
@@ -333,7 +354,7 @@ export const CompareStudio: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleDownloadComparisonPdf}
-                    disabled={isGeneratingPdf}
+                    disabled={isGeneratingPdf || restricted || (!!pilot?.comparison && comparedCountries.length<2)}
                     className={`px-3.5 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm disabled:opacity-60 ${
                       isGuestUser
                         ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white shadow-indigo-600/20'
@@ -425,7 +446,7 @@ export const CompareStudio: React.FC = () => {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="text-xs sm:text-sm font-extrabold text-slate-900">
-                  Select another country to add to the matrix ({comparedCountries.length}/4 selected):
+                  Select another country to add to the matrix ({comparedCountries.length}/{restricted?2:4} selected):
                 </span>
                 {isGuestUser && comparedCountries.length >= 2 && (
                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100/90 border border-amber-300/80 text-[10px] font-bold text-amber-900">
@@ -435,7 +456,7 @@ export const CompareStudio: React.FC = () => {
                 )}
               </div>
               <span className="text-[11px] text-slate-600 block mt-0.5">
-                {isGuestUser && comparedCountries.length >= 2
+                {restricted && comparedCountries.length >= 2 ? 'Select another destination to see membership options.' : isGuestUser && comparedCountries.length >= 2
                   ? `Showing ${availableCountriesToAdd.length} destinations — click any country to unlock 3 & 4-country radar comparison free.`
                   : `Showing ${availableCountriesToAdd.length} available retirement destinations — click any country to add it to your side-by-side matrix.`}
               </span>
@@ -465,7 +486,7 @@ export const CompareStudio: React.FC = () => {
           {availableCountriesToAdd.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 max-h-72 overflow-y-auto pr-1 pt-0.5">
               {availableCountriesToAdd.map(c => {
-                const isGatedAdd = isGuestUser && comparedCountries.length >= 2;
+                const isGatedAdd = (restricted || isGuestUser) && comparedCountries.length >= 2;
                 return (
                   <motion.button
                     key={c.id}
@@ -661,7 +682,7 @@ export const CompareStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleDownloadComparisonPdf}
-                  disabled={isGeneratingPdf}
+                  disabled={isGeneratingPdf || restricted || (!!pilot?.comparison && comparedCountries.length<2)}
                   className={`px-4 py-2 rounded-xl text-xs font-extrabold transition-all cursor-pointer inline-flex items-center gap-2 shadow-sm disabled:opacity-60 ${
                     isGuestUser
                       ? 'bg-gradient-to-r from-indigo-600 via-violet-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white shadow-indigo-600/20'

@@ -69,6 +69,10 @@ createServer(async(req,res)=>{
     requireThat(req.headers.authorization?.startsWith('Bearer '));
     const {uid,email_verified}=await auth.verifyIdToken(req.headers.authorization.slice(7),true);
     requireThat(uid===env.TEST_UID && email_verified);
+    if(post && standard && env.SUBSCRIPTIONS_TEST_ENABLED==='yes' && path==='/api/comparison'){
+      const {ids}=JSON.parse((await body(req)).toString());
+      return json(200,await standard.comparison(uid,ids));
+    }
     if(post && standard && path==='/api/membership'){
       return json(200,await terms.start(JSON.parse((await body(req)).toString())));
     }

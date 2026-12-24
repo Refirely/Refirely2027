@@ -17,6 +17,12 @@ test('209 Standard editions, three annual credits, replay, expiry and owner sepa
   const member=db.collection('commerceTestMemberships').doc(hash(JSON.stringify([scope,uid])));
   await assert.rejects(api.redeem(uid,'0'));
   await member.set({plan:'annual',verified:true,used:0,start:Date.now()-10,end:Date.now()+600000});
+  const four=['0','1','2','3'];
+  assert.equal((await api.comparison(uid,four)).subscription,true);
+  assert.equal((await api.comparison('other',four.slice(0,2))).subscription,false);
+  await assert.rejects(api.comparison('other',four));
+  for(const invalid of [['0'],['1','1'],['0','unknown'],[...four,'4']])
+    await assert.rejects(api.comparison(uid,invalid));
   const id=await api.redeem(uid,'0');
   assert.equal(await api.redeem(uid,'0'),id);
   await api.redeem(uid,'208');
@@ -24,7 +30,11 @@ test('209 Standard editions, three annual credits, replay, expiry and owner sepa
   assert.equal(attempts.filter(a=>a.status==='fulfilled').length,1);
   assert.equal((await api.list(uid)).credits,0);
   await assert.rejects(api.download('other',id));
+  await member.update({plan:'monthly',cancelled:true});
+  assert.equal((await api.comparison(uid,four)).subscription,true);
+  await assert.rejects(api.redeem(uid,'4'));
   await member.update({end:Date.now()-1});
+  await assert.rejects(api.comparison(uid,four));
   assert.equal((await api.list(uid)).plan,null);
   assert.deepEqual(await api.download(uid,id),bytes('0'));
 });

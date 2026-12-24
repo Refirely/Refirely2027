@@ -48,5 +48,12 @@ export function library(db,scope,catalog,read){
           total:'1 credit',date:new Date(row.claimed).toISOString().slice(0,10)};
       })};
   }
-  return {list,redeem,download};
+  async function comparison(uid,ids){
+    requireThat(Array.isArray(ids) && ids.length>=2 && ids.length<=4 &&
+      new Set(ids).size===ids.length && ids.every(id=>records.has(id)));
+    const subscription=active((await member(uid).get()).data());
+    requireThat(subscription || ids.length===2);
+    return {subscription,destinations:ids.map(id=>({id}))};
+  }
+  return {list,redeem,download,comparison};
 }
