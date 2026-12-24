@@ -1,0 +1,26 @@
+import type { DossierAccountData } from './DossierAccount';
+
+export async function loadDossiers(signal: AbortSignal, session: {uid: string; getIdToken(): Promise<string>}, origin=''): Promise<DossierAccountData> {
+  const read = async (path: string, type: string) => {
+    const response = await fetch(origin+'/api/dossiers' + path, {
+      headers: {Authorization: 'Bearer ' + await session.getIdToken()}, credentials: 'omit', cache: 'no-store', redirect: 'error', signal,
+    });
+    if (!response.ok || response.headers.get('content-type')?.split(';')[0] !== type)
+      throw new Error('Dossier unavailable');
+    return response;
+  };
+  const {ownerId, orders,plan,credits,plans,cancelled,end} = await (await read('', 'application/json')).json();
+  if (ownerId !== session.uid || !Array.isArray(orders)) throw new Error('Invalid account');
+  return {
+    ownerId, orders,plan,credits,plans,cancelled,end,
+    async download(id) {
+      const pdf = await (await read('/' + encodeURIComponent(id) + '/pdf', 'application/pdf')).blob();
+      signal.throwIfAborted();
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(pdf);
+      link.download = id.length===64?'ReFIREly-Standard.pdf':'Portugal-v1.pdf';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    },
+  };
+}

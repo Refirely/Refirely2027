@@ -1,3 +1,4 @@
+import { CommerceContext } from './CommerceContext';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { ScoutTrip, ScoutScheduledItineraryItem, UserAccount } from '../types';
@@ -32,7 +33,10 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
+import { DossierAccount, type AccountSection, type DossierAccountData } from './DossierAccount';
+
 export type UserDashboardTab =
+  | AccountSection
   | 'overview'
   | 'financials'
   | 'matcher'
@@ -43,7 +47,8 @@ export type UserDashboardTab =
   | 'checklist'
   | 'all';
 
-export const UserDashboard: React.FC = () => {
+export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ dossierData }) => {
+  const commerce = React.useContext(CommerceContext);
   const {
     userProfile,
     updateUserProfile,
@@ -185,7 +190,7 @@ export const UserDashboard: React.FC = () => {
       const saved = localStorage.getItem('refirely_user_dashboard_tab') as string | null;
       if (
         saved &&
-        ['overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(saved)
+        ['library', 'purchases', 'overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(saved)
       ) {
         return saved as UserDashboardTab;
       }
@@ -199,7 +204,7 @@ export const UserDashboard: React.FC = () => {
       const requestedTab = customEvent.detail;
       if (
         requestedTab &&
-        ['overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(
+        ['library', 'purchases', 'overview', 'financials', 'matcher', 'scout', 'profile', 'journal', 'checklist', 'all'].includes(
           requestedTab
         )
       ) {
@@ -825,7 +830,7 @@ export const UserDashboard: React.FC = () => {
       </motion.div>
 
       {/* STICKY MODULE NAVIGATION BAR — Always-Visible Responsive Grid (No Horizontal Scrolling Needed) */}
-      <div className="sticky top-16 z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-2.5 shadow-sm space-y-2">
+      <div className={`${activeTab === 'library' || activeTab === 'purchases' ? 'relative' : 'sticky top-16'} z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-2.5 shadow-sm space-y-2`}>
         <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100 px-1">
           <div className="flex items-center gap-2 text-xs text-slate-500 min-w-0">
             <span className="font-bold uppercase tracking-wider text-[10px] text-slate-400 shrink-0">
@@ -833,6 +838,8 @@ export const UserDashboard: React.FC = () => {
             </span>
             <span aria-hidden="true">/</span>
             <span className="text-slate-900 font-bold truncate">
+              {activeTab === 'library' && 'My Library'}
+              {activeTab === 'purchases' && 'My Purchases'}
               {activeTab === 'overview' && 'Executive Overview'}
               {activeTab === 'financials' && '5-Scheme Financial Portfolio & Net Worth Ledger'}
               {activeTab === 'matcher' && 'Haven Matcher AI & Visa Eligibility'}
@@ -919,6 +926,21 @@ export const UserDashboard: React.FC = () => {
           })}
         </div>
       </div>
+
+      {commerce && (activeTab === 'library' || activeTab === 'purchases' ? (
+        <DossierAccount key={firebaseUser?.uid} section={activeTab} select={handleSelectTab}
+          data={isAuthenticated && firebaseUser && dossierData?.ownerId === firebaseUser.uid ? dossierData : undefined}
+          countries={countries} browse={() => setCurrentView('dossiers')} />
+      ) : (
+        <div className="grid grid-cols-2 gap-2">
+          {(['library', 'purchases'] as const).map(tab => (
+            <button type="button" key={tab} onClick={() => handleSelectTab(tab)}
+              className="bg-white text-indigo-700 font-bold text-sm rounded-xl border border-indigo-100 shadow-sm py-3 hover:bg-indigo-50">
+              {tab === 'library' ? 'My Library' : 'My Purchases'}
+            </button>
+          ))}
+        </div>
+      ))}
 
       {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}
       {(activeTab === 'overview' || activeTab === 'profile' || activeTab === 'all') && (

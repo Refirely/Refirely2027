@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {randomUUID} from 'node:crypto';
+import {initializeApp,deleteApp} from 'firebase-admin/app';
+import {getFirestore} from 'firebase-admin/firestore';
+import {library} from './library.mjs';
+import {hash} from './orders.mjs';
+
+test('209 Standard editions, three annual credits, replay, expiry and owner separation',async t=>{
+  process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:8488';
+  const app=initializeApp({projectId:'demo-refirely'}),db=getFirestore(app);
+  t.after(async()=>{await db.terminate();await deleteApp(app);});
+  const scope=randomUUID(),uid=randomUUID();
+  const bytes=id=>Buffer.from('%PDF-'+id);
+  const catalog=Array.from({length:209},(_,i)=>({id:String(i),pages:42,sha256:hash(bytes(i))}));
+  const api=library(db,scope,catalog,async key=>bytes(key.split('/')[2]));
+  const member=db.collection('commerceTestMemberships').doc(hash(JSON.stringify([scope,uid])));
+  await assert.rejects(api.redeem(uid,'0'));
+  await member.set({plan:'annual',verified:true,used:0,start:Date.now()-10,end:Date.now()+600000});
+  const id=await api.redeem(uid,'0');
+  assert.equal(await api.redeem(uid,'0'),id);
+  await api.redeem(uid,'208');
+  const attempts=await Promise.allSettled(['1','2'].map(i=>api.redeem(uid,i)));
+  assert.equal(attempts.filter(a=>a.status==='fulfilled').length,1);
+  assert.equal((await api.list(uid)).credits,0);
+  await assert.rejects(api.download('other',id));
+  await member.update({end:Date.now()-1});
+  assert.equal((await api.list(uid)).plan,null);
+  assert.deepEqual(await api.download(uid,id),bytes('0'));
+});

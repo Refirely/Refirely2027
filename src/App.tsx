@@ -1,3 +1,4 @@
+import { CommerceContext } from './components/CommerceContext';
 import { PricingPage } from './components/PricingPage';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -118,6 +119,7 @@ const ViewLoadingFallback: React.FC = () => (
 );
 
 const MainContent: React.FC = () => {
+  const commerce = React.useContext(CommerceContext);
   const {
     currentView,
     selectedCountry,
@@ -259,7 +261,7 @@ const MainContent: React.FC = () => {
                 {currentView === 'landing' && <LandingPage />}
                 {currentView === 'explore' && <DirectoryExplorer />}
                 {currentView === 'pricing' && <PricingPage tiers={dossierStoreSettings.pricingTiers} />}
-                {currentView === 'dossiers' && <DossiersStorefrontPage />}
+                {currentView === 'dossiers' && <>{commerce?.storefront}<DossiersStorefrontPage /></>}
                 {currentView === 'country-detail' &&
                   (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}
                 {currentView === 'dossier-pdf' &&
@@ -287,7 +289,7 @@ const MainContent: React.FC = () => {
                     <DirectMessagesAuthGate />
                   )
                 )}
-                {currentView === 'dashboard' && <UserDashboard />}
+                {currentView === 'dashboard' && <>{commerce?.dashboard}<UserDashboard dossierData={commerce?.data} /></>}
                 {currentView === 'become-a-mentor' && (
                   thailandMentorsEnabled ? (
                     <BecomeMentorPage />
@@ -655,11 +657,11 @@ class AppErrorBoundary extends React.Component<
   }
 }
 
-export default function App() {
+export default function App({ Integration = React.Fragment }: { Integration?: React.ComponentType<React.PropsWithChildren> } = {}) {
   return (
     <AppErrorBoundary>
       <AppProvider>
-        <MainContent />
+        <Integration><MainContent /></Integration>
       </AppProvider>
     </AppErrorBoundary>
   );
