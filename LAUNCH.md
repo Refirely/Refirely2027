@@ -2,6 +2,10 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Global personalisation · owner decision
+
+P0 · [Global personalisation strategy](ops/global-personalisation.md) supersedes any India-only product plan. All nationalities must be selectable for every destination. Current neutral and India files are historical examples. Separate citizenship, residence, tax status and destination. Show verified coverage before purchase. Implementation pending.
+
 ## Publishing plan · owner decision
 
 Use only Codex conversations and the authenticated admin dashboard for editorial work. Retire AI Studio from the editing workflow. Keep existing infrastructure intact. Both routes must use one publication history. No automatic sale or payment testing.
