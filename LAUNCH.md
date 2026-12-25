@@ -2,6 +2,16 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Publishing plan · owner decision
+
+Use only Codex conversations and the authenticated admin dashboard for editorial work. Retire AI Studio from the editing workflow. Keep existing infrastructure intact. Both routes must use one publication history. No automatic sale or payment testing.
+
+1. P0 · Use Codex for durable changes now. AppContext currently saves country edits locally. Preserve local drafts for comparison before migrating them. Do not treat browser edits as published.
+2. P0 · Audit original Portugal data and commercial rights. Track evidence, outstanding claims and corrections per field. Compare the website, calculators, both Master variants, free preview and index. Keep the existing research, design and nationality controls.
+3. P0 · Add shared authenticated drafts, revision checks, changes for review, publish history and rollback. A conflicting edit must never silently overwrite a newer version.
+4. P0 · Trigger the existing generator for changed destinations on publication, validate outputs, verify private storage and activate matching site and PDF revisions together. Retain the prior release on failure and show an actionable error. Prove this with a cross-device Portugal update and rollback.
+5. P0 · Review the resulting Portugal edition and commercial terms separately before selling. P1 · Protect premium content server-side and roll out further countries in reviewed batches. Keep previews and contents free.
+
 ## Original country research · owner decision
 
 **RC1 rejected. Never publish or use it as a fallback.** Preserve all existing country research and the original on-demand generator, nationalities and selectable chapters. Correct facts in shared sources. Keep the illustrated preview and contents free. Release paid destinations in batches after review, beginning with Portugal. [Research workflow](ops/research-editions.md)
