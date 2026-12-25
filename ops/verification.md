@@ -26,3 +26,11 @@ Supersedes the earlier pending hosted test. Nine local tests passed. Private rev
 - One full test refund reached processed. Before any customer refresh, provider showed refunded and the backend showed inactive access and blocked mail. Stale Download PDF action returned unavailable and produced no download. Refresh showed Refunded and removed the edition from My Library.
 - P1 defect in TestCheckout.tsx. The success message persisted after refresh above the refunded order. Clear or derive status from latest order and add regression coverage. Already downloaded copies cannot be revoked.
 - Stable image restored as commerce-test-api-00010-77n at 100% traffic. Verified checkout off and mail on. Rehearsal records stay isolated from the original scope. Public sales remain off.
+
+## Live frontend • 25 December 2026
+GitHub Pages build and deployment 51747661107 succeeded for main 817b2b0. Razorpay Activation details showed Account Activated On and Complete account access. Business website details listed https://refirely.com as Approved. No key changes, merchant submissions, live payment or settlement verification.
+
+- Verified customer identity on the public site. Admin URL redirected to home. Selected Save to My Library in the live Portugal planner, saw one saved item, opened the dashboard library, verified Portugal, removed the temporary bookmark and opened order history via View purchases.
+- Verified administrator identity on the public site. Opened Commerce Management, checked all three review URLs, switched email, subscription, comparison and order tabs. Public order data and live purchase actions remain disconnected.
+- Local production output at 390 and 1366 pixels passed planner input, reset and save tests. Verified the fragment positioned the calculator below the header. Public build and 526 sitemap checks passed. Customer bookmarks are local to the browser and account.
+- Separate private source change clears the ready message after a refund on refresh. Chromium emulator journey with TEST_BROWSER=yes QA_WIDTH=390 passed, including a simulated refunded account response. The pinned private pilot bundle has not been redeployed.

@@ -12,6 +12,7 @@ with sync_playwright() as p:
     browser = getattr(p,engine).launch(**({'executable_path':'/usr/bin/chromium'} if engine=='chromium' else {}))
     page = browser.new_page(service_workers='block',viewport={'width':width,'height':844})
     page.set_default_timeout(15000)
+    refunded=False
     def route_request(route):
         req = route.request
         if req.url == 'https://refirely.com/dossiers':
@@ -31,6 +32,10 @@ with sync_playwright() as p:
             """)
         if req.url.startswith(api+'/api/dossiers'):
             response=route.fetch(url='http://127.0.0.1:'+str(int(port))+req.url[len(api):],max_redirects=0)
+            if refunded and req.url==api+'/api/dossiers' and req.method=='GET':
+                account=response.json()
+                account['orders'][0]['status']='Refunded'
+                return route.fulfill(response=response,json=account)
             return route.fulfill(response=response)
         route.abort()
     page.route('**/*',route_request)
@@ -52,4 +57,12 @@ with sync_playwright() as p:
             page.get_by_role('button',name='Download PDF').click()
         assert hashlib.sha256(Path(download.value.path()).read_bytes()).hexdigest()==digest
         download.value.delete()
+    # Simulate an updated order after an external refund, without reloading the page.
+    ready=page.get_by_text('Your test dossier is ready.',exact=True)
+    assert ready.is_visible()
+    refunded=True
+    page.get_by_role('button',name='Refresh purchases').click()
+    page.get_by_text('Refunded',exact=True).wait_for()
+    assert ready.count()==0
+    assert page.get_by_role('button',name='Download PDF').count()==0
     browser.close()
