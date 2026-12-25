@@ -29,7 +29,7 @@ export function TestCheckout({children}:React.PropsWithChildren){
   const [busy,setBusy]=useState(false);
   const [version,refresh]=useState(0);
   const enabled=user?.emailVerified && sessionStorage.getItem('refirely-private-test')==='yes' && /^https:\/\/[a-z0-9-]+\.run\.app$/.test(origin)
-    && location.origin==='https://refirely.com' && (currentView==='dashboard'||currentView==='dossiers'||currentView==='compare');
+    && location.origin==='https://refirely.com' && (currentView==='dashboard'||currentView==='dossiers'||currentView==='compare'||currentView==='country-detail');
   useEffect(()=>{
     load(undefined);
     if(!enabled||!user)return;
@@ -107,7 +107,7 @@ export function TestCheckout({children}:React.PropsWithChildren){
   const banner=<div className="p-4 text-center bg-teal-50 text-indigo-950 text-sm font-bold">
     <p>Private Razorpay test · No real payment</p>
     {data.plan && <p>{data.plan} · {data.cancelled?'Access ends':'Next renewal'} {new Date(data.end!).toLocaleDateString()}</p>}
-    {data.plans && !data.cancelled && <div className="p-3">
+    {data.plans && (!data.cancelled || !data.plan) && <div className="p-3">
       <select aria-label="Test renewal consent" value={consent} onChange={e=>setConsent(e.target.value)} className="p-2 max-w-full">
         <option value="">Choose a test action</option>
         {data.plan?<option value="cancel">Stop renewal at term end</option>:<>
@@ -137,5 +137,11 @@ export function TestCheckout({children}:React.PropsWithChildren){
     if(!response.ok||auth.currentUser!==user)throw Error();
     return response.json();
   } : undefined;
-  return <CommerceContext.Provider value={{data,comparison,dashboard:banner,storefront:banner}}>{children}</CommerceContext.Provider>;
+  const research=data.research ? async(id:string,topic:string,signal:AbortSignal)=>{
+    const response=await fetch(origin+'/api/research/'+encodeURIComponent(id)+'/'+encodeURIComponent(topic),{
+      headers:{Authorization:'Bearer '+await user.getIdToken()},cache:'no-store',credentials:'omit',redirect:'error',signal});
+    if(!response.ok || user!==auth.currentUser)throw Error();
+    return response.json();
+  }:undefined;
+  return <CommerceContext.Provider value={{data,comparison,research,dashboard:banner,storefront:banner}}>{children}</CommerceContext.Provider>;
 }

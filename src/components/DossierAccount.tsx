@@ -17,6 +17,7 @@ type Order = {
 // The delivery service must recheck ownership and current access on every request.
 export interface DossierAccountData {
   ownerId: string;
+  research?:boolean;
   plan?: 'monthly'|'annual'|null;
   credits?: number;
   plans?: boolean;

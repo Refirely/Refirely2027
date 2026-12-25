@@ -1,3 +1,4 @@
+import {operations} from './operations.mjs';
 import {deliver} from './mail.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -46,8 +47,19 @@ test('Firestore pilot reserves once, recovers after capture, deduplicates and re
   assert.deepEqual(await api.download(uid,start.id),bytes);
   await assert.rejects(api.download('other',start.id));
   const ref=db.collection('commerceTestOrders').doc(hash(JSON.stringify([gateway.scope,uid,hash(bytes)])));
+  assert.ok((await api.onlineUntil(uid,'portugal'))>Date.now());
+  assert.equal(await api.onlineUntil(uid,'spain'),0);
+  assert.equal(await api.onlineUntil('other','portugal'),0);
   const env={TEST_UID:uid,TEST_MAIL_ENABLED:'yes',GMAIL_CLIENT_ID:'demo',GMAIL_CLIENT_SECRET:secret,GMAIL_REFRESH_TOKEN:randomUUID()};
   const auth={getUser:async()=>({emailVerified:true,email:'demo@example.invalid'})};
+  const admin={uid:randomUUID(),email_verified:true,commerceAdmin:true};
+  const config={...env,TEST_ADMIN_UID:admin.uid,EDITION_SHA256:hash(bytes)};
+  const status=(who=admin,action)=>operations(db,config,gateway.scope,who,action);
+  await assert.rejects(status({...admin,uid}));
+  await assert.rejects(status({...admin,commerceAdmin:false}));
+  await assert.rejects(status({...admin,email_verified:false}));
+  await assert.rejects(status(admin,'recover'));
+  assert.deepEqual(await status(),{order:'delivered',delivery:'queued',membership:'inactive',recovery:false});
   let sent=0;
   const transport=async(url,opts)=>{
     if(url==='https://oauth2.googleapis.com/token')return Response.json({access_token:'demo'});
@@ -62,8 +74,11 @@ test('Firestore pilot reserves once, recovers after capture, deduplicates and re
   await assert.rejects(deliver({...job,env:{...env,TEST_MAIL_ENABLED:'no'}}));
   await Promise.all([deliver(job),deliver(job)]);
   assert.equal(sent,1);
+  assert.equal((await status()).delivery,'sent');
   refund=99900;
   await notify('two');
+  assert.equal((await status()).delivery,'blocked');
+  assert.equal(await api.onlineUntil(uid,'portugal'),0);
   await assert.rejects(api.download(uid,start.id));
   assert.equal((await api.list(uid)).orders[0].status,'Refunded');
   await deliver(job);

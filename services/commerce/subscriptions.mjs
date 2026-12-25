@@ -23,7 +23,18 @@ export function subscriptions({db,env,scope,transport=fetch}){
     const info=await call('plans/'+id);
     requireThat(info.id===id && info.interval===1 && info.period===period && info.item.currency==='USD' && info.item.amount===amount);
     // Reserve before contacting the processor. Uncertain creation needs operator reconciliation.
-    await ref.create({plan,amount,cycles,planId:id,consentAt:Date.now(),verified:false,used:0});
+    const prior=(await ref.get()).data();
+    if(prior){
+      requireThat(prior.subscription && (!prior.end || prior.end<=Date.now()));
+      const previous=await call('subscriptions/'+prior.subscription);
+      requireThat(previous.id===prior.subscription && ['completed','expired','cancelled'].includes(previous.status));
+    }
+    await db.runTransaction(async tx=>{
+      const snap=await tx.get(ref);
+      requireThat(prior ? snap.data()?.subscription===prior.subscription && snap.data()?.end===prior.end : !snap.exists);
+      if(prior)tx.create(ref.collection('history').doc(prior.subscription),snap.data());
+      tx.set(ref,{plan,amount,cycles,planId:id,consentAt:Date.now(),verified:false,used:0});
+    });
     const sub=await call('subscriptions',{plan_id:id,total_count:cycles,quantity:1,customer_notify:0});
     requireThat(sub.plan_id===id && /^sub_[a-zA-Z0-9]+$/.test(sub.id));
     await ref.update({subscription:sub.id});
@@ -40,28 +51,59 @@ export function subscriptions({db,env,scope,transport=fetch}){
       tx.update(ref,{cancelled:true});
     });
   }
+  async function refund(payId){
+    requireThat(/^pay_[a-zA-Z0-9]+$/.test(payId));
+    const receipt=db.collection('commerceTestRenewals').doc(hash(scope+payId));
+    const original=(await receipt.get()).data();
+    if(!original)return;
+    requireThat(original.uid===env.TEST_UID || (!original.uid && (await ref.get()).data()?.subscription===original.subscription));
+    const pay=await call('payments/'+payId);
+    requireThat(pay.id===payId && pay.currency==='USD' && pay.amount===original.amount &&
+      Number.isSafeInteger(pay.amount_refunded) && pay.amount_refunded>0 && pay.amount_refunded<=pay.amount);
+    // A concurrent refund or renewal must not overwrite a newer decision.
+    for(let attempt=0;attempt<4;attempt++){
+      const [payment,term]=await db.getAll(receipt,ref);
+      const row=payment.data(),member=term.data();
+      if((row.refunded||0)>=pay.amount_refunded)return;
+      const status=pay.amount_refunded===pay.amount?'Refunded':'Under review';
+      const batch=db.batch();
+      batch.update(receipt,{refunded:pay.amount_refunded,status},{lastUpdateTime:payment.updateTime});
+      if(member?.subscription===row.subscription && member.end===row.end)
+        batch.update(ref,{verified:false,status},{lastUpdateTime:term.updateTime});
+      batch.set(ref.collection('refunds').doc(String(row.end)),{status});
+      try{await batch.commit();return;}
+      catch(e){if(![9,10].includes(e.code)||attempt===3)throw e;}
+    }
+  }
   async function charged(signature,raw){
     verify(Buffer.from(env.RAZORPAY_TEST_WEBHOOK_SECRET),raw,signature);
     const {event,payload}=JSON.parse(raw);
+    if(event==='refund.processed')return refund(payload.refund.entity.payment_id);
+    if(event==='payment.refunded')return refund(payload.payment.entity.id);
     requireThat(event==='subscription.charged');
     const subId=payload.subscription.entity.id,payId=payload.payment.entity.id;
     const current=(await ref.get()).data();
     requireThat(current?.subscription===subId && /^pay_[a-zA-Z0-9]+$/.test(payId));
+    const receipt=db.collection('commerceTestRenewals').doc(hash(scope+payId));
+    if((await receipt.get()).exists)return;
     const sub=await call('subscriptions/'+subId);
     const pay=await call('payments/'+payId);
+    requireThat(/^inv_[a-zA-Z0-9]+$/.test(pay.invoice_id));
+    const invoice=await call('invoices/'+pay.invoice_id);
+    requireThat(invoice.id===pay.invoice_id && invoice.subscription_id===subId &&
+      invoice.payment_id===payId && invoice.status==='paid');
     requireThat(pay.id===payId && pay.amount===current.amount && pay.currency==='USD' && pay.captured===true &&
       pay.status==='captured' && pay.amount_refunded===0 && sub.id===subId && sub.plan_id===current.planId &&
       sub.status==='active' && sub.quantity===1);
     const start=sub.current_start*1000,end=sub.current_end*1000;
     requireThat(Number.isSafeInteger(start) && Number.isSafeInteger(end) && start<=Date.now() && end>Date.now() &&
       pay.created_at*1000>=start && pay.created_at*1000<end);
-    const receipt=db.collection('commerceTestRenewals').doc(hash(scope+payId));
     await db.runTransaction(async tx=>{
       if((await tx.get(receipt)).exists)return;
       const row=(await tx.get(ref)).data();
       requireThat(row.subscription===subId && !row.cancelled && (!row.end || row.end<=start));
-      tx.create(receipt,{start,end,amount:pay.amount,subscription:subId});
-      tx.update(ref,{verified:true,start,end,used:0});
+      tx.create(receipt,{uid:env.TEST_UID,start,end,amount:pay.amount,subscription:subId});
+      tx.update(ref,{verified:true,start,end,used:0,status:'Active'});
     });
   }
   return {start,cancel,charged};

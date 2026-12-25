@@ -23,7 +23,10 @@ export function library(db,scope,catalog,read){
     await file(item);
     return db.runTransaction(async tx=>{
       const [term,saved]=await Promise.all([tx.get(account),tx.get(record)]);
-      if(saved.exists)return saved.id;
+      if(saved.exists){
+        requireThat(!(await tx.get(account.collection('refunds').doc(String(saved.data().termEnd)))).exists);
+        return saved.id;
+      }
       const m=term.data();
       requireThat(active(m) && m.plan==='annual' && m.end===initial.end && Number.isInteger(m.used) && m.used>=0 && m.used<3);
       tx.update(account,{used:m.used+1});
@@ -33,18 +36,25 @@ export function library(db,scope,catalog,read){
   }
   async function download(uid,id){
     requireThat(/^[a-f0-9]{64}$/.test(id));
-    const item=(await member(uid).collection('editions').doc(id).get()).data();
-    requireThat(item?.digest===id && records.has(item.countryId));
-    return file({id:item.countryId,sha256:id});
+    const ref=member(uid).collection('editions').doc(id);
+    const item=(await ref.get()).data();
+    requireThat(item?.digest===id && !item.status && records.has(item.countryId));
+    const refund=member(uid).collection('refunds').doc(String(item.termEnd));
+    requireThat(!(await refund.get()).exists);
+    const bytes=await file({id:item.countryId,sha256:id});
+    const current=(await ref.get()).data();
+    requireThat(current?.digest===id && !current.status && !(await refund.get()).exists);
+    return bytes;
   }
   async function list(uid){
     const account=member(uid);
-    const [term,items]=await Promise.all([account.get(),account.collection('editions').get()]);
+    const [term,items,refunds]=await Promise.all([account.get(),account.collection('editions').get(),account.collection('refunds').get()]);
+    const blocked=new Map(refunds.docs.map(d=>[d.id,d.data().status]));
     const m=term.data();
     return {end:m?.end,cancelled:m?.cancelled,plan:active(m)?m.plan:null,credits:active(m)&&m.plan==='annual'?3-m.used:0,
       orders:items.docs.map(d=>{
         const row=d.data();
-        return {id:d.id,countryId:row.countryId,edition:'Standard',pages:row.pages,status:'Ready',
+        return {id:d.id,countryId:row.countryId,edition:'Standard',pages:row.pages,status:blocked.get(String(row.termEnd))||row.status||'Ready',
           total:'1 credit',date:new Date(row.claimed).toISOString().slice(0,10)};
       })};
   }
@@ -55,5 +65,9 @@ export function library(db,scope,catalog,read){
     requireThat(subscription || ids.length===2);
     return {subscription,destinations:ids.map(id=>({id}))};
   }
-  return {list,redeem,download,comparison};
+  async function activeUntil(uid){
+    const term=(await member(uid).get()).data();
+    return active(term)?term.end:0;
+  }
+  return {list,redeem,download,comparison,activeUntil};
 }

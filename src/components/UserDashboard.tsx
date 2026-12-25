@@ -217,7 +217,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   }, []);
 
   useEffect(()=>{
-    if(!commerce && activeTab==='purchases') setActiveTab('library');
+    if(!import.meta.env.VITE_TEST_COMMERCE_ORIGIN && !commerce && activeTab==='purchases') setActiveTab('library');
   },[activeTab,commerce]);
 
   const handleSelectTab = (tab: UserDashboardTab) => {
@@ -953,7 +953,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       ))}
 
       {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}
-      {(activeTab === 'library' || activeTab === 'all') && <ReadingList dashboard={!commerce}/>}
+      {(activeTab === 'library' || activeTab === 'all' || (!commerce && activeTab === 'purchases')) && <ReadingList dashboard={!commerce}/>}
       {(activeTab === 'overview' || activeTab === 'profile' || activeTab === 'all') && (
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 text-white p-4 sm:p-5 shadow-md shadow-indigo-950/15">
           <div className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-400/20 blur-2xl" />

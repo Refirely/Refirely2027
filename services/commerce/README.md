@@ -19,3 +19,13 @@ Use Node 22, npm ci and npm test in this folder. Start a disposable Firestore em
 ## Limitations
 
 One tester, one purchase SKU and one edition per account. The service uses a protected library, separate from existing free country pages. The current website still distributes public research. No subscription paywall should be advertised as secure until premium data is served exclusively from authorized endpoints. The operator screens from the local emulator require separate production identity and permission integration. This service is pre-release and must not be used for live payments.
+
+## Release 2 test boundaries
+
+The test backend and the private reader are separate containers. CI builds both and only the private reader has a conditional deployment job. No credential-bearing checkout container is published. For local regression the optional LOCAL_PILOT_PDF environment variable points to the approved Portugal file outside this repository. CI uses synthetic bytes.
+
+The test operator needs a separate verified TEST_ADMIN_UID and the Firebase custom claim commerceAdmin=true in addition to existing site permissions. The private operations panel exposes only the test account's order, email and membership states. It can queue an unsettled order for verification. It cannot mark an order paid, grant access or send email. The recovery worker must run separately.
+
+Configure refund.processed and payment.refunded on the signed subscription endpoint in addition to subscription.charged. Verify the provider's invoice linkage (payment.invoice_id, invoice.subscription_id and payment_id), renewal periods, USD eligibility and status fields in Test Mode before enabling signups. Partial refunds suspend the affected term and its credited downloads pending review. A full refund revokes them. This conservative test policy requires business review before launch. Cancellation alone preserves paid access through the term.
+
+Supplementary research is optional. Pin RESEARCH_MANIFEST_SHA256 for private/research/manifest.json containing an array of unique {id,sha256} rows. Each private/research/{id}/{sha256}.json contains id and plain text for visa, healthcare and finances. Do not publish notes under Pages. Existing public content remains open. Full paid enforcement requires removing any equivalent data from client assets and public database reads, plus server-side comparison rendering. Keep new notes disabled until reviewed. The Portugal grant supplies 12 months of online access. PDF access is checked separately.

@@ -1,3 +1,4 @@
+import {PilotOperations} from './PilotOperations';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   BookOpen,
@@ -781,6 +782,7 @@ export const AdminDossierManagerModule: React.FC<AdminDossierManagerModuleProps>
           <a href="/pricing" target="_blank" rel="noopener noreferrer">Review proposed plans ↗</a>
         </div>
       </aside>
+      {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && <PilotOperations key={firebaseUser?.uid}/>}
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">

@@ -9,10 +9,10 @@ export async function loadDossiers(signal: AbortSignal, session: {uid: string; g
       throw new Error('Dossier unavailable');
     return response;
   };
-  const {ownerId, orders,plan,credits,plans,cancelled,end} = await (await read('', 'application/json')).json();
+  const {ownerId, research, orders,plan,credits,plans,cancelled,end} = await (await read('', 'application/json')).json();
   if (ownerId !== session.uid || !Array.isArray(orders)) throw new Error('Invalid account');
   return {
-    ownerId, orders,plan,credits,plans,cancelled,end,
+    ownerId, research, orders,plan,credits,plans,cancelled,end,
     async download(id) {
       const pdf = await (await read('/' + encodeURIComponent(id) + '/pdf', 'application/pdf')).blob();
       signal.throwIfAborted();

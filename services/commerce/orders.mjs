@@ -107,7 +107,12 @@ export function commerce({db,gateway,edition,read,hook}){
     });
     await reconcile(item.ref);
   }
-  async function recover(){
+  async function recover(uid){
+    if(uid){
+      const ref=refFor(uid),row=(await ref.get()).data();
+      if(row && row.due<=Date.now())await reconcile(ref);
+      return;
+    }
     const jobs=await orders.where('due','<=',Date.now()).limit(20).get();
     for(const job of jobs.docs){
       if(job.data().scope!==gateway.scope)continue;
@@ -132,5 +137,13 @@ export function commerce({db,gateway,edition,read,hook}){
     await allowed();
     return file;
   }
-  return {start,confirm,notify,recover,list,download};
+  async function onlineUntil(uid,id){
+    if(id!==edition.countryId)return 0;
+    const ref=refFor(uid);
+    const [order,grant]=await db.getAll(ref,doc('Grants',ref.id));
+    const access=grant.data();
+    return order.data()?.state==='delivered' && order.data().uid===uid && access?.active===true &&
+      access.uid===uid && access.edition===edition.digest ? access.onlineUntil : 0;
+  }
+  return {start,confirm,notify,recover,list,download,onlineUntil};
 }
