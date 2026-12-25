@@ -1,10 +1,14 @@
 # Workspace sender readiness
 
-Original pilot — Gmail accepted one private attachment and the recipient confirmed it. The application is in External Testing. A grant including Gmail sending can expire after seven days. Google sign-in on the public site uses the shared project. No publishing status, account or organization setting changed in Phase A.
+Original pilot — Gmail accepted one private attachment and the recipient confirmed it. The original grant used External Testing. A grant including Gmail sending can expire after seven days. Google sign-in on the public site uses the shared project. No publishing status, account or organization setting changed in Phase A.
 
 ## Workspace migration
 
-25 December 2026 • refirely-mail internal audience and HTTPS web client created. Temporary revision 00007-gn5, client pair v2 and old refresh v1, mail and checkout disabled during setup. Temporary secretVersionAdder scoped to GMAIL_REFRESH_TOKEN. Pending callback, immediate grant removal, token verification and restoration of the original service image. Revert to the three v1 pins if incomplete.
+25 December 2026 • refirely-mail Internal audience confirmed. HTTPS consent saved. A fresh token exchange verified the expected Workspace sender and identity scopes with gmail.send as the only Gmail permission. No new message sent. Authorization is revocable.
+
+The temporary version-adder grant was removed. Only secretAccessor remains on the refresh secret for the pilot identity. Revision commerce-test-api-00008-bk9 serves 100% with the original 00006 image and three matching v2 pins. Prior versions retained for rollback. Setup flag removed, /mail/start returned 403 and /pilot returned 200. Test mail enabled and checkout disabled. Public login unchanged.
+
+Next active session after seven days: repeat refresh. Hosted test purchase, duplicate delivery protection, headers and refund verification remain pending.
 
 ## Sender checklist
 
