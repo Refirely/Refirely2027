@@ -19,7 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     setCurrentView,
     userProfile,
     isOwnerAdmin,
-    updateUserProfile,
     savedCountryIds,
     dmThreads,
     isAuthenticated,
@@ -59,9 +58,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
   const showAndroidPreviewToggle = canAccessAdmin || isPreviewHost;
 
   const handleNav = (view: typeof currentView) => {
-    if (view === 'admin' && userProfile.role !== 'admin' && isOwnerAdmin) {
-      updateUserProfile({ role: 'admin' });
-    }
     setCurrentView(view);
     setMobileMenuOpen(false);
     setUserMenuOpen(false);

@@ -244,7 +244,7 @@ createServer(async (req, res) => {
     ).catch(() => null);
     if (!user) return reply(401);
     if(offer){
-      if(!eligible(env.PORTUGAL_OFFER,user))return reply(403);
+      if(!eligible(env.PORTUGAL_OFFER,user,env.ADMIN_UID))return reply(403);
       if(req.method==="GET")return reply(200,{available:true});
       const result=await start({env,user,db,orders,api,pdf});
       return result?reply(200,result):reply(409);

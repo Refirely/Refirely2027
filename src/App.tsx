@@ -289,6 +289,16 @@ const MainContent: React.FC = () => {
                     <DirectMessagesAuthGate />
                   )
                 )}
+                {isOwnerAdmin && (currentView==='admin'||currentView==='dashboard') && (
+                  <section aria-label="Dashboard view" className="bg-slate-900 text-white flex flex-wrap gap-3 items-center justify-between px-6 py-3">
+                    <div><strong>{currentView==='admin'?'Admin console':'Customer view'}</strong>
+                      <p className="text-xs text-slate-200">Same account · {currentView==='admin'?'Manage orders and content':'Only your purchases and downloads'}</p></div>
+                    <button type="button" className="rounded-xl bg-teal-200 text-slate-950 px-4 py-2 font-semibold hover:bg-teal-100"
+                      onClick={()=>setCurrentView(currentView==='admin'?'dashboard':'admin')}>
+                      {currentView==='admin'?'Switch to customer view':'Return to admin'}
+                    </button>
+                  </section>
+                )}
                 {currentView === 'dashboard' && <>{commerce?.dashboard}<UserDashboard dossierData={commerce?.data} /></>}
                 {currentView === 'become-a-mentor' && (
                   thailandMentorsEnabled ? (

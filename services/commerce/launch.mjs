@@ -3,15 +3,27 @@ import {edition} from './live-catalog.mjs';
 import {readFileSync} from 'node:fs';
 const catalog=JSON.parse(readFileSync(new URL('./published-editions.json',import.meta.url)));
 export const master=Object.keys(catalog).find(id=>catalog[id].variant==='none'&&catalog[id].version==='v2.12');
-export function eligible(mode,user){
+export function eligible(mode,user,adminUid){
+ if(mode==="owner-once")return !!adminUid && user?.uid===adminUid && user.email_verified===true && user.email?.toLowerCase()==="ganesh.indireddy@gmail.com";
  return !!user?.email_verified && (mode==='public'||(mode==='single'&&user.email?.toLowerCase()==='ganesh.photolife@gmail.com'));
 }
 export async function start({env,user,db,orders,api,pdf}){
  const mode=env.PORTUGAL_OFFER;
- if(!eligible(mode,user))return null;
+ if(!eligible(mode,user,env.ADMIN_UID))return null;
+ if(mode==='owner-once'){
+   const previous=(await db.collection('launchReservations').doc('single-v212').get()).data();
+   if(!previous||!/^order_[a-zA-Z0-9]+$/.test(previous.id))return null;
+   const before=(await orders.doc(previous.id).get()).data();
+   if(before?.state!=='Failed'||before.payment||before.editionId!==master)return null;
+   const remote=await api('orders/'+previous.id);
+   const attempts=await api('orders/'+previous.id+'/payments');
+   if(remote.id!==previous.id||remote.amount_paid!==0||remote.amount!==99900||remote.currency!=='INR'||
+      !attempts.items?.length||attempts.items.length!==remote.attempts||
+      !attempts.items.every(p=>p.order_id===previous.id&&p.status==='failed'&&!p.captured))return null;
+ }
  edition(master,true);
  await pdf({editionId:master});
- const lock=db.collection('launchReservations').doc(mode==='single'?'single-v212':user.uid);
+ const lock=db.collection('launchReservations').doc(mode==='owner-once'?'owner-once-v212':mode==='single'?'single-v212':user.uid);
  const prior=await db.runTransaction(async tx=>{
    const existing=await tx.get(lock);
    if(existing.exists)return existing.data();

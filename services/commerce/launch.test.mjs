@@ -21,3 +21,18 @@ test('Portugal single order gate and price',async()=>{
  assert.equal(await start({...args,api:async()=>({status:'attempted',amount_paid:0,attempts:1})}),null);
  row.state='Refunded';assert.equal(await start(args),null);assert.equal(count,1);
 });
+test('one owner attempt needs a verified matching admin and a failed earlier provider payment',async()=>{
+ const user={uid:'owner',email:'ganesh.indireddy@gmail.com',email_verified:true};
+ assert.equal(eligible('owner-once',user,'owner'),true);
+ assert.equal(eligible('owner-once',user,'other'),false);
+ assert.equal(eligible('owner-once',{...user,email_verified:false},'owner'),false);
+ assert.equal(eligible('owner-once',{...user,email:'ganesh.photolife@gmail.com'},'owner'),false);
+ const db={collection:()=>({doc:()=>({get:async()=>({data:()=>({id:'order_prior'})})})})};
+ const orders={doc:()=>({get:async()=>({data:()=>({state:'Failed',editionId:master})})})};
+ for(const status of ['authorized','created','captured','failed']){
+ const api=async path=>path.endsWith('payments')?{items:[{status,order_id:'order_prior'}]}:{id:'order_prior',amount_paid:0,amount:99900,currency:'INR',attempts:1};
+ let preflight=false;
+ await start({env:{ADMIN_UID:'owner',PORTUGAL_OFFER:'owner-once'},user,db,orders,api,pdf:async()=>{preflight=true;throw Error('stop')}}).catch(e=>assert.equal(e.message,'stop'));
+ assert.equal(preflight,status==='failed');
+ }
+});

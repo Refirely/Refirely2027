@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Same-account checkout and sandbox • 25 December 2026
+
+Main caba856 workflow 51802537390 and TypeScript passed. Admin/customer navigation shares one identity with no role write. Account switch needs signed-in owner verification. Isolated commerce-test-api-00011-nem has no default traffic. Test Mode launched on refirely.com and returned confirmed and unsuccessful responses from the demo bank. An incomplete attempt remained pending. No sandbox orders in production purchases. 13 commerce tests passed, 2 skipped. New isolation and owner gate tests passed separately. Prior live attempt still failed, owner reports debit outstanding and requested another restricted test. Authorise one owner-only order after checking all earlier attempts failed. No public checkout until delivery, email, library and refund proven.
+
 ## Live UPI attempt paused • 25 December 2026
 
 Razorpay reported website mismatch and zero captures. Bank debit or reversal unconfirmed. No merchant refund issued. Do not retry pending reconciliation. Approved Master object read permission granted. Cloud Run offer off and old POST /launch/pay verified 410. Health checkout false. Main c176c99 workflow 51798815844 passed. SDK now opens on refirely.com only. TypeScript and three restricted order and webhook tests passed. New checkout untested with money. Public launch remains blocked pending a successful end-to-end purchase and refund.

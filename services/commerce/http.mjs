@@ -80,6 +80,25 @@ return createServer(async(req,res)=>{
       res.setHeader('Retry-After','60');
       return json(429,{error:'Please wait a minute and retry.'});
     }
+    if(path==='/api/checkout-lab'){
+      requireThat(env.CHECKOUT_LAB==='yes' && origin==='https://refirely.com' &&
+        email_verified && (uid===env.TEST_UID||uid===env.TEST_ADMIN_UID) && /^rzp_test_[A-Za-z0-9]+$/.test(gateway.id));
+      if(req.method==='GET')return json(200,{available:true});
+      requireThat(post);
+      const input=JSON.parse((await body(req)).toString());
+      const lab=db.collection('checkoutLab');
+      if(input.start===true){
+        const order={id:crypto.randomUUID(),amount:99900,currency:'INR',uid};
+        const id=await gateway.create(order);
+        await lab.doc(id).create({...order,provider:id,created:Date.now()});
+        return json(200,{id,key:gateway.id,amount:order.amount,currency:'INR',sdk:'https://checkout.razorpay.com/v1/checkout.js'});
+      }
+      requireThat(/^order_[a-zA-Z0-9]+$/.test(input.id));
+      const order=(await lab.doc(input.id).get()).data();
+      requireThat(order?.uid===uid && order.provider===input.id);
+      const result=await gateway.inspect(order,input.callback);
+      return json(200,{status:result.state==='paid'?'Ready':result.state==='failed'?'Failed':'Pending'});
+    }
     if(path==='/api/operations/orders' && req.method==='GET'){
       requireThat(uid===env.TEST_ADMIN_UID && email_verified && identity.commerceAdmin===true);
       const records=await Promise.all([...enrolled.keys()].map(async customer=>{
