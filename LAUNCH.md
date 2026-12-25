@@ -166,3 +166,7 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 ### Portugal product checkout correction — Firebase index-BeVWtu4I.js
 - Reproduced disabled prelaunch CTA on the public product page. Switched Portugal detail and mobile actions to the shared live offer. Retained free preview and index. Corrected store and history messaging.
 - Type check, production build and simulated guest, owner, failure/retry, INR, EUR and USD UI checks passed. Firebase release verified on six routes on both apex and www. Signed-out page now offers Google sign-in. Customer sign-in verified. Live selector showed Germany €17.49, US US$17.49 and India ₹999. India opened live Razorpay for ₹999 with UPI, cards, netbanking and wallet. Stopped before payment. Unpaid checkout only. No refund. International payment processing and post-payment delivery were not exercised in this check.
+
+### International checkout follow-up
+- Live US and Germany selectors showed US$17.49 and €17.49. Both returned Checkout unavailable before the gateway on the buyer with an existing unpaid India checkout. No payment submitted. The public backend rejects a different country for a reserved order. Local fresh-order simulations passed for US, DE and IN, with changed-country retries blocked. Five focused tests passed.
+- Prior international card activation evidence needs reconfirmation. Razorpay Home terms prompt pending merchant choice. Verify each currency with an independent fresh buyer before declaring the gateway verified.
