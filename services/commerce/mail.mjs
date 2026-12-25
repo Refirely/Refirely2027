@@ -1,3 +1,4 @@
+import {message} from './transactional.mjs';
 import {createHash,randomUUID} from 'node:crypto';
 import {portugalDigest} from './edition.mjs';
 import {requireThat} from './processor.mjs';
@@ -23,12 +24,7 @@ export async function deliver({db,auth,ref,env,transport=fetch}){
       recipient=user.email;
     }
     requireThat(/^[\w.+-]+@[\w.-]+$/.test(recipient));
-    const raw=Buffer.from(['From: ReFIREly <'+sender+'>','To: '+recipient,
-      'Subject: [TEST] Portugal dossier ready','Message-ID: <'+claim.order+'@refirely.com>',
-      'Content-Type: text/plain; charset=utf-8','','Test order '+claim.order+' | INR 999.00',
-      'No real payment was collected. Sign in with this email address and open My Library to download the 41-page Portugal review edition.',
-      'https://commerce-test-api-795180907285.asia-south1.run.app/pilot',
-      'If you need help, reply with your order reference. Never send passwords or payment codes.'].join('\r\n')).toString('base64url');
+    const {raw}=message({kind:'pilot',to:recipient,order:claim.order});
     await sendRaw(env,transport,raw,async()=>{
       requireThat((await job.get()).data()?.status==='preparing');
       attempted=true;
@@ -64,20 +60,6 @@ export async function sendReview({env,to,pdf,digest,transport=fetch}){
   requireThat(env.MODE==='razorpay-test' && env.TEST_MAIL_ENABLED==='yes' &&
     to===env.TEST_RECIPIENT && /^[\w.+-]+@[\w.-]+$/.test(to) &&
     digest===portugalDigest && createHash('sha256').update(pdf).digest('hex')===digest);
-  const boundary='refirely-'+randomUUID();
-  const raw=Buffer.from(['From: ReFIREly <'+sender+'>','To: '+to,
-    'Subject: [TEST] Your Portugal dossier | ReFIREly',
-    'Message-ID: <'+randomUUID()+'@refirely.com>','MIME-Version: 1.0',
-    'Content-Type: multipart/mixed; boundary="'+boundary+'"','',
-    '--'+boundary,'Content-Type: text/plain; charset=utf-8','',
-    'Hello Ganesh,','',
-    'Attached is the 41-page Portugal dossier for your private delivery test.',
-    'Please check that the PDF opens and that you can read the last page.','',
-    'No payment was collected. This test does not change your refunded order or My Library access.','',
-    'ReFIREly','hola@refirely.com','',
-    '--'+boundary,'Content-Type: application/pdf; name="ReFIREly-Portugal-Review.pdf"',
-    'Content-Disposition: attachment; filename="ReFIREly-Portugal-Review.pdf"',
-    'Content-Transfer-Encoding: base64','',...pdf.toString('base64').match(/.{1,76}/g),
-    '--'+boundary+'--',''].join('\r\n')).toString('base64url');
+  const {raw}=message({kind:'review',to,order:randomUUID(),pdf});
   return sendRaw(env,transport,raw,async()=>{});
 }

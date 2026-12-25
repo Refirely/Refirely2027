@@ -190,6 +190,8 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   // Active dashboard module tab (persisted for smooth navigation)
   const [activeTab, setActiveTab] = useState<UserDashboardTab>(() => {
     try {
+      if (window.location.hash === '#library') return 'library';
+      if (window.location.hash === '#purchases') return 'purchases';
       const saved = localStorage.getItem('refirely_user_dashboard_tab') as string | null;
       if (
         saved &&
@@ -200,6 +202,15 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
     } catch {}
     return 'overview';
   });
+
+  useEffect(() => {
+    const followReceipt = () => {
+      const section = window.location.hash.slice(1);
+      if (section==='library' || section==='purchases') setActiveTab(section);
+    };
+    window.addEventListener('hashchange',followReceipt);
+    return () => window.removeEventListener('hashchange',followReceipt);
+  }, []);
 
   useEffect(() => {
     const handleExternalTabSwitch = (event: Event) => {
@@ -219,6 +230,10 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   }, []);
 
   const handleSelectTab = (tab: UserDashboardTab) => {
+    if (['#library','#purchases'].includes(window.location.hash)) {
+      window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+
+        (tab==='library'||tab==='purchases'?'#'+tab:''));
+    }
     setActiveTab(tab);
     try {
       localStorage.setItem('refirely_user_dashboard_tab', tab);

@@ -130,3 +130,9 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - **C • controlled release** Invite a small group only after approval. Monitor support, failures, downloads and reconciled settlements. Resolve blockers before wider access.
 - **D • public release** Owner go-live approval, public checkout, marketing, conversion and refund monitoring.
 - **Later P2/P3** Additional countries, subscriptions and credits, comparison, reviews, analytics, coupons, personalization, currencies, localization, referrals and affiliates.
+
+### Portugal release checkpoint — branded receipts
+- Public site 530bb01 deployed successfully. Receipt and confirmation links target My Library directly.
+- Live commerce revision 00009-bqh at 100% with checkout off. Refund held at owner request. No new charge. Pilot rollout started.
+- Shared branded HTML and text fallback for purchase, confirmed full refund, pilot and review. 22 commerce tests passed, one publication integration test skipped. Mobile and desktop preview checks passed. Labelled delivery sample reached inbox with embedded logo. Workspace appended an extra footer, pending admin verification.
+- Before public sales move frontend hosting off GitHub Pages under its commerce restrictions. Keep GitHub source control. Align product labels and India offer, enforce eligibility, handle existing owners and retries, and verify delayed webhook recovery before opening.

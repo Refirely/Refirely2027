@@ -1,3 +1,4 @@
+import {message} from './transactional.mjs';
 import {eligible,start} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
@@ -99,46 +100,36 @@ async function pdf(row) {
   assert(createHash("sha256").update(data).digest("hex")===item.sha256);
   return data;
 }
-async function notify(ref) {
+async function notify(ref, event) {
   const row = (await ref.get()).data();
-  if (row.state !== "Ready" || row.mail !== "waiting") return;
+  const refund = row.state === "Refunded" && ["refund.processed","payment.refunded"].includes(event);
+  const field = refund ? "refundMail" : "mail";
+  const state = refund ? "Refunded" : "Ready";
+  if (row.state !== state || (row[field] ?? "waiting") !== "waiting") return;
   assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
-  await pdf(row);
-  const raw = Buffer.from(
-    [
-      "From: ReFIREly <" + sender + ">",
-      "To: " + row.email,
-      "Subject: Your Portugal Master dossier is ready",
-      "Message-ID: <" + ref.id + "@refirely.com>",
-      "Content-Type: text/plain; charset=utf-8",
-      "",
-      "Thank you for your purchase. Order " + ref.id + " | INR 999.00",
-      "Sign in with this email address and open My Library to download your Portugal Master dossier.",
-      "https://refirely.com/dashboard",
-      "",
-      "For help, reply with your order number.",
-    ].join("\r\n"),
-  ).toString("base64url");
+  if (!refund) await pdf(row);
+  const item=edition(row.editionId);
+  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,order:ref.id,version:item.version,pages:item.pages});
   let claimed = false;
   try {
     await sendRaw(env, fetch, raw, async () => {
       const ok = await db.runTransaction(async (t) => {
         const r = (await t.get(ref)).data();
         if (
-          r.state !== "Ready" ||
-          r.mail !== "waiting" ||
+          r.state !== state ||
+          (r[field] ?? "waiting") !== "waiting" ||
           r.email !== row.email
         )
           return false;
-        t.update(ref, { mail: "sending" });
+        t.update(ref, { [field]: "sending" });
         return true;
       });
       assert(ok);
       claimed = true;
     });
-    await ref.update({ mail: "sent" });
+    await ref.update({ [field]: "sent" });
   } catch (err) {
-    if (claimed) await ref.update({ mail: "review" });
+    if (claimed) await ref.update({ [field]: "review" });
     throw err;
   }
 }
@@ -187,7 +178,7 @@ async function webhook(req, reply) {
     );
     if (change) tx.update(ref, change);
   });
-  await notify(ref);
+  await notify(ref,event);
   return reply(204);
 }
 function view(doc) {

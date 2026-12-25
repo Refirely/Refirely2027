@@ -13,7 +13,7 @@ test('private attachment matches pinned Portugal PDF and recipient',{skip:!proce
     assert.equal(url,'https://gmail.googleapis.com/gmail/v1/users/hola@refirely.com/messages/send');
     const raw=Buffer.from(JSON.parse(options.body).raw,'base64url').toString();
     assert.ok(raw.includes('To: '+to+'\r\n'));
-    const attachment=raw.split('Content-Transfer-Encoding: base64\r\n\r\n')[1].split('\r\n--')[0];
+    const attachment=raw.split('Content-Type: application/pdf')[1].split('Content-Transfer-Encoding: base64\r\n\r\n')[1].split('\r\n--')[0];
     assert.deepEqual(Buffer.from(attachment,'base64'),pdf);
     return Response.json({id:'accepted'});
   };

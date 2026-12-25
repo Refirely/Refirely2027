@@ -93,6 +93,6 @@ export function PortugalOffer(){
  </div>:<>
  <p className="text-sm">Standard edition without nationality supplements. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
  <button type="button" disabled={busy} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy':busy?'Opening checkout…':test?'Start simulated payment':'Continue to Razorpay · ₹999'}</button></>}
- <a className="inline-block px-3 underline" href="/dashboard">{success?'Open My Library':'My Purchases'}</a>
+ <a className="inline-block px-3 underline" href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'}</a>
  </section>;
 }
