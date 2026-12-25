@@ -1,8 +1,12 @@
 # Workspace sender readiness
 
-Current state — Gmail accepted one private attachment and the recipient confirmed it. The application is in External Testing. A grant including Gmail sending can expire after seven days. Google sign-in on the public site uses the shared project. No publishing status, account or organization setting changed in Phase A.
+Original pilot — Gmail accepted one private attachment and the recipient confirmed it. The application is in External Testing. A grant including Gmail sending can expire after seven days. Google sign-in on the public site uses the shared project. No publishing status, account or organization setting changed in Phase A.
 
-## Proposed separate sender
+## Workspace migration
+
+25 December 2026 • refirely-mail internal audience and HTTPS web client created. Temporary revision 00007-gn5, client pair v2 and old refresh v1, mail and checkout disabled during setup. Temporary secretVersionAdder scoped to GMAIL_REFRESH_TOKEN. Pending callback, immediate grant removal, token verification and restoration of the original service image. Revert to the three v1 pins if incomplete.
+
+## Sender checklist
 
 1. The Workspace administrator verifies the domain and permission to create a Google Cloud project under the Workspace organization. Check whether organization policy permits an internal OAuth app and whether Gmail API access is restricted.
 2. Keep the existing public Firebase sign-in client unchanged. Use a dedicated project owned by the organization, enable Gmail API and select the Internal audience. The sender is the only user needing authorization. Customers only receive email and never authorize this application.
