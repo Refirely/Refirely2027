@@ -1,3 +1,10 @@
+import {message} from './dossier-email.mjs';
+import {existsSync,readFileSync} from 'node:fs';
+const images={};
+for(const key of ['horizontal','square']){
+  const file=new URL('./branding/'+key+'.jpg',import.meta.url);
+  if(existsSync(file))images[key]=readFileSync(file);
+}
 import {requireThat} from './processor.mjs';
 const sender='hola@refirely.com';
 export async function deliver({db,auth,ref,env,transport=fetch}){
@@ -22,12 +29,7 @@ export async function deliver({db,auth,ref,env,transport=fetch}){
     requireThat(token.ok);
     const {access_token}=await token.json();
     requireThat(access_token);
-    const raw=Buffer.from(['From: ReFIREly <'+sender+'>','To: '+user.email,
-      'Subject: [TEST] Portugal dossier ready','Message-ID: <'+claim.order+'@refirely.com>',
-      'Content-Type: text/plain; charset=utf-8','','Test order '+claim.order+' | INR 999.00',
-      'No real payment was collected. Sign in to the test site and open My Library.',
-      'https://refirely.com/dashboard/',
-      'If you need help, reply with your order reference. Never send passwords or payment codes.'].join('\r\n')).toString('base64url');
+    const raw=message(user.email,claim.order,images);
     requireThat((await job.get()).data()?.status==='preparing');
     attempted=true;
     const reply=await transport('https://gmail.googleapis.com/gmail/v1/users/'+sender+'/messages/send',{

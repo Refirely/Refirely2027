@@ -3,3 +3,9 @@
 !package-lock.json
 !*.mjs
 *.test.mjs
+
+!branding/
+branding/*
+!branding/README.md
+!branding/horizontal.jpg
+!branding/square.jpg
