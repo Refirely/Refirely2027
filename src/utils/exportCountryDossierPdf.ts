@@ -1,3 +1,4 @@
+import type {ArchiveOutput} from './archiveEdition';
 import {getCountryFinanceAndTaxProfile} from '../data/countryFinancesAndTaxes';
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
@@ -144,7 +145,7 @@ export function getStructuredVisaRows(c: Country) {
 
   const singleIncome =
     c.id === 'portugal'
-      ? `EUR 920/mo (~$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD at ~0.92 FX; 2027 exp.: EUR 970/mo)`
+      ? `EUR 920/mo (~$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD, planning estimate)`
       : c.id === 'thailand'
       ? 'Non-O/O-A: 65,000 THB/mo (~$1,800) OR 800k THB deposit. LTR Pensioner: US$80,000/yr passive (or US$40,000/yr + US$250,000 invested in TH)'
       : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
@@ -532,7 +533,7 @@ if (typeof window !== 'undefined') {
   preloadDossierBrandAssets();
 }
 
-export async function generateCountryDossierPdf(ctx: DossierExportContext): Promise<void> {
+export async function generateCountryDossierPdf(ctx: DossierExportContext, staging?:ArchiveOutput): Promise<void> {
   const {
     country,
     userProfile,
@@ -551,7 +552,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const selectedTargetNationality = getDisplayNationalityName(buyerNationality);
   const includeCustomisedForYou =
     Boolean(selectedTargetNationality) && (options.includeCustomisedForYou ?? !commercialEdition);
-  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified, staging);
   const verifiedDateFormatted = freshness.lastCollectedDate;
   const [{ logoDataUrl, iconDataUrl }, fontBundle, heroBanner] = await Promise.all([
     preloadDossierBrandAssets(),
@@ -1244,7 +1245,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   doc.setTextColor(...TEAL_600);
   doc.text(
     sanitizePdfText(
-      `ISO: ${country.code.toUpperCase()}   |   REGION: ${country.region.toUpperCase()}   |   CAPITAL: ${country.capital.toUpperCase()}   |   CURRENCY: ${country.currency} (${currencyInfo.rate} / USD)`
+      `ISO: ${country.code.toUpperCase()}   |   REGION: ${country.region.toUpperCase()}   |   CAPITAL: ${country.capital.toUpperCase()}   |   CURRENCY: ${country.currency} (${Number(currencyInfo.rate.toFixed(5))} / USD)`
     ),
     centerX,
     67.8,
@@ -1288,6 +1289,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   }
 
   // --- SECTION C: 4-PILLAR MULTI-COLORED KEY BENCHMARK CARDS (y = 133mm to 156mm) ---
+  if(country.id==='portugal'&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
+    doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,77.5+heroDrawH+3,{url:'https://creativecommons.org/licenses/by/2.0/'});
+  }
   const kpiCardsY = heroBanner ? 77.5 + heroDrawH + 4.5 : 112;
   const kpiCardH = 22.5;
   const kpiCardW = (kpiTotalW - kpiGap * 3) / 4; // 38.5mm
@@ -1498,12 +1504,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         ['Document Ref ID:', documentControlId],
         ['Edition Version:', freshness.editionVersion+' · Updated '+freshness.updated],
         ['Last verification:', verifiedDateFormatted],
-        ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
+        ['FX Rate & Date:', `1 USD = ${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
       ]
     : [
         ['Document Control ID:', documentControlId],
         ['Last verification:', verifiedDateFormatted],
-        ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
+        ['FX Rate & Date:', `1 USD = ${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
         ['Prepared For:', `${recipientName} (${dateFormatted})`],
       ];
 
@@ -1971,7 +1977,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
           [
             'D7 Passive Income',
             'Retirees & passive income holders',
-            '2026: EUR 920/mo (~$1,000 USD) single (+50% spouse, +30% child) — 1x RMMG floor (Portaria 1563/2007).\n2027 exp.: EUR 970/mo (pending decree)',
+            `2026 example: EUR 920/mo (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD) single (+50% per additional adult, +30% per child). Verify the current amount with your consulate.`,
             'Statutory floor—NOT a universal approval guarantee. Consulates verify income stability, dependants & evidence. Typical savings shown: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640). *Post-permit, Art. 83 (Law 23/2007) generally allows employment & self-employment.',
           ],
           [
@@ -2512,7 +2518,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     drawChapterHeader(
       '07',
       'Monthly living costs in two currencies',
-      `Empirical monthly & annual living costs in USD and ${currencyInfo.code} (${currencyInfo.rate} ${currencyInfo.code}/USD) for ${country.name}`,
+      `Empirical monthly & annual living costs in USD and ${currencyInfo.code} (${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code}/USD) for ${country.name}`,
       AMBER_600,
       AMBER_LIGHT
     );
@@ -4975,7 +4981,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const licenseAudit = getDossierLicenseAudit(country);
   drawCalloutBox(
     'EDITION '+freshness.editionVersion+', FX REFERENCE & METHODOLOGY DISCLAIMER',
-    `FX reference: 1 USD = ${currencyInfo.rate} ${currencyInfo.code} (date recorded: ${currencyInfo.dateChecked}; source: ${currencyInfo.source}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0-100 ratings are ReFIREly editorial estimates - not government-issued rankings.${
+    `FX reference: 1 USD = ${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code} (date recorded: ${currencyInfo.dateChecked}; source: ${currencyInfo.source}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0-100 ratings are ReFIREly editorial estimates - not government-issued rankings.${
       country.id === 'portugal'
         ? ' Note: Portugal legislation links route to Diario da Republica; cite exact diploma numbers shown above to pull consolidated statutory text.'
         : ''
@@ -5267,5 +5273,6 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   }
 
   const safeSlug = country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if(staging)return staging.capture(doc.output('arraybuffer'),doc.getNumberOfPages());
   doc.save(`ReFIREly-${safeSlug}-${totalPages}p-Master-Retirement-Dossier-${freshness.editionVersion}.pdf`);
 }

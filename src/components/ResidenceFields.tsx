@@ -1,18 +1,58 @@
 import React from 'react';
+import {doc,onSnapshot,setDoc} from 'firebase/firestore';
+import {db} from '../firebase';
+import {useApp} from '../context/AppContext';
 import {emptyResidence,type Residence} from '../data/relocation';
-let currentKey='',saved=emptyResidence;
-export function useResidence(uid:string,destination:string){
- const key=uid+'|'+destination;
- const [record,set]=React.useState({key,value:key===currentKey?saved:emptyResidence});
- React.useEffect(()=>{if(currentKey!==key){currentKey=key;saved=emptyResidence;set({key,value:saved})}},[key]);
- return [record.key===key?record.value:emptyResidence,(value:Residence)=>{currentKey=key;saved=value;set({key,value})}] as const;
+
+let guest=emptyResidence;
+export function useResidence(_uid:string,_destination:string){
+ const {firebaseUser,isAuthenticated,userProfile}=useApp();
+ const uid=isAuthenticated?firebaseUser?.uid:undefined;
+ const [record,set]=React.useState({key:uid?'loading':'',value:uid?emptyResidence:guest,status:''});
+ React.useEffect(()=>{
+  if(!uid){set({key:'',value:guest,status:''});return}
+  guest=emptyResidence;
+  return onSnapshot(doc(db,'users',uid,'workspace','relocation'),{includeMetadataChanges:true},snap=>{
+   const data=snap.data();
+   const value={current:data?.current??userProfile.residingCountry??'',tax:Array.isArray(data?.tax)?data.tax:[]};
+   set({key:uid,value,status:snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Offline copy':data?'Saved in your dashboard':'From your profile · confirm where you currently live'});
+  },()=>set({key:uid,value:emptyResidence,status:'Unable to load residence'}));
+ },[uid,userProfile.residingCountry]);
+ const ready=record.key===(uid||'')&&(!isAuthenticated||!!uid);
+ const value=ready?record.value:emptyResidence;
+ function change(next:Residence){
+  if(!ready)return;
+  if(!uid){guest=next;set({key:'',value:next,status:''});return}
+  void setDoc(doc(db,'users',uid,'workspace','relocation'),{...next,id:'relocation',userId:uid,updatedAt:new Date().toISOString()})
+   .catch(()=>set(old=>({...old,status:'Save failed. Check your connection.'})));
+ }
+ return [value,change,ready?record.status:'Loading…'] as const;
 }
-export function ResidenceFields({countries,value,change}:{countries:{name:string}[];value:Residence;change:(v:Residence)=>void}){
- const options=Array.from(new Set(countries.map(c=>c.name))).sort().map(name=><option key={name}>{name}</option>);
- return <div className="grid gap-2 text-xs text-slate-700 rounded-xl bg-slate-50 p-3">
- <label>Current residence<select className="block w-full p-2" value={value.current} onChange={e=>change({...value,current:e.target.value})}><option value="">Not specified</option>{options}</select></label>
- <label>Tax residence (optional)<select className="block w-full p-2" value="" onChange={e=>{const v=e.target.value;if(v&&!value.tax.includes(v))change({...value,tax:[...value.tax,v]})}}><option value="">{value.tax.length?'Add jurisdiction':'Unknown or not specified'}</option>{options}</select></label>
- {value.tax.map(t=><button className="text-left text-indigo-800" type="button" key={t} onClick={()=>change({...value,tax:value.tax.filter(v=>v!==t)})}>{t} × Remove</button>)}
- <p>These choices apply to this visit and your personalised PDF. Treaty and visa coverage varies by destination.</p>
- </div>
+type Props={countries:{name:string}[];value:Residence;change:(v:Residence)=>void;status:string;destination?:string};
+export function ResidenceFields({countries,value,change,status,destination}:Props){
+ const options=[...new Set([...countries.map(c=>c.name),value.current,...value.tax].filter(Boolean))].sort();
+ const disabled=/Loading|Unable|Saving/.test(status);
+ return <section className="rounded-xl bg-slate-50 p-3 text-xs text-slate-700 space-y-2">
+ {destination&&<strong className="block text-indigo-900">Destination · {destination}</strong>}
+ <p>Living in · {value.current||'Unspecified'}</p>
+ <p>Tax residence · {value.tax.join(', ')||'Unspecified'}</p>
+ <details open={!destination}>
+ <summary className="cursor-pointer font-semibold text-indigo-800">{destination?'Edit optional residence details':'Residence for personalised dossiers'}</summary>
+ {status&&<p>Changes here also update your dashboard and future dossiers.</p>}
+ <fieldset disabled={disabled} className="space-y-2 pt-2">
+ <label className="block">Where do you live now?
+ <select value={value.current} className="block w-full rounded-lg border p-2" onChange={e=>change({...value,current:e.target.value})}>
+ <option value="">Unspecified</option>{options.map(n=><option key={n}>{n}</option>)}</select></label>
+ <p>Choose where you are treated as a tax resident. Leave this blank if unsure. Citizenship alone does not determine it.</p>
+ {[...value.tax,''].map((t,i)=><label key={i} className="block">{t?'Tax residence '+(i+1):value.tax.length?'Add another if applicable':'Tax residence (optional)'}
+ <select className="block w-full rounded-lg border p-2" value={t} onChange={e=>{const tax=value.tax.slice();tax[i]=e.target.value;change({...value,tax:tax.filter(Boolean)})}}>
+ <option value="">{t?'Remove selection':'Unspecified'}</option>{options.filter(n=>n===t||!value.tax.includes(n)).map(n=><option key={n}>{n}</option>)}</select></label>)}
+ </fieldset></details>
+ <p role="status">{status||'For this visit only'}</p>
+ </section>
+}
+export function DashboardResidence(){
+ const {countries,currentUserId}=useApp();
+ const [value,change,status]=useResidence(currentUserId,'');
+ return <ResidenceFields {...{countries,value,change,status}}/>;
 }

@@ -136,7 +136,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const defaultCommercial = Boolean(isOwnerAdmin);
   const [commercialEdition, setCommercialEdition] = useState<boolean>(defaultCommercial);
   const [buyerNationality, setBuyerNationality] = useState<BuyerNationalityId>(() => {
-    if (defaultCommercial) return GLOBAL_NEUTRAL_ID;
+
     if (!isGlobalNeutralOrUnset(initialBuyerNationality)) {
       return normalizeNationalitySelection(initialBuyerNationality);
     }
@@ -146,9 +146,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const hasSelectedCountry = !isGlobalNeutralOrUnset(buyerNationality);
 
   const [options, setOptions] = useState<DossierExportOptions>(() => {
-    const initialNat = defaultCommercial
-      ? GLOBAL_NEUTRAL_ID
-      : !isGlobalNeutralOrUnset(initialBuyerNationality)
+    const initialNat = !isGlobalNeutralOrUnset(initialBuyerNationality)
       ? normalizeNationalitySelection(initialBuyerNationality)
       : savedNationalityNormalized || GLOBAL_NEUTRAL_ID;
     return {
@@ -183,9 +181,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   useEffect(() => {
     preloadDossierBrandAssets();
     const shouldBeCommercial = Boolean(isOwnerAdmin);
-    const nextNationality = shouldBeCommercial
-      ? GLOBAL_NEUTRAL_ID
-      : !isGlobalNeutralOrUnset(initialBuyerNationality)
+    const nextNationality = !isGlobalNeutralOrUnset(initialBuyerNationality)
       ? normalizeNationalitySelection(initialBuyerNationality)
       : savedNationalityNormalized || GLOBAL_NEUTRAL_ID;
 
@@ -230,7 +226,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     ? ''
     : getDisplayNationalityName(buyerNationality);
   const isUnsetSelected = buyerNationality === UNSET_NATIONALITY_SENTINEL;
-  const [residence,setResidence]=useResidence(currentUserId,country.id);
+  const [residence,setResidence,residenceStatus]=useResidence(currentUserId,country.id);
   const showAnyCountryDropdown = true;
 
   const nationalityDropdownOptions = useMemo(() => {
@@ -824,7 +820,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         </option>
                       ))}
                     </select>
- <ResidenceFields countries={countries} value={residence} change={setResidence}/>
+ <ResidenceFields status={residenceStatus} destination={country.name} countries={countries} value={residence} change={setResidence}/>
                   </div>
 
                   {!showAnyCountryDropdown && isUnsetSelected && (

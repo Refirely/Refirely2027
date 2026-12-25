@@ -30,12 +30,12 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     visa: {
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
-      minimumIncomeUSD: 1000,
+      minimumIncomeUSD: 984,
       processingMonths: 3,
       pathwayToPR: 'Permanent Residency: 5 yrs legal residence (with A2 Portuguese). Citizenship (Lei Orgânica n.º 1/2026, eff. May 19, 2026): min. 7 yrs legal residence (EU/CPLP) or 10 yrs (non-EU) for applications submitted after entry into force; pending applications retain prior wording. Distinguish legal residence period, counting basis, IRN eligibility, and processing times—verify your timeline with a Portuguese immigration lawyer before applying.',
       difficultyRating: 2,
       keyRequirements: [
-        'D7 Means of Subsistence (Portaria n.º 1563/2007): 2026 statutory baseline is 100% RMMG = €920/mo (~$1,000 USD) single (+50% spouse, +30% minor child; Decree-Law 139/2025). 2027 exp.: €970/mo (D8 €3,880/mo), pending decree. This is a statutory floor—not a universal approval guarantee; consulates review income stability, dependants, and supporting evidence. Post-permit, Art. 83 (Law 23/2007) generally allows employment and self-employment.',
+        'D7 planning example for 2026 (Portaria 1563/2007 and Decree-Law 139/2025): €920/month for one adult is about USD 984 at the ECB rate on 24 December 2026. Budget a further 50% per additional adult and 30% per dependent child. Check the applicable amount, any permitted reductions, income history and required evidence with your consulate. A planning estimate does not guarantee approval.',
         'Bank & Liquidity Evidence: Check bank identification requirements and your consular checklist separately. Some applicants document 12-month living-expense savings (€11,040 single / €16,560 couple at 2026 baseline; 2027 exp.: €11,640 single). Exact deposit amount and bank letter format vary by consulate/VFS post—never treat €11,040 as universally sufficient for every applicant.',
         'Accommodation proof — Consular stage: check exact consulate/VFS checklist. AIMA residence-permit stage (Mar 2026 guidance): signed Declaração de Alojamento plus ownership cert (Certidão Predial Permanente), Finanças-registered lease + last rent receipt, or comodato agreement + land registry cert.',
         'Obtain the police clearance required by your consulate. Check prior residence periods, validity, translation and legalisation rules for each issuing country. The New Delhi D7 checklist, for example, uses a three-month validity period.',

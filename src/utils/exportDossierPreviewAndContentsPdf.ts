@@ -1,3 +1,4 @@
+import type {ArchiveOutput} from './archiveEdition';
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
 import { Country } from '../types';
@@ -357,13 +358,13 @@ function runEmbedVisual(
 export async function generateDossierContentsPdf(
   country: Country,
   options: DossierExportOptions,
-  estimatedPageCount: number
+  estimatedPageCount: number, staging?:ArchiveOutput
 ): Promise<void> {
   const [brandAssets, fonts] = await Promise.all([
     preloadDossierBrandAssets(),
     preloadPdfTypographyFonts(),
   ]);
-  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified, staging);
   const fire = computeLoadedFireMetrics(country);
   const scores = computeEditorialScores(country);
   const { rows } = buildMajorChapterIndex(country, options);
@@ -597,6 +598,7 @@ export async function generateDossierContentsPdf(
     { align: 'center', maxWidth: contentW }
   );
 
+  if(staging)return staging.capture(doc.output('arraybuffer'),doc.getNumberOfPages());
   doc.save(`ReFIREly-${country.id}-1Page-Contents-Index-${freshness.editionVersion}.pdf`);
 }
 
@@ -607,7 +609,7 @@ export async function generateDossierContentsPdf(
 export async function generateDossierPreviewPdf(
   country: Country,
   options: DossierExportOptions,
-  estimatedPageCount: number
+  estimatedPageCount: number, staging?:ArchiveOutput
 ): Promise<void> {
   const [brandAssets, fonts, heroBanner] = await Promise.all([
     preloadDossierBrandAssets(),
@@ -615,7 +617,7 @@ export async function generateDossierPreviewPdf(
     renderCountryHeroBanner(country).catch(() => null),
   ]);
 
-  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified, staging);
   const fire = computeLoadedFireMetrics(country);
   const scores = computeEditorialScores(country);
   const hc = getCountryHealthcareProfile(country);
@@ -762,6 +764,11 @@ export async function generateDossierPreviewPdf(
   // Hero destination photograph banner
   const bannerTop = 77;
   const bannerEndY = runEmbedVisual(doc, heroBanner, margin, bannerTop, contentW, 60);
+  if(country.id==='portugal'&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,bannerEndY+3.5,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
+    doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,bannerEndY+3.5,{url:'https://creativecommons.org/licenses/by/2.0/'});
+  }
   let p1Y = bannerEndY > bannerTop ? bannerEndY + 7 : bannerTop + 8;
 
   // 4-Pillar Highlight Strip
@@ -1184,5 +1191,6 @@ export async function generateDossierPreviewPdf(
     doc.link(ctaBtnX, ctaBtnY, ctaBtnW, ctaBtnH, { url: countryUrl });
   }
 
+  if(staging)return staging.capture(doc.output('arraybuffer'),doc.getNumberOfPages());
   doc.save(`ReFIREly-${country.id}-Illustrated-Preview-${freshness.editionVersion}.pdf`);
 }

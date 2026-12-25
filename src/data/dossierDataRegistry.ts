@@ -19,7 +19,7 @@ export interface CanonicalExchangeRate {
  * (e.g., ECB, Federal Reserve H.10, Bank of Thailand, or RBI reference rates).
  */
 export const CANONICAL_EXCHANGE_RATES: Record<string, CanonicalExchangeRate> = {
-  portugal: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
+  portugal: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
   spain: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
   thailand: { rate: 34.2, symbol: '฿', code: 'THB', name: 'Thai Baht', dateChecked: '2026-12-22', source: 'Bank of Thailand weighted-average interbank rate (~34.197 THB/USD on Dec 21, 2026: https://www.bot.or.th/en/statistics/exchange-rate.html)', verified: true },
   'costa-rica': { rate: 520, symbol: '₡', code: 'CRC', name: 'Costa Rican Colón', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
@@ -168,12 +168,12 @@ export interface DossierLicenseAudit {
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
   const notes: string[] = [
-    'Cost-of-living and rental benchmarks historically incorporated third-party crowd-sourced index references (e.g., Numbeo). Commercial paid redistribution requires an active Numbeo commercial licence or full replacement with directly sourced/official data.',
-    `Hero and destination photographs for ${country.name} must have verified commercial-use rights (license, creator, and attribution) recorded in the asset registry prior to paid publication.`,
+    'Cost-of-living and rental benchmarks historically incorporated third-party crowd-sourced index references (e.g., Numbeo). Confirm rights separately for the website, personalised PDFs and derivatives under www.numbeo.com/common/terms_of_use.jsp before selling.',
+    country.id==='portugal'?'Lisbon by Deensel, Wikimedia Commons (cropped), CC BY 2.0. See the cover credit.':`Hero and destination photographs for ${country.name} must have verified commercial-use rights (license, creator, and attribution) recorded in the asset registry prior to paid publication.`,
   ];
   return {
     numbeoFlagged: true,
-    photoLicenseFlagged: true,
+    photoLicenseFlagged: country.id!=='portugal',
     notes,
   };
 }

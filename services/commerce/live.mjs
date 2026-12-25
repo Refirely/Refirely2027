@@ -246,7 +246,7 @@ createServer(async (req, res) => {
         user.email.toLowerCase() !== "ganesh.indireddy@gmail.com"
       )
         return reply(403);
-      if(edit){publishedCache=null;return await countryApi(db,req,reply,user)}
+      if(edit){publishedCache=null;return await countryApi(db,req,reply,user,getStorage(app).bucket("refirely2026-private-dossiers"))}
       const { docs } = await orders.orderBy("created", "desc").limit(200).get();
       return reply(200, {
         records: docs.map((d) => ({

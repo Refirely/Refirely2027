@@ -4,7 +4,7 @@ import type {Country} from '../types';
 import {apply,fields,readValues,mergeResearch,researchOrigin,type Release,type Values} from '../utils/countryResearch';
 import history from '../data/editionHistory.json';
 
-type Row=Release & {country:Country;token:number;draft:Values|null;history:Release[]};
+type Row=Release & {baseVersion:string;archive?:unknown;country:Country;token:number;draft:Values|null;history:Release[]};
 export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User|null;set:(c:Country)=>void;commit:(c:Country)=>void}){
  const [original]=useState(value);
  const [row,load]=useState<Row>();
@@ -20,9 +20,16 @@ export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User
    const values=readValues(value);
    const current=row&&readValues(apply(row.country,row.values));
    const patch=Object.fromEntries(Object.entries(values).filter(([k,v])=>current?.[k]!==v));
+   let archive;
+   if(row&&(action==='publish'||action==='restore')){
+    const snapshot=action==='publish'?row.draft:row.history.find(h=>h.revision===revision)?.values;
+    if(!snapshot)throw Error('Reload the saved revision before publishing.');
+    const {archiveEdition}=await import('../utils/archiveEdition');
+    archive=await archiveEdition(apply(row.country,snapshot),row.baseVersion+'.'+(row.revision+1),new Date().toISOString().slice(0,10),status);
+   }
    const response=await fetch(endpoint,{method:action?'POST':'GET',credentials:'omit',redirect:'error',cache:'no-store',signal,
     headers:{Authorization:'Bearer '+await user.getIdToken(),...(action?{'Content-Type':'application/json'}:{})},
-    body:action?JSON.stringify({action,revision,token:row?.token,sourceHash:row?.sourceHash,values:patch}):undefined});
+    body:action?JSON.stringify({archive,action,revision,token:row?.token,sourceHash:row?.sourceHash,values:patch}):undefined});
    if(response.status===409){block(true);throw Error('Another edit was saved. Copy your changes before reopening this editor.')}
    if(!response.ok)throw Error('Shared research unavailable ('+response.status+'). No changes confirmed.');
    const data:Row=await response.json();if(signal?.aborted)return;
@@ -30,7 +37,7 @@ export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User
    const published=apply(data.country,data.values);
    load(data); set(apply(published,data.draft||{}));ask('');
    if(action==='publish'||action==='restore'){mergeResearch([data.country],{[value.id]:data});commit(published)}
-   status(action==='draft'?'Draft saved privately.':action==='publish'||action==='restore'?'Website published. Regenerate stored PDFs separately.':data.draft?'Shared draft loaded.':'Published research loaded.');
+   status(action==='draft'?'Draft saved privately.':action==='publish'||action==='restore'?'Website published. Master, preview and contents stored privately.':data.draft?'Shared draft loaded.':'Published research loaded.');
   }catch(e){if(!signal?.aborted)status((e as Error).message)}
   finally{if(!signal?.aborted)working(false)}
  }
@@ -53,7 +60,7 @@ export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User
  {row.draft&&<button type="button" disabled={disabled} onClick={()=>ask('discard')}>Discard draft</button>}</div>
  <details><summary>Previous versions ({row.history.length})</summary>
  {row.history.map(h=><div key={h.revision} className="py-2"><button type="button" disabled={disabled||!!row.draft} onClick={()=>ask(String(h.revision))}>Restore {h.version} · {h.date}</button></div>)}</details>
- {confirm&&<div><p>{confirm==='discard'?'Discard the saved draft?':confirm==='publish'?'Publish this draft to the website?':'Restore this version as a new publication?'}</p>
+ {confirm&&<div><p>{confirm==='discard'?'Discard the saved draft?':confirm==='publish'?'Generate and privately archive three PDFs, then publish this draft? Keep this window open.':'Restore this version as a new publication?'}</p>
  <button type="button" className={button} disabled={disabled||(confirm==='publish'&&!saved)} onClick={()=>run(/^\d+$/.test(confirm)?'restore':confirm,Number(confirm))}>Confirm</button>
  <button type="button" className="p-2" onClick={()=>ask('')}>Cancel</button></div>}</>}
  </section>

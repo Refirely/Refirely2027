@@ -56,7 +56,7 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   portugal: {
     primaryAuthority: 'AIMA (RMA 2025 & Declaração de Alojamento), Diário da República (Lei Orgânica n.º 1/2026, Lei n.º 23/2007 Art. 83, Portaria n.º 1563/2007) & Autoridade Tributária',
     latestRegulatoryHighlight:
-      'Organic Law No. 1/2026 (eff. May 19, 2026) applies new naturalization periods (7 yrs EU/CPLP; 10 yrs non-EU) to applications submitted after entry into force, while pending applications retain the prior wording—confirm timeline calculation with a Portuguese immigration lawyer. D7 statutory baseline (Portaria n.º 1563/2007): €920/mo (+50% spouse, +30% child) is a legal floor, not a universal approval guarantee. IFICI (NHR 2.0) excludes pensions; IRS brackets per OE 2026 & Decreto-Lei n.º 212/2026.',
+      'Check nationality deadlines against your application date. For D7 planning, EUR 920 per month converts to about USD 984 at the ECB reference rate of 24 December 2026. Confirm the current euro benchmark, family additions, evidence and exceptions with the responsible consulate. Obtain individual pension tax advice.',
   },
   spain: {
     primaryAuthority: 'Ministerio de Inclusión, Seguridad Social y Migraciones & Extranjería',
@@ -118,11 +118,11 @@ const COUNTRY_REGULATORY_UPDATES: Record<
 export function getCountryDossierFreshness(
   countryId: string,
   countryName?: string,
-  lastVerifiedIso?: string
+  lastVerifiedIso?: string, staging?:{version:string;date:string}
 ): CountryDossierFreshness {
   const formatted = formatIsoDateForDisplay(lastVerifiedIso);
   const entry=editions[countryId];
-  const live=releases.get(countryId);
+  const live=staging??releases.get(countryId);
   const editionVersion=live?.version??(entry ? 'v2.'+(4+entry.revision) : 'Draft');
   const updated=live ? formatIsoDateForDisplay(live.date).long : entry?.updated ? formatIsoDateForDisplay(entry.updated).long : formatted.long;
   const specific = COUNTRY_REGULATORY_UPDATES[countryId];

@@ -54,7 +54,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
   onOpenDashboard,
   onOpenSignIn,
 }) => {
-  const [residence,setResidence]=useResidence(viewerId,country.id);
+  const [residence,setResidence,residenceStatus]=useResidence(viewerId,country.id);
   const isUnsetSelected = selectedNationality === UNSET_NATIONALITY_SENTINEL;
   const isNeutralSelected =
     selectedNationality === GLOBAL_NEUTRAL_ID || !selectedNationality;
@@ -90,7 +90,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Country facts in the main dossier stay global and nationality-neutral by default.
               {isOwnerAdmin
-                ? ` Choose Global Neutral or any target country below to preview and export Chapter 18D for ${country.name}.`
+                ? ` Choose a passport or Global Neutral below to preview and export Chapter 18D for ${country.name}.`
                 : ` Choose the passport you will use to see available consular contacts and residence guidance for ${country.name}.`}
             </p>
           </div>
@@ -100,7 +100,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
               htmlFor="buyer-nationality-select"
               className="block text-[11px] font-bold uppercase tracking-wider text-slate-600"
             >
-              {isOwnerAdmin ? 'Edition / Target Nationality (Admin)' : 'Reader Nationality'}
+              {savedPassportNationality ? 'Passport country · profile default '+savedPassportNationality : 'Which passport will you use?'}
             </label>
             <select
               id="buyer-nationality-select"
@@ -114,7 +114,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
                 </option>
               ))}
             </select>
-            <ResidenceFields countries={countries} value={residence} change={setResidence}/>
+            <ResidenceFields status={residenceStatus} destination={country.name} countries={countries} value={residence} change={setResidence}/>
             <button
               type="button"
               onClick={onOpenPdfModal}
