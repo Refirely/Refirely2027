@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import {MemberNotes} from './MemberNotes';
 import { Country } from '../types';
 import { useApp } from '../context/AppContext';
 import { CountryRadarComparison } from './CountryRadarComparison';
@@ -708,6 +709,8 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             exit={{ opacity: 0, y: -8 }}
             transition={{ type: 'spring', stiffness: 340, damping: 28 }}
           >
+            {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && ['visa','healthcare','finances'].includes(activeTab) &&
+              <MemberNotes key={country.id+activeTab} id={country.id} topic={activeTab}/>}
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
             {activeTab === 'overview' && (
               <div className="space-y-8">

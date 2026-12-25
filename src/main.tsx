@@ -1,3 +1,4 @@
+import {TestCheckout} from './components/TestCheckout';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
@@ -18,7 +19,7 @@ console.error = (...args: unknown[]) => {
 const rootEl = document.getElementById('root');
 if (rootEl) {
   try {
-    createRoot(rootEl).render(<App />);
+    createRoot(rootEl).render(<App Integration={import.meta.env.VITE_TEST_COMMERCE_ORIGIN ? TestCheckout : undefined} />);
     (window as any).__REFIRELY_MOUNTED__ = true;
     if ((window as any).__REFIRELY_BOOT_TIMER__) {
       clearTimeout((window as any).__REFIRELY_BOOT_TIMER__);

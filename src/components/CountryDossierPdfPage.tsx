@@ -1,3 +1,4 @@
+import {SaveEdition} from './ReadingList';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -984,6 +985,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <p className="text-xs font-semibold text-rose-700">{exportError}</p>
                 )}
 
+                <SaveEdition id={country.id} name={country.name}/>
                 {exportSuccess ? (
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />

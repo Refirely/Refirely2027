@@ -38,7 +38,11 @@ jobs:
           VITE_GOOGLE_MAPS_API_KEY: ${{ secrets.VITE_GOOGLE_MAPS_API_KEY || vars.VITE_GOOGLE_MAPS_API_KEY || secrets.GOOGLE_MAPS_API_KEY || vars.GOOGLE_MAPS_API_KEY || secrets.GOOGLE_MAPS_PLATFORM_KEY || vars.GOOGLE_MAPS_PLATFORM_KEY }}
           VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID || vars.VITE_GA_MEASUREMENT_ID }}
         run: |
-          npm run build
+          VITE_TEST_COMMERCE_ORIGIN="" npm run build
+          if grep -rEq 'checkout[.]razorpay[.]com/v1/checkout[.]js|refirely-private-test|/api/dossiers/orders' dist/assets --include='*.js'; then
+            echo "Private checkout code detected. Stopping publication."
+            exit 1
+          fi
           if [ -f CNAME ]; then cp -f CNAME dist/CNAME; fi
           touch dist/.nojekyll
 

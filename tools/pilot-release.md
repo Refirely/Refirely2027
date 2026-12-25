@@ -1,0 +1,14 @@
+# Private reader release
+
+The Pages workflow remains separate. The pilot image contains only a startup check for the exact 49-page Portugal file and a health endpoint. It has no payment, mail, database or customer download routes.
+
+## One-time operator setup
+
+1. Protect staging/commerce-test and the commerce-pilot environment. Restrict deployment branches, require independent review where available and protect workflow changes. Leave PILOT_RELEASE_SHA unset. Verify the exact repository and owner IDs in prepare-pilot-identity.sh before authorization.
+2. With project administrator approval, use the operator-only prepare-pilot-identity.sh with its explicit --prepare-private-pilot switch in the authorized Google project. Requires IAM, STS, IAM Credentials and Artifact Registry APIs. It creates a dedicated pool, provider, deployment identity and Docker repository. Stop on any collision and inspect partial setup before continuing. Do not add more providers to this pool. Save the printed provider resource as the environment variable PILOT_PROVIDER. No service account keys.
+3. Confirm public access prevention and uniform access, review inherited grants, then privately upload the verified pilot to private/dossiers/portugal/v1.pdf with generation precondition zero. Never commit the file. Keep refirely-commerce restricted to reading that one object. Use another runtime identity for future checkout.
+4. A trusted administrator must provision the initial internal-only Cloud Run service commerce-pilot-reader in asia-south1 using the reviewed pilot image. Require invoker IAM checks, no public grants, no secrets, 0 minimum and 1 maximum instance. Grant the deployment identity roles/iam.serviceAccountUser only on the pilot runtime identity and roles/run.developer only on the existing pilot service. Grant no project-wide editor or access to Secret Manager. If policy editing is requested, stop and retain private IAM. The identity preparation script deliberately omits these grants pending review.
+5. To release a reviewed commit set the repository variable PILOT_RELEASE_SHA to its full hash and rerun the staging push workflow for that commit. If GitHub reuses the original variables, use a new reviewed push with its SHA configured before push. Manual dispatch requires workflow registration on the default branch. Clear the variable after release. Confirm the revision is ready, private, and an authorized internal health request returns 204. A failure to read the exact PDF prevents startup.
+6. To stop releases clear the variable and disable the provider. Roll back traffic to the previous verified private revision as needed. Keep production commerce disabled.
+
+The comparison preview uses the existing public data and client renderer. It is a UX trial only. Before enforcing paid access move report generation and premium content behind server authorization and remove equivalent content from public assets.

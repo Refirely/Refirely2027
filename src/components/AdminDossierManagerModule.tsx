@@ -1,3 +1,4 @@
+import {PilotOperations} from './PilotOperations';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   BookOpen,
@@ -775,12 +776,21 @@ export const AdminDossierManagerModule: React.FC<AdminDossierManagerModuleProps>
 
       <aside className="rounded-2xl border border-indigo-100 bg-indigo-50 p-4 text-sm text-indigo-950">
         <strong>Storefront preview · Payments unavailable</strong>
+        <details className="mt-2 rounded-xl bg-white p-3">
+          <summary className="cursor-pointer font-bold">Delivery and membership status</summary>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-3">
+            <div><dt className="font-bold">My Library</dt><dd>Bookmarks saved in this browser</dd></div>
+            <div><dt className="font-bold">Paid orders and emails</dt><dd>Automatic delivery inactive</dd></div>
+            <div><dt className="font-bold">Memberships</dt><dd>Plans visible · No billing or new restrictions</dd></div>
+          </dl>
+        </details>
         <p className="mt-1">{resolvedProducts.filter(p=>p.isVisibleOnStorefront).length} visible editions · {resolvedProducts.filter(p=>p.isVisibleOnStorefront && p.accessMode==='paid_premium').length} listed as Premium. Catalogue settings do not process payments.</p>
         <div className="mt-2 flex flex-wrap gap-4 font-bold text-indigo-700">
           <a href="/dossiers" target="_blank" rel="noopener noreferrer">Review storefront ↗</a>
           <a href="/pricing" target="_blank" rel="noopener noreferrer">Review proposed plans ↗</a>
         </div>
       </aside>
+      {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && <PilotOperations key={firebaseUser?.uid}/>}
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
         <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs">

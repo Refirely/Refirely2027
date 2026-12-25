@@ -1,0 +1,31 @@
+# ReFIREly private Test Mode service
+
+This branch is separate from the public website. It has no live payment path. Use a dedicated service identity with narrowly scoped access. Do not run local trials against production accounts. No PDFs, private keys or service account files belong in this repository.
+
+## Run offline tests
+
+Use Node 22, npm ci and npm test in this folder. Start a disposable Firestore emulator at 127.0.0.1 port 8488 first. Tests force project demo-refirely and inject fake Razorpay and Gmail responses. They create fictional data. No actual merchant or email credentials are needed.
+
+## Cloud configuration still required
+
+1. Verify the named database and published rules for the existing project. Deny direct client access to every commerceTest collection and subcollection. Verify backup and restore, budget alerts and a separate private bucket with public access prevention. Keep all paid PDFs outside Pages.
+2. Build this directory using the Dockerfile. Use asia-south1 where available, zero minimum instances and an initial maximum of two. Restrict ingress and rate-limit checkout, webhook and download routes. Use a dedicated identity with object read access only and minimal Firestore and Auth privileges. Do not enable traffic until controls have been tested.
+3. Set MODE to razorpay-test. Set TEST_UID to the verified tester UID. Set PRIVATE_BUCKET and EDITION_SHA256 to the private bucket and approved Portugal review digest. The service expects private/dossiers/portugal/v1.pdf. Configure RAZORPAY_TEST_KEY_ID, RAZORPAY_TEST_KEY_SECRET, RAZORPAY_TEST_WEBHOOK_SECRET and a separate random RECOVERY_TOKEN of at least 32 characters through secret bindings. No values go in browser builds.
+4. Deliver test payment and refund webhooks to /webhooks/razorpay-test. Schedule an authenticated POST to /internal/recover every minute with the recovery bearer credential. Only enable TEST_CHECKOUT_ENABLED=yes for a supervised test. Use a separate test revision for the website built with VITE_TEST_COMMERCE_ORIGIN set to the exact service origin. On refirely.com the tester must also set sessionStorage item refirely-private-test to yes. The server verifies identity independently. The browser flag is only a visual control.
+5. Optional Standard drafts use private/standard/{country-id}/{sha256}.pdf and private/standard/manifest.json. Pin STANDARD_MANIFEST_SHA256 only after validating uploads. Never sell unreviewed drafts. Explicitly verify USD and subscription support. Set MONTHLY_TEST_PLAN, ANNUAL_TEST_PLAN and the corresponding MONTHLY_TEST_CYCLES and ANNUAL_TEST_CYCLES only after approving mandate duration. Use /webhooks/subscription-test for subscription.charged events. Keep SUBSCRIPTIONS_TEST_ENABLED off until the full recurring lifecycle, failed mandates, refunds, cancellation timing and re-enrolment are tested with the provider.
+6. Keep TEST_MAIL_ENABLED off until the Workspace administrator authorizes Gmail send-only OAuth for the support mailbox. Bind GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET and GMAIL_REFRESH_TOKEN privately. Test delivery only to the verified tester. Check jobs left in preparing or review against sent mail before manually retrying. A failed email must never trigger another payment.
+7. Stop new orders by disabling the checkout and subscription flags. Preserve signed webhook handling and recovery. Keep existing files and grants when rolling back. No production migration is part of this branch.
+
+## Limitations
+
+One tester, one purchase SKU and one edition per account. The service uses a protected library, separate from existing free country pages. The current website still distributes public research. No subscription paywall should be advertised as secure until premium data is served exclusively from authorized endpoints. The operator screens from the local emulator require separate production identity and permission integration. This service is pre-release and must not be used for live payments.
+
+## Release 2 test boundaries
+
+The test backend and the private reader are separate containers. CI builds both and only the private reader has a conditional deployment job. No credential-bearing checkout container is published. For local regression the optional LOCAL_PILOT_PDF environment variable points to the approved Portugal file outside this repository. CI uses synthetic bytes.
+
+The test operator needs a separate verified TEST_ADMIN_UID and the Firebase custom claim commerceAdmin=true in addition to existing site permissions. The private operations panel exposes only the test account's order, email and membership states. It can queue an unsettled order for verification. It cannot mark an order paid, grant access or send email. The recovery worker must run separately.
+
+Configure refund.processed and payment.refunded on the signed subscription endpoint in addition to subscription.charged. Verify the provider's invoice linkage (payment.invoice_id, invoice.subscription_id and payment_id), renewal periods, USD eligibility and status fields in Test Mode before enabling signups. Partial refunds suspend the affected term and its credited downloads pending review. A full refund revokes them. This conservative test policy requires business review before launch. Cancellation alone preserves paid access through the term.
+
+Supplementary research is optional. Pin RESEARCH_MANIFEST_SHA256 for private/research/manifest.json containing an array of unique {id,sha256} rows. Each private/research/{id}/{sha256}.json contains id and plain text for visa, healthcare and finances. Do not publish notes under Pages. Existing public content remains open. Full paid enforcement requires removing any equivalent data from client assets and public database reads, plus server-side comparison rendering. Keep new notes disabled until reviewed. The Portugal grant supplies 12 months of online access. PDF access is checked separately.
