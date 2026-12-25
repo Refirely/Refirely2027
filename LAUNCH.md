@@ -1,5 +1,12 @@
 # ReFIREly commercial launch
 
+## Portugal v2.9 private commercial review • 25 December 2026
+
+- [Source review and page decisions](ops/portugal-v29.md). Corrected tax, bank, healthcare and visa guidance in the shared research and PDF paths. Preserved existing budget inputs and source warnings. Do not delete credit without independent evidence. No licensing outreach authorised.
+- TypeScript passed, 209 edition checks clean after only Portugal changed, 43,681 routing checks and rollback passed. Private standard Master generated at 43 pages. No deployment or publication. Live v2.8.1 and checkout false.
+- Release held for cost provenance across site, preview, calculations and PDFs, outstanding factual checks and owner acceptance.
+
+
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
 ## Phase 4 activation

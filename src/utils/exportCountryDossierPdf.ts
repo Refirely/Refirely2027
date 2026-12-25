@@ -151,7 +151,7 @@ export function getStructuredVisaRows(c: Country) {
       : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
   const coupleIncome =
     c.id === 'portugal'
-      ? `EUR 1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse; 2027 exp.: EUR 1,455/mo)`
+      ? 'EUR 1,380/month for two adults at 150% of the example baseline (about USD 1,476)'
       : c.id === 'thailand'
       ? 'Non-O/O-A: Separate 800k THB or 65k THB/mo per adult applicant (dependent Non-O option if married to primary visa holder)'
       : c.id === 'spain'
@@ -164,7 +164,7 @@ export function getStructuredVisaRows(c: Country) {
     c.id === 'thailand'
       ? 'Non-O/O-A: 800,000 THB (~$22,000-$22,500) in Thai bank. LTR lower tier: $250k TH investment. DTV: 500,000 THB liquid proof'
       : c.id === 'portugal'
-      ? 'EUR 11,040 single / EUR 16,560 couple (12x EUR 920/mo 2026 SMN; 2027 exp.: EUR 11,640 single / EUR 17,460 couple pending decree)'
+      ? 'Annual illustration at 12 months: EUR 11,040 single or EUR 16,560 couple. Confirm the evidence required.'
       : c.id === 'spain'
       ? 'Proof of EUR 28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'
@@ -177,7 +177,7 @@ export function getStructuredVisaRows(c: Country) {
     c.id === 'panama'
       ? 'Indefinite (Direct Permanent Residency upon approval)'
       : c.id === 'portugal'
-      ? '2 Years (after initial 120-day entry stamp)'
+      ? 'Check the visa entry period separately from the residence permit expiry date.'
       : c.id === 'spain'
       ? '1 Year (Non-Lucrative Resident Visa)'
       : c.id === 'costa-rica'
@@ -192,7 +192,7 @@ export function getStructuredVisaRows(c: Country) {
     c.id === 'panama'
       ? 'Permanent status; valid for life with biennial entry'
       : c.id === 'portugal'
-      ? 'Renewable 2-3 yrs; 5 yrs PR (+A2). Citizenship (Law 1/2026, eff. May 19, 2026): 7 yrs EU/CPLP or 10 yrs non-EU for new filings (pending retain prior text). Confirm clock with a PT lawyer.'
+      ? 'Confirm renewal deadlines and permanent residence criteria with AIMA. Naturalisation is a separate IRN process.'
       : c.id === 'spain' || c.id === 'france' || c.id === 'greece' || c.id === 'italy'
       ? 'Renewable every 2-3 years; eligible for EU Long-Term Permanent Residency after 5 years'
       : c.id === 'costa-rica'
@@ -203,7 +203,7 @@ export function getStructuredVisaRows(c: Country) {
 
   const stayRequirement =
     c.id === 'portugal'
-      ? 'Max absence: 6 consecutive or 8 non-consecutive months per permit period (D7/D8 rule)'
+      ? 'Check permitted absences, exceptions and advance notification requirements with AIMA before extended travel.'
       : c.id === 'spain'
       ? '183 days per year to maintain residency renewals'
       : c.id === 'panama'
@@ -216,7 +216,7 @@ export function getStructuredVisaRows(c: Country) {
 
   const workRights =
     c.id === 'portugal'
-      ? 'Qualification vs. permit rights: D7 requires passive income to qualify, while D8 targets remote work (EUR 3,680/mo = 4x 2026 SMN; 2027 exp.: EUR 3,880/mo pending decree). Once a Portuguese residence permit is issued, Art. 83 (Law 23/2007) generally permits employment and self-employment.'
+      ? 'D7 applicants document qualifying passive income. D8 addresses remote work. Check the actual authorisation before accepting employment.'
       : c.visa.allowedToWork
       ? 'Remote digital work, passive investments, and overseas client freelancing permitted'
       : 'Strictly passive income only (pensions, dividends, rental income); local employment prohibited';
@@ -1405,12 +1405,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         ? `$${singleFireTarget.toLocaleString('en-US')} (+~$22k dep. = ~$518,250)`
         : `$${singleFireTarget.toLocaleString('en-US')} (core: $${singleFireCore.toLocaleString('en-US')})`,
     ],
-    ['1-Bed City Center (Avg):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo (Dec 2026)`],
+    ['1-Bed Center (est.):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Public Health System:', hc.routineCare.publicSystemName],
     [
       'Foreign Residents:',
       country.id === 'portugal'
-        ? '1,585,854 (~14%, AIMA 2025)'
+        ? 'See AIMA migration reports'
         : country.lifestyle.expatCommunitySize,
     ],
   ];
@@ -1418,7 +1418,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   const rightSpecs: Array<[string, string]> = [
     ['Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
     ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
-    ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (Dec 2026)`],
+    ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
     [
       'Key Expat Hubs:',
@@ -1972,19 +1972,19 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       autoTable(doc, {
         startY: currentY,
         margin: { left: margin, right: margin },
-        head: [['Visa Track', 'Target Applicant', '2026 / 2027 Income Requirement', 'Savings / Key Rule']],
+        head: [['Visa Track', 'Target Applicant', '2026 Planning Example', 'Evidence to confirm']],
         body: [
           [
             'D7 Passive Income',
             'Retirees & passive income holders',
             `2026 example: EUR 920/mo (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD) single (+50% per additional adult, +30% per child). Verify the current amount with your consulate.`,
-            'Statutory floor—NOT a universal approval guarantee. Consulates verify income stability, dependants & evidence. Typical savings shown: EUR 11,040 single / EUR 16,560 couple (2027 exp.: EUR 11,640). *Post-permit, Art. 83 (Law 23/2007) generally allows employment & self-employment.',
+            'Confirm income evidence, savings, family additions and any permitted reductions with the consular office handling your case.',
           ],
           [
             'D8 Digital Nomad',
             'Remote employees & freelancers (non-PT clients)',
-            '2026: EUR 3,680/mo (~$4,000 USD) single — 4x SMN.\n2027 exp.: EUR 3,880/mo (pending decree)',
-            'Active foreign remote income. Temporary Stay (1 yr) vs Residency (5-yr PR path). Tax residency warning: no visa exempts you (>183 days or habitual dwelling triggers tax residency). Confirm citizenship clock rules with a lawyer.',
+            'EUR 3,680/mo (about USD 3,936) at four times the 2026 wage reference. Check the applicable averaging period.',
+            'Document the remote work relationship and income source. Check the route, length of stay and tax treatment separately.',
           ],
         ],
         theme: 'striped',
@@ -2039,7 +2039,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawCalloutBox(
       'PATHWAY FROM TEMPORARY RESIDENCY TO PERMANENT RESIDENCY & CITIZENSHIP',
       country.id === 'portugal'
-        ? 'Separate four legal concepts: (1) Legal residence period (5 yrs PR; 7 yrs EU/CPLP or 10 yrs non-EU citizenship under Law 1/2026); (2) How time is counted (revised rules removed prior explicit waiting-time text); (3) Transitional eligibility (new rules apply to applications filed after May 19, 2026; pending retain prior wording); and (4) IRN/AIMA processing time. Always have a licensed Portuguese immigration lawyer verify your timeline before applying.'
+        ? 'Keep dated records of applications, permits, renewals and absences. Confirm how time counts for your specific route before making long-term commitments. A residence visa, permanent residence and nationality are different legal decisions.'
         : `Upon visa approval, confirm in-country registration, reporting, and renewal procedures directly with ${country.name}'s immigration authority. Do not assume temporary retirement or long-stay permits lead to permanent residency or citizenship—verify eligibility and required stay days under current statutory law.`,
       TEAL_600,
       TEAL_LIGHT
@@ -2076,8 +2076,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         body: [
           [
             'Driving Licence Exchange (IMT)',
-            '90 days to drive on foreign licence after residency; up to 2 yrs to exchange without practical exam (bilateral/reciprocity countries).',
-            'https://aminhacartadeconducao.imt-ip.pt/  — After 90 days, driving on the foreign licence stops until exchanged; after 2 yrs, a practical test is required.',
+            'Recognition and exchange deadlines depend on issuing country, licence and residence status.',
+            'https://www.imt-ip.pt/ - Confirm the applicable agreement and deadline before driving as a resident.',
           ],
           [
             'Emergency & Health Triage',
@@ -2086,8 +2086,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           ],
           [
             'Schengen / ETIAS Entry',
-            '90/180-day visa-exempt cap (passport <10 yrs old, 3+ mo validity past exit).',
-            'https://travel-europe.europa.eu/etias  — EUR 20 fee when live (not yet collecting fees; exempt under 18 / over 70).',
+            'For eligible short visits, count up to 90 days across Schengen in a rolling 180 days. Check passport and visa rules.',
+            'https://travel-europe.europa.eu/etias - Check the start date, fee and exemptions directly with the EU before applying.',
           ],
         ],
         theme: 'striped',
@@ -2518,7 +2518,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '07',
       'Monthly living costs in two currencies',
-      `Empirical monthly & annual living costs in USD and ${currencyInfo.code} (${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code}/USD) for ${country.name}`,
+      `Illustrative monthly and annual budgets in USD and ${currencyInfo.code} (${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code}/USD) for ${country.name}`,
       AMBER_600,
       AMBER_LIGHT
     );
@@ -2557,7 +2557,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Apartment Rent (1-Bed National City-Center Blend)',
           `$${col.rent1BedCenterUSD.toLocaleString('en-US')} (${toLocalStr(col.rent1BedCenterUSD)})`,
           `$${(col.rent1BedCenterUSD * 12).toLocaleString('en-US')} / yr`,
-          `Blended national city-center average; prime ${country.capital} neighborhoods run higher (see Ch. 08)`,
+          `Planning allowance for central housing. Prime ${country.capital} neighborhoods run higher (see Ch. 08)`,
         ],
         [
           'Apartment Rent (1-Bed Outer Suburbs / Provincial)',
@@ -2886,7 +2886,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       drawChapterHeader(
         '08',
         'Housing & Rental Market, Neighborhood Tiers & Expat Enclaves',
-        `Market snapshot (see Ch. 19C data-licensing note). Safety & walkability ratings are editorial estimates - not official crime statistics.`,
+        `Planning ranges (see Ch. 19C sources). Safety & walkability ratings are editorial estimates - not official crime statistics.`,
         VIOLET_600,
         VIOLET_LIGHT
       );
@@ -2897,7 +2897,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       autoTable(doc, {
         startY: currentY,
         margin: { left: margin, right: margin },
-        head: [['Rental Market Parameter', 'Market Empirical Data', 'Retiree Budget & Search Impact']],
+        head: [['Rental Market Parameter', 'Planning assumptions', 'Retiree Budget & Search Impact']],
         body: [
           [
             'Market Velocity & Competition',
@@ -5029,15 +5029,15 @@ Immigration legislation, visa income thresholds, double taxation treaties, and h
   drawCalloutBox(
     'PROPRIETARY INTELLECTUAL PROPERTY & COPYRIGHT NOTICE',
     commercialEdition
-      ? `(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). All Rights Reserved.
+      ? `(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). Rights reserved in original material. Third-party licences remain in force.
 
-This document, including its compilation, tabular schemas, 6-axis radar telemetry, healthcare evaluations, travel mobility assessments, housing analytics, gastronomy guides, and formatting architecture, constitutes the proprietary intellectual property of ReFIREly.
+ReFIREly claims rights in its original writing, layout and selection of material. Third-party works remain subject to their own terms. See the applicable photograph credit and licence on the cover.
 
 SINGLE-BUYER DIGITAL LICENSE:
 This dossier is licensed for personal relocation planning to the buyer who obtained it via ReFIREly.com or an authorized digital storefront. Unauthorized reproduction, resale, syndication, redistribution, or public web hosting without prior written consent from ReFIREly is strictly prohibited.`
-      : `(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). All Rights Reserved.
+      : `(c) 2026 ReFIREly Global Relocation Intelligence (ReFIREly.com). Rights reserved in original material. Third-party licences remain in force.
 
-This document, including its compilation, tabular schemas, 6-axis radar telemetry, healthcare evaluations, travel mobility assessments, housing analytics, gastronomy guides, and formatting architecture, constitutes the proprietary intellectual property of ReFIREly.
+ReFIREly claims rights in its original writing, layout and selection of material. Third-party works remain subject to their own terms. See the applicable photograph credit and licence on the cover.
 
 STRICT PROHIBITION ON COMMERCIAL RESALE AND REDISTRIBUTION:
 This dossier is licensed exclusively to the individual member who downloaded it for personal, non-commercial relocation evaluation. Any unauthorized reproduction, resale, syndication, commercial redistribution, or public web hosting without prior written consent from ReFIREly is strictly prohibited.`,

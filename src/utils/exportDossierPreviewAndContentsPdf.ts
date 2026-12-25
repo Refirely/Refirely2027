@@ -928,7 +928,7 @@ export async function generateDossierPreviewPdf(
   doc.setTextColor(...SLATE_700);
   const visaSnippet =
     country.id === 'portugal'
-      ? `Track: ${country.visa.retirementVisaName}\nBaseline: EUR 920/mo floor (Portaria 1563/2007; NOT a universal guarantee). Post-permit Art. 83 allows work.\nCitizenship (Law 1/2026): 7/10 yrs for post-May 19, 2026 filings — confirm clock with a PT lawyer.`
+      ? `Track: ${country.visa.retirementVisaName}\nIllustration: EUR 920/month for one adult. Verify current evidence with your consulate. Check residence and citizenship requirements separately.`
       : `Track: ${cleanText(country.visa.retirementVisaName)}\nMin. Income Baseline: $${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo (confirm consular checklist).\nPathway: ${cleanText(country.visa.pathwayToPR)}`;
   doc.text(doc.splitTextToSize(visaSnippet, halfW - 9).slice(0, 8), rx + 4.5, y2 + 12.2);
 
@@ -996,7 +996,7 @@ export async function generateDossierPreviewPdf(
     4,
     'CH 08, 13 & 14 PREVIEW',
     'Rental Benchmarks, Climate Curve & Safety Ratings',
-    `Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
+    country.id==='portugal'?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
     VIOLET_600
   );
 
@@ -1037,7 +1037,7 @@ export async function generateDossierPreviewPdf(
   doc.setFontSize(6.2);
   doc.setTextColor(...SLATE_600);
   doc.text(
-    'Note: Rental ranges reflect a Dec 2026 snapshot. Safety & walkability scores are ReFIREly editorial estimates—not official crime statistics.',
+    country.id==='portugal'?'Rent ranges are planning estimates. Check current listings. Safety and walkability scores are editorial.':'Rental estimates require local confirmation. Safety and walkability scores are editorial.',
     pageW / 2,
     y4 + 35.5,
     { align: 'center' }

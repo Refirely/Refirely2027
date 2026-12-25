@@ -16,7 +16,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     currency: 'Euro (EUR)',
     currencySymbol: '€',
     language: 'Portuguese',
-    tagline: 'Sun-drenched Atlantic coastline, warm hospitality, and established expat infrastructure',
+    tagline: "Sun-drenched Atlantic coast, warm hospitality and established expat communities",
     overview: 'Portugal consistently ranks among Europe’s most visited retirement destinations, combining roughly 300 days of sunshine in southern regions, strong Global Peace Index safety rankings, high English proficiency in major hubs, and accessible public and private healthcare. The southern Algarve features coastal towns, golf courses, and established expat networks, while Porto offers historic architecture and wine heritage.',
     costOfLiving: {
       monthlyBudgetSingleUSD: 1950,
@@ -32,14 +32,14 @@ export const INITIAL_COUNTRIES: Country[] = [
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
       minimumIncomeUSD: 984,
       processingMonths: 3,
-      pathwayToPR: 'Permanent Residency: 5 yrs legal residence (with A2 Portuguese). Citizenship (Lei Orgânica n.º 1/2026, eff. May 19, 2026): min. 7 yrs legal residence (EU/CPLP) or 10 yrs (non-EU) for applications submitted after entry into force; pending applications retain prior wording. Distinguish legal residence period, counting basis, IRN eligibility, and processing times—verify your timeline with a Portuguese immigration lawyer before applying.',
+      pathwayToPR: "Permanent residence and naturalisation are separate applications. Ask AIMA which years and absences count for your permit. Ask IRN which nationality law applies to your filing date, what language evidence is accepted and whether any transitional rule applies.",
       difficultyRating: 2,
       keyRequirements: [
         'D7 planning example for 2026 (Portaria 1563/2007 and Decree-Law 139/2025): €920/month for one adult is about USD 984 at the ECB rate on 24 December 2026. Budget a further 50% per additional adult and 30% per dependent child. Check the applicable amount, any permitted reductions, income history and required evidence with your consulate. A planning estimate does not guarantee approval.',
-        'Bank & Liquidity Evidence: Check bank identification requirements and your consular checklist separately. Some applicants document 12-month living-expense savings (€11,040 single / €16,560 couple at 2026 baseline; 2027 exp.: €11,640 single). Exact deposit amount and bank letter format vary by consulate/VFS post—never treat €11,040 as universally sufficient for every applicant.',
-        'Accommodation proof — Consular stage: check exact consulate/VFS checklist. AIMA residence-permit stage (Mar 2026 guidance): signed Declaração de Alojamento plus ownership cert (Certidão Predial Permanente), Finanças-registered lease + last rent receipt, or comodato agreement + land registry cert.',
+        "Income and liquidity are separate checks. Twelve months at €920 gives €11,040 for one adult. At 150% the example is €16,560 for two. Ask your consulate what account, balance and income history it accepts before transferring money.",
+        "Ask the responsible consulate which accommodation documents it accepts. For an AIMA appointment check the current lease, address declaration, landlord and registration requirements separately.",
         'Obtain the police clearance required by your consulate. Check prior residence periods, validity, translation and legalisation rules for each issuing country. The New Delhi D7 checklist, for example, uses a three-month validity period.',
-        'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation coverage for visa filing; premiums vary by age, health history & tier)'
+        "Check whether travel insurance must cover urgent care, repatriation and the entire entry period. Obtain written confirmation of any exemption before applying.",
       ],
       taxStatus: 'Portuguese tax residence can arise after more than 183 days in the relevant 12-month period or sooner where a home indicates habitual residence (CIRS Article 16). Check worldwide income reporting and treaty treatment of each pension. IFICI is an incentive for qualifying work, not a general pension concession. Verify eligibility and transitional NHR rights with the tax authority.',
       allowedToWork: false,
@@ -58,7 +58,7 @@ export const INITIAL_COUNTRIES: Country[] = [
       publicHealthcareAccess: 'Eligible legal residents may register for SNS access at a local Centro de Saúde (Número de Utente); timing, documentation & family-doctor assignment vary by clinic—not always immediate.',
       safetyScore: 92,
       englishProficiency: 'Very High',
-      expatCommunitySize: '1,585,854 Foreign Residents (~14% of population, AIMA 2025 Report)',
+      expatCommunitySize: 'See AIMA migration reports for current resident counts',
       walkabilityScore: 88,
     },
     demographics: {
@@ -83,8 +83,8 @@ export const INITIAL_COUNTRIES: Country[] = [
       { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: 2400, highlight: '30 mins to Lisbon airport, Atlantic sailing, and coastal promenade' },
       { name: 'Porto & Silver Coast', vibe: 'Historic architectural splendor and wine culture', monthlyCostUSD: 1750, highlight: 'Vibrant dining scene and cooler, verdant Atlantic breeze' },
     ],
-    pros: ['Ranked #7 safest country globally (Global Peace Index 2025–2026)', 'High English proficiency across Lisbon, Cascais, Porto, and the Algarve', 'Clear pathway to Permanent Residency (5 yrs) & EU Citizenship (min. 7–10 yrs under 2026 reform)', '300+ annual sunny days along the Atlantic & Algarve coast'],
-    cons: ['2026 nationality law (Lei Orgânica n.º 1/2026) increased citizenship timeline from 5 yrs to min. 7 yrs (EU/CPLP) or 10 yrs (non-EU), counted from residence card issue date', 'Rental market in central Lisbon/Porto has risen', 'Bureaucracy at AIMA immigration offices can take patience'],
+    pros: ['Atlantic coastline and diverse regional climates', 'Established international communities in Lisbon, Porto and the Algarve', 'Public and private healthcare options', 'Rail links between major cities'],
+    cons: ['Citizenship eligibility requires separate review', 'Central housing can strain retirement budgets', 'Allow for immigration appointment delays'],
   },
   {
     id: 'spain',

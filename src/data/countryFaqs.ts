@@ -12,17 +12,17 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'banking',
       categoryLabel: 'Banking & Money',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'You must first secure a Portuguese Tax Number (NIF) and fiscal representative before opening an account at institutions like Millennium BCP, Novo Banco, or ActivoBank.',
-      detailedAnswer: 'Opening a local account is a mandatory prerequisite for Portugal’s D7 passive income visa, as consulates require proof of 12 months’ baseline living funds deposited in a Portuguese institution (€11,040 single / €16,560 couple under the 2026 €920/mo SMN baseline; Decreto-Lei 139/2025; 2027 expected: €11,640 single / €17,460 couple pending decree). Because you cannot open an account without a Portuguese Número de Identificação Fiscal (NIF), foreign applicants typically hire a fiscal representative or local solicitor to obtain an NIF remotely. Once the NIF is assigned, you can open an account remotely or during a scouting visit. Note for US Citizens: Under FATCA, banks require IRS Form W-9 and your US Social Security Number.',
+      shortSummary: "Check the bank and your consulate separately. A Portuguese NIF, foreign tax identifier and fiscal representative serve different purposes.",
+      detailedAnswer: "Banco de Portugal lists a Portuguese tax number or an equivalent issued by a foreign authority among identification details. Individual banks may ask for additional documents. Ask the consulate handling your residence application whether it needs a Portuguese account, recurring income evidence or a minimum balance. Obtain the checklist before arranging a transfer.",
       actionableChecklist: [
-        'Obtain a Portuguese NIF (Tax Number) with fiscal representation before booking bank appointments',
+        "Check whether you need a Portuguese NIF and what representation or electronic notification rules apply to your address.",
         'Gather certified proof of income/pension (translated or apostilled if required by the bank)',
-        'Have proof of address from your home country (utility bill dated within 90 days)',
+        "Confirm which proof of address the bank accepts and how recent it must be.",
         'US citizens: expect FATCA compliance forms (W-9) and proof of taxpayer identification',
-        'Fund the account via Wise or OFX to lock in competitive mid-market EUR/USD exchange rates'
+        "Compare the net euros credited after exchange margins and fees. Retain statements showing the source of funds.",
       ],
       keyAgenciesOrForms: ['Autoridade Tributária (Finanças)', 'IRS Form W-9 (FATCA)', 'Millennium BCP / Novo Banco / ActivoBank'],
-      estimatedResolutionTime: '2 to 4 weeks'
+      estimatedResolutionTime: "Depends on the institution and document checks",
     },
     {
       id: 'pt-tax-residency',
@@ -64,12 +64,12 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'healthcare',
       categoryLabel: 'Healthcare & Prescriptions',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'Medicare does not pay for healthcare outside the United States. You must carry private international/local health insurance for visa approval, then register for Portugal’s public SNS once resident.',
-      detailedAnswer: 'Neither US Medicare Part A nor Part B covers medical treatments outside the 50 US states and territories. For your initial visa application, you must purchase private health insurance with a minimum of €30,000 medical evacuation and repatriation coverage. Once your resident card (Título de Residência) is issued by AIMA, you can visit your local public health center (Centro de Saúde) with your address certificate (Atestado da Junta) to receive your SNS user number (Número de Utente). This unlocks heavily subsidized care under the Serviço Nacional de Saúde (SNS). However, most retirees keep a private Portuguese policy (e.g., Medis, Multicare, or AdvanceCare, typically ~$80–$160/mo depending on age and tier) for faster access to specialists and English-fluent doctors.',
+      shortSummary: "Original Medicare generally has very limited foreign coverage. Check your plan before relying on it in Portugal.",
+      detailedAnswer: "Ask the insurer about exclusions, pre-existing conditions and repatriation. Once legally resident, contact your local health centre about SNS registration, an assigned patient number and proof of entitlement. A number alone does not guarantee coverage or a family doctor. Budget separately for prescriptions and private care.",
       actionableChecklist: [
-        'Do not cancel Medicare Part B if you intend to ever return to the US, to avoid permanent late enrollment penalty surcharges',
-        'Carry a 90-day supply of essential prescription medications in original labeled bottles with doctor’s chemical prescription',
-        'Purchase compliant private insurance (Allianz, Medis, Cigna Global, or GeoBlue) for your consulate appointment',
+        "Discuss return plans and possible late-enrolment penalties with Medicare before changing coverage.",
+        "Check legal import limits for each medicine. Bring prescriptions and medicines in original packaging.",
+        "Ask the visa office which insurance evidence it accepts.",
         'Register for your Número de Utente at your local Centro de Saúde as soon as your residence card is in hand'
       ],
       keyAgenciesOrForms: ['Serviço Nacional de Saúde (SNS)', 'Centro de Saúde', 'Número de Utente', 'Private networks (CUF, Luz)'],
@@ -81,11 +81,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'housing',
       categoryLabel: 'Housing & Settling In',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'Portuguese leases traditionally ask for a local guarantor (fiador). By law (Civil Code Art. 1076), advance rent is capped at 2 months (with written agreement) and security deposits (caução) at 2 months—verify any larger market requests with a lawyer.',
-      detailedAnswer: 'Because Portuguese tenant protection laws make eviction slow, landlords often request a *fiador* (a local guarantor with Portuguese tax returns). Note the distinction between **statutory limits** and **market requests**: under **Código Civil Art. 1076**, advance rent (*antecipação de rendas*) is legally capped at **2 months** (requiring written agreement; previously 3 months), and a security deposit (*caução*) is separately capped at **2 months’ rent**—in addition to the current first month. While some landlords ask foreigners without a local guarantor for more upfront, arrangements exceeding Art. 1076 limits may be unlawful; discuss alternatives such as a bank guarantee (*garantia bancária*) or rent-guarantee insurance with a Portuguese lawyer. Always ensure the lease is registered on the Portal das Finanças so it can serve as valid proof of accommodation.',
+      shortSummary: "A landlord may ask for a guarantor. Consider documented pension income or a bank guarantee. Ask for a written breakdown before sending any funds.",
+      detailedAnswer: "Separate advance rent from the refundable deposit. The lease should identify which months each payment covers. Avoid paying twice for the first month. Check the current text of Article 1076 of the Civil Code and seek advice before agreeing to a large advance.",
       actionableChecklist: [
         'Never sign a lease without confirming Finanças registration (Portal das Finanças) and obtaining monthly rent receipts (recibos de renda) required by AIMA',
-        'Know statutory limits (Art. 1076): max 2 months advance rent (written agreement) + max 2 months security deposit (caução), plus month 1 rent',
+        "Have a Portuguese adviser check the deposit and advance rent against Article 1076.",
         'If a landlord asks for more upfront in lieu of a fiador, consult a Portuguese lawyer or explore a bank guarantee instead of exceeding statutory caps',
         'Inspect heating and insulation: older Portuguese apartments frequently lack central heating and can develop winter dampness'
       ],
@@ -94,20 +94,20 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
     },
     {
       id: 'pt-citizenship-2026-law',
-      question: 'Did Portugal change its 5-year citizenship & residency timeline in 2026 (Organic Law No. 1/2026)?',
+      question: "How should I plan for permanent residence and Portuguese citizenship?",
       category: 'taxes',
-      categoryLabel: 'Residency & Citizenship Law (2026)',
+      categoryLabel: "Residency and citizenship",
       hurdleSeverity: 'High',
-      shortSummary: 'Yes. Under Organic Law No. 1/2026 (effective May 19, 2026), citizenship by naturalization applies to applications submitted after entry into force (7 years EU/EEA & CPLP; 10 years non-EU), while pending applications retain the prior wording. Permanent Residency stays at 5 years—verify your exact case with a Portuguese immigration lawyer.',
-      detailedAnswer: 'On May 19, 2026, Organic Law No. 1/2026 (Lei Orgânica n.º 1/2026, of May 18) amended Portugal’s Nationality Law (Lei n.º 37/81). Distinguish four separate elements: (1) **Legal residence period** — 7 years for EU/EEA and CPLP nationals, 10 years for other non-EU nationals; (2) **How it is counted** — the law revised prior wording on counting pre-approval waiting time, so switchovers and delayed renewals require individual legal review; (3) **Transitional eligibility** — per Artigo 7.º and the official Diário da República summary, the new rules apply to applications submitted after entry into force, while administrative procedures already pending on May 19, 2026 remain governed by the prior text; and (4) **IRN processing time** — filing eligibility does not guarantee a fast decision. Always have a licensed Portuguese immigration lawyer confirm your timeline before applying.',
+      shortSummary: "Plan two separate timelines. A residence permit does not by itself establish eligibility for a Portuguese passport.",
+      detailedAnswer: "Ask AIMA for evidence of your residence history. Confirm with the civil registry (IRN) how your nationality, application date, residence history and any legal changes affect naturalisation. Before relying on a date, obtain advice on pending applications, uncounted periods, language requirements and proof of ties.",
       actionableChecklist: [
-        'Separate Permanent Residency (5-yr legal residence + A2 Portuguese) from citizenship naturalization eligibility (7–10 yrs under Law 1/2026)',
+        "Record the dates you applied for, received and renewed each permit.",
         'Have a licensed Portuguese immigration lawyer verify how your exact residency clock and transitional status are counted before applying',
         'Archive every AIMA residence card, renewal receipt, and visa stamp to document continuous accumulated legal residence',
-        'Complete your CIPLE A2 Portuguese language exam or accredited 150-hour PLA course ahead of Year 5 Permanent Residency eligibility'
+        "Ask which language certificates are accepted for the specific application.",
       ],
-      keyAgenciesOrForms: ['Lei Orgânica n.º 1/2026 (Art. 7.º transitional rule)', 'Lei n.º 37/81 (Nationality Law)', 'IRN (Instituto dos Registos e do Notariado)', 'AIMA Residence Card'],
-      estimatedResolutionTime: '5 yrs PR eligibility; 7–10 yrs citizenship eligibility (IRN processing times vary separately)'
+      keyAgenciesOrForms: ['AIMA', 'IRN', 'Diário da República – consolidated nationality law'],
+      estimatedResolutionTime: "Eligibility and processing times vary by route and filing date",
     }
   ],
 

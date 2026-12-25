@@ -4,15 +4,15 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
   portugal: [
     {
       id: 'pt-schengen',
-      name: 'Schengen 90/180-Day Tourist Waiver',
+      name: "Short Schengen visits for non-EU travellers",
       category: 'Tourist & Scouting Stay',
       duration: '90 days within any 180-day rolling window',
-      financialRequirement: 'No minimum income; recommended €75 per entry + €40/day solvency',
+      financialRequirement: "Carry evidence of accommodation, funds and onward travel as required for your trip.",
       incomeThresholdUSD: 0,
       allowedActivities: 'Tourism, exploratory neighborhood scouting, attending property viewings, healthcare visits. Local employment prohibited.',
-      processingMethod: 'Visa-free stamp on arrival for US, Canada, UK, Australia, EU passport holders.',
-      processingTime: 'Instant on border entry',
-      estimatedCost: 'Free ($0) entry stamp; ETIAS fee is €20 (not yet live; scheduled Q4 2026 / no confirmed active collection date; waived under 18 / over 70 — travel-europe.europa.eu/etias)',
+      processingMethod: "Check the passport and trip purpose first. Visa-required visitors apply before travel. EU citizens use separate free movement rules.",
+      processingTime: "Allow time for an appointment if a visa is required.",
+      estimatedCost: "Confirm visa fees or ETIAS requirements at travel-europe.europa.eu before booking. Use only the official EU portal.",
       idealFor: 'Retirees scouting coastal towns in the Algarve, Cascais, or Silver Coast before committing to full residency.',
       keyConditions: [
         'Strict 90-day cap across the entire European Schengen zone in any 180-day period (verify rules for your exact passport nationality).',
