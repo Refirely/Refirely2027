@@ -3,6 +3,22 @@ import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 
 export const amount = 99900;
+import {readFileSync} from 'node:fs';
+const regions=JSON.parse(readFileSync(new URL('./regions.json',import.meta.url)));
+export function price(country){
+ assert(typeof country==='string' && Object.hasOwn(regions,country));
+ const currency=regions[country];
+ return {currency,amount:currency==='INR'?99900:1749};
+}
+export function storedPrice(row){
+ const q=price(row.billingCountry??'IN');
+ assert(q.amount===row.amount && q.currency===(row.currency??'INR'));
+ return q;
+}
+export function total(row){
+ const q=storedPrice(row);
+ return {INR:'₹999',USD:'US$17.49',EUR:'€17.49'}[q.currency];
+}
 export const sku = "portugal-master";
 export function signed(raw, signature, key) {
   return (
@@ -15,7 +31,8 @@ export function signed(raw, signature, key) {
   );
 }
 // No public route invokes this until checkout is separately enabled.
-export async function reserve(user, orders, api, editionId, catalog) {
+export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN') {
+  const {amount,currency}=price(billingCountry);
   edition(editionId,true,catalog);
   assert(
     user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
@@ -23,7 +40,7 @@ export async function reserve(user, orders, api, editionId, catalog) {
   const receipt = randomUUID();
   const order = await api("orders", {
     amount,
-    currency: "INR",
+    currency,
     receipt,
     notes: { sku },
   });
@@ -31,7 +48,7 @@ export async function reserve(user, orders, api, editionId, catalog) {
     /^order_[a-zA-Z0-9]+$/.test(order.id) &&
       order.receipt === receipt &&
       order.amount === amount &&
-      order.currency === "INR" &&
+      order.currency === currency &&
       order.status === "created",
   );
   await orders
@@ -40,16 +57,17 @@ export async function reserve(user, orders, api, editionId, catalog) {
       uid: user.uid,
       email: user.email,
       receipt,
-      amount,
+      amount, currency, billingCountry,
       sku,
       editionId,
       created: Date.now(),
       state: "Pending",
       mail: "waiting",
     });
-  return { id: order.id, amount, currency: "INR" };
+  return { id: order.id, amount, currency };
 }
 export async function reconcile(id, row, paymentId, api) {
+  const {amount,currency}=storedPrice(row);
   assert(
     row.sku === sku &&
       row.amount === amount &&
@@ -63,11 +81,11 @@ export async function reconcile(id, row, paymentId, api) {
     o.id === id &&
       o.receipt === row.receipt &&
       o.amount === amount &&
-      o.currency === "INR" &&
+      o.currency === currency &&
       p.id === paymentId &&
       p.order_id === id &&
       p.amount === amount &&
-      p.currency === "INR",
+      p.currency === currency,
   );
   if (p.status === "failed") return "Failed";
   if (p.status === "refunded" || p.amount_refunded === amount)

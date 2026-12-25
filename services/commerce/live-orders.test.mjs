@@ -38,3 +38,36 @@ test('order to entitlement, pending refund and final revocation',async()=>{
  assert.equal(row.state,'Refunded');
  assert.equal(transition(row,'Ready',payment.id,'payment.captured'),null);
 });
+
+import {price,total} from './live-orders.mjs';
+import {master} from './launch.mjs';
+import {message} from './transactional.mjs';
+test('billing country validation and legacy INR orders',()=>{
+ for(const c of [undefined,'','in','ZZ','constructor','IN ','USD'])assert.throws(()=>price(c));
+ assert.equal(total({amount:99900}),'₹999');
+ assert.throws(()=>total({amount:1749}));
+});
+for(const [country,currency,value,display] of [['IN','INR',99900,'₹999'],['PT','EUR',1749,'€17.49'],['BR','USD',1749,'US$17.49'],['US','USD',1749,'US$17.49']]){
+ test(country+' order, currency mismatch, delivery, refund and receipt',async()=>{
+ let row,order;
+ const user={uid:'unit',email_verified:true,email:'reader@example.invalid'};
+ const payment={id:'pay_test',order_id:'order_test',currency,amount:value,status:'captured',captured:true,amount_refunded:0};
+ const api=async(path,data)=>{
+ if(path==='orders')return order={...data,id:'order_test',status:'created'};
+ return {'orders/order_test':order,'payments/pay_test':payment,'payments/pay_test/refunds':{items:[]}}[path];
+ };
+ const result=await reserve(user,{doc:()=>({create:x=>row=x})},api,master,undefined,country);
+ assert.equal(result.currency,currency);assert.equal(result.amount,value);
+ assert.equal(total(row),display);
+ order.status='paid';order.amount_paid=value;
+ const verify=()=>reconcile(result.id,row,payment.id,api);
+ assert.equal(await verify(),'Ready');
+ payment.currency=currency==='USD'?'EUR':'USD';await assert.rejects(verify);
+ payment.currency=currency;payment.amount++;await assert.rejects(verify);
+ payment.amount=value;payment.amount_refunded=value;assert.equal(await verify(),'Refunded');
+ for(const kind of ['purchase','refund']){
+ const {html}=message({kind,charge:total(row),order:result.id,to:user.email});
+ assert.ok(html.includes(display));if(currency!=='INR')assert.ok(!html.includes('₹999'));
+ }
+ });
+}

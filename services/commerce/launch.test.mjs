@@ -45,3 +45,23 @@ test('existing purchases block another order and retries require all attempts to
  }
  assert.equal(await reusable(o.id,o,o,async()=>({items:[]})),false);
 });
+test('public sale requires a declared region, repeats the same quote and blocks country changes',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const user={uid:'fixture',email:'buyer@example.invalid',email_verified:true};
+ assert.deepEqual(JSON.parse(readFileSync('regions.json')),JSON.parse(readFileSync('../../src/data/portugalRegions.json')));
+ let lock,row,order,count=0;
+ const ref={update:d=>Object.assign(lock,d),get:()=>({data:()=>lock})};
+ const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({get:()=>({exists:!!lock,data:()=>lock}),create:(_,d)=>{lock=d}})};
+ const orders={where:()=>({get:()=>({docs:row?[{id:'order_one',data:()=>row}]:[]})}),doc:()=>({create:d=>{row=d},get:()=>({data:()=>row})})};
+ const api=async(path,data)=>{
+ if(!data)return order;
+ count++;return order={...data,id:'order_one',status:'created',amount_paid:0,attempts:0}};
+ const args={env:{PORTUGAL_OFFER:'public',KEY_ID:'rzp_live_fixture'},user,db,orders,api,pdf:async()=>{}};
+ await assert.rejects(start(args));
+ const result=await start({...args,billingCountry:'PT'});
+ assert.equal(result.amount,1749);assert.equal(result.currency,'EUR');
+ assert.deepEqual(await start({...args,billingCountry:'PT'}),result);
+ assert.equal(await start({...args,billingCountry:'IN'}),null);
+ row.state='Ready';assert.equal(await start({...args,billingCountry:'PT'}),null);
+ assert.equal(count,1);
+});

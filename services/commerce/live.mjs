@@ -10,7 +10,7 @@ import { initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import { getAuth } from "firebase-admin/auth";
-import { signed, reconcile, transition } from "./live-orders.mjs";
+import { signed, reconcile, transition, price, total } from "./live-orders.mjs";
 import assert from "node:assert/strict";
 const env = process.env,
   app = initializeApp({ projectId: "refirely2026" });
@@ -109,7 +109,7 @@ async function notify(ref, event) {
   assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
   if (!refund) await pdf(row);
   const item=edition(row.editionId);
-  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,order:ref.id,version:item.version,pages:item.pages});
+  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,charge:total(row),order:ref.id,version:item.version,pages:item.pages});
   let claimed = false;
   try {
     await sendRaw(env, fetch, raw, async () => {
@@ -192,7 +192,7 @@ function view(doc) {
     edition: "Portugal Master "+edition(row.editionId).version,
     date: new Date(row.created).toISOString().slice(0, 10),
     pages: edition(row.editionId).pages,
-    total: "₹999",
+    total: total(row),
     status: row.state,
   };
 }
@@ -217,7 +217,9 @@ createServer(async (req, res) => {
     if (path === "/webhooks/razorpay" && req.method === "POST")
       return await webhook(req, reply);
     if (path === "/health" && req.method === "GET")
+      { if(req.headers.origin==="https://refirely.com")res.setHeader("Access-Control-Allow-Origin","https://refirely.com");
       return reply(200, { checkout: env.PORTUGAL_OFFER==="public" });
+      }
     if (req.headers.origin !== "https://refirely.com") return reply(403);
     res.setHeader("Access-Control-Allow-Origin", "https://refirely.com");
     if(path==="/api/countries" && req.method==="GET"){
@@ -229,7 +231,7 @@ createServer(async (req, res) => {
     if(path==="/launch/pay"&&req.method==="POST")return reply(410);
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
-    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country");
     res.setHeader("Access-Control-Allow-Methods", (edit||offer)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
     if (req.method !== "GET" && !((edit||offer)&&req.method==="POST")) return reply(403);
@@ -243,7 +245,11 @@ createServer(async (req, res) => {
         const owned=env.PORTUGAL_OFFER==="public" && (await orders.where("uid","==",user.uid).get()).docs.some(d=>blocksSale(d.data()));
         return reply(200,{available:!owned,owned});
       }
-      const result=await start({env,user,db,orders,api,pdf});
+      const billingCountry=req.headers['x-billing-country'];
+      if(env.PORTUGAL_OFFER==='public'){
+        try{price(billingCountry)}catch{return reply(400)}
+      }
+      const result=await start({env,user,db,orders,api,pdf,billingCountry});
       return result?reply(200,result):reply(409);
     }
     if (edit || path === "/api/operations/orders") {

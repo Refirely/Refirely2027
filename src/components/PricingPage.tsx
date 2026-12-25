@@ -51,7 +51,7 @@ export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
               <a href="#plans" className="rounded-xl bg-white text-indigo-950 px-5 py-3 motion-safe:transition hover:bg-amber-100">Compare plans ↓</a>
               <a href="/dossiers" className="text-teal-100 hover:underline">Browse dossiers →</a>
             </div>
-            <p className="text-xs text-amber-200">Proposed subscription prices in USD</p><p><a className="underline" href="/dossiers#portugal-offer">Portugal Master · 41 pages · ₹999 Worldwide launch offer →</a></p>
+            <p className="text-xs text-amber-200">Proposed subscription prices in USD</p><p><a className="underline" href="/dossiers#portugal-offer">Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49 →</a></p>
           </div>
           <div className="plan-reveal rounded-3xl bg-gradient-to-tr from-teal-300 via-sky-400 to-orange-300 p-1 shadow-xl">
             <img src="/assets/og/scout-hop.jpg" width="1200" height="630" fetchPriority="high" alt="Two travellers planning a trip by the coast" className="block rounded-[20px] w-full h-auto"/>

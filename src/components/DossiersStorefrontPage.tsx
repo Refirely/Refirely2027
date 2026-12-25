@@ -354,7 +354,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 {!dossierStoreSettings.checkoutEnabled && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Portugal Master · 41 pages · ₹999 Worldwide launch offer</span>
+                    <span>Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49</span>
                   </span>
                 )}
               </div>
