@@ -2,7 +2,7 @@
 
 ## Restricted live order verified • 25 December 2026
 
-Cloud Run commerce-live-api-00008-2n8 owner-only. Admin to customer and back passed under one login. One ₹999 capture matched one inbox receipt with protected access link, My Purchases Ready, My Library Portugal Master v2.12 (41 pages), download event and authenticated HTTP 200 response after service SHA-256 verification. Admin order showed Payment ready and Delivery sent. Earlier failed payment separate. Standard refund pending confirmation. Public health checkout false.
+Cloud Run commerce-live-api-00008-2n8 owner-only. Admin to customer and back passed under one login. One ₹999 capture matched one inbox receipt with protected access link, My Purchases Ready, My Library Portugal Master v2.12 (41 pages), download event and authenticated HTTP 200 response after service SHA-256 verification. Admin order showed Payment ready and Delivery sent. Earlier failed payment separate. Owner requested refund hold. Razorpay confirmed no refund issued. Do not refund or open public checkout pending further direction. Public health checkout false.
 
 ## Same-account checkout and sandbox • 25 December 2026
 
