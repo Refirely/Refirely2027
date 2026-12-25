@@ -47,7 +47,7 @@ export function PortugalOffer(){
        document.head.append(script);
      });
      if(!win.Razorpay||auth.currentUser?.uid!==buyer)throw Error();
-     let settled=false;
+     let settled=false, reportedFailure=false;
      const finish=async(callback?:unknown)=>{
        if(settled)return;
        settled=true;
@@ -69,18 +69,18 @@ export function PortugalOffer(){
          }catch{ /* Never infer payment from browser events. */ }
          await new Promise(resolve=>setTimeout(resolve,2000));
        }
-       if(auth.currentUser?.uid===buyer)setMessage('Confirmation pending');
+       if(auth.currentUser?.uid===buyer)setMessage(reportedFailure?'Checkout reported failure · final status pending':'Payment unconfirmed · check before retrying');
      };
      const payment=new win.Razorpay({key:result.key,order_id:result.id,amount:99900,currency:'INR',
        name:'ReFIREly',description:test?'TEST ONLY · Portugal Master':'Portugal Master PDF',
        ...(test?{prefill:{contact:'9000090000',email:'checkout@example.com'}}:{}),
        retry:{enabled:false},handler:finish,modal:{ondismiss:()=>finish()}});
-     payment.on('payment.failed',()=>finish());
+     payment.on('payment.failed',()=>{reportedFailure=true;void finish()});
      payment.open();
    }catch{setMessage('Checkout unavailable');setBusy(false)}
  }
  const success=message==='Payment confirmed';
- const failed=message==='Payment unsuccessful'||message==='Checkout unavailable';
+ const failed=message.startsWith('Checkout reported')||message==='Payment unsuccessful'||message==='Checkout unavailable';
  return <section id="portugal-offer" className="rounded-2xl bg-white text-slate-900 p-5 space-y-3 shadow-lg">
  {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
  <p className="font-bold text-teal-800">India launch offer · Portugal Master</p>
