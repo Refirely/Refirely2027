@@ -1,3 +1,5 @@
+import {OrderDesk} from './OrderDesk';
+import {accountEnabled} from './AccountLibrary';
 import { CommerceManagement } from './CommerceManagement';
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
@@ -1311,7 +1313,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {activeTab === 'overview' && (
               <>
                 <button onClick={() => setActiveTab('commerce')} className="w-full rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-950 p-4 flex flex-wrap justify-between gap-2 text-sm font-bold hover:bg-indigo-100 transition-colors">
-                  Commerce Management → <span className="font-medium">Storefront preview · Payments off</span>
+                  Commerce Management → <span className="font-medium">Review catalogue, pricing and delivery · Checkout off</span>
                 </button>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                   <div
@@ -3548,6 +3550,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
             ========================================================= */}
+            {activeTab === 'commerce' && accountEnabled && firebaseUser && <OrderDesk key={firebaseUser.uid} user={firebaseUser} origin=""/>}
             {activeTab === 'commerce' && <CommerceManagement manage={() => setActiveTab('dossiers')} />}
             {activeTab === 'dossiers' && (
               <AdminDossierManagerModule onOpenPdfModal={c => setPdfExportCountry(c)} />

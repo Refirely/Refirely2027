@@ -1,3 +1,4 @@
+import {AccountLibrary} from './AccountLibrary';
 import { CommerceContext } from './CommerceContext';
 import {ReadingList} from './ReadingList';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -34,7 +35,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import { DossierAccount, type AccountSection, type DossierAccountData } from './DossierAccount';
+import { type AccountSection, type DossierAccountData } from './DossierAccount';
 
 export type UserDashboardTab =
   | AccountSection
@@ -835,6 +836,14 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
         </div>
       </motion.div>
 
+      <section aria-label="Dossier shortcuts" className="bg-teal-950 text-white rounded-2xl flex flex-wrap gap-3 items-center p-4 sm:p-5">
+        <div className="mr-auto"><h2 className="font-bold text-lg">My dossiers</h2><p className="text-sm text-teal-100">Keep your shortlist and purchases together.</p></div>
+        {(['library','purchases'] as const).map(tab=><button key={tab} aria-pressed={activeTab===tab}
+          onClick={()=>{handleSelectTab(tab);requestAnimationFrame(()=>document.getElementById('my-editions')?.scrollIntoView({block:'start'}))}}
+          className="text-sm font-bold rounded-xl bg-white text-teal-950 px-4 py-3 hover:bg-teal-100 aria-pressed:bg-amber-200">{tab==='library'?'Open library':'View purchases'}</button>)}
+        <a href="/dossiers#portugal-planner" className="text-sm text-amber-200 font-bold p-2 hover:underline">Portugal planner →</a>
+      </section>
+
       {/* STICKY MODULE NAVIGATION BAR — Always-Visible Responsive Grid (No Horizontal Scrolling Needed) */}
       <div className={`${activeTab === 'library' || activeTab === 'purchases' ? 'relative' : 'sticky top-16'} z-30 bg-white/95 backdrop-blur-md rounded-2xl border border-slate-200/90 p-2.5 shadow-sm space-y-2`}>
         <div className="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-slate-100 px-1">
@@ -934,10 +943,10 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       </div>
 
       {(activeTab === 'library' || activeTab === 'purchases') && (
-        <DossierAccount key={firebaseUser?.uid} section={activeTab} select={handleSelectTab}
+        <div id="my-editions" className="scroll-mt-24"><AccountLibrary user={isAuthenticated ? firebaseUser : null} key={firebaseUser?.uid} section={activeTab} select={handleSelectTab}
           prelaunch={!commerce}
           data={isAuthenticated && firebaseUser && dossierData?.ownerId === firebaseUser.uid ? dossierData : undefined}
-          countries={countries} browse={() => setCurrentView('dossiers')} />
+          countries={countries} browse={() => setCurrentView('dossiers')} /></div>
       )}
 
       {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}

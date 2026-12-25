@@ -92,7 +92,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
       </div>
     </div> : !data ? <p>Purchase history and saved editions are currently unavailable.</p> :
       !orders.length ? <p>{library ? 'Your PDFs will appear here once they’re ready.' : 'You have no purchases yet.'}</p> :
-      orders.filter(o => !library || !selected || o.id === selected).map(o => {
+      orders.filter(o => !library || !orders.some(item=>item.id===selected) || o.id === selected).map(o => {
         const country = countries.find(c => c.id === o.countryId);
         return <article key={o.id} className="border-t border-slate-100 pt-5 flex flex-col sm:flex-row gap-5 sm:items-center">
           {library && country && <DossierBookShowcase variant="shelf" country={country} coverSubtitle={o.edition} pageCount={o.pages}/>}
@@ -101,6 +101,15 @@ export function DossierAccount({ section, data, countries, browse, select, prela
             <h3 className="text-slate-900 text-lg font-bold">{country?.name ?? o.countryId} · {o.edition}</h3>
             <p>{o.date} · {o.total}</p>
             <p className="break-all text-xs">Order {o.id}</p>
+            {!library && <details className="rounded-xl bg-slate-50 p-3">
+              <summary className="cursor-pointer font-semibold">Order details and support</summary>
+              <p className="mt-2">Digital PDF · {o.pages} pages · {o.status}</p>
+              <p>Use this reference when requesting help. Never send card details or sign-in codes.</p>
+              <div className="flex flex-wrap gap-3 mt-2 text-indigo-700 underline">
+                <a href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Dossier order '+o.id)}>Contact support</a>
+                <a href="/delivery-policy">Delivery</a><a href="/refund-policy">Refunds</a>
+              </div>
+            </details>}
             <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
             {library ? <button type="button" className={button} disabled={!!busy} onClick={() => download(o)}>
               <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
