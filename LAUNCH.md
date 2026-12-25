@@ -2,6 +2,12 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Phase 4 activation
+
+- Main 5722c44 deployed successfully through Pages workflow 51779927321. Cloud Run commerce-live-api-00005-bxt serves 100% of traffic. Checkout false and sales catalogue empty.
+- Bucket has uniform access and public access prevention enforced. Confirmed conditional storage.objectCreator binding limited to research-review/ with .pdf suffix. Existing read permission unchanged. No delete or overwrite grant.
+- TypeScript, 209 edition checks and emulator tests passed. Live admin acceptance pending verified Google sign-in and first publication. The local-only dashboard session correctly failed closed.
+
 ## Phase 4 and Portugal v2.8 · 25 December 2026
 
 - Portugal v2.8 served on refirely.com and synchronized to commerce-live with an edit counter and update-time guard. [Review and evidence](ops/portugal-v28.md). New CC BY 2.0 photo, ECB reference conversion and five private review files. Do not sell the old photo or infer rights for the remaining benchmark data. No change to checkout or catalogue.
