@@ -3,8 +3,10 @@ import type {User} from 'firebase/auth';
 import {loadDossiers} from './dossierClient';
 import {DossierAccount,type DossierAccountData} from './DossierAccount';
 
-// Same-origin access only, off on GitHub Pages until a production API is routed.
-export const accountEnabled=import.meta.env.VITE_ACCOUNT_API==='same-origin';
+// Never derive the destination of a Firebase bearer token from a query or storage.
+export const accountOrigin=typeof window!=='undefined' && window.location.origin==='https://refirely.com'
+  ? 'https://commerce-live-api-795180907285.asia-south1.run.app' : '';
+export const accountEnabled=!!accountOrigin || import.meta.env.VITE_ACCOUNT_API==='same-origin';
 export function AccountLibrary({user,...props}:React.ComponentProps<typeof DossierAccount>&{user:User|null|undefined}){
   const [record,set]=useState<DossierAccountData>();
   const [attempt,retry]=useState(0);
@@ -14,7 +16,7 @@ export function AccountLibrary({user,...props}:React.ComponentProps<typeof Dossi
     if(!active||!user)return;
     const c=new AbortController();
     set(undefined);fail(false);
-    loadDossiers(c.signal,user).then(value=>{if(!c.signal.aborted)set(value)}).catch(()=>{if(!c.signal.aborted)fail(true)});
+    loadDossiers(c.signal,user,accountOrigin).then(value=>{if(!c.signal.aborted)set(value)}).catch(()=>{if(!c.signal.aborted)fail(true)});
     return ()=>c.abort();
   },[user,active,attempt]);
   if(!active)return <DossierAccount {...props}/>;

@@ -3,5 +3,6 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
 COPY live.mjs live-orders.mjs pilot-config.json ./
+RUN chmod 644 live.mjs live-orders.mjs pilot-config.json
 USER node
 CMD ["node","live.mjs"]
