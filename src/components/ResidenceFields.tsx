@@ -14,8 +14,8 @@ export function useResidence(_uid:string,_destination:string){
   guest=emptyResidence;
   return onSnapshot(doc(db,'users',uid,'workspace','relocation'),{includeMetadataChanges:true},snap=>{
    const data=snap.data();
-   const value={current:data?.current??userProfile.residingCountry??'',tax:Array.isArray(data?.tax)?data.tax:[]};
-   set({key:uid,value,status:snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Offline copy':data?'Saved in your dashboard':'From your profile · confirm where you currently live'});
+   const value={current:data?.current??'',tax:Array.isArray(data?.tax)?data.tax:[]};
+   set({key:uid,value,status:snap.metadata.hasPendingWrites?'Saving…':snap.metadata.fromCache?'Offline copy':data?'Saved in your dashboard':'Optional · confirm only if applicable'});
   },()=>set({key:uid,value:emptyResidence,status:'Unable to load residence'}));
  },[uid,userProfile.residingCountry]);
  const ready=record.key===(uid||'')&&(!isAuthenticated||!!uid);
@@ -30,6 +30,8 @@ export function useResidence(_uid:string,_destination:string){
 }
 type Props={countries:{name:string}[];value:Residence;change:(v:Residence)=>void;status:string;destination?:string};
 export function ResidenceFields({countries,value,change,status,destination}:Props){
+ const {userProfile,isAuthenticated}=useApp();
+ const suggestion=isAuthenticated&&status.startsWith("Optional")?userProfile.residingCountry:"";
  const options=[...new Set([...countries.map(c=>c.name),value.current,...value.tax].filter(Boolean))].sort();
  const disabled=/Loading|Unable|Saving/.test(status);
  return <section className="rounded-xl bg-slate-50 p-3 text-xs text-slate-700 space-y-2">
@@ -40,6 +42,7 @@ export function ResidenceFields({countries,value,change,status,destination}:Prop
  <summary className="cursor-pointer font-semibold text-indigo-800">{destination?'Edit optional residence details':'Residence for personalised dossiers'}</summary>
  {status&&<p>Changes here also update your dashboard and future dossiers.</p>}
  <fieldset disabled={disabled} className="space-y-2 pt-2">
+ {suggestion&&options.includes(suggestion)&&<button type="button" className="text-indigo-800 underline" onClick={()=>change({...value,current:suggestion})}>Use profile residence · {suggestion}</button>}
  <label className="block">Where do you live now?
  <select value={value.current} className="block w-full rounded-lg border p-2" onChange={e=>change({...value,current:e.target.value})}>
  <option value="">Unspecified</option>{options.map(n=><option key={n}>{n}</option>)}</select></label>
