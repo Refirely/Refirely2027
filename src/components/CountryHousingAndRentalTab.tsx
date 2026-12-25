@@ -385,7 +385,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Famous Neighborhoods &amp; Rent Costs in {country.name}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Dec 2026 market snapshot (Numbeo / local listing blend). Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
+              {country.id==='portugal'?'Illustrative spending limits for 50 and 70 m² homes.':'Dec 2026 market snapshot (Numbeo / local listing blend).'} Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
             </p>
           </div>
 

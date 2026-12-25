@@ -108,7 +108,7 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       keyNomadOrTourismPressure:
         "In Lisbon and Porto, compare full-year tenancies with short seasonal contracts. Check winter heating, condominium fees, furnishings and access to transport before comparing advertised rents.",
       outlookSummary:
-        "Rental ranges are planning estimates from earlier research including Numbeo. They are not a current listing survey. For each neighbourhood, collect several dated quotes for comparable units and confirm lease length, utility costs and deposits. Safety and walkability scores are editorial judgements, not police statistics.",
+        "Monthly scenarios use 50 and 70 square metres at EUR 20 per square metre for Lisbon and Cascais, 14 for Porto and 12 for Oeste. These are spending limits, not neighbourhood averages. For each neighbourhood, collect several dated quotes for comparable units and confirm lease length, utility costs and deposits. Safety and walkability scores are editorial judgements, not police statistics.",
     },
     brokerAndFees: {
       whoPaysBrokerFee: 'Typically Landlord (confirm in writing)',
@@ -128,9 +128,9 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
     legalRules: {
       standardLeaseDuration: 'Residential leases (Contrato de Arrendamento) are typically 1 to 3 years, automatically renewable.',
       earlyTerminationNotice: 'Under Civil Code Art. 1098, after completing 1/3 of the contract or renewal term, a tenant may terminate early with written registered notice (carta registada com aviso de receção): 120 days for leases of 1 year or longer, or 60 days for leases shorter than 1 year.',
-      tenantProtectionsAndRentCaps: 'Annual rent updates are legally tied to the National Statistics Institute (INE) inflation index. Landlords cannot arbitrarily raise rent during a multi-year lease.',
+      tenantProtectionsAndRentCaps: 'Read the rent review clause and check the applicable legal coefficient and notice period before accepting an increase.',
       evictionRegulations: "Notice requirements depend on the contract, duration and grounds for termination. Seek advice before responding to a notice.",
-      registrationRequirement: 'For leases, the landlord must register the contract electronically on Portal das Finanças and issue monthly rent receipts (recibos de renda). Per AIMA March 2026 guidance, residence-permit applicants submit the official Declaração de Alojamento plus matching proof (registered lease + last receipt, ownership Certidão Predial Permanente, or comodato + land registry cert); Junta de Freguesia attestations alone are generally not accepted by AIMA.',
+      registrationRequirement: 'Ask for a registered lease and rent receipts. Confirm the latest address declaration and evidence checklist with AIMA for your appointment.',
       inventoryAndDepositReturn: "Sign a dated inventory, photograph damage and agree in writing how deductions and the return of the deposit will be handled.",
     },
     safeExpatNeighborhoods: [
@@ -138,8 +138,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Príncipe Real & Chiado',
         city: 'Lisbon',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 1650,
-        avgRent2BedUSD: 2450,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 94,
         walkabilityScore: 98,
         transitAccess: 'Baixa-Chiado & Rato Metro stations, historic Tram 28, easily walkable.',
@@ -150,8 +150,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Campo de Ourique',
         city: 'Lisbon',
         districtType: 'Peaceful Residential & Green',
-        avgRent1BedUSD: 1350,
-        avgRent2BedUSD: 1950,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 97,
         walkabilityScore: 95,
         transitAccess: 'Terminal for Tram 28, numerous bus lines, easy flat walking grid.',
@@ -162,8 +162,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Parque das Nações (Expo)',
         city: 'Lisbon',
         districtType: 'Diplomatic & Luxury',
-        avgRent1BedUSD: 1400,
-        avgRent2BedUSD: 2100,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 92,
         transitAccess: 'Oriente Station (Red line metro, high-speed regional trains, buses).',
@@ -174,8 +174,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Cascais & Estoril',
         city: 'Greater Lisbon Riviera',
         districtType: 'Coastal & Beachfront',
-        avgRent1BedUSD: 1500,
-        avgRent2BedUSD: 2350,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 90,
         transitAccess: 'Cascais-Cais do Sodré coastal train line (32 min scenic ride into central Lisbon).',
@@ -186,8 +186,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Foz do Douro & Cedofeita',
         city: 'Porto',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 1050,
-        avgRent2BedUSD: 1550,
+        avgRent1BedUSD: Math.round(14*50*1.0695),
+        avgRent2BedUSD: Math.round(14*70*1.0695),
         safetyRating: 95,
         walkabilityScore: 91,
         transitAccess: 'Porto Metro, historical coastal tram line 1.',
@@ -198,8 +198,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Caldas da Rainha & Silver Coast',
         city: 'Silver Coast (Oeste)',
         districtType: 'Budget Friendly & Authentic',
-        avgRent1BedUSD: 680,
-        avgRent2BedUSD: 980,
+        avgRent1BedUSD: Math.round(12*50*1.0695),
+        avgRent2BedUSD: Math.round(12*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 88,
         transitAccess: 'Direct express buses (Rede Expressos) to Lisbon in 65 minutes.',
@@ -984,7 +984,7 @@ export function getCountryHousingProfile(country: Country): CountryHousingProfil
 
   const rent1BedCenter = country.costOfLiving.rent1BedCenterUSD || 800;
   const rent1BedOutside = country.costOfLiving.rent1BedOutsideUSD || Math.round(rent1BedCenter * 0.72);
-  const rent2BedCenter = Math.round(rent1BedCenter * 1.55);
+  const rent2BedCenter = country.id==="portugal" ? Math.round(1400*1.0695) : Math.round(rent1BedCenter * 1.55);
   const utilitiesMonthly = country.costOfLiving.utilitiesMonthlyUSD || 120;
   const internetMonthly = Math.min(Math.round(utilitiesMonthly * 0.35), 65);
 

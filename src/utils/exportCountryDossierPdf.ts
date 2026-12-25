@@ -88,6 +88,7 @@ export interface DossierExportOptions {
 }
 
 export interface DossierExportContext {
+  indexOnly?: (rows:string[][],pages:number)=>void;
   country: Country;
   userProfile?: UserProfile;
   isAuthenticated?: boolean;
@@ -1701,7 +1702,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
             : country.costOfLiving.monthlyBudgetCoupleUSD < 2850
             ? 'is below'
             : 'exceeds'
-        } $2,850 global expat couple benchmark.`,
+        } $2,850 ReFIREly comparison threshold.`,
       ],
       [
         '2. Healthcare & Clinical Quality',
@@ -2081,7 +2082,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           ],
           [
             'Emergency & Health Triage',
-            '112 (EU emergency) · 808 24 24 24 (SNS 24 nurse triage)',
+            '112 emergency. Mainland SNS 24: 808 24 24 24. See 19C for islands.',
             'https://www.sns24.gov.pt  — Non-urgent guidance, e-prescriptions, and electronic medical certificates for driving applications.',
           ],
           [
@@ -2450,7 +2451,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06B',
       'Private Out-of-Pocket Cash Tariffs & Regional Medical Hubs',
-      `Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
+      country.id==='portugal'?'Illustrative expenses only. Ask the hospital for a written self-pay quote including tests and follow-up.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
       VIOLET_600,
       VIOLET_LIGHT
     );
@@ -2554,7 +2555,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Shared 1-2 bedroom residence with combined household groceries, dining & insurance',
         ],
         [
-          'Apartment Rent (1-Bed National City-Center Blend)',
+          'Central rent scenario (50 m2)',
           `$${col.rent1BedCenterUSD.toLocaleString('en-US')} (${toLocalStr(col.rent1BedCenterUSD)})`,
           `$${(col.rent1BedCenterUSD * 12).toLocaleString('en-US')} / yr`,
           `Planning allowance for central housing. Prime ${country.capital} neighborhoods run higher (see Ch. 08)`,
@@ -2581,7 +2582,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Fresh Markets & Local Groceries (Single / Couple)',
           `$${Math.round(col.groceriesIndex * 7.5)} / $${Math.round(col.groceriesIndex * 7.5 * 1.75)}`,
           `$${(Math.round(col.groceriesIndex * 7.5) * 12).toLocaleString('en-US')} / yr (Single)`,
-          `Groceries Index: ${col.groceriesIndex}/100 (open-air produce markets & supermarkets)`,
+          `Household grocery allowance. Adjust to your diet.`,
         ],
         [
           'Comprehensive Private Health Insurance',
@@ -2837,7 +2838,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     doc.setFontSize(6.6);
     doc.setTextColor(...SLATE_600);
     const reconNote = doc.splitTextToSize(
-      `Reconciliation Note: Headline Cover and Ch. 07 figures ($${coreSingleMo.toLocaleString('en-US')}/mo single; $${coreCoupleMo.toLocaleString('en-US')}/mo couple) represent a balanced national expat baseline. Profiles A–C above model alternative lifestyle tiers (suburban value, city center, upscale villa). One-time relocation setup and the 6-month liquid cash reserve are kept separate from ongoing monthly burn.`,
+      `Reconciliation Note: Headline Cover and Ch. 07 figures ($${coreSingleMo.toLocaleString('en-US')}/mo single; $${coreCoupleMo.toLocaleString('en-US')}/mo couple) are illustrative household spending plans. Profiles A–C above model alternative lifestyle tiers (suburban value, city center, upscale villa). One-time relocation setup and the 6-month liquid cash reserve are kept separate from ongoing monthly burn.`,
       contentWidth
     );
     doc.text(reconNote, margin, currentY);
@@ -2920,12 +2921,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
             'Cyclical availability patterns driven by digital nomads, retirees, and local students.',
           ],
           [
-            'National City-Center 1-Bed Baseline',
+            'Central rent scenario',
             `$${housing.avgNationalRent1BedCenterUSD.toLocaleString('en-US')} USD / month`,
-            `Blended national average; prime central ${country.capital} neighborhoods run higher (see table below).`,
+            `Planning scenario only. Prime central ${country.capital} neighborhoods run higher (see table below).`,
           ],
           [
-            'National Outside-Center 1-Bed Baseline',
+            'Lower rent scenario',
             `$${housing.avgNationalRent1BedOutsideUSD.toLocaleString('en-US')} USD / month`,
             `Provincial and suburban baseline offering tranquil walkability and lower overhead.`,
           ],
@@ -3664,7 +3665,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawCalloutBox(
       'DRIVER LICENSE CONVERSION & SENIOR TRANSIT DISCOUNTS',
-      `Most foreign retirees can drive legally in ${country.name} for their first 90 to 180 days using their home driver's license paired with an International Driving Permit (IDP). Once residency is granted, check bilateral license exchange deadlines early. Seniors aged 60–65+ frequently qualify for 25%–50% discounts on national rail and municipal metro passes.`,
+      country.id==='portugal'?'Check IMT recognition rules for your licence and residence status before driving. Confirm senior fare eligibility directly with the transport operator.':`Most foreign retirees can drive legally in ${country.name} for their first 90 to 180 days using their home driver's license paired with an International Driving Permit (IDP). Once residency is granted, check bilateral license exchange deadlines early. Seniors aged 60–65+ frequently qualify for 25%–50% discounts on national rail and municipal metro passes.`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -5143,6 +5144,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     return [ch.num, ch.title, pageLabel, ch.desc];
   });
 
+  if(ctx.indexOnly) return ctx.indexOnly(tocRows,totalPages);
   const compactToc = tocRows.length > 28;
   autoTable(doc, {
     startY: currentY,

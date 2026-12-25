@@ -1081,12 +1081,12 @@ export function renderBudgetDonutAndTiersChart(country: Country): RenderedVisual
   const single = Math.max(600, col.monthlyBudgetSingleUSD);
   const couple = Math.max(single * 1.1, col.monthlyBudgetCoupleUSD);
 
-  const rentEst = Math.min(col.rent1BedCenterUSD, Math.round(single * 0.56));
+  const rentEst = country.id==="portugal"?col.rent1BedCenterUSD:Math.min(col.rent1BedCenterUSD, Math.round(single * 0.56));
   const healthEst = Math.min(col.healthcareMonthlyUSD, Math.round(single * 0.22));
   const utilEst = Math.min(col.utilitiesMonthlyUSD, Math.round(single * 0.14));
   const grocEst = Math.max(120, Math.round(col.groceriesIndex * 7.5));
   const remaining = Math.max(100, single - rentEst - healthEst - utilEst - grocEst);
-  const diningEst = Math.round(remaining * 0.62);
+  const diningEst = country.id==="portugal"?Math.round(80*1.0695):Math.round(remaining * 0.62);
   const transitEst = Math.max(40, remaining - diningEst);
 
   const slices = [
@@ -1239,7 +1239,7 @@ export function renderRentComparisonChart(
   ctx.textAlign = 'left';
   ctx.fillStyle = PALETTE.slate900;
   ctx.font = `800 13px ${FONT_STACK}`;
-  ctx.fillText(`${country.name} — Monthly Rental Market Benchmarks by Property Type (USD)`, 22, 24);
+  ctx.fillText(`${country.name} — Monthly Rent Scenarios by Property Type (USD)`, 22, 24);
 
   const items = [
     { label: '1-Bed Outside Center', val: housing.avgNationalRent1BedOutsideUSD, color: PALETTE.teal },

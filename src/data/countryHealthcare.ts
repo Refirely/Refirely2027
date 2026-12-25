@@ -329,7 +329,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     country.id === 'spain'
       ? `Spain's Non-Lucrative Visa strictly requires a private policy from an insurer authorized to operate in Spain (e.g., Sanitas, Adeslas, DKV, Asisa) offering full coverage equivalent to the public system with ZERO copays (sin copagos), ZERO deductibles, and no waiting periods (sin carencias). Travel insurance is rejected.`
       : country.id === 'portugal'
-      ? `For the initial D7 consulate appointment, you need travel medical insurance covering €30,000 in medical & repatriation expenses for 4–6 months. For your in-country AIMA residency appointment, you must show an active annual private Portuguese health policy (e.g., Medis, Multicare, Allianz) or SNS registration.`
+      ? 'Check medical coverage, duration and repatriation requirements with your filing post. Ask AIMA which insurance or SNS documents to bring. The cost examples below are scenarios. Obtain age-specific quotes and written confirmation of exclusions.'
       : country.id === 'thailand'
       ? `Insurance mandates depend strictly on your Thai visa category: Non-Immigrant O-A (abroad, age 50+) requires approved health insurance of at least 3,000,000 THB (≈US$87,700 at ~34.2 THB/USD); Non-Immigrant O (in-country retirement extension, age 50+) has no mandatory federal health insurance rule; LTR (10-year) requires at least US$50,000 health insurance, Thai Social Security, or a US$100,000 deposit held 12+ months. Note: the $90/mo figure in the headline budget reflects a lean age-45–50 inpatient-only allowance—real comprehensive premiums rise sharply with age (see age-banded quotes below).`
       : country.id === 'costa-rica'

@@ -1,5 +1,11 @@
 # ReFIREly commercial launch
 
+## Portugal v2.10 private review • 25 December 2026
+
+- [Evidence and limits](ops/portugal-costs.md). Replaced identified Portugal benchmark inputs with transparent spending scenarios. Commercial clearance pending on prices, legal and legacy evidence. Previous v2.9 record below is historical.
+- Free indexes now measure the standard Master. TypeScript and 209 edition checks passed. Only Portugal research changed. tools/check-portugal-index.py verified all 34 standard sections across 42 pages against preview (6) and contents (1), plus 35 per personalised file for India (44) and Brazil (43). Private batch only.
+- Live v2.8.1 unchanged. Checkout false on production health check. No deployment, licensing purchase or outreach. Recheck private archive on next approved publication.
+
 ## Portugal v2.9 private commercial review • 25 December 2026
 
 - [Source review and page decisions](ops/portugal-v29.md). Corrected tax, bank, healthcare and visa guidance in the shared research and PDF paths. Preserved existing budget inputs and source warnings. Do not delete credit without independent evidence. No licensing outreach authorised.

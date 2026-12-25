@@ -17,16 +17,17 @@ export const INITIAL_COUNTRIES: Country[] = [
     currencySymbol: '€',
     language: 'Portuguese',
     tagline: "Sun-drenched Atlantic coast, warm hospitality and established expat communities",
-    overview: 'Portugal consistently ranks among Europe’s most visited retirement destinations, combining roughly 300 days of sunshine in southern regions, strong Global Peace Index safety rankings, high English proficiency in major hubs, and accessible public and private healthcare. The southern Algarve features coastal towns, golf courses, and established expat networks, while Porto offers historic architecture and wine heritage.',
+    overview: 'Monthly costs are planning scenarios for a 50 m² rental (€20/m² central or €14/m² outside). Replace these allowances with dated quotes before moving. The southern Algarve features coastal towns, golf courses, and established expat networks, while Porto offers historic architecture and wine heritage.',
+    // Independent EUR planning envelopes. See ops/portugal-costs.md and housing methodology.
     costOfLiving: {
-      monthlyBudgetSingleUSD: 1950,
-      monthlyBudgetCoupleUSD: 2850,
-      rent1BedCenterUSD: 950,
-      rent1BedOutsideUSD: 680,
-      mealInexpensiveUSD: 12,
-      utilitiesMonthlyUSD: 110,
-      groceriesIndex: 48,
-      healthcareMonthlyUSD: 85,
+      monthlyBudgetSingleUSD: Math.round((1000+280+150+150+80+50)*1.0695),
+      monthlyBudgetCoupleUSD: Math.round((1400+490+180+300+160+100)*1.0695),
+      rent1BedCenterUSD: Math.round(1000*1.0695),
+      rent1BedOutsideUSD: Math.round(700*1.0695),
+      mealInexpensiveUSD: Math.round(16*1.0695),
+      utilitiesMonthlyUSD: Math.round(150*1.0695),
+      groceriesIndex: 40, // USD 300 / 7.5, internal expense coefficient
+      healthcareMonthlyUSD: Math.round(150*1.0695),
     },
     visa: {
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
@@ -54,7 +55,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     lifestyle: {
       healthcareScore: 89,
-      healthcareSummary: 'Strong dual public/private system. Eligible legal residents can register for tax-funded SNS public care (registration timelines vary by health center), while indicative private policies start around ~$80–$160/mo depending on age, medical history, deductible & tier.',
+      healthcareSummary: 'Strong dual public/private system. Eligible legal residents can register for tax-funded SNS public care (registration timelines vary by health center), and private premiums require an individual quote. The budget reserves €150 per adult for health costs.',
       publicHealthcareAccess: 'Eligible legal residents may register for SNS access at a local Centro de Saúde (Número de Utente); timing, documentation & family-doctor assignment vary by clinic—not always immediate.',
       safetyScore: 92,
       englishProficiency: 'Very High',
@@ -79,9 +80,9 @@ export const INITIAL_COUNTRIES: Country[] = [
       safetyGuidance: 'Extremely safe nightlife environment with visible community policing and standard vigilance in crowded tourist lanes.',
     },
     topCities: [
-      { name: 'Algarve (Lagos & Tavira)', vibe: 'Sun-drenched coastal golf & beach living', monthlyCostUSD: 1850, highlight: 'Warmest climate and largest English-speaking retiree circle' },
-      { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: 2400, highlight: '30 mins to Lisbon airport, Atlantic sailing, and coastal promenade' },
-      { name: 'Porto & Silver Coast', vibe: 'Historic architectural splendor and wine culture', monthlyCostUSD: 1750, highlight: 'Vibrant dining scene and cooler, verdant Atlantic breeze' },
+      { name: 'Algarve (Lagos & Tavira)', vibe: 'Sun-drenched coastal golf & beach living', monthlyCostUSD: Math.round((800+710)*1.0695), highlight: 'Warmest climate and largest English-speaking retiree circle' },
+      { name: 'Cascais & Estoril', vibe: 'Refined oceanfront cosmopolitan elegance', monthlyCostUSD: Math.round((1000+710)*1.0695), highlight: '30 mins to Lisbon airport, Atlantic sailing, and coastal promenade' },
+      { name: 'Porto & Silver Coast', vibe: 'Historic architectural splendor and wine culture', monthlyCostUSD: Math.round((700+710)*1.0695), highlight: 'Vibrant dining scene and cooler, verdant Atlantic breeze' },
     ],
     pros: ['Atlantic coastline and diverse regional climates', 'Established international communities in Lisbon, Porto and the Algarve', 'Public and private healthcare options', 'Rail links between major cities'],
     cons: ['Citizenship eligibility requires separate review', 'Central housing can strain retirement budgets', 'Allow for immigration appointment delays'],
