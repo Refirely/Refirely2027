@@ -1,3 +1,4 @@
+import {eligible,start,pay} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -222,7 +223,7 @@ createServer(async (req, res) => {
     if (path === "/webhooks/razorpay" && req.method === "POST")
       return await webhook(req, reply);
     if (path === "/health" && req.method === "GET")
-      return reply(200, { checkout: false });
+      return reply(200, { checkout: env.PORTUGAL_OFFER==="public" });
     if (req.headers.origin !== "https://refirely.com") return reply(403);
     res.setHeader("Access-Control-Allow-Origin", "https://refirely.com");
     if(path==="/api/countries" && req.method==="GET"){
@@ -231,15 +232,23 @@ createServer(async (req, res) => {
       res.setHeader("Cache-Control","public,max-age=15");
       return reply(200,publishedCache.changes);
     }
+    if(path==="/launch/pay"&&req.method==="POST")return await pay(req,res,env,orders,reply);
+    const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
     res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
-    res.setHeader("Access-Control-Allow-Methods", edit?"GET, POST":"GET");
+    res.setHeader("Access-Control-Allow-Methods", (edit||offer)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET" && !(edit&&req.method==="POST")) return reply(403);
+    if (req.method !== "GET" && !((edit||offer)&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
+    if(offer){
+      if(!eligible(env.PORTUGAL_OFFER,user))return reply(403);
+      if(req.method==="GET")return reply(200,{available:true});
+      const result=await start({env,user,db,orders,api,pdf});
+      return result?reply(200,result):reply(409);
+    }
     if (edit || path === "/api/operations/orders") {
       if (
         user.uid !== env.ADMIN_UID ||

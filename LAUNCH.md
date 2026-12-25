@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Portugal restricted purchase • 25 December 2026
+
+Owner approved standard 41-page Master at ₹999. Main be31004 workflow 51796485219 passed. Mumbai deployment PORTUGAL_OFFER=single. Health checkout false, unauthenticated offer POST 401. Single-order gate fixture passed, commerce tests 12 passed and 2 skipped. Customer payment, library download, inbox confirmation and processed refund with revocation pending. Do not open public access before these succeed.
+
 ## Portugal final layout • 25 December 2026
 
 Main f772fbc deployed via 51794183152. Research unchanged. Linked contents and return navigation checked on 41/43/42 pages. Free preview and index matched all 34 sections. No Numbeo matches on Portugal HTML or five PDFs. Private archive and three content-addressed candidates checksum verified. Candidate manifest in ops/portugal-v212-candidates.json validated offline. Catalogue remains empty. Release requires owner approval and enabling the selected editions and checkout. Live transaction and refund untested.

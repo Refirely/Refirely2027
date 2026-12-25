@@ -1,1 +1,10 @@
-{}
+{
+  "portugal/v2.12/none/b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f": {
+    "version": "v2.12",
+    "variant": "none",
+    "approved": true,
+    "onSale": true,
+    "pages": 41,
+    "sha256": "b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f"
+  }
+}
