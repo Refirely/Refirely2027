@@ -39,6 +39,7 @@ jobs:
           VITE_GA_MEASUREMENT_ID: ${{ secrets.VITE_GA_MEASUREMENT_ID || vars.VITE_GA_MEASUREMENT_ID }}
         run: |
           VITE_TEST_COMMERCE_ORIGIN="" npm run build
+          python3 tools/launch-audit.py
           if grep -rEq 'checkout[.]razorpay[.]com/v1/checkout[.]js|refirely-private-test|/api/dossiers/orders' dist/assets --include='*.js'; then
             echo "Private checkout code detected. Stopping publication."
             exit 1

@@ -54,3 +54,51 @@ test('HTTP pilot verifies users and grants, isolates downloads and rejects inact
   assert.equal((await request(path,'admin')).status,403);
   assert.equal((await (await request('/api/operations','admin')).json()).order,'delivered');
 });
+
+test('separate customers, scoped mail, admin visibility and shared limits',async t=>{
+  process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:8488';
+  const app=initializeApp({projectId:'demo-refirely'},randomUUID()),db=getFirestore(app);
+  t.after(async()=>{await db.terminate();await deleteApp(app)});
+  const a=randomUUID(),b=randomUUID(),admin=randomUUID(),bytes=Buffer.from('%PDF-demo');
+  const gateway={scope:randomUUID(),create:async()=>randomUUID(),inspect:async row=>({state:'paid',payment:row.id})};
+  const env={TEST_UID:a,TEST_ADMIN_UID:admin,TEST_RECIPIENT:'a@example.invalid',
+    TEST_CUSTOMERS:JSON.stringify([{uid:b,email:'b@example.invalid'}]),
+    EDITION_SHA256:hash(bytes),TEST_CHECKOUT_ENABLED:'yes',TEST_MAIL_ENABLED:'yes',
+    GMAIL_CLIENT_ID:'mock',GMAIL_CLIENT_SECRET:'mock',GMAIL_REFRESH_TOKEN:'mock'};
+  const sent=[];
+  const mailTransport=async(url,opts)=>{
+    if(url.includes('oauth2'))return Response.json({access_token:'mock'});
+    sent.push(Buffer.from(JSON.parse(opts.body).raw,'base64url').toString());
+    return Response.json({id:randomUUID()});
+  };
+  const api=commerce({db,gateway,hook:randomUUID(),read:async()=>bytes,
+    edition:{countryId:'portugal',digest:hash(bytes),amount:99900,currency:'INR',label:'Test',pages:41}});
+  const auth={verifyIdToken:async token=>({uid:token==='mismatch'?a:token,email_verified:true,
+    email:token===a?'a@example.invalid':'b@example.invalid',commerceAdmin:token===admin})};
+  const server=service({db,env,auth,gateway,api,mailTransport});
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  t.after(()=>server.close());
+  const call=(uid,path,body)=>fetch('http://127.0.0.1:'+server.address().port+'/api/'+path,
+    {method:body===undefined?'GET':'POST',body,headers:{Authorization:'Bearer '+uid}});
+  assert.equal((await call('mismatch','dossiers')).status,403);
+  const [x,y]=await Promise.all([a,b].map(async uid=>(await call(uid,'dossiers/orders','')).json()));
+  assert.ok(x.id&&y.id&&x.id!==y.id);
+  for(const [uid,order,email] of [[a,x,'a'],[b,y,'b']]){
+    const path='dossiers/'+order.id;
+    assert.equal((await call(uid,path+'/verify','{}')).status,200);
+    assert.ok(sent.some(s=>s.includes('To: '+email+'@example.invalid')&&s.includes(order.id)));
+    assert.equal((await call(uid,path+'/pdf')).status,200);
+    assert.equal((await call(uid===a?b:a,path+'/pdf')).status,403);
+    assert.equal((await call(uid,'operations/orders')).status,403);
+  }
+  assert.equal(sent.length,2);
+  const desk=await (await call(admin,'operations/orders')).json();
+  assert.equal(desk.records.length,2);
+  assert.ok(!JSON.stringify(desk).includes('@example.invalid'));
+  const {take,customers}=await import('./customers.mjs');
+  assert.throws(()=>customers({...env,TEST_CUSTOMERS:JSON.stringify([{uid:admin,email:'admin@example.invalid'}])}));
+  const allowed=await Promise.all([1,2,3].map(()=>take(db,gateway.scope,a,'burst',2,1000)));
+  assert.equal(allowed.filter(Boolean).length,2);
+  assert.ok(await take(db,gateway.scope,b,'burst',2,1000));
+  assert.ok(await take(db,gateway.scope,a,'burst',2,61000));
+});

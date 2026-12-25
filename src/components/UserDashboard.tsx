@@ -1,3 +1,4 @@
+import {AccountLibrary} from './AccountLibrary';
 import { CommerceContext } from './CommerceContext';
 import {ReadingList} from './ReadingList';
 import React, { useState, useEffect, useMemo } from 'react';
@@ -34,7 +35,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 
-import { DossierAccount, type AccountSection, type DossierAccountData } from './DossierAccount';
+import { type AccountSection, type DossierAccountData } from './DossierAccount';
 
 export type UserDashboardTab =
   | AccountSection
@@ -934,7 +935,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       </div>
 
       {(activeTab === 'library' || activeTab === 'purchases') && (
-        <DossierAccount key={firebaseUser?.uid} section={activeTab} select={handleSelectTab}
+        <AccountLibrary user={isAuthenticated ? firebaseUser : null} key={firebaseUser?.uid} section={activeTab} select={handleSelectTab}
           prelaunch={!commerce}
           data={isAuthenticated && firebaseUser && dossierData?.ownerId === firebaseUser.uid ? dossierData : undefined}
           countries={countries} browse={() => setCurrentView('dossiers')} />

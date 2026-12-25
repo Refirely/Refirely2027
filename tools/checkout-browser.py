@@ -1,5 +1,5 @@
 """Isolated Chromium test for TestCheckout. All non-local traffic is intercepted."""
-import hashlib, json, sys
+import os, hashlib, json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -7,9 +7,11 @@ script, port, result, digest = sys.argv[1:]
 callback = json.loads(result)
 api = 'https://refirely-test.asia-south1.run.app'
 with sync_playwright() as p:
-    browser = p.chromium.launch(executable_path='/usr/bin/chromium')
-    page = browser.new_page(service_workers='block')
-    page.set_default_timeout(8000)
+    engine=os.getenv('QA_ENGINE','chromium')
+    width=int(os.getenv('QA_WIDTH','1280'))
+    browser = getattr(p,engine).launch(**({'executable_path':'/usr/bin/chromium'} if engine=='chromium' else {}))
+    page = browser.new_page(service_workers='block',viewport={'width':width,'height':844})
+    page.set_default_timeout(15000)
     def route_request(route):
         req = route.request
         if req.url == 'https://refirely.com/dossiers':
@@ -41,6 +43,8 @@ with sync_playwright() as p:
     page.get_by_text('Checkout unconfirmed.',exact=False).wait_for()
     page.evaluate('window.cancel=false')
     buy.click()
+    page.get_by_text('Order details and support',exact=True).click()
+    assert page.get_by_text('Contact support', exact=True).get_attribute('href').startswith('mailto:hola@refirely.com')
     page.get_by_role('button',name='View in My Library').click()
     page.get_by_text('PDF ready', exact=True).wait_for()
     for _ in range(2):

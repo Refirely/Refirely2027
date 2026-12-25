@@ -18,7 +18,7 @@ Use Node 22, npm ci and npm test in this folder. Start a disposable Firestore em
 
 ## Limitations
 
-One tester, one purchase SKU and one edition per account. The service uses a protected library, separate from existing free country pages. The current website still distributes public research. No subscription paywall should be advertised as secure until premium data is served exclusively from authorized endpoints. The operator screens from the local emulator require separate production identity and permission integration. This service is pre-release and must not be used for live payments.
+One tester by default, one purchase SKU and one edition per account. The service uses a protected library, separate from existing free country pages. The current website still distributes public research. No subscription paywall should be advertised as secure until premium data is served exclusively from authorized endpoints. The operator screens from the local emulator require separate production identity and permission integration. This service is pre-release and must not be used for live payments.
 
 ## Release 2 test boundaries
 
@@ -48,3 +48,13 @@ Pin TEST_RECIPIENT to the verified email for TEST_UID. Only bind the three Gmail
 With TEST_MAIL_ENABLED=yes the captured payment webhook or checkout callback attempts one queued library-link notification. Recovery handles missed work. Check the Gmail Sent folder before retrying any ambiguous result.
 
 The one-off review attachment is independent of purchase records. Enable TEST_REVIEW_ATTACHMENT=yes only with TEST_CHECKOUT_ENABLED=no. The authenticated internal POST /internal/review-email takes no body. It verifies the pinned PDF digest and reserves a Firestore record per tester and edition before contacting Gmail. Disable the flag after the test. An accepted result indicates Gmail returned a message ID. Attachments cannot be revoked on refund.
+
+## Phase A controls
+
+TEST_CUSTOMERS is optional JSON containing up to 19 additional {uid,email} pairs beyond TEST_UID and TEST_RECIPIENT. Use a private configuration channel and lowercase verified addresses. Leave unset for the existing pilot. The operator cannot be included. Extra accounts can use only the Portugal purchase, confirmation and download paths. Do not enroll real buyers or use live credentials. Each customer has one order per edition. Refunded editions cannot be repurchased in this pilot.
+
+GET /api/operations/orders returns an operator-only summary across enrolled orders. It omits customer identities, addresses and provider identifiers. Recovery processes all configured customers and reports partial failure. Authenticated requests have shared per-account per-minute ceilings of 90 reads, 20 writes and 10 downloads. These are pilot limits, not edge protection. Revisit them before scaling. Unauthenticated traffic still needs gateway-level protection.
+
+The optional same-origin dashboard uses VITE_ACCOUNT_API=same-origin only when the website and authenticated API share a host. Leave unset for the static public deployment. GitHub Pages cannot route these requests to Cloud Run by itself. Use a separate production service and verified front door before enabling this switch. Never connect the public website to the pilot database.
+
+Run the ordinary emulator tests plus node tools/account-browser.mjs at the repository root. For optional browser tests set TEST_BROWSER=yes, QA_ENGINE to chromium, firefox or webkit and QA_WIDTH to viewport pixels. Python Playwright and corresponding engines must be installed. Run python3 tools/launch-audit.py and python3 tools/public-layout.py after a public build. Test only with mock merchant data.

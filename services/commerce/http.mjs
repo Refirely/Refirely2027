@@ -1,3 +1,4 @@
+import {customers,take} from './customers.mjs';
 import {operations} from './operations.mjs';
 import {createServer} from 'node:http';
 import {deliver} from './mail.mjs';
@@ -10,10 +11,13 @@ async function body(req){
   return Buffer.concat(chunks);
 }
 export function service({reviewMail,pilot,db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
-  async function sendQueued(){
+  const enrolled=customers(env);
+  const forUser=uid=>({...env,TEST_UID:uid,TEST_RECIPIENT:enrolled.get(uid)});
+  async function sendQueued(uid){
+    if(!enrolled.has(uid))return;
     if(env.TEST_MAIL_ENABLED!=='yes')return;
-    const id=hash(JSON.stringify([gateway.scope,env.TEST_UID,env.EDITION_SHA256]));
-    await deliver({db,auth,transport:mailTransport,ref:db.collection('commerceTestOrders').doc(id),env});
+    const id=hash(JSON.stringify([gateway.scope,uid,env.EDITION_SHA256]));
+    await deliver({db,auth,transport:mailTransport,ref:db.collection('commerceTestOrders').doc(id),env:forUser(uid)});
   }
 return createServer(async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');
@@ -36,12 +40,12 @@ return createServer(async(req,res)=>{
     }
     if(post && path==='/webhooks/razorpay-test'){
       const raw=await body(req);
-      await api.notify(req.headers['x-razorpay-event-id'],req.headers['x-razorpay-signature'],raw);
+      const owner=await api.notify(req.headers['x-razorpay-event-id'],req.headers['x-razorpay-signature'],raw);
       const {event}=JSON.parse(raw);
       if(['payment.captured','payment.failed','refund.processed','payment.refunded','order.paid'].includes(event))
         console.info(JSON.stringify({message:'Verified Razorpay test notification',event}));
       if(['payment.captured','order.paid'].includes(event))
-        await sendQueued().catch(()=>console.warn('Test mail pending review'));
+        await sendQueued(owner).catch(()=>console.warn('Test mail pending review'));
       return json(200,{received:true});
     }
     if(post && path==='/internal/review-email' && reviewMail){
@@ -50,9 +54,13 @@ return createServer(async(req,res)=>{
     }
     if(post && path==='/internal/recover'){
       requireThat(req.headers.authorization==='Bearer '+env.RECOVERY_TOKEN);
-      await api.recover(env.TEST_UID);
-      await sendQueued();
-      return json(200,{done:true});
+      let failures=0;
+      for(const customer of enrolled.keys()){
+        try{await api.recover(customer);await sendQueued(customer);}
+        catch{failures++;}
+      }
+      if(failures)console.error(JSON.stringify({message:'Commerce recovery incomplete',failures}));
+      return json(failures?503:200,{done:!failures,failures});
     }
     const origin=req.headers.origin;
     if(origin){
@@ -66,11 +74,31 @@ return createServer(async(req,res)=>{
     requireThat(req.headers.authorization?.startsWith('Bearer '));
     const identity=await auth.verifyIdToken(req.headers.authorization.slice(7),true);
     const {uid,email_verified}=identity;
+    const bucket=path.endsWith('/pdf')?'download':post?'write':'read';
+    if((enrolled.has(uid)||uid===env.TEST_ADMIN_UID) && email_verified &&
+      !await take(db,gateway.scope,uid,bucket,{download:10,write:20,read:90}[bucket])){
+      res.setHeader('Retry-After','60');
+      return json(429,{error:'Please wait a minute and retry.'});
+    }
+    if(path==='/api/operations/orders' && req.method==='GET'){
+      requireThat(uid===env.TEST_ADMIN_UID && email_verified && identity.commerceAdmin===true);
+      const records=await Promise.all([...enrolled.keys()].map(async customer=>{
+        const status=await operations(db,forUser(customer),gateway.scope,identity,'status');
+        const {orders}=await api.list(customer);
+        if(!orders.length)return null;
+        const {id,date,total,edition}=orders[0];
+        return {id,date,total,edition,...status};
+      }));
+      return json(200,{records:records.filter(Boolean)});
+    }
     if(path==='/api/operations' && (post || req.method==='GET')){
       if(post)requireThat((await body(req)).toString()==='recover');
       return json(200,await operations(db,env,gateway.scope,identity,post?'recover':'status'));
     }
-    requireThat(uid===env.TEST_UID && email_verified);
+    requireThat(enrolled.has(uid) && email_verified && uid!==env.TEST_ADMIN_UID);
+    if(enrolled.get(uid))requireThat(identity.email?.toLowerCase()===enrolled.get(uid));
+    if(uid!==env.TEST_UID)requireThat(path==='/api/dossiers'||path==='/api/dossiers/orders'||
+      /^\/api\/dossiers\/[0-9a-f-]{36}\/(pdf|verify)$/.test(path));
     const section=path.match(/^\/api\/research\/([a-z0-9-]+)\/(visa|healthcare|finances)$/);
     if(notes && section && req.method==='GET')return json(200,await notes(uid,section[1],section[2]));
     if(post && standard && env.SUBSCRIPTIONS_TEST_ENABLED==='yes' && path==='/api/comparison'){
@@ -87,7 +115,7 @@ return createServer(async(req,res)=>{
     if(req.method==='GET' && path==='/api/dossiers'){
       const account=await api.list(uid);
       account.research=!!notes;
-      if(standard){
+      if(standard && uid===env.TEST_UID){
         const {orders,plan,credits,end,cancelled}=await standard.list(uid);
         account.orders.push(...orders);
         Object.assign(account,{plan,credits,end,cancelled,plans:env.SUBSCRIPTIONS_TEST_ENABLED==='yes'});
@@ -105,12 +133,13 @@ return createServer(async(req,res)=>{
     if(post && match[2]==='verify'){
       const state=await api.confirm(uid,match[1],JSON.parse((await body(req)).toString()));
       // A mail outage must not turn a confirmed purchase into a failed checkout.
-      if(state==='delivered')await sendQueued().catch(()=>console.warn('Test mail pending review'));
+      if(state==='delivered')await sendQueued(uid).catch(()=>console.warn('Test mail pending review'));
       return json(200,{status:state});
     }
     requireThat(req.method==='GET' && match[2]==='pdf');
     const credit=match[1].length===64;
     const bytes=credit?await standard.download(uid,match[1]):await api.download(uid,match[1]);
+    res.setHeader('Cross-Origin-Resource-Policy','same-site');
     res.writeHead(200,{'Content-Type':'application/pdf','Content-Disposition':credit?'attachment; filename="ReFIREly-Standard.pdf"':'attachment; filename="ReFIREly-Portugal.pdf"'});
     res.end(bytes);
   }catch{json(403,{error:'Check your library before retrying.'});}

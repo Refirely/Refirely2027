@@ -1,3 +1,4 @@
+import {customers} from './customers.mjs';
 import {portugalDigest} from './edition.mjs';
 import {sendReview} from './mail.mjs';
 import {service} from './http.mjs';
@@ -22,9 +23,10 @@ const pilot=readFileSync('pilot.js');
 requireThat(env.TEST_ADMIN_UID && env.TEST_ADMIN_UID!==env.TEST_UID);
 if(env.TEST_MAIL_ENABLED==='yes')requireThat(env.TEST_RECIPIENT && env.GMAIL_CLIENT_ID &&
   env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN && env.MAIL_SETUP!=='yes');
+const enrolled=customers(env);
 const auth={async verifyIdToken(token,checkRevoked){
   const id=await getAuth(app).verifyIdToken(token);
-  requireThat(checkRevoked && id.email_verified && [env.TEST_UID,env.TEST_ADMIN_UID].includes(id.uid));
+  requireThat(checkRevoked && id.email_verified && (enrolled.has(id.uid)||id.uid===env.TEST_ADMIN_UID));
   // Verify this session against its own account without project-wide user read access.
   const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+apiKey,{
     method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),
@@ -33,8 +35,8 @@ const auth={async verifyIdToken(token,checkRevoked){
   const [user]=(await response.json()).users;
   requireThat(user.localId===id.uid && user.emailVerified && !user.disabled && user.email===id.email &&
     id.auth_time>=Number(user.validSince||0));
-  if(env.TEST_MAIL_ENABLED==='yes' && id.uid===env.TEST_UID)
-    requireThat(user.email.toLowerCase()===env.TEST_RECIPIENT);
+  if(enrolled.get(id.uid))
+    requireThat(user.email.toLowerCase()===enrolled.get(id.uid));
   return {...id,commerceAdmin:id.uid===env.TEST_ADMIN_UID};
 }};
 const db=getFirestore(app,'commerce-test');

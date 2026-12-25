@@ -39,6 +39,6 @@ export async function browserJourney(port,uid,callback,digest){
         createRoot(document.getElementById('root')).render(<TestCheckout><Panel/></TestCheckout>);
       `}});
     await promisify(execFile)('python3',[join(root,'tools/checkout-browser.py'),outfile,
-      String(port),JSON.stringify(callback),digest],{timeout:45000});
+      String(port),JSON.stringify(callback),digest],{timeout:80000});
   }finally{await rm(dir,{recursive:true,force:true});}
 }

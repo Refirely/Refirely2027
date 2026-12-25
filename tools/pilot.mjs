@@ -21,6 +21,7 @@ import {GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut} from 'fir
 import {auth} from '../firebase';
 import {TestCheckout} from './src/components/TestCheckout';
 import {DossierAccount} from './src/components/DossierAccount';
+import {OrderDesk} from './src/components/OrderDesk';
 import {CommerceContext} from './src/components/CommerceContext';
 import {INITIAL_COUNTRIES} from './src/data/countries';
 sessionStorage.setItem('refirely-private-test','yes');
@@ -41,7 +42,7 @@ onAuthStateChanged(auth,async user=>{
  if(auth.currentUser!==user)return;
  if(response.ok){
  const status=await response.json();
- if(auth.currentUser===user)root.render(<>{exit}<h2>Test administration</h2><pre>{JSON.stringify(status,null,2)}</pre></>);
+ if(auth.currentUser===user)root.render(<>{exit}<h2>Test administration</h2><OrderDesk user={user} origin={location.origin}/></>);
  }else root.render(<>{exit}<TestCheckout><Panel/></TestCheckout></>);
  }catch{root.render(<>{exit} Account unavailable</>)}
 });`}});

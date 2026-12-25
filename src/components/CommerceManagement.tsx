@@ -5,7 +5,7 @@ const sections = {
   'Orders': ['Order management','Order numbers, payment confirmations and refunds require a connected order service.'],
   'Purchase history': ['Customer purchase history','Verified purchases will appear here once account records are connected. Library bookmarks are excluded.'],
   'Subscriptions': ['Plan preview','Recurring billing and member access changes are off.'],
-  'Email delivery': ['Transactional emails','hola@refirely.com · Google send permission pending. Delivery tracking and retries are offline.'],
+  'Email delivery': ['Transactional emails','hola@refirely.com · Private delivery tested. Public order emails are off.'],
   'Sales': ['Revenue and sales','Sales totals and refunds are unavailable until verified payments are connected.'],
   'Comparison access': ['Comparison access preview','Choose a visitor type to review the rules. This preview leaves public access unchanged.'],
 };

@@ -106,6 +106,7 @@ export function commerce({db,gateway,edition,read,hook}){
       tx.update(item.ref,{due:0});
     });
     await reconcile(item.ref);
+    return item.data().uid;
   }
   async function recover(uid){
     if(uid){
