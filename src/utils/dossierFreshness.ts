@@ -1,5 +1,8 @@
+import history from '../data/editionHistory.json';
+const editions:Record<string,{hash:string,updated:string,revision:number}>=history;
 export interface CountryDossierFreshness {
   editionVersion: string;
+  updated: string;
   lastCollectedDate: string;
   lastCollectedShort: string;
   auditCycle: string;
@@ -37,8 +40,8 @@ function formatIsoDateForDisplay(iso?: string): { long: string; short: string } 
     }
   }
   return {
-    long: DOSSIER_DEFAULT_LAST_UPDATED,
-    short: DOSSIER_DEFAULT_LAST_UPDATED_SHORT,
+    long: "Not recorded",
+    short: "Not recorded",
   };
 }
 
@@ -117,13 +120,16 @@ export function getCountryDossierFreshness(
   lastVerifiedIso?: string
 ): CountryDossierFreshness {
   const formatted = formatIsoDateForDisplay(lastVerifiedIso);
+  const entry=editions[countryId];
+  const editionVersion=entry ? 'v2.'+(4+entry.revision) : 'Draft';
+  const updated=entry?.updated ? formatIsoDateForDisplay(entry.updated).long : formatted.long;
   const specific = COUNTRY_REGULATORY_UPDATES[countryId];
   if (specific) {
     return {
-      editionVersion: DOSSIER_EDITION_VERSION,
+      editionVersion, updated,
       lastCollectedDate: formatted.long,
       lastCollectedShort: formatted.short,
-      auditCycle: `Edition ${DOSSIER_EDITION_VERSION} · Q4 2026 Review`,
+      auditCycle: `Edition ${editionVersion} · Updated ${updated}`,
       updatePolicy: DOSSIER_UPDATE_POLICY,
       primaryAuthority: specific.primaryAuthority,
       latestRegulatoryHighlight: specific.latestRegulatoryHighlight,
@@ -131,13 +137,13 @@ export function getCountryDossierFreshness(
   }
 
   return {
-    editionVersion: DOSSIER_EDITION_VERSION,
+    editionVersion, updated,
     lastCollectedDate: formatted.long,
     lastCollectedShort: formatted.short,
-    auditCycle: `Edition ${DOSSIER_EDITION_VERSION} · Q4 2026 Review`,
+    auditCycle: `Edition ${editionVersion} · Updated ${updated}`,
     updatePolicy: DOSSIER_UPDATE_POLICY,
     primaryAuthority: `${countryName || 'National'} Immigration Directorate, Consular Schedules & Bilateral Tax Treaties`,
-    latestRegulatoryHighlight: `Reviewed on ${formatted.long} against ${
+    latestRegulatoryHighlight: !lastVerifiedIso ? "Check the latest immigration, taxation and residence rules with the relevant authorities." : `Reviewed on ${formatted.long} against ${
       countryName || 'national'
     } consular visa solvency schedules, minimum-wage formulas, permanent residency & naturalization statutes, and Q4 2026 expat cost-of-living benchmarks.`,
   };

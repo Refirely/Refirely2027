@@ -1,3 +1,4 @@
+import editionHistory from '../data/editionHistory.json';
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { 
   Country, UserProfile, CommunityThread, ExpatMeetup, DirectMessageThread, 
@@ -431,11 +432,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         const parsed: Country[] = JSON.parse(saved);
         if (Array.isArray(parsed) && parsed.length > 0) {
           const isCurrentRevision = savedRev === COUNTRIES_DATA_REVISION;
+          const versions=JSON.parse(safeStorageGet(LOCAL_STORAGE_KEY+'_research_versions')||'{}');
+          const history:Record<string,{hash:string,revision:number}>=editionHistory;
           const savedMap = new Map(parsed.filter(c => c && c.id).map(c => [c.id, c]));
           const merged = isCurrentRevision
             ? INITIAL_COUNTRIES.map(initCountry => {
             const savedC = savedMap.get(initCountry.id);
             if (!savedC) return initCountry;
+            const edition=history[initCountry.id];
+            if(edition && (versions[initCountry.id] ? versions[initCountry.id]!==edition.hash : edition.revision>1)){
+              // Keep a local recovery copy of unpublished changes without overriding new research.
+              if(JSON.stringify(savedC)!==JSON.stringify(initCountry))
+                localStorage.setItem(LOCAL_STORAGE_KEY+'_archive_'+initCountry.id+'_'+(versions[initCountry.id]||'baseline'),JSON.stringify(savedC));
+              return initCountry;
+            }
             return {
               ...initCountry,
               ...savedC,
@@ -3987,6 +3997,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     try {
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_countries`, JSON.stringify(countries));
       localStorage.setItem(`${LOCAL_STORAGE_KEY}_countries_rev`, COUNTRIES_DATA_REVISION);
+      localStorage.setItem(LOCAL_STORAGE_KEY+'_research_versions',JSON.stringify(Object.fromEntries(
+        Object.entries(editionHistory).map(([id,entry])=>[id,entry.hash])
+      )));
     } catch {}
   }, [countries]);
 

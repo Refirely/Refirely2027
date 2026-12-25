@@ -9,7 +9,7 @@ import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
 import { getCountryExpatReceptionProfile } from '../data/countryExpatReception';
 import { getSoloFemaleCountryProfile } from '../data/countrySoloFemaleTravel';
 import { getFaqsForCountry } from '../data/countryFaqs';
-import { getCountryDossierFreshness, DOSSIER_EDITION_VERSION } from './dossierFreshness';
+import { getCountryDossierFreshness } from './dossierFreshness';
 import {
   RenderedVisualAsset,
   renderCountryHeroBanner,
@@ -209,9 +209,9 @@ export function buildMajorChapterIndex(
   if (options.includeCostAndBudget) {
     push(
       '07',
-      'Cost of Living & Annual Budget',
-      2,
-      'Dual-currency baskets, 3 lifestyle tiers & Fully Loaded FIRE reconciliation bridge.',
+      'Living Costs, Budget & Taxes',
+      3,
+      'Living costs, annual budget, banking, transfers and tax rules.',
       true
     );
   }
@@ -407,7 +407,7 @@ export async function generateDossierContentsPdf(
   doc.setFont(font, 'bold');
   doc.setFontSize(7.1);
   doc.setTextColor(...INDIGO_900);
-  doc.text(`FREE 1-PAGE INDEX  |  ${DOSSIER_EDITION_VERSION}`, pageW - margin - 28.5, y + 6.5, {
+  doc.text(`FREE 1-PAGE INDEX  |  ${freshness.editionVersion}`, pageW - margin - 28.5, y + 6.5, {
     align: 'center',
   });
 
@@ -428,7 +428,7 @@ export async function generateDossierContentsPdf(
   doc.setTextColor(...SLATE_600);
   doc.text(
     cleanText(
-      `${country.region}  |  Capital: ${country.capital}  |  ${country.currency}  |  Full Edition: ${displayTotalPages} Pages  |  Reviewed: ${freshness.lastCollectedDate}`
+      `${country.region}  |  Capital: ${country.capital}  |  ${country.currency}  |  Full Edition: ${displayTotalPages} Pages  |  Updated: ${freshness.updated}`
     ),
     margin + 1,
     y + 15.6
@@ -597,7 +597,7 @@ export async function generateDossierContentsPdf(
     { align: 'center', maxWidth: contentW }
   );
 
-  doc.save(`ReFIREly-${country.id}-1Page-Contents-Index-${DOSSIER_EDITION_VERSION}.pdf`);
+  doc.save(`ReFIREly-${country.id}-1Page-Contents-Index-${freshness.editionVersion}.pdf`);
 }
 
 /**
@@ -677,7 +677,7 @@ export async function generateDossierPreviewPdf(
     doc.setFont(font, 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(...INDIGO_900);
-    doc.text(cleanText(`ReFIREly  |  ${country.name} Illustrated Preview (${DOSSIER_EDITION_VERSION})`), margin, 9.2);
+    doc.text(cleanText(`ReFIREly  |  ${country.name} Illustrated Preview (${freshness.editionVersion})`), margin, 9.2);
     doc.setTextColor(...accent);
     doc.text(sectionTag, pageW - margin, 9.2, { align: 'right' });
 
@@ -738,7 +738,7 @@ export async function generateDossierPreviewPdf(
   doc.setFont(font, 'bold');
   doc.setFontSize(7.2);
   doc.setTextColor(...EMERALD_700);
-  doc.text(`FREE ILLUSTRATED PREVIEW  |  EDITION ${DOSSIER_EDITION_VERSION}`, pageW / 2, 39.1, { align: 'center' });
+  doc.text(`FREE ILLUSTRATED PREVIEW  |  EDITION ${freshness.editionVersion}`, pageW / 2, 39.1, { align: 'center' });
 
   // Country Name & Subtitle
   doc.setFont(font, 'bold');
@@ -864,7 +864,7 @@ export async function generateDossierPreviewPdf(
   doc.setTextColor(...SLATE_600);
   doc.text(
     cleanText(
-      `Data Reviewed: ${freshness.lastCollectedDate}  |  *4% Loaded Est. is a planning assumption, not guaranteed.  |  Independent publication — not affiliated with any government.`
+      `Data Updated: ${freshness.updated}  |  *4% Loaded Est. is a planning assumption, not guaranteed.  |  Independent publication — not affiliated with any government.`
     ),
     pageW / 2,
     pageH - 12,
@@ -1165,7 +1165,7 @@ export async function generateDossierPreviewPdf(
     doc.setFontSize(7.6);
     doc.setTextColor(226, 232, 240);
     doc.text(
-      `Edition ${DOSSIER_EDITION_VERSION}  |  Reviewed ${freshness.lastCollectedDate}  |  Quarterly benchmark updates + ad-hoc law revisions`,
+      `Edition ${freshness.editionVersion}  |  Updated ${freshness.updated}  |  Quarterly benchmark updates + ad-hoc law revisions`,
       pageW / 2,
       unlockY + 16.5,
       { align: 'center' }
@@ -1184,5 +1184,5 @@ export async function generateDossierPreviewPdf(
     doc.link(ctaBtnX, ctaBtnY, ctaBtnW, ctaBtnH, { url: countryUrl });
   }
 
-  doc.save(`ReFIREly-${country.id}-Illustrated-Preview-${DOSSIER_EDITION_VERSION}.pdf`);
+  doc.save(`ReFIREly-${country.id}-Illustrated-Preview-${freshness.editionVersion}.pdf`);
 }

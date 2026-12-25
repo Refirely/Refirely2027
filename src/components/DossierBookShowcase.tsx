@@ -330,7 +330,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
       <div className="py-4 px-2 flex flex-col items-center justify-center">
         {bookElement}
         <p className="mt-5 text-[11px] font-medium text-slate-500 text-center">
-          Illustrated A4 Vector PDF · Updated {freshness.lastCollectedDate}
+          Illustrated A4 Vector PDF · Updated {freshness.updated}
         </p>
       </div>
     );
@@ -374,7 +374,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span>Charts &amp; Infographics</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
-            <span>Updated {freshness.lastCollectedDate}</span>
+            <span>Updated {freshness.updated}</span>
             <span aria-hidden="true" className="text-slate-300">·</span>
             <span>Instant Download</span>
           </div>
