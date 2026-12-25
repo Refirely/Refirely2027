@@ -1,3 +1,4 @@
+import {ResidenceFields,useResidence} from './ResidenceFields';
 import {SaveEdition} from './ReadingList';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
@@ -221,7 +222,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const reception = useMemo(() => getCountryExpatReceptionProfile(country), [country]);
   const freshness = useMemo(
     () => getCountryDossierFreshness(country.id, country.name, country.lastVerified),
-    [country.id, country.name, country.lastVerified]
+    [country]
   );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [country.id]);
 
@@ -229,7 +230,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     ? ''
     : getDisplayNationalityName(buyerNationality);
   const isUnsetSelected = buyerNationality === UNSET_NATIONALITY_SENTINEL;
-  const showAnyCountryDropdown = Boolean(isOwnerAdmin || commercialEdition);
+  const [residence,setResidence]=useResidence(currentUserId,country.id);
+  const showAnyCountryDropdown = true;
 
   const nationalityDropdownOptions = useMemo(() => {
     if (showAnyCountryDropdown) {
@@ -249,10 +251,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     ];
   }, [showAnyCountryDropdown, countries, savedNationalityLabel, savedNationalityNormalized]);
 
-  const corridorReception = useMemo(
-    () => (activeCountryName ? getCorridorReceptionNote(country, activeCountryName) : null),
-    [country, activeCountryName]
-  );
+
 
   const embassyContact = useMemo(
     () => (activeCountryName ? resolveEmbassyHelpForNationality(country, activeCountryName) : null),
@@ -262,9 +261,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const buyerNationalityBundle = useMemo(
     () =>
       activeCountryName && options.includeCustomisedForYou
-        ? getBuyerNationalityDossierBundle(country, buyerNationality)
+        ? getBuyerNationalityDossierBundle(country, buyerNationality,residence)
         : null,
-    [country, activeCountryName, options.includeCustomisedForYou, buyerNationality]
+    [country, activeCountryName, options.includeCustomisedForYou, buyerNationality,residence]
   );
 
   const estimatedPageCount = useMemo(() => {
@@ -417,7 +416,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         ? 'Includes India Buyer Brief (INR lakh/crore, LRS, TCS, tax residency, DTAA, legalisation) + Indian embassy desk & corridor reception.'
         : activeCountryName
         ? `Includes official ${activeCountryName} Embassy / Consular Desk & ${country.name} host-country reception notes.`
-        : 'Global Neutral selected. Pick Your Nationality (or a country in Admin mode) to enable Chapter 18D.',
+        : 'Global Neutral selected. Select a passport country to enable Chapter 18D.',
     },
   ];
 
@@ -520,7 +519,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         meetups: countryMeetups,
         options,
         commercialEdition,
-        buyerNationality,
+        buyerNationality,residence,
       });
       setExportSuccess(true);
     } catch (err) {
@@ -803,7 +802,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                           className="text-xs font-bold text-slate-900 block"
                         >
                           {showAnyCountryDropdown
-                            ? 'Target Nationality (Ch. 18D · Any Country)'
+                            ? 'Passport country (Chapter 18D)'
                             : 'Reader Nationality (Ch. 18D)'}
                         </label>
                         <span className="text-[11px] text-slate-500 block">
@@ -825,6 +824,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         </option>
                       ))}
                     </select>
+ <ResidenceFields countries={countries} value={residence} change={setResidence}/>
                   </div>
 
                   {!showAnyCountryDropdown && isUnsetSelected && (
@@ -1104,12 +1104,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 {embassyContact.missionName} · 24/7 Emergency: {embassyContact.emergencyPhone}
               </p>
             )}
-            {corridorReception && (
-              <p className="text-xs text-slate-700 leading-relaxed">
-                <span className="font-semibold">{corridorReception.corridorLabel}:</span>{' '}
-                {corridorReception.overview}
-              </p>
-            )}
+            
           </section>
         )}
 

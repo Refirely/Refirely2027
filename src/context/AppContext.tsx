@@ -1,3 +1,4 @@
+import {mergeResearch,researchOrigin} from '../utils/countryResearch';
 import editionHistory from '../data/editionHistory.json';
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import { 
@@ -518,6 +519,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   // Shared commercial dossier store config & sparse per-country overrides (single app-wide subscription)
+  useEffect(()=>{
+    if(!researchOrigin)return;
+    const ac=new AbortController();
+    const refresh=async()=>{
+      try{
+        const response=await fetch(researchOrigin+'/api/countries',{signal:ac.signal,credentials:'omit',redirect:'error',cache:'no-store'});
+        if(!response.ok)return;
+        const changes=await response.json();
+        if(!ac.signal.aborted&&Object.keys(changes).length)setCountries(previous=>mergeResearch(previous,changes));
+      }catch{ /* Keep the last known snapshot when offline. */ }
+    };
+    void refresh();
+    window.addEventListener('focus',refresh);
+    return ()=>{ac.abort();window.removeEventListener('focus',refresh)};
+  },[]);
   const [dossierStoreSettings, setDossierStoreSettings] = useState<DossierStoreSettings>(() =>
     mergeDossierStoreSettings(null)
   );

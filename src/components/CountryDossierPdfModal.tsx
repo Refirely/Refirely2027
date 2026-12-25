@@ -1,3 +1,4 @@
+import {ResidenceFields,useResidence} from './ResidenceFields';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -171,13 +172,14 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const reception = useMemo(() => getCountryExpatReceptionProfile(country), [country]);
   const freshness = useMemo(
     () => getCountryDossierFreshness(country.id, country.name, country.lastVerified),
-    [country.id, country.name, country.lastVerified]
+    [country]
   );
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const activeCountryName = isGlobalNeutralOrUnset(buyerNationality)
     ? ''
     : getDisplayNationalityName(buyerNationality);
-  const showAnyCountryDropdown = Boolean(isOwnerAdmin || forceCommercialEdition || commercialEdition);
+  const [residence,setResidence]=useResidence(currentUserId,country.id);
+  const showAnyCountryDropdown = true;
   const savedNationalityRaw = !showAnyCountryDropdown ? getUserSavedNationality(userProfile) : '';
   const savedNationalityNormalized = savedNationalityRaw
     ? normalizeNationalitySelection(savedNationalityRaw)
@@ -196,10 +198,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         : { id: UNSET_NATIONALITY_SENTINEL, label: 'Your Nationality (Not set yet)' },
     ];
   }, [showAnyCountryDropdown, countries, savedNationalityLabel, savedNationalityNormalized]);
-  const corridorReception = useMemo(
-    () => (activeCountryName ? getCorridorReceptionNote(country, activeCountryName) : null),
-    [country, activeCountryName]
-  );
+
   const embassyContact = useMemo(
     () => (activeCountryName ? resolveEmbassyHelpForNationality(country, activeCountryName) : null),
     [country, activeCountryName]
@@ -207,9 +206,9 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const buyerNationalityBundle = useMemo(
     () =>
       activeCountryName && options.includeCustomisedForYou
-        ? getBuyerNationalityDossierBundle(country, buyerNationality)
+        ? getBuyerNationalityDossierBundle(country, buyerNationality,residence)
         : null,
-    [country, activeCountryName, options.includeCustomisedForYou, buyerNationality]
+    [country, activeCountryName, options.includeCustomisedForYou, buyerNationality,residence]
   );
   const activePdfFontInfo = useMemo(() => getActivePdfTypographyInfo(), [isOpen]);
 
@@ -317,7 +316,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         meetups,
         options,
         commercialEdition,
-        buyerNationality,
+        buyerNationality,residence,
       });
       setExportSuccess(true);
     } finally {
@@ -1420,6 +1419,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                           </option>
                         ))}
                       </select>
+ <ResidenceFields countries={countries} value={residence} change={setResidence}/>
                     </div>
                     {buyerNationalityBundle && (
                       <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-[11px] text-slate-800 space-y-1">
@@ -1448,16 +1448,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                           : 'Select a buyer nationality above (or save your Nationality in Digital Passport) to customize Chapter 18D.'}
                       </p>
                     ) : null}
-                    {corridorReception && (
-                      <div className="p-2.5 rounded-lg bg-white border border-indigo-200 text-[11px] text-slate-700">
-                        <span className="font-extrabold text-indigo-900 block">
-                          Residence Corridor ({corridorReception.corridorLabel} · {corridorReception.affinityLevel}):
-                        </span>
-                        <span className="line-clamp-2 mt-0.5 block">
-                          {corridorReception.overview}
-                        </span>
-                      </div>
-                    )}
+                    
                   </section>
                 )}
 

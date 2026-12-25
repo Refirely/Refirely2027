@@ -93,7 +93,7 @@ export interface CountryHealthcareIntelligence {
 
 // Emergency numbers lookup by country ID or region
 const COUNTRY_EMERGENCY_NUMBERS: Record<string, { number: string; note: string }> = {
-  portugal: { number: '112', note: 'Universal EU emergency number (INEM ambulance dispatch with English operators)' },
+  portugal: { number: '112', note: 'EU emergency number for ambulance, police and fire. English availability varies.' },
   spain: { number: '112 / 061', note: '112 for general EU emergency; 061 for direct SAMUR/regional medical ambulance' },
   france: { number: '15 / 112', note: '15 for SAMU (dedicated emergency medical physician dispatch); 112 universal EU' },
   italy: { number: '118 / 112', note: '112 universal EU emergency; 118 for direct Emergenza Sanitaria medical dispatch' },

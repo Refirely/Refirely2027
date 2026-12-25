@@ -1,3 +1,4 @@
+import {ResidenceFields,useResidence} from './ResidenceFields';
 import React from 'react';
 import { Country } from '../types';
 import {
@@ -30,6 +31,7 @@ interface CountryCustomisedForYouTabProps {
   selectedNationality: BuyerNationalityId;
   onChangeNationality: (id: BuyerNationalityId) => void;
   onOpenPdfModal: () => void;
+  viewerId:string;
   savedPassportNationality?: string;
   savedResidenceCountry?: string;
   isOwnerAdmin?: boolean;
@@ -44,7 +46,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
   selectedNationality,
   onChangeNationality,
   onOpenPdfModal,
-  savedPassportNationality,
+  viewerId,savedPassportNationality,
   savedResidenceCountry,
   isOwnerAdmin = false,
   isAuthenticated = false,
@@ -52,14 +54,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
   onOpenDashboard,
   onOpenSignIn,
 }) => {
-  const savedNationalityRaw = (savedPassportNationality || savedResidenceCountry || '').trim();
-  const savedNationalityNormalized = savedNationalityRaw
-    ? normalizeNationalitySelection(savedNationalityRaw)
-    : '';
-  const savedNationalityLabel = savedNationalityRaw
-    ? getDisplayNationalityName(savedNationalityRaw)
-    : '';
-
+  const [residence,setResidence]=useResidence(viewerId,country.id);
   const isUnsetSelected = selectedNationality === UNSET_NATIONALITY_SENTINEL;
   const isNeutralSelected =
     selectedNationality === GLOBAL_NEUTRAL_ID || !selectedNationality;
@@ -68,45 +63,15 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
     : getDisplayNationalityName(selectedNationality);
 
   const bundle = activeCountryName
-    ? getBuyerNationalityDossierBundle(country, selectedNationality)
+    ? getBuyerNationalityDossierBundle(country, selectedNationality,residence)
     : null;
 
   const embassyContact = activeCountryName
     ? resolveEmbassyHelpForNationality(country, activeCountryName)
     : null;
 
-  const corridorReception = activeCountryName
-    ? getCorridorReceptionNote(country, activeCountryName)
-    : null;
-
-  // Regular users get strictly 2 options: Global Neutral and Your Nationality.
-  // Admin / Commercial users can pick Global Neutral or ANY country from the directory.
-  const dropdownOptions = isOwnerAdmin
-    ? buildAllCountryNationalityOptions(countries)
-    : [
-        { id: GLOBAL_NEUTRAL_ID, label: 'Global Neutral (None Selected)' },
-        savedNationalityLabel
-          ? {
-              id: savedNationalityNormalized,
-              label: `Your Nationality (${savedNationalityLabel})`,
-            }
-          : {
-              id: UNSET_NATIONALITY_SENTINEL,
-              label: 'Your Nationality (Not set yet)',
-            },
-      ];
-
-  const selectValue = isOwnerAdmin
-    ? isNeutralSelected
-      ? GLOBAL_NEUTRAL_ID
-      : selectedNationality
-    : isUnsetSelected
-    ? UNSET_NATIONALITY_SENTINEL
-    : isNeutralSelected
-    ? GLOBAL_NEUTRAL_ID
-    : savedNationalityLabel
-    ? savedNationalityNormalized
-    : UNSET_NATIONALITY_SENTINEL;
+  const dropdownOptions=buildAllCountryNationalityOptions(countries);
+  const selectValue=activeCountryName?normalizeNationalitySelection(activeCountryName):GLOBAL_NEUTRAL_ID;
 
   return (
     <div className="space-y-6">
@@ -126,7 +91,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
               Country facts in the main dossier stay global and nationality-neutral by default.
               {isOwnerAdmin
                 ? ` Choose Global Neutral or any target country below to preview and export Chapter 18D for ${country.name}.`
-                : ` Switch to Your Nationality to include your Embassy contacts, host-country reception, and any supported home-country rules for ${country.name}.`}
+                : ` Choose the passport you will use to see available consular contacts and residence guidance for ${country.name}.`}
             </p>
           </div>
 
@@ -149,6 +114,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
                 </option>
               ))}
             </select>
+            <ResidenceFields countries={countries} value={residence} change={setResidence}/>
             <button
               type="button"
               onClick={onOpenPdfModal}
@@ -382,16 +348,6 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
             </div>
           )}
 
-          {/* Residence Corridor Context */}
-          {corridorReception && (
-            <div className="bg-indigo-50/50 rounded-3xl border border-indigo-200 p-6 space-y-2 text-xs sm:text-sm text-slate-700">
-              <h4 className="font-extrabold text-indigo-950">
-                Residence Corridor Context: {corridorReception.corridorLabel} (
-                {corridorReception.affinityLevel})
-              </h4>
-              <p className="leading-relaxed">{corridorReception.overview}</p>
-            </div>
-          )}
         </>
       )}
     </div>
