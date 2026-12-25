@@ -273,7 +273,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     if (options.includeVisaAndLegal) pages += 2;
     if (options.includeShortTermVisas) pages += 1;
     if (options.includeHealthcareAndInsurance) pages += 4;
-    if (options.includeCostAndBudget) pages += 2;
+    if (options.includeCostAndBudget) pages += 3;
     if (options.includeHousingAndRentals) pages += 2;
     if (options.includeFIREModeling) pages += 1;
     if (options.includeFoodAndGastronomy) pages += 3;
@@ -633,7 +633,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
             <span>{freshness.editionVersion}</span>
             <span aria-hidden="true">·</span>
-            <span>Updated {freshness.lastCollectedDate}</span>
+            <span>Updated {freshness.updated}</span>
             <span aria-hidden="true">·</span>
             <span className="font-semibold text-slate-800">About {estimatedPageCount} pages</span>
           </div>

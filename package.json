@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "editions": "tsx scripts/research-editions.ts",
+    "prebuild": "npm run editions -- --check",
     "dev": "vite --port=3000 --host=0.0.0.0",
     "generate:sitemap": "tsx scripts/generate-sitemap.ts",
     "prerender:seo": "tsx scripts/prerender-seo-pages.ts",

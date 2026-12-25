@@ -476,7 +476,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   title={`Data last collected and verified on ${freshness.lastCollectedDate} (${freshness.auditCycle})`}
                 >
                   <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Last Updated: {freshness.lastCollectedDate}</span>
+                  <span>Edition updated: {freshness.updated} · {freshness.editionVersion}</span>
                 </span>
               </div>
 
@@ -2256,7 +2256,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold">
                   <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Dossier Data Last Collected &amp; Updated: {freshness.lastCollectedDate}</span>
+                  <span>Edition updated: {freshness.updated} · Last checked: {freshness.lastCollectedDate}</span>
                 </span>
                 <span className="text-xs font-bold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200/80">
                   {freshness.auditCycle}

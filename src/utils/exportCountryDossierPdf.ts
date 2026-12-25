@@ -1,3 +1,4 @@
+import {getCountryFinanceAndTaxProfile} from '../data/countryFinancesAndTaxes';
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
 import {
@@ -230,7 +231,7 @@ export function getStructuredVisaRows(c: Country) {
   const backgroundDocs =
     c.id === 'thailand'
       ? 'O-A / LTR: Criminal background check + medical cert. DTV: Criminal record certificate MANDATORY since Aug 31, 2026 (plus 500k THB funds & activity proof)'
-      : 'Apostilled FBI / national criminal background check (issued within 90-180 days) + birth/marriage certificates';
+      : 'Police clearance and civil records as required by the relevant consulate';
 
   return [
     ['Minimum Age Eligibility', ageReq, 'Primary applicant requirement'],
@@ -1511,13 +1512,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const leftMeta: Array<[string, string]> = commercialEdition
     ? [
         ['Document Ref ID:', documentControlId],
-        ['Edition Version:', 'v2.4 - Q4 2026 Master Edition'],
-        ['Data checked on:', verifiedDateFormatted],
+        ['Edition Version:', freshness.editionVersion+' · Updated '+freshness.updated],
+        ['Last verification:', verifiedDateFormatted],
         ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
       ]
     : [
         ['Document Control ID:', documentControlId],
-        ['Data checked on:', verifiedDateFormatted],
+        ['Last verification:', verifiedDateFormatted],
         ['FX Rate & Date:', `1 USD = ${currencyInfo.rate} ${currencyInfo.code} (${currencyInfo.dateChecked})`],
         ['Prepared For:', `${recipientName} (${dateFormatted})`],
       ];
@@ -1569,7 +1570,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   doc.setFontSize(7.1);
   doc.setTextColor(...INDIGO_600);
   doc.text(
-    sanitizePdfText(`Data checked on ${verifiedDateFormatted}  |  General information only - not legal, tax, medical, or financial advice.`),
+    sanitizePdfText(`Edition updated ${freshness.updated}  |  General information only - not legal, tax, medical, or financial advice.`),
     centerX,
     261.8,
     { align: 'center' }
@@ -2011,7 +2012,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawCalloutBox(
       'CONSULAR SUBMISSION & APOSTILLE TIMING ADVISORY',
-      `All civil documents (birth certificate, marriage certificate, and FBI/national federal criminal background check) must bear an official Hague Apostille or consular legalization stamp and be translated into ${country.language} by a certified sworn translator. Because criminal background checks expire 90 to 180 days after issuance, order your background check last.`,
+      `Confirm which police and civil records your consulate requires. Check the issuing authority, validity window, translation and legalisation rules before requesting documents.`,
       AMBER_600,
       AMBER_LIGHT
     );
@@ -2526,7 +2527,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawChapterHeader(
       '07',
-      'Cost of Living Telemetry & Dual-Currency Expense Matrix',
+      'Monthly living costs in two currencies',
       `Empirical monthly & annual living costs in USD and ${currencyInfo.code} (${currencyInfo.rate} ${currencyInfo.code}/USD) for ${country.name}`,
       AMBER_600,
       AMBER_LIGHT
@@ -2621,7 +2622,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     drawChapterHeader(
       '07B',
-      'Annual Retirement Budget Matrix & Periodic Overheads',
+      'Annual retirement budget and periodic costs',
       `Complete lifestyle configuration modeling and annual one-time/periodic reserves from our Budget Calculator`,
       INDIGO_600,
       INDIGO_LIGHT
@@ -2851,6 +2852,28 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     );
     doc.text(reconNote, margin, currentY);
     currentY += reconNote.length * 3.1 + 2;
+
+    const finance=getCountryFinanceAndTaxProfile(country);
+    startNewChapterPage();
+    drawChapterHeader('07C','Banking, transfers and taxes',
+      'Compare costs before transferring a pension. Confirm tax treatment with a qualified adviser.',
+      TEAL_600,TEAL_LIGHT);
+    const moneyRows=[
+      ['Tax residence',finance.headlineSummary],
+      ...finance.taxRulesMatrix.map(rule=>[rule.category,rule.applicableRateOrVerdict+' — '+rule.detailedExplanation]),
+      ['Incoming transfers',finance.inboundRemittanceExplanation],
+      ...finance.remittanceChannels.map(channel=>[channel.channelName,'USD 3,000 example: '+channel.typicalCostOn3000USD+' — '+channel.idealUseCase]),
+      ...finance.banks.map(bank=>[bank.name,bank.expatOnboardingEase+'. '+bank.bestForRetirees])
+    ];
+    autoTable(doc,{
+      startY:currentY,margin:{left:margin,right:margin,top:23,bottom:23},
+      head:[['Topic',country.name+'  /  Financial considerations']],
+      body:moneyRows.map(row=>row.map(value=>sanitizePdfText(value))),
+      theme:'striped',rowPageBreak:'avoid',
+      headStyles:{fillColor:TEAL_600},columnStyles:{0:{cellWidth:45,fontStyle:'bold',textColor:INDIGO_900}},
+      bodyStyles:{fontSize:8.3,cellPadding:2.4}
+    });
+    currentY=(doc as any).lastAutoTable.finalY+4;
 
     // PAGE 14: CHAPTER 08 - HOUSING & RENTAL MARKET, NEIGHBORHOOD TIERS & EXPAT ENCLAVES
     if (options.includeHousingAndRentals !== false) {
@@ -4185,7 +4208,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         ],
         [
           '3. Healthcare & Insurance Bridge',
-          `Secure consular-compliant health insurance (${hc.insurance.visaRequirementHeadline}) and carry a 90-day supply of generic (INN) prescriptions.`,
+          `Secure consular-compliant health insurance (${hc.insurance.visaRequirementHeadline}) and verify local medicine import limits and documentation.`,
         ],
         [
           '4. Housing Lease & Scouting Rule',
@@ -4850,7 +4873,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     [
       'T-5 to T-4 Months',
       'Police Clearance, Apostilles & Insurance',
-      `Order FBI/federal criminal background check and obtain Hague Apostilles. Purchase consular-compliant health policy (${hc.insurance.visaRequirementHeadline}).`,
+      `Check police clearance, translation and legalisation requirements for your jurisdiction. Purchase consular-compliant health policy (${hc.insurance.visaRequirementHeadline}).`,
     ],
     [
       'T-3 to T-2 Months',
@@ -4860,7 +4883,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
     [
       'T-1 Month to Departure',
       'Visa Stamp, Medical & Logistics',
-      `Collect passport with visa entry vignette. Convert prescriptions to generic chemical names (INN) and pack 90-day supply. Set up 2FA hardware keys for banking.`,
+      `Collect passport with visa entry vignette. Ask your doctor for generic medicine names and check import limits. Set up 2FA hardware keys for banking.`,
     ],
     [
       'Month 1 In-Country',
@@ -4898,7 +4921,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
   drawCalloutBox(
     'CRITICAL PATH & YEAR 1 MANDATES',
-    `Vital records and FBI background checks typically expire 90–180 days after issuance—map backward from your consular date before ordering them. After arriving, mark your driver's license exchange deadline (usually 90–180 days post-residency) to avoid re-taking driving exams in the local language.`,
+    `Work backwards from the application date using each document’s validity period. Verify local driving licence exchange deadlines with the transport authority.`,
     AMBER_600,
     AMBER_LIGHT
   );
@@ -5001,7 +5024,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
   const licenseAudit = getDossierLicenseAudit(country);
   drawCalloutBox(
-    'EDITION v2.4, FX REFERENCE & METHODOLOGY DISCLAIMER',
+    'EDITION '+freshness.editionVersion+', FX REFERENCE & METHODOLOGY DISCLAIMER',
     `FX reference: 1 USD = ${currencyInfo.rate} ${currencyInfo.code} (date recorded: ${currencyInfo.dateChecked}; source: ${currencyInfo.source}). Update policy: quarterly benchmark reviews plus ad-hoc editions on major statutory changes. All 0-100 ratings are ReFIREly editorial estimates - not government-issued rankings.${
       country.id === 'portugal'
         ? ' Note: Portugal legislation links route to Diario da Republica; cite exact diploma numbers shown above to pull consolidated statutory text.'
@@ -5077,18 +5100,18 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     body: commercialEdition
       ? [
           ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
-          ['Edition Version', 'v2.4 (Q4 2026 Master Reference)'],
+          ['Edition Version', freshness.editionVersion+' · Updated '+freshness.updated],
           ['Update Policy', 'Quarterly FX/rent review + ad-hoc editions on major law reforms'],
           ['Publication Volume', `${totalPages}-Page Master Edition (${totalSections} Sections)`],
           ['Document Reference', documentControlId],
           ['ReFIREly Live Tools', 'https://refirely.com/explore  |  https://refirely.com/expats'],
           ['Data Reviewed Date', sanitizePdfText(verifiedDateFormatted)],
-          ['Edition Format', 'Public Digital Edition (Unpersonalized)'],
-          ['License Classification', 'Standard Single-Buyer Digital License'],
+          ['Edition Format', includeCustomisedForYou ? 'Master with nationality brief' : 'Master reference edition'],
+          ['License Classification', 'Single-Buyer Digital Edition'],
         ]
       : [
           ['Publication Title', sanitizePdfText(`ReFIREly Master Country Relocation & FIRE Dossier - ${country.name}`)],
-          ['Edition Version', 'v2.4 (Q4 2026 Member Edition)'],
+          ['Edition Version', freshness.editionVersion+' · Updated '+freshness.updated],
           ['Update Policy', 'Quarterly FX/rent review + ad-hoc editions on major law reforms'],
           ['Publication Volume', `${totalPages}-Page Master Edition (${totalSections} Sections)`],
           ['Document Control ID', documentControlId],
@@ -5229,7 +5252,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     // Running Header — width-guarded so left and right never overlap on any country
     const headerLeftX = margin + (iconDataUrl ? 6 : 0);
     const headerLeftText = sanitizePdfText(`ReFIREly  |  ${country.name} Master Dossier`);
-    const headerRightText = sanitizePdfText(`${country.region}  |  Health ${hc.overallScore}/100  |  Checked ${verifiedDateFormatted}`);
+    const headerRightText = sanitizePdfText(`${country.region}  |  Health ${hc.overallScore}/100  |  Edition ${freshness.editionVersion}`);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.2);
@@ -5247,7 +5270,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     const availableRightW = pageWidth - margin - leftActualEnd - 8;
     const rightCandidates = [
       headerRightText,
-      sanitizePdfText(`${country.region}  |  Checked ${verifiedDateFormatted}`),
+      sanitizePdfText(`${country.region}  |  Edition ${freshness.editionVersion}`),
       sanitizePdfText(country.region),
     ];
     let fittedRight = rightCandidates[rightCandidates.length - 1];
@@ -5286,7 +5309,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     const footerMaxW = contentWidth - pageCountW - 8;
     const footerFull = sanitizePdfText(
       commercialEdition
-        ? `(c) 2026 ReFIREly.com  |  ${country.name} (${totalPages}p)  |  Data checked ${verifiedDateFormatted}`
+        ? `(c) 2026 ReFIREly.com  |  ${country.name} (${totalPages}p)  |  Updated ${freshness.updated}`
         : `(c) 2026 ReFIREly.com  |  ${country.name} (${totalPages}p)  |  Issued ${dateFormatted}`
     );
     const footerShort = sanitizePdfText(`(c) 2026 ReFIREly.com  |  ${country.name}`);
@@ -5294,5 +5317,5 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   }
 
   const safeSlug = country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-  doc.save(`ReFIREly-${safeSlug}-${totalPages}p-Master-Retirement-Dossier.pdf`);
+  doc.save(`ReFIREly-${safeSlug}-${totalPages}p-Master-Retirement-Dossier-${freshness.editionVersion}.pdf`);
 }
