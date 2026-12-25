@@ -1,3 +1,4 @@
+import { CommerceManagement } from './CommerceManagement';
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { Country, Region, UserAccount, ClimateCategory, CloudOrphanRecord } from '../types';
@@ -39,7 +40,7 @@ import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
 import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 
-type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'dossiers' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
+type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'commerce' | 'dossiers' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
 
 interface AdminDashboardProps {
   onOpenBrandKit?: () => void;
@@ -873,6 +874,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 {activeTab === 'badges' && `Expat Honors & Profile Badges Hub`}
                 {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications (India → Thailand)'}
                 {activeTab === 'countries' && `Country Catalog CMS (${countries.length})`}
+                {activeTab === 'commerce' && 'Commerce Management'}
                 {activeTab === 'dossiers' && `Dossier Store & Pricing (${countries.length})`}
                 {activeTab === 'community' && 'Expats Forum & Meetups Moderation'}
                 {activeTab === 'feedback' && `User Feedback & Bug Reports (${feedbackReports.length})`}
@@ -889,7 +891,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               {activeTab === 'badges' && 'Expat Honors, Identity Badges & Retention Governance'}
               {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications & 1-Click Verification'}
               {activeTab === 'countries' && 'Global Country Dossier Catalog CMS'}
-              {activeTab === 'dossiers' && 'Dossier Store, Pricing & Access Manager'}
+              {activeTab === 'commerce' && 'Commerce Management'}
+                {activeTab === 'dossiers' && 'Dossier Store, Pricing & Access Manager'}
               {activeTab === 'community' && 'Expats Discussion Forum & Meetups'}
               {activeTab === 'feedback' && 'User Feedback, Ideas & Bug Triage'}
               {activeTab === 'accounting' && 'Accounting, Expenses & Revenue Ledger'}
@@ -1120,6 +1123,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               </span>
             </button>
 
+            <button onClick={() => setActiveTab('commerce')} aria-pressed={activeTab === 'commerce'}
+              className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-left text-xs font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors">
+              <BookOpen className="w-4 h-4 shrink-0"/> Commerce Management
+            </button>
             <button
               onClick={() => setActiveTab('dossiers')}
               className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
@@ -1303,7 +1310,9 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             ========================================================= */}
             {activeTab === 'overview' && (
               <>
-                {/* 5-Column Executive Platform Pulse Strip */}
+                <button onClick={() => setActiveTab('commerce')} className="w-full rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-950 p-4 flex flex-wrap justify-between gap-2 text-sm font-bold hover:bg-indigo-100 transition-colors">
+                  Commerce Management → <span className="font-medium">Storefront preview · Payments off</span>
+                </button>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                   <div
                     onClick={() => setActiveTab('users')}
@@ -3539,6 +3548,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
             ========================================================= */}
+            {activeTab === 'commerce' && <CommerceManagement manage={() => setActiveTab('dossiers')} />}
             {activeTab === 'dossiers' && (
               <AdminDossierManagerModule onOpenPdfModal={c => setPdfExportCountry(c)} />
             )}

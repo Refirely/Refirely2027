@@ -7,7 +7,7 @@ const monthly = 1499;
 const annual = 9900;
 const year = monthly * 12;
 const money = (cents: number) => '$' + (cents / 100).toFixed(2);
-const plans = [
+export const plans = [
   { name: 'Free Explorer', Icon: Compass, price: '$0', period: 'today', benefits: [
     'Browse country guides and compare costs', 'Try the FIRE calculator and visa checker',
     'Sign in to download free member editions',
