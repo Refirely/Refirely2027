@@ -31,22 +31,39 @@ const faq = [
 export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-[#faf8f4] to-slate-50 text-slate-900 pb-16">
-      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 text-white">
-        <div className="mx-auto max-w-6xl px-5 pt-12 pb-24 text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-teal-200">
-            <Sparkles size={15} className="text-amber-300" /> Pricing &amp; membership
+      <style>{`
+        @keyframes planEnter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+        @media(prefers-reduced-motion:no-preference){
+          .plan-reveal{animation:planEnter .6s cubic-bezier(.2,.7,.25,1) backwards}
+          .plan-reveal:nth-child(2){animation-delay:.09s}
+          .plan-reveal:nth-child(3){animation-delay:.18s}
+        }
+      `}</style>
+      <section className="bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-900 text-white">
+        <div className="mx-auto max-w-6xl px-5 pt-10 pb-24 grid lg:grid-cols-2 items-center gap-8">
+          <div className="plan-reveal">
+            <p className="flex gap-2 items-center text-xs font-bold uppercase tracking-widest text-teal-200">
+              <Sparkles size={16} className="text-amber-300"/> Pricing &amp; membership
+            </p>
+            <h1 className="my-4 text-4xl sm:text-5xl font-black tracking-tight leading-tight">Plan your <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-orange-300 to-pink-300">move abroad</span></h1>
+            <p className="text-slate-100 leading-relaxed max-w-lg">Start with a free country guide. Compare plans for exploring several destinations or taking a closer look at one.</p>
+            <div className="flex flex-wrap items-center gap-5 my-5 text-sm font-bold">
+              <a href="#plans" className="rounded-xl bg-white text-indigo-950 px-5 py-3 motion-safe:transition hover:bg-amber-100">Compare plans ↓</a>
+              <a href="/dossiers" className="text-teal-100 hover:underline">Browse dossiers →</a>
+            </div>
+            <p className="text-xs text-amber-200">Proposed prices in USD · Paid checkout is closed</p>
           </div>
-          <h1 className="my-4 text-3xl sm:text-5xl font-black tracking-tight">Plan your move abroad</h1>
-          <p className="mx-auto max-w-2xl text-slate-200 leading-relaxed">Explore for free today. Compare upcoming options for researching one country or shortlisting several destinations.</p>
-          <p className="mt-4 text-sm text-amber-200 font-semibold">Proposed prices in USD · Paid checkout is not yet available</p>
+          <div className="plan-reveal rounded-3xl bg-gradient-to-tr from-teal-300 via-sky-400 to-orange-300 p-1 shadow-xl">
+            <img src="/assets/og/scout-hop.jpg" width="1200" height="630" fetchPriority="high" alt="Two travellers planning a trip by the coast" className="block rounded-[20px] w-full h-auto"/>
+          </div>
         </div>
       </section>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-6">
-        <section aria-label="Compare memberships" className="relative -mt-14 grid gap-4 md:grid-cols-3">
+        <section id="plans" aria-label="Compare memberships" className="scroll-mt-28 relative -mt-14 grid gap-4 md:grid-cols-3">
           {plans.map(({name,Icon,price,period,benefits},i) => (
-            <article key={name} className={`rounded-2xl p-5 lg:p-7 bg-white shadow-sm border motion-safe:transition-transform motion-safe:hover:-translate-y-1 ${i===2?'border-teal-500 ring-1 ring-teal-500':'border-slate-200'}`}>
+            <article key={name} className={`plan-reveal rounded-2xl p-5 lg:p-7 bg-white shadow-lg shadow-slate-900/5 border border-t-4 ${['border-t-teal-500','border-t-indigo-500','border-t-orange-400'][i]} duration-300 motion-safe:transition-transform motion-safe:hover:-translate-y-1 ${i===2?'border-orange-200':'border-slate-200'}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <Icon className="text-indigo-700" aria-hidden="true" />
+                <Icon size={40} className={['bg-teal-50 text-teal-700 rounded-xl p-2','bg-indigo-50 text-indigo-700 rounded-xl p-2','bg-orange-50 text-orange-700 rounded-xl p-2'][i]} aria-hidden="true" />
                 <span className={`text-xs font-bold rounded-full px-3 py-1 ${i?'bg-amber-50 text-amber-900':'bg-emerald-50 text-emerald-800'}`}>{i?'Coming soon':'Available now'}</span>
               </div>
               <h2 className="mt-5 text-xl font-extrabold">{name}</h2>

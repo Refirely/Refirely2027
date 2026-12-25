@@ -841,7 +841,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
         {(['library','purchases'] as const).map(tab=><button key={tab} aria-pressed={activeTab===tab}
           onClick={()=>{handleSelectTab(tab);requestAnimationFrame(()=>document.getElementById('my-editions')?.scrollIntoView({block:'start'}))}}
           className="text-sm font-bold rounded-xl bg-white text-teal-950 px-4 py-3 hover:bg-teal-100 aria-pressed:bg-amber-200">{tab==='library'?'Open library':'View purchases'}</button>)}
-        <a href="/dossiers#portugal-planner" className="text-sm text-amber-200 font-bold p-2 hover:underline">Portugal planner →</a>
+        <a href="/dossier/portugal" className="text-sm text-amber-200 font-bold p-2 hover:underline">Portugal dossier →</a>
       </section>
 
       {/* STICKY MODULE NAVIGATION BAR — Always-Visible Responsive Grid (No Horizontal Scrolling Needed) */}

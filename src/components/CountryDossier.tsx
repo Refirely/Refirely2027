@@ -265,6 +265,8 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <a href="/dossiers" className="font-bold text-xs text-indigo-700 hover:underline">Dossier store</a>
+            <a href={'/dossier/'+encodeURIComponent(country.id)} className="font-bold text-xs text-teal-800 hover:underline">{country.name} PDF dossier →</a>
             {/* Share / Copy Dedicated Country URL Button */}
             <motion.button
               whileHover={{ y: -1 }}

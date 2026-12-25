@@ -27,7 +27,7 @@ export function CommerceManagement({manage}: {manage:()=>void}) {
     </header>
     <section aria-label="Launch review" className="grid gap-4 md:grid-cols-3">
       {[
-        ['Catalogue','Review Portugal','Check the public preview, budget planner and save button.','/dossiers#portugal-planner'],
+        ['Catalogue','Review Portugal','Check the public preview, contents and country guide.','/dossier/portugal'],
         ['Pricing','Compare offers','Check the displayed currencies and membership benefits.','/pricing'],
         ['Delivery','Review buyer guidance','Check download instructions and support details.','/delivery-policy']
       ].map(([label,title,copy,path])=><a key={label} href={path} target="_blank" rel="noopener noreferrer" className="p-5 border rounded-2xl border-slate-200 hover:border-teal-500 bg-white">

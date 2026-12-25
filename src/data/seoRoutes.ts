@@ -72,7 +72,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     title: 'Pricing & Membership | ReFIREly',
     description: 'Compare free access, proposed monthly and annual memberships, PDF credits and upcoming one-time country dossiers. Paid checkout is not yet available.',
     keywords: 'ReFIREly pricing, retirement membership, relocation dossiers, PDF credits',
-    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/scout-hop.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',
@@ -88,7 +88,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
       'Browse illustrated relocation and retirement PDF dossiers for 209 countries and territories. Preview sample chapters free and view multi-currency editions.',
     keywords:
       'retirement country dossiers PDF, relocation ebook store, expat country guide PDF, FIRE relocation dossier, Portugal Spain Thailand retirement PDF, ReFirely dossiers',
-    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
+    ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',
