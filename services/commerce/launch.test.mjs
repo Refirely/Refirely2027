@@ -13,10 +13,11 @@ test('Portugal single order gate and price',async()=>{
  const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({get:()=>({exists:!!lock,data:()=>lock}),create:(_,d)=>{lock=d}})};
  const orders={doc:()=>({create:d=>{row=d},get:()=>({data:()=>row})})};
  const api=async(path,data)=>{
- if(!data)return {status:'created',amount_paid:0};
+ if(!data)return {status:'created',amount_paid:0,attempts:0};
  count++;assert.equal(data.amount,99900);return {...data,id:'order_one',status:'created'}};
- const args={env:{PORTUGAL_OFFER:'single',KEY_SECRET:'fixture'},user,db,orders,api,pdf:async()=>{}};
+ const args={env:{PORTUGAL_OFFER:'single',KEY_ID:'rzp_live_fixture'},user,db,orders,api,pdf:async()=>{}};
  assert.equal((await start(args)).id,'order_one');
  assert.equal((await start(args)).id,'order_one');
+ assert.equal(await start({...args,api:async()=>({status:'attempted',amount_paid:0,attempts:1})}),null);
  row.state='Refunded';assert.equal(await start(args),null);assert.equal(count,1);
 });

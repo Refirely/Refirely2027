@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Live UPI attempt paused • 25 December 2026
+
+Razorpay reported website mismatch and zero captures. Bank debit or reversal unconfirmed. No merchant refund issued. Do not retry pending reconciliation. Approved Master object read permission granted. Cloud Run offer off and old POST /launch/pay verified 410. Health checkout false. Main c176c99 workflow 51798815844 passed. SDK now opens on refirely.com only. TypeScript and three restricted order and webhook tests passed. New checkout untested with money. Public launch remains blocked pending a successful end-to-end purchase and refund.
+
 ## Portugal restricted purchase • 25 December 2026
 
 Owner approved standard 41-page Master at ₹999. Main be31004 workflow 51796485219 passed. Mumbai deployment PORTUGAL_OFFER=single. Health checkout false, unauthenticated offer POST 401. Single-order gate fixture passed, commerce tests 12 passed and 2 skipped. Customer payment, library download, inbox confirmation and processed refund with revocation pending. Do not open public access before these succeed.

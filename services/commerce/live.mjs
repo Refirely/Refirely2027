@@ -1,4 +1,4 @@
-import {eligible,start,pay} from "./launch.mjs";
+import {eligible,start} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -232,7 +232,7 @@ createServer(async (req, res) => {
       res.setHeader("Cache-Control","public,max-age=15");
       return reply(200,publishedCache.changes);
     }
-    if(path==="/launch/pay"&&req.method==="POST")return await pay(req,res,env,orders,reply);
+    if(path==="/launch/pay"&&req.method==="POST")return reply(410);
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
     res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
