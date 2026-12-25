@@ -5,20 +5,26 @@
 ## Baseline
 Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilot verified customer and operator roles, test capture, signed payment and refund events, two matching PDF downloads, refund and access removal. The pilot briefly allowed a download during webhook delay. The deployed fix rechecks payment and has a regression test. Workspace Gmail accepted a separate review attachment and the recipient confirmed receipt. The full automatic purchase email still needs a hosted rehearsal. Checkout and the one-time attachment route were disabled.
 
+## Current checkpoint
+
+**Private release cb2edd5 • Cloud Run commerce-test-api-00006-jj4 • public checkout off.** Progress updates during active work sessions only. No recurring task. Review [test evidence](ops/verification.md), [Portugal findings](ops/portugal-review.md), [rights register](ops/rights-register.csv), [sender readiness](ops/sender.md) and [operations plan](ops/README.md). Check git history for later changes.
+
+**Next P0 decisions** — establish data and photograph rights or replace them, verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Resolve durable sender authorization before external delivery. Video KYC does not resolve these independent blockers.
+
 ## Phase A • before live activation
 
 | Work | Priority | Evidence and next acceptance check |
 |---|---|---|
 | A1 Source sync B22 | P1 | Done. GitHub received email commit 20bf3df. |
-| A2 Sender B07–08 | P0 | Test grant only. Validate durable Workspace consent before relying on it. |
-| A3 Product F03–04 B09 | P0 | Owner decision. 41 pages approved only for testing. Resolve the 49-page reference, content currency, licence and final pricing before publishing. |
-| A4 Customer frontend F02 F05 F09–10 | P0 | Private library and history verified. Production origin and customer data pending. |
-| A5 Backend B04–06 B13–14 B20 | P0 | Test adapter only. Keep pilot identities restricted. Require isolation, delivery, reconciliation and abuse checks. |
-| A6 Admin F11 B15–17 | P1 | Pilot status verified. Need order lookup, recovery, refund handling and compliant invoices. |
-| A7 Policies F07 F12 | P0 | Confirm business, tax, refunds, privacy, digital delivery, grievance, international sales and disclaimers with owner/adviser. |
-| A8 Protection F08 B10 B12 | P0 | Private PDF protected. Audit browser assets, premium research and rules before selling. |
-| A9 Operations B18–19 B21 B23 | P1 | Verify monitoring, alert delivery, budget, backups, restore and rollback. |
-| A10 QA F06 F13–16 | P1 | Check mobile, desktop, browsers, SEO, navigation, performance and accessibility. |
+| A2 Sender B07–08 | P0 | Tested separately. Temporary external Gmail consent. Workspace-only plan prepared. No publishing change. Hosted automatic purchase-to-mail acceptance pending. |
+| A3 Product F03–04 B09 | P0 | Reviewed 41-page candidate. Hold for rights, source and layout clearance. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
+| A4 Customer frontend F02 F05 F09–10 | P0 | Built and tested. Support links, order detail and library access. Same-origin account adapter disabled on static Pages until a production API is routed. |
+| A5 Backend B04–06 B13–14 B20 | P0 | Private revision deployed. Two-buyer separation, mail routing, admin controls, rate limits and refund checks tested locally. Enrollment unchanged. Production onboarding, edge protection, scheduled recovery and data isolation remain. |
+| A6 Admin F11 B15–17 | P1 | Read-only order search and delivery status deployed privately. Mock admin UI passed. Verify signed-in hosted view. No live refund execution, invoice generation or settlement accounting. |
+| A7 Policies F07 F12 | P0 | Prelaunch policies reviewed. Public terms describe proposed services. Owner/adviser validation of tax, grievance contact, buyer rights and timeline still due. |
+| A8 Protection F08 B10 B12 | P0 | Public build scan passed. Paid-only research separation, photo/data licences and independent security review outstanding. |
+| A9 Operations B18–19 B21 B23 | P1 | Prepared only, as requested. Daily backup with seven-day retention, disabled alert template, restore and rollback instructions. No billing changes. No restore performed. |
+| A10 QA F06 F13–16 | P1 | 9 tests passed. 3 mobile-width engines, 16 Chromium layout checks, 526 sitemap entries. Physical devices, accessibility and real performance follow-up remain. |
 
 ## After Phase A
 - **B • P0** B01–03 B11 F01. Owner completes KYC and bank activation. Isolate production data, keys and signed webhooks. Validate approved pricing and final file. Explicit authorization for live purchase, invoice, email, library, settlement, refund and revocation.

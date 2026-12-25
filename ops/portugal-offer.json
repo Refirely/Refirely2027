@@ -1,0 +1,9 @@
+{
+  "sku": "portugal-master",
+  "status": "planning",
+  "enabled": false,
+  "reviewPages": 41,
+  "catalogueMinorUnits": {"INR": 249900, "USD": 3499, "EUR": 3499},
+  "promotion": {"market":"IN", "currency":"INR", "amountMinor":99900, "startsAt":null, "endsAt":null},
+  "commercialDigest": null
+}
