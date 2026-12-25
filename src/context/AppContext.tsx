@@ -2033,7 +2033,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         selectedPublicProfileAccount.id;
       const shareUrl = getPublicProfileUrl(preferredSlug);
       const currentFull = window.location.pathname + window.location.search;
-    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
       if (isPopStateNavigationRef.current) {
         isPopStateNavigationRef.current = false;
         return;
@@ -2058,7 +2057,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else if (pendingPublicProfileSlug) {
       const shareUrl = getPublicProfileUrl(pendingPublicProfileSlug);
       const currentFull = window.location.pathname + window.location.search;
-    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
       if (currentFull !== shareUrl && !window.location.search.includes('profile=') && !window.location.pathname.startsWith('/expat/')) {
         try {
           window.history.pushState({ view: 'public-profile', profileSlug: pendingPublicProfileSlug }, '', shareUrl);
