@@ -1,5 +1,5 @@
 import {OrderDesk} from './OrderDesk';
-import {accountEnabled} from './AccountLibrary';
+import {accountEnabled,accountOrigin} from './AccountLibrary';
 import { CommerceManagement } from './CommerceManagement';
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
@@ -3550,7 +3550,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
             ========================================================= */}
-            {activeTab === 'commerce' && accountEnabled && firebaseUser && <OrderDesk key={firebaseUser.uid} user={firebaseUser} origin=""/>}
+            {activeTab === 'commerce' && accountEnabled && firebaseUser && <OrderDesk key={firebaseUser.uid} user={firebaseUser} origin={accountOrigin}/>}
             {activeTab === 'commerce' && <CommerceManagement manage={() => setActiveTab('dossiers')} />}
             {activeTab === 'dossiers' && (
               <AdminDossierManagerModule onOpenPdfModal={c => setPdfExportCountry(c)} />

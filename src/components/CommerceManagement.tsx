@@ -2,11 +2,11 @@ import React, {useState} from 'react';
 import {plans} from './PricingPage';
 
 const sections = {
-  'Orders': ['Order management','Order numbers, payment confirmations and refunds require a connected order service.'],
-  'Purchase history': ['Customer purchase history','Verified purchases will appear here once account records are connected. Library bookmarks are excluded.'],
+  'Orders': ['Order management','Search the latest 200 orders below by reference or status.'],
+  'Purchase history': ['Customer purchase history','Customers can see their own purchases in My Dashboard. Library bookmarks are excluded.'],
   'Subscriptions': ['Plan preview','Recurring billing and member access changes are off.'],
-  'Email delivery': ['Transactional emails','hola@refirely.com · Private delivery tested. Public order emails are off.'],
-  'Sales': ['Revenue and sales','Sales totals and refunds are unavailable until verified payments are connected.'],
+  'Email delivery': ['Transactional emails','hola@refirely.com · Verified purchases receive a secure My Library link.'],
+  'Sales': ['Revenue and sales','Review individual refunds below. Revenue totals are not yet available.'],
   'Comparison access': ['Comparison access preview','Choose a visitor type to review the rules. This preview leaves public access unchanged.'],
 };
 type Section = keyof typeof sections;
@@ -21,7 +21,7 @@ export function CommerceManagement({manage}: {manage:()=>void}) {
     <header className="bg-slate-950 rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
       <div><p className="text-xs font-bold text-amber-300">Preview · Checkout off</p>
         <h2 className="text-xl font-black mt-1">Commerce Management</h2>
-        <p className="text-sm text-slate-300 mt-2">Free access continues. Orders and email delivery are offline.</p>
+        <p className="text-sm text-slate-300 mt-2">Public sales are closed. Review existing orders in Order support.</p>
       </div>
       <button onClick={manage} className="bg-white hover:bg-indigo-50 transition-colors text-indigo-900 rounded-xl px-4 py-3 text-sm font-bold">Pricing &amp; promotions →</button>
     </header>
