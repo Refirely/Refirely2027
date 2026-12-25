@@ -1,3 +1,4 @@
+import {useReleases,mergeRelease,money,type Release} from './CommercialCatalog';
 import {PortugalOffer} from './PortugalOffer';
 import {SaveEdition, ReadingList} from './ReadingList';
 import React, { useMemo, useState } from 'react';
@@ -46,18 +47,19 @@ function estimateQuickPageCount(countryId: string): number {
 
 const StorefrontBookCard: React.FC<{
   product: ResolvedDossierProduct;
+  release?: Release;
   currency: DossierCurrency;
   index: number;
   onOpen: () => void;
-}> = ({ product, currency, index, onOpen }) => {
+}> = ({ product, currency, index, onOpen, release }) => {
   const { country } = product;
-  const portugal = product.countryId === 'portugal';
+
   const priceInfo = product.prices[currency];
   const freeAccess = product.accessMode === 'public_free' || product.accessMode === 'registered_free';
   const isPaidHolding =
     product.accessMode === 'paid_premium' && !priceInfo.isFree && !product.isCheckoutReady;
 
-  const ctaLabel = portugal ? "View Portugal Master" :
+  const ctaLabel = release ? 'View '+country.name+' Master' :
     product.accessMode === 'public_free'
       ? 'Open free edition'
       : product.accessMode === 'registered_free'
@@ -70,7 +72,7 @@ const StorefrontBookCard: React.FC<{
       ? 'View edition'
       : 'Preview edition';
 
-  const badgeText = portugal ? "Launch offer" :
+  const badgeText = release ? 'Master edition' :
     product.badge ||
     (!freeAccess && priceInfo.hasPromoDiscount && priceInfo.promoLabel
       ? priceInfo.promoLabel
@@ -86,10 +88,10 @@ const StorefrontBookCard: React.FC<{
       <div className="relative w-full flex flex-col items-center">
         <DossierBookShowcase
           country={country}
-          pageCount={estimateQuickPageCount(country.id)}
+          pageCount={release?.pages??estimateQuickPageCount(country.id)}
           variant="shelf"
           onOpenEdition={onOpen}
-          coverSubtitle={portugal ? 'Master' : product.editionLabel}
+          coverSubtitle={release ? 'Master' : product.editionLabel}
           badgeText={badgeText}
           floatDelay={floatDelay}
         />
@@ -109,17 +111,17 @@ const StorefrontBookCard: React.FC<{
               priceInfo.isFree ? 'text-emerald-700' : 'text-slate-900'
             }`}
           >
-            {portugal ? ({INR:'₹999',USD:'US$17.49',EUR:'€17.49'} as Record<string,string>)[currency] || 'View pricing' : formatDossierPrice(priceInfo.effective, currency)}
+            {release ? money(release.prices,currency) : formatDossierPrice(priceInfo.effective, currency)}
           </span>
-          {!portugal && !freeAccess && priceInfo.hasPromoDiscount && (
+          {!release && !freeAccess && priceInfo.hasPromoDiscount && (
             <span className="text-[11px] text-slate-400 line-through tabular-nums font-mono">
               {formatDossierPrice(priceInfo.base, currency)}
             </span>
           )}
         </div>
 
-        <p className="text-xs text-slate-600 font-medium">{portugal?'Master · 41 pages':product.editionLabel} · Digital PDF</p>
-        {!portugal && isPaidHolding && (
+        <p className="text-xs text-slate-600 font-medium">{release?'Master · '+release.pages+' pages':product.editionLabel} · Digital PDF</p>
+        {!release && isPaidHolding && (
           <p className="text-[10px] font-semibold text-amber-700 flex items-center justify-center gap-1">
             <Lock className="w-2.5 h-2.5" />
             <span>Checkout launching soon</span>
@@ -188,14 +190,15 @@ export const DossiersStorefrontPage: React.FC = () => {
   const promoActive = isPromoCurrentlyActive(promo, now);
   const discount = promoActive ? (promo.makeAllFree ? 100 : promo.discountPercent ?? 0) : 0;
 
+  const {items,paused}=useReleases();
   const publishedProducts = useMemo(
     () =>
       resolveAllDossierProducts(
         countries,
         dossierStoreSettings,
         dossierCatalogOverrides, now
-      ).filter(p => p.isVisibleOnStorefront),
-    [countries, dossierStoreSettings, dossierCatalogOverrides, now]
+      ).map(p=>mergeRelease(p,items.get(p.countryId))).filter(p => p.isVisibleOnStorefront&&!paused.includes(p.countryId)),
+    [countries, dossierStoreSettings, dossierCatalogOverrides, now,items,paused]
   );
 
   const continents = useMemo(() => {
@@ -372,7 +375,7 @@ export const DossiersStorefrontPage: React.FC = () => {
               >
                 <DossierBookShowcase
                   country={featuredProducts[0].country}
-                  pageCount={estimateQuickPageCount(featuredProducts[0].countryId)}
+                  pageCount={items.get(featuredProducts[0].countryId)?.pages??estimateQuickPageCount(featuredProducts[0].countryId)}
                   variant="cover"
                   onOpenEdition={() => navigateToDossierPdf(featuredProducts[0].countryId)}
                   coverSubtitle={featuredProducts[0].editionLabel}
@@ -556,7 +559,7 @@ export const DossiersStorefrontPage: React.FC = () => {
         {displayedProducts.length > 0 ? (
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12 pt-2">
             {displayedProducts.map((product, index) => (
-              <StorefrontBookCard
+              <StorefrontBookCard release={items.get(product.countryId)}
                 key={product.countryId}
                 product={product}
                 currency={dossierDisplayCurrency}

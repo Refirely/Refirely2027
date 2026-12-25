@@ -4,7 +4,7 @@ COPY package*.json ./
 COPY transactional.mjs receipt-logo.png ./
 RUN chmod 644 transactional.mjs receipt-logo.png
 RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-COPY launch.mjs regions.json countries.mjs live.mjs live-orders.mjs live-catalog.mjs published-editions.json pilot-config.json ./
-RUN chmod 644 launch.mjs regions.json countries.mjs live.mjs live-orders.mjs live-catalog.mjs published-editions.json pilot-config.json
+COPY launch.mjs releases.mjs recovery.mjs regions.json countries.mjs live.mjs live-orders.mjs live-catalog.mjs published-editions.json pilot-config.json ./
+RUN chmod 644 launch.mjs releases.mjs recovery.mjs regions.json countries.mjs live.mjs live-orders.mjs live-catalog.mjs published-editions.json pilot-config.json
 USER node
 CMD ["node","live.mjs"]

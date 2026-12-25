@@ -18,7 +18,8 @@ export async function loadDossiers(signal: AbortSignal, session: {uid: string; g
       signal.throwIfAborted();
       const link = document.createElement('a');
       link.href = URL.createObjectURL(pdf);
-      link.download = id.length===64?'ReFIREly-Standard.pdf':'ReFIREly-Portugal-Master.pdf';
+      const country=String(orders.find(o=>o.id===id)?.countryId||'country').replace(/[^a-z0-9-]/gi,'');
+      link.download=id.length===64?'ReFIREly-Standard.pdf':'ReFIREly-'+country.replace(/^[a-z]/,c=>c.toUpperCase())+'-Master.pdf';
       link.click();
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     },

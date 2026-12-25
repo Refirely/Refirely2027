@@ -33,7 +33,7 @@ const actions = {
   Processing: 'Payment confirmed. We’re preparing your PDF.',
   Pending: 'Waiting for payment confirmation. Please avoid paying again.',
   Refunded: 'This order no longer provides access.',
-  'Under review': 'Partial refund under review. Contact hola@refirely.com for help.',
+  'Under review': 'This transaction is under review. Please do not pay again. Contact hola@refirely.com for help.',
   Expired: 'The payment window expired. No PDF was issued.',
   Failed: 'Payment was unsuccessful. No PDF was issued.',
 };
@@ -111,6 +111,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
               </div>
             </details>}
             <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
+            {!library && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-sm">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
             {library ? <button type="button" className={button} disabled={!!busy} onClick={() => download(o)}>
               <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
             </button> : o.status === 'Ready' && <button type="button" className={button} onClick={() => { setSelected(o.id); select('library'); }}>View in My Library</button>}

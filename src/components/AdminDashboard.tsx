@@ -1,3 +1,4 @@
+import {ReleaseManager} from './ReleaseManager';
 import {ResearchEditor} from './ResearchEditor';
 import {OrderDesk} from './OrderDesk';
 import {accountEnabled,accountOrigin} from './AccountLibrary';
@@ -3540,6 +3541,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
             ========================================================= */}
+            {activeTab === 'commerce' && firebaseUser && <ReleaseManager user={firebaseUser} countries={countries}/>}
             {activeTab === 'commerce' && accountEnabled && firebaseUser && <OrderDesk key={firebaseUser.uid} user={firebaseUser} origin={accountOrigin}/>}
             {activeTab === 'commerce' && <CommerceManagement manage={() => setActiveTab('dossiers')} />}
             {activeTab === 'dossiers' && (

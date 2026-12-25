@@ -1,3 +1,5 @@
+import {useReleases,money} from './CommercialCatalog';
+import {accountOrigin} from './AccountLibrary';
 import {PortugalOffer} from './PortugalOffer';
 import {ResidenceFields,useResidence} from './ResidenceFields';
 import {SaveEdition} from './ReadingList';
@@ -108,7 +110,10 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   );
 
   const activeCurrencyPrice = resolvedProduct.prices[dossierDisplayCurrency];
-  const portugal = country.id === 'portugal';
+  const catalog=useReleases();
+  const commercial=catalog.items.get(country.id);
+  const offerId=country.id+'-offer';
+  const unavailable=!commercial && (catalog.state!=='ready'||catalog.paused.includes(country.id));
   const isFreeByAccessMode =
     resolvedProduct.accessMode === 'public_free' ||
     resolvedProduct.accessMode === 'registered_free';
@@ -122,7 +127,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     !resolvedProduct.isCheckoutReady &&
     !isOwnerAdmin;
   const isFullPdfDisabled =
-    isDownloadBlockedByStatus || isPreviewOnlyBlocked || isPaidCheckoutPending;
+    unavailable || isDownloadBlockedByStatus || isPreviewOnlyBlocked || isPaidCheckoutPending;
   const isPublicFreeMode = resolvedProduct.accessMode === 'public_free';
   const accessMeta = DOSSIER_ACCESS_MODE_META[resolvedProduct.accessMode];
 
@@ -543,7 +548,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   });
 
   const handleDownloadPdf = async () => {
-    if(portugal){document.getElementById('portugal-offer')?.scrollIntoView({block:'center'});return;}
+    if(commercial){document.getElementById(offerId)?.scrollIntoView({block:'center'});return;}
     if (isFullPdfDisabled) return;
     if (isPublicFreeMode || isOwnerAdmin) {
       await executeAuthorizedPdfDownload(true);
@@ -589,6 +594,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreePreview = async () => {
+    if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/preview');return;}
     setIsGeneratingPreview(true);
     setPreviewSuccess(false);
     setExportError(null);
@@ -604,6 +610,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreeIndex = async () => {
+    if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/contents');return;}
     setIsGeneratingIndex(true);
     setIndexSuccess(false);
     setExportError(null);
@@ -626,7 +633,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <nav className="flex flex-wrap gap-x-4 gap-y-1 py-2 text-sm font-bold" aria-label="Dossier navigation">
             <a href="/dossiers" className="inline-flex items-center gap-1 text-indigo-700 hover:underline"><ArrowLeft size={16}/> Dossier store</a>
             <a href={'/country/'+encodeURIComponent(country.id)} className="text-teal-800 hover:underline">{country.name} country guide →</a>
-            {country.id==='portugal'&&<a className="text-indigo-800 underline" href="#portugal-offer">Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49 →</a>}
+            {commercial&&<a className="text-indigo-800 underline" href={'#'+offerId}>{country.name} Master · {commercial.pages} pages · {money(commercial.prices,dossierDisplayCurrency)} →</a>}
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -634,7 +641,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.updated}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-800">{portugal ? '41 pages' : `About ${estimatedPageCount} pages`}</span>
+            <span className="font-semibold text-slate-800">{commercial ? commercial.pages+' pages' : `About ${estimatedPageCount} pages`}</span>
           </div>
         </div>
       </div>
@@ -651,9 +658,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <div className="lg:col-span-5 flex flex-col items-center">
               <DossierBookShowcase
                 country={country}
-                pageCount={portugal ? 41 : estimatedPageCount}
+                pageCount={commercial ? commercial.pages : estimatedPageCount}
                 variant="cover"
-                coverSubtitle={portugal ? 'Master' : resolvedProduct.editionLabel}
+                coverSubtitle={commercial ? 'Master' : resolvedProduct.editionLabel}
                 onOpenEdition={handleDownloadPdf}
               />
               <div className="mt-6 w-full max-w-sm rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 p-5 text-white">
@@ -663,7 +670,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <li><strong className="text-amber-200">Healthcare</strong> · Routine care, insurance and emergency contacts</li>
                   <li><strong className="text-amber-200">Living costs</strong> · Compare single and couple budgets across three lifestyles</li>
                 </ul>
-                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">{portugal ? 'Explore the chapters ↓' : 'Choose chapters for your PDF ↓'}</a>
+                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">{commercial ? 'Explore the chapters ↓' : 'Choose chapters for your PDF ↓'}</a>
               </div>
             </div>
 
@@ -679,7 +686,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     className="w-7 h-5 rounded-[2px] ring-1 ring-slate-200 shrink-0"
                   />
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-700">
-                    {country.region} · {portugal ? 'Master' : resolvedProduct.editionLabel}
+                    {country.region} · {commercial ? 'Master' : resolvedProduct.editionLabel}
                   </span>
                 </div>
 
@@ -694,8 +701,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
                 {/* Quiet editorial metadata strip */}
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
-                  <span className="font-semibold text-slate-900">{portugal ? '41 pages' : `About ${estimatedPageCount} pages`}</span>
-                  {!portugal && <>
+                  <span className="font-semibold text-slate-900">{commercial ? commercial.pages+' pages' : `About ${estimatedPageCount} pages`}</span>
+                  {!commercial && <>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>{activeSectionsCount} Modules Selected</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
@@ -708,9 +715,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
               {/* Action Card */}
               <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
-                {portugal ? (
-                  <div id="portugal-offer" className="scroll-mt-24">
-                    <PortugalOffer />
+                {unavailable ? <p role="status">{catalog.state==='loading'?'Checking edition availability…':'Edition unavailable.'} <button className="underline" onClick={catalog.refresh}>Refresh availability</button></p> : commercial ? (
+                  <div id={offerId} className="scroll-mt-24">
+                    <PortugalOffer key={country.id} product={commercial} />
                   </div>
                 ) : <>
                 {/* Commercial Edition & Pricing Strip */}
@@ -718,7 +725,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-extrabold text-slate-900">
-                        {portugal ? 'Master' : resolvedProduct.editionLabel}
+                        {commercial ? 'Master' : resolvedProduct.editionLabel}
                       </span>
                       {resolvedProduct.badge && (
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
@@ -940,7 +947,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 </>}
 
                 <p className="text-sm font-bold text-slate-800">Try a sample without signing in</p>
-                <p className="text-xs text-slate-600 leading-relaxed">Read six illustrated pages or download the one-page contents list to check which chapters you need.</p>
+                <p className="text-xs text-slate-600 leading-relaxed">Download the preview and contents to explore the chapters before you buy.</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
@@ -954,7 +961,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         ? 'Building...'
                         : previewSuccess
                         ? 'Preview Ready ✓'
-                        : 'Free 6-Page Preview'}
+                        : commercial&&country.id!=='portugal'?'Free preview':'Free 6-Page Preview'}
                     </span>
                   </button>
 
@@ -970,11 +977,11 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         ? 'Building...'
                         : indexSuccess
                         ? 'Index Ready ✓'
-                        : 'Free 1-Page Index'}
+                        : commercial&&country.id!=='portugal'?'Free contents':'Free 1-Page Index'}
                     </span>
                   </button>
 
-                  {!portugal && (
+                  {!commercial && (
                   <button
                     type="button"
                     onClick={handleBrowserPrint}
@@ -992,7 +999,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 )}
 
                 <SaveEdition id={country.id} name={country.name}/>
-                {!portugal && <>
+                {!commercial && <>
                 {exportSuccess ? (
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -1036,7 +1043,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <div className="md:border-l md:border-slate-200 md:pl-6">
             <h2 className="font-bold text-slate-900">Comparing several destinations?</h2>
             <p className="my-2 text-sm leading-relaxed text-slate-600">
-              {portugal ? 'Portugal Master is a one-time purchase. No subscription is required.' : <>Compare the proposed one-time purchase for {country.name} with monthly and annual plans covering 209 destinations. Paid checkout is coming soon.</>}
+              {unavailable?'Check availability above.':commercial ? country.name+' Master is a one-time purchase. No subscription is required.' : <>Compare the proposed one-time purchase for {country.name} with monthly and annual plans covering 209 destinations. Paid checkout is coming soon.</>}
             </p>
             <a className="text-sm font-bold text-indigo-700 hover:underline" href="/pricing">Compare membership plans →</a>
           </div>
@@ -1127,7 +1134,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               <div className="flex items-center gap-2 text-indigo-700">
                 <SlidersHorizontal className="w-4 h-4 shrink-0" />
                 <span className="text-xs font-bold uppercase tracking-[0.14em]">
-                  {portugal ? 'Chapter overview' : 'Table of Contents & Custom Chapters'}
+                  {commercial ? 'Chapter overview' : 'Table of Contents & Custom Chapters'}
                 </span>
               </div>
               <h2 className="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -1135,7 +1142,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               </h2>
             </div>
 
-            {!portugal && (
+            {!commercial && (
             <button
               type="button"
               onClick={selectAllChapters}
@@ -1158,7 +1165,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       : 'bg-slate-50/70 border-slate-200/80 opacity-65 hover:opacity-90'
                   }`}
                 >
-                  {!portugal && (
+                  {!commercial && (
                   <input
                     type="checkbox"
                     checked={checked}
@@ -1217,10 +1224,10 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               {country.name} Dossier
             </p>
             <p className="text-[11px] text-slate-500 truncate">
-              {portugal ? 'Master · 41 pages' : `About ${estimatedPageCount} pages · ${activeSectionsCount} modules`}
+              {commercial ? 'Master · '+commercial.pages+' pages' : `About ${estimatedPageCount} pages · ${activeSectionsCount} modules`}
             </p>
           </div>
-          {portugal ? <a href="#portugal-offer" className="rounded-xl bg-teal-800 text-white font-bold text-sm px-4 py-3">View offer</a> : (
+          {unavailable?<span>Check availability</span>:commercial ? <a href={'#'+offerId} className="rounded-xl bg-teal-800 text-white font-bold text-sm px-4 py-3">View offer</a> : (
           <button
             type="button"
             onClick={handleDownloadPdf}

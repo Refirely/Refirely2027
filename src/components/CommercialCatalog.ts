@@ -1,0 +1,48 @@
+import {useEffect,useState} from 'react';
+import {accountOrigin} from './AccountLibrary';
+import type {DossierCurrency,ResolvedDossierProduct} from '../types/dossierCatalog';
+
+export type Prices = Record<DossierCurrency,number>;
+export interface Release {
+ revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
+}
+export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v2.12',pages:41,
+ prices:{INR:99900,USD:1749,EUR:1749},regular:{INR:249900,USD:3499,EUR:3499}};
+export const currencies:DossierCurrency[]=['INR','EUR','USD'];
+export function money(prices:Prices,c:DossierCurrency){
+ const n=prices[c];
+ return {INR:'₹',USD:'US$',EUR:'€'}[c]+(n/100).toFixed(n%100?2:0);
+}
+
+export function useReleases(){
+ const [state,set]=useState<'loading'|'error'|'ready'>(accountOrigin?'loading':'ready');
+ const [retry,reload]=useState(0);
+ const [items,put]=useState<Map<string,Release>>(()=>new Map([['portugal',portugal]]));
+ const [paused,pause]=useState<string[]>([]);
+ useEffect(()=>{
+   if(!accountOrigin)return;
+   let active=true;
+   set('loading');
+   (async()=>{
+     const r=await fetch(accountOrigin+'/api/catalog',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)});
+     if(!r.ok)throw Error();
+     const {products,paused=[]}=await r.json();
+     const releases=new Map([['portugal',portugal]]);
+     for(const p of products){
+       if(p.countryId==='portugal')continue;
+       if(!Number.isSafeInteger(p.revision)||!/^[a-z0-9-]+$/.test(p.countryId)||!p.name||!p.version||!Number.isSafeInteger(p.pages)||p.pages<1||
+         !currencies.every(k=>Number.isSafeInteger(p.prices[k])&&p.prices[k]>0&&Number.isSafeInteger(p.regular[k])&&p.regular[k]>=p.prices[k]))throw Error();
+       releases.set(p.countryId,p);
+     }
+     if(active){put(releases);pause(paused);set('ready')}
+   })().catch(()=>{if(active)set('error')});
+   return ()=>{active=false};
+ },[retry]);
+ return {items,paused,state,refresh:()=>reload(x=>x+1)};
+}
+export function mergeRelease(p:ResolvedDossierProduct,item?:Release):ResolvedDossierProduct{
+ if(!item)return p;
+ const prices={...p.prices};
+ for(const c of currencies)prices[c]={effective:item.prices[c]/100,base:item.regular[c]/100,isFree:false,hasPromoDiscount:item.regular[c]>item.prices[c]};
+ return {...p,prices,isCheckoutReady:true,accessMode:'paid_premium',tierId:'master',isVisibleOnStorefront:true,editionLabel:'Master',featured:true,sortOrder:-1};
+}

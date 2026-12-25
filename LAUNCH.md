@@ -175,3 +175,8 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - Razorpay live settings confirmed International Cards enabled for Payment Gateway. Revision commerce-live-api-00015-fex verified at zero traffic (health enabled, anonymous request from site origin rejected), then promoted to 100%, staging tag removed.
 - Same signed-in buyer with a pending INR order reached Razorpay Cards at $17.49 (US), then €17.49 (Germany) after closing and reopening checkout. Both stopped before entering details or submitting payment. No charge, refund or settlement test. Country selector restored.
 - Server checks earlier reservations, payment attempts and currency, reuses matching orders, serializes changes and sends second captures to review. Old gateway orders are not cancelled. Close prior tabs before switching. Six reserved quotes per buyer maximum. Commerce tests 28 passed, 2 skipped (draft workflow, private attachment).
+
+### A and B implementation checkpoint
+- Backend recovery and multi-country release code, storefront, account and admin publishing changes prepared. 38 commerce tests passed and two skipped (Firestore publication and private attachment). TypeScript passed. Simulated mobile Portugal INR, Spain EUR and USD and admin save/publish/pause passed. No live purchases or refunds. Pending deployment checks.
+- [Production recovery plan](ops/live-recovery.md) includes opt-in backups, alerting and scheduled reconciliation. No new paid resources or permissions activated. Ambiguous Gmail sends require manual review.
+- [Spain and Thailand evidence](ops/spain-thailand-review.md) records primary sources, legacy benchmark dependencies, regulatory conflicts and media rights. Both remain off sale.

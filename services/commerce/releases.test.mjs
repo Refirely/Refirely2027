@@ -1,0 +1,70 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {change,listing,readFile,release,validate} from './releases.mjs';
+import {start,blocked} from './launch.mjs';
+import {total,reconcile} from './live-orders.mjs';
+import {message} from './transactional.mjs';
+const bytes=k=>Buffer.from('%PDF-'+k);
+const hash=k=>createHash('sha256').update(bytes(k)).digest('hex');
+const draft={name:'Spain',countryId:'spain',pages:44,version:'v1.0',prices:{INR:99000,EUR:1675,USD:1899},
+ regular:{INR:249900,EUR:3499,USD:3499},sha256:hash('none'),previewSha256:hash('preview'),
+ contentsSha256:hash('contents'),reviewed:'2025-01-01',rightsApproved:true};
+const bucket={file:key=>({download:async()=>[bytes(key.split('/')[3])]})};
+function fixture(){
+ const refs=new Map();
+ function doc(key){
+   if(!refs.has(key))refs.set(key,{id:key.split('/').pop(),get(){return {data:()=>this.row}},
+     collection:id=>collection(key+'/'+id),create(row){assert(!this.row);this.row=row}});
+   return refs.get(key);
+ }
+ function collection(k){return {doc:id=>doc(k+'/'+id)}}
+ const db={collection,runTransaction:fn=>fn({get:d=>d.get(),create:(d,r)=>d.create(r),
+   set:(d,r,o)=>d.row=o?.merge?{...d.row,...r}:r,update:(d,r)=>Object.assign(d.row,r)})};
+ const orders={...collection('orders'),where:()=>({get:()=>({docs:[...refs.values()].filter(d=>d.id.startsWith('order_')).map(d=>({id:d.id,data:()=>d.row}))})})};
+ const productRef=doc('commerceProducts/spain');
+ const call=(action,revision,d=draft,b=bucket)=>change(db,b,'spain',{action,revision,draft:d},'operator');
+ return {call,db,orders,productRef};
+}
+test('publish checks review, roles, immutable samples, pinned files and stale admin updates',async()=>{
+ const {call,productRef}=fixture();
+ assert.throws(()=>validate(draft,'portugal',true));
+ assert.throws(()=>validate({...draft,rightsApproved:false},'spain',true));
+ assert.throws(()=>validate({...draft,previewSha256:draft.sha256},'spain',true));
+ assert.throws(()=>validate({...draft,prices:{...draft.prices,USD:-1}},'spain'));
+ assert.equal((await call('save',0)).live,false);
+ assert.equal(await call('publish',0),null);
+ await assert.rejects(call('publish',1,draft,{file:()=>({download:async()=>[bytes('none')]})}));
+ assert.equal((await call('publish',1)).live,true);
+ assert.equal(listing(productRef.row.published).sha256,undefined);
+ assert.deepEqual(await readFile(bucket,draft,'preview'),bytes('preview'));
+ assert.equal((await call('pause',2)).live,false);
+});
+test('independent country, immutable quote, captured amount, personalised receipt and pause',async()=>{
+ const {call,db,orders,productRef}=fixture();
+ await call('save',0);await call('publish',1);
+ let remote;
+ const api=async(path,data)=>{
+   if(data)return remote={...data,id:'order_1',status:'created',amount_paid:0,attempts:0};
+   if(path.endsWith('/refunds'))return {items:[]};
+   if(path==='payments/pay_1')return {id:'pay_1',order_id:'order_1',status:'captured',captured:true,amount:1675,currency:'EUR',amount_refunded:0};
+   return remote;
+ };
+ const args={env:{PORTUGAL_OFFER:'public',KEY_ID:'rzp_live_fixture'},user:{uid:'buyer',email_verified:true,email:'buyer@example.invalid'},
+   db,orders,api,pdf:async r=>assert.equal(r.editionId,release(draft).id),billingCountry:'DE',product:draft,revision:2,productRef};
+ const result=await start(args);
+ assert.equal(result.amount,1675);
+ assert.deepEqual(await start(args),result);
+ const row=orders.doc(result.id).row;
+ await call('pause',2);
+ assert.equal(await start(args),null);
+ Object.assign(remote,{status:'paid',amount_paid:1675});
+ assert.equal(await reconcile(result.id,row,'pay_1',api),'Ready');
+ assert.equal(total(row),'€16.75');
+ const html=message({country:row.product.name,charge:total(row),order:result.id,to:row.email,version:draft.version,pages:44}).html;
+ assert.match(html,/Spain Master/);assert.doesNotMatch(html,/Portugal/);
+ row.state='Ready';
+ assert.equal(blocked(row,draft),true);
+ assert.equal(blocked(row,undefined),false);
+ assert.equal(blocked(row,{countryId:'thailand'}),false);
+});

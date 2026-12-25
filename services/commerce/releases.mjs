@@ -1,0 +1,74 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
+import {edition} from './live-catalog.mjs';
+
+export function country(id){
+ assert(typeof id==='string' && /^[a-z][a-z0-9-]{1,63}$/.test(id) && id!=='portugal');
+ return id;
+}
+export function validate(d,id,approve=false){
+ assert(d?.countryId===country(id));
+ assert(typeof d.name==='string' && /^[\p{L}][\p{L} .’'()-]{1,64}$/u.test(d.name));
+ assert(typeof d.version==='string' && /^v\d{1,4}\.\d{1,4}$/.test(d.version));
+ assert(Number.isInteger(d.pages)&&d.pages>10&&d.pages<=1000);
+ for(const key of ['INR','USD','EUR']){
+  const n=d.prices[key],r=d.regular[key];
+  assert(Number.isSafeInteger(n)&&Number.isSafeInteger(r)&&n>=100&&r>=n&&r<=10000000);
+ }
+ assert(typeof d.rightsApproved==='boolean');
+ if(approve){
+  assert(d.rightsApproved&&/^\d{4}-\d\d-\d\d$/.test(d.reviewed));
+  const date=new Date(d.reviewed);
+  assert(+date<=Date.now() && date.toISOString().slice(0,10)===d.reviewed);
+  const hashes=[d.sha256,d.previewSha256,d.contentsSha256];
+  assert(new Set(hashes).size===3 && hashes.every(h=>typeof h==='string'&&/^[a-f0-9]{64}$/.test(h)));
+ }
+ return d;
+}
+export function release(d){
+ validate(d,d.countryId,true);
+ const id=[d.countryId,d.version,'none',d.sha256].join('/');
+ const item={...d,variant:'none',approved:true,onSale:true};
+ edition(id,true,{[id]:item});
+ return {id,item};
+}
+export function listing(d){
+ const {name,version,pages,prices,regular,countryId}=d;
+ const base='/api/samples/'+countryId;
+ return {name,version,pages,prices,regular,countryId,preview:base+'/preview',contents:base+'/contents'};
+}
+export async function readFile(bucket,d,kind){
+ assert(['none','preview','contents'].includes(kind));
+ const hash=kind==='none'?d.sha256:d[kind+'Sha256'];
+ const file=bucket.file('editions/'+[d.countryId,d.version,kind,hash].join('/')+'.pdf');
+ const [data]=await file.download();
+ assert(data.subarray(0,5).toString()==='%PDF-' && createHash('sha256').update(data).digest('hex')===hash);
+ return data;
+}
+export function adminState(r={}){
+ return {revision:r.revision??0,draft:r.draft??null,live:!!r.published};
+}
+export async function change(db,bucket,id,input,uid){
+ const ref=db.collection('commerceProducts').doc(country(id));
+ const {action,revision,draft}=input;
+ assert(['save','publish','pause'].includes(action)&&Number.isSafeInteger(revision));
+ const before=(await ref.get()).data()??{};
+ if((before.revision??0)!==revision)return null;
+ const next={...before,revision:revision+1,updated:Date.now(),operator:uid};
+ if(action==='save')next.draft=validate(draft,id);
+ if(action==='pause')next.published=null;
+ if(action==='publish'){
+  assert(before.draft && (!draft||isDeepStrictEqual(draft,before.draft)));
+  validate(before.draft,id,true);
+  release(before.draft);
+  for(const kind of ['none','preview','contents'])await readFile(bucket,before.draft,kind);
+  next.published=before.draft;
+ }
+ return db.runTransaction(async tx=>{
+  if(((await tx.get(ref)).data()?.revision??0)!==revision)return null;
+  tx.set(ref,next);
+  tx.create(ref.collection('history').doc(String(next.revision)),{...next,action});
+  return adminState(next);
+ });
+}

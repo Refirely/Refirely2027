@@ -12,6 +12,6 @@ export function edition(id,forSale=false,entries=catalogue){
   assert(Number.isInteger(item.pages) && item.pages>10);
   assert(/^[0-9a-f]{64}$/.test(item.sha256));
   assert(item.sha256!=="c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e");
-  assert(id===["portugal",item.version,item.variant,item.sha256].join("/"));
+  assert(id===[item.countryId??"portugal",item.version,item.variant,item.sha256].join("/"));
   return {...item,object:"editions/"+id+".pdf"};
 }

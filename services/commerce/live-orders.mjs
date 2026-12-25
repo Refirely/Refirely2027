@@ -5,19 +5,21 @@ import assert from "node:assert/strict";
 export const amount = 99900;
 import {readFileSync} from 'node:fs';
 const regions=JSON.parse(readFileSync(new URL('./regions.json',import.meta.url)));
-export function price(country){
+export function price(country,product){
  assert(typeof country==='string' && Object.hasOwn(regions,country));
  const currency=regions[country];
- return {currency,amount:currency==='INR'?99900:1749};
+ const amount=product?product.prices[currency]:currency==='INR'?99900:1749;
+ assert(Number.isSafeInteger(amount)&&amount>=100);
+ return {currency,amount};
 }
 export function storedPrice(row){
- const q=price(row.billingCountry??'IN');
+ const q=price(row.billingCountry??'IN',row.product);
  assert(q.amount===row.amount && q.currency===(row.currency??'INR'));
  return q;
 }
 export function total(row){
  const q=storedPrice(row);
- return {INR:'₹999',USD:'US$17.49',EUR:'€17.49'}[q.currency];
+ return {INR:'₹',USD:'US$',EUR:'€'}[q.currency]+(q.amount/100).toFixed(2).replace(/\.00$/,'');
 }
 export const sku = "portugal-master";
 export function signed(raw, signature, key) {
@@ -32,8 +34,10 @@ export function signed(raw, signature, key) {
 }
 // No public route invokes this until checkout is separately enabled.
 export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN') {
-  const {amount,currency}=price(billingCountry);
-  edition(editionId,true,catalog);
+  const item=edition(editionId,true,catalog);
+  const product=item.countryId?item:undefined;
+  const {amount,currency}=price(billingCountry,product);
+  const code=product?product.countryId+'-master':sku;
   assert(
     user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
   );
@@ -42,7 +46,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
     amount,
     currency,
     receipt,
-    notes: { sku },
+    notes: { sku:code },
   });
   assert(
     /^order_[a-zA-Z0-9]+$/.test(order.id) &&
@@ -58,7 +62,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
       email: user.email,
       receipt,
       amount, currency, billingCountry,
-      sku,
+      sku:code,...(product?{product}:{}),
       editionId,
       created: Date.now(),
       state: "Pending",
@@ -69,7 +73,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
 export async function reconcile(id, row, paymentId, api) {
   const {amount,currency}=storedPrice(row);
   assert(
-    row.sku === sku &&
+    row.sku === (row.product?row.product.countryId+"-master":sku) &&
       row.amount === amount &&
       /^pay_[a-zA-Z0-9]+$/.test(paymentId),
   );

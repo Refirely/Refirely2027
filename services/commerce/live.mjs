@@ -1,5 +1,7 @@
 import {message} from './transactional.mjs';
-import {eligible,start,blocksSale,master} from "./launch.mjs";
+import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
+import {adminState,change,listing,readFile,country} from './releases.mjs';
+import {eligible,start,blocksSale,master,blocked,reservation} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -49,7 +51,7 @@ async function sendRaw(env, transport, raw, beforeSend) {
       body: JSON.stringify({ raw }),
     },
   );
-  requireThat(reply.ok);
+  if(!reply.ok)throw Object.assign(new Error('Gmail rejected'),{rejected:[401,403,429].includes(reply.status)});
   const result = await reply.json();
   return result.id;
 }
@@ -94,8 +96,11 @@ async function api(path, data) {
   assert(response.ok);
   return response.json();
 }
+function itemFor(row){
+ return edition(row.editionId,false,row.product?{[row.editionId]:row.product}:undefined);
+}
 async function pdf(row) {
-  const item=edition(row.editionId);
+  const item=itemFor(row);
   const [data]=await getStorage(app).bucket("refirely2026-private-dossiers").file(item.object).download();
   assert(createHash("sha256").update(data).digest("hex")===item.sha256);
   return data;
@@ -108,30 +113,9 @@ async function notify(ref, event) {
   if (row.state !== state || (row[field] ?? "waiting") !== "waiting") return;
   assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
   if (!refund) await pdf(row);
-  const item=edition(row.editionId);
-  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,charge:total(row),order:ref.id,version:item.version,pages:item.pages});
-  let claimed = false;
-  try {
-    await sendRaw(env, fetch, raw, async () => {
-      const ok = await db.runTransaction(async (t) => {
-        const r = (await t.get(ref)).data();
-        if (
-          r.state !== state ||
-          (r[field] ?? "waiting") !== "waiting" ||
-          r.email !== row.email
-        )
-          return false;
-        t.update(ref, { [field]: "sending" });
-        return true;
-      });
-      assert(ok);
-      claimed = true;
-    });
-    await ref.update({ [field]: "sent" });
-  } catch (err) {
-    if (claimed) await ref.update({ [field]: "review" });
-    throw err;
-  }
+  const item=itemFor(row);
+  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,country:row.product?.name,charge:total(row),order:ref.id,version:item.version,pages:item.pages});
+  await deliverOnce({db,ref,row,field,state,send:before=>sendRaw(env,fetch,raw,before)});
 }
 async function webhook(req, reply) {
   let size = 0;
@@ -180,13 +164,14 @@ async function applyPayment(ref,id,payment,event){
       payment,
       event,
     );
-    if(change?.state==="Ready" && row.editionId===master){
+    if(change?.state==="Ready" && (row.product || row.editionId===master)){
       // An older browser tab can still complete a superseded provider order.
-      const lock=db.collection("launchReservations").doc(row.uid);
+      const lock=reservation(db,row.uid,row.product);
       const previous=(await tx.get(lock)).data()?.paidOrder;
       if(previous && previous!==id)change.state="Under review";
       else tx.set(lock,{paidOrder:id},{merge:true});
     }
+    if(change?.state==="Refunded" && row.refundMail==null)change.refundMail="waiting";
     if (change) tx.update(ref, change);
   });
   await notify(ref,event);
@@ -195,10 +180,10 @@ function view(doc) {
   const row = doc.data();
   return {
     id: doc.id,
-    countryId: "portugal",
-    edition: "Portugal Master "+edition(row.editionId).version,
+    countryId: row.product?.countryId??"portugal",
+    edition: (row.product?.name??"Portugal")+" Master "+itemFor(row).version,
     date: new Date(row.created).toISOString().slice(0, 10),
-    pages: edition(row.editionId).pages,
+    pages: itemFor(row).pages,
     total: total(row),
     status: row.state,
   };
@@ -208,7 +193,15 @@ if (env.K_SERVICE) {
   if (env.KEY_ID) await api("orders?count=1");
   console.log("Startup checks passed");
 }
-createServer(async (req, res) => {
+if(env.CLOUD_RUN_JOB){
+ try{
+   assert(env.RECOVERY_ENABLED==='true');
+   await runRecovery({db,orders,api,applyPayment,notify});
+ }catch{
+   console.error('Commerce recovery failed');
+   process.exitCode=1;
+ }finally{await db.terminate()}
+}else createServer(async (req, res) => {
   res.setHeader("Cache-Control", "private, no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
   function reply(status, data) {
@@ -227,6 +220,15 @@ createServer(async (req, res) => {
       { if(req.headers.origin==="https://refirely.com")res.setHeader("Access-Control-Allow-Origin","https://refirely.com");
       return reply(200, { checkout: env.PORTUGAL_OFFER==="public" });
       }
+    const products=db.collection('commerceProducts');
+    const bucket=getStorage(app).bucket('refirely2026-private-dossiers');
+    const sample=path.match(/^\/api\/samples\/([a-z0-9-]+)\/(preview|contents)$/);
+    if(sample && req.method==='GET'){
+      const d=(await products.doc(country(sample[1])).get()).data()?.published;
+      if(!d)return reply(404);
+      res.setHeader('Content-Disposition','attachment; filename="'+sample[1]+'-'+sample[2]+'.pdf"');
+      return reply(200,await readFile(bucket,d,sample[2]));
+    }
     if (req.headers.origin !== "https://refirely.com") return reply(403);
     res.setHeader("Access-Control-Allow-Origin", "https://refirely.com");
     if(path==="/api/countries" && req.method==="GET"){
@@ -236,16 +238,60 @@ createServer(async (req, res) => {
       return reply(200,publishedCache.changes);
     }
     if(path==="/launch/pay"&&req.method==="POST")return reply(410);
+    if(path==='/api/catalog'&&req.method==='GET'){
+      const records=(await products.get()).docs.map(doc=>({id:doc.id,...doc.data()}));
+      return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision})),
+        paused:records.filter(r=>r.published===null).map(r=>r.id)});
+    }
+    const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)$/);
+    const offerId=path.match(/^\/api\/offers\/([a-z0-9-]+)$/)?.[1];
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
-    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country");
-    res.setHeader("Access-Control-Allow-Methods", (edit||offer)?"GET, POST":"GET");
+    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country, X-Product-Revision");
+    res.setHeader("Access-Control-Allow-Methods", (edit||offer||manage||offerId)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET" && !((edit||offer)&&req.method==="POST")) return reply(403);
+    if (req.method !== "GET" && !((edit||offer||manage||offerId)&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
+    if(manage){
+      if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
+      const id=country(manage[1]);
+      if(req.method==='GET')return reply(200,adminState((await products.doc(id).get()).data()));
+      let size=0;
+      const chunks=[];
+      for await(const chunk of req){
+        size+=chunk.length;
+        if(size>16384)return reply(413);
+        chunks.push(chunk);
+      }
+      try{
+        const result=await change(db,bucket,id,JSON.parse(Buffer.concat(chunks).toString()),user.uid);
+        return result?reply(200,result):reply(409);
+      }catch(e){
+        if(e instanceof SyntaxError || e instanceof TypeError || e.code==='ERR_ASSERTION')return reply(400);
+        if([403,404].includes(e.code))return reply(422);
+        throw e;
+      }
+    }
+    if(offerId){
+      if(env.PORTUGAL_OFFER!=='public')return reply(403);
+      const productRef=products.doc(country(offerId));
+      const record=(await productRef.get()).data();
+      const product=record?.published;
+      if(!product)return reply(404);
+      const revision=record.revision;
+      if(req.method==='GET'){
+        const owned=(await orders.where('uid','==',user.uid).get()).docs.some(d=>blocked(d.data(),product));
+        return reply(200,{...listing(product),revision,owned,available:!owned});
+      }
+      if(req.headers['x-product-revision']!==String(revision))return reply(409);
+      const billingCountry=req.headers['x-billing-country'];
+      try{price(billingCountry,product)}catch{return reply(400)}
+      const result=await start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision});
+      return result?reply(200,result):reply(409);
+    }
     if(offer){
       if(!eligible(env.PORTUGAL_OFFER,user,env.ADMIN_UID))return reply(403);
       if(req.method==="GET"){
@@ -272,7 +318,7 @@ createServer(async (req, res) => {
           ...view(d),
           order: d.data().state.toLowerCase(),
           delivery: d.data().mail,
-          recovery: false,
+          recovery: recoveryNeeded(d.data()),
         })),
       });
     }
