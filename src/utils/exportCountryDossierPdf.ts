@@ -2855,25 +2855,39 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
 
     const finance=getCountryFinanceAndTaxProfile(country);
     startNewChapterPage();
-    drawChapterHeader('07C','Banking, transfers and taxes',
-      'Compare costs before transferring a pension. Confirm tax treatment with a qualified adviser.',
+    const drawFinanceTable=(heading:string, rows:string[][])=>{
+      autoTable(doc,{
+        startY:currentY,margin:{left:margin,right:margin,top:23,bottom:23},
+        head:[['Topic',heading]],
+        body:rows.map(row=>row.map(value=>sanitizePdfText(value))),
+        theme:'striped',rowPageBreak:'avoid',
+        headStyles:{fillColor:TEAL_600},columnStyles:{0:{cellWidth:45,fontStyle:'bold',textColor:INDIGO_900}},
+        bodyStyles:{fontSize:8.5,cellPadding:2.4}
+      });
+      currentY=(doc as any).lastAutoTable.finalY+5;
+    };
+    drawChapterHeader('07C','Tax residence and income',
+      'Check whether your pension, investments and transfers are taxable with a qualified adviser.',
       TEAL_600,TEAL_LIGHT);
-    const moneyRows=[
+    drawFinanceTable(country.name+'  /  Tax planning',[
       ['Tax residence',finance.headlineSummary],
       ...finance.taxRulesMatrix.map(rule=>[rule.category,rule.applicableRateOrVerdict+' — '+rule.detailedExplanation]),
       ['Incoming transfers',finance.inboundRemittanceExplanation],
-      ...finance.remittanceChannels.map(channel=>[channel.channelName,'USD 3,000 example: '+channel.typicalCostOn3000USD+' — '+channel.idealUseCase]),
-      ...finance.banks.map(bank=>[bank.name,bank.expatOnboardingEase+'. '+bank.bestForRetirees])
-    ];
-    autoTable(doc,{
-      startY:currentY,margin:{left:margin,right:margin,top:23,bottom:23},
-      head:[['Topic',country.name+'  /  Financial considerations']],
-      body:moneyRows.map(row=>row.map(value=>sanitizePdfText(value))),
-      theme:'striped',rowPageBreak:'avoid',
-      headStyles:{fillColor:TEAL_600},columnStyles:{0:{cellWidth:45,fontStyle:'bold',textColor:INDIGO_900}},
-      bodyStyles:{fontSize:8.3,cellPadding:2.4}
-    });
-    currentY=(doc as any).lastAutoTable.finalY+4;
+      ['Local tax ID',finance.localTaxIdName],
+      ['Reporting',finance.centralBankReportingThreshold]
+    ]);
+    startNewChapterPage();
+    drawChapterHeader('07D','Bank accounts and transfers',
+      'Confirm current terms with the bank. Compare the amount you receive after fees and conversion.',
+      TEAL_600,TEAL_LIGHT);
+    drawFinanceTable('Opening an account',finance.accountOpeningChecklist.map((step,i)=>['Step '+(i+1),step]));
+    drawFinanceTable('Banking options',[
+      ...finance.banks.map(bank=>[bank.name,bank.expatOnboardingEase+'. '+bank.bestForRetirees]),
+      ['Deposit protection',finance.depositInsuranceLimit]
+    ]);
+    drawFinanceTable('Example transfer of USD 3,000',finance.remittanceChannels.map(channel=>[
+      channel.channelName,channel.typicalCostOn3000USD+' — '+channel.idealUseCase
+    ]));
 
     // PAGE 14: CHAPTER 08 - HOUSING & RENTAL MARKET, NEIGHBORHOOD TIERS & EXPAT ENCLAVES
     if (options.includeHousingAndRentals !== false) {
