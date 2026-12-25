@@ -6,14 +6,26 @@ os.umask(0o077)
 out=pathlib.Path(sys.argv[1]).resolve()
 assert not out.is_relative_to(pathlib.Path.cwd())
 out.mkdir(exist_ok=True)
+subprocess.run(['npm','run','editions','--','--check'],check=True)
+requested=set(sys.argv[2:])
+history=json.loads(pathlib.Path('src/data/editionHistory.json').read_text())
+if not requested or not requested<=history.keys():sys.exit('Specify one or more known country IDs after the private output directory.')
+
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  js=pathlib.Path(tmp)/'batch.js'
  entry="""import {INITIAL_COUNTRIES as all} from './src/data/countries';
  import {generateCountryDossierPdf as generate} from './src/utils/exportCountryDossierPdf';
- window.countries=all.map(({id,name})=>({id,name}));
- window.issue=id=>generate({country:all.find(c=>c.id===id),currentUserId:'commercial',
- commercialEdition:true,threads:[],meetups:[],buyerNationality:'none',
- options:new Proxy({},{get:(_,key)=>!['includePersonalReadinessAndJournal','includeCustomisedForYou','includeCommunityAndMeetups'].includes(key)})});"""
+ import {generateDossierContentsPdf,generateDossierPreviewPdf} from './src/utils/exportDossierPreviewAndContentsPdf';
+ import {getCountryDossierFreshness} from './src/utils/dossierFreshness';
+ window.countries=all.map(c=>({id:c.id,name:c.name,version:getCountryDossierFreshness(c.id,c.name,c.lastVerified).editionVersion,
+ single:c.costOfLiving.monthlyBudgetSingleUSD,couple:c.costOfLiving.monthlyBudgetCoupleUSD}));
+ window.issue=({id,variant,pages})=>{
+ const country=all.find(c=>c.id===id);
+ const options=new Proxy({},{get:(_,key)=>key==='includeCustomisedForYou'?variant==='india':!['includePersonalReadinessAndJournal','includeCommunityAndMeetups'].includes(key)});
+ if(variant==='contents')return generateDossierContentsPdf(country,options,pages);
+ if(variant==='preview')return generateDossierPreviewPdf(country,options,pages);
+ return generate({country,currentUserId:'commercial',commercialEdition:true,threads:[],meetups:[],buyerNationality:variant,options});};
+"""
  subprocess.run(['node_modules/.bin/esbuild','--bundle','--platform=browser','--define:import.meta.env={}','--outfile='+str(js)],input=entry,text=True,check=True)
  # Use jsPDF's faster lossless PNG compression in this private batch only.
  js.write_text(js.read_text().replace('"SLOW"', '"FAST"').replace('SLOW: "FAST"', 'SLOW: "SLOW"'))
@@ -28,22 +40,40 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  a.route('**/*',serve)
  a.goto('http://localhost/')
  a.add_script_tag(path=str(js))
- rows=a.evaluate('countries')
- assert len(set(r['id'] for r in rows))==209
- for n,row in enumerate(rows):
+ rows=[r for r in a.evaluate('countries') if r['id'] in requested]
+ assert len(rows)==len(requested)
+ # A change to one destination must not invalidate every other destination.
+ renderer=hashlib.sha256()
+ for name in ['tools/editions.py','package.json','src/utils/exportCountryDossierPdf.ts','src/utils/exportDossierPreviewAndContentsPdf.ts','src/utils/pdfVisualCharts.ts','src/utils/pdfScriptFonts.ts','src/utils/exportBrandLogo.ts']:
+  renderer.update(pathlib.Path(name).read_bytes())
+ template=renderer.hexdigest()
+ for row in rows:
   key=row['id']
   assert re.fullmatch('[a-z0-9-]+',key)
-  dest=out/(key+'.pdf')
-  if not dest.exists():
-   with a.expect_download(timeout=60000) as d:a.evaluate('id=>issue(id)',key)
-   scratch=dest.with_suffix(".part"+str(os.getpid()))
-   d.value.save_as(scratch)
-   scratch.replace(dest)
-   d.value.delete()
-  with fitz.open(dest) as doc:
-   assert len(doc)>10 and not doc.needs_pass
-   assert all(page.get_text().strip() for page in doc)
-   row.update(pages=len(doc),sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
-  if n%10==0:print(n+1,key,len(dest.read_bytes()),flush=True)
+  row['research']=history[key]
+  image=pathlib.Path('public/assets/countries')/(key+'.jpg')
+  template=hashlib.sha256(renderer.digest()+(image.read_bytes() if image.exists() else b'')).hexdigest()
+  row['template']=template
+  folder=out/key/(row['version']+'-'+history[key]['hash'][:12])/template[:12]
+  folder.mkdir(parents=True,exist_ok=True)
+  manifest=folder/'manifest.json'
+  cached=json.loads(manifest.read_text()) if manifest.exists() else {}
+  row['files']={}
+  for variant in ['none','india','preview','contents']:
+   dest=folder/(variant+'.pdf')
+   old=cached.get('files',{}).get(variant,{})
+   if not dest.exists() or old.get('sha256')!=hashlib.sha256(dest.read_bytes()).hexdigest():
+    with a.expect_download(timeout=180000) as d:
+     a.evaluate('args=>issue(args)',dict(id=key,variant=variant,pages=row['files'].get('none',{}).get('pages')))
+    scratch=dest.with_suffix('.part'+str(os.getpid()))
+    d.value.save_as(scratch)
+    scratch.replace(dest)
+    d.value.delete()
+   with fitz.open(dest) as doc:
+    assert not doc.needs_pass and all(page.get_text().strip() for page in doc)
+    if variant in ('none','india'):assert len(doc)>10
+    if variant=='contents':assert len(doc)==1
+    row['files'][variant]=dict(pages=len(doc),sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
+    print(key,row['version'],variant,len(doc),dest,flush=True)
+  manifest.write_text(json.dumps(row,indent=2,ensure_ascii=False))
  b.close()
- (out/'manifest.json').write_text(json.dumps(rows,indent=2,ensure_ascii=False))

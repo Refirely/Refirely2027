@@ -17,7 +17,10 @@ test('order to entitlement, pending refund and final revocation',async()=>{
  return {'orders/order_a':order,'payments/pay_x':payment,'payments/pay_x/refunds':refunds}[path];
  };
  const user={uid:'owner',email_verified:true,email:'owner@example.org'};
- const {id}=await reserve(user,{doc:()=>({create:r=>row=r})},api);
+ const sha256='a'.repeat(64),editionId='portugal/v2.5/none/'+sha256;
+ const catalog={[editionId]:{sha256,version:'v2.5',variant:'none',pages:43,approved:true,onSale:true}};
+ const {id}=await reserve(user,{doc:()=>({create:r=>row=r})},api,editionId,catalog);
+ assert.equal(row.editionId,editionId);
  assert.equal(row.uid,user.uid);
  const verify=()=>reconcile(id,row,payment.id,api);
  await assert.rejects(verify);

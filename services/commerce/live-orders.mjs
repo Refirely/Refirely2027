@@ -1,8 +1,9 @@
+import {edition} from "./live-catalog.mjs";
 import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 
 export const amount = 99900;
-export const sku = "portugal-master-rc1";
+export const sku = "portugal-master";
 export function signed(raw, signature, key) {
   return (
     !!key &&
@@ -14,7 +15,8 @@ export function signed(raw, signature, key) {
   );
 }
 // No public route invokes this until checkout is separately enabled.
-export async function reserve(user, orders, api) {
+export async function reserve(user, orders, api, editionId, catalog) {
+  edition(editionId,true,catalog);
   assert(
     user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
   );
@@ -40,6 +42,7 @@ export async function reserve(user, orders, api) {
       receipt,
       amount,
       sku,
+      editionId,
       created: Date.now(),
       state: "Pending",
       mail: "waiting",

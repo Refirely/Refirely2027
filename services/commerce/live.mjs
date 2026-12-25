@@ -1,3 +1,4 @@
+import {edition} from "./live-catalog.mjs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
@@ -89,22 +90,17 @@ async function api(path, data) {
   assert(response.ok);
   return response.json();
 }
-async function pdf() {
-  const [data] = await getStorage(app)
-    .bucket("refirely2026-private-dossiers")
-    .file("live/portugal-rc1.pdf")
-    .download();
-  assert(
-    createHash("sha256").update(data).digest("hex") ===
-      "c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e",
-  );
+async function pdf(row) {
+  const item=edition(row.editionId);
+  const [data]=await getStorage(app).bucket("refirely2026-private-dossiers").file(item.object).download();
+  assert(createHash("sha256").update(data).digest("hex")===item.sha256);
   return data;
 }
 async function notify(ref) {
   const row = (await ref.get()).data();
   if (row.state !== "Ready" || row.mail !== "waiting") return;
   assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
-  await pdf();
+  await pdf(row);
   const raw = Buffer.from(
     [
       "From: ReFIREly <" + sender + ">",
@@ -196,16 +192,15 @@ function view(doc) {
   return {
     id: doc.id,
     countryId: "portugal",
-    edition: "Portugal Master",
+    edition: "Portugal Master "+edition(row.editionId).version,
     date: new Date(row.created).toISOString().slice(0, 10),
-    pages: 41,
+    pages: edition(row.editionId).pages,
     total: "₹999",
     status: row.state,
   };
 }
 if (env.K_SERVICE) {
   await orders.limit(1).get();
-  await pdf();
   if (env.KEY_ID) await api("orders?count=1");
   console.log("Startup checks passed");
 }
@@ -264,7 +259,7 @@ createServer(async (req, res) => {
     const ref = orders.doc(id),
       row = (await ref.get()).data();
     if (row?.uid !== user.uid || row.state !== "Ready") return reply(404);
-    const file = await pdf();
+    const file = await pdf(row);
     if (
       (await reconcile(id, row, row.payment, api)) !== "Ready" ||
       (await ref.get()).data()?.state !== "Ready"
