@@ -17,7 +17,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     currencySymbol: '€',
     language: 'Portuguese',
     tagline: "Sun-drenched Atlantic coast, warm hospitality and established expat communities",
-    overview: 'Portugal combines Atlantic coastal towns, major urban hospitals and inland alternatives. The solo and couple examples assume rent of EUR 1,000 and EUR 1,400 respectively. In November 2026 Lisbon asking rents implied about EUR 1,120 for 50 square metres versus EUR 875 in Porto (idealista). Replace the rent allowance with a local quote before choosing a city.',
+    overview: 'Portugal combines Atlantic coastal towns, inland alternatives and major urban hospitals. Our planning examples include rent of EUR 1,000 for one adult and EUR 1,400 for two. Replace these with a current quote. Each EUR 100 change in rent changes annual spending by EUR 1,200.',
     // Independent EUR planning envelopes. See ops/portugal-costs.md and housing methodology.
     costOfLiving: {
       monthlyBudgetSingleUSD: Math.round((1000+280+150+150+80+50)*1.0695),
@@ -55,17 +55,17 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     lifestyle: {
       healthcareScore: 89,
-      healthcareSummary: 'Eligible residents can register with the SNS. CUF Tejo in Lisbon lists private medical specialty consultations at EUR 104 to 125 (1 February 2026). Tests may cost extra. The EUR 150 monthly health reserve is a planning assumption, not an insurance quote.',
-      publicHealthcareAccess: 'Eligible legal residents may register for SNS access at a local Centro de Saúde (Número de Utente); timing, documentation & family-doctor assignment vary by clinic—not always immediate.',
+      healthcareSummary: 'CUF Tejo in Lisbon lists self-pay medical specialist consultations at EUR 104 to 125 (1 February 2026). Tests may cost extra. The EUR 150 monthly health reserve is a spending example. Get written terms before choosing a policy.',
+      publicHealthcareAccess: 'An SNS user number identifies you but does not establish who pays. Ask a health centre to check your RNU registration, residence evidence and cost responsibility. Confirm primary care registration and family doctor availability separately.',
       safetyScore: 92,
       englishProficiency: 'Very High',
       expatCommunitySize: 'See AIMA migration reports for current resident counts',
       walkabilityScore: 88,
     },
     demographics: {
-      medianAge: 46.2,
-      youngPopulationPercent: 28,
-      femalesPer100Males: 111.4,
+      medianAge: 45.6,
+      youngPopulationPercent: 29.4,
+      femalesPer100Males: 104.6,
       datingRating: 4,
       datingCultureSummary: 'Cosmopolitan, respectful, and active cafe culture. Large multi-generational social circles with welcoming local and expat mixer events in Lisbon, Cascais, and Porto.',
       socialAtmosphere: 'Relaxed Atlantic pace, family-oriented dining, cafe terraces, and vibrant expat walking/hiking clubs.',
@@ -77,7 +77,7 @@ export const INITIAL_COUNTRIES: Country[] = [
       legalStatus: 'Adult venues operate under strict municipal license; designated entertainment districts in Lisbon (Cais do Sodré) and Porto.',
       overview: 'Vibrant nightlife centered on late-night outdoor dining, craft cocktail terraces, fado taverns, and beachfront sunset lounges. Adult entertainment venues are discreet, regulated, and primarily concentrated in major urban centers.',
       topVenuesOrDistricts: ['Pink Street (Cais do Sodré, Lisbon)', 'Bairro Alto cocktail lanes', 'Vilamoura Marina lounges (Algarve)'],
-      safetyGuidance: 'Extremely safe nightlife environment with visible community policing and standard vigilance in crowded tourist lanes.',
+      safetyGuidance: 'Plan your return before going out. Keep drinks in sight, secure valuables on public transport and call 112 for immediate danger.',
     },
     topCities: [
       { name: 'Algarve (Lagos & Tavira)', vibe: 'Sun-drenched coastal golf & beach living', monthlyCostUSD: Math.round((800+710)*1.0695), highlight: 'Warmest climate and largest English-speaking retiree circle' },

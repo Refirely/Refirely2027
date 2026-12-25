@@ -1,5 +1,11 @@
 # ReFIREly commercial launch
 
+## Portugal v2.12 published • 25 December 2026
+
+[Evidence and reuse review](ops/portugal-v212.md) covers insurance, healthcare, population, safety, consular contacts and licensing. Removed unsupported premiums and restricted listing figures. Brazil duty number remains unverified and omitted. No blanket legal clearance.
+
+Main b614ccb passed workflow 51792064119. Only Portugal changed across 209 editions. All chapter starts checked for Master (41 pages), India (43), Brazil (42), preview (6) and contents (1). Three neutral files passed private access and checksum checks. Production returned revision 3, v2.12 and checkout false.
+
 ## Portugal v2.11 published • 25 December 2026
 
 - [Evidence, assumptions and remaining checks](ops/portugal-v211.md). Main b1b3e34 deployed through successful workflow 51788786309. Verified live prices and edition in the browser. Checkout false. No payment changes.

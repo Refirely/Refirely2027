@@ -22,11 +22,13 @@ export interface SoloFemaleCountryProfile {
   soloFemaleSafetyScore: number; // 0-100 calibrated specifically for solo women
   nightWalkabilityScore: number; // 0-100
   nightWalkabilityVerdict:
+    | 'Assess each route after dark'
     | 'High Comfort After Dark'
     | 'Safe in Illuminated Central Zones'
     | 'Use App Rides After Dark'
     | 'Daylight & Vetted Hubs Only';
   rideshareReliabilityVerdict:
+    | 'Confirm pickup before leaving'
     | 'Excellent (GPS-Tracked Apps Standard)'
     | 'Reliable in Major Hubs'
     | 'Use Hotel / Official Radio Dispatch';
@@ -152,16 +154,16 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
   portugal: {
     soloFemaleSafetyScore: 93,
     nightWalkabilityScore: 90,
-    nightWalkabilityVerdict: 'High Comfort After Dark',
-    rideshareReliabilityVerdict: 'Excellent (GPS-Tracked Apps Standard)',
-    streetHarassmentLevel: 'Very Low',
-    realityHeadline: 'Europe’s standout comfort for solo women walking home at night, with calm Uber/Bolt coverage',
+    nightWalkabilityVerdict: 'Assess each route after dark',
+    rideshareReliabilityVerdict: 'Confirm pickup before leaving',
+    streetHarassmentLevel: 'No comparable local rate verified',
+    realityHeadline: 'Plan the last part of your journey before a night out',
     whyGenericScoresMissTheMark:
-      'Portugal’s peaceful reputation genuinely translates to daily solo female life—yet Lisbon’s steep cobblestone hills, tram pickpocketing, and noisy late-night bar streets (Bairro Alto/Cais do Sodré) still reward smart neighborhood choice.',
+      'Scores reflect editorial judgement. UK FCDO highlights street crime at busy bus and tram stops and the risk of drink spiking. Neighbourhood scores do not predict individual safety.',
     nightWalkabilityDetail:
-      'Neighborhoods like Príncipe Real, Estrela, Campo de Ourique, and Porto’s Foz do Douro remain calm, brightly illuminated, and socially active past 11 PM with solo female locals walking dogs or heading home from dinner without harassment.',
+      'Walk unfamiliar routes in daylight first. Check lighting, steep streets and the last train. Arrange a return ride when stops are isolated.',
     rideshareDetail:
-      'Bolt and Uber operate seamlessly across Lisbon, Porto, Cascais, and the Algarve at modest fares (€4–€9 inside cities) with responsive licensed drivers.',
+      'Check the live fare, match the driver and registration and share the trip with someone you trust.',
     rideshareApps: [
       {
         appName: 'Bolt',
@@ -221,8 +223,8 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
     whatToDoAndConscious: [
       'Choose residential districts like Príncipe Real, Estrela, or Cascais over loud party streets in Bairro Alto.',
       'Keep crossbody bags zipped forward on Lisbon Tram 28, Santa Justa, and Rossio/Martim Moniz transit hubs.',
-      'Save 112 (English-capable universal emergency) and enjoy solo café/terrace dining freely.',
-      'Connect with "Portugal Expat Women" and "Girl Gone International Lisbon/Porto" for vetted doctors and landlords.',
+      'Call 112 for immediate danger. State your location and ask for your preferred language.',
+      'Treat community recommendations as leads. Verify clinicians and landlords independently.',
     ],
     whatToAvoid: [
       'Avoid poorly lit back alleys around Martim Moniz / Intendente late at night when alone.',

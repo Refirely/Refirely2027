@@ -108,7 +108,7 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       keyNomadOrTourismPressure:
         "In Lisbon and Porto, compare full-year tenancies with short seasonal contracts. Check winter heating, condominium fees, furnishings and access to transport before comparing advertised rents.",
       outlookSummary:
-        'The table uses household limits for 50 and 70 square metres. For comparison, November 2026 asking prices (idealista) imply about EUR 1,160 for 50 square metres in Campo de Ourique, EUR 905 in Parque das Nacoes and EUR 1,170 in Cascais e Estoril. Actual leases vary by condition, exact location and term. Scores are editorial.',
+      'For a 50 or 70 square metre home, use these figures as spending limits. Compare at least three similar long-term rentals, record utilities and heating separately and confirm seasonal restrictions. Walkability and safety ratings are editorial.',
     },
     brokerAndFees: {
       whoPaysBrokerFee: 'Typically Landlord (confirm in writing)',

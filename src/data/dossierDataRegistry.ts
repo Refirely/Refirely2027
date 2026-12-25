@@ -67,6 +67,7 @@ const DEFAULT_ADVISORY_PORTALS =
   'https://www.gov.uk/foreign-travel-advice';
 
 export const GOVERNMENT_TRAVEL_ADVISORIES: Record<string, TravelAdvisoryEntry> = {
+  portugal:{level:'Street crime and nightlife precautions',summary:'Secure valuables on crowded transport and at tram stops. Keep your drink in sight. For immediate danger call 112.',borderStatus:'Check current entry requirements for your passport before departing.',dateChecked:'2026-12-25',status:'verified',sourceName:'UK FCDO, Portugal',sourceUrl:'https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security'},
   thailand: {
     level: 'Regional warnings active — avoid essential-only border & Deep South zones',
     summary:
@@ -104,6 +105,7 @@ export interface RoadSafetyEntry {
 }
 
 export const ROAD_SAFETY_DATA: Record<string, RoadSafetyEntry> = {
+  portugal:{deathsPer100k:5.8,year:2024,sourceName:'Eurostat tran_sf_roadus, 58 per million divided by 10',sourceUrl:'https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table',status:'verified',note:'2024 national rate. No neighbourhood inference.'},
   thailand: {
     deathsPer100k: 25.4,
     year: 2021,

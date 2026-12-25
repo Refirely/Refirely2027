@@ -555,10 +555,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
               <div>
                 <h4 className="text-base font-bold text-slate-900">
-                  3-Tier Expat Health Insurance &amp; Monthly Premium Matrix
+                  {country.id==='portugal'?'Health cover and quote checklist':'3-Tier Expat Health Insurance & Monthly Premium Matrix'}
                 </h4>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Estimated monthly premiums in USD across age brackets and coverage tiers for {country.name}.
+                  {country.id==='portugal'?<>Check age at entry, annual limits and co-payments. <a className='underline' href='https://multicare.pt/proteger/saude-individual-e-familiar/multicare-60-mais'>Multicare 60+ terms</a></>:<>Estimated monthly premiums in USD across age brackets and coverage tiers for {country.name}.</>}
                 </p>
               </div>
               <span className="text-[11px] font-medium text-slate-500 whitespace-nowrap">
@@ -873,10 +873,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
                 <h4 className="text-base font-bold text-slate-900">
-                  Typical Out-of-Pocket Private Medical & Dental Costs (Without Insurance)
+                {country.id==='portugal'?'CUF Tejo Lisbon · self-pay examples in euros':'Typical Out-of-Pocket Private Medical & Dental Costs (Without Insurance)'}
                 </h4>
                 <p className="text-xs text-slate-500">
-                  Direct self-pay cash tariffs at private clinics in {country.name}—explaining why many retirees choose higher deductibles and pay cash for routine visits.
+                  {country.id==='portugal'?<>Prices published 1 February 2026. Confirm the full cost before booking. <a className='underline' href='https://www.cuf.pt/media/50900/download?inline'>Provider tariff</a></>:<>Self-pay estimates for private care in {country.name}.</>}
                 </p>
               </div>
               {onNavigateTab && (
