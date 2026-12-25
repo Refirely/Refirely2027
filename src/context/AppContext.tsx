@@ -683,6 +683,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}${extraQuery}`
       : baseTargetUrl;
     const currentFull = window.location.pathname + window.location.search;
+    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
     // Preserve '?signup=success' while staying on the same path, but allow normal URL updates when navigating elsewhere
     if (window.location.search.includes('signup=success')) {
       const targetPathOnly = targetUrl.split('?')[0];
@@ -2032,6 +2033,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         selectedPublicProfileAccount.id;
       const shareUrl = getPublicProfileUrl(preferredSlug);
       const currentFull = window.location.pathname + window.location.search;
+    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
       if (isPopStateNavigationRef.current) {
         isPopStateNavigationRef.current = false;
         return;
@@ -2056,6 +2058,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else if (pendingPublicProfileSlug) {
       const shareUrl = getPublicProfileUrl(pendingPublicProfileSlug);
       const currentFull = window.location.pathname + window.location.search;
+    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
       if (currentFull !== shareUrl && !window.location.search.includes('profile=') && !window.location.pathname.startsWith('/expat/')) {
         try {
           window.history.pushState({ view: 'public-profile', profileSlug: pendingPublicProfileSlug }, '', shareUrl);
@@ -3286,7 +3289,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (
           !hasPendingQuiz &&
           (isAdminUser || immediateGoogleAcc.id === 'usr-ganesh' || immediateGoogleAcc.profile.role === 'admin') &&
-          (currentViewRef.current === 'landing' || currentViewRef.current === 'dashboard')
+          currentViewRef.current === 'landing'
         ) {
           setCurrentView('admin');
           currentViewRef.current = 'admin';
@@ -4188,7 +4191,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       currentViewRef.current === 'iq-quiz'
     ) {
       // Keep user right on Visa Check, Explore Havens, Compare Studio, or FIRE Calculator so gated features unlock in place
-    } else if (isAccountOwnerAdmin) {
+    } else if (isAccountOwnerAdmin && currentViewRef.current !== 'dashboard') {
       setCurrentView('admin');
       currentViewRef.current = 'admin';
     } else if (currentViewRef.current === 'admin') {
@@ -4608,7 +4611,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ) {
         // Stay right on the Freedom Map Reveal screen, Visa Check, Explore Havens, Compare Studio, or FIRE Calculator
         // so both new signups and returning members immediately view unlocked results in place.
-      } else if (googleAcc.id === 'usr-ganesh' || googleAcc.profile.role === 'admin') {
+      } else if (currentViewRef.current !== 'dashboard' && (googleAcc.id === 'usr-ganesh' || googleAcc.profile.role === 'admin')) {
         setCurrentView('admin');
         currentViewRef.current = 'admin';
       } else if (currentViewRef.current === 'admin') {
@@ -6566,12 +6569,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Enforce role-based view guards:
   // 1. If not Admin (or after logout), never stay on 'admin' view.
-  // 2. If Admin tries to open normal user's 'dashboard', route to 'admin' instead.
+  // The customer dashboard is available to every account, including the owner.
   useEffect(() => {
     if (!isOwnerAdmin && currentView === 'admin') {
       setCurrentView('landing');
-    } else if (isOwnerAdmin && currentView === 'dashboard') {
-      setCurrentView('admin');
+
     }
   }, [isOwnerAdmin, currentView]);
 

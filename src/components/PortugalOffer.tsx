@@ -8,20 +8,23 @@ export function PortugalOffer(){
  const [buyer,setBuyer]=useState('');
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
+ const [order,setOrder]=useState('');
+ const test=typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('checkout')==='sandbox';
+ const endpoint=test?'https://checkoutlab---commerce-test-api-2zkseqz5za-el.a.run.app/api/checkout-lab':accountOrigin+'/api/portugal-offer';
  useEffect(()=>{
    if(!accountOrigin||location.origin!=='https://refirely.com')return;
    let current=true;
    const stop=auth.onAuthStateChanged(async user=>{
-     setBuyer(''); setBusy(false);setMessage('');
+     setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
-         const r=await fetch(accountOrigin+'/api/portugal-offer',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
+         const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
          if(current&&auth.currentUser?.uid===user.uid&&r.ok&&(await r.json()).available)setBuyer(user.uid);
-       }else if(!user&&current&&(await (await fetch(accountOrigin+'/health')).json()).checkout&&current&&!auth.currentUser)setBuyer('login');
+       }else if(!test&&!user&&current&&(await (await fetch(accountOrigin+'/health')).json()).checkout&&current&&!auth.currentUser)setBuyer('login');
      }catch{ /* No offer when the service is unavailable. */ }
    });
    return ()=>{current=false;stop()};
- },[]);
+ },[endpoint]);
  if(!buyer)return null;
  async function checkout(){
    if(buyer==='login'){await loginWithGoogle();return}
@@ -29,31 +32,67 @@ export function PortugalOffer(){
    if(!user||user.uid!==buyer||busy)return;
    setBusy(true);
    try{
-     const r=await fetch(accountOrigin+'/api/portugal-offer',{method:'POST',headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
+     const r=await fetch(endpoint,{method:'POST',body:test?JSON.stringify({start:true}):undefined,headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
      if(!r.ok||auth.currentUser?.uid!==buyer)throw Error();
      const result=await r.json();
      if(window.location.origin!=='https://refirely.com'||result.amount!==99900||result.currency!=='INR'||
-        !/^order_[A-Za-z0-9]+$/.test(result.id)||!/^rzp_live_[A-Za-z0-9]+$/.test(result.key))throw Error();
+        !/^order_[A-Za-z0-9]+$/.test(result.id)||!(test?/^rzp_test_[A-Za-z0-9]+$/:/^rzp_live_[A-Za-z0-9]+$/).test(result.key))throw Error();
      const sdk=new URL(result.sdk);
      if(sdk.origin!=='https://checkout.razorpay.com'||sdk.pathname!=='/v1/checkout.js'||sdk.search||sdk.hash||sdk.username||sdk.password)throw Error();
-     const win=window as Window & {Razorpay?:new(options:Record<string,unknown>)=>{open():void}};
+     setOrder(result.id);
+     const win=window as Window & {Razorpay?:new(options:Record<string,unknown>)=>{open():void;on(name:string,handler:()=>void):void}};
      if(!win.Razorpay)await new Promise<void>((resolve,reject)=>{
        const script=document.createElement('script');
        script.src=sdk.href;script.onload=()=>resolve();script.onerror=reject;
        document.head.append(script);
      });
      if(!win.Razorpay||auth.currentUser?.uid!==buyer)throw Error();
-     const finish=()=>{setBusy(false);setMessage('Check My Library for confirmation. If your bank shows a debit, do not pay again.');};
+     let settled=false;
+     const finish=async(callback?:unknown)=>{
+       if(settled)return;
+       settled=true;
+       setBusy(false);setMessage('Checking payment');
+       for(let i=0;i<6;i++){
+         if(auth.currentUser?.uid!==buyer)return;
+         try{
+           const response=await fetch(test?endpoint:accountOrigin+'/api/dossiers',{
+             method:test?'POST':'GET',headers:{Authorization:'Bearer '+await user.getIdToken()},
+             body:test?JSON.stringify({id:result.id,callback:i===0?callback:undefined}):undefined,
+             redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)});
+           if(!response.ok)throw Error();
+           const data=await response.json();
+           const status=test?data.status:data.orders.find((item:{id:string})=>item.id===result.id)?.status;
+           if(auth.currentUser?.uid!==buyer)return;
+           if(status==='Ready'){setMessage('Payment confirmed');return}
+           if(status==='Failed'){setMessage('Payment unsuccessful');return}
+           if(status==='Refunded'){setMessage('Payment refunded');return}
+         }catch{ /* Never infer payment from browser events. */ }
+         await new Promise(resolve=>setTimeout(resolve,2000));
+       }
+       if(auth.currentUser?.uid===buyer)setMessage('Confirmation pending');
+     };
      const payment=new win.Razorpay({key:result.key,order_id:result.id,amount:99900,currency:'INR',
-       name:'ReFIREly',description:'Portugal Master PDF',retry:{enabled:false},handler:finish,modal:{ondismiss:finish}});
+       name:'ReFIREly',description:test?'TEST ONLY · Portugal Master':'Portugal Master PDF',
+       ...(test?{prefill:{contact:'9000090000',email:'checkout@example.com'}}:{}),
+       retry:{enabled:false},handler:finish,modal:{ondismiss:()=>finish()}});
+     payment.on('payment.failed',()=>finish());
      payment.open();
-   }catch{setMessage('Check My Library. If debited, do not pay again. Contact hola@refirely.com.');setBusy(false)}
+   }catch{setMessage('Checkout unavailable');setBusy(false)}
  }
- return <section id="portugal-offer" className="rounded-2xl bg-white text-slate-900 p-5 space-y-3">
+ const success=message==='Payment confirmed';
+ const failed=message==='Payment unsuccessful'||message==='Checkout unavailable';
+ return <section id="portugal-offer" className="rounded-2xl bg-white text-slate-900 p-5 space-y-3 shadow-lg">
+ {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
  <p className="font-bold text-teal-800">India launch offer · Portugal Master</p>
  <p>₹999 total · One-time purchase · 41-page PDF</p>
- <p className="text-sm">Standard edition without nationality supplements. Download from My Library after payment. We’ll email your access link.</p>
- <button type="button" disabled={busy||!!message} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy':busy?'Opening checkout…':'Continue to Razorpay · ₹999'}</button>
- <p role="status">{message}</p><a className="underline" href="/dashboard">My Library</a>
+ {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
+ <h2 className="text-xl font-bold">{test?'Test · ':''}{message}</h2>
+ <p className="text-sm">{test?'No money is collected. This test does not create a purchase or send email.':success?'Your PDF is ready in My Library. Your access link will also arrive by email.':message==='Payment refunded'?'Download access has ended. Check the original payment method for the credit.':'Do not pay again if debited. Check My Purchases and your bank. Keep the UPI reference and contact support if the status differs.'}</p>
+ {order&&<p className="break-all font-mono text-xs">Order {order}</p>}
+ {!test&&<a className="inline-block underline font-semibold" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Portugal Master '+order)}>Contact support</a>}
+ </div>:<>
+ <p className="text-sm">Standard edition without nationality supplements. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
+ <button type="button" disabled={busy} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy':busy?'Opening checkout…':test?'Start simulated payment':'Continue to Razorpay · ₹999'}</button></>}
+ <a className="inline-block px-3 underline" href="/dashboard">{success?'Open My Library':'My Purchases'}</a>
  </section>;
 }
