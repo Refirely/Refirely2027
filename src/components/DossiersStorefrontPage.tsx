@@ -1,3 +1,4 @@
+import {SaveEdition, ReadingList} from './ReadingList';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import {
@@ -140,6 +141,7 @@ const StorefrontBookCard: React.FC<{
             className="block mx-auto py-2 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer">
             Free preview &amp; contents →
           </button>
+          <SaveEdition id={country.id} name={country.name}/>
         </div>
       </div>
     </article>
@@ -436,6 +438,7 @@ export const DossiersStorefrontPage: React.FC = () => {
           </div>
         </section>
 
+        <ReadingList/>
         {/* Filter & Search Bar */}
         <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs space-y-3">
           <div className="flex flex-col lg:flex-row lg:items-center gap-3">

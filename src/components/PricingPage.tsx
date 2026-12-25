@@ -62,6 +62,25 @@ export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
           <strong className="text-lg">Save {money(year-annual)} over a year</strong>
           <p className="text-sm mt-1 sm:mt-0">12 monthly payments total {money(year)}. Annual works out to {money(annual/12)} a month, billed yearly.</p>
         </aside>
+        <section className="rounded-2xl border bg-white border-slate-200 p-4 sm:p-6">
+          <h2 className="text-xl font-black text-slate-950">Compare plans at launch</h2>
+          <p className="mt-2 text-sm text-slate-600">Today, guests can compare two countries. Free members can still compare four and download comparison PDFs.</p>
+          <table className="mt-4 w-full table-fixed text-center text-xs sm:text-sm text-slate-700">
+            <caption className="sr-only">Proposed membership benefits after launch</caption>
+            <thead><tr className="bg-indigo-50 text-indigo-950"><th scope="col" className="w-[39%] p-2 text-left">Benefit</th>
+              {['Free','Monthly','Annual'].map(name=><th scope="col" key={name}>{name}</th>)}</tr></thead>
+            <tbody>{[
+              ['Basic guides','Yes','Yes','Yes'],['Countries side by side','2','4','4'],['Comparison PDFs','—','Yes','Yes'],
+              ['Premium visa, tax and healthcare research','—','Yes','Yes'],['Standard PDF credits per year','0','0','3'],
+              ['Buy individual PDFs','Yes','Yes','Yes']
+            ].map(([label,...values])=><tr key={label} className="border-b border-slate-100">
+              <th scope="row" className="py-3 px-2 text-left font-semibold">{label}</th>
+              {values.map((v,i)=><td className={i?'text-teal-800 font-bold':''} key={i}>{v==='—'?<span aria-label="Not included">—</span>:v}</td>)}
+            </tr>)}</tbody>
+          </table>
+          <p className="mt-4 text-sm text-slate-600">Comparison reports would use no dossier credits. Prefer one country? Individual PDFs will be available without a subscription.</p>
+          <a className="inline-block mt-3 text-sm font-bold text-indigo-700 hover:underline" href="/compare">Compare countries free →</a>
+        </section>
         <section className="bg-white rounded-2xl border border-slate-200 p-6 sm:flex gap-6 items-center justify-between">
           <div className="max-w-2xl">
             <h2 className="text-xl font-black">Focused on one country?</h2>

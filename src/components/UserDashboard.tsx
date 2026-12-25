@@ -1,4 +1,5 @@
 import { CommerceContext } from './CommerceContext';
+import {ReadingList} from './ReadingList';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { ScoutTrip, ScoutScheduledItineraryItem, UserAccount } from '../types';
@@ -214,6 +215,10 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
     window.addEventListener('refirely-dashboard-tab', handleExternalTabSwitch);
     return () => window.removeEventListener('refirely-dashboard-tab', handleExternalTabSwitch);
   }, []);
+
+  useEffect(()=>{
+    if(!commerce && activeTab==='purchases') setActiveTab('library');
+  },[activeTab,commerce]);
 
   const handleSelectTab = (tab: UserDashboardTab) => {
     setActiveTab(tab);
@@ -604,6 +609,11 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       activeClass: 'bg-slate-900 text-white shadow-sm',
     },
     {
+      id: 'library', label: 'My Library', shortLabel: 'Library', badge: 'PDF',
+      icon: <BookOpen className="w-3.5 h-3.5 shrink-0" />,
+      activeClass: 'bg-teal-700 text-white shadow-sm',
+    },
+    {
       id: 'financials',
       label: 'Financials',
       shortLabel: 'Financials',
@@ -838,7 +848,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
             </span>
             <span aria-hidden="true">/</span>
             <span className="text-slate-900 font-bold truncate">
-              {activeTab === 'library' && 'My Library'}
+              {activeTab === 'library' && (commerce?'My Library':'Saved dossiers & purchase history')}
               {activeTab === 'purchases' && 'My Purchases'}
               {activeTab === 'overview' && 'Executive Overview'}
               {activeTab === 'financials' && '5-Scheme Financial Portfolio & Net Worth Ledger'}
@@ -943,6 +953,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       ))}
 
       {/* SHARE MY PROFILE — Logged-in User's Own Account Block */}
+      {(activeTab === 'library' || activeTab === 'all') && <ReadingList dashboard={!commerce}/>}
       {(activeTab === 'overview' || activeTab === 'profile' || activeTab === 'all') && (
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 text-white p-4 sm:p-5 shadow-md shadow-indigo-950/15">
           <div className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-amber-400/20 blur-2xl" />

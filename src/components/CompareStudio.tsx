@@ -439,6 +439,10 @@ export const CompareStudio: React.FC = () => {
         </div>
       </motion.section>
 
+      {!pilot?.comparison && <aside className="my-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-indigo-50 p-4 text-sm text-indigo-950">
+        <p><strong>Free today</strong> · Compare two destinations as a guest. Sign in for four and a free comparison PDF.</p>
+        <a href="/pricing" className="font-bold text-indigo-700 hover:underline">Preview membership plans →</a>
+      </aside>}
       {/* Add country selector grid with all countries if under 4 */}
       {comparedCountries.length < 4 && (
         <div className="my-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-indigo-50/70 border border-amber-200/80 space-y-3.5 shadow-xs">
