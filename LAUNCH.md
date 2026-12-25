@@ -2,6 +2,13 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Phase 4 and Portugal v2.8 · 25 December 2026
+
+- Portugal v2.8 served on refirely.com and synchronized to commerce-live with an edit counter and update-time guard. [Review and evidence](ops/portugal-v28.md). New CC BY 2.0 photo, ECB reference conversion and five private review files. Do not sell the old photo or infer rights for the remaining benchmark data. No change to checkout or catalogue.
+- Public profile work through main f61117e. Explicit saved passport on country and PDF screens, fixed destination, optional current and multiple tax residences in a private workspace, guest temporary choices. Legacy defaults need confirmation. Browser component tests with mocked storage covered add, removal, dashboard and guest separation. No real profile changes performed. Verify a real cross-device save with owner-selected information.
+- [Private archive workflow](ops/phase4.md) implemented on pilot branch. Tested PDF output, edition labels, 43,681 routing cases, Firestore emulator publication and rollback with simulated storage failure. Production service currently has only RC1 object read access in the bucket. Creation grant pending, so live publish still uses the prior editor. No production archive claim. Deploy paired API/editor after authorization and verify a genuine publication.
+- Outstanding commercial issues include documentation for cost inputs and derivatives, legal review of D7 and nationality rules, pension claims and remaining media. Detector and archive tests do not grant commercial rights.
+
 ## Phases 1–3 · 25 December 2026
 
 - Live main 4e37b81 passed Pages deployment. Mumbai commerce-live-api-00004-t8h serves the research API. Health reports checkout false. Anonymous editorial read returned 401. Signed-in CMS opened Portugal v2.7 and displayed Published research loaded. No production test changes or new payments.
