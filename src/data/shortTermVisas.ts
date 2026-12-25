@@ -29,8 +29,8 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
       incomeThresholdUSD: 3936,
       allowedActivities: 'Full legal right to reside in Portugal while performing remote employment or freelance work for overseas clients.',
       processingMethod: 'Consular application in home country via VFS Global before traveling to Portugal.',
-      processingTime: '30 to 60 days',
-      estimatedCost: 'Check the temporary stay fee with the consulate. The residence route is separate.',
+      processingTime: 'VFS India lists a 30-day temporary stay decision period. Appointment and handling times are additional.',
+      estimatedCost: 'VFS India lists EUR 110 for temporary stay plus service charges. Confirm fees and exemptions for your filing location.',
       idealFor: 'Active pre-retirees retaining remote consulting income who want a 12-month trial stay in Portugal (subject to Portuguese tax-residency rules—see warning below).',
       keyConditions: [
         'TAX RESIDENCY WARNING: No visa type exempts you from Portuguese tax residency. Under CIRS art. 16, you generally become tax resident if you stay >183 days in any 12-month period OR maintain a dwelling indicating intention to occupy it as your habitual residence—even with a shorter stay.',
@@ -48,8 +48,8 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
       incomeThresholdUSD: 984,
       allowedActivities: 'Undergoing medical rehabilitation, elective wellness, or attending language/cultural courses.',
       processingMethod: 'Consular application with admission letter from certified clinic or educational institute.',
-      processingTime: '30 to 45 days',
-      estimatedCost: '€90 consular fee',
+      processingTime: 'VFS India lists 30 days for a temporary stay decision. Allow extra time for appointments.',
+      estimatedCost: 'VFS India lists EUR 110 for temporary stay, before service fees. Check exemptions and local pricing.',
       idealFor: 'Retirees seeking intensive Portuguese language immersion or European wellness and thermal spa retreats.',
       keyConditions: [
         'Confirmation of clinical treatment or university language course schedule.',

@@ -48,7 +48,7 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       categoryLabel: 'Language & Bureaucracy',
       hurdleSeverity: 'Moderate',
       shortSummary: 'English is widely spoken in the Algarve, Lisbon, and private hospitals, but civil registry offices, AIMA (immigration), and tax offices strictly operate in European Portuguese.',
-      detailedAnswer: 'Portugal ranks among the top 10 countries globally for English proficiency among non-native speakers, particularly among individuals under 45 and in tourist/expat corridors like Cascais, Porto, and the southern Algarve. Most doctors and specialists in private hospital networks (e.g., CUF, Hospital da Luz) speak fluent English. However, public institutions—including AIMA (Agência para a Integração, Migrações e Asilo), local parish councils (Junta de Freguesia), and municipal tax offices—conduct all official business exclusively in European Portuguese. Using a licensed *solicitador* (legal fixer) or certified translator for official appointments prevents costly paperwork delays.',
+      detailedAnswer: 'English availability varies by area and service. Ask a clinic in advance whether the consultation and discharge instructions are available in your preferred language. Arrange interpretation for legal documents and public appointments.',
       actionableChecklist: [
         'Hire an accredited English-speaking immigration attorney or solicitor for AIMA appointments',
         'Learn European Portuguese pronunciation rather than Brazilian Portuguese, as vowels are swallowed differently in Continental speech',
@@ -82,7 +82,7 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       categoryLabel: 'Housing & Settling In',
       hurdleSeverity: 'Moderate',
       shortSummary: "A landlord may ask for a guarantor. Consider documented pension income or a bank guarantee. Ask for a written breakdown before sending any funds.",
-      detailedAnswer: "Separate advance rent from the refundable deposit. The lease should identify which months each payment covers. Avoid paying twice for the first month. Check the current text of Article 1076 of the Civil Code and seek advice before agreeing to a large advance.",
+      detailedAnswer: 'Civil Code Article 1076 permits up to two months of advance rent by written agreement and separately caps security at two rents. At EUR 1,000 per month these limits are EUR 2,000 each. They are not mandatory charges. Identify the covered months to avoid double payment.',
       actionableChecklist: [
         'Never sign a lease without confirming Finanças registration (Portal das Finanças) and obtaining monthly rent receipts (recibos de renda) required by AIMA',
         "Have a Portuguese adviser check the deposit and advance rent against Article 1076.",
@@ -99,7 +99,7 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       categoryLabel: "Residency and citizenship",
       hurdleSeverity: 'High',
       shortSummary: "Plan two separate timelines. A residence permit does not by itself establish eligibility for a Portuguese passport.",
-      detailedAnswer: "Ask AIMA for evidence of your residence history. Confirm with the civil registry (IRN) how your nationality, application date, residence history and any legal changes affect naturalisation. Before relying on a date, obtain advice on pending applications, uncounted periods, language requirements and proof of ties.",
+      detailedAnswer: 'The Portuguese government guide updated 19 October 2026 lists 7 years of legal residence for EU or Portuguese-speaking-country nationals and 10 years for other nationals under the general residence route. Brazil falls in the first group and India in the second. Other routes and transitional rules may apply. Ask IRN to confirm how your time counts. Permanent residence is separate.',
       actionableChecklist: [
         "Record the dates you applied for, received and renewed each permit.",
         'Have a licensed Portuguese immigration lawyer verify how your exact residency clock and transitional status are counted before applying',

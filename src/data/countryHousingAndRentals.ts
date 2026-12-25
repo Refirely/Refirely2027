@@ -108,16 +108,16 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       keyNomadOrTourismPressure:
         "In Lisbon and Porto, compare full-year tenancies with short seasonal contracts. Check winter heating, condominium fees, furnishings and access to transport before comparing advertised rents.",
       outlookSummary:
-        "Monthly scenarios use 50 and 70 square metres at EUR 20 per square metre for Lisbon and Cascais, 14 for Porto and 12 for Oeste. These are spending limits, not neighbourhood averages. For each neighbourhood, collect several dated quotes for comparable units and confirm lease length, utility costs and deposits. Safety and walkability scores are editorial judgements, not police statistics.",
+        'The table uses household limits for 50 and 70 square metres. For comparison, November 2026 asking prices (idealista) imply about EUR 1,160 for 50 square metres in Campo de Ourique, EUR 905 in Parque das Nacoes and EUR 1,170 in Cascais e Estoril. Actual leases vary by condition, exact location and term. Scores are editorial.',
     },
     brokerAndFees: {
       whoPaysBrokerFee: 'Typically Landlord (confirm in writing)',
       typicalBrokerCommission: "Ask which party instructed the agent, who pays the fee and whether VAT is included. Get a written quote before signing.",
-      securityDepositRequirement: "Separate advance rent from a refundable deposit. Confirm the current limits under Civil Code Article 1076. Record the months covered and do not count the first month twice.",
+      securityDepositRequirement: 'Civil Code Article 1076 permits up to two months of advance rent by written agreement and separately caps security at two rents. At EUR 1,000 per month these limits are EUR 2,000 each. They are not mandatory charges. Identify the covered months to avoid double payment.',
       guarantorRequirements:
         "A landlord may ask for a local guarantor. Discuss income records or a bank guarantee and have unusual prepayment terms reviewed.",
       utilityRegistrationProcess:
-        'Electricity (EDP, Endesa), water (EPAL), and fiber internet (MEO, NOS, Vodafone) require your NIF (Portuguese Tax ID) and registered lease agreement. Transfer takes 3 to 5 business days.',
+        'ERSE 2026 table 5-16 models EUR 446 a year on the regulated electricity tariff for 1,900 kWh and 3.45 kVA. That is about EUR 37 per month for electricity alone. Check water, internet, heating and taxes separately. Record meter readings and ask suppliers for contract documents.',
       keyListingPortals: [
         { name: 'Idealista.pt', domainUrl: 'idealista.pt', description: 'Widely used property portal in Portugal; independently verify ownership and lease registration.', expatFriendly: true },
         { name: 'Imovirtual.com', domainUrl: 'imovirtual.com', description: 'Major agency listings with filter by energy rating and elevator access.', expatFriendly: true },

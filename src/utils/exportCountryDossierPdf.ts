@@ -2576,7 +2576,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Utilities (Power, Water, Gas, A/C + 500Mbps Fiber)',
           `$${col.utilitiesMonthlyUSD.toLocaleString('en-US')} (${toLocalStr(col.utilitiesMonthlyUSD)})`,
           `$${(col.utilitiesMonthlyUSD * 12).toLocaleString('en-US')} / yr`,
-          'Standard 85m2 apartment utilities plus high-speed fiber internet & mobile eSIM',
+          country.id==='portugal'?'ERSE 2026 table 5-16: EUR 446 per year for electricity alone at 1,900 kWh and 3.45 kVA, regulated example.':'Standard 85m2 apartment utilities plus high-speed fiber internet & mobile eSIM',
         ],
         [
           'Fresh Markets & Local Groceries (Single / Couple)',

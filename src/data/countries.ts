@@ -17,7 +17,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     currencySymbol: '€',
     language: 'Portuguese',
     tagline: "Sun-drenched Atlantic coast, warm hospitality and established expat communities",
-    overview: 'Monthly costs are planning scenarios for a 50 m² rental (€20/m² central or €14/m² outside). Replace these allowances with dated quotes before moving. The southern Algarve features coastal towns, golf courses, and established expat networks, while Porto offers historic architecture and wine heritage.',
+    overview: 'Portugal combines Atlantic coastal towns, major urban hospitals and inland alternatives. The solo and couple examples assume rent of EUR 1,000 and EUR 1,400 respectively. In November 2026 Lisbon asking rents implied about EUR 1,120 for 50 square metres versus EUR 875 in Porto (idealista). Replace the rent allowance with a local quote before choosing a city.',
     // Independent EUR planning envelopes. See ops/portugal-costs.md and housing methodology.
     costOfLiving: {
       monthlyBudgetSingleUSD: Math.round((1000+280+150+150+80+50)*1.0695),
@@ -33,7 +33,7 @@ export const INITIAL_COUNTRIES: Country[] = [
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
       minimumIncomeUSD: 984,
       processingMonths: 3,
-      pathwayToPR: "Permanent residence and naturalisation are separate applications. Ask AIMA which years and absences count for your permit. Ask IRN which nationality law applies to your filing date, what language evidence is accepted and whether any transitional rule applies.",
+      pathwayToPR: 'The Portuguese government guide updated 19 October 2026 lists 7 years of legal residence for EU or Portuguese-speaking-country nationals and 10 years for other nationals under the general residence route. Brazil falls in the first group and India in the second. Other routes and transitional rules may apply. Ask IRN to confirm how your time counts. Permanent residence is separate.',
       difficultyRating: 2,
       keyRequirements: [
         'D7 planning example for 2026 (Portaria 1563/2007 and Decree-Law 139/2025): €920/month for one adult is about USD 984 at the ECB rate on 24 December 2026. Budget a further 50% per additional adult and 30% per dependent child. Check the applicable amount, any permitted reductions, income history and required evidence with your consulate. A planning estimate does not guarantee approval.',
@@ -55,7 +55,7 @@ export const INITIAL_COUNTRIES: Country[] = [
     },
     lifestyle: {
       healthcareScore: 89,
-      healthcareSummary: 'Strong dual public/private system. Eligible legal residents can register for tax-funded SNS public care (registration timelines vary by health center), and private premiums require an individual quote. The budget reserves €150 per adult for health costs.',
+      healthcareSummary: 'Eligible residents can register with the SNS. CUF Tejo in Lisbon lists private medical specialty consultations at EUR 104 to 125 (1 February 2026). Tests may cost extra. The EUR 150 monthly health reserve is a planning assumption, not an insurance quote.',
       publicHealthcareAccess: 'Eligible legal residents may register for SNS access at a local Centro de Saúde (Número de Utente); timing, documentation & family-doctor assignment vary by clinic—not always immediate.',
       safetyScore: 92,
       englishProficiency: 'Very High',

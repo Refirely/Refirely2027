@@ -1,5 +1,11 @@
 # ReFIREly commercial launch
 
+## Portugal v2.11 published • 25 December 2026
+
+- [Evidence, assumptions and remaining checks](ops/portugal-v211.md). Main b1b3e34 deployed through successful workflow 51788786309. Verified live prices and edition in the browser. Checkout false. No payment changes.
+- Firestore Portugal base reconciled at revision 2 with no pending draft, prior revision retained. Public API source matches edition history. Prior tagline folded into base. Archive master, preview and contents private, storage checksums verified, anonymous access denied. Future CMS revision uses the continuing revision counter. Older history stores field overrides, not a full site rollback.
+- TypeScript and 209 edition checks passed. One country changed. Site audit passed 526 URLs. Standard Master 42 pages, India 44, Brazil 43. All 34 standard sections matched preview and contents and both 35-section personalised indexes passed. No commercial clearance.
+
 ## Portugal v2.10 private review • 25 December 2026
 
 - [Evidence and limits](ops/portugal-costs.md). Replaced identified Portugal benchmark inputs with transparent spending scenarios. Commercial clearance pending on prices, legal and legacy evidence. Previous v2.9 record below is historical.

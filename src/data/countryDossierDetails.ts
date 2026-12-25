@@ -278,10 +278,10 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 2,
-        domain: 'Nationality Law Reform (2026)',
-        title: "Nationality law and transitional provisions. Confirm the current consolidated text for your filing date.",
-        url: 'https://diariodarepublica.pt',
-        accessed: 'Recheck',
+        domain: 'Nationality by residence',
+        title: 'General residence route: 7 years for EU or Portuguese-speaking-country nationals, 10 otherwise. Confirm transitional rules.',
+        url: 'https://www.gov.pt/servicos/pedir-a-nacionalidade-portuguesa',
+        accessed: '2026-12-25',
       },
       {
         num: 3,
@@ -307,9 +307,9 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         num: 6,
         domain: 'Lease Deposit & Advance Caps',
-        title: "Portuguese Civil Code Article 1076. Check advance payments separately from deposits.",
-        url: 'https://diariodarepublica.pt',
-        accessed: 'Recheck',
+        title: 'Civil Code Art. 1076, amended by Law 24-D/2022. Written advance up to two months. Security up to two rents.',
+        url: 'https://informador.pt/',
+        accessed: '2026-12-25',
       },
       {
         num: 7,
@@ -334,10 +334,10 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 10,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: 'Recheck',
+        domain: 'Hospital fees',
+        title: 'CUF Tejo, Lisbon. Self-pay medical specialist visit EUR 104 to 125. Price list published 1 February 2026.',
+        url: 'https://www.cuf.pt/media/50900/download?inline',
+        accessed: '2026-12-25',
       },
       {
         num: 11,
