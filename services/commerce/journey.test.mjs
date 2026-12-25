@@ -86,6 +86,7 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
   assert.deepEqual(Buffer.from(await (await request(path+'/pdf')).arrayBuffer()),file);
   payment.status='refunded';
   payment.amount_refunded=99900;
+  assert.equal((await request(path+'/pdf')).status,403,'deny even before refund notification');
   assert.equal((await notify('refund',{refund:{entity:{payment_id:payment.id}}})).status,200);
   assert.equal(await status(),'Refunded');
   assert.equal((await request(path+'/pdf')).status,403);

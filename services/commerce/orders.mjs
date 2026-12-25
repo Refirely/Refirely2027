@@ -134,6 +134,8 @@ export function commerce({db,gateway,edition,read,hook}){
     };
     await allowed();
     const file=await bytes();
+    // A refund can precede its webhook. Fail closed on pending or unverifiable payments.
+    requireThat(await reconcile(ref)==='delivered');
     await allowed();
     return file;
   }
