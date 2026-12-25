@@ -1,3 +1,4 @@
+import {PortugalOffer} from './PortugalOffer';
 import {SaveEdition, ReadingList} from './ReadingList';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
@@ -325,6 +326,7 @@ export const DossiersStorefrontPage: React.FC = () => {
               </p>
 
               <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
+              <PortugalOffer />
               {/* Currency Switcher + Quick Notes */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div
