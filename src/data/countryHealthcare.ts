@@ -3,6 +3,7 @@ import { Country } from '../types';
 export interface RoutineCareProfile {
   easeScore: number; // 0 - 100
   easeVerdict:
+    | 'Editorial access score'
     | 'Effortless Same/Next-Day (Private)'
     | 'Very Easy & Accessible'
     | 'Moderate (Dual Public/Private)'
@@ -25,6 +26,7 @@ export interface EmergencyServicesProfile {
   emergencyNumberNote: string;
   responseReliabilityScore: number; // 0 - 100
   responseVerdict:
+    | 'Editorial assessment. Response times vary.'
     | 'Rapid Urban & Regional Dispatch'
     | 'Strong in Major Cities / Private Dispatch Preferred'
     | 'Moderate — Direct Private Ambulance Recommended'
@@ -470,6 +472,23 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     }))),
   ].slice(0, 3);
 
+  const pt=country.id==='portugal';
+  if(pt){
+    for(const [i,t] of insuranceTiers.entries()){
+      const amount=i?'Individual quote':'Check SNS eligibility';
+      t.singleAge55to64MonthlyUSD=t.singleAge65to74MonthlyUSD=t.coupleAge60MonthlyUSD=amount;
+      t.coverageHighlights=[
+        'Ask your health centre to confirm registered coverage and fees.',
+        'Multicare 60+ accepts entry from 61 through 70 inclusive and lists no maximum continuation age. Confirm the chosen plan and current terms.',
+        'Check countries of cover, evacuation, annual maximum and direct billing.'
+      ][i];
+      t.preExistingConditionsRule=i?'Ask for written exclusions, waiting periods and renewal conditions before switching.':'A user number alone is not proof that the SNS pays.';
+    }
+    outOfPocketBenchmarks.splice(0,outOfPocketBenchmarks.length,
+      {procedure:'Medical specialist consultation',privateCashPriceUSD:'EUR 104 to 125',notes:'CUF Tejo, Lisbon. Fee depends on specialty and doctor.'},
+      {procedure:'ECG',privateCashPriceUSD:'EUR 23',notes:'Standard ECG. Stress testing is separate.'},
+      {procedure:'CT scan',privateCashPriceUSD:'EUR 190 to 380',notes:'Ask whether contrast, interpretation and follow-up are included.'});
+  }
   return {
     countryId: country.id,
     countryName: country.name,
@@ -482,16 +501,16 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
         : `Urban Private Clinics; Evacuation Planning Advised (internal index: ${score}/100)`,
     routineCare: {
       easeScore: routineEaseScore,
-      easeVerdict,
-      executiveSummary: `${country.lifestyle.healthcareSummary} For routine care, retirees in ${country.name} enjoy ${gpWaitTimePrivate.toLowerCase()} for private doctors and affordable cash prices ($${gpCash} per GP visit), allowing many expats to pay out-of-pocket for everyday checkups while reserving insurance for hospitalization.`,
-      gpWaitTimePrivate,
-      specialistWaitTimePrivate,
-      publicWaitTimeNote,
-      englishSpeakingStaff,
+      easeVerdict:pt?'Editorial access score':easeVerdict,
+      executiveSummary: pt?country.lifestyle.healthcareSummary:`${country.lifestyle.healthcareSummary} For routine care, retirees in ${country.name} enjoy ${gpWaitTimePrivate.toLowerCase()} for private doctors and affordable cash prices ($${gpCash} per GP visit), allowing many expats to pay out-of-pocket for everyday checkups while reserving insurance for hospitalization.`,
+      gpWaitTimePrivate:pt?'Ask the clinic for its next available appointment.':gpWaitTimePrivate,
+      specialistWaitTimePrivate:pt?'Confirm referral requirements and waiting time by specialty.':specialistWaitTimePrivate,
+      publicWaitTimeNote:pt?'Availability varies by facility and urgency.':publicWaitTimeNote,
+      englishSpeakingStaff:pt?'Request your preferred language when booking.':englishSpeakingStaff,
       publicSystemName,
-      publicSystemOverview,
-      privateSystemOverview,
-      topHospitalNetworks,
+      publicSystemOverview:pt?'ERS explains that the RNU registration category determines financial responsibility and access to primary care registration.':publicSystemOverview,
+      privateSystemOverview:pt?'Confirm the provider network, referral rules, fees and pre-authorisation requirements before a planned visit.':privateSystemOverview,
+      topHospitalNetworks:pt?['Hospital da Luz', 'CUF', 'Lusíadas Saúde']:topHospitalNetworks,
       pharmacyAndPrescriptions,
       prescriptionRulesChecklist,
     },
@@ -499,24 +518,24 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       emergencyNumberPrimary: emergencyLookup.number,
       emergencyNumberNote: emergencyLookup.note,
       responseReliabilityScore,
-      responseVerdict,
-      ambulanceGuidance,
-      erTriageAndAdmissionProtocol,
-      publicVsPrivateEr,
-      medevacAndTraumaReadiness,
-      emergencyActionChecklist,
+      responseVerdict:pt?'Editorial assessment. Response times vary.':responseVerdict,
+      ambulanceGuidance:pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
+      erTriageAndAdmissionProtocol:pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
+      publicVsPrivateEr:pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
+      medevacAndTraumaReadiness:pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
+      emergencyActionChecklist:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
     },
     insurance: {
       visaInsuranceMandatory,
-      visaRequirementHeadline,
+      visaRequirementHeadline:pt?'Check the insurance checklist for your route and consular post.':visaRequirementHeadline,
       visaInsuranceDetails,
       publicHealthcareEligibility: country.lifestyle.publicHealthcareAccess,
-      publicBuyInTimeline: isEurope
+      publicBuyInTimeline: pt?'Ask your local health centre to confirm registration before relying on coverage.':isEurope
         ? 'Typically eligible upon receiving physical residency card (or after 3–12 months of continuous registered residence depending on bilateral/regional rules).'
         : isAmericas
         ? 'Available upon temporary/permanent residency approval via monthly social security contribution.'
         : 'Public hospitals accept foreign residents on a subsidized fee-for-service basis; private insurance remains the primary shield.',
-      publicMonthlyCostEstimate: publicBuyInCost,
+      publicMonthlyCostEstimate: pt?"Confirm cost responsibility with SNS":publicBuyInCost,
       homeCountryCoverageNote:
         'HOME-COUNTRY COVERAGE CHECK: Most domestic public health schemes and private policies (including national systems in your home country) do NOT provide routine coverage once you reside abroad. Verify overseas portability, return-home re-enrollment rules, waiting periods, and any late-enrollment penalties with your home-country insurer or health authority before cancelling domestic cover.',
       preExistingConditionsStrategy:
@@ -527,7 +546,11 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
         : {}),
       outOfPocketBenchmarks,
     },
-    cityMedicalHubs,
+    cityMedicalHubs:pt?cityMedicalHubs.map((hub,i)=>({...hub,facilitiesSummary:[
+      'CUF Tejo publishes private tariffs. Check the exact campus and whether your policy includes the clinician.',
+      'Confirm the closest year-round urgent care centre and the onward transfer plan before renting.',
+      'Ask about appointment language, referrals and after-hours care before committing to a provider.'
+    ][i]})):cityMedicalHubs,
   };
 }
 
@@ -564,36 +587,6 @@ const AGE_BANDED_INSURANCE_QUOTES: Record<string, AgeBandedInsuranceQuote[]> = {
       localComprehensiveUSD: '$440 – $720 / mo',
       intlOrOaCompliantUSD: '$550 – $900+ / mo',
       note: 'Many Thai insurers cap new enrollments around age 65–70; retirees often pair Non-O with self-insurance.',
-    },
-  ],
-  portugal: [
-    {
-      age: 'Age 40',
-      localInpatientUSD: '$85 – $145 / mo',
-      localComprehensiveUSD: '$150 – $250 / mo',
-      intlOrOaCompliantUSD: '$220 – $350 / mo',
-      note: 'Local Portuguese insurers (Médis, Allianz PT, AdvanceCare) keep D7/D8 premiums below global IPMI plans.',
-    },
-    {
-      age: 'Age 50',
-      localInpatientUSD: '$135 – $230 / mo',
-      localComprehensiveUSD: '$250 – $410 / mo',
-      intlOrOaCompliantUSD: '$340 – $550 / mo',
-      note: 'Many residents transition to SNS public healthcare post-residency and keep private plans for faster specialists.',
-    },
-    {
-      age: 'Age 60',
-      localInpatientUSD: '$230 – $380 / mo',
-      localComprehensiveUSD: '$450 – $700 / mo',
-      intlOrOaCompliantUSD: '$580 – $900 / mo',
-      note: 'Watch annual age-step increases at 60/65; check lifetime renewal clauses before switching carriers.',
-    },
-    {
-      age: 'Age 70',
-      localInpatientUSD: '$420 – $680 / mo',
-      localComprehensiveUSD: '$850 – $1,250 / mo',
-      intlOrOaCompliantUSD: '$1,050 – $1,500+ / mo',
-      note: 'New local private policies tighten entry caps near 70–75; SNS public access becomes crucial for chronic care.',
     },
   ],
   spain: [

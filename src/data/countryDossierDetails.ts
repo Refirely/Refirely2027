@@ -271,10 +271,10 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
     references: [
       {
         num: 1,
-        domain: 'Foreign residents',
-        title: 'AIMA migration reports. Check year and definition before comparing resident counts.',
-        url: 'https://aima.gov.pt',
-        accessed: 'Recheck',
+        domain: 'Population on 1 January 2025',
+        title: 'Eurostat demo_pjan and demo_pjanind. Under-30 share and sex ratio calculated by ReFIREly. CC BY 4.0.',
+        url: 'https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table',
+        accessed: '2026-12-25',
       },
       {
         num: 2,
@@ -313,10 +313,10 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 7,
-        domain: 'EU ETIAS Travel Authorization',
-        title: "EU travel portal. Check passport eligibility, current dates, fees and exemptions before travel.",
-        url: 'https://travel-europe.europa.eu/etias',
-        accessed: 'Recheck',
+        domain: 'Senior insurance example',
+        title: 'Multicare 60+. Entry ages and terms apply only to this product. Get a personalised quote.',
+        url: 'https://multicare.pt/proteger/saude-individual-e-familiar/multicare-60-mais',
+        accessed: '2026-12-25',
       },
       {
         num: 8,

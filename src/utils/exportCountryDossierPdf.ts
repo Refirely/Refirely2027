@@ -245,7 +245,7 @@ export function getStructuredVisaRows(c: Country) {
     ['Renewal & PR Timeline', renewalCadence, c.visa.pathwayToPR],
     ['Minimum Physical Stay', stayRequirement, 'Tax warning: >183 days OR habitual dwelling can trigger residency; no visa exempts you'],
     ['Employment & Work Rights', workRights, c.id === 'portugal' ? 'D7 qual.: passive; Art. 83 permit allows work' : c.visa.allowedToWork ? 'Remote work friendly' : 'Passive income only'],
-    ['Health Insurance Mandate', medicalReq, `Est. ~$${c.costOfLiving.healthcareMonthlyUSD}/mo private policy`],
+    ['Health Insurance Mandate', medicalReq, c.id==="portugal"?"Individual quote required. Budget reserve only.":`Est. ~$${c.costOfLiving.healthcareMonthlyUSD}/mo private policy`],
     ['Security & Clearances', backgroundDocs, 'Must be translated and apostilled'],
   ];
 }
@@ -1329,7 +1329,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     {
       label: 'HEALTH & SAFETY',
       value: `${country.lifestyle.healthcareScore} / ${country.lifestyle.safetyScore} (of 100)`,
-      sub: `ER: ${hc.emergencyServices.emergencyNumberPrimary} | ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`,
+      sub: `ER: ${hc.emergencyServices.emergencyNumberPrimary} | budget ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`,
       accent: VIOLET_600,
       bg: VIOLET_LIGHT,
     },
@@ -1417,7 +1417,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   ];
 
   const rightSpecs: Array<[string, string]> = [
-    ['Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
+    [country.id==='portugal'?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
     ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
     ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
@@ -1709,7 +1709,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         `${country.lifestyle.healthcareScore} / 100`,
         '74 / 100',
         `${country.lifestyle.healthcareScore >= 74 ? '+' : ''}${country.lifestyle.healthcareScore - 74} pts`,
-        `${hc.headlineVerdict}; private insurance ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`,
+        `${hc.headlineVerdict}; health budget ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`,
       ],
       [
         '3. Personal Safety & Peace Index',
@@ -2241,7 +2241,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         ['Private Concierge System Overview', sanitizePdfText(hc.routineCare.privateSystemOverview)],
         ['English-Speaking Doctors & Staff', sanitizePdfText(hc.routineCare.englishSpeakingStaff)],
         [
-          'Top Accredited Hospital Networks',
+          'Hospital networks',
           sanitizePdfText(hc.routineCare.topHospitalNetworks.map((h, i) => `(${i + 1}) ${h}`).join('   |   ')),
         ],
         ['Pharmacies & Prescription Pricing', sanitizePdfText(hc.routineCare.pharmacyAndPrescriptions)],
@@ -2332,7 +2332,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawCalloutBox(
       'CRITICAL ER ADMISSION RULE FOR EXPAT RETIREES',
-      country.region === 'Europe'
+      country.id==='portugal'?'Call 112 for immediate danger. Confirm planned private admission terms directly with the facility.':country.region === 'Europe'
         ? `Public hospital emergency rooms in ${country.name} stabilize life-threatening emergencies regardless of payment status. For private hospitals, always carry your private insurance card and a major credit card (EUR 500–2,000 available limit is generally prudent) for elective or inpatient admissions pending your insurer's Guarantee of Payment (GOP).`
         : `Always carry your private insurance policy card alongside a dedicated Visa or Mastercard with sufficient available credit (typically $2,500–$5,000 USD depending on hospital tier). While life-threatening emergencies are stabilized immediately, private hospitals in many non-European destinations may request a card authorization prior to inpatient surgical admission while awaiting your insurer's Guarantee of Payment (GOP).`,
       ROSE_600,
@@ -2345,7 +2345,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06',
       'Expat Health Insurance Tiers, Consular Rules & Pre-Existing Strategy',
-      `Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
+      country.id==="portugal"?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2451,17 +2451,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06B',
       'Private Out-of-Pocket Cash Tariffs & Regional Medical Hubs',
-      country.id==='portugal'?'Illustrative expenses only. Ask the hospital for a written self-pay quote including tests and follow-up.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
+      country.id==='portugal'?'CUF Tejo, Lisbon. Selected self-pay prices published 1 February 2026. Confirm current fees including extras.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
       VIOLET_600,
       VIOLET_LIGHT
     );
 
-    embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
+    if(country.id!=="portugal") embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
-      head: [['Medical Procedure / Diagnostic Service', 'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
+      head: [['Medical Procedure / Diagnostic Service', country.id==='portugal'?'CUF Tejo (EUR)':'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
       body: hc.insurance.outOfPocketBenchmarks.map(item => [
         sanitizePdfText(item.procedure),
         sanitizePdfText(item.privateCashPriceUSD),
@@ -2502,8 +2502,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     drawCalloutBox(
-      'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
-      `Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
+      country.id==='portugal'?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
+      country.id==='portugal'?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
       TEAL_600,
       TEAL_LIGHT
     );
@@ -2585,10 +2585,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           `Household grocery allowance. Adjust to your diet.`,
         ],
         [
-          'Comprehensive Private Health Insurance',
+          country.id==='portugal'?'Health spending reserve':'Comprehensive Private Health Insurance',
           `$${col.healthcareMonthlyUSD.toLocaleString('en-US')} (${toLocalStr(col.healthcareMonthlyUSD)})`,
           `$${(col.healthcareMonthlyUSD * 12).toLocaleString('en-US')} / yr`,
-          `Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
+          country.id==='portugal'?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
         ],
         [
           'Casual Restaurant Dining (Per Meal Benchmark)',
@@ -3812,7 +3812,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       head: [['Evening Rideshare Safety Habit & Local Etiquette', 'Practical Guidance']],
       body: [
         ['Rideshare Overview', sanitizePdfText(soloFemale.rideshareDetail)],
-        ['Verified Rideshare Habits', sanitizePdfText(soloFemale.rideshareSafetyHabits.map((h, i) => `[${i + 1}] ${h}`).join('\n'))],
+        ['Rideshare precautions', sanitizePdfText(soloFemale.rideshareSafetyHabits.map((h, i) => `[${i + 1}] ${h}`).join('\n'))],
         ['Street Harassment Level', sanitizePdfText(soloFemale.streetHarassmentLevel)],
         ['Cultural Dress & Etiquette', sanitizePdfText(soloFemale.culturalDressAndEtiquette)],
         ['Women Expat Networks', sanitizePdfText(soloFemale.femaleExpatCommunities)],
@@ -4070,7 +4070,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '16',
       'Demographics, Social Integration & Dating Culture',
-      `Population metrics, gender ratios, dating culture, and social atmosphere in ${country.name}`,
+      country.id==="portugal"?"Eurostat, 1 January 2025. Median age: demo_pjanind. ReFIREly ratios from demo_pjan. Social ratings are editorial.":`Population metrics, gender ratios, dating culture, and social atmosphere in ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );
@@ -4760,12 +4760,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         margin: { left: margin, right: margin },
         head: [[
           `Official Consular Desk (${sanitizePdfText(embassyContact.nationality)} Citizens in ${country.name})`,
-          'Verified Official Mission Contact & Lost-Passport Protocol',
+          'Consular contacts and lost-passport guidance',
         ]],
         body: [
           ['Diplomatic Mission', sanitizePdfText(embassyContact.missionName)],
           ['Chancery Location', sanitizePdfText(embassyContact.cityAndDistrict)],
-          ['24/7 Emergency Phone', sanitizePdfText(embassyContact.emergencyPhone)],
+          ['Emergency contact', sanitizePdfText(embassyContact.emergencyPhone)],
           ...(embassyContact.regularPhone ? [['Switchboard / Regular', sanitizePdfText(embassyContact.regularPhone)]] : []),
           ['Consular Email ID', sanitizePdfText(embassyContact.consularEmail)],
           ['Official Website Portal', sanitizePdfText(embassyContact.portalUrl)],

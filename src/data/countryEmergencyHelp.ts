@@ -78,9 +78,9 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
     police: '112',
     ambulance: '112',
     fire: '112',
-    touristLine: '213 421 623 (PSP Tourism Lisbon)',
+    touristLine: '112 for emergencies. For a routine report, contact a local PSP or GNR station.',
     touristNote: 'Call 112 free of charge for police, fire or ambulance. State your location first.',
-    womenCrisis: '800 202 148 (24/7 Domestic & Gender Support)',
+    womenCrisis: '800 202 148 or SMS 3060 (CIG domestic violence support)',
     englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
     englishOverview: 'Call 112 immediately in an emergency. Ask for English if needed. English support cannot be guaranteed.',
   },
@@ -1004,7 +1004,7 @@ interface CuratedEmbassySeed {
 const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
   brazil:{portugal:{missionName:'Consulate-General of Brazil in Lisbon',cityAndDistrict:'Lisbon. Check which consulate serves your address.',
     emergencyPhone:'Confirm the current emergency line on the consular portal',consularEmail:'Use the official consulate contact page',
-    portalUrl:'https://www.gov.br/mre/pt-br/consulado-lisboa'}},
+    portalUrl:'https://www.gov.br/pt-br/servicos/obter-passaporte-brasileiro-no-exterior'}},
 
   india: {
     thailand: {
@@ -1044,10 +1044,10 @@ const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
     portugal: {
       missionName: 'Embassy of India, Lisbon',
       cityAndDistrict: 'Rua Pero da Covilhã 16, Restelo, 1400-297 Lisbon',
-      emergencyPhone: '+351 911 991 939 (Lost Passport / Medical Emergency Line)',
-      regularPhone: '+351 213 041 090 (Main Chancery)',
-      consularEmail: 'conspassport.lisbon@mea.gov.in / cons.lisbon@mea.gov.in',
-      portalUrl: 'https://eoilisbon.gov.in',
+      emergencyPhone: '+351 911 991 939 (MEA emergency contact)',
+      regularPhone: '+351 213 041 104 or +351 213 041 092',
+      consularEmail: 'cons.lisbon@mea.gov.in',
+      portalUrl: 'https://www.mea.gov.in/indian-mission?178/Portugal',
     },
     spain: {
       missionName: 'Embassy of India, Madrid',
@@ -3060,7 +3060,7 @@ export function resolveEmbassyHelpForNationality(
       lostPassportGuidance:
         natPortal?.lostPassportNote ||
         `Report the loss to local police and keep the report number. Confirm the secure application procedure directly with the consulate before sharing documents.`,
-      verificationNote:
+      verificationNote: natSlug==='brazil' && destSlug==='portugal' ? 'Select the post serving your address through e-consular. The Lisbon duty number was not independently verified. For local emergencies dial 112.' :
         'Always verify current holiday hours and after-hours duty extensions on the official mission website above before heading to the chancery.',
     };
   }

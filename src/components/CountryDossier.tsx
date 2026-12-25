@@ -1806,7 +1806,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     Demographics &amp; Social Atmosphere
                   </h2>
                   <p className="text-xs text-slate-500 mb-6">
-                    Factual population metrics and local social dynamics for {country.name}.
+                    {country.id==='portugal'?<>Eurostat, 1 January 2025 · <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table'>Median age</a> and <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table'>population</a>. ReFIREly calculated both ratios. Social ratings are editorial.</>:<>Factual population metrics and local social dynamics for {country.name}.</>}
                   </p>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
