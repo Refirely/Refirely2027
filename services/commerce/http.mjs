@@ -9,7 +9,7 @@ async function body(req){
   for await(const chunk of req){size+=chunk.length;requireThat(size<=262144);chunks.push(chunk);}
   return Buffer.concat(chunks);
 }
-export function service({db,env,auth,gateway,terms,api,standard,notes}){
+export function service({db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
 return createServer(async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -29,7 +29,7 @@ return createServer(async(req,res)=>{
       await api.recover(env.TEST_UID);
       if(env.TEST_MAIL_ENABLED==='yes'){
         const id=hash(JSON.stringify([gateway.scope,env.TEST_UID,env.EDITION_SHA256]));
-        await deliver({db,auth,ref:db.collection('commerceTestOrders').doc(id),env});
+        await deliver({db,auth,transport:mailTransport,ref:db.collection('commerceTestOrders').doc(id),env});
       }
       return json(200,{done:true});
     }

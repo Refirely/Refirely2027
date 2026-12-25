@@ -1,3 +1,4 @@
+import {portugalDigest} from './edition.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -13,7 +14,7 @@ test('HTTP pilot verifies users and grants, isolates downloads and rejects inact
   t.after(async()=>{await db.terminate();await deleteApp(app);});
   const uid=randomUUID(),scope=randomUUID(),payment=randomUUID();
   const file=process.env.LOCAL_PILOT_PDF?await readFile(process.env.LOCAL_PILOT_PDF):Buffer.from('%PDF-fixture');
-  if(process.env.LOCAL_PILOT_PDF)assert.equal(hash(file),'6dd1f49556b99c59bf33fc129aed754952c3b3af6cdc1c6ad666e4bb60ac2bc8');
+  if(process.env.LOCAL_PILOT_PDF)assert.equal(hash(file),portugalDigest);
   const env={TEST_UID:uid,TEST_ADMIN_UID:randomUUID(),EDITION_SHA256:hash(file),RECOVERY_TOKEN:randomUUID()};
   const gateway={scope,create:async()=>randomUUID(),inspect:async()=>({state:'paid',payment})};
   const api=commerce({db,gateway,hook:randomUUID(),read:async()=>file,

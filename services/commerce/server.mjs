@@ -1,3 +1,4 @@
+import {portugalDigest} from './edition.mjs';
 import {service} from './http.mjs';
 import {research} from './research.mjs';
 import {subscriptions} from './subscriptions.mjs';
@@ -10,7 +11,7 @@ import {commerce,hash} from './orders.mjs';
 import {testGateway,requireThat} from './processor.mjs';
 
 const env=process.env;
-requireThat(env.MODE==='razorpay-test' && env.TEST_UID && env.PRIVATE_BUCKET && env.EDITION_SHA256 &&
+requireThat(env.MODE==='razorpay-test' && env.TEST_UID && env.PRIVATE_BUCKET && env.EDITION_SHA256===portugalDigest &&
   !env.FIRESTORE_EMULATOR_HOST && !env.FIREBASE_AUTH_EMULATOR_HOST && !env.STORAGE_EMULATOR_HOST &&
   env.RAZORPAY_TEST_WEBHOOK_SECRET && env.RECOVERY_TOKEN?.length>=32);
 const app=initializeApp({projectId:'refirely2026'});

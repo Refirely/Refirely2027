@@ -1,3 +1,4 @@
+import {portugalDigest} from './edition.mjs';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
 import {initializeApp} from 'firebase-admin/app';
@@ -7,7 +8,7 @@ import {getStorage} from 'firebase-admin/storage';
 const app=initializeApp({projectId:'refirely2026'});
 const object=getStorage(app).bucket('refirely2026-private-dossiers').file('private/dossiers/portugal/v1.pdf');
 const [pdf]=await object.download({validation:'crc32c'});
-if(createHash('sha256').update(pdf).digest('hex')!=='6dd1f49556b99c59bf33fc129aed754952c3b3af6cdc1c6ad666e4bb60ac2bc8')
+if(createHash('sha256').update(pdf).digest('hex')!==portugalDigest)
   throw Error('Unexpected Portugal pilot edition');
 createServer((req,res)=>{
   res.writeHead(req.method==='GET' && req.url==='/health' ? 204 : 404);
