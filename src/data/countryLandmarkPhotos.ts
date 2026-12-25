@@ -896,8 +896,8 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
   },
   'portugal': {
     photoUrl: '/assets/countries/portugal.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg/960px-Lisbon_from_Miradouro_da_Senhora_do_Monte.jpg',
-    landmarkLabel: 'Alfama, Yellow Tram & Tagus River',
+    fallbackPhotoUrl: '/assets/countries/portugal.jpg',
+    landmarkLabel: 'Lisbon · Deensel · CC BY 2.0',
     gradientFallback: 'from-indigo-900 via-slate-900 to-blue-950',
   },
   'puerto-rico': {

@@ -439,7 +439,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {activeHeroSrc && (
                 <img
                   src={activeHeroSrc}
-                  alt={`${country.name} — ${photoConfig.landmarkLabel}`}
+                  alt={`${country.name} — ${country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}`}
                   referrerPolicy="no-referrer"
                   loading="eager"
                   onError={() => setHeroPhotoAttempt(prev => prev + 1)}
@@ -466,7 +466,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </span>
                   <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-semibold text-slate-700 truncate">
-                    {photoConfig.landmarkLabel}
+                    {country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
                   </span>
                 </div>
 

@@ -1,3 +1,4 @@
+import type {ArchiveOutput} from './archiveEdition';
 import {getCountryFinanceAndTaxProfile} from '../data/countryFinancesAndTaxes';
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
@@ -532,7 +533,7 @@ if (typeof window !== 'undefined') {
   preloadDossierBrandAssets();
 }
 
-export async function generateCountryDossierPdf(ctx: DossierExportContext): Promise<void> {
+export async function generateCountryDossierPdf(ctx: DossierExportContext, staging?:ArchiveOutput): Promise<void> {
   const {
     country,
     userProfile,
@@ -551,7 +552,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const selectedTargetNationality = getDisplayNationalityName(buyerNationality);
   const includeCustomisedForYou =
     Boolean(selectedTargetNationality) && (options.includeCustomisedForYou ?? !commercialEdition);
-  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified, staging);
   const verifiedDateFormatted = freshness.lastCollectedDate;
   const [{ logoDataUrl, iconDataUrl }, fontBundle, heroBanner] = await Promise.all([
     preloadDossierBrandAssets(),
@@ -1288,6 +1289,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   }
 
   // --- SECTION C: 4-PILLAR MULTI-COLORED KEY BENCHMARK CARDS (y = 133mm to 156mm) ---
+  if(country.id==='portugal'&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
+    doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,77.5+heroDrawH+3,{url:'https://creativecommons.org/licenses/by/2.0/'});
+  }
   const kpiCardsY = heroBanner ? 77.5 + heroDrawH + 4.5 : 112;
   const kpiCardH = 22.5;
   const kpiCardW = (kpiTotalW - kpiGap * 3) / 4; // 38.5mm
@@ -5267,5 +5273,6 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   }
 
   const safeSlug = country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if(staging)return staging.capture(doc.output('arraybuffer'),doc.getNumberOfPages());
   doc.save(`ReFIREly-${safeSlug}-${totalPages}p-Master-Retirement-Dossier-${freshness.editionVersion}.pdf`);
 }
