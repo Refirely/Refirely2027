@@ -1014,15 +1014,15 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         startPage: doc.getNumberOfPages(),
       });
     }
-    const titleText = sanitizePdfText(`${chapterNum}. ${title.toUpperCase()}`);
+    const titleText = sanitizePdfText(`${chapterNum}. ${title}`);
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.6);
+    doc.setFontSize(11.2);
     const titleLines = doc.splitTextToSize(titleText, contentWidth - 13);
 
     const subLines = subtitle
       ? (() => {
           doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7.6);
+          doc.setFontSize(8.4);
           return doc.splitTextToSize(sanitizePdfText(subtitle), contentWidth - 13);
         })()
       : [];
@@ -1032,32 +1032,21 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       6.0 + titleLines.length * 4.4 + (subLines.length > 0 ? 1.4 + subLines.length * 3.3 : 0) + 2.4
     );
 
-    // 1. Soft luminous banner background fill
     doc.setFillColor(...bgColor);
-    doc.roundedRect(margin, currentY, contentWidth, bannerH, 3, 3, 'F');
-
-    // 2. Top 4-color gradient micro-ribbon inset safely from corner arcs
-    drawMultiColorRibbon(margin + 6, currentY + 0.9, contentWidth - 12, 1.1);
-
-    // 3. Left vertical rounded accent pill indicator (no sharp rect overflow)
+    doc.rect(margin,currentY,contentWidth,bannerH,'F');
     doc.setFillColor(...accentColor);
-    doc.roundedRect(margin + 3.2, currentY + 3.2, 2.4, bannerH - 6.4, 1.2, 1.2, 'F');
-
-    // 4. Clean outer rounded border drawn on top to seal corners
-    doc.setDrawColor(...SLATE_300);
-    doc.setLineWidth(0.35);
-    doc.roundedRect(margin, currentY, contentWidth, bannerH, 3, 3, 'D');
+    doc.rect(margin,currentY,1.4,bannerH,'F');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(10.6);
+    doc.setFontSize(11.2);
     doc.setTextColor(...SLATE_900);
-    doc.text(titleLines, margin + 8.5, currentY + 6.9);
+    doc.text(titleLines, margin + 5, currentY + 6.9);
 
     if (subLines.length > 0) {
       doc.setFont('helvetica', 'normal');
-      doc.setFontSize(7.6);
+      doc.setFontSize(8.4);
       doc.setTextColor(...SLATE_600);
-      doc.text(subLines, margin + 8.5, currentY + 6.9 + titleLines.length * 4.4 + 0.8);
+      doc.text(subLines, margin + 5, currentY + 6.9 + titleLines.length * 4.4 + 0.8);
     }
     currentY += bannerH + 3.6;
   };
@@ -1184,15 +1173,6 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   // Top Full-Width Multi-Color Brand Ribbon (Teal -> Indigo -> Violet -> Amber)
   drawMultiColorRibbon(0, 0, pageWidth, 4.5);
 
-  // Outer Architectural Cover Frame with Indigo/Teal border
-  doc.setDrawColor(...INDIGO_600);
-  doc.setLineWidth(0.45);
-  doc.roundedRect(margin, 11, contentWidth, 272, 4, 4, 'D');
-
-  // Inner multi-color ribbons inset safely from corner arcs (zero sharp rect leakage)
-  drawMultiColorRibbon(margin + 8, 14, contentWidth - 16, 1.8);
-  drawMultiColorRibbon(margin + 8, 279, contentWidth - 16, 1.8);
-
   // --- SECTION A: OFFICIAL WEBSITE LOGO & BRAND IDENTITY (y = 17mm to 44mm) ---
   if (logoDataUrl) {
     const logoW = 60;
@@ -1209,49 +1189,20 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     doc.text('ly', centerX + 11.5, 30, { align: 'left' });
   }
 
-  // Brand Mission Subtitle
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(6.9);
-  doc.setTextColor(...INDIGO_900);
-  doc.text(
-    'GLOBAL RELOCATION INTELLIGENCE   |   FIRE ANALYTICS   |   HEALTHCARE & VISA ATLAS',
-    centerX,
-    40.5,
-    { align: 'center' }
-  );
-
-  // Centered 4-Color Gradient Divider
-  drawMultiColorRibbon(centerX - 34, 43, 68, 1.0);
-
-  // --- SECTION B: DOSSIER BADGE & COUNTRY HERO TITLE (y = 46mm to 79mm) ---
-  doc.setFillColor(...INDIGO_LIGHT);
-  doc.setDrawColor(...INDIGO_600);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(centerX - 58, 46.5, 116, 6.2, 3.1, 3.1, 'FD');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.1);
-  doc.setTextColor(...INDIGO_600);
-  doc.text('INDEPENDENT MASTER COUNTRY DOSSIER', centerX, 50.6, { align: 'center' });
-
-  // Country Name
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(24);
-  doc.setTextColor(...BRAND_NAVY);
-  doc.text(sanitizePdfText(country.name.toUpperCase()), centerX, 61.5, { align: 'center' });
-
-  // Geopolitical Metadata Strip
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.8);
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(9);
   doc.setTextColor(...TEAL_600);
-  doc.text(
-    sanitizePdfText(
-      `ISO: ${country.code.toUpperCase()}   |   REGION: ${country.region.toUpperCase()}   |   CAPITAL: ${country.capital.toUpperCase()}   |   CURRENCY: ${country.currency} (${Number(currencyInfo.rate.toFixed(5))} / USD)`
-    ),
-    centerX,
-    67.8,
-    { align: 'center' }
-  );
+  doc.text('RETIREMENT ABROAD    /    MASTER DOSSIER',centerX,42,{align:'center'});
+  doc.setFont('times','bold');
+  doc.setFontSize(42);
+  const destination = sanitizePdfText(country.name);
+  doc.setFontSize(Math.min(42,42*(contentWidth-12)/Math.max(1,doc.getTextWidth(destination))));
+  doc.setTextColor(...BRAND_NAVY);
+  doc.text(destination,centerX,58,{align:'center'});
+  doc.setFont('helvetica','bold');
+  doc.setFontSize(9);
+  doc.setTextColor(...SLATE_600);
+  doc.text(sanitizePdfText([country.region,country.capital,country.currency,freshness.editionVersion].join('   /   ')),centerX,66,{align:'center'});
 
   // Country Tagline
   doc.setFont('helvetica', 'italic');
@@ -1376,7 +1327,6 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
   doc.setFillColor(...INDIGO_LIGHT);
   doc.roundedRect(kpiStartX + 1.5, specCardY + 1.5, kpiTotalW - 3, 7.0, 2, 2, 'F');
-  drawMultiColorRibbon(kpiStartX + 6, specCardY + 1.9, kpiTotalW - 12, 1.0);
 
   doc.setDrawColor(...INDIGO_600);
   doc.setLineWidth(0.35);
@@ -1474,7 +1424,6 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   const metaCardHeight = 42;
   doc.setFillColor(...TEAL_LIGHT);
   doc.roundedRect(kpiStartX, metaCardY, kpiTotalW, metaCardHeight, 3, 3, 'F');
-  drawMultiColorRibbon(kpiStartX + 6, metaCardY + 1.1, kpiTotalW - 12, 1.0);
 
   doc.setDrawColor(...TEAL_600);
   doc.setLineWidth(0.35);
@@ -5130,8 +5079,8 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   currentY = 24;
   drawChapterHeader(
     'TOC',
-    'Master Table of Contents & Complete Dossier Blueprint',
-    `Auto-generated index of all ${totalSections} sections across ${totalPages} pages for ${country.name}`,
+    'Contents',
+    `${totalSections} sections   /   ${totalPages} pages     Select a section to open it. Use the running title to return here.`,
     INDIGO_600,
     INDIGO_LIGHT,
     false
@@ -5145,35 +5094,26 @@ This dossier is licensed exclusively to the individual member who downloaded it 
   });
 
   if(ctx.indexOnly) return ctx.indexOnly(tocRows,totalPages);
-  const compactToc = tocRows.length > 28;
   autoTable(doc, {
     startY: currentY,
     margin: { left: margin, right: margin },
-    head: [['Ch.', 'Section Title', 'Page', 'Key Scope']],
-    body: tocRows,
-    theme: 'striped',
-    headStyles: {
-      fillColor: INDIGO_900,
-      textColor: [255, 255, 255],
-      fontSize: compactToc ? 6.1 : 6.5,
-      fontStyle: 'bold',
-      cellPadding: compactToc ? 1.0 : 1.25,
+    head: [['No.', 'Section', 'Pages']],
+    body: tocRows.map(row=>row.slice(0,3)),
+    theme:'striped',
+    headStyles:{fillColor:BRAND_NAVY,fontSize:9,cellPadding:1.6},
+    alternateRowStyles:{fillColor:[241,247,248]},
+    bodyStyles:{fontSize:9.2,cellPadding:1.05,textColor:SLATE_900},
+    columnStyles:{
+      0:{cellWidth:16,fontStyle:'bold',textColor:[0,105,100]},
+      2:{cellWidth:20,fontStyle:'bold',textColor:INDIGO_600}
     },
-    columnStyles: {
-      0: { cellWidth: 10, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
-      1: { cellWidth: 66, fontStyle: 'bold', textColor: SLATE_900 },
-      2: { cellWidth: 13, halign: 'center', fontStyle: 'bold', textColor: VIOLET_600 },
-      3: { cellWidth: contentWidth - 89, textColor: SLATE_600 },
-    },
-    bodyStyles: {
-      fontSize: compactToc ? 5.1 : 5.5,
-      cellPadding: compactToc ? 0.65 : 0.8,
-      overflow: 'linebreak',
-    },
+    didDrawCell: ({section,row,cell})=>{
+      if(section==='body') doc.link(cell.x,cell.y,cell.width,cell.height,{pageNumber:renderedChapters[row.index].startPage});
+    }
   });
 
   currentY = (doc as any).lastAutoTable.finalY + 3.0;
-  if (currentY + 18 < pageHeight - 16) {
+  if (currentY + 35 < pageHeight - 16) {
     drawCalloutBox(
       'EDITORIAL & REFERENCE NOTE',
       `See Chapter 19C for official government portals, statutory citations, and our exchange-rate & scoring methodology. Because visa fees, income thresholds, and tax regulations are subject to sovereign change, always confirm final filing requirements with the relevant consular or tax authority prior to relocating.`,
@@ -5200,7 +5140,8 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     doc.setPage(p);
 
     // Top Multi-Color Brand Ribbon (Teal -> Indigo -> Violet -> Amber)
-    drawMultiColorRibbon(0, 0, pageWidth, 2.5);
+    drawMultiColorRibbon(0, 0, pageWidth, 1.2);
+    if(p>2) doc.link(margin,3,78,10,{pageNumber:tocPageNumber});
 
     // Official ReFIREly Icon in Running Header
     if (iconDataUrl) {
@@ -5252,7 +5193,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     doc.line(margin, pageHeight - 11.5, pageWidth - margin, pageHeight - 11.5);
 
     // Bottom Multi-Color Accent Line
-    drawMultiColorRibbon(0, pageHeight - 1.8, pageWidth, 1.8);
+
 
     const pageCountText = `Page ${p} of ${totalPages}`;
     doc.setFont('helvetica', 'bold');

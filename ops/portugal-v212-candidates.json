@@ -1,0 +1,26 @@
+{
+  "portugal/v2.12/none/b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f": {
+    "version": "v2.12",
+    "variant": "none",
+    "approved": false,
+    "onSale": false,
+    "pages": 41,
+    "sha256": "b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f"
+  },
+  "portugal/v2.12/india/be889afd86379bc0d74e06cdf37b0890092ceaee77e1d6058d515b53fffc59b4": {
+    "version": "v2.12",
+    "variant": "india",
+    "approved": false,
+    "onSale": false,
+    "pages": 43,
+    "sha256": "be889afd86379bc0d74e06cdf37b0890092ceaee77e1d6058d515b53fffc59b4"
+  },
+  "portugal/v2.12/brazil/de835e4f9b86e5545d6775fe69f8c991c5b6071c41dc6f7cd3ea82ff9ae1efe2": {
+    "version": "v2.12",
+    "variant": "brazil",
+    "approved": false,
+    "onSale": false,
+    "pages": 42,
+    "sha256": "de835e4f9b86e5545d6775fe69f8c991c5b6071c41dc6f7cd3ea82ff9ae1efe2"
+  }
+}

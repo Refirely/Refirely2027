@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Portugal final layout • 25 December 2026
+
+Main f772fbc deployed via 51794183152. Research unchanged. Linked contents and return navigation checked on 41/43/42 pages. Free preview and index matched all 34 sections. No Numbeo matches on Portugal HTML or five PDFs. Private archive and three content-addressed candidates checksum verified. Candidate manifest in ops/portugal-v212-candidates.json validated offline. Catalogue remains empty. Release requires owner approval and enabling the selected editions and checkout. Live transaction and refund untested.
+
 ## Portugal v2.12 published • 25 December 2026
 
 [Evidence and reuse review](ops/portugal-v212.md) covers insurance, healthcare, population, safety, consular contacts and licensing. Removed unsupported premiums and restricted listing figures. Brazil duty number remains unverified and omitted. No blanket legal clearance.
