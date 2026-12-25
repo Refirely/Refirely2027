@@ -139,186 +139,28 @@ function computeEditorialScores(country: Country) {
   return { affordability, visaEase, climate, english, lifestyle3Axis, composite6Axis };
 }
 
-export interface MajorChapterRow {
-  code: string;
-  title: string;
-  pages: string;
-  summary: string;
-  inPreview: boolean;
+import {standardOptions} from './archiveEdition';
+import {generateCountryDossierPdf} from './exportCountryDossierPdf';
+
+// Measure the full standard edition with the same renderer. Never save the paid document.
+async function measureStandard(country:Country, staging?:ArchiveOutput) {
+  let rows:string[][]=[], total=0;
+  await generateCountryDossierPdf({country, currentUserId:'commercial',commercialEdition:true,
+    buyerNationality:'none',threads:[],meetups:[],options:standardOptions,
+    indexOnly:(entries,count)=>{rows=entries;total=count;}},staging);
+  if(!rows.length || !total) throw Error('Missing Master chapter index');
+  return {rows,displayTotalPages:total};
 }
 
-/**
- * Computes a clean, high-signal list of ONLY major chapters (omitting minor sub-sections)
- * so the 1-page index fits comfortably with generous breathing room.
- */
-export function buildMajorChapterIndex(
-  country: Country,
-  options: DossierExportOptions
-): { rows: MajorChapterRow[]; totalPages: number } {
-  const faqs = getFaqsForCountry(country);
-  let cursor = 3; // Page 1 Cover + Page 2 Master TOC
-  const rows: MajorChapterRow[] = [];
-
-  const push = (code: string, title: string, span: number, summary: string, inPreview = false) => {
-    const end = cursor + span - 1;
-    rows.push({
-      code,
-      title,
-      pages: span > 1 ? `${cursor}-${end}` : `${cursor}`,
-      summary,
-      inPreview,
-    });
-    cursor += span;
-  };
-
-  if (options.includeExecutiveSummary) {
-    push(
-      '01',
-      'Executive Profile & 6-Axis Radar',
-      2,
-      'Core KPIs, editorial suitability radar, pros/cons & comparative benchmarks.',
-      true
-    );
-  }
-  if (options.includeVisaAndLegal) {
-    push(
-      '02',
-      'Visas, Residency & Legal Matrix',
-      2,
-      `${country.visa.retirementVisaName} rules, PR/citizenship timeline & tax overview.`,
-      true
-    );
-  }
-  if (options.includeShortTermVisas) {
-    push(
-      '03',
-      'Short-Stay & Digital Nomad Paths',
-      1,
-      'Tourist waivers, scouting trips, remote-work visas & tax-residency warnings.',
-      false
-    );
-  }
-  if (options.includeHealthcareAndInsurance) {
-    push(
-      '04-06',
-      'Healthcare, Emergency & Insurance',
-      4,
-      'Public vs. private care, hospital networks, ER triage, policy tiers & cash tariffs.',
-      true
-    );
-  }
-  if (options.includeCostAndBudget) {
-    push(
-      '07',
-      'Living Costs, Budget & Taxes',
-      4,
-      'Living costs, annual budget, banking, transfers and tax rules.',
-      true
-    );
-  }
-  if (options.includeHousingAndRentals) {
-    push(
-      '08',
-      'Housing, Neighborhoods & Lease Law',
-      2,
-      'Dec 2026 rents, deposits, tenant rights, broker norms & caution areas.',
-      true
-    );
-  }
-  if (options.includeFIREModeling) {
-    push(
-      '09',
-      'FIRE Modeling & SWR Sensitivity',
-      1,
-      '4.0% vs. 3.5% planning scenarios, 30-yr drawdown curve & geo-arbitrage math.',
-      true
-    );
-  }
-  if (options.includeFoodAndGastronomy) {
-    push(
-      '10',
-      'Food Heritage & Daily Dining',
-      3,
-      'Signature local dishes, meal rhythms, dietary ease & food-safety guidance.',
-      true
-    );
-  }
-  if (options.includeTravelAndMobility) {
-    push(
-      '11-13',
-      'Travel, Mobility & Solo Female Safety',
-      6,
-      'Transit, pursuits, couples/solo profiles, night walkability & curated districts.',
-      true
-    );
-  }
-  if (options.includeClimateAndTowns) {
-    push(
-      '14-15',
-      'Climate Cycles & Top Expat Hubs',
-      2,
-      `Monthly weather curve and side-by-side comparison of ${country.topCities.length} key hubs.`,
-      true
-    );
-  }
-  if (options.includeDemographicsAndLifestyle) {
-    push(
-      '16',
-      'Demographics, Social & Nightlife',
-      2,
-      'Age/gender metrics, dating culture, senior-friendly evening & social districts.',
-      false
-    );
-  }
-  if (options.includeRelocationFaqs) {
-    push(
-      '17',
-      'Readiness Checklist & Key FAQs',
-      faqs.length > 4 ? 3 : 2,
-      '4-pillar preparation checklist plus deep answers on banking, tax & leases.',
-      false
-    );
-  }
-  if (options.includeCommunityAndMeetups) {
-    push(
-      '18',
-      'Expat Community & Local Reception',
-      2,
-      'Clubs, meetup hubs, foreigner reception index & cultural sensitivities.',
-      true
-    );
-  }
-  if (options.includeEmergencyHelpAndEmbassy) {
-    push(
-      '18C',
-      'Emergency Helplines & Dialing Guide',
-      1,
-      'Verified police, ambulance, fire & tourist-police numbers and quick scripts.',
-      false
-    );
-  }
-
-  // Closing fixed chapters in full dossier (Roadmap 2p + Sources/Formulas/Governance 2p)
-  push(
-    '19',
-    '12-Month Relocation Roadmap',
-    2,
-    'Phased Gantt checklist from document apostilles to arrival setup.',
-    true
-  );
-  push(
-    '19C-20',
-    'Sources, Formulas & Governance',
-    2,
-    'Clickable official citations, exact scoring formulas, version & legal terms.',
-    false
-  );
-
-  // Account for optional Personal Readiness / Customised chapters in page total
-  const extraPersonalized =
-    (options.includePersonalReadinessAndJournal ? 1 : 0) + (options.includeCustomisedForYou ? 1 : 0);
-
-  return { rows, totalPages: cursor - 1 + extraPersonalized };
+function indexTable(doc:jsPDF, rows:string[][], font:string, y:number, margin:number) {
+  runAutoTable(doc,{
+    startY:y, margin:{left:margin,right:margin},
+    head:[['Ch.', 'Standard Master chapter (personalised editions may shift)', 'Master pages']],
+    body:rows.map(([code,title,pages])=>[code,cleanText(title),pages]),
+    theme:'striped',headStyles:{fillColor:INDIGO_900,textColor:WHITE,fontSize:7,cellPadding:1.2},
+    columnStyles:{0:{cellWidth:16,textColor:TEAL_600,fontStyle:'bold'},2:{cellWidth:24,halign:'center',fontStyle:'bold'}},
+    bodyStyles:{fontSize:7,cellPadding:0.8,overflow:'ellipsize'},
+  },font);
 }
 
 function runAutoTable(doc: jsPDF, opts: UserOptions, fontFamily: string) {
@@ -367,8 +209,7 @@ export async function generateDossierContentsPdf(
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified, staging);
   const fire = computeLoadedFireMetrics(country);
   const scores = computeEditorialScores(country);
-  const { rows } = buildMajorChapterIndex(country, options);
-  const displayTotalPages = Math.max(estimatedPageCount, 12);
+  const {rows,displayTotalPages}=await measureStandard(country,staging);
 
   const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
   const font = registerRoundedFont(doc, fonts);
@@ -496,47 +337,11 @@ export async function generateDossierContentsPdf(
   doc.setFont(font, 'bold');
   doc.setFontSize(8.2);
   doc.setTextColor(...INDIGO_900);
-  doc.text('MAJOR CHAPTERS IN THE FULL MASTER DOSSIER', margin + 1, y);
+  doc.text('COMPLETE STANDARD MASTER INDEX', margin + 1, y);
   doc.setFont(font, 'normal');
   doc.setFontSize(6.5);
   doc.setTextColor(...SLATE_600);
-  doc.text('(Sub-sections consolidated for 1-page readability)', pageW - margin - 1, y, { align: 'right' });
-
-  const rowPad = rows.length > 14 ? 1.55 : rows.length > 12 ? 1.95 : 2.35;
-  const bodySize = rows.length > 14 ? 6.9 : 7.3;
-
-  runAutoTable(
-    doc,
-    {
-      startY: y + 2.5,
-      margin: { left: margin, right: margin },
-      head: [['Ch.', 'Major Chapter Title', 'Pages', 'Key Intelligence Covered']],
-      body: rows.map(r => [r.code, cleanText(r.title), r.pages, cleanText(r.summary)]),
-      theme: 'striped',
-      headStyles: {
-        fillColor: INDIGO_900,
-        textColor: WHITE,
-        fontSize: 7.4,
-        fontStyle: 'bold',
-        cellPadding: 2.0,
-      },
-      alternateRowStyles: { fillColor: [248, 250, 252] },
-      columnStyles: {
-        0: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
-        1: { cellWidth: 56, fontStyle: 'bold', textColor: SLATE_900 },
-        2: { cellWidth: 15, halign: 'center', fontStyle: 'bold', textColor: VIOLET_600 },
-        3: { cellWidth: contentW - 87, textColor: SLATE_600 },
-      },
-      bodyStyles: {
-        fontSize: bodySize,
-        cellPadding: rowPad,
-        lineColor: [226, 232, 240],
-        lineWidth: 0.15,
-      },
-    },
-    font
-  );
-
+  indexTable(doc,rows,font,y+2.5,margin);
   const tableEndY = ((doc as any).lastAutoTable?.finalY ?? 220) + 5;
   const ctaY = Math.min(Math.max(tableEndY, 238), pageH - 42);
   const ctaH = 27.5;
@@ -558,7 +363,7 @@ export async function generateDossierContentsPdf(
   doc.setTextColor(...SLATE_700);
   doc.text(
     cleanText(
-      `Includes 15+ retina charts & infographics, clickable official legal sources, exact scoring formulas, Dec 2026 rental & cost snapshots, and a 12-month Gantt relocation roadmap.`
+      `Explore household budgets, housing scenarios, official sources and a 12-month relocation roadmap.`
     ),
     margin + 5,
     ctaY + 13.8,
@@ -626,8 +431,7 @@ export async function generateDossierPreviewPdf(
   const housing = getCountryHousingProfile(country);
   const gastronomy = getCountryGastronomyProfile(country);
   const reception = getCountryExpatReceptionProfile(country);
-  const { rows: chapterRows } = buildMajorChapterIndex(country, options);
-  const displayTotalPages = Math.max(estimatedPageCount, 12);
+  const {rows,displayTotalPages}=await measureStandard(country,staging);
   const countryUrl = `https://refirely.com/countries/${country.id}`;
 
   // Pre-render visual charts safely (never throw if any individual chart fails)
@@ -884,7 +688,7 @@ export async function generateDossierPreviewPdf(
   doc.addPage();
   paintPageChrome(
     2,
-    'CH 01 & CH 02 PREVIEW',
+    'CH 01 & 02',
     'Suitability Profile, 6-Axis Radar & Visa Pathways',
     `Visual snapshot of how ${country.name} compares against global expat benchmarks and residency tracks`,
     INDIGO_600
@@ -928,7 +732,7 @@ export async function generateDossierPreviewPdf(
   doc.setTextColor(...SLATE_700);
   const visaSnippet =
     country.id === 'portugal'
-      ? `Track: ${country.visa.retirementVisaName}\nBaseline: EUR 920/mo floor (Portaria 1563/2007; NOT a universal guarantee). Post-permit Art. 83 allows work.\nCitizenship (Law 1/2026): 7/10 yrs for post-May 19, 2026 filings — confirm clock with a PT lawyer.`
+      ? `Track: ${country.visa.retirementVisaName}\nIllustration: EUR 920/month for one adult. Verify current evidence with your consulate. Check residence and citizenship requirements separately.`
       : `Track: ${cleanText(country.visa.retirementVisaName)}\nMin. Income Baseline: $${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo (confirm consular checklist).\nPathway: ${cleanText(country.visa.pathwayToPR)}`;
   doc.text(doc.splitTextToSize(visaSnippet, halfW - 9).slice(0, 8), rx + 4.5, y2 + 12.2);
 
@@ -953,7 +757,7 @@ export async function generateDossierPreviewPdf(
   doc.addPage();
   paintPageChrome(
     3,
-    'CH 04-09 PREVIEW',
+    'CH 04, 07 & 09',
     'Healthcare Gauges, Cost Breakdown & FIRE Longevity',
     `Clinical access profile, spending tiers, and 30-year withdrawal modeling in ${country.name}`,
     TEAL_600
@@ -994,9 +798,9 @@ export async function generateDossierPreviewPdf(
   doc.addPage();
   paintPageChrome(
     4,
-    'CH 08, 13 & 14 PREVIEW',
+    'CH 08, 13C, 14 & 15',
     'Rental Benchmarks, Climate Curve & Safety Ratings',
-    `Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
+    country.id==='portugal'?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
     VIOLET_600
   );
 
@@ -1037,7 +841,7 @@ export async function generateDossierPreviewPdf(
   doc.setFontSize(6.2);
   doc.setTextColor(...SLATE_600);
   doc.text(
-    'Note: Rental ranges reflect a Dec 2026 snapshot. Safety & walkability scores are ReFIREly editorial estimates—not official crime statistics.',
+    country.id==='portugal'?'Rent ranges are planning estimates. Check current listings. Safety and walkability scores are editorial.':'Rental estimates require local confirmation. Safety and walkability scores are editorial.',
     pageW / 2,
     y4 + 35.5,
     { align: 'center' }
@@ -1049,7 +853,7 @@ export async function generateDossierPreviewPdf(
   doc.addPage();
   paintPageChrome(
     5,
-    'CH 10, 18 & 19 PREVIEW',
+    'CH 10 & 19 + SOCIAL BONUS',
     'Food Culture, Local Reception & 12-Month Roadmap',
     `Everyday lifestyle, expat integration signals, and step-by-step relocation Gantt schedule`,
     AMBER_600
@@ -1075,7 +879,7 @@ export async function generateDossierPreviewPdf(
   doc.setTextColor(...SLATE_700);
   doc.text(
     cleanText(
-      `Complete lease law & statutory deposit limits  |  Cash hospital tariff benchmarks  |  Solo Female neighborhood lighting notes  |  Emergency police/ambulance scripts  |  4-pillar readiness checklist & deep FAQs  |  Clickable official sources & exact scoring formulas.`
+      `Lease checks and deposits  |  Medical cost scenarios  |  Solo Female neighborhood lighting notes  |  Emergency police/ambulance scripts  |  4-pillar readiness checklist & deep FAQs  |  Clickable official sources & exact scoring formulas.`
     ),
     margin + 4.5,
     y5 + 11.8,
@@ -1094,41 +898,7 @@ export async function generateDossierPreviewPdf(
     EMERALD_700
   );
 
-  runAutoTable(
-    doc,
-    {
-      startY: 31,
-      margin: { left: margin, right: margin },
-      head: [['Ch.', 'Major Chapter', 'Full Pages', 'Preview Status', 'Highlights Unlocked in Full PDF']],
-      body: chapterRows.slice(0, 16).map(r => [
-        r.code,
-        cleanText(r.title),
-        r.pages,
-        r.inPreview ? 'Sample Shown' : 'Full Only',
-        cleanText(r.summary),
-      ]),
-      theme: 'striped',
-      headStyles: { fillColor: INDIGO_900, textColor: WHITE, fontSize: 6.7, cellPadding: 1.6 },
-      columnStyles: {
-        0: { cellWidth: 13, halign: 'center', fontStyle: 'bold', textColor: TEAL_600 },
-        1: { cellWidth: 46, fontStyle: 'bold', textColor: SLATE_900 },
-        2: { cellWidth: 14, halign: 'center', textColor: VIOLET_600, fontStyle: 'bold' },
-        3: { cellWidth: 21, halign: 'center', fontStyle: 'bold', textColor: EMERALD_700 },
-        4: { cellWidth: contentW - 94, textColor: SLATE_600 },
-      },
-      bodyStyles: { fontSize: 6.2, cellPadding: 1.35 },
-      didParseCell: data => {
-        if (data.section === 'body' && data.column.index === 3) {
-          const val = String(data.cell.raw || '');
-          if (val === 'Full Only') {
-            data.cell.styles.textColor = ROSE_600;
-          }
-        }
-      },
-    },
-    font
-  );
-
+  indexTable(doc,rows,font,31,margin);
   const compY = ((doc as any).lastAutoTable?.finalY ?? 155) + 6;
   runAutoTable(
     doc,

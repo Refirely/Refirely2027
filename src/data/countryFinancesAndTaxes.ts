@@ -609,7 +609,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       fxSpreadPercent: '0.02% (IBKR) – 0.40% (FX Broker)',
       typicalCostOn3000USD: '$2 – $15 (Saves $3,500+ on a $150k property buy!)',
       settlementSpeed: '1 to 2 business days',
-      idealUseCase: `Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
+      idealUseCase: country.id==='portugal'?'For larger transfers, compare the final euros delivered and retain bank records.':`Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
       proTip: `Use a Forward Contract with OFX or Moneycorp when buying property in ${country.name} to lock in your exact exchange rate up to 12 months before closing day.`,
     },
     {
@@ -686,6 +686,18 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
+  const pt = country.id === 'portugal';
+  const transferNote = 'Keep statements separating original savings from interest, gains and pension income. Moving cash alone does not determine its tax treatment. Check the source and date of each amount.';
+  if(pt){
+    taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
+      ['Tax residence','CIRS Article 16','More than 183 days, consecutive or otherwise, in a 12-month period starting or ending in the year can qualify. A home indicating habitual residence may qualify sooner. Check exceptions and partial-year dates.'],
+      ['Taxable income','CIRS Article 15','Residents generally report worldwide income. Non-residents generally face Portuguese tax on Portuguese-source income. A treaty may alter taxing rights.'],
+      ['General rates','CIRS Article 68','The published table runs from 12.2% on the first EUR 8,342 of taxable income to 48% on the slice above EUR 86,634. These are marginal rates. Check regional rules, deductions, surtaxes and your filing year.'],
+      ['Pensions','Identify the payer and scheme','Separate government service, private occupational, social security and lump-sum payments. Read the relevant treaty for each and confirm withholding, relief and any protected NHR status. Do not budget for a blanket pension discount.'],
+      ['Investments','Check the disposal date','Interest, dividends and gains may be subject to separate rates. Preserve acquisition costs, currency records and evidence of foreign tax paid.'],
+      ['Property and estates','Obtain a separate assessment','Check municipal property tax, stamp duty and succession rules before buying property or transferring ownership.']
+    ].map(([category,applicableRateOrVerdict,detailedExplanation])=>({category,applicableRateOrVerdict,detailedExplanation,severity:'Progressive Worldwide Tax' as const})));
+  }
   const savingStrategies: SavingStrategyTip[] = [
     {
       title: '1. Eliminate the 3.5% Retail Bank FX Markup Using Wise + Schwab',
@@ -731,7 +743,13 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
-  const accountOpeningChecklist = [
+  const accountOpeningChecklist = pt ? [
+    '1. Request the bank’s resident or non-resident checklist. Ask whether it accepts remote applications.',
+    '2. Bring valid identification and proof of address. Confirm the accepted format and age of each document.',
+    '3. Ask whether a Portuguese NIF is necessary or a foreign tax identifier is accepted. Check fiscal representation separately.',
+    '4. Document your pension or other income and the source of transferred savings. Declare all applicable tax residences.',
+    '5. Compare account fees, deposit protection and transfer limits. Confirm how to regain access after changing your mobile number.'
+  ] : [
     `1. Obtain your local tax identification number (${localTaxIdName})—required before opening any resident or non-resident checking account in ${country.name}.`,
     `2. Bring your valid passport + 2 secondary IDs, apostilled proof of retirement/pension income (last 3–6 months of bank statements), and a local residential lease or utility bill.`,
     `3. U.S. persons only (FATCA compliance): If you are a U.S. citizen or U.S. tax person, bring your SSN and a signed IRS Form W-9; choose Tier-1 banks in ${country.capital} or ${country.topCities[0]?.name || country.capital} with a FATCA compliance desk.`,
@@ -743,9 +761,9 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     countryId: country.id,
     countryName: country.name,
     taxRegimeClassification,
-    headlineSummary: `Comprehensive banking, cross-border remittance cost benchmarks, and expat retirement tax rules for relocating to ${country.name} (${country.currency}).`,
-    inboundRemittanceTaxedVerdict,
-    inboundRemittanceExplanation,
+    headlineSummary: pt ? country.visa.taxStatus : `Comprehensive banking, cross-border remittance cost benchmarks, and expat retirement tax rules for relocating to ${country.name} (${country.currency}).`,
+    inboundRemittanceTaxedVerdict: pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
+    inboundRemittanceExplanation: pt?transferNote:inboundRemittanceExplanation,
     localTaxIdName,
     depositInsuranceLimit,
     centralBankReportingThreshold,

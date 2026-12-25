@@ -242,7 +242,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
           <div className="flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>Deposit Norm:</span>
-            <strong className="text-slate-900 font-semibold">{housing.brokerAndFees.securityDepositRequirement.split('+')[0]}</strong>
+            <strong className="text-slate-900 font-semibold">{country.id==='portugal'?'Security up to two rents (Art. 1076)':housing.brokerAndFees.securityDepositRequirement.split('+')[0]}</strong>
           </div>
         </div>
       </div>
@@ -385,7 +385,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Famous Neighborhoods &amp; Rent Costs in {country.name}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Dec 2026 market snapshot (Numbeo / local listing blend). Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
+              {country.id==='portugal'?housing.marketTrends.outlookSummary:'Dec 2026 market snapshot (Numbeo / local listing blend).'} Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
             </p>
           </div>
 

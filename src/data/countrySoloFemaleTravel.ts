@@ -166,7 +166,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
       {
         appName: 'Bolt',
         reliability: 'Primary Recommended',
-        guidance: 'Fastest pickup density and lowest fares across Lisbon, Porto, and Faro with verified TVDE licensing.',
+        guidance: 'Compare pickup times and fares in the app. Match the vehicle, plate and driver before getting in.',
       },
       {
         appName: 'Uber',

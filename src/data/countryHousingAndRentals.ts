@@ -36,12 +36,13 @@ export interface DistrictToAvoidCaution {
 
 export interface RentalMarketTrends {
   marketVelocity:
+    | 'Compare similar properties by district'
     | 'Hot Demand / Rapid Turnaround'
     | 'Balanced & Stable'
     | 'Tenant-Favorable (Oversupply)'
     | 'Seasonal Tourism Driven';
   yearOverYearRentChange: string;
-  inventoryAvailability: 'Very Tight (< 14 days)' | 'Moderate (30-45 days)' | 'Abundant (> 60 days)';
+  inventoryAvailability: 'Check current listings' | 'Very Tight (< 14 days)' | 'Moderate (30-45 days)' | 'Abundant (> 60 days)';
   keyNomadOrTourismPressure: string;
   outlookSummary: string;
 }
@@ -101,22 +102,22 @@ export interface CountryHousingProfile {
 const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> = {
   portugal: {
     marketTrends: {
-      marketVelocity: 'Hot Demand / Rapid Turnaround',
-      yearOverYearRentChange: '+5.4% YoY',
-      inventoryAvailability: 'Very Tight (< 14 days)',
+      marketVelocity: "Compare similar properties by district",
+      yearOverYearRentChange: "No verified annual series",
+      inventoryAvailability: "Check current listings",
       keyNomadOrTourismPressure:
-        'Lisbon and Porto central apartments face fierce competition from high-earning remote workers and short-term tourist rentals (Alojamento Local), though suburban areas offer more breathing room.',
+        "In Lisbon and Porto, compare full-year tenancies with short seasonal contracts. Check winter heating, condominium fees, furnishings and access to transport before comparing advertised rents.",
       outlookSummary:
-        'Lisbon historic center remains higher-priced, while Cascais, the Silver Coast, and Eastern Algarve offer broader inventory and varying price points for long-term retirees. Rental figures reflect a December 2026 market snapshot (Numbeo/INE blend); verify live listings before committing.',
+        'The table uses household limits for 50 and 70 square metres. For comparison, November 2026 asking prices (idealista) imply about EUR 1,160 for 50 square metres in Campo de Ourique, EUR 905 in Parque das Nacoes and EUR 1,170 in Cascais e Estoril. Actual leases vary by condition, exact location and term. Scores are editorial.',
     },
     brokerAndFees: {
       whoPaysBrokerFee: 'Typically Landlord (confirm in writing)',
-      typicalBrokerCommission: 'Under common Portuguese market practice, agency commissions (often 1 month rent or ~5% of lease value) are paid by the landlord—confirm fee responsibility in writing before signing.',
-      securityDepositRequirement: 'Statutory caps (Civil Code Art. 1076): max 2 months rent as security deposit (caução) and max 2 months advance rent (written agreement), plus month 1 rent.',
+      typicalBrokerCommission: "Ask which party instructed the agent, who pays the fee and whether VAT is included. Get a written quote before signing.",
+      securityDepositRequirement: 'Civil Code Article 1076 permits up to two months of advance rent by written agreement and separately caps security at two rents. At EUR 1,000 per month these limits are EUR 2,000 each. They are not mandatory charges. Identify the covered months to avoid double payment.',
       guarantorRequirements:
-        'Without a local Portuguese guarantor (fiador), landlords often ask for extra pension/bank statements or upfront payments. Remember: Art. 1076 limits advance rent to 2 months and deposits to 2 months—consider a bank guarantee or consult a Portuguese lawyer before agreeing to anything above statutory caps.',
+        "A landlord may ask for a local guarantor. Discuss income records or a bank guarantee and have unusual prepayment terms reviewed.",
       utilityRegistrationProcess:
-        'Electricity (EDP, Endesa), water (EPAL), and fiber internet (MEO, NOS, Vodafone) require your NIF (Portuguese Tax ID) and registered lease agreement. Transfer takes 3 to 5 business days.',
+        'ERSE 2026 table 5-16 models EUR 446 a year on the regulated electricity tariff for 1,900 kWh and 3.45 kVA. That is about EUR 37 per month for electricity alone. Check water, internet, heating and taxes separately. Record meter readings and ask suppliers for contract documents.',
       keyListingPortals: [
         { name: 'Idealista.pt', domainUrl: 'idealista.pt', description: 'Widely used property portal in Portugal; independently verify ownership and lease registration.', expatFriendly: true },
         { name: 'Imovirtual.com', domainUrl: 'imovirtual.com', description: 'Major agency listings with filter by energy rating and elevator access.', expatFriendly: true },
@@ -127,18 +128,18 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
     legalRules: {
       standardLeaseDuration: 'Residential leases (Contrato de Arrendamento) are typically 1 to 3 years, automatically renewable.',
       earlyTerminationNotice: 'Under Civil Code Art. 1098, after completing 1/3 of the contract or renewal term, a tenant may terminate early with written registered notice (carta registada com aviso de receção): 120 days for leases of 1 year or longer, or 60 days for leases shorter than 1 year.',
-      tenantProtectionsAndRentCaps: 'Annual rent updates are legally tied to the National Statistics Institute (INE) inflation index. Landlords cannot arbitrarily raise rent during a multi-year lease.',
-      evictionRegulations: 'Portugal maintains strong tenant protections; arbitrary eviction is strictly illegal. Landlord non-renewal notice depends on lease length under the Civil Code.',
-      registrationRequirement: 'For leases, the landlord must register the contract electronically on Portal das Finanças and issue monthly rent receipts (recibos de renda). Per AIMA March 2026 guidance, residence-permit applicants submit the official Declaração de Alojamento plus matching proof (registered lease + last receipt, ownership Certidão Predial Permanente, or comodato + land registry cert); Junta de Freguesia attestations alone are generally not accepted by AIMA.',
-      inventoryAndDepositReturn: 'Sign a joint move-in/move-out inspection report (auto de vistoria). Portuguese Civil Code Art. 1076 caps the security deposit (caução) at 2 months’ rent (and advance rent at 2 months with written agreement) and sets no statutory deposit return deadline—explicitly specify the return timeline (typically upon key handover after inspection) in the lease.',
+      tenantProtectionsAndRentCaps: 'Read the rent review clause and check the applicable legal coefficient and notice period before accepting an increase.',
+      evictionRegulations: "Notice requirements depend on the contract, duration and grounds for termination. Seek advice before responding to a notice.",
+      registrationRequirement: 'Ask for a registered lease and rent receipts. Confirm the latest address declaration and evidence checklist with AIMA for your appointment.',
+      inventoryAndDepositReturn: "Sign a dated inventory, photograph damage and agree in writing how deductions and the return of the deposit will be handled.",
     },
     safeExpatNeighborhoods: [
       {
         name: 'Príncipe Real & Chiado',
         city: 'Lisbon',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 1650,
-        avgRent2BedUSD: 2450,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 94,
         walkabilityScore: 98,
         transitAccess: 'Baixa-Chiado & Rato Metro stations, historic Tram 28, easily walkable.',
@@ -149,8 +150,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Campo de Ourique',
         city: 'Lisbon',
         districtType: 'Peaceful Residential & Green',
-        avgRent1BedUSD: 1350,
-        avgRent2BedUSD: 1950,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 97,
         walkabilityScore: 95,
         transitAccess: 'Terminal for Tram 28, numerous bus lines, easy flat walking grid.',
@@ -161,8 +162,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Parque das Nações (Expo)',
         city: 'Lisbon',
         districtType: 'Diplomatic & Luxury',
-        avgRent1BedUSD: 1400,
-        avgRent2BedUSD: 2100,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 92,
         transitAccess: 'Oriente Station (Red line metro, high-speed regional trains, buses).',
@@ -173,8 +174,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Cascais & Estoril',
         city: 'Greater Lisbon Riviera',
         districtType: 'Coastal & Beachfront',
-        avgRent1BedUSD: 1500,
-        avgRent2BedUSD: 2350,
+        avgRent1BedUSD: Math.round(20*50*1.0695),
+        avgRent2BedUSD: Math.round(20*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 90,
         transitAccess: 'Cascais-Cais do Sodré coastal train line (32 min scenic ride into central Lisbon).',
@@ -185,8 +186,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Foz do Douro & Cedofeita',
         city: 'Porto',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 1050,
-        avgRent2BedUSD: 1550,
+        avgRent1BedUSD: Math.round(14*50*1.0695),
+        avgRent2BedUSD: Math.round(14*70*1.0695),
         safetyRating: 95,
         walkabilityScore: 91,
         transitAccess: 'Porto Metro, historical coastal tram line 1.',
@@ -197,8 +198,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Caldas da Rainha & Silver Coast',
         city: 'Silver Coast (Oeste)',
         districtType: 'Budget Friendly & Authentic',
-        avgRent1BedUSD: 680,
-        avgRent2BedUSD: 980,
+        avgRent1BedUSD: Math.round(12*50*1.0695),
+        avgRent2BedUSD: Math.round(12*70*1.0695),
         safetyRating: 98,
         walkabilityScore: 88,
         transitAccess: 'Direct express buses (Rede Expressos) to Lisbon in 65 minutes.',
@@ -983,7 +984,7 @@ export function getCountryHousingProfile(country: Country): CountryHousingProfil
 
   const rent1BedCenter = country.costOfLiving.rent1BedCenterUSD || 800;
   const rent1BedOutside = country.costOfLiving.rent1BedOutsideUSD || Math.round(rent1BedCenter * 0.72);
-  const rent2BedCenter = Math.round(rent1BedCenter * 1.55);
+  const rent2BedCenter = country.id==="portugal" ? Math.round(1400*1.0695) : Math.round(rent1BedCenter * 1.55);
   const utilitiesMonthly = country.costOfLiving.utilitiesMonthlyUSD || 120;
   const internetMonthly = Math.min(Math.round(utilitiesMonthly * 0.35), 65);
 

@@ -167,6 +167,10 @@ export interface DossierLicenseAudit {
  * commercial license verification before paid distribution.
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
+  if(country.id==='portugal') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
+    'ReFIREly monthly scenarios in EUR, single / couple: rent 1000 / 1400, groceries 280 / 490, utilities 150 / 180, health 150 / 300, meals out 80 / 160 and transport 50 / 100. Totals 1710 / 2630 before periodic costs. Obtain quotes for local services and medical care.',
+    'Lisbon by Deensel, Wikimedia Commons (cropped), CC BY 2.0. See cover credit.'
+  ]};
   const notes: string[] = [
     'Cost-of-living and rental benchmarks historically incorporated third-party crowd-sourced index references (e.g., Numbeo). Confirm rights separately for the website, personalised PDFs and derivatives under www.numbeo.com/common/terms_of_use.jsp before selling.',
     country.id==='portugal'?'Lisbon by Deensel, Wikimedia Commons (cropped), CC BY 2.0. See the cover credit.':`Hero and destination photographs for ${country.name} must have verified commercial-use rights (license, creator, and attribution) recorded in the asset registry prior to paid publication.`,
