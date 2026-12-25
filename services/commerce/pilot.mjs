@@ -1,4 +1,4 @@
-import {portugalDigest} from './edition.mjs';
+const portugalDigest = '6abbc19cb57ef1bd881724283d3a601b9fd51585d11924cc2b3e6539949f4ce4';
 import {createServer} from 'node:http';
 import {createHash} from 'node:crypto';
 import {initializeApp} from 'firebase-admin/app';
