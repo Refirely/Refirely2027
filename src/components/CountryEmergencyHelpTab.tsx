@@ -54,8 +54,6 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
   const isLoggedIn = isAuthenticated && currentUserId !== 'guest';
   const effectiveNationality = (
     passportNationality ||
-    originCountry ||
-    residenceCountry ||
     ''
   ).trim();
   const embassy =

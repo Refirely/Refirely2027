@@ -364,6 +364,7 @@ export interface UserProfile {
   name: string;
   email: string;
   avatarUrl?: string;
+  passportCountry?: string;
   originCountry: string;
   residingCountry?: string;
   originCity?: string;

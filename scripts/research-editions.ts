@@ -7,7 +7,7 @@ import {getCountryHousingProfile} from '../src/data/countryHousingAndRentals';
 import {getCountryDossierDetail} from '../src/data/countryDossierDetails';
 import {getCountryTravelMobility} from '../src/data/countryTravelMobility';
 import {getCountryGastronomyProfile} from '../src/data/countryFoodAndGastronomy';
-import {getCountryEmergencyHelpProfile} from '../src/data/countryEmergencyHelp';
+import {resolveEmbassyHelpForNationality,getCountryEmergencyHelpProfile} from '../src/data/countryEmergencyHelp';
 import {getCountryExpatReceptionProfile} from '../src/data/countryExpatReception';
 import {getCountryDatingAndLifestyleProfile} from '../src/data/countryDatingAndLifestyle';
 import {getSoloFemaleCountryProfile} from '../src/data/countrySoloFemaleTravel';
@@ -34,7 +34,8 @@ for(const country of INITIAL_COUNTRIES){
  getSoloFemaleCountryProfile,getCountryNomadProfile,getFaqsForCountry,
  getTravelAdvisoryForCountry,getRoadSafetyForCountry].map(get=>get(country)),
  SHORT_TERM_VISA_DATABASE[id],CANONICAL_EXCHANGE_RATES[id],getLocalRideAppsText(id),
- getBuyerNationalityDossierBundle(country,'india')];
+ getBuyerNationalityDossierBundle(country,'india'),getBuyerNationalityDossierBundle(country,'Brazil'),
+ INITIAL_COUNTRIES.map(n=>resolveEmbassyHelpForNationality(country,n.name)).filter(contact=>contact?.hasDirectEmbassyRecord)];
  const hash=createHash('sha256').update(JSON.stringify(snapshot)).digest('hex');
  const old=previous[id];
  if(old?.hash===hash)next[id]=old;

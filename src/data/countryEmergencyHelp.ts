@@ -79,11 +79,10 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
     ambulance: '112',
     fire: '112',
     touristLine: '213 421 623 (PSP Tourism Lisbon)',
-    touristNote: '112 national dispatch routes directly to English-capable INEM, PSP Police, and Fire; Lisbon/Porto also maintain dedicated Tourist Police desks.',
+    touristNote: 'Call 112 free of charge for police, fire or ambulance. State your location first.',
     womenCrisis: '800 202 148 (24/7 Domestic & Gender Support)',
-    englishStatus: '24/7 Direct English Operators',
-    englishOverview:
-      '112 handles Police, Ambulance (INEM), and Fire across mainland Portugal, Madeira, and the Azores with multilingual English operators available.',
+    englishStatus: 'Local Language Primary — Use Tourist Line / Hotel',
+    englishOverview: 'Call 112 immediately in an emergency. Ask for English if needed. English support cannot be guaranteed.',
   },
   spain: {
     code: '+34',
@@ -1003,6 +1002,10 @@ interface CuratedEmbassySeed {
 }
 
 const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
+  brazil:{portugal:{missionName:'Consulate-General of Brazil in Lisbon',cityAndDistrict:'Lisbon. Check which consulate serves your address.',
+    emergencyPhone:'Confirm the current emergency line on the consular portal',consularEmail:'Use the official consulate contact page',
+    portalUrl:'https://www.gov.br/mre/pt-br/consulado-lisboa'}},
+
   india: {
     thailand: {
       missionName: 'Embassy of India, Bangkok',
@@ -1025,10 +1028,10 @@ const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
     colombia: {
       missionName: 'Embassy of India, Bogotá',
       cityAndDistrict: 'Calle 116 # 7-15, Int. 2, Oficina 301, Torre Cusezar, Santa Bárbara, Bogotá D.C.',
-      emergencyPhone: '+57 315 665 9184 / +57 314 293 3554 (Distress Emergency Mobile)',
+      emergencyPhone: '+57 314 293 3554 (Indian nationals in emergencies)',
       regularPhone: '+57 601 637 3259 / +57 601 637 3280',
-      consularEmail: 'consular.bogota@mea.gov.in / pcc.bogota@mea.gov.in',
-      portalUrl: 'https://www.eoibogota.gov.in',
+      consularEmail: 'consular.bogota@mea.gov.in',
+      portalUrl: 'https://www.eoibogota.gov.in/page/contact-us/',
     },
     ecuador: {
       missionName: 'Embassy of India, Bogotá (Concurrently Accredited to Ecuador)',
@@ -3056,7 +3059,7 @@ export function resolveEmbassyHelpForNationality(
       additionalConsulates: directMatch.additionalConsulates,
       lostPassportGuidance:
         natPortal?.lostPassportNote ||
-        `File an official Police Report in ${destinationCountry.name} first (keep stamped copy/case number), email ${directMatch.consularEmail} with a passport scan, and book an Emergency Travel Document (ETD) appointment.`,
+        `Report the loss to local police and keep the report number. Confirm the secure application procedure directly with the consulate before sharing documents.`,
       verificationNote:
         'Always verify current holiday hours and after-hours duty extensions on the official mission website above before heading to the chancery.',
     };
@@ -3081,8 +3084,8 @@ export function resolveEmbassyHelpForNationality(
     nationality: cleanNationality,
     destinationCountry: destinationCountry.name,
     hasDirectEmbassyRecord: false,
-    missionName: `Embassy / Consulate of ${cleanNationality} accredited to ${destinationCountry.name}`,
-    cityAndDistrict: `${destinationCountry.capital} Diplomatic Quarter (or nearest accredited regional mission)`,
+    missionName: `No confirmed mission record for ${cleanNationality} in ${destinationCountry.name}`,
+    cityAndDistrict: 'Check for a resident or regional mission with your foreign ministry',
     emergencyPhone: `Use ${cleanNationality}'s 24/7 Ministry of Foreign Affairs Consular Duty Desk (or local Tourist Police to coordinate diplomatic referral)`,
     consularEmail: `Check your national Ministry of Foreign Affairs mission locator for ${destinationCountry.name}'s consular desk email`,
     portalUrl: `https://www.embassypages.com`,

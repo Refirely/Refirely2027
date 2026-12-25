@@ -1,3 +1,5 @@
+import {store,countryApi} from "./countries.mjs";
+let publishedCache;
 import {edition} from "./live-catalog.mjs";
 import { createServer } from "node:http";
 import { createHash } from "node:crypto";
@@ -223,20 +225,28 @@ createServer(async (req, res) => {
       return reply(200, { checkout: false });
     if (req.headers.origin !== "https://refirely.com") return reply(403);
     res.setHeader("Access-Control-Allow-Origin", "https://refirely.com");
-    res.setHeader("Access-Control-Allow-Headers", "Authorization");
-    res.setHeader("Access-Control-Allow-Methods", "GET");
+    if(path==="/api/countries" && req.method==="GET"){
+      if(!publishedCache||Date.now()>publishedCache.until)
+        publishedCache={until:Date.now()+15000,changes:await store(db).published()};
+      res.setHeader("Cache-Control","public,max-age=15");
+      return reply(200,publishedCache.changes);
+    }
+    const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
+    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type");
+    res.setHeader("Access-Control-Allow-Methods", edit?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET") return reply(403);
+    if (req.method !== "GET" && !(edit&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
-    if (path === "/api/operations/orders") {
+    if (edit || path === "/api/operations/orders") {
       if (
         user.uid !== env.ADMIN_UID ||
         user.email.toLowerCase() !== "ganesh.indireddy@gmail.com"
       )
         return reply(403);
+      if(edit){publishedCache=null;return await countryApi(db,req,reply,user)}
       const { docs } = await orders.orderBy("created", "desc").limit(200).get();
       return reply(200, {
         records: docs.map((d) => ({

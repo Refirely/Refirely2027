@@ -1,3 +1,4 @@
+import {releases} from './countryResearch';
 import history from '../data/editionHistory.json';
 const editions:Record<string,{hash:string,updated:string,revision:number}>=history;
 export interface CountryDossierFreshness {
@@ -121,8 +122,9 @@ export function getCountryDossierFreshness(
 ): CountryDossierFreshness {
   const formatted = formatIsoDateForDisplay(lastVerifiedIso);
   const entry=editions[countryId];
-  const editionVersion=entry ? 'v2.'+(4+entry.revision) : 'Draft';
-  const updated=entry?.updated ? formatIsoDateForDisplay(entry.updated).long : formatted.long;
+  const live=releases.get(countryId);
+  const editionVersion=live?.version??(entry ? 'v2.'+(4+entry.revision) : 'Draft');
+  const updated=live ? formatIsoDateForDisplay(live.date).long : entry?.updated ? formatIsoDateForDisplay(entry.updated).long : formatted.long;
   const specific = COUNTRY_REGULATORY_UPDATES[countryId];
   if (specific) {
     return {

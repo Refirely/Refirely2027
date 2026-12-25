@@ -1,1047 +1,1047 @@
 {
   "portugal": {
-    "hash": "5e9dc1d483c8823af0bab3af657c570243966e70fe69382e9a567b52fad297c8",
-    "revision": 1,
+    "hash": "96010064757add9d24034604260be396fd23fbe925df11833d9eff3abe76a2e5",
+    "revision": 3,
     "updated": "2026-12-25"
   },
   "spain": {
-    "hash": "6ec4f3c9a1b4ab09de32fdfa0498eca0336304a7cff652c599a1c8e3b2bd5ed9",
-    "revision": 1,
+    "hash": "ee111ec159dfacad784c544ec9df1fb79205d05f46e948ee88cc4e4cab3befaa",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "thailand": {
-    "hash": "0960aa84fd27a3bb23817f49131c110d453fe7ccfaa45e6e13469eb8e92263a7",
-    "revision": 1,
+    "hash": "11775cc7b4770a51a8e3951a78a11caa4b9db33936118f0a57020decceb59144",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "costa-rica": {
-    "hash": "bda5e2ba4516a5e87b407a7c02a36069e328463379468b2e2956482a0dd40f2a",
-    "revision": 1,
+    "hash": "1455d5210504d7a3042a3eeef9729d1c9072dfeedee20e4c896d5f687a00167c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "panama": {
-    "hash": "26aa20b5e464cd22bccf1f95c56fba7ea6ab8bcab7af4cc7f7c90ec211648de3",
-    "revision": 1,
+    "hash": "88f40186d0461e5bfb666ed2e9c5d231556873edd6af3c317f7ccbfb25379c00",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "mexico": {
-    "hash": "124ac563f9702dba64d80b1a718fe8174cddbef7f78f5063600fa44841162d82",
-    "revision": 1,
+    "hash": "e6281782b79da9060a948a246d9335a89923964315a5319664682c5c432b7744",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "greece": {
-    "hash": "9c9954bea8935b08b4ecfbc66aea04b4d9b1837376279773431442c4413b50d6",
-    "revision": 1,
+    "hash": "bf2148139fa6b5710d48a5718f24ebaefba0d4b8bec4a55e6f875540343226ec",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "italy": {
-    "hash": "2715624a5f017f7d7b4b9627b980669d9f3d51c623f4a8098c6f6a96eb8e1593",
-    "revision": 1,
+    "hash": "423d1b9a74a032c7e07fe466666b074fcf980627a6a9f2520fc3738bbd4f809a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "malaysia": {
-    "hash": "7a5ae831ddafa6d89d89745061d3a355c9efc7ed07938bb72f4390208efb0b4d",
-    "revision": 1,
+    "hash": "37faa5342b3e5b888750e26d5bf677554e5e703ca9dbd7106d5a05f663b68629",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "colombia": {
-    "hash": "9699c3b9a4d14b5792f87035fb65b5e794ae59806d5d85e7ef026e20ff5c4230",
-    "revision": 1,
+    "hash": "52bceebe020bad2e6ad96169df599963357aa969aaba023ca8fe1b6fbe7da243",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "philippines": {
-    "hash": "36cc391f98e6c22640450538d17f9ab115f8fa13cd4dbdeefe2e4949552dc51a",
-    "revision": 1,
+    "hash": "0d269f2a49c16a05a366fc1e64c51bf3115b7b94dc41ad5a03b9a7bca396ce76",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "vietnam": {
-    "hash": "a4b0738362b10c9d9a552c6515481525aa4a69d05ae44e407c2f61ebc5154d2c",
-    "revision": 1,
+    "hash": "49da75ea1c51ab107d6fb807a940620196689f3b8c8cbdd798d00370f1b2a907",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "france": {
-    "hash": "7d0e32d9b4cb80c0a4b3ba24703b0b0ca13faa8c88e72a22964d29567ca6e5cf",
-    "revision": 1,
+    "hash": "81d47b011f9bf14bd066a4c08d9be177ae46abf042fbb2e32e1052243f91a4e6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cyprus": {
-    "hash": "c6232f52ea3f3006efc1827420696b450608fe65db799ca5d5c95ac5b42bbbd2",
-    "revision": 1,
+    "hash": "a197d8c46ac4e8f1fb1361027442fb9b15e16ed5d198e7055d51d47adfc5559c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "ecuador": {
-    "hash": "320076d7e21961b85a582eaf91a0ef71419459bb1fe894eccb8f67c7efaa805b",
-    "revision": 1,
+    "hash": "a9e275baf1216fee3bbf4cf321eda32ac0bc6f7ff0f9e5f361631886fbb80142",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "malta": {
-    "hash": "3f0ed7180cba310c7df94c4efca5f0c34da63a802539deda9023e9295e48c28a",
-    "revision": 1,
+    "hash": "08125817f4238a18168fbaf17c138f48e09355de6aa41dc1a4b8c43c2fec46e2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "belize": {
-    "hash": "0398f30bd35b0b75c246914ed006d13d122b2e222ff314ccf4eb3cb206a6b464",
-    "revision": 1,
+    "hash": "0a40309053288d23047d032ed8a7e7274d59575461be46333549c960a06278ff",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "croatia": {
-    "hash": "ba6f880661acaca6d51fc41caedd3cf26075ce82f515b0b77f89cb38ee37fa85",
-    "revision": 1,
+    "hash": "fb210453b4a060f343c54b60b2aeeaf4ceff1610c3c4967aa1a403a0dace18aa",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "uruguay": {
-    "hash": "537a6f03aacfbc8fd2683196efd401cfb3e1584200a48b8d4990969bb076788c",
-    "revision": 1,
+    "hash": "8dad90bf7c38a39b1dad1996aaa70abf94d9b1aa454673ac29b942eb340067f3",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "indonesia": {
-    "hash": "62f4424de32a949e3006ee4fb2bd60b3607285148aeaa30949f8c542189bb258",
-    "revision": 1,
+    "hash": "87e4eaf09ad5bfe9ccb545b97255543f0541f6953a974ed30e555fdfaee8a5de",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "dominican-republic": {
-    "hash": "2c7b29702655733420edd4c8bf71e75834aaaabbc2cfbcbf753f01d4a12fe198",
-    "revision": 1,
+    "hash": "cacd75959880b0ef8a78936c9e81b2ec48477dd73e572e9e006bb62e8c065a91",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "slovenia": {
-    "hash": "add896bcfa2cb3953189044c31c247522d717401ce86281a624ca70e717a798b",
-    "revision": 1,
+    "hash": "012af75ed4ed68704edae56e561548c9221dff7553ebc93389fabd003738a7c4",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "chile": {
-    "hash": "6ab24c2461203e10d12c4afc81d91918cf582039822474f13145e0d27783d2e6",
-    "revision": 1,
+    "hash": "f2410ef3e79572e74adee8c1d4f17421e9cda95d369db126582ffc0a42e25b6f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "ireland": {
-    "hash": "344581e57ff9dc33d15f44026547716d696ba8c6867da3b24ff8e7afe12c360b",
-    "revision": 1,
+    "hash": "fae415752cb8c50a6fa7685c952f2085055048ffcb1bc91b02d238a1db6ea8fe",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "turkey": {
-    "hash": "acd6b31b7eda04b41664bbdb3c65b4bdc4c46ca4facf2c248bd86f3357faad9e",
-    "revision": 1,
+    "hash": "321bea266ebfe48dd84959a3acb053ca8187e669e2641e7d570bc0c2384a9dbe",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cambodia": {
-    "hash": "2a7204cf21bea83a787fa20e423c01b33848ccbdd2a3f51a8e2d7b93e078e3a8",
-    "revision": 1,
+    "hash": "0a1a247271a1c92f371f1d8b35c30d71c5ff699358f1656a23e0f83da65d1469",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "argentina": {
-    "hash": "39ec6b8cbe5aaffacf39bb4765e27002810db7b5f6fd299b802581cf60533db1",
-    "revision": 1,
+    "hash": "1fb9080d570de2945d275ca12d124dd053d7c0a4132e800f1bfe7a25d3c13830",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "albania": {
-    "hash": "9e517f896be61c2097c70cd8e339155813fc08cffbcc0876c9a783e171e12adf",
-    "revision": 1,
+    "hash": "6de8362e34407a9a0ea44832fef49a72d07ed368ad3a37a7f469eeace29542b2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guatemala": {
-    "hash": "00d788db98e7b4ed9b91ae376f571d633bc55407c2a5eefd8f463a3640fa0890",
-    "revision": 1,
+    "hash": "b9894d0275bfa7459513aaa8375b90bd2ca665b6c251c308957fe55066146515",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "taiwan": {
-    "hash": "52f6763d7128a8d5eea9b3b129dc5f4a17d16bb87136a3f3c67774e18e176aec",
-    "revision": 1,
+    "hash": "9eb33f0d71cb84418d404291616c63cdfcf60641d2f6c60eb084695cfa262e98",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "montenegro": {
-    "hash": "370c576d625831a401b1f51a3d9146f52267d56e6b6177b76e9d2e3bb9f30feb",
-    "revision": 1,
+    "hash": "679e2730486bc6ae78eed2c9f5a4814a88d1437ee63d0e4bc79f92f41092ab9a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bulgaria": {
-    "hash": "aa39b9d414907f8258ca688bf97e60f59334e98e6976a1b73e04051cb4e24dc0",
-    "revision": 1,
+    "hash": "34152708987908dab35665fa630d0fcee980fd219b2aed673cd7123a751f4f25",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "hungary": {
-    "hash": "5561b8df9e3b0a39326ea497f714479832fc3da2fbbbe3da45ebd90e35de1824",
-    "revision": 1,
+    "hash": "fcf604439c8a86323cc7a9463b63aa7f52b6775c175a17717c6d52a87708ce2e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "austria": {
-    "hash": "eebca238cc5b9e18928d63050223e40097aefd340a1e26f6063fcd84bdd1a906",
-    "revision": 1,
+    "hash": "c69d87cf20552e2116834d9095184b0c9806b2bec8861640cf60680d17dc6f5c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "switzerland": {
-    "hash": "f737bf85b8ad048cf18bd94fdb6f6bee96a0a5dceec5dc73ec7e85039fb8ec75",
-    "revision": 1,
+    "hash": "530403d2f662bd36ec12e940da1b76bb75725cfe7fdee0af63a6969bf775e7c0",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "peru": {
-    "hash": "d3513e78cddabb1ed6d3829d13c3979c5b963453f03048d419f7251a93a46abb",
-    "revision": 1,
+    "hash": "da54e4fde6fa2d292d27db613901957ec5bd8ecfab1c12b1414ff1cdcf03db60",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "brazil": {
-    "hash": "f98314f3c3815aab376ceba1e39cbb74e3f13bb8d87b3179244192cf627ea801",
-    "revision": 1,
+    "hash": "49cff2e079673d4cb074416c69e3a1811e04b340d35f7c2472103203fbec1b2f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "nicaragua": {
-    "hash": "14f27c17b77367f91a6cda1f28b1a7c4507726829c82489f86ce0ec8d59e94ec",
-    "revision": 1,
+    "hash": "9289757e78f9171e0ba962e3596694f0c762354ef666ad7842b6704f928c8ea0",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "paraguay": {
-    "hash": "66cee0f010d3a99711016254033d8467e7abfc5e58a72b6df814520c04a8451a",
-    "revision": 1,
+    "hash": "b1ea613fe6e4c8150fa984265a231822726b4fe90e9d027d61dc5b8e516e14e0",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "honduras": {
-    "hash": "a0d52007cfbb8edb8f19ea3be58429ab832ba97bac9296e2e99915daf626d031",
-    "revision": 1,
+    "hash": "75da032bbf07aae55ad80d1baa10c4f743a602a65fd7c368b002e47b7970d4ec",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "sri-lanka": {
-    "hash": "0685cff93017678d82b94e5a5630da6dc1cf12aa47da0673332f9ddc82aadf73",
-    "revision": 1,
+    "hash": "4962fa6dd62745b390437dcedcc2c3dfd03e25bfd46552bd50f36443ec521e58",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "japan": {
-    "hash": "c26502832cdcb2c4ddce3ca9ee9af95398cb8d3459d1d01b0792295463ff450a",
-    "revision": 1,
+    "hash": "23393bcf842935d6e9d9c59f45992716f5dd679f5049b17934f85c3627f02dab",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "south-korea": {
-    "hash": "1e17a24af0f0a9476aff0c94946cc7f58f81c5de0bbae6419b6eba14217ac18a",
-    "revision": 1,
+    "hash": "56844399f216be08170045418ee69563e4f3f5e9f0c0dc6ee6fdd9f064337e2e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "laos": {
-    "hash": "996eafe427c33dbcd6817cc8dcb530ebe91e20210f0776bbcacf7b4f5f3d37ae",
-    "revision": 1,
+    "hash": "7a3b4561b83ec70f101af6052e2e273a0526dffa3e86c3bfc00fddee1d32a268",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "mauritius": {
-    "hash": "20a3e7852a6e7c2c6bf2960a317df0aed9ef9e54278686b5b663e87064349b1f",
-    "revision": 1,
+    "hash": "454b7757f7d1fff17cf7961ab56a8233f437aa8f38de7a19381cbe93d8ea6f62",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "czech-republic": {
-    "hash": "783d93bfc0431a5916da799ad1ce8841baabb82637836b99aac9bce2dd965d70",
-    "revision": 1,
+    "hash": "93346feb261fbde38ddba5c99e05cc293aaa6fa773d7ae162ec9bcaf7c744bcf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "georgia": {
-    "hash": "e773bd892fb0ac9417ea19ce21457592ea7ad59c617319c0670c8acc3b67b85d",
-    "revision": 1,
+    "hash": "c156b626adaee208d185436eb4c22e795185ecff5b833a50d9e58da4de2478be",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "andorra": {
-    "hash": "83b9240cadff1bfa7640cc7ac47c0f9c29d0d94ae848aadeb9acb700fab51cb3",
-    "revision": 1,
+    "hash": "da7c06b15d09be758cc0daf9d7d7ad75def1f5724c72a4f2779f036a12e56cca",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "romania": {
-    "hash": "1ee00b8a326894f10d21a6a2a915fc08d40eacb03e8575ee6be78a5c1e7f64b1",
-    "revision": 1,
+    "hash": "75cec206c71c5804d09e5c083b14a6c0fd57cd872c4f7d7bcb43ec9dada73446",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "poland": {
-    "hash": "dbf0f86d5001cde54200c28e4d3e7e40f0ad0097a061d3d68c836d83603184a6",
-    "revision": 1,
+    "hash": "42cabb2875a5ef43aac27514936aa9d2efa9cf2dc8d851acddaac72c5bf80069",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "estonia": {
-    "hash": "1dad1f90a840830d173565832c74720f68e1b6c545df47f89cc5989172758997",
-    "revision": 1,
+    "hash": "1d8d7950c02d70d8cdbbb759bbccefa000a8bdf587c2cb7a6254235eabf1f135",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "australia": {
-    "hash": "7131da2ced86656d5f0a1858fef88ce276df199adc16d7e26c12987707b92958",
-    "revision": 1,
+    "hash": "7c8ef0aa1a3cb8d446865013f16bdf3d1d098f6abdeb9339ff468d30ce3ecc4b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "new-zealand": {
-    "hash": "cfb11a4adfc2e685e031f4a88a664fb156e47eade79bcb01443c825b639d24da",
-    "revision": 1,
+    "hash": "14f5fb382314a3ee01f2f5c76b9676beea31bd466c06c29543ef7dbcc581bfa6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "singapore": {
-    "hash": "8eb8f6c5d4f0b9e94257bcc331df8be11a86f765a9bb7d555b231f21f61e0696",
-    "revision": 1,
+    "hash": "c487c3ff069c7225a8bcd144b4ad6532ec03bdb76e20502a31b0e9237cc7bd95",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "india": {
-    "hash": "a4c0b979dcb5739160a90c2dc9ba6e3fae8134df0ef719630e447236c0029bdc",
-    "revision": 1,
+    "hash": "7e4cdb23b168698baac8bd8f5ac10fe7e708bcfce9b0c28fc99d81aaa4a33887",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "nepal": {
-    "hash": "324fce22f668b565c485fc134673cb6a97278222af3b3663fbadb696f13b22ff",
-    "revision": 1,
+    "hash": "7e70534d85f54b98c4c6eb4c463d084946f85a38d1a9067342524281e0287ab6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "barbados": {
-    "hash": "71c136efbe1257c627c767c3b46e62130f5e3551504baa0e2f30d439bf034901",
-    "revision": 1,
+    "hash": "2e4809b531c480760d1df11434816c527cc6e5656078143682a5ba75248eb17c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bahamas": {
-    "hash": "b6670aca7d550721a7392854973141347f956e0af7d17541b9de29fb3a385902",
-    "revision": 1,
+    "hash": "c3211492e52dc3d78d08755fcf8e78fc61683c46f3193efa792fe28dee131712",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "curacao": {
-    "hash": "89f16031c362c7098c099702347dac0910a0e0f37a6f018ab7d9d64e5c072851",
-    "revision": 1,
+    "hash": "10743bf9b19c542948b0e889bfa1785ae42326c61ed2988c7c00c07dfe2f45fd",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "el-salvador": {
-    "hash": "85528e4c980d988f0d685a9064cd2ca4e0a1e0604cac684ea0d0dc69d2a75af0",
-    "revision": 1,
+    "hash": "027e1d4cae61019952502de3b88165baf97c2287d2d542b05bb3722798d91e0b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "united-arab-emirates": {
-    "hash": "0561e4648f2bd7f9b617784ff4fa9676ca9d06dd05923318b09c24e37e5589be",
-    "revision": 1,
+    "hash": "0c2ad0355c4723e7f17375f15e8ad5264f4448a7cf48253a5bb9b067817f6ba2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "morocco": {
-    "hash": "a9954398831feedaa3302846195c29c1e21556d015b64fa648e66de560d63976",
-    "revision": 1,
+    "hash": "f38194b374082a134f087dc48466e2cd9038f305d01b51fd87cfb03b80c67662",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "south-africa": {
-    "hash": "93d6c7af2c963b0d7901724335eb7e9cc238a2c49d36f9b4f6b79a8a86e888bc",
-    "revision": 1,
+    "hash": "eb41d8b51379d52ad6738850d2f150c82b6530951c9c99813470222a858f6324",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "fiji": {
-    "hash": "f337b860145335d397ddbb88435c50a7071af86e8d0d4ed47ad1251ca59adb63",
-    "revision": 1,
+    "hash": "afa4c4db75c90c49f19a1b24e8a96f998149b5cd03a25f472181795b2f363673",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "st-kitts-and-nevis": {
-    "hash": "cb12faa1ddd870fde4873865b881d9997e727a3c07b3312f3ed5df031e8e40a0",
-    "revision": 1,
+    "hash": "0cf1b759c4146e95d69220a0ff7b27f0633e1dc30d1eeb9ea18191a3bb629ac0",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "aruba": {
-    "hash": "5b94ebc0e93a8e4034766c42f80463400c3110b9c62c6425e7a57a4a176ac870",
-    "revision": 1,
+    "hash": "a3752a07e159dcb1eacae56fd4a5218076b9a895a4b341fc04a78ffe64daf2de",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cayman-islands": {
-    "hash": "4bb3edd58594d4171bbc37328f5c36aa471c609b861864d2aa2286bcd2bc1e53",
-    "revision": 1,
+    "hash": "67cf5ced1996a57daae8ea43daee7f045569de57e60054b4491dd883592a4c40",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "jamaica": {
-    "hash": "66165500793c35d32dcb5d3f925666bb5a1f369805e7150df9d7b0f83c69d6fc",
-    "revision": 1,
+    "hash": "f7ab593503fbfd5fc9defca494fc3dd0b8cc9ae6696eb9d9f505b1082c406c19",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "saint-lucia": {
-    "hash": "c098990bb8c01001fcbf0cd960cc0256157ab4b6d16ef0f904b4ea4a6310d87e",
-    "revision": 1,
+    "hash": "924eb84a81f42184d6605cf47b73f798b7adcf4e69bd26de59289a471be04012",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "grenada": {
-    "hash": "073cf61c4203c413407be849368615657d36f5c40a6984951afbb8f85cf9d9c1",
-    "revision": 1,
+    "hash": "2adff614c669caaaefc1a199d8e94fab88436f4e88bea681389b8c6388f85bd9",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "antigua-and-barbuda": {
-    "hash": "2a00a09a0e33166d4738a262935535e9e23ecbdcad6767325e6ed5abfd294893",
-    "revision": 1,
+    "hash": "7df8c8585d519ebd7b8b5656656c7af0a7a071ad52024253315ec195ea0e9ed6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bermuda": {
-    "hash": "faf0e6519eaf5c1a1c6948f6cceed11c99f37e8022df9cf043d56c1a3b837dc0",
-    "revision": 1,
+    "hash": "c75953a16e13efc64c065e522b3e5c7e4e521a866f007ab9a6be5990269fe785",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "seychelles": {
-    "hash": "9dab57de997f0aa818a074b3df79854d7a6532d6f1c07d6b10b4f0d590267430",
-    "revision": 1,
+    "hash": "6507c83f80708be9b5ae2518891730ea34cec2dc4478b3796053f3fce921a236",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "serbia": {
-    "hash": "90db5e17346f74a2451b79019c802e6e391ace5f49b33640bec31fdb0627aa3d",
-    "revision": 1,
+    "hash": "659cc7356f2f5844c9a268c4d50e78e5ab69d30b4c2089da126aeaf370f824ee",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "slovakia": {
-    "hash": "90f99de0db15b851e12e6142fb1bdd2dec6e71d0832c9a5c78afde1712c5b63a",
-    "revision": 1,
+    "hash": "4e24ee40af77c28d91b272cbe766d9eb25cfc4efee0cc9222fb77164f3067101",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "monaco": {
-    "hash": "539ddfafcd4715bbad06eb2b3983d9d446a89e351ad79b127f22332e206f3894",
-    "revision": 1,
+    "hash": "406f4c222f865707c988cef621f96ea7cba05d8b1cce3e63f56914a3f006211c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "united-kingdom": {
-    "hash": "a28c465f9f37e7f18cac27c9ee1b2d34362365860ed1c44d68950cc176e9edea",
-    "revision": 1,
+    "hash": "4b8dd10a74349eefdf82fa28eea0b4566673196212a697200b19d1089ac58eb0",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "germany": {
-    "hash": "88d7de4458e2bb9a756ca8cbb1e63c3c276c412d6a54d8d11a2228ba6ed635ad",
-    "revision": 1,
+    "hash": "a27a8aa9e5e25e1536b79a72891e98846260a921dc9ea56b48de5d23591348f6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "netherlands": {
-    "hash": "4bdc90dca00e5b253637057e4327843783be43b00956954cab2880e1d4f73fdd",
-    "revision": 1,
+    "hash": "2e8fe416abf6b31605d3c550c009ae0c37f02741269022835b88ed270f50395a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "belgium": {
-    "hash": "aed8cca8138f2e8e08eb9a3e9b9935de4348d13b0a1efd4c8d84184ba114d589",
-    "revision": 1,
+    "hash": "22fce012151663747d785fbf37fb5834e865377f13ef8a29d89f9d478f0dbd2e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "latvia": {
-    "hash": "30698c12e3694a56d62e955d6549cd7ab8f49f8694b7a159ce77d633c3ad9005",
-    "revision": 1,
+    "hash": "14216be43230361ca0415109c2a714e1d7d2cf191af4e1856346773ce5a711cf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "lithuania": {
-    "hash": "c90c41ca2045dc86066aeef0569fe17f96879711befa9a99a0d3f8bd278a0825",
-    "revision": 1,
+    "hash": "f296e38bccdcb56488175c5f9527e185b6f8cf778863418ad02cee09f83c34cf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "north-macedonia": {
-    "hash": "ee1d6ac7ba2ae8e787243d04505b8ec40c30e486837413e00d7bf97e2f3b9d9b",
-    "revision": 1,
+    "hash": "4ee9311b5edd286ee1b926dd143f391908496ac8318f296a72aba7ca9c340607",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bosnia-and-herzegovina": {
-    "hash": "4c7c0e24b706581d863c740da2a520cdb2253ac16cb53f46e5eb36cca6872346",
-    "revision": 1,
+    "hash": "d39e9970b3ca42fa5c6df65d1a7f1afdae86ec8a3cacc5490f5d1dcb1fe9c276",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "armenia": {
-    "hash": "4a858f431be4b05f4355ae5587dc2aa2d046ee12ea78546c8be67618801eda6a",
-    "revision": 1,
+    "hash": "5a453c8ade52059d029fe1b1c0f3c6b045d110c06c0e1331b148c3c7d65f6c2c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "tunisia": {
-    "hash": "ae5bd0e50f3eb23616327536924e2bc5f388543bbe5053449855c41a5f488d7a",
-    "revision": 1,
+    "hash": "974f22f34a05bf369ea48c9d75275855744525c68ed28ca8d75cfb10fc465e72",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "namibia": {
-    "hash": "08523e154027134d71fe004dac72563c2d969567d996a5e3195c85489504c7eb",
-    "revision": 1,
+    "hash": "dcbc7f0293155c79c26449bef102f3e241603528fb31285e4c20683356843465",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "vanuatu": {
-    "hash": "a729ad5c54bc79d54e33a228e1639b565b8198eb81e5e0622e935de2a5fbbfd1",
-    "revision": 1,
+    "hash": "4b6995ca9fa5a06477d7136a843e28b64e698fb4c88e3c3f06a865226c332d7f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "maldives": {
-    "hash": "36418c1e129962791c74cb519f7ade156c6fc8e36fddd9b14c0a42edcb4dfab0",
-    "revision": 1,
+    "hash": "f56d452948ca36666d2ecddc4cccbc08ebab9b9f8ac581b06439b388b4fdbe43",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "turks-and-caicos": {
-    "hash": "4290b706b5d45926d337630c752ef4417cc8857be1f7dc4cc9b861426c6bd417",
-    "revision": 1,
+    "hash": "b00f0dfab03d3c08056ef1dc198c6ab201f8af86f87dafc63c9fb9ff238feecc",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "dominica": {
-    "hash": "a04b929169999501399bc138a8d78c5c26b1f1bacbc31587c7baaf322fbaf859",
-    "revision": 1,
+    "hash": "a661d6662b68c2aea46df034d4b61962a8533919f813cbe039f51dba29cec616",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "oman": {
-    "hash": "4e6258c34df567139e91be26dd9094a7b5d57b05d566668010c9257bc1b74c0e",
-    "revision": 1,
+    "hash": "20945fc94ca8aff87f678af6d9b2a847349fd4ebc97029af7641b95b9abf22c2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cape-verde": {
-    "hash": "0bc2ed4c0f0a8df7d35a0a007cbd95b4dc1e8e656a8096be102e7074d3cc2b7c",
-    "revision": 1,
+    "hash": "454ff39f770022b775e02e0d9b6b34385f3bc80dbfd50b5811d51a8a75e7a92b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "luxembourg": {
-    "hash": "e41e1d090e6af8f09dfb3304c8ccdc91a9c97ab9282a9756a18fbf84ef1d1650",
-    "revision": 1,
+    "hash": "c2546292eb3bbecc89ef95e1e32070cfb5ee055feb8c87afe55e54cda82f89b8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "canada": {
-    "hash": "b803c685dab80be1e792457d0df347da993843340eb3fbdf9d8f9523e0c66579",
-    "revision": 1,
+    "hash": "1d963045a755fe29c1c139821bab304b295b960e989dadab22d12795f782f23b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "jordan": {
-    "hash": "9aa175872b311d955cebca5aa0220f4520dbca1a888209cf745c4f3035f0620a",
-    "revision": 1,
+    "hash": "6c9e9e51056520a0c5accc8a67d2f7118f983ef2a85733241e3f7257138dc0d6",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kenya": {
-    "hash": "2b8b7b18cfb079d9194858ecc6fc4b7406b3573211e372cd49d4ab5e8e29e81a",
-    "revision": 1,
+    "hash": "4fff0b7874e60c17cfd76af7bcd486584190e5cc9c21a59b1816e4d6cbdf158b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "tanzania": {
-    "hash": "d8aad33af95825ba15bc75d114fb1280e217bf40232e0a119f1691dd3f1b2d61",
-    "revision": 1,
+    "hash": "baf8146f088d5c8141c69a8fca3a1b9de0c2d55539cfa21a5e3136a8d1a55df8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "french-polynesia": {
-    "hash": "22561e89f5510f51292b9cf80f67d1cf45a45d0350c339d6a2d64b33031f2ac7",
-    "revision": 1,
+    "hash": "71dd31570d3237e0e19e0a8b45c9f038b23898d2e7f83691ca6d8191ce0ac1b4",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "finland": {
-    "hash": "ce480a259ce4a995cc95d924b268586e162b1adb8c837656e19275ea366d4926",
-    "revision": 1,
+    "hash": "42495b2fa5c2dafc485afcc31227a640fda5f33c261c94a6fecddc1e3b54fb6e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "puerto-rico": {
-    "hash": "faa92ec52bf0e036d56c640abe1423080490c3ea70d6714a5a282883eb80f87f",
-    "revision": 1,
+    "hash": "1fb3aa72649c505ff1614b0b8ca338a98d7039232b76fd9a0835d90589f1f3ac",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "us-virgin-islands": {
-    "hash": "61dd2dcb4e1a560a27d7ff4f8b8fb5f32513ea702b93f8159c9e56ddd0dc938d",
-    "revision": 1,
+    "hash": "64dad2970f0e757556de2ca892f940c3a868e47aba9cb227bb6d4c29c88db55f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bonaire": {
-    "hash": "b9fb69835e70fce5d76a64acf76041092b0656842397293f8ea291a558e0009b",
-    "revision": 1,
+    "hash": "0977aec9c1d227e44eff91c9b3013c5c79d9a59370a413e85dab3fd6e17cc14d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "sint-maarten": {
-    "hash": "09cd9aca3e7bc130cb3feaa882f76f48b0d0b3abe6a46a661263a87a6e206d39",
-    "revision": 1,
+    "hash": "805cfd7daefd22646845932f6a9e1c3392bdc3546ead0ce225a5b43db65b97d9",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "anguilla": {
-    "hash": "729a6e58d42bd8a8ac95197a8ffe0064e3624c248387becc9930c31e5bf10fbd",
-    "revision": 1,
+    "hash": "9ff9727076b5f8275eedb7530d4dc4ae68dcc5de2ffa6cf86c319e7b8af99370",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "british-virgin-islands": {
-    "hash": "33e886758bb80d43f03c6bbcb081560dfcbb02cb4cd806e979ba7e7ccbe97a8c",
-    "revision": 1,
+    "hash": "5af0923fec70c9c71561c2a8bab3255d5d9666a62f004ce82ac4347beed1d889",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "martinique": {
-    "hash": "6b4893154073b2354b99eb33c2c8ad254f771d83ef1b0331ceea9646652a5314",
-    "revision": 1,
+    "hash": "5cd8af9ae1376ce6c800ae98f3236d739d8cc81bc068e9e83e141ef9cdb9fbc2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guadeloupe": {
-    "hash": "4486e0d952fe5828c7c407fa9d1d8690a2779f38b01d5d2af92d9300be280213",
-    "revision": 1,
+    "hash": "b17aff7ff518aced27dfff51de4ee5940ffb0c4223f5e1dc8f9d6b36ef5dd159",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "trinidad-and-tobago": {
-    "hash": "c42dc43de0b2a34acdff8b646caa5aed1054daceccbf10c759086bbc28a93da8",
-    "revision": 1,
+    "hash": "7ff291c986b1b9db6411bf7d8cc7d3f8bc01b287f75c30bbfe62f6ae9ae5b3eb",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "gibraltar": {
-    "hash": "ab49fd1ddb6154b1d0c77e1c913bc1805759380ad5bdf2b0f8ec3d8a52861462",
-    "revision": 1,
+    "hash": "593250b45b51d3d638547aa35e2484994b0a004612719399966524ab9272658a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "san-marino": {
-    "hash": "19ec1ce1d3ad26c79278fa584a745944ea58e2c5de8577bf903710bf99a9aaf5",
-    "revision": 1,
+    "hash": "add4247d7302e9f7c452c3131b082b44e508c69954c75928c99b20481ff9f34e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "liechtenstein": {
-    "hash": "f81eaa880d676c93574b4b77b36c48c75438ece95c5cf33b92f49e5f1a5ca1f1",
-    "revision": 1,
+    "hash": "e132a5e729bb9637f7b4daeb848bafb60f1855704beaa5b6502de10e2541884c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "sweden": {
-    "hash": "74e3bf914db64a8b57ad440b212d8b9936dec3621fd0887fb1125523ca26a766",
-    "revision": 1,
+    "hash": "ffb11c4a1f5fe2f3fde15915ab209bf464e05801f3eaa2b7ec5b66cded0d8823",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "denmark": {
-    "hash": "6fbb5bfb04886cf10bee70730d60107004d51146ba170b6e3e56853ab0b671eb",
-    "revision": 1,
+    "hash": "d13161152d641a7c01422f12b151fff5c87a9327ad55cfeca2e54616deaaddda",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "norway": {
-    "hash": "14cc978568638121e01aef81be3f4cb20781155a3b18a0b889404c6cfa8ababe",
-    "revision": 1,
+    "hash": "10fec3b4dc1de9fbdbcf6ddc89f354284b28c816ac5a378bc62f73e2251bff11",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "iceland": {
-    "hash": "17b4071d7838c4db358efe8ae3e4cf96c34468a4ab1de9f95ac961268af7c4fd",
-    "revision": 1,
+    "hash": "022c91dc29a41f8cc42184090dfd92e69cc01b8a05d4b7076e123d41520cc7ed",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "hong-kong": {
-    "hash": "9911edbd56b7af2f3fa1dabe075f1a8f08992f548d8f3d967e1f2fabe5759496",
-    "revision": 1,
+    "hash": "52c494aa0222c33b4ddeb29971e6cdfa1e4448783f9e603a755b6c06afbd6e7d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "samoa": {
-    "hash": "235744bff9d5000aeb745256d3fc7cee8621002b4e65c73decb0bd1bbf44243f",
-    "revision": 1,
+    "hash": "29a9274db94553f8b667fb7efbb1e76373931de429b026942326aeddbedf91ed",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cook-islands": {
-    "hash": "b47ad84c13278976861b3d6891a0e4be41fc7f9b9c00fb87f42ce531b7de9c54",
-    "revision": 1,
+    "hash": "2554bab8ea0da8564740773d1c30b8e4a40cf0700f536a52b9a81adc715b237e",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bahrain": {
-    "hash": "2c0a40c50a667ea70297bf19696873e389f66e75cd7bc4244e2776fe19ce5bbc",
-    "revision": 1,
+    "hash": "fc2be04a61e404310ae50318447bd440fb92f0b16f5a72f5c0eb8649e50978e4",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "moldova": {
-    "hash": "fb37d16a256ea16747059eacbd0436048de52dd8bddd7dabd8d8e7de8431c6e4",
-    "revision": 1,
+    "hash": "80bbb806b625c59c06a5e3a6648433f341a2ca15e02a40519931b59ac0148d9c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kosovo": {
-    "hash": "a67be2fc223cb2098f0facb99aa2032b9d9730e60c93fcfc24ef217b7454fe4d",
-    "revision": 1,
+    "hash": "f21b3b182b97943c7b615a95704e310970d496c1c496c9a939f2fa8870b07967",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "ukraine": {
-    "hash": "dd5d4a74f4f838daf767b76fd3d15a1418b431d91de814bd800a6e8dc6bfa996",
-    "revision": 1,
+    "hash": "3ff07bac344d558eee90e88a5af58db17af0b5964f99d8b68fb926a23005f3c1",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "belarus": {
-    "hash": "e4cdf1ff5d190485476dce4f0b79941f124479ba49ccfa241becf1f60aad604d",
-    "revision": 1,
+    "hash": "b34d1d56421adbef02fd82bbca07f952954385fcc2f184a9451945428c6f82a8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "russia": {
-    "hash": "ecd01b2e1b6d378c6b70d0215de1a0bdfbd74a87135066d6b8ebd7a2ea1e1d98",
-    "revision": 1,
+    "hash": "b7f224f6a0b36d8ae57157bb70131d9143c2bd67c82774cf8a28b5c12f512099",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "azerbaijan": {
-    "hash": "e49a4aad8deb75835c5f85f5e510d3f047a7ee3d4bc37bff1948f27de7ed84db",
-    "revision": 1,
+    "hash": "7594518991589e77f059668e5ee06d14e31d7901ad14e0b69ea389b61e708938",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "vatican-city": {
-    "hash": "6f7930118ac190878ba84faea1e07423ba32e2a9634d44f44605a6d79061fe6b",
-    "revision": 1,
+    "hash": "96b14ae6d2d68a7b23f160822bca7617469237d68892fbff6b01f0dd9c288f59",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "jersey": {
-    "hash": "210886fff552efa6dcdfeaa25435ec2f9e75bb718c0ee2164af02e862b0fff90",
-    "revision": 1,
+    "hash": "5638ee5b1f9b2bc43451acfa0a1611e82c67add96ad1dce94939fd35705522bc",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guernsey": {
-    "hash": "c57f3b6f435166d975f58fe3b9dda3219f7b70c188ab54a452a85a9a3cc2c380",
-    "revision": 1,
+    "hash": "e25e777010ab964aee63e685dac66b26a8b3f514c680ee3f47fcbfc74f1adf31",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "isle-of-man": {
-    "hash": "89c5b0319570e51818ecee449882a148f20e0b0f70661a2432fba029d0ab0795",
-    "revision": 1,
+    "hash": "0d798fb1f5620d8c49f5f7569c103c33ca4fddeb1ecb9b72668856f1f6846598",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "faroe-islands": {
-    "hash": "e3d11299d8f56e29d83f8eb30200927340c0454a87a9ece7e1a814ab030eaabc",
-    "revision": 1,
+    "hash": "15f6db6bf362735623a49d4b02141a7131e329f7e13885edf25418159d44bfad",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "united-states": {
-    "hash": "a59007e04c701cf5c2315b11ccc59e38503417795efe96bdd6ead9acf5f04656",
-    "revision": 1,
+    "hash": "164b7e7355efdac648d2c7bbef21fc18e0575d0d933efb7bd6552acae1743cb8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bolivia": {
-    "hash": "a9126750d3e9a714a7156da1b6647efd981357463153457fdfbf4497afe576f7",
-    "revision": 1,
+    "hash": "575d97ee72f1d9c17c7d21d061d3c19164ac171a93acda3a88e935995e8035f7",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guyana": {
-    "hash": "768e984d9ed2c81466bd905045bf1ede013279879c751d6c5c6d6a2ec3e9d943",
-    "revision": 1,
+    "hash": "ae7bf026a40518e9a37102acd822ba06b06013674687f54cc685c1de44bbe38f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "suriname": {
-    "hash": "ea971d9963b63cb9049d1cb3fcf31a32914d1d25d7f2f0fcb83eb5976fc6333b",
-    "revision": 1,
+    "hash": "eebcb9b1505dbfad6e4de138b500ee58f591ac9e30a68d02d2190dc8b5bc40ef",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "venezuela": {
-    "hash": "262e4d8a1519a245905704915a494f544e832bf87e3a82913b663f87ddd14497",
-    "revision": 1,
+    "hash": "db4faf5d6c5d4dbe5db48a2182d0dc2c33885fbeb478c17aff3c16ec8092b2e4",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "french-guiana": {
-    "hash": "be6d3c808cc42c8b04d9930844ff139150ce00d3064669ed1f00947219ee762b",
-    "revision": 1,
+    "hash": "b4e4efe8b222b784cbe0fcb9f8ad86c293f287595f02a689ab90ff459a234d0d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "saint-vincent-and-the-grenadines": {
-    "hash": "5bba19e209605217e4e7bcedaa1b170975edc22179b621a22c98346bbbe08b14",
-    "revision": 1,
+    "hash": "b231a4dac017971d4fb1f7ff8d4808d3bd6cd32db12a22043b94d342988bf507",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cuba": {
-    "hash": "217c043a1f5b4bfbf9db6ca513064a1d36389afd6fcbc4251ddb892e665cf239",
-    "revision": 1,
+    "hash": "829c31db18a76af786927a12ec5f7d8b993610d2b8925bea26c8b8e34b99c376",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "haiti": {
-    "hash": "53d13791c1fc7b335760324d4c1000dc3efc038f0b7c2c79d9e7b9a0553b05d2",
-    "revision": 1,
+    "hash": "6be98448d96c146dc9d0a93a1e6fc444e7082a34a0ce61359b720069eec2e7df",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "st-barts": {
-    "hash": "21119299ec9ba387601d4f018b21316e709eb1629395c4dc74b37fd4453205ed",
-    "revision": 1,
+    "hash": "8f172fbcd329954dcd27f157ca76e444949b232d86dda73e599a32d4a29b6b58",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "montserrat": {
-    "hash": "33ca88fb67e453d53aa62c02f1bcb2b76614fd1d708a30a5f7f231a366e3ebc1",
-    "revision": 1,
+    "hash": "eaf0ad59f2f1edd49dd7fe6f0089b416ccc244a334cbbfe598aad2e0ab3a0090",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "greenland": {
-    "hash": "7b5cf1cceebccb3d0c971248148a89f10d93cefccf80663b7f1f5e7985e41de3",
-    "revision": 1,
+    "hash": "6b65b89db87dcd7110951f55c2fd2428ab4c6d699f8bec0579f399efb6e31926",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "brunei": {
-    "hash": "7632bca8b8835a9e8769a7c0701a11889d030c441101bb05dff3d3796d7bfd61",
-    "revision": 1,
+    "hash": "ab67205dfa67f7b105e3ff678f395388138f5e1c15c2f38060fa648fe48a2d5d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "timor-leste": {
-    "hash": "661dba888065224f2ee1df03754f428c8e54bb89679b30c19ae6d0529ff70f01",
-    "revision": 1,
+    "hash": "7f2763187bfd20aeafe867ec10694afe935350f28d1b05e16c2b165ccb776839",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "myanmar": {
-    "hash": "b3bc0d69d955bebb8d6b1223899a08eb3400b472e4be2a193a60b9e5b61bf4a8",
-    "revision": 1,
+    "hash": "6b7e9100177f876ec625ba8e51519f1238a6f551962111324431ca02a5a5de70",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "christmas-island": {
-    "hash": "f51045449ee1a709466d44c1a6045d2ee172a4e957b3360017443d8e7ab031de",
-    "revision": 1,
+    "hash": "6262831377f7e00f4616a5dcaf2f787f84c4372867204623ea503a96e0163c61",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "qatar": {
-    "hash": "13a990df15d38f4569af8b8b87f0d7d67ac5cc504fd26f230491c5c3b5e7b06e",
-    "revision": 1,
+    "hash": "3a887d77cf7f671f59dd90b81efc4143e11801e182e767851ffafc1adf77997c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "saudi-arabia": {
-    "hash": "797f719cd097a788e863e153fa5e56091f4f25b213dcb9a0f7577e37fc7dd1a1",
-    "revision": 1,
+    "hash": "e3567c2423ad600b0c7cb28955ec6de5e29539b903ad21e541f2e4b539103107",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kuwait": {
-    "hash": "71dcd2b3b7492d5580aee258fd9c692c004b3fe8ce9148ed35eb4461b4e07caf",
-    "revision": 1,
+    "hash": "3980d46020c556a31488b3f884e6bb61a7c50122d689aba78cfd743381be7920",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "china": {
-    "hash": "524dd1bdcd4822892457b3221dad685d82566cf0998fe2e5350ba7826983fa51",
-    "revision": 1,
+    "hash": "04d35a9d39655815e7e553fb3a9d27c53d6e99d3fca0e1315b90b19c59dbc7eb",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "macau": {
-    "hash": "303debd2a32a6afa77cfe794da6f3bd4ca45d7b6ef14ebd4091d06d369f1f1c1",
-    "revision": 1,
+    "hash": "e8d47748c4a05d82c919104d3cc4c7e2f0c1a080a6dd553c395740ebc2005747",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kazakhstan": {
-    "hash": "336ad8c4a45e0add9fed3ba796026c88072d6084a287c726767945e7f9818dcf",
-    "revision": 1,
+    "hash": "8dc4a343e2bf6ef84f35d8fa2c265891717c7eda5e1c9ec364b4cbd5ca3e23a2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "uzbekistan": {
-    "hash": "9c395bf92993137ce3ca08ce69cd7ff64839eafa13035cf1f1896053c067a5c2",
-    "revision": 1,
+    "hash": "c7da87a96384cc1c0fe2e80daa6b73629f06e888ec9388a4565e56d680091bf8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kyrgyzstan": {
-    "hash": "ba74762365655b6ed45d7beedaee67507dd3068a302c4e04921ea8d3bd5dd7ca",
-    "revision": 1,
+    "hash": "9b3a6d83d7faf9cbfafc6273ed7d8723e4d650d10fab584eddf390c396c6cd96",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "bhutan": {
-    "hash": "4f5f7f17bfbed58e634eee9f66224e0869f69f991b3e1c4280495a6e7e5b1c3e",
-    "revision": 1,
+    "hash": "476c00f511d826abf1bc00f5a5545cdf863c60468043d0f8f1c582ddbe7e9021",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "mongolia": {
-    "hash": "e720d05dbb882f307e1f179a955947900b68fc33b2758bca0ecdf85b6da82ac0",
-    "revision": 1,
+    "hash": "fad6303de728c4c79ad608e730c4a39fcfa560f7fc3961f2bb8ace0173fcb22f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "botswana": {
-    "hash": "bf9f84c39dad422408d1f91754bccc9f5c1e5d5eb096b8cd75bb9c25679c5597",
-    "revision": 1,
+    "hash": "3ac2eb274851dd90538152482694e81fa1ae4eae3797bd79fd6ccd6d4ade0adc",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "rwanda": {
-    "hash": "d8476a9ca3e4d8028b3857de65f933c189883dd43afb3116237a5e1ae55579e5",
-    "revision": 1,
+    "hash": "7f8ef2c786fa7f6d8efdc5c9b2997041d9d60e5c8747b4474d4b71d471539677",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "ghana": {
-    "hash": "834675083ecf15ccbfd502009ee83266e3bfe580b8796b19891bac13ca4a1422",
-    "revision": 1,
+    "hash": "c49983f31ba5b4e3ecfa664a53846d1fb5d4f764ae243c2eab3784c6647d9adf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "senegal": {
-    "hash": "55518bbc55304b6f28959937597536873b255ed86e7b877e065fdc4ca38e581e",
-    "revision": 1,
+    "hash": "3260ce6b57c8dd6b624bce466ff10d3c0bc9304561d269f93f7ed20e399883e7",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "egypt": {
-    "hash": "95ce3125c1eddac41c074a8f34c3d4461266079a3c8080332b31150a6aa3aa56",
-    "revision": 1,
+    "hash": "57a26ae3009f48dc16541d65401ee6154d9a3b62ac77e41a5296f731b47a0947",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "zambia": {
-    "hash": "22ac3a7fb011e8e1c510384abb5dc4e93c56d57c73fe448f252660a88205f732",
-    "revision": 1,
+    "hash": "3df1dbb81e5bb717c24397821899c66285ac516ac7a7d3fa6b3ab361c734c43a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "gambia": {
-    "hash": "5ffa027c34184f03806ad41f975a9eb90682d6cbdb184d7096eae7bc5b963ad5",
-    "revision": 1,
+    "hash": "58945e1c4ebeef178b57831ced8c349ab369272fc8b20cf91bed89f981d73313",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "uganda": {
-    "hash": "b9463a60ea14130715e03be0c5d8780e6c91deaddc03663a2db189576e631491",
-    "revision": 1,
+    "hash": "c13871ee9da5c45f511c376d87318e5cb67c168b351cfe194a83c852d5fa3723",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "madagascar": {
-    "hash": "671886825ef6312f8083524dec03ce183a717f9cc20cd5132052369b7cc74a1d",
-    "revision": 1,
+    "hash": "8dcc108029e8f9f9927722e130bd22b35f573d87bde526ed2117329e59096a68",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "reunion": {
-    "hash": "a0ca26a8dae4b124aca9cc4a7f5619ea1ad5467f514450e925178cac2fac1b3a",
-    "revision": 1,
+    "hash": "94f6b9b52efbfbd5889d5e990d01768d2bae8c0a54409f85374f46a1ccbd4f93",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "palau": {
-    "hash": "0251251c79c957257bdf7743f659e967bcf65f1878a22f368e63b93a04a7d5df",
-    "revision": 1,
+    "hash": "0f6f922e148109eb7b2c9319a3059865fea2d9666e34dd3f91980a8ddef2fcee",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "tonga": {
-    "hash": "37acea0904a69906b072ba62550c51380251067c5dc1606c82d008f7d71c7c4a",
-    "revision": 1,
+    "hash": "92a7de56c1ec8a03da20ede7dbc83cba9a62b5dfa9ba4e8d9d768e500e89f66b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guam": {
-    "hash": "a4416153a0004a04c12f635003411e800d7ccd5c6342f0004dcd88f6d9ebd7b4",
-    "revision": 1,
+    "hash": "643bdb5ddfe0fbcc37674d7abcc609750ad0d4e75880876aa09be9c2959699c2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "northern-mariana-islands": {
-    "hash": "d3665457bc9f9736126dbf51d54aa621a88215660f7559aba39f1ed6040d84aa",
-    "revision": 1,
+    "hash": "d4c5ce9eeb9dea160b523cefa72c98cb42d115af3ea14a8c63614ac2a119d9c7",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "new-caledonia": {
-    "hash": "2440947b05dfc04fc9aa2e03f8e4a935d21399c970169cc28c135f50010a014d",
-    "revision": 1,
+    "hash": "6bfc697afc20b3eb294ace0c6efdff5575a0bd59a6daea255b71b5443c1eb4fd",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "norfolk-island": {
-    "hash": "2b2de59ed1b989c96e926b8b8d42c981058eb87c47fce73306d487a2e97626c3",
-    "revision": 1,
+    "hash": "10c5747e5b7d627028ebc4fffba2671edd461560428302e7b8c44d054aed4917",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cote-divoire": {
-    "hash": "70ed6c6210de7f086298af16a4897a9d0db441ae9226981ccf16e0f78acad05b",
-    "revision": 1,
+    "hash": "b865bb11bb663ef1d70448959a1a651d3bac1baea24d0e3b3cb1922c94338123",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "benin": {
-    "hash": "2f380e7f8d556a1df341312ad878579b364c2a446937cbfc1c8ac4a655525ff4",
-    "revision": 1,
+    "hash": "114f77698016053b08a8e7c7384c2d5e5269c64b613ca7a7e988e8aef49c2eaf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "togo": {
-    "hash": "ee55199627e9ffc01bf49ff024dab03b3972c322e13abbdd34950e86da5e4bee",
-    "revision": 1,
+    "hash": "d0a6aca5a2e3dfe57dd0def07d074d84c911ea303f4646c7200dbe49879938f5",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "sao-tome-and-principe": {
-    "hash": "941592956b2a80e5b2cf84466233fc32edd47e7f77cbad366f40009a97b1511a",
-    "revision": 1,
+    "hash": "a557172249bf1edacb22e327bae172890114a0ac07242518db964d752907bc1d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "malawi": {
-    "hash": "0bca59641c0624869e948be764da4f7bb32a1cc1aaf3385de0630eb355ff723b",
-    "revision": 1,
+    "hash": "1da63e912d20fe4afc91a0ccd000d662c357e825bbfb566dd09ddad03faca905",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "eswatini": {
-    "hash": "c72a187b8f8fb16e0f36046dda8b16dfbed4ae432abb3dbfa6408d5d38db30d1",
-    "revision": 1,
+    "hash": "8c098db111886b7b3d988095af9a9fd0697b42edcd68fe9bc7ec83e582a368cf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "lesotho": {
-    "hash": "8bf903e6f8bb711b611e2fdcd09b89500493d2321fe2b83cd19541e03599f0c2",
-    "revision": 1,
+    "hash": "698491453c4da1cccfe1c559e870fb16c0f0fd5bb3c000d836e3ad580008ec44",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "algeria": {
-    "hash": "67f090eae795ef39cbaef5d05ca83ac87a51967fd55ffc6d04300ee13724a537",
-    "revision": 1,
+    "hash": "8ba194e5a112faa85c93ac6e27f9d8411ad69ee6390b6a02cbdeaa2ef8636ae3",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "angola": {
-    "hash": "0b34d00e7ab310a0332a89d8c32c7f9f71b851c7ec2a11c5a1241c9860e2b4e5",
-    "revision": 1,
+    "hash": "a4ea3d556e2e35b38e0ba91246c3f88ba253935b68ec82f07e333e59e7343a9d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "gabon": {
-    "hash": "dc6cb2093b3e28677829f21bb607f2aea60c533d0ad54b7bb3f15e062ae737b9",
-    "revision": 1,
+    "hash": "5b34d188a13e519d1ea779eb554952217b92cda8d9269388354abac34eedb042",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "republic-of-the-congo": {
-    "hash": "cbf3c0a7293324dc8a8b80d8bf7781c11c9731c12dcdcc319ccb841438ef1408",
-    "revision": 1,
+    "hash": "1504f57c1ca590c1a8729df30ca03c2b3ffd668736189764e4fd0b06912e33ba",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "cameroon": {
-    "hash": "bd9d4b51d241bb0a4036ea1480b6444a4f9f7bb7c27006e3c6c6f87feeb7465b",
-    "revision": 1,
+    "hash": "329f9e0a0ca071c209e8d5261a8c134d0ee92d9a1461014a3779ba785da2ec3d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "comoros": {
-    "hash": "15f768dc8dda703208133fd53d8d532451be4a024fff3afd9d5aaf6e0a36483a",
-    "revision": 1,
+    "hash": "36b62a71ac5c779fbebd4a54637d4f3ad678012e2fb6403740071661feb714d3",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "djibouti": {
-    "hash": "f82376baf14862570b78f1180f117df69cc6cc4e08b63d385901bae5bb4d8622",
-    "revision": 1,
+    "hash": "aefaa125333fdc39e4db88c34749e8c4c9ce038026531d33db87f7291f42ba40",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "equatorial-guinea": {
-    "hash": "d02a02e630696ded9db56813160ed0c4411476775799178e1e8d8221d19c3ee9",
-    "revision": 1,
+    "hash": "1470c20d74c8029adb82b435254ba444bf5d2d27847c7e31fa5517df4a237032",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "ethiopia": {
-    "hash": "83d3a46ce6d2632f046e036f19d9dd3346797ddcadc302b60cff81b430b1c94a",
-    "revision": 1,
+    "hash": "c4f47f84ce0bd3b129c686d5cfdd27d6385260dffd56940100fb80c6d46c4d9b",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guinea": {
-    "hash": "5b0c54cebf29e30f290daa73e2f6636b73d9d333a028afa3a9b2bbee69b029f7",
-    "revision": 1,
+    "hash": "1b7dbf3bb235e03f2e54f4443ff7dd7eeeff25c1ff2a2b716243a7e14c37e22d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "guinea-bissau": {
-    "hash": "3b7eb772a2acfcf9e5b6c857d68f963e46f9202d72e447506454168e7620e464",
-    "revision": 1,
+    "hash": "3d5cba90b1c6a6c287f53d18cf366feb1cb6c978adc1191c6f20cfc4a1cd81cf",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "liberia": {
-    "hash": "f226827058abd2fdcebad32b329cb322e478a5dd9242b509d13efba3bc558ff1",
-    "revision": 1,
+    "hash": "8ff92be4958f607049f41e92862d741a9da289bd29b373a1223b99ba15b8f62c",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "mauritania": {
-    "hash": "4c0892533204d5a43d03c662e59eaede90e8e05e741d370d9f942343b24a8a71",
-    "revision": 1,
+    "hash": "c44ffe3db40b71c3aadd485a3b39345520eb5ca653d068a5b81ce4f0066cab1d",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "sierra-leone": {
-    "hash": "82d328c34a15b3b236f69422472d618c0f54b727094fe45efcefd18f92f24a1d",
-    "revision": 1,
+    "hash": "1e553efd5ae57a8731f96c9a17a7f3beed8664ed43005699df793c814d3cf95f",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "zimbabwe": {
-    "hash": "0ec77e1e02d1263bf16610701fa070eb57319305ba34fa5e0480fd062be57e93",
-    "revision": 1,
+    "hash": "ac26990ff6c652502d0b78c346ef9183abad2c45297d9b536cd02d8159d97986",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "mozambique": {
-    "hash": "8bc8566599a08d91f812c4e4f02ffa0243bf94500a7d334ae9dfb2a1b889b574",
-    "revision": 1,
+    "hash": "c31a501bb4a36934c1984e47de64721b4a83fe27af56b2cc5ba8e827acd622c8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "tajikistan": {
-    "hash": "86fcff76999efbbb858e75076e1c79147fa82e403c803b8c50ab0805984e8736",
-    "revision": 1,
+    "hash": "4a8910a8a80f4105d41f952e45fe0ac8c85cd6d5290890f11ed272638183aef2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "turkmenistan": {
-    "hash": "c738408e0ab539666a1a8093b7be3110dc1c8541e2906d5973ab1e32c6b7ea52",
-    "revision": 1,
+    "hash": "36bd06d406c897ff30ed0d4652b8f45fce1960ec2347a7441e0c5228d89a5d54",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "micronesia": {
-    "hash": "ccb5699b961e1e41289c767db9bdc546887429eb2256b9d150d519a1ec8f8c87",
-    "revision": 1,
+    "hash": "ca220b67d161b15fd4103976d6de167fa5d4bb34fe512a149c415766ce78290a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "marshall-islands": {
-    "hash": "1245eba9db599f69f7f73d7a2358d3edc529f85c43939e22ff00cf88ca32aa66",
-    "revision": 1,
+    "hash": "180415be8997d4091536d5bb75268e6c7660087eaabf99458170806661d49ed8",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "solomon-islands": {
-    "hash": "5c7491396b29e28f287a03660451cb39aced13697533033c3743a3f74dcbb12b",
-    "revision": 1,
+    "hash": "810a523ddf225e4d5c942c2b5144d92bbb5bc7c613db76100351315f525fb750",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "kiribati": {
-    "hash": "221a8bbf80f5d9e51892944aca84502e90fa0bb2e2f00e5b4cefc3db00c2e139",
-    "revision": 1,
+    "hash": "f42947fb6af58139ab5ee015690d50c8c33b0b5a72463f52d663b661996694dd",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "tuvalu": {
-    "hash": "426ed702e0b778c5de8f97a50c939e0c764113bd82f1f4aa74dc0edf0a053702",
-    "revision": 1,
+    "hash": "ba529d66780749aab2bcf2c83d032b939a4ac3a77f178a04c8977919e4bdc5f5",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "nauru": {
-    "hash": "0a57dfc67031fa76597132e7c852cec48e73dcc8f93c7fbf09483639e6c8e2e5",
-    "revision": 1,
+    "hash": "17afd147cc56f0e18771ec2e791b50d3d2070b297f2fcd46b5e84e3bc237e5c2",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "niue": {
-    "hash": "4b2d87e4e8281ec3f2d44b24a0dff0e310e1541ef803be206364710418d107d5",
-    "revision": 1,
+    "hash": "b678a7ca092704f730dc7536d81bbe3bb457b5eeafbe5a4177dc76eb6f2d6c4a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "american-samoa": {
-    "hash": "a6617fcd85c8f4deb34fb44fe778cf90a711be141b756971393615a00efe9c39",
-    "revision": 1,
+    "hash": "3db880a7c9a98adf10b54b20e784e9311cfd880bc8ccbeae9e0948a3581c7cd1",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "falkland-islands": {
-    "hash": "66ffe9ec789456fb908326793e791b4435daf9500a60e09d4cee514d25f63b85",
-    "revision": 1,
+    "hash": "768c7bdd35b8d756677b9774b13af4b58085f65b408a2a9632758dd548dcbe1a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "saint-helena": {
-    "hash": "82feee09f1485d623fd4eae9dcd1389e989f7178ec74b2111586d9c03f08de4f",
-    "revision": 1,
+    "hash": "d8be01943bd53c6e7c75134649488570810aae7b4e228359586515e289fa5c5a",
+    "revision": 2,
     "updated": "2026-12-25"
   },
   "saint-pierre-and-miquelon": {
-    "hash": "7e2227eddd9df8080ffaaef17d76e40860c55ac1eeaa3fca79b3d524171f106c",
-    "revision": 1,
+    "hash": "d695c63da6af22c6c98f68ad0403267f25b931e3e9f1ba404ad51210eff4bb3e",
+    "revision": 2,
     "updated": "2026-12-25"
   }
 }

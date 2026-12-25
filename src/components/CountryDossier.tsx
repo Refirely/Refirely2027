@@ -24,7 +24,7 @@ import { CountryEmergencyHelpTab } from './CountryEmergencyHelpTab';
 import { CountryCustomisedForYouTab } from './CountryCustomisedForYouTab';
 import {
   BuyerNationalityId,
-  GLOBAL_NEUTRAL_ID,
+  getDisplayNationalityName, GLOBAL_NEUTRAL_ID,
   getUserSavedNationality,
   isGlobalNeutralOrUnset,
   normalizeNationalitySelection,
@@ -660,7 +660,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {
                 id: 'customised',
                 label: 'Customised for You',
-                title: 'Optional Buyer Nationality Profile (India LRS/TCS/Tax/DTAA/Apostille), Embassy Desk & Corridor Notes — Matches PDF Ch. 18D',
+                title: 'Passport, residence, tax and consular guidance — Matches PDF Ch. 18D',
               },
             ].map(tab => {
               const isActive =
@@ -1759,7 +1759,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 country={country}
                 isAuthenticated={isAuthenticated}
                 currentUserId={currentUserId}
-                passportNationality={userProfile.digitalPassport?.nationality}
+                passportNationality={getDisplayNationalityName(selectedBuyerNationality)}
                 originCountry={userProfile.originCountry}
                 residenceCountry={userProfile.residingCountry}
                 onOpenLogin={() => openAuthModal('login')}
@@ -1774,7 +1774,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 selectedNationality={selectedBuyerNationality}
                 onChangeNationality={setSelectedBuyerNationality}
                 onOpenPdfModal={() => openDossierPdfPage(selectedBuyerNationality)}
-                savedPassportNationality={userProfile.digitalPassport?.nationality}
+                viewerId={currentUserId} savedPassportNationality={userProfile.passportCountry}
                 savedResidenceCountry={userProfile.residingCountry || userProfile.originCountry}
                 isOwnerAdmin={isOwnerAdmin}
                 isAuthenticated={isSignedInMember}

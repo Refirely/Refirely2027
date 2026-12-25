@@ -99,6 +99,7 @@ export interface DossierExportContext {
   commercialEdition?: boolean;
   /** Optional buyer nationality profile for Chapter 18D (defaults to 'none' / Global Neutral). */
   buyerNationality?: BuyerNationalityId;
+  residence?: import('../data/relocation').Residence;
 }
 
 /**
@@ -1157,25 +1158,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   const reception = getCountryExpatReceptionProfile(country);
   const soloFemale = getSoloFemaleCountryProfile(country);
   const emergencyHelp = getCountryEmergencyHelpProfile(country);
-  const effectiveViewerCountry = selectedTargetNationality
-    ? selectedTargetNationality
-    : commercialEdition
-    ? ''
-    : (userProfile?.residingCountry || userProfile?.originCountry || '').trim();
-  const effectiveNationality = selectedTargetNationality
-    ? selectedTargetNationality
-    : commercialEdition
-    ? ''
-    : (
-        userProfile?.digitalPassport?.nationality ||
-        userProfile?.originCountry ||
-        userProfile?.residingCountry ||
-        ''
-      ).trim();
-  const corridorReception =
-    effectiveViewerCountry && (Boolean(selectedTargetNationality) || isSignedInMember)
-      ? getCorridorReceptionNote(country, effectiveViewerCountry)
-      : null;
+  const effectiveViewerCountry = ctx.residence?.current||'';
+  const effectiveNationality = selectedTargetNationality;
   const embassyContact =
     effectiveNationality && (Boolean(selectedTargetNationality) || isSignedInMember)
       ? resolveEmbassyHelpForNationality(country, effectiveNationality)
@@ -4214,11 +4198,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       body: [
         [
           '1. Banking & Cross-Border Capital',
-          `Obtain ${getLocalTaxIdLabel(country)} early; maintain a US/UK brokerage account alongside Wise/Revolut multi-currency accounts for low-fee transfers into ${country.currency}.`,
+          'Check whether a local tax identifier is required. Compare transfer fees and confirm which accounts you can keep after relocating.',
         ],
         [
-          '2. Tax Residency & 183-Day Rule',
-          `Spending >183 days/year in ${country.name} typically triggers worldwide tax residency. Consult a cross-border CPA 6 months before moving to structure pensions and Roth/capital gains.`,
+          '2. Tax Residence',
+          country.id==='portugal' ? 'Check both Article 16 tests. More than 183 days in a relevant 12-month period or a home indicating habitual residence can qualify. Review pension and treaty rules.' : 'Check the local day count, residence ties and applicable treaties before moving. Ask about pensions and capital gains.',
         ],
         [
           '3. Healthcare & Insurance Bridge',
@@ -4659,7 +4643,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
   if (includeCustomisedForYou) {
     startNewChapterPage();
 
-    const buyerBundle = getBuyerNationalityDossierBundle(country, buyerNationality);
+    const buyerBundle = getBuyerNationalityDossierBundle(country, buyerNationality,ctx.residence);
 
     drawChapterHeader(
       '18D',
@@ -4748,7 +4732,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
         head: [['Personalization Profile', 'Selected Value']],
         body: [
           ['Passport / Nationality', sanitizePdfText(effectiveNationality || 'Not specified in Digital Passport')],
-          ['Country of Residence / Origin', sanitizePdfText(effectiveViewerCountry || 'Not specified')],
+          ['Current residence', sanitizePdfText(effectiveViewerCountry || 'Not specified')],
           ['Destination Country', sanitizePdfText(`${country.name} (${country.code})`)],
         ],
         theme: 'grid',
@@ -4800,55 +4784,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       );
     }
 
-    if (corridorReception) {
-      const watchoutBullets = corridorReception.practicalWatchouts
-        .map(w => `- ${w}`)
-        .join('  ');
-      drawCalloutBox(
-        `RESIDENCE CORRIDOR CONTEXT: ${corridorReception.corridorLabel.toUpperCase()} (${corridorReception.affinityLevel.toUpperCase()})`,
-        `${corridorReception.overview}  Key Watchouts: ${watchoutBullets}`,
-        INDIGO_600,
-        INDIGO_LIGHT
-      );
-    } else {
-      drawCalloutBox(
-        'RESIDENCE CORRIDOR & ARRIVAL SENTIMENT GUIDANCE',
-        `Set your Country of Residence in your ReFIREly profile before exporting to add tailored arrival sentiment, rental screening awareness, and diaspora context for travelers moving from your country to ${country.name}.`,
-        SLATE_600,
-        INDIGO_LIGHT
-      );
-    }
 
-    if (!commercialEdition && options.includePersonalReadinessAndJournal && journalEntry) {
-      autoTable(doc, {
-        startY: currentY,
-        margin: { left: margin, right: margin },
-        head: [['Personal Country Journal', 'Saved Planning Notes']],
-        body: [
-          ['Interest Level', sanitizePdfText(journalEntry.interestLevel || 'Saved')],
-          [
-            'Scouting Timeline',
-            sanitizePdfText(`${journalEntry.scoutingTimeline || 'Flexible'} | Visited Previously: ${journalEntry.visitedBefore ? 'Yes' : 'No'}`),
-          ],
-          ['Personal Notes', sanitizePdfText(journalEntry.privateNotes || 'No notes recorded yet.')],
-        ],
-        theme: 'grid',
-        headStyles: { fillColor: VIOLET_600, textColor: [255, 255, 255], fontSize: 7.5 },
-        columnStyles: {
-          0: { cellWidth: 44, fontStyle: 'bold', fillColor: VIOLET_LIGHT, textColor: SLATE_900 },
-          1: { cellWidth: contentWidth - 44, textColor: SLATE_700 },
-        },
-        bodyStyles: { fontSize: 7.2, cellPadding: 2.0 },
-      });
-      currentY = (doc as any).lastAutoTable.finalY + 5;
-    }
-
-    drawCalloutBox(
-      'CONSULAR VERIFICATION REMINDER',
-      `Diplomatic phone numbers, emergency emails, and passport-replacement procedures can change without notice. Always confirm directly with your home country's official embassy or consulate portal before travel or relocation.`,
-      TEAL_600,
-      TEAL_LIGHT
-    );
   }
 
   // =========================================================================

@@ -1,3 +1,4 @@
+import {ResearchEditor} from './ResearchEditor';
 import {OrderDesk} from './OrderDesk';
 import {accountEnabled,accountOrigin} from './AccountLibrary';
 import { CommerceManagement } from './CommerceManagement';
@@ -822,17 +823,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     setStatusBanner({
       type: 'success',
       message: `Registered new expat "${newUserForm.name.trim()}" (${res.createdUserId}) and synced to Firestore server across all devices.`,
-    });
-  };
-
-  const handleEditSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!editingCountry) return;
-    updateCountry(editingCountry);
-    setEditingCountry(null);
-    setStatusBanner({
-      type: 'success',
-      message: `Saved empirical indicators for ${editingCountry.name}.`,
     });
   };
 
@@ -4389,7 +4379,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               </button>
             </div>
 
-            <form onSubmit={handleEditSubmit} className="space-y-4 mt-4 text-xs">
+            <form onSubmit={e=>e.preventDefault()} className="space-y-4 mt-4 text-xs">
               <div>
                 <label className="font-semibold text-slate-700 block mb-1">Tagline</label>
                 <input
@@ -4538,21 +4528,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 />
               </div>
 
-              <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
-                <button
-                  type="button"
-                  onClick={() => setEditingCountry(null)}
-                  className="px-4 py-2 font-medium text-slate-600 hover:text-slate-900"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 font-bold rounded-lg bg-slate-900 text-white hover:bg-slate-800 transition-all"
-                >
-                  Save Changes
-                </button>
-              </div>
+              <ResearchEditor key={editingCountry.id} value={editingCountry} user={firebaseUser} set={setEditingCountry} commit={updateCountry}/>
             </form>
           </div>
         </div>

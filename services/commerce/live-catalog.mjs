@@ -8,7 +8,7 @@ export function edition(id,forSale=false,entries=catalogue){
   const item=entries[id];
   assert(item.approved===true && (!forSale || item.onSale===true));
   assert(/^v[0-9]+\.[0-9]+$/.test(item.version));
-  assert(["none","india"].includes(item.variant));
+  assert(/^[a-z0-9-]{1,65}$/.test(item.variant) && !['contents','preview'].includes(item.variant));
   assert(Number.isInteger(item.pages) && item.pages>10);
   assert(/^[0-9a-f]{64}$/.test(item.sha256));
   assert(item.sha256!=="c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e");

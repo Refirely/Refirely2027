@@ -1,3 +1,4 @@
+import {guidance,type Residence} from './relocation';
 import { Country } from '../types';
 import { CANONICAL_EXCHANGE_RATES } from './dossierDataRegistry';
 
@@ -58,17 +59,13 @@ export function getDisplayNationalityName(value?: string | null): string {
 }
 
 export function getUserSavedNationality(userProfile?: {
-  digitalPassport?: { nationality?: string };
-  originCountry?: string;
-  residingCountry?: string;
-} | null): string {
-  if (!userProfile) return '';
-  return (
-    userProfile.digitalPassport?.nationality ||
-    userProfile.originCountry ||
-    userProfile.residingCountry ||
-    ''
-  ).trim();
+  passportCountry?:string;
+  digitalPassport?:{nationality?:string};
+  originCountry?:string;
+  residingCountry?:string;
+} | null):string {
+  // Legacy digital passports were auto-filled from originCountry.
+  return userProfile?.passportCountry?.trim()||'';
 }
 
 export function buildAllCountryNationalityOptions(
@@ -84,9 +81,7 @@ export function buildAllCountryNationalityOptions(
     { id: 'none', label: 'Global Neutral (None Selected)' },
     ...sorted.map(name => ({
       id: isIndiaNationality(name) ? 'india' : name,
-      label: isIndiaNationality(name)
-        ? 'India (Full Buyer Brief + Embassy & Reception)'
-        : `${name} (Embassy & Host Reception)`,
+      label: name,
     })),
   ];
 }
@@ -202,16 +197,18 @@ export interface BuyerNationalityDossierBundle {
  */
 export function getBuyerNationalityDossierBundle(
   country: Country,
-  nationalityId: BuyerNationalityId = 'none'
+  nationalityId: BuyerNationalityId = 'none', residence?:Residence
 ): BuyerNationalityDossierBundle | null {
   if (isGlobalNeutralOrUnset(nationalityId)) {
     return null;
   }
 
+  const label=getDisplayNationalityName(nationalityId);
+  const shared=guidance(country,label,residence);
   if (isIndiaNationality(nationalityId)) {
     const inr = getInrPerUsdInfo();
     const localFx = CANONICAL_EXCHANGE_RATES[country.id];
-    const localRate = localFx?.rate ?? 1;
+    const localRate = localFx?.rate;
     const localCode = localFx?.code ?? country.currency;
     const localSymbol = localFx?.symbol ?? '';
 
@@ -296,7 +293,7 @@ export function getBuyerNationalityDossierBundle(
         code: 'g',
         title: `Entry & Long-Stay Filing for Indian Passport Holders (${country.name})`,
         summary: destOverride
-          ? `${destOverride.visaEntryRule} Where to apply in India: ${destOverride.whereToApplyInHomeCountry}`
+          ? `${destOverride.visaEntryRule} ${residence?.current && residence.current!=='India'?'Ask the consulate serving your legal residence in '+residence.current+' about filing there.':'For applications from India: '+destOverride.whereToApplyInHomeCountry}`
           : `Entry, visa-on-arrival, and long-stay filing rules for Indian ordinary passport holders visiting ${country.name} are flagged for human review against ${country.name}'s official embassy in India and the Ministry of External Affairs prior to travel.`,
         status: 'needs_review',
         sourceLabel: destOverride?.sourceLabel ?? 'MEA India – Consular / Embassy Directory',
@@ -331,12 +328,14 @@ export function getBuyerNationalityDossierBundle(
         singleFireCoreUSD,
         singleFireCoreINR: formatInrLakhCrore(singleFireCoreUSD * inr.rate),
         localCode,
-        localMonthlySingle: `${localSymbol}${Math.round(singleMonthlyUSD * localRate).toLocaleString('en-US')} ${localCode}`,
-        localMonthlyCouple: `${localSymbol}${Math.round(coupleMonthlyUSD * localRate).toLocaleString('en-US')} ${localCode}`,
+        localMonthlySingle: !localRate?'Rate unavailable': `${localSymbol}${Math.round(singleMonthlyUSD * (localRate||0)).toLocaleString('en-US')} ${localCode}`,
+        localMonthlyCouple: !localRate?'Rate unavailable': `${localSymbol}${Math.round(coupleMonthlyUSD * (localRate||0)).toLocaleString('en-US')} ${localCode}`,
       },
-      rows,
+      rows:[...shared,...rows],
     };
   }
 
-  return null;
+  return {nationalityId,nationalityLabel:label,headline:label+' passport in '+country.name,
+    disclaimer:'Partial coverage. Verify rules with the relevant authorities before travel or a transfer. Your passport alone does not establish tax residence.',
+    rows:shared};
 }

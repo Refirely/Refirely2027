@@ -2244,9 +2244,16 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                <label className="text-xs font-semibold">Passport country for personalised dossiers
+                  <select className="block w-full rounded-lg border p-2" value={userProfile.passportCountry||''}
+                    onChange={e=>updateUserProfile({passportCountry:e.target.value})}>
+                    <option value="">Choose per dossier</option>
+                    {countries.map(c=><option key={c.id}>{c.name}</option>)}
+                  </select>
+                </label>
                 <div>
                   <label className="text-[11px] font-semibold text-slate-700 block mb-1">
-                    Origin Country / Nationality
+                    Country of origin
                   </label>
                   <select
                     value={userProfile.originCountry || 'United States'}

@@ -74,11 +74,11 @@ const COUNTRY_BANKS_DATABASE: Record<
 > = {
   portugal: {
     taxIdName: 'NIF (Número de Identificação Fiscal)',
-    depositProtection: '€100,000 per depositor (Fundo de Garantia de Depósitos - EU Directive)',
-    centralBankThreshold: '€12,500+ cross-border transfers reported automatically to Banco de Portugal for statistical/AML compliance',
+    depositProtection: 'Generally €100,000 per depositor per participating institution for eligible deposits. Check the applicable guarantee scheme.',
+    centralBankThreshold: 'Confirm source-of-funds and reporting requirements with your bank before sending a transfer. No single threshold is assumed.',
     stateBank: {
       name: 'Caixa Geral de Depósitos (CGD)',
-      highlights: 'Portugal’s largest 100% state-owned bank; rock-solid sovereign backing, highest branch/ATM density in every parish, and Multibanco bill-pay integration.',
+      highlights: 'State-owned bank. Compare current branch access, fees, identification and Multibanco services.',
     },
     privateBank1: {
       name: 'Millennium BCP & ActivoBank',
@@ -716,11 +716,11 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       actionStep: `Keep a 3-to-6 month buffer in your local ${country.name} bank account and set an automated "Target Rate Limit Order" on Wise or OFX so your USD/EUR converts automatically when the exchange rate hits a 90-day high.`,
     },
     {
-      title: '5. Harvest Capital Gains & Roth Conversions Before Day 183 of Residency',
+      title: '5. Check investment tax treatment before relocating',
       type: 'Legal Expat Tax Optimization',
-      estimatedAnnualSavingsUSD: '$3,000 – $25,000+ one-time',
-      description: `Many foreign jurisdictions do not recognize the tax-free status of US Roth IRAs, UK ISAs, or Canadian TFSAs—and tax historic unrealized stock gains based on original purchase price.`,
-      actionStep: `Before spending 183 days in ${country.name}, sell appreciated ETFs/stocks and immediately re-buy them ("bed and breakfasting") to reset your cost basis to current market value prior to becoming a local tax resident.`,
+      estimatedAnnualSavingsUSD: 'Individual assessment required',
+      description: 'Tax residence may begin before 183 days. Foreign accounts can lose preferential treatment after a move.',
+      actionStep: 'Ask a cross-border adviser about cost basis, reporting and the tax consequences of any proposed sale before trading.',
     },
     {
       title: `6. Register Inbound Property Wires Properly with the Central Bank`,

@@ -21,10 +21,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  single:c.costOfLiving.monthlyBudgetSingleUSD,couple:c.costOfLiving.monthlyBudgetCoupleUSD}));
  window.issue=({id,variant,pages})=>{
  const country=all.find(c=>c.id===id);
- const options=new Proxy({},{get:(_,key)=>key==='includeCustomisedForYou'?variant==='india':!['includePersonalReadinessAndJournal','includeCommunityAndMeetups'].includes(key)});
+ const options=new Proxy({},{get:(_,key)=>key==='includeCustomisedForYou'?!['none','contents','preview'].includes(variant):!['includePersonalReadinessAndJournal','includeCommunityAndMeetups'].includes(key)});
  if(variant==='contents')return generateDossierContentsPdf(country,options,pages);
  if(variant==='preview')return generateDossierPreviewPdf(country,options,pages);
- return generate({country,currentUserId:'commercial',commercialEdition:true,threads:[],meetups:[],buyerNationality:variant,options});};
+ return generate({country,currentUserId:'commercial',commercialEdition:true,threads:[],meetups:[],buyerNationality:all.find(c=>c.id===variant)?.name||'none',options});};
 """
  subprocess.run(['node_modules/.bin/esbuild','--bundle','--platform=browser','--define:import.meta.env={}','--outfile='+str(js)],input=entry,text=True,check=True)
  # Use jsPDF's faster lossless PNG compression in this private batch only.
@@ -59,7 +59,9 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
   manifest=folder/'manifest.json'
   cached=json.loads(manifest.read_text()) if manifest.exists() else {}
   row['files']={}
-  for variant in ['none','india','preview','contents']:
+  origins=list(dict.fromkeys(os.getenv('DOSSIER_PASSPORTS','india,brazil').split(',')))
+  if any(origin not in history for origin in origins):raise ValueError('Unknown passport country')
+  for variant in ['none',*origins,'preview','contents']:
    dest=folder/(variant+'.pdf')
    old=cached.get('files',{}).get(variant,{})
    if not dest.exists() or old.get('sha256')!=hashlib.sha256(dest.read_bytes()).hexdigest():
@@ -71,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
     d.value.delete()
    with fitz.open(dest) as doc:
     assert not doc.needs_pass and all(page.get_text().strip() for page in doc)
-    if variant in ('none','india'):assert len(doc)>10
+    if variant not in ('contents','preview'):assert len(doc)>10
     if variant=='contents':assert len(doc)==1
     row['files'][variant]=dict(pages=len(doc),sha256=hashlib.sha256(dest.read_bytes()).hexdigest())
     print(key,row['version'],variant,len(doc),dest,flush=True)

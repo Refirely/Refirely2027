@@ -36,12 +36,12 @@ export const INITIAL_COUNTRIES: Country[] = [
       difficultyRating: 2,
       keyRequirements: [
         'D7 Means of Subsistence (Portaria n.º 1563/2007): 2026 statutory baseline is 100% RMMG = €920/mo (~$1,000 USD) single (+50% spouse, +30% minor child; Decree-Law 139/2025). 2027 exp.: €970/mo (D8 €3,880/mo), pending decree. This is a statutory floor—not a universal approval guarantee; consulates review income stability, dependants, and supporting evidence. Post-permit, Art. 83 (Law 23/2007) generally allows employment and self-employment.',
-        'Bank & Liquidity Evidence: Portuguese bank account (NIF required) typically showing 12-month living-expense savings (€11,040 single / €16,560 couple at 2026 baseline; 2027 exp.: €11,640 single). Exact deposit amount and bank letter format vary by consulate/VFS post—never treat €11,040 as universally sufficient for every applicant.',
+        'Bank & Liquidity Evidence: Check bank identification requirements and your consular checklist separately. Some applicants document 12-month living-expense savings (€11,040 single / €16,560 couple at 2026 baseline; 2027 exp.: €11,640 single). Exact deposit amount and bank letter format vary by consulate/VFS post—never treat €11,040 as universally sufficient for every applicant.',
         'Accommodation proof — Consular stage: check exact consulate/VFS checklist. AIMA residence-permit stage (Mar 2026 guidance): signed Declaração de Alojamento plus ownership cert (Certidão Predial Permanente), Finanças-registered lease + last rent receipt, or comodato agreement + land registry cert.',
-        'Clean FBI or home-country criminal background check with Hague Apostille',
+        'Obtain the police clearance required by your consulate. Check prior residence periods, validity, translation and legalisation rules for each issuing country. The New Delhi D7 checklist, for example, uses a three-month validity period.',
         'Comprehensive private travel/health insurance (€30,000+ min. medical & repatriation coverage for visa filing; premiums vary by age, health history & tier)'
       ],
-      taxStatus: 'IFICI (NHR 2.0) offers a 20% flat tax only on qualifying scientific/innovation earned income and gives NO benefit on foreign or domestic pensions. Resident retirees pay standard progressive IRS rates (initially 12.5%–48% under Lei n.º 73-A/2025 / OE 2026; brackets 1–6 retroactively lowered to 12.2%–34.6% by Decreto-Lei n.º 212/2026 of 4 Nov 2026; Código do IRS art. 68), offset by 75+ double-taxation treaties.',
+      taxStatus: 'Portuguese tax residence can arise after more than 183 days in the relevant 12-month period or sooner where a home indicates habitual residence (CIRS Article 16). Check worldwide income reporting and treaty treatment of each pension. IFICI is an incentive for qualifying work, not a general pension concession. Verify eligibility and transitional NHR rights with the tax authority.',
       allowedToWork: false,
     },
     climate: {

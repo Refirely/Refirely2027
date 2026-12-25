@@ -9,7 +9,8 @@ if info.get('public_access_prevention')!='enforced' or not info.get('uniform_buc
 folder=pathlib.Path(sys.argv[1])
 m=json.loads((folder/'manifest.json').read_text())
 if not re.fullmatch('[a-z0-9-]+',m['id']) or not re.fullmatch(r'v\d+\.\d+',m['version']): raise ValueError('Invalid edition')
-for variant in ('none','india','preview','contents'):
+for variant in m['files']:
+ if not re.fullmatch('[a-z0-9-]{1,65}',variant):raise ValueError('Invalid variant')
  file=folder/(variant+'.pdf')
  digest=hashlib.sha256(file.read_bytes()).hexdigest()
  if digest!=m['files'][variant]['sha256'] or digest=='c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e':
