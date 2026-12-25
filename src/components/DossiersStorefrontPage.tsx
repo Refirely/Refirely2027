@@ -1,3 +1,4 @@
+import {PortugalPlanner} from './PortugalPlanner';
 import {SaveEdition, ReadingList} from './ReadingList';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
@@ -323,6 +324,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 No sign-in needed for either sample.
               </p>
 
+              <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="#portugal-planner">Try the Portugal budget planner ↓</a>
               {/* Currency Switcher + Quick Notes */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div
@@ -438,6 +440,7 @@ export const DossiersStorefrontPage: React.FC = () => {
           </div>
         </section>
 
+        <PortugalPlanner open={()=>navigateToDossierPdf('portugal')}/>
         <ReadingList/>
         {/* Filter & Search Bar */}
         <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs space-y-3">

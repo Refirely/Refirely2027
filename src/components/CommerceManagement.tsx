@@ -25,6 +25,16 @@ export function CommerceManagement({manage}: {manage:()=>void}) {
       </div>
       <button onClick={manage} className="bg-white hover:bg-indigo-50 transition-colors text-indigo-900 rounded-xl px-4 py-3 text-sm font-bold">Pricing &amp; promotions →</button>
     </header>
+    <section aria-label="Launch review" className="grid gap-4 md:grid-cols-3">
+      {[
+        ['Catalogue','Review Portugal','Check the public preview, budget planner and save button.','/dossiers#portugal-planner'],
+        ['Pricing','Compare offers','Check the displayed currencies and membership benefits.','/pricing'],
+        ['Delivery','Review buyer guidance','Check download instructions and support details.','/delivery-policy']
+      ].map(([label,title,copy,path])=><a key={label} href={path} target="_blank" rel="noopener noreferrer" className="p-5 border rounded-2xl border-slate-200 hover:border-teal-500 bg-white">
+        <span className="block uppercase text-xs text-teal-700 tracking-widest font-bold">{label}</span>
+        <span className="block my-2 font-extrabold">{title} ↗</span><span className="text-sm text-slate-600">{copy}</span>
+      </a>)}
+    </section>
     <div className="flex flex-wrap gap-2">
       {(Object.keys(sections) as Section[]).map(name=>
         <button key={name} aria-pressed={name===section} onClick={()=>select(name)}

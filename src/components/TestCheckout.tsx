@@ -35,7 +35,12 @@ export function TestCheckout({children}:React.PropsWithChildren){
     if(!enabled||!user)return;
     const controller=new AbortController();
     loadDossiers(controller.signal,user,origin).then(value=>{
-      if(!controller.signal.aborted && auth.currentUser===user)load(value);
+      if(!controller.signal.aborted && auth.currentUser===user){
+        load(value);
+        if(!value.orders.some(order=>order.status==='Ready' && order.countryId==='portugal')){
+          show(previous=>previous==='Your test dossier is ready.'?'':previous);
+        }
+      }
     }).catch(()=>{/* Ordinary visitors retain the standard page. */});
     return ()=>controller.abort();
   },[user,enabled,version]);
