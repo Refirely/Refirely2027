@@ -15,6 +15,6 @@ for variant in ('none','india','preview','contents'):
  if digest!=m['files'][variant]['sha256'] or digest=='c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e':
   raise ValueError('Mismatched or rejected PDF')
  target='/'.join([bucket,'editions',m['id'],m['version'],variant,digest+'.pdf'])
- storage('cp','--no-clobber','--if-generation-match=0',str(file),target)
+ storage('cp','--no-clobber',str(file),target)
  if hashlib.sha256(storage('cat',target)).hexdigest()!=digest:raise ValueError('Readback mismatch')
  print('VERIFIED',variant,m['files'][variant]['pages'],flush=True)

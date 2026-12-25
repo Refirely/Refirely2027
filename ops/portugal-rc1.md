@@ -1,3 +1,5 @@
+**REJECTED by owner. Archive only. Never sell this edition.**
+
 # Portugal Master RC1 • 25 December 2026
 Private commercial review only. PT–MASTER–2026.12–RC1 SHA-256 c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e. Original review file remains test only. Keep the PDF and source kit outside the site and repository.
 

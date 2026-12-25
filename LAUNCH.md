@@ -2,10 +2,19 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
-## Production connected · public checkout disabled
+## Original country research · owner decision
+
+**RC1 rejected. Never publish or use it as a fallback.** Preserve all existing country research and the original on-demand generator, nationalities and selectable chapters. Correct facts in shared sources. Keep the illustrated preview and contents free. Release paid destinations in batches after review, beginning with Portugal. [Research workflow](ops/research-editions.md)
+
+- Pages dcc5acf and bbfc0c7 passed deployment. Country-specific v2.5 baseline across 209 destinations. Snapshot date and verification are separate. Only 11 country records supplied explicit verification dates. Simulating a budget change in an isolated copy advanced Portugal alone to v2.6 and a repeat run was stable.
+- Portugal v2.5 original Master 43 pages, India 45, preview 6, index 1. All four files read back successfully from private storage with matching hashes. Both masters contain the country budget figures. India has dedicated notes. No payment made, no checkout enabled. Three offline catalogue and order tests passed.
+- Mumbai commerce-live-api-00003-lss serves all traffic, health returned checkout false. Empty approved catalogue, no RC1 fallback. Old RC1 remains a private historical object. No new read grants. Public Portugal v2.5 date and both budget values confirmed on the website.
+- Still open: review factual conflicts, FX, regulatory claims, personal-use terms and image/data rights in the original data. Compare other country sections for remaining gaps. Browser-only edits do not publish globally. Run the batch job on approved source edits. Secure premium payloads before enabling subscription-only tabs. Confirm which tabs and countries to sell before restricting anything.
+
+## Earlier production baseline · checkout disabled
 
 - Pages f98e3c5 and bcd19ca deployed successfully. The store links to the Portugal dossier, which links back to the store and country guide. Verified live pricing hero at 1200 × 630 and built social metadata. Four routes passed local layout checks at 390 and 1366 px.
-- Mumbai commerce-live-api-00002-c9m serves 100% of traffic with a separate commerce-live database and service identity. RC1 is staged privately with object-specific read access and a pinned checksum. Live key generated without IP restriction with owner acceptance. Standard cloud charges can apply. No dedicated NAT.
+- Mumbai commerce-live-api-00002-c9m initially served 100% of traffic with a separate commerce-live database and service identity. RC1 is staged privately with object-specific read access and a pinned checksum. Live key generated without IP restriction with owner acceptance. Standard cloud charges can apply. No dedicated NAT.
 - Read-only Razorpay startup check passed. Live webhook enabled with payment.captured, payment.failed, order.paid, refund.created, refund.processed and refund.failed. Unsigned probe rejected (403), locally signed unknown-order probe ignored (204). Gmail refresh returned 200 with send scope. No real transaction or mail sent. Operator order panel returned zero orders. Signed-out reads rejected (401), public order creation rejected (403).
 - Before selling, wire the internal reserve function to a separately approved gated checkout and verify normal customer access, actual provider signature, automatic library-link email, PDF download, refund revocation and settlement. Review delivery retries and alerting. The admin session redirects to the operator panel. No customer session tested against production yet. Fixture tests cover signature, amount, pending refund and permanent full refund. RC1 staging is not editorial approval.
 
@@ -18,7 +27,7 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 
 **Private pilot • Cloud Run commerce-test-api-00010-77n • mail enabled, checkout off.** Progress updates during active work sessions only. No recurring task. Review [test evidence](ops/verification.md), [Portugal findings](ops/portugal-review.md), [rights register](ops/rights-register.csv), [sender readiness](ops/sender.md) and [operations plan](ops/README.md). Check git history for later changes.
 
-**Next P0 decisions** — review the [replacement edition](ops/portugal-rc1.md), verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Repeat token refresh after day seven before external release. Public sales remain off until commercial clearance and production testing.
+**Next P0 decisions** — review the original country-generated v2.5 PDFs, verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Repeat token refresh after day seven before external release. Public sales remain off until commercial clearance and production testing.
 
 ## Phase A • before live activation
 
@@ -26,7 +35,7 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 |---|---|---|
 | A1 Source sync B22 | P1 | Done. GitHub received email commit 20bf3df. |
 | A2 Sender B07–08 | P0 | Workspace Internal grant deployed. Refresh, sender identity, send-only Gmail scope and permission cleanup verified. Hosted Gmail send and refund passed. One receipt confirmed. Repeat refresh after day seven. |
-| A3 Product F03–04 B09 | P0 | Rebuilt 41-page RC1 with new artwork and Eurostat data. Owner and professional review pending. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
+| A3 Product F03–04 B09 | P0 | RC1 rejected. Original generator restored for review. See latest status above. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
 | A4 Customer frontend F02 F05 F09–10 | P0 | Built and tested. Hosted download and revocation passed. P1 stale success text corrected in test checkout source. Local 390px simulated refund regression passed. Private bundle rebuild and deployment pending. Same-origin account adapter disabled on static Pages until a production API is routed. |
 | A5 Backend B04–06 B13–14 B20 | P0 | Private revision deployed. Two-buyer separation, mail routing, admin controls, rate limits and refund checks tested locally. Enrollment unchanged. Production onboarding, edge protection, scheduled recovery and data isolation remain. |
 | A6 Admin F11 B15–17 | P1 | Read-only order search and delivery status deployed privately. Mock admin UI passed. Private admin previously showed refunded order. Public admin review tabs passed with production order service disconnected. No live refund execution, invoice generation or settlement accounting. |
