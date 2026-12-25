@@ -1388,7 +1388,7 @@ export function render(url: string): RenderResult {
               <p>{country.tagline}</p>
               <p>{description}</p>
               <p>Open this page with JavaScript enabled to select chapters and download samples.</p>
-              <a href="/dossiers">Browse dossiers</a> · <a href="/pricing">Compare membership plans</a>
+              <a href="/dossiers">Browse dossiers</a> · <a href={'/country/'+encodeURIComponent(country.id)}>{country.name} country guide</a> · <a href="/pricing">Compare membership plans</a>
             </article>
           </SsrShell>
         ),

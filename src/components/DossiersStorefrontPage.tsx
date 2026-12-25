@@ -1,4 +1,3 @@
-import {PortugalPlanner} from './PortugalPlanner';
 import {SaveEdition, ReadingList} from './ReadingList';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
@@ -138,10 +137,11 @@ const StorefrontBookCard: React.FC<{
             )}
             <span>{ctaLabel}</span>
           </button>
-          <button type="button" onClick={onOpen} aria-label={`Preview and contents for ${country.name}`}
+          <a href={'/dossier/'+encodeURIComponent(country.id)} aria-label={`Preview and contents for ${country.name}`}
             className="block mx-auto py-2 text-xs font-semibold text-indigo-700 hover:underline cursor-pointer">
             Free preview &amp; contents →
-          </button>
+          </a>
+          <a className="block text-center py-2 text-xs font-bold text-teal-800 hover:underline" href={'/country/'+encodeURIComponent(country.id)}>Read the {country.name} guide →</a>
           <SaveEdition id={country.id} name={country.name}/>
         </div>
       </div>
@@ -324,7 +324,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 No sign-in needed for either sample.
               </p>
 
-              <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="#portugal-planner">Try the Portugal budget planner ↓</a>
+              <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
               {/* Currency Switcher + Quick Notes */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div
@@ -440,7 +440,6 @@ export const DossiersStorefrontPage: React.FC = () => {
           </div>
         </section>
 
-        <PortugalPlanner open={()=>navigateToDossierPdf('portugal')}/>
         <ReadingList/>
         {/* Filter & Search Bar */}
         <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs space-y-3">

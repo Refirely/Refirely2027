@@ -624,15 +624,11 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     <div className="min-h-screen bg-slate-50 text-slate-900 pb-24 lg:pb-16">
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-slate-200/80">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
-          <button
-            type="button"
-            onClick={() => navigateToCountry(country.id)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-indigo-700 transition-colors cursor-pointer text-left min-w-0 min-h-[44px]"
-          >
-            <ArrowLeft className="w-4 h-4 shrink-0" />
-            <span className="truncate">Back to {country.name} Dossier</span>
-          </button>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 flex items-center justify-between gap-4">
+          <nav className="flex flex-wrap gap-x-4 gap-y-1 py-2 text-sm font-bold" aria-label="Dossier navigation">
+            <a href="/dossiers" className="inline-flex items-center gap-1 text-indigo-700 hover:underline"><ArrowLeft size={16}/> Dossier store</a>
+            <a href={'/country/'+encodeURIComponent(country.id)} className="text-teal-800 hover:underline">{country.name} country guide →</a>
+          </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
             <span>{freshness.editionVersion}</span>
