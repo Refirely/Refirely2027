@@ -9,15 +9,15 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 
 **Private release cb2edd5 • Cloud Run commerce-test-api-00006-jj4 • public checkout off.** Progress updates during active work sessions only. No recurring task. Review [test evidence](ops/verification.md), [Portugal findings](ops/portugal-review.md), [rights register](ops/rights-register.csv), [sender readiness](ops/sender.md) and [operations plan](ops/README.md). Check git history for later changes.
 
-**Next P0 decisions** — establish data and photograph rights or replace them, verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Resolve durable sender authorization before external delivery. Video KYC does not resolve these independent blockers.
+**Next P0 decisions** — review the [replacement edition](ops/portugal-rc1.md), verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Resolve durable sender authorization before external delivery. Video KYC does not resolve these independent blockers.
 
 ## Phase A • before live activation
 
 | Work | Priority | Evidence and next acceptance check |
 |---|---|---|
 | A1 Source sync B22 | P1 | Done. GitHub received email commit 20bf3df. |
-| A2 Sender B07–08 | P0 | Tested separately. Temporary external Gmail consent. Workspace-only plan prepared. No publishing change. Hosted automatic purchase-to-mail acceptance pending. |
-| A3 Product F03–04 B09 | P0 | Reviewed 41-page candidate. Hold for rights, source and layout clearance. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
+| A2 Sender B07–08 | P0 | Tested separately. Temporary external Gmail consent. Workspace project refirely-mail created. API activation requested. Internal consent and binding verification pending. No publishing change. Hosted automatic purchase-to-mail acceptance pending. |
+| A3 Product F03–04 B09 | P0 | Rebuilt 41-page RC1 with new artwork and Eurostat data. Owner and professional review pending. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
 | A4 Customer frontend F02 F05 F09–10 | P0 | Built and tested. Support links, order detail and library access. Same-origin account adapter disabled on static Pages until a production API is routed. |
 | A5 Backend B04–06 B13–14 B20 | P0 | Private revision deployed. Two-buyer separation, mail routing, admin controls, rate limits and refund checks tested locally. Enrollment unchanged. Production onboarding, edge protection, scheduled recovery and data isolation remain. |
 | A6 Admin F11 B15–17 | P1 | Read-only order search and delivery status deployed privately. Mock admin UI passed. Verify signed-in hosted view. No live refund execution, invoice generation or settlement accounting. |
