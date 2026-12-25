@@ -6,9 +6,9 @@ Original pilot — Gmail accepted one private attachment and the recipient confi
 
 25 December 2026 • refirely-mail Internal audience confirmed. HTTPS consent saved. A fresh token exchange verified the expected Workspace sender and identity scopes with gmail.send as the only Gmail permission. No new message sent. Authorization is revocable.
 
-The temporary version-adder grant was removed. Only secretAccessor remains on the refresh secret for the pilot identity. Revision commerce-test-api-00008-bk9 serves 100% with the original 00006 image and three matching v2 pins. Prior versions retained for rollback. Setup flag removed, /mail/start returned 403 and /pilot returned 200. Test mail enabled and checkout disabled. Public login unchanged.
+The temporary version-adder grant was removed. Only secretAccessor remains on the refresh secret for the pilot identity. Revision commerce-test-api-00008-bk9 served 100% with the original 00006 image and three matching v2 pins. Prior versions retained for rollback. Setup flag removed, /mail/start returned 403 and /pilot returned 200. Test mail enabled and checkout disabled. Public login unchanged.
 
-Next active session after seven days: repeat refresh. Hosted test purchase, duplicate delivery protection, headers and refund verification remain pending.
+Next active session after seven days: repeat refresh. Hosted purchase, Gmail acceptance and refund verified. Confirm inbox count and headers. See verification.md for the stable restoration to 00010-77n.
 
 ## Sender checklist
 

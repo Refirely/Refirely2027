@@ -3,22 +3,22 @@
 **Hold public sales.** Video KYC and live activation are outstanding. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
 ## Baseline
-Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilot verified customer and operator roles, test capture, signed payment and refund events, two matching PDF downloads, refund and access removal. The pilot briefly allowed a download during webhook delay. The deployed fix rechecks payment and has a regression test. Workspace Gmail accepted a separate review attachment and the recipient confirmed receipt. The full automatic purchase email still needs a hosted rehearsal. Checkout and the one-time attachment route were disabled.
+Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilot verified customer and operator roles, test capture, signed payment and refund events, two matching PDF downloads, refund and access removal. The pilot briefly allowed a download during webhook delay. The deployed fix rechecks payment and has a regression test. Workspace Gmail accepted a separate review attachment and the recipient confirmed receipt. Hosted automatic library-link email accepted by Gmail. Recipient confirmation pending. Checkout and the one-time attachment route were disabled.
 
 ## Current checkpoint
 
-**Private pilot • Cloud Run commerce-test-api-00008-bk9 • mail enabled, checkout off.** Progress updates during active work sessions only. No recurring task. Review [test evidence](ops/verification.md), [Portugal findings](ops/portugal-review.md), [rights register](ops/rights-register.csv), [sender readiness](ops/sender.md) and [operations plan](ops/README.md). Check git history for later changes.
+**Private pilot • Cloud Run commerce-test-api-00010-77n • mail enabled, checkout off.** Progress updates during active work sessions only. No recurring task. Review [test evidence](ops/verification.md), [Portugal findings](ops/portugal-review.md), [rights register](ops/rights-register.csv), [sender readiness](ops/sender.md) and [operations plan](ops/README.md). Check git history for later changes.
 
-**Next P0 decisions** — review the [replacement edition](ops/portugal-rc1.md), verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Repeat token refresh after day seven and rehearse hosted delivery before external release. Video KYC does not resolve these independent blockers.
+**Next P0 decisions** — review the [replacement edition](ops/portugal-rc1.md), verify the statutory sources and approve the final file. Confirm promotional dates, India eligibility and tax treatment. Repeat token refresh after day seven and verify inbox receipt before external release. Video KYC does not resolve these independent blockers.
 
 ## Phase A • before live activation
 
 | Work | Priority | Evidence and next acceptance check |
 |---|---|---|
 | A1 Source sync B22 | P1 | Done. GitHub received email commit 20bf3df. |
-| A2 Sender B07–08 | P0 | Workspace Internal grant deployed. Refresh, sender identity, send-only Gmail scope and permission cleanup verified. Hosted purchase email and refresh after day seven pending. |
+| A2 Sender B07–08 | P0 | Workspace Internal grant deployed. Refresh, sender identity, send-only Gmail scope and permission cleanup verified. Hosted Gmail send and refund passed. Confirm receipt and refresh after day seven. |
 | A3 Product F03–04 B09 | P0 | Rebuilt 41-page RC1 with new artwork and Eurostat data. Owner and professional review pending. ₹999 India promotion planned, disabled. Master list ₹2,499, US$34.99, €34.99. See [offer](ops/portugal-offer.json). |
-| A4 Customer frontend F02 F05 F09–10 | P0 | Built and tested. Support links, order detail and library access. Same-origin account adapter disabled on static Pages until a production API is routed. |
+| A4 Customer frontend F02 F05 F09–10 | P0 | Built and tested. Hosted download and revocation passed. P1 stale ready message after refund needs correction. Same-origin account adapter disabled on static Pages until a production API is routed. |
 | A5 Backend B04–06 B13–14 B20 | P0 | Private revision deployed. Two-buyer separation, mail routing, admin controls, rate limits and refund checks tested locally. Enrollment unchanged. Production onboarding, edge protection, scheduled recovery and data isolation remain. |
 | A6 Admin F11 B15–17 | P1 | Read-only order search and delivery status deployed privately. Mock admin UI passed. Verify signed-in hosted view. No live refund execution, invoice generation or settlement accounting. |
 | A7 Policies F07 F12 | P0 | Prelaunch policies reviewed. Public terms describe proposed services. Owner/adviser validation of tax, grievance contact, buyer rights and timeline still due. |

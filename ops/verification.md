@@ -16,3 +16,13 @@
 
 ## What remains
 Keep subscription and recurring checkout off. A production payment adapter, separate storage and account onboarding, routing, audit logs, edge controls, invoice decisions, monitored recovery and a combined hosted payment-to-mail test remain. The private allowlist and single-product order model are unsuitable for an unrestricted rollout.
+
+## 25 December 2026 • hosted Gmail purchase rehearsal
+Supersedes the earlier pending hosted test. Nine local tests passed. Private revision 00009-ntt used a separate order scope derived from the test gateway scope and /gmail-rehearsal-1 to preserve the existing refunded order. No production changes. This does not demonstrate repeat purchase after refund in a single scope.
+
+- Signed-in customer started with no active edition. Razorpay demo netbanking succeeded. Provider confirmed captured INR 999.00 against the matching Portugal order.
+- Automatic protected library link sent through Workspace Internal Gmail. Firestore recorded sent before refund and retained the sent timestamp after revocation. Inbox placement, recipient count and header alignment require recipient confirmation.
+- Purchased edition opened through My Library. Two downloads matched the pinned private review SHA-256 and the file had 41 pages. RC1 was outside this test.
+- One full test refund reached processed. Before any customer refresh, provider showed refunded and the backend showed inactive access and blocked mail. Stale Download PDF action returned unavailable and produced no download. Refresh showed Refunded and removed the edition from My Library.
+- P1 defect in TestCheckout.tsx. The success message persisted after refresh above the refunded order. Clear or derive status from latest order and add regression coverage. Already downloaded copies cannot be revoked.
+- Stable image restored as commerce-test-api-00010-77n at 100% traffic. Verified checkout off and mail on. Rehearsal records stay isolated from the original scope. Public sales remain off.
