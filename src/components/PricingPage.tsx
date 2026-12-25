@@ -21,7 +21,7 @@ export const plans = [
 ];
 
 const faq = [
-  ['Can I join a paid plan now?', 'Paid plans and individual sales are coming soon. There is no checkout on this page. Free member editions are still available when you sign in.'],
+  ['Can I join a paid plan now?', 'Subscriptions are coming soon. Check the dossier store for individual offers. Free member editions are still available when you sign in.'],
   ['What would a PDF credit cover?', 'Annual would include three Standard dossier editions per paid year. Choose them any time during that year. Unused credits expire at year end. Repeat downloads are free. Monthly includes online research and comparison reports.'],
   ['What research would membership include?', 'Both paid plans would include detailed visa, healthcare and tax information for all 209 countries and territories. Both would include unlimited comparison PDF exports for up to four countries without using dossier credits.'],
   ['What happens if I cancel?', 'Under the proposed terms, cancellation would stop the next renewal. Online access would continue through the paid period, and you could keep your redeemed PDFs.'],
@@ -51,7 +51,7 @@ export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
               <a href="#plans" className="rounded-xl bg-white text-indigo-950 px-5 py-3 motion-safe:transition hover:bg-amber-100">Compare plans ↓</a>
               <a href="/dossiers" className="text-teal-100 hover:underline">Browse dossiers →</a>
             </div>
-            <p className="text-xs text-amber-200">Proposed prices in USD · Paid checkout is closed</p>
+            <p className="text-xs text-amber-200">Proposed subscription prices in USD</p><p><a className="underline" href="/dossiers#portugal-offer">Portugal Master · 41 pages · ₹999 Worldwide launch offer →</a></p>
           </div>
           <div className="plan-reveal rounded-3xl bg-gradient-to-tr from-teal-300 via-sky-400 to-orange-300 p-1 shadow-xl">
             <img src="/assets/og/scout-hop.jpg" width="1200" height="630" fetchPriority="high" alt="Two travellers planning a trip by the coast" className="block rounded-[20px] w-full h-auto"/>

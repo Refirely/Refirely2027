@@ -116,7 +116,7 @@ const StorefrontBookCard: React.FC<{
           )}
         </div>
 
-        <p className="text-xs text-slate-600 font-medium">{product.editionLabel} · Digital PDF</p>
+        <p className="text-xs text-slate-600 font-medium">{product.countryId==='portugal'?'Member edition':product.editionLabel} · Digital PDF</p>
         {isPaidHolding && (
           <p className="text-[10px] font-semibold text-amber-700 flex items-center justify-center gap-1">
             <Lock className="w-2.5 h-2.5" />
@@ -326,7 +326,7 @@ export const DossiersStorefrontPage: React.FC = () => {
               </p>
 
               <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
-              <PortugalOffer />
+              <div id="portugal-offer"><PortugalOffer /></div>
               {/* Currency Switcher + Quick Notes */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div
@@ -354,7 +354,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 {!dossierStoreSettings.checkoutEnabled && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Paid checkout coming soon · Free member editions available</span>
+                    <span>Portugal Master · 41 pages · ₹999 Worldwide launch offer</span>
                   </span>
                 )}
               </div>

@@ -623,6 +623,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <nav className="flex flex-wrap gap-x-4 gap-y-1 py-2 text-sm font-bold" aria-label="Dossier navigation">
             <a href="/dossiers" className="inline-flex items-center gap-1 text-indigo-700 hover:underline"><ArrowLeft size={16}/> Dossier store</a>
             <a href={'/country/'+encodeURIComponent(country.id)} className="text-teal-800 hover:underline">{country.name} country guide →</a>
+            {country.id==='portugal'&&<a className="text-indigo-800 underline" href="/dossiers#portugal-offer">Portugal Master · 41 pages · ₹999 INR →</a>}
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">

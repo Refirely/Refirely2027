@@ -136,3 +136,9 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - Live commerce revision 00009-bqh at 100% with checkout off. Refund held at owner request. No new charge. Pilot rollout started.
 - Shared branded HTML and text fallback for purchase, confirmed full refund, pilot and review. 22 commerce tests passed, one publication integration test skipped. Mobile and desktop preview checks passed. Labelled delivery sample reached inbox with embedded logo. Workspace appended an extra footer, pending admin verification.
 - Before public sales move frontend hosting off GitHub Pages under its commerce restrictions. Keep GitHub source control. Align product labels and India offer, enforce eligibility, handle existing owners and retries, and verify delayed webhook recovery before opening.
+
+### Worldwide ₹999 launch checkpoint
+- Owner chose a global INR price. Public checkout stays off. No refund or further charge. International payment acceptance is unverified.
+- Uploaded horizontal brand used for all shared commerce messages. Workspace onboarding footer confirmed disabled organization-wide. No post-change inbox test yet. Pilot 00013-jdr at 100%, checkoutlab tag retained separately.
+- Live 00011-97t at 100%. Prevent repeat sale on paid records, check old pending orders and reuse only unpaid attempts verified as failed. On library access recheck recent unresolved orders against Razorpay for up to 24 hours. No scheduled recovery. 23 tests passed, one publication test skipped.
+- Frontend build and typecheck completed. Firebase channel portugal-review staged for seven days. Main website stays on GitHub Pages until domain verification, DNS approval, TLS and production checks. Preserve Google Workspace records. Verify Maps and Analytics build variables and payment acceptance before release.

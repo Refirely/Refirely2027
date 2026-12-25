@@ -1,5 +1,5 @@
 import {message} from './transactional.mjs';
-import {eligible,start} from "./launch.mjs";
+import {eligible,start,blocksSale} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -166,6 +166,10 @@ async function webhook(req, reply) {
   if (!/^order_[A-Za-z0-9]+$/.test(id)) return reply(204);
   const ref = orders.doc(id);
   if (!(await ref.get()).exists) return reply(204);
+  await applyPayment(ref,id,payment,event);
+  return reply(204);
+}
+async function applyPayment(ref,id,payment,event){
   await db.runTransaction(async (tx) => {
     const row = (await tx.get(ref)).data();
     if (row.state === "Refunded" || (row.payment && row.payment !== payment))
@@ -179,7 +183,6 @@ async function webhook(req, reply) {
     if (change) tx.update(ref, change);
   });
   await notify(ref,event);
-  return reply(204);
 }
 function view(doc) {
   const row = doc.data();
@@ -236,7 +239,10 @@ createServer(async (req, res) => {
     if (!user) return reply(401);
     if(offer){
       if(!eligible(env.PORTUGAL_OFFER,user,env.ADMIN_UID))return reply(403);
-      if(req.method==="GET")return reply(200,{available:true});
+      if(req.method==="GET"){
+        const owned=env.PORTUGAL_OFFER==="public" && (await orders.where("uid","==",user.uid).get()).docs.some(d=>blocksSale(d.data()));
+        return reply(200,{available:!owned,owned});
+      }
       const result=await start({env,user,db,orders,api,pdf});
       return result?reply(200,result):reply(409);
     }
@@ -258,7 +264,24 @@ createServer(async (req, res) => {
       });
     }
     if (path === "/api/dossiers") {
-      const { docs } = await orders.where("uid", "==", user.uid).get();
+      const mine=orders.where("uid","==",user.uid);
+      const history=await mine.get();
+      // Only ask Razorpay about the signed-in customer's own recent unresolved orders.
+      for(const doc of history.docs.filter(d=>["Pending","Failed"].includes(d.data().state)&&Date.now()-d.data().created<86400000).slice(-2)){
+        try{
+          const claimed=await db.runTransaction(async tx=>{
+            const r=(await tx.get(doc.ref)).data();
+            if(r.uid!==user.uid||r.payment||Date.now()-(r.checkedAt||0)<15000)return false;
+            tx.update(doc.ref,{checkedAt:Date.now()});
+            return true;
+          });
+          if(!claimed)continue;
+          const {items}=await api("orders/"+doc.id+"/payments");
+          const paid=items.find(p=>p.order_id===doc.id&&p.status==="captured"&&p.captured===true);
+          if(paid)await applyPayment(doc.ref,doc.id,paid.id,"payment.captured");
+        }catch{console.warn("Order reconciliation deferred")}
+      }
+      const {docs}=await mine.get();
       return reply(200, {
         ownerId: user.uid,
         orders: docs.map(view).reverse(),

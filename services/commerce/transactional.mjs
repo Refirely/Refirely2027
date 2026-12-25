@@ -25,7 +25,7 @@ export function message({kind='purchase',order,to,pdf,version='v2.12',pages=41})
 <table width="100%" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#eef3f6"><tr><td align="center" style="padding:26px 10px">
 <table width="100%" cellpadding="0" cellspacing="0" bgcolor="#ffffff" role="presentation" style="max-width:560px;border-radius:16px;overflow:hidden">
 <tr><td><table width="100%" cellpadding="0" cellspacing="0" role="presentation"><tr>${['#008477','#4644cc','#8455cf','#ed861c'].map(c=>'<td width="25%" height="5" bgcolor="'+c+'"></td>').join('')}</tr></table></td></tr>
-<tr><td style="padding:24px 28px 20px"><img src="cid:brand@refirely.com" width="148" height="55" alt="ReFIREly" style="display:block">
+<tr><td style="padding:24px 28px 20px"><img src="cid:brand@refirely.com" width="198" height="62" alt="ReFIREly" style="display:block">
 <p style="margin:24px 0 8px;color:#006c62;font:bold 12px Arial;letter-spacing:1.5px">${label}</p>
 <h1 style="margin:0 0 15px;font:bold 29px/36px Georgia,serif;color:#142a48">${heading}</h1>
 ${note?'<p style="color:#864610">'+note+'</p>':''}

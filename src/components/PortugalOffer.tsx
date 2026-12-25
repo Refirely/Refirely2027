@@ -19,12 +19,14 @@ export function PortugalOffer(){
      try {
        if(user?.emailVerified){
          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
-         if(current&&auth.currentUser?.uid===user.uid&&r.ok&&(await r.json()).available)setBuyer(user.uid);
+         const offer=r.ok?await r.json():null;
+         if(current&&auth.currentUser?.uid===user.uid)setBuyer(offer?.owned?'owned':offer?.available?user.uid:'');
        }else if(!test&&!user&&current&&(await (await fetch(accountOrigin+'/health')).json()).checkout&&current&&!auth.currentUser)setBuyer('login');
      }catch{ /* No offer when the service is unavailable. */ }
    });
    return ()=>{current=false;stop()};
  },[endpoint]);
+ if(buyer==='owned')return <a className="inline-block bg-white text-teal-900 p-4 rounded-xl font-bold" href="/dashboard#purchases">Portugal Master · View purchase status →</a>;
  if(!buyer)return null;
  async function checkout(){
    if(buyer==='login'){await loginWithGoogle();return}
@@ -81,17 +83,17 @@ export function PortugalOffer(){
  }
  const success=message==='Payment confirmed';
  const failed=message.startsWith('Checkout reported')||message==='Payment unsuccessful'||message==='Checkout unavailable';
- return <section id="portugal-offer" className="rounded-2xl bg-white text-slate-900 p-5 space-y-3 shadow-lg">
+ return <section className="rounded-2xl bg-white text-slate-900 p-5 space-y-3 shadow-lg">
  {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
- <p className="font-bold text-teal-800">India launch offer · Portugal Master</p>
- <p>₹999 total · One-time purchase · 41-page PDF</p>
+ <p className="font-bold text-teal-800">Worldwide launch offer · Portugal Master</p>
+ <p>₹999 INR · One-time purchase · 41-page PDF</p>
  {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
  <h2 className="text-xl font-bold">{test?'Test · ':''}{message}</h2>
  <p className="text-sm">{test?'No money is collected. This test does not create a purchase or send email.':success?'Your PDF is ready in My Library. Your access link will also arrive by email.':message==='Payment refunded'?'Download access has ended. Check the original payment method for the credit.':'Do not pay again if debited. Check My Purchases and your bank. Keep the UPI reference and contact support if the status differs.'}</p>
  {order&&<p className="break-all font-mono text-xs">Order {order}</p>}
  {!test&&<a className="inline-block underline font-semibold" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Portugal Master '+order)}>Contact support</a>}
  </div>:<>
- <p className="text-sm">Standard edition without nationality supplements. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
+ <p className="text-sm">Master edition without nationality supplements. Charged in INR. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
  <button type="button" disabled={busy} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy':busy?'Opening checkout…':test?'Start simulated payment':'Continue to Razorpay · ₹999'}</button></>}
  <a className="inline-block px-3 underline" href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'}</a>
  </section>;

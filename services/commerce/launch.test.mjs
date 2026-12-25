@@ -36,3 +36,12 @@ test('one owner attempt needs a verified matching admin and a failed earlier pro
  assert.equal(preflight,status==='failed');
  }
 });
+test('existing purchases block another order and retries require all attempts to have failed',async()=>{
+ const {blocksSale,reusable}=await import('./launch.mjs');
+ for(const state of ['Ready','Under review','Refunded'])assert.ok(blocksSale({editionId:master,state}));
+ const o={id:'order_x',receipt:'receipt',amount:99900,currency:'INR',amount_paid:0,status:'attempted',attempts:1};
+ for(const status of ['authorized','captured','failed']){
+ assert.equal(await reusable(o.id,o,o,async()=>({items:[{order_id:o.id,status}]})),status==='failed');
+ }
+ assert.equal(await reusable(o.id,o,o,async()=>({items:[]})),false);
+});
