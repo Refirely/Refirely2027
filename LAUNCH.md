@@ -170,3 +170,8 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 ### International checkout follow-up
 - Live US and Germany selectors showed US$17.49 and €17.49. Both returned Checkout unavailable before the gateway on the buyer with an existing unpaid India checkout. No payment submitted. The public backend rejects a different country for a reserved order. Local fresh-order simulations passed for US, DE and IN, with changed-country retries blocked. Five focused tests passed.
 - Prior international card activation evidence needs reconfirmation. Razorpay Home terms prompt pending merchant choice. Verify each currency with an independent fresh buyer before declaring the gateway verified.
+
+### Live international checkout verified through Razorpay contact form
+- Razorpay live settings confirmed International Cards enabled for Payment Gateway. Revision commerce-live-api-00015-fex verified at zero traffic (health enabled, anonymous request from site origin rejected), then promoted to 100%, staging tag removed.
+- Same signed-in buyer with a pending INR order reached Razorpay Cards at $17.49 (US), then €17.49 (Germany) after closing and reopening checkout. Both stopped before entering details or submitting payment. No charge, refund or settlement test. Country selector restored.
+- Server checks earlier reservations, payment attempts and currency, reuses matching orders, serializes changes and sends second captures to review. Old gateway orders are not cancelled. Close prior tabs before switching. Six reserved quotes per buyer maximum. Commerce tests 28 passed, 2 skipped (draft workflow, private attachment).
