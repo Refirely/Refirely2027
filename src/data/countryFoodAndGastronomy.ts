@@ -1,3 +1,4 @@
+import { spainFoodUSD, spainMonthly } from './spainCosts';
 import { Country } from '../types';
 import {
   CountryGastronomyProfile,
@@ -335,8 +336,8 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
         flavorProfile: 'Smoky, aromatic saffron, rich savory rice with crunchy socarrat bites.',
         vegetarianFriendly: false,
         vegetarianAlternative: 'Paella de Verduras (cooked with artichokes, broad beans, peppers, and wild mushrooms).',
-        typicalCostUSD: 18,
-        typicalCostLocalCurrency: '€16.50',
+        typicalCostUSD: spainFoodUSD(20),
+        typicalCostLocalCurrency: '€20 allowance',
         bestAuthenticPlaces: [
           'Casa Carmela (Playa de la Malvarrosa, Valencia)',
           'Restaurante Levante (Benisanó, Valencia)',
@@ -353,8 +354,8 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
           'Documented as early as 1817 in Navarre. A national debate perpetually rages over "concebollistas" (with onion) vs. "sincebollistas" (without onion).',
         flavorProfile: 'Velvety, rich egg custard texture with sweet caramelized onions and tender olive-oil infused potatoes.',
         vegetarianFriendly: true,
-        typicalCostUSD: 4.2,
-        typicalCostLocalCurrency: '€3.80 / pincho',
+        typicalCostUSD: spainFoodUSD(4),
+        typicalCostLocalCurrency: '€4 allowance',
         bestAuthenticPlaces: [
           'Casa Dani (Mercado de la Paz, Madrid)',
           'Bar Néstor (San Sebastián - Basque Country)',
@@ -371,8 +372,8 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
           'Spain’s undisputed culinary crown jewel. The oleic acid from acorns infiltrates the meat fat, melting instantly on the human tongue at body temperature (37°C).',
         flavorProfile: 'Nutty, deeply sweet-savory umami, silky melting fat, complex cured depth.',
         vegetarianFriendly: false,
-        typicalCostUSD: 24,
-        typicalCostLocalCurrency: '€22.00 / ración',
+        typicalCostUSD: spainFoodUSD(25),
+        typicalCostLocalCurrency: '€25 allowance',
         bestAuthenticPlaces: [
           'Mercado San Miguel & Casa González (Madrid)',
           'Cinco Jotas (Salamanca / Jabugo)',
@@ -389,8 +390,8 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
           'Ancient Andalusian agricultural staple pre-dating tomatoes (originally Roman garlic and bread broth). Modern gazpacho was perfected in Seville and Córdoba after Columbus brought New World tomatoes.',
         flavorProfile: 'Crisp, refreshingly tart, garlic-scented, peppery olive oil finish.',
         vegetarianFriendly: true,
-        typicalCostUSD: 5.5,
-        typicalCostLocalCurrency: '€5.00',
+        typicalCostUSD: spainFoodUSD(6),
+        typicalCostLocalCurrency: '€6 allowance',
         bestAuthenticPlaces: [
           'El Rinconcillo (Seville - founded 1670)',
           'Taberna Salinas (Córdoba)',
@@ -407,8 +408,8 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
           'Galician market fair dish perfected by traveling muleteers who preserved dried octopus with paprika from Extremadura.',
         flavorProfile: 'Firm yet melt-in-mouth octopus, smoky pimentón heat, sea salt crunch, earthy potatoes.',
         vegetarianFriendly: false,
-        typicalCostUSD: 17,
-        typicalCostLocalCurrency: '€15.50',
+        typicalCostUSD: spainFoodUSD(18),
+        typicalCostLocalCurrency: '€18 allowance',
         bestAuthenticPlaces: [
           'Pulpería Melide (A Coruña)',
           'Mesón do Pulpo (Santiago de Compostela)',
@@ -484,14 +485,14 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       },
     ],
     costsAndHygiene: {
-      streetFoodOrMarketMealUSD: 6.0,
-      casualRestaurantMealUSD: 14.0,
-      midRangeDinnerForTwoUSD: 44.0,
-      highEndFineDiningUSD: 110.0,
-      localBeerOrWineGlassUSD: 2.5,
-      specialtyCoffeeUSD: 2.0,
+      streetFoodOrMarketMealUSD: spainFoodUSD(8),
+      casualRestaurantMealUSD: spainMonthly.mealInexpensiveUSD,
+      midRangeDinnerForTwoUSD: spainFoodUSD(60),
+      highEndFineDiningUSD: spainFoodUSD(120),
+      localBeerOrWineGlassUSD: spainFoodUSD(4),
+      specialtyCoffeeUSD: spainFoodUSD(3),
       groceriesVsDiningOutVerdict:
-        'The weekday "Menú del Día" (€12 to €16 including wine and dessert) is the gold standard of value in Southern Europe. Many retirees cook at home during weekends and eat out for lunch during the week.',
+        'These are budget allowances, not menu prices. Our single-adult example reserves €75 for each of four grocery shops plus five €18 meals out. Check whether a menú del día includes drinks and whether paella requires two diners.',
       waterSafety: 'Generally Safe from Tap',
       waterDetails:
         'Tap water is completely safe across Spain (Canal de Isabel II in Madrid is celebrated for exceptional mountain taste). In Mediterranean coastal resort towns, it is safe but high in calc minerals, so many residents use a Brita filter.',

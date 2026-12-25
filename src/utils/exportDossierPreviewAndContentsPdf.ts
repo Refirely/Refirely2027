@@ -800,7 +800,7 @@ export async function generateDossierPreviewPdf(
     4,
     'CH 08, 13C, 14 & 15',
     'Rental Benchmarks, Climate Curve & Safety Ratings',
-    country.id==='portugal'?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
+    ['spain','portugal'].includes(country.id)?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
     VIOLET_600
   );
 

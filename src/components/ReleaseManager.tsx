@@ -1,3 +1,5 @@
+import {BookOpenCheck,RefreshCw} from 'lucide-react';
+import {PanelHeading,panel,primary,secondary,control as input} from './CommerceUi';
 import React,{useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 import type {Country} from '../types';
@@ -10,15 +12,12 @@ interface Draft extends Release {
 }
 type RecordState={revision:number;draft?:Draft|null;live:boolean};
 type Action='save'|'publish'|'pause';
-const input='block w-full rounded-lg border border-slate-300 px-3 py-2 mt-1 text-slate-900 bg-white';
-const button='rounded-lg px-4 py-2 text-sm font-bold bg-indigo-700 text-white disabled:opacity-50';
-
 export function ReleaseManager({user,countries}:{user:User;countries:Country[]}){
  const [selected,setSelected]=useState('');
  const country=countries.find(c=>c.id===selected);
  if(!accountOrigin||!user.emailVerified)return null;
- return <section aria-label="Commercial publishing" className="p-5 sm:p-7 rounded-2xl border border-indigo-200 bg-white my-5 text-slate-900 space-y-4">
- <h2 className="font-bold text-xl">Master edition publishing</h2>
+ return <section aria-label="Commercial publishing" className={panel+' my-5 space-y-4'}>
+ <PanelHeading icon={BookOpenCheck} caption="Commerce">Master edition publishing</PanelHeading>
  <p className="text-sm text-slate-600">Manage one-time purchases and approved files here. Portugal remains on its existing release. The storefront editor separately controls catalogue presentation.</p>
  <label className="block text-sm font-semibold">Destination
  <select className={input} value={selected} onChange={e=>setSelected(e.target.value)}>
@@ -71,30 +70,34 @@ function Editor({country,user}:{country:Country;user:User}){
  };
  return <div className="space-y-4 text-sm">
  <div className="flex items-center flex-wrap gap-3">
- {record&&<strong className="bg-indigo-50 text-indigo-800 px-3 py-1 rounded-full">{record.live?'Live sales':'Sales off'} · Revision {record.revision}</strong>}
- <button type="button" className="underline" disabled={busy} onClick={()=>{if(!dirty||confirm('Discard unsaved changes?'))retry(n=>n+1)}}>Reload</button>
+ {record&&<strong className={'text-xs px-3 py-1 rounded-full '+(record.live?'bg-teal-100 text-teal-900':'bg-slate-100 text-slate-700')}>{record.live?'Live sales':'Sales off'} · Revision {record.revision}</strong>}
+ <button type="button" className="inline-flex items-center gap-1.5 text-indigo-700 text-xs font-bold hover:underline" disabled={busy} onClick={()=>{if(!dirty||confirm('Discard unsaved changes?'))retry(n=>n+1)}}><RefreshCw size={14} aria-hidden/>Reload</button>
  <span role="status">{status}</span></div>
  {record&&<form key={record.revision} onChange={()=>mark(true)} onSubmit={e=>{e.preventDefault();void submit('save',e.currentTarget)}}>
- <fieldset disabled={busy} className="space-y-4">
+ <fieldset disabled={busy} className="space-y-4 min-w-0 [&_label]:text-xs [&_label]:font-bold [&_label]:text-slate-700">
+ <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Edition details</h3>
  <div className="grid gap-3 sm:grid-cols-3">
  <label>Version<input required name="version" pattern="v[0-9]{1,4}[.][0-9]{1,4}" className={input} defaultValue={d?.version??'v1.0'}/></label>
  <label>Master pages<input required type="number" min="11" max="1000" name="pages" className={input} defaultValue={d?.pages}/></label>
  <label>Research reviewed<input type="date" max={new Date().toISOString().slice(0,10)} name="reviewed" className={input} defaultValue={d?.reviewed}/></label>
  </div>
- <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
- {(['regular','prices'] as const).map(k=>currencies.map(c=><label key={k+c}>{k==='regular'?'Regular':'Checkout'} · {c}
+ <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Regional prices</h3>
+ <div className="grid grid-cols-2 gap-3">
+ {currencies.map(c=>(['regular','prices'] as const).map(k=><label key={k+c}>{k==='regular'?'Regular':'Checkout'} · {c}
  <input required className={input} type="number" min="1" max="100000" step="0.01" name={k+c} defaultValue={(d??portugal)[k][c]/100}/></label>))}
  </div>
- <p className="break-all text-slate-600">Stage private PDFs in editions/{country.id}/&lt;version&gt;/&lt;variant&gt;/&lt;SHA-256&gt;.pdf before publishing.</p>
+ <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">File verification</h3>
+ <p className="text-sm text-slate-600">Stage all three PDFs privately before publishing.
+ <code className="block mt-2 rounded-xl bg-slate-900 text-teal-100 p-3 text-xs break-all">editions/{country.id}/&lt;version&gt;/&lt;variant&gt;/&lt;SHA-256&gt;.pdf</code></p>
  {(['sha256','previewSha256','contentsSha256'] as const).map((k,i)=><label className="block" key={k}>{['Master (none)','Preview (preview)','Contents (contents)'][i]} · SHA-256
  <input className={input+' font-mono text-xs'} name={k} pattern="[a-f0-9]{64}" defaultValue={d?.[k]}/></label>)}
- <label className="flex gap-2"><input name="rightsApproved" type="checkbox" defaultChecked={d?.rightsApproved}/>I confirm commercial rights for this edition and both samples.</label>
- {d&&<p className="bg-slate-50 p-3 rounded-xl break-words">Saved draft · {d.version} · {d.pages} pages · {currencies.map(c=>money(d.prices,c)).join(' / ')}</p>}
+ <label className="flex gap-2 items-center bg-white border border-slate-200 p-3 rounded-xl"><input className="size-4 shrink-0 accent-indigo-700" name="rightsApproved" type="checkbox" defaultChecked={d?.rightsApproved}/>I confirm commercial rights for this edition and both samples.</label>
+ {d&&<p className="bg-indigo-50 text-indigo-900 font-bold p-3 rounded-xl break-words">Saved draft · {d.version} · {d.pages} pages · {currencies.map(c=>money(d.prices,c)).join(' / ')}</p>}
  {(!complete||dirty)&&<p className="text-slate-600">Save the research date, three distinct PDF hashes and commercial rights confirmation before publishing.</p>}
  <div className="flex gap-3 flex-wrap">
- <button type="submit" className={button}>Save draft</button>
- <button type="button" className={button+' bg-teal-800'} disabled={dirty||!complete} onClick={()=>submit('publish')}>Publish saved draft</button>
- {record.live&&<button type="button" disabled={dirty} className="underline text-rose-800 disabled:opacity-50" onClick={()=>submit('pause')}>Pause sales</button>}
+ <button type="submit" className={secondary}>Save draft</button>
+ <button type="button" className={primary} disabled={dirty||!complete} onClick={()=>submit('publish')}>Publish saved draft</button>
+ {record.live&&<button type="button" disabled={dirty} className="min-h-11 border border-rose-200 bg-white rounded-xl font-bold px-4 text-rose-800 disabled:opacity-50" onClick={()=>submit('pause')}>Pause sales</button>}
  </div>
  </fieldset></form>}
  </div>

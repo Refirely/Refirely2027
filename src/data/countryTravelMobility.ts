@@ -139,7 +139,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
         description: 'Embracing the quintessentially Spanish custom of strolling the town plaza at 7 PM, greeting neighbors, and enjoying tapas with a glass of crisp Albariño or Rioja.',
         popularLocations: 'Valencia Old Town, Malaga Promenade, Seville Santa Cruz, Alicante',
         intensity: 'Gentle & Relaxed',
-        whyRetireesLoveIt: 'Effortless social contact, low-cost culinary delights ($2–$4 tapas), and zero loneliness in pedestrian-friendly town centers.',
+        whyRetireesLoveIt: 'A short, social outing. Check the menu before ordering, including the price for terrace seating.',
       },
       {
         id: 'es-golf',
@@ -157,7 +157,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
         description: 'Attending intimate peña flamenco performances, joining Spanish guitar workshops, and holding senior museum passes to the Prado, Reina Sofia, and Picasso museums.',
         popularLocations: 'Seville, Granada, Madrid, Malaga',
         intensity: 'Gentle & Relaxed',
-        whyRetireesLoveIt: 'Rich cultural depth at discounted senior admission rates (€0 to €4).',
+        whyRetireesLoveIt: 'Ask about senior rates, free hours and any ID requirements before booking.',
       },
       {
         id: 'es-sailing',
@@ -189,7 +189,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
     ],
     domesticTransit: {
       publicTransitScore: 93,
-      trainNetwork: 'Renfe AVE and low-cost high-speed operators (Ouigo, Iryo, Avlo) provide Europe’s largest high-speed rail network (Madrid to Barcelona in 2.5h; Madrid to Valencia in 1h 40m). Senior Tarjeta Dorada offers up to 40% off.',
+      trainNetwork: 'Renfe AVE and low-cost high-speed operators (Ouigo, Iryo, Avlo) provide Europe’s largest high-speed rail network (Madrid to Barcelona in 2.5h; Madrid to Valencia in 1h 40m). Check Renfe’s Tarjeta Dorada for eligible departures.',
       intercityBuses: 'ALSA and Avanza operate luxury coaches with Wi-Fi, reclining seats, and frequent schedules to mountain pueblos and coastal villages.',
       carRentalAndRoads: 'First-rate Autovías (mostly toll-free) and Autopistas. Spanish drivers are generally disciplined and respectful of pedestrian crossings.',
       rideHailingAndTaxis: ['Cabify', 'Uber', 'FreeNow', 'Radio Taxi'],

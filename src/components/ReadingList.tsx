@@ -40,7 +40,7 @@ export function SaveEdition({id,name}:{id:string;name:string}){
   const saved=ids.includes(id);
   const Icon=saved?Check:Bookmark;
   return <button type="button" aria-pressed={saved} aria-label={'Save '+name+' to My Library'} onClick={()=>toggle(id)}
-    className="mx-auto flex items-center justify-center gap-1.5 py-2 text-xs font-bold text-teal-800 hover:underline">
+    className="mx-auto flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold text-teal-800 hover:bg-teal-50 aria-pressed:bg-teal-50 transition-colors">
     <Icon size={15}/>{error?'Browser storage unavailable':saved?'Saved to My Library':'Save to My Library'}
   </button>;
 }
@@ -50,7 +50,7 @@ export function ReadingList({dashboard=false}:{dashboard?:boolean}){
   const {ids,toggle,error}=useSaved();
   const saved=React.useMemo(()=>resolveAllDossierProducts(countries,dossierStoreSettings,dossierCatalogOverrides,Date.now())
     .filter(p=>p.isVisibleOnStorefront && ids.includes(p.countryId)),[countries,dossierStoreSettings,dossierCatalogOverrides,ids]);
-  return <section aria-label="My Library" className="rounded-2xl border border-teal-200 bg-white p-5 shadow-sm">
+  return <section aria-label="My Library" className="rounded-2xl border border-teal-200 bg-gradient-to-br from-white via-white to-teal-50 p-4 sm:p-5 shadow-xs">
     <div className="flex flex-wrap items-center gap-2 text-slate-950">
       <Bookmark className="text-teal-700" size={19}/><h2 className="font-extrabold text-lg">My Library</h2>
       <span className="rounded-full bg-teal-50 text-teal-800 text-xs font-bold px-3 py-1" aria-live="polite">{saved.length} saved</span>
@@ -60,7 +60,7 @@ export function ReadingList({dashboard=false}:{dashboard?:boolean}){
       {!saved.length && 'Select “Save to My Library” under a book to find it here. '}
       {isAuthenticated?'Bookmarks stay in this browser for this account.':'Guest bookmarks stay in this browser and are separate from signed-in bookmarks.'} Saving a title is free.</>}</p>
     <div className="flex flex-wrap gap-2">
-      {saved.map(({countryId:id,country})=><div key={id} className="mt-3 flex items-center rounded-xl bg-indigo-50 text-indigo-800">
+      {saved.map(({countryId:id,country})=><div key={id} className="mt-3 flex items-center rounded-xl bg-indigo-50 border border-indigo-100 text-indigo-800 hover:border-indigo-300 transition-colors">
         <button className="p-3 text-sm font-bold hover:underline" onClick={()=>navigateToDossierPdf(id)}>{country.name}</button>
         <button className="p-3" aria-label={'Remove '+country.name+' from My Library'} onClick={()=>toggle(id)}><X size={16}/></button>
       </div>)}

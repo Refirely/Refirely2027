@@ -1,3 +1,4 @@
+import { spainRent } from './spainCosts';
 import { Country } from '../types';
 
 export interface NeighborhoodRentalProfile {
@@ -237,22 +238,22 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
 
   spain: {
     marketTrends: {
-      marketVelocity: 'Hot Demand / Rapid Turnaround',
-      yearOverYearRentChange: '+6.1% YoY',
-      inventoryAvailability: 'Very Tight (< 14 days)',
+      marketVelocity: 'Compare similar properties by district',
+      yearOverYearRentChange: 'Spain +3.5% in 2024 (INE)',
+      inventoryAvailability: 'Check current listings',
       keyNomadOrTourismPressure:
-        'Madrid and Barcelona suffer intense rental pressure. Coastal retiree hubs like Valencia, Alicante, and Malaga have seen strong European influx, but suburban and secondary coastal towns remain widely accessible.',
+        'INE (11 May 2026) recorded 2024 rent increases of 5.9% in Valencia, 5.2% in Málaga and 5.1% in Alicante. Source: INE website: www.ine.es. Historical city figures do not predict a new lease.',
       outlookSummary:
-        'Spain’s Housing Law (Ley de Vivienda) provides extraordinary tenant protections, legally capping annual rent increases and banning tenant-side broker fees for primary residences.',
+        'The one- and two-bedroom examples use 50 and 70 m² at chosen spending limits, not local averages. Ask for a year-round offer with an itemised list of charges before committing.',
     },
     brokerAndFees: {
       whoPaysBrokerFee: 'Landlord Strictly (0% for Tenant)',
-      typicalBrokerCommission: 'Under the landmark Spanish Housing Law (Ley 12/2023), real estate agency commissions MUST be paid by the landlord. Tenants pay €0 in agent commission for primary residential contracts.',
-      securityDepositRequirement: 'By statutory law (LAU), the mandatory deposit is exactly 1 month rent (fianza legal). Landlords may request an additional contractual guarantee of up to 2 months rent max.',
+      typicalBrokerCommission: 'For a standard main-home tenancy under the LAU, the tenant should not be charged agency management or contract preparation fees. Check the lease type before paying.',
+      securityDepositRequirement: 'Main home under LAU article 36: one month of rent as a deposit. For leases up to five years (seven for corporate landlords), an additional guarantee is limited to two months. At €1,100 rent, allow €2,200 for month one and deposit, plus any agreed guarantee.',
       guarantorRequirements:
-        'Proof of stable pension, passive income, or non-lucrative visa approval showing at least 3x monthly rent. A Spanish bank statement showing liquid funds is widely accepted.',
+        'Ask which income documents the landlord accepts. Agree how pension statements and foreign savings will be assessed before paying a reservation fee.',
       utilityRegistrationProcess:
-        'Requires your NIE (Foreigner ID number), passport, and Spanish bank IBAN for direct debit (domiciliación bancaria). Companies: Iberdrola, Endesa, Canal de Isabel II (Madrid), Movistar/Orange fiber.',
+        'Record meter readings at handover. Check which bills are included and ask each provider for its identification and direct-debit requirements.',
       keyListingPortals: [
         { name: 'Idealista.com', domainUrl: 'idealista.com', description: 'Spain’s undisputed #1 property portal with map drawing tools and English filters.', expatFriendly: true },
         { name: 'Fotocasa.es', domainUrl: 'fotocasa.es', description: 'Comprehensive secondary portal with virtual tours and neighborhood safety stats.', expatFriendly: true },
@@ -261,20 +262,20 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
       ],
     },
     legalRules: {
-      standardLeaseDuration: 'Statutory 5-year lease (if landlord is an individual) or 7 years (if corporate entity). Tenant has the right to renew annually up to 5 full years!',
-      earlyTerminationNotice: 'Tenant has the legal right to terminate after 6 months with only 30 days written notice (Art. 9 LAU). Penalties cannot exceed 1 month rent per year remaining.',
-      tenantProtectionsAndRentCaps: 'Annual rent updates are strictly capped by government index (capped at 3% or national IPC index). Landlords cannot hike rent beyond this ceiling.',
-      evictionRegulations: 'Extremely protective of bona fide tenants. Eviction for non-payment requires formal judicial proceedings lasting 8 to 18 months.',
-      registrationRequirement: 'Landlords are legally mandated to deposit your security deposit with the regional tenancy agency (e.g., IVIMA in Madrid, INCASÒL in Catalonia, AVRA in Andalusia). This guarantees your deposit cannot be stolen.',
-      inventoryAndDepositReturn: 'Deposit must be returned within 30 days following handover of keys, with interest accruing to the tenant if delayed past 30 days.',
+      standardLeaseDuration: 'Agree the term in writing. For shorter main-home leases, annual extensions generally protect the tenant up to five years, or seven with a corporate landlord. Check exceptions under LAU article 9.',
+      earlyTerminationNotice: 'For a main home, LAU article 11 generally permits withdrawal after six months with at least 30 days of notice. Check the law applicable on the contract date and keep proof of receipt.',
+      tenantProtectionsAndRentCaps: 'Check the annual review clause and applicable index before signing. LAU article 18 requires an explicit agreement for annual rent adjustments. A national rent trend is not a legal increase limit.',
+      evictionRegulations: 'Seek local legal advice promptly if a dispute arises. Keep payment records and respond to court documents within the stated deadline.',
+      registrationRequirement: 'Regional rules vary. Ask for proof of deposit lodgement where required. Keep the signed lease and evidence of payment separately.',
+      inventoryAndDepositReturn: 'Photograph the inventory and get a dated key receipt. Under LAU article 36, the outstanding refundable balance attracts legal interest after one month from key handover.',
     },
     safeExpatNeighborhoods: [
       {
         name: 'Chamberí & Salamanca',
         city: 'Madrid',
         districtType: 'Diplomatic & Luxury',
-        avgRent1BedUSD: 1450,
-        avgRent2BedUSD: 2200,
+        avgRent1BedUSD: spainRent(32, 1),
+        avgRent2BedUSD: spainRent(32, 2),
         safetyRating: 97,
         walkabilityScore: 98,
         transitAccess: 'Rubén Darío, Alonso Martínez, Serrano Metro lines.',
@@ -285,8 +286,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Retiro & Ibiza',
         city: 'Madrid',
         districtType: 'Peaceful Residential & Green',
-        avgRent1BedUSD: 1350,
-        avgRent2BedUSD: 2050,
+        avgRent1BedUSD: spainRent(28, 1),
+        avgRent2BedUSD: spainRent(28, 2),
         safetyRating: 98,
         walkabilityScore: 96,
         transitAccess: 'Retiro & Ibiza Metro stations, 5 min to Atocha high-speed train hub.',
@@ -297,25 +298,25 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Ruzafa & Gran Vía',
         city: 'Valencia',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 920,
-        avgRent2BedUSD: 1380,
+        avgRent1BedUSD: spainRent(22, 1),
+        avgRent2BedUSD: spainRent(22, 2),
         safetyRating: 94,
         walkabilityScore: 97,
         transitAccess: 'Xàtiva & Colón Metro stations, flat bike paths everywhere.',
         vibeAndHighlights: 'Valencia is Spain’s sunshine gem; Ruzafa boasts art galleries, flower-filled balconies, craft bakeries, and proximity to the 9km-long Turia Gardens park riverbed.',
-        bestFor: 'Retirees wanting 300 sunny days, coastal access, and 35% lower rents than Madrid.',
+        bestFor: 'A trial stay near the Turia Gardens and neighbourhood cafés.',
       },
       {
         name: 'Playa de San Juan & Cabo de las Huertas',
         city: 'Alicante',
         districtType: 'Coastal & Beachfront',
-        avgRent1BedUSD: 780,
-        avgRent2BedUSD: 1150,
+        avgRent1BedUSD: spainRent(18, 1),
+        avgRent2BedUSD: spainRent(18, 2),
         safetyRating: 96,
         walkabilityScore: 89,
         transitAccess: 'Alicante modern coastal Tram (lines L1, L3, L4 direct to city center).',
         vibeAndHighlights: 'Golden sand beaches stretching 7km, palm-fringed promenades, year-round microclimate, golf club, and a large welcoming English and Northern European retiree community.',
-        bestFor: 'Seaside retirement with low living costs and direct international airport connections.',
+        bestFor: 'Comparing a beach neighbourhood with a more central flat.',
       },
     ],
     areasToAvoidOrCaution: [

@@ -1,3 +1,5 @@
+import {BookOpen,CheckCircle2,Clock3,TriangleAlert,LoaderCircle,ShieldCheck,ArrowRight,LibraryBig} from 'lucide-react';
+import {PanelHeading,panel,primary,secondary,control} from './CommerceUi';
 import {money,portugal,type Release} from './CommercialCatalog';
 import regions from '../data/portugalRegions.json';
 const names=new Intl.DisplayNames(['en'],{type:'region'});
@@ -41,12 +43,19 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    });
    return ()=>{current=false;stop()};
  },[endpoint,attempt]);
- if(buyer==='unavailable')return <div role="status" className="rounded-xl bg-white text-slate-900 p-4">Checkout unavailable. <button type="button" className="font-bold underline" onClick={()=>retry(n=>n+1)}>Try again</button> · <a href="/dashboard#library">My Library</a></div>;
- if(buyer==='owned')return <div className="rounded-2xl bg-white text-slate-900 p-5 space-y-3">
- <p className="font-bold text-teal-800">{title} · {product.pages} pages</p>
- <a className="inline-block rounded-xl bg-teal-800 text-white px-5 py-3 font-bold" href="/dashboard#library">Open My Library</a>
- <a className="inline-block px-3 underline" href="/dashboard#purchases">View purchase status</a></div>;
- if(!buyer)return <p role="status" className="text-sm rounded-xl bg-white text-slate-800 p-4">Checking {title} availability…</p>;
+ if(buyer==='unavailable')return <div role="status" className={panel+' flex flex-wrap items-center gap-3 text-sm'}>
+   <TriangleAlert className="text-amber-700" size={18} aria-hidden/>Checkout unavailable.
+   <button type="button" className={secondary} onClick={()=>retry(n=>n+1)}>Try again</button>
+   <a className="text-indigo-700 font-bold hover:underline" href="/dashboard#library">My Library</a>
+ </div>;
+ if(buyer==='owned')return <div className={panel+' space-y-4'}>
+   <PanelHeading icon={LibraryBig} caption="Purchase history">{title} · {product.pages} pages</PanelHeading>
+   <div className="flex flex-wrap gap-2">
+     <a className={primary} href="/dashboard#library">Open My Library <ArrowRight size={16} aria-hidden/></a>
+     <a className={secondary} href="/dashboard#purchases">View purchase status</a>
+   </div>
+ </div>;
+ if(!buyer)return <p role="status" className={panel+' flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
  async function checkout(){
    if(buyer==='login'){await loginWithGoogle();return}
    const user=auth.currentUser;
@@ -103,28 +112,39 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  }
  const success=message==='Payment confirmed';
  const failed=message.startsWith('Checkout reported')||message==='Payment unsuccessful'||message==='Checkout unavailable';
- return <section className="rounded-2xl bg-white text-slate-900 p-5 space-y-3 shadow-lg">
+ const StatusIcon=success?CheckCircle2:failed?TriangleAlert:Clock3;
+ return <section className={panel+' @container space-y-4 overflow-hidden'}>
+ <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-500 to-amber-500" aria-hidden/>
  {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
- <p className="font-bold text-teal-800">{title} · {product.version}</p>
- <p>One-time purchase · {product.pages}-page PDF</p>
- {!test&&<p className="text-sm">{(['INR','EUR','USD'] as const).map(c=><span className="inline-block mr-3" key={c}>{{INR:'India',EUR:'Euro area',USD:'Other countries'}[c]} {product.regular[c]>product.prices[c]&&<s>{money(product.regular,c)}</s>} {money(product.prices,c)}</span>)}</p>}
- {!test&&buyer!=='login'&&<label className="block font-semibold">Billing country
- <select autoComplete="billing country" className="block mt-1 w-full p-2 border rounded-lg bg-white text-slate-900" disabled={busy||!!order} value={billing} onChange={e=>setBilling(e.target.value)}>
- <option value="">Select the country on your billing address</option>
+ <PanelHeading icon={BookOpen} caption={'One-time purchase · '+product.pages+'-page PDF'}>
+   {title} <span className="align-middle text-xs font-semibold rounded-md bg-indigo-100 text-indigo-800 px-2 py-1">{product.version}</span>
+ </PanelHeading>
+ {!test&&<div className="grid gap-2 @min-[23rem]:grid-cols-3">
+ {(['INR','EUR','USD'] as const).map(c=><div key={c} className={'rounded-xl border px-3 py-2 text-left flex flex-wrap items-center justify-between gap-x-2 @min-[23rem]:block transition-colors '+(currency===c?'bg-teal-50 border-teal-500 ring-1 ring-teal-500':'bg-white border-slate-200')}>
+   <div className="text-xs font-bold text-slate-600">{{INR:'India',EUR:'Euro area',USD:'Other countries'}[c]}</div>
+   <div className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
+     <span className="font-extrabold text-base text-teal-800">{money(product.prices,c)}</span>
+     {product.regular[c]>product.prices[c]&&<s className="text-xs text-slate-500">{money(product.regular,c)}</s>}
+   </div>
+ </div>)}</div>}
+ {!test&&buyer!=='login'&&<label className="block text-sm font-bold text-slate-800">Billing country
+ <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>setBilling(e.target.value)}>
+ <option value="">Select your billing country</option>
  {countries.map(c=><option key={c.code} value={c.code}>{c.label}</option>)}</select></label>}
- {display&&<p className="text-lg font-bold">Total {display} {currency}</p>}
+ {display&&<p aria-live="polite" className="flex flex-wrap gap-2 justify-between text-base font-bold border-t border-slate-200 pt-3">Total <span className="text-teal-800 tabular-nums">{display} {currency}</span></p>}
  {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
- <h2 className="text-xl font-bold">{test?'Test · ':''}{message}</h2>
+ <h3 className="text-base font-extrabold flex gap-2 items-center"><StatusIcon size={18} aria-hidden className="shrink-0"/>{test?'Test · ':''}{message}</h3>
  <p className="text-sm">{test?'No money is collected. This test does not create a purchase or send email.':success?'Your PDF is ready in My Library. Your access link will also arrive by email.':message==='Payment refunded'?'Download access has ended. Check the original payment method for the credit.':message==='Checking payment'?'Waiting for confirmation. Please leave this page open.':message==='Checkout unavailable'?'We could not open checkout. Refresh pricing and check your order history before trying again.':'Do not pay again if debited. Check My Purchases and your bank. Keep the UPI reference and contact support if the status differs.'}</p>
- {order&&<p className="break-all font-mono text-xs">Order {order}</p>}
- {!test&&<a className="inline-block underline font-semibold" href={'mailto:hola@refirely.com?subject='+encodeURIComponent(title+' '+order)}>Contact support</a>}
+ {order&&<p className="break-all font-mono text-xs bg-white/80 p-2 rounded-lg">Order {order}</p>}
+ {!test&&<a className="inline-block text-sm hover:underline text-indigo-700 font-bold" href={'mailto:hola@refirely.com?subject='+encodeURIComponent(title+' '+order)}>Contact support</a>}
  {!test&&!success&&!['Checking payment','Payment refunded','Payment under review'].includes(message)&&<div className="space-y-2 text-sm">
  <p>Only continue if no payment was submitted or your bank confirms it failed. Close other payment windows first.</p>
  <button type="button" className="underline font-semibold" onClick={()=>window.location.reload()}>Refresh prices and choose billing country again</button>
  </div>}
  </div>:<>
- <p className="text-sm">Master edition without nationality supplements. Close any earlier checkout before switching billing country. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
- <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
- <a className="inline-block px-3 underline" href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'}</a>
+ <p className="text-xs leading-relaxed text-slate-600">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
+ {!test&&buyer!=='login'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">Close any earlier checkout before switching billing country.</p>}
+ <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className={primary+' w-full'}>{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
+ <a className={success?primary:"flex w-fit mx-auto gap-1 items-center text-sm text-indigo-800 font-bold hover:underline"} href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'} <ArrowRight size={15} aria-hidden/></a>
  </section>;
 }

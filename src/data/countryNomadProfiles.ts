@@ -1,3 +1,4 @@
+import { spainNomad, spainMonthly } from './spainCosts';
 import { Country } from '../types';
 import { SHORT_TERM_VISA_DATABASE } from './shortTermVisas';
 
@@ -79,24 +80,22 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
 
   spain: {
     hasCuratedData: true,
-    monthlyNomadBurnUSD: 2350,
-    furnishedShortTermRentUSD: 1400,
-    coworkingMonthlyUSD: 175,
+    ...spainNomad,
     verifiedInternetMbps: 230,
     internetReliability: 'Ultra-Fast Fiber',
     coworkingDensity: 'World-Class Nomad Hub',
     topNomadCities: ['Barcelona (Poblenou / Gràcia)', 'Madrid (Malasaña / Chamberí)', 'Valencia (Ruzafa)', 'Málaga & Costa del Sol', 'Gran Canaria & Tenerife'],
     remoteWorkVisaName: 'Spain Digital Nomad Visa (Ley de Startups)',
-    remoteWorkVisaIncomeUSD: 2875, // 200% Spanish minimum wage (~€2,646/mo)
+    remoteWorkVisaIncomeUSD: 3047,
     remoteWorkVisaStay: '1 Year (Consular) or 3-Year Resident Card (In-Country Application)',
-    remoteWorkVisaDetails: 'Special expat tax regime (Beckham Law variant) capping personal income tax at 15% on income up to €600,000 for up to 5 consecutive tax years.',
-    creatorVibe: 'Sun-drenched Mediterranean lifestyle paired with high-energy creator scenes, world-class high-speed rail network, and hundreds of top coworking chains like Aticco & Utopicus.',
+    remoteWorkVisaDetails: 'International telework has separate eligibility rules. Check 200% of the current minimum wage and family additions. No automatic tax concession. The 2026 illustration annualises 14 payments of EUR 1,221 across 12 months.',
+    creatorVibe: 'The monthly example combines €1,500 for a furnished stay, €200 for a desk and €770 for other living costs. Compare current offers and confirm tax and work permissions separately.',
     cafeWorkCulture: 'Widely Welcomed',
-    powerAndBackupStability: 'Extremely Reliable (99.9%)',
+    powerAndBackupStability: 'Very Stable',
     travelMedicalInsuranceRecommendation: {
-      provider: 'Sanitas / Adeslas Nomad Inbound (Zero Copay)',
-      estimatedMonthlyUSD: 70,
-      highlight: 'Zero-deductible private policy meeting strict Spanish immigration criteria',
+      provider: 'Health spending reserve',
+      estimatedMonthlyUSD: spainMonthly.healthcareMonthlyUSD,
+      highlight: '€180 monthly allowance. Confirm eligible coverage, exclusions and the actual premium with an authorised insurer.',
     },
   },
 

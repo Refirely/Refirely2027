@@ -61,7 +61,7 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   spain: {
     primaryAuthority: 'Ministerio de Inclusión, Seguridad Social y Migraciones & Extranjería',
     latestRegulatoryHighlight:
-      'Reflects the official termination of Spain’s Real Estate Golden Visa (April 2025), current 400% IPREM Non-Lucrative Visa solvency thresholds (~€2,400+/mo single), and Ley de Startups Digital Nomad Visa (200% SMI income threshold with 15% flat tax option).',
+      'For 2026 non-lucrative residence, budget for proof of EUR 2,400 a month plus EUR 600 per dependent. Work is prohibited. International telework has a separate route and does not confer an automatic tax rate.',
   },
   greece: {
     primaryAuthority: 'Hellenic Ministry of Migration and Asylum (Law 5038/2023 & 2026 Decrees)',

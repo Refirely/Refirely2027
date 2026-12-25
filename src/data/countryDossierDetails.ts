@@ -612,11 +612,19 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 2,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Spain crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Spain',
-        accessed: ACCESSED_DATE,
+        domain: 'Household expenditure',
+        title: 'INE Household Budget Survey, 2025 final results (CC BY 4.0)',
+        url: 'https://www.ine.es/dyngs/Prensa/en/EPF2025.htm',
+        accessed: '2026-12-25',
       },
+      {"num": 3, "domain": "Residency", "title": "RD 1155/2024, articles 61 to 64 and 183", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099", "accessed": "2026-12-25"},
+      {"num": 4, "domain": "Tax residence", "title": "Law 35/2006, article 9", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2006-20764", "accessed": "2026-12-25"},
+      {"num": 5, "domain": "Healthcare", "title": "RD 576/2013, articles 3 and 6", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-8190", "accessed": "2026-12-25"},
+      {"num": 6, "domain": "Rentals", "title": "INE Rental Housing Price Index 2024", "url": "https://www.ine.es/dyngs/Prensa/en/IPVA2024.htm", "accessed": "2026-12-25"},
+      {"num": 7, "domain": "Housing", "title": "Urban Leases Act", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-1994-26003", "accessed": "2026-12-25"},
+      {"num": 8, "domain": "Cash declarations", "title": "Law 10/2010, article 34", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2010-6737", "accessed": "2026-12-25"},
+      {"num": 9, "domain": "Demography", "title": "Eurostat demo_pjan and demo_pjanind, January 2025", "url": "https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table", "accessed": "2026-12-25"},
+      {"num": 10, "domain": "Telework", "title": "Law 14/2013, articles 74 bis to quinquies", "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074", "accessed": "2026-12-25"},
     ],
     ageEligibilityGuide: {
       eyebrow: 'Age Eligibility Check',
@@ -626,11 +634,11 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       eligibleItems: [
         {
           program: 'Non-Lucrative Visa (NLV)',
-          detail: 'No retirement age floor — any adult meeting 400% IPREM passive income/savings plus zero-copay Spanish private health insurance may apply. Work is strictly prohibited.',
+          detail: 'No senior age floor. Check funds at 400% IPREM plus 100% for each dependent and accepted health coverage. This route bars work.',
         },
         {
           program: 'Spain Digital Nomad Visa',
-          detail: 'Open to working remote professionals of any adult age earning above the statutory minimum threshold from overseas clients/employers.',
+          detail: 'Check professional experience, company history, overseas contracts, financial means and social security coverage before applying.',
         },
       ],
     },

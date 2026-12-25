@@ -1,3 +1,6 @@
 # ReFIREly commercial release work
 
 For launch tasks, read LAUNCH.md on release3/portugal-pilot and check the current branch head before making changes. Record decisions, test results, deployed revision and open blockers in the tracker at meaningful milestones. Push tracker updates to the private branch when authorized and verify the remote head. Report progress to the owner during active work sessions only. Do not schedule recurring messages. Keep credentials, customer records and paid content out of reports. Track the public site separately from private tests.
+
+## Frontend design continuity
+For every new or revised frontend feature, inspect the existing destination, discovery and store pages before styling. Match the existing typography, heading hierarchy, concise text, multicolour gradients, backgrounds, card radii, iconography, spacing and subtle motion. Reuse shared controls and CommerceUi where appropriate. Check the surrounding page, including loading, error and empty states, at mobile and desktop widths. Respect reduced motion and keyboard focus. Keep the customer and admin experiences visually consistent.

@@ -91,15 +91,15 @@ const COUNTRY_BANKS_DATABASE: Record<
   },
   spain: {
     taxIdName: 'NIE (Número de Identidad de Extranjero)',
-    depositProtection: '€100,000 per depositor (Fondo de Garantía de Depósitos - EU Directive)',
-    centralBankThreshold: '€10,000+ inbound wires require automated Banco de España / SEPBLAC source-of-funds declaration for large property transfers',
+    depositProtection: 'Generally EUR 100,000 per depositor per covered institution. Confirm the applicable scheme.',
+    centralBankThreshold: 'Cash and specified payment instruments entering or leaving Spain from EUR 10,000 require declaration. Bank transfers follow different checks.',
     stateBank: {
-      name: 'CaixaBank (State FROB Stake) & Correos Cash',
-      highlights: 'Spain’s largest domestic retail network (partially state-backed via FROB) with specialized HolaBank English expat accounts across all costas.',
+      name: 'CaixaBank',
+      highlights: 'Ask about branch language, eligibility and account fees.',
     },
     privateBank1: {
       name: 'Banco Sabadell & Banco Santander',
-      highlights: 'Premier private banks offering Non-Resident accounts using just a passport before your TIE residency card is issued.',
+      highlights: 'Request written non-resident document requirements before visiting a branch.',
     },
     privateBank2: {
       name: 'BBVA Spain & Bankinter',
@@ -686,9 +686,19 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
-  const pt = country.id === 'portugal';
+  const es=id==='spain';
+  const pt = country.id === 'portugal'||es;
   const transferNote = 'Keep statements separating original savings from interest, gains and pension income. Moving cash alone does not determine its tax treatment. Check the source and date of each amount.';
-  if(pt){
+  if(es){
+    taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
+      ['Residence','IRPF article 9','More than 183 days in a calendar year or a main economic base in Spain can establish residence. Check family presumptions and how temporary absences count.'],
+      ['Pensions','Classify each payer','Check government service, occupational, social security and lump sums separately under the treaty with the source country.'],
+      ['Investments','Keep original records','Document acquisition cost, distributions and exchange rates. Home-country tax advantages may not carry over.'],
+      ['Wealth and reporting','Check your region','Review wealth and solidarity taxes separately from foreign asset declarations. Exemptions and filing obligations vary.'],
+      ['Remittances','Separate cash from transfers','A bank transfer may trigger a source-of-funds request. A cash declaration is a different obligation.']
+    ].map(([category,applicableRateOrVerdict,detailedExplanation])=>({category,applicableRateOrVerdict,detailedExplanation,severity:'Progressive Worldwide Tax' as const})));
+  }
+  if(pt&&!es){
     taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
       ['Tax residence','CIRS Article 16','More than 183 days, consecutive or otherwise, in a 12-month period starting or ending in the year can qualify. A home indicating habitual residence may qualify sooner. Check exceptions and partial-year dates.'],
       ['Taxable income','CIRS Article 15','Residents generally report worldwide income. Non-residents generally face Portuguese tax on Portuguese-source income. A treaty may alter taxing rights.'],
@@ -743,10 +753,13 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
+  if(es){
+    savingStrategies.splice(0,savingStrategies.length,...['Compare the final euros delivered including fees.','Retain year-end statements and acquisition records.','Check your pension treaty before electing a lump sum.'].map((title,i)=>({...savingStrategies[i],title,description:title,estimatedAnnualSavingsUSD:'Individual assessment',actionStep:'Ask for written terms before making a transfer or withdrawal.'})));
+  }
   const accountOpeningChecklist = pt ? [
     '1. Request the bank’s resident or non-resident checklist. Ask whether it accepts remote applications.',
     '2. Bring valid identification and proof of address. Confirm the accepted format and age of each document.',
-    '3. Ask whether a Portuguese NIF is necessary or a foreign tax identifier is accepted. Check fiscal representation separately.',
+    es?'3. Confirm NIE and tax identification requirements with the branch.':'3. Ask whether a Portuguese NIF is necessary or a foreign tax identifier is accepted. Check fiscal representation separately.',
     '4. Document your pension or other income and the source of transferred savings. Declare all applicable tax residences.',
     '5. Compare account fees, deposit protection and transfer limits. Confirm how to regain access after changing your mobile number.'
   ] : [

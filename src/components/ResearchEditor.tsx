@@ -1,3 +1,5 @@
+import {BookMarked} from 'lucide-react';
+import {PanelHeading,panel,primary,secondary} from './CommerceUi';
 import React,{useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 import type {Country} from '../types';
@@ -46,22 +48,22 @@ export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User
  const values=readValues(value),dirty=fields.filter(k=>values[k]!==published?.[k]);
  const saved=row?.draft&&fields.every(k=>values[k]===(row.draft?.[k]??published?.[k]));
  const disabled=busy||!row||conflict;
- const button='rounded-lg px-3 py-2 bg-indigo-800 text-white disabled:opacity-40';
- return <section className="rounded-xl bg-indigo-50 p-4 space-y-3">
- <strong>Research publication · {row?.version}</strong>
- <p role="status">{msg}</p>
+
+ return <section className={panel+' space-y-3 [&_summary]:cursor-pointer [&_summary]:text-indigo-800 [&_summary]:font-bold [&_details]:rounded-xl [&_details]:p-3 [&_details]:bg-white [&_details]:border [&_details]:border-indigo-100 text-sm'}>
+ <PanelHeading icon={BookMarked} caption={value.name}>Research publication {row?.version}</PanelHeading>
+ <p role="status" className="text-slate-600">{msg}</p>
  {row&&<><details><summary>Compare with the record on this device</summary>
  {fields.filter(k=>readValues(original)[k]!==published?.[k]).map(k=><p key={k}>{k} · {readValues(original)[k]}</p>)}
- <button type="button" onClick={()=>set(original)}>Load local copy for comparison</button></details>
- {dirty.map(k=><p key={k} className="break-words"><b>{k}</b> · {published?.[k]} → {values[k]}</p>)}
+ <button className="text-indigo-700 text-sm font-bold mt-3 underline" type="button" onClick={()=>set(original)}>Load local copy for comparison</button></details>
+ {dirty.map(k=><p key={k} className="break-words rounded-lg bg-white border-l-4 border-teal-500 p-2"><b>{k}</b> · {published?.[k]} → {values[k]}</p>)}
  <div className="flex gap-2 flex-wrap">
- <button type="button" className={button} disabled={disabled||!dirty.length||!!saved} onClick={()=>run('draft')}>Save shared draft</button>
- <button type="button" className={button} disabled={disabled||!saved} onClick={()=>ask('publish')}>Review publication</button>
- {row.draft&&<button type="button" disabled={disabled} onClick={()=>ask('discard')}>Discard draft</button>}</div>
+ <button type="button" className={secondary} disabled={disabled||!dirty.length||!!saved} onClick={()=>run('draft')}>Save shared draft</button>
+ <button type="button" className={primary} disabled={disabled||!saved} onClick={()=>ask('publish')}>Review publication</button>
+ {row.draft&&<button type="button" className="text-rose-800 font-bold text-sm px-3 disabled:opacity-50" disabled={disabled} onClick={()=>ask('discard')}>Discard draft</button>}</div>
  <details><summary>Previous versions ({row.history.length})</summary>
  {row.history.map(h=><div key={h.revision} className="py-2"><button type="button" disabled={disabled||!!row.draft} onClick={()=>ask(String(h.revision))}>Restore {h.version} · {h.date}</button></div>)}</details>
- {confirm&&<div><p>{confirm==='discard'?'Discard the saved draft?':confirm==='publish'?'Generate and privately archive three PDFs, then publish this draft? Keep this window open.':'Restore this version as a new publication?'}</p>
- <button type="button" className={button} disabled={disabled||(confirm==='publish'&&!saved)} onClick={()=>run(/^\d+$/.test(confirm)?'restore':confirm,Number(confirm))}>Confirm</button>
+ {confirm&&<div className="rounded-xl bg-amber-50 border border-amber-200 p-3 text-amber-950"><p className="mb-3">{confirm==='discard'?'Discard the saved draft?':confirm==='publish'?'Generate and privately archive three PDFs, then publish this draft? Keep this window open.':'Restore this version as a new publication?'}</p>
+ <button type="button" className={primary} disabled={disabled||(confirm==='publish'&&!saved)} onClick={()=>run(/^\d+$/.test(confirm)?'restore':confirm,Number(confirm))}>Confirm</button>
  <button type="button" className="p-2" onClick={()=>ask('')}>Cancel</button></div>}</>}
  </section>
 }

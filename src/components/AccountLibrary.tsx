@@ -1,3 +1,5 @@
+import {RefreshCw} from 'lucide-react';
+import {secondary} from './CommerceUi';
 import React,{useState,useEffect} from 'react';
 import type {User} from 'firebase/auth';
 import {loadDossiers} from './dossierClient';
@@ -21,8 +23,8 @@ export function AccountLibrary({user,...props}:React.ComponentProps<typeof Dossi
   },[user,active,attempt]);
   if(!active)return <DossierAccount {...props}/>;
   return <>
-    <button className="underline p-3" onClick={()=>retry(n=>n+1)}>Refresh purchases</button>
-    {error?<p role="alert">We couldn’t check your purchases. Refresh before trying to pay again.</p>:
-      record?.ownerId===user?.uid?<DossierAccount {...props} prelaunch={false} data={record}/>:<p role="status">Checking purchases…</p>}
+    <div className="flex justify-end mb-3"><button type="button" className={secondary} onClick={()=>retry(n=>n+1)}><RefreshCw aria-hidden size={15}/>Refresh purchases</button></div>
+    {error?<p role="alert" className="text-sm rounded-xl border border-amber-200 bg-amber-50 text-amber-950 p-4">We couldn’t check your purchases. Refresh before trying to pay again.</p>:
+      record?.ownerId===user?.uid?<DossierAccount {...props} prelaunch={false} data={record}/>:<p role="status" className="text-sm text-slate-600 p-3">Checking purchases…</p>}
   </>;
 }

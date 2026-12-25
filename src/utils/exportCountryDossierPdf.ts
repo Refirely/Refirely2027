@@ -236,6 +236,18 @@ export function getStructuredVisaRows(c: Country) {
       ? 'O-A / LTR: Criminal background check + medical cert. DTV: Criminal record certificate MANDATORY since Aug 31, 2026 (plus 500k THB funds & activity proof)'
       : 'Police clearance and civil records as required by the relevant consulate';
 
+  if(c.id==='spain')return [
+    ['Eligibility','Non-working residence','Check the separate EU and family routes first.'],
+    ['Main applicant','EUR 2,400 per month','400% of the 2026 monthly IPREM of EUR 600.'],
+    ['Each dependent','Add EUR 600 per month','Two adults need EUR 3,000 per month.'],
+    ['Means for one year','EUR 28,800 single or EUR 36,000 for two','Prove sufficient funds for the whole period.'],
+    ['Initial authorisation','One year','Apply at the consulate for your place of residence.'],
+    ['Renewal','Normally two years','Check duration and means under article 64.'],
+    ['Effective residence','Over 183 days in the calendar year for renewal','Tax residence has additional tests.'],
+    ['Work','No employment or professional activity','Remote workers need another route.'],
+    ['Health','Accepted public or equivalent insurance','Confirm full terms before purchase.'],
+    ['Long-term status','Normally five years of continuous legal residence','Separate rules apply to citizenship.']
+  ];
   return [
     ['Minimum Age Eligibility', ageReq, 'Primary applicant requirement'],
     ['Single Applicant Income', singleIncome, 'Verifiable pension, Social Security, or passive income'],
@@ -1285,9 +1297,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       bg: VIOLET_LIGHT,
     },
     {
-      label: 'ANNUAL CLIMATE',
-      value: `${country.climate.annualSunnyDays} Sunny Days`,
-      sub: `Avg. ${country.climate.averageTempC}C Year-Round`,
+      label: country.id==='spain'?'COASTAL SCENARIO':'ANNUAL CLIMATE',
+      value: country.id==='spain'?'Mediterranean':`${country.climate.annualSunnyDays} Sunny Days`,
+      sub: country.id==='spain'?'Conditions vary by region':`Avg. ${country.climate.averageTempC}C Year-Round`,
       accent: AMBER_600,
       bg: AMBER_LIGHT,
     },
@@ -1367,7 +1379,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   ];
 
   const rightSpecs: Array<[string, string]> = [
-    [country.id==='portugal'?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
+    [['spain','portugal'].includes(country.id)?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
     ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
     ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
@@ -1472,7 +1484,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       'Primary Sources:',
       country.id === 'portugal'
         ? 'AIMA, Financas, EU, GPI, WHO (see Ch. 19C)'
-        : 'Official Ministries, GPI, WHO (see Ch. 19C)',
+        : country.id==='spain'?'BOE, INE, Eurostat (see Ch. 19C)': 'Official Ministries, GPI, WHO (see Ch. 19C)',
     ],
   ];
 
@@ -1585,7 +1597,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         `${country.lifestyle.healthcareScore}/100`,
         `${country.lifestyle.safetyScore}/100`,
         `${country.lifestyle.walkabilityScore}/100`,
-        `${country.climate.annualSunnyDays} days`,
+        country.id==='spain'?'Coastal estimate':`${country.climate.annualSunnyDays} days`,
         `${country.climate.averageTempC}C (${Math.round((country.climate.averageTempC * 9) / 5 + 32)}F)`,
       ]],
       theme: 'grid',
@@ -1679,7 +1691,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         `${climateScore} / 100`,
         '72 / 100',
         `${climateScore >= 72 ? '+' : ''}${climateScore - 72} pts`,
-        `${country.climate.annualSunnyDays} sunny days/yr; ${country.climate.category} (${country.climate.averageTempC}C avg)`,
+        country.id==='spain'?'Indicative coastal model. Check the local climate, especially inland heat.':`${country.climate.annualSunnyDays} sunny days/yr; ${country.climate.category} (${country.climate.averageTempC}C avg)`,
       ],
       [
         '6. English & Social Integration',
@@ -2112,18 +2124,18 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       body: [
         [
           '1. 30-to-90 Day Scouting Trip',
-          'Tourist Entry Waiver / e-Visa',
-          'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
+          country.id==='spain'?'Visa exemption or Schengen visa, by passport':'Tourist Entry Waiver / e-Visa',
+          country.id==='spain'?'Check your passport and count Schengen days across all member states. Tax residence requires a separate assessment.':'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
         ],
         [
           '2. Semi-Retired / Consulting Income',
           'Digital Nomad / Remote Work Visa',
-          'Legally continue earning overseas consulting, business, or remote employment income while living in-country.',
+          country.id==='spain'?'Check permission for your contracts, employer and social security coverage before working.':'Legally continue earning overseas consulting, business, or remote employment income while living in-country.',
         ],
         [
-          '3. Seasonal Snowbird (Under 6 Mos/Yr)',
-          'Temporary Visitor / Multiple-Entry Permit',
-          'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
+          country.id==='spain'?'3. Repeat winter visits':'3. Seasonal Snowbird (Under 6 Mos/Yr)',
+          country.id==='spain'?'Count 90 days in every rolling 180-day period.':'Temporary Visitor / Multiple-Entry Permit',
+          country.id==='spain'?'Visitor days and tax residence are separate tests. A multiple-entry visa does not reset your Schengen allowance.':'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
         ],
       ],
       theme: 'striped',
@@ -2281,7 +2293,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawCalloutBox(
       'CRITICAL ER ADMISSION RULE FOR EXPAT RETIREES',
-      country.id==='portugal'?'Call 112 for immediate danger. Confirm planned private admission terms directly with the facility.':country.region === 'Europe'
+      ['spain','portugal'].includes(country.id)?'Call 112 for immediate danger. Confirm planned private admission terms directly with the facility.':country.region === 'Europe'
         ? `Public hospital emergency rooms in ${country.name} stabilize life-threatening emergencies regardless of payment status. For private hospitals, always carry your private insurance card and a major credit card (EUR 500–2,000 available limit is generally prudent) for elective or inpatient admissions pending your insurer's Guarantee of Payment (GOP).`
         : `Always carry your private insurance policy card alongside a dedicated Visa or Mastercard with sufficient available credit (typically $2,500–$5,000 USD depending on hospital tier). While life-threatening emergencies are stabilized immediately, private hospitals in many non-European destinations may request a card authorization prior to inpatient surgical admission while awaiting your insurer's Guarantee of Payment (GOP).`,
       ROSE_600,
@@ -2294,7 +2306,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06',
       'Expat Health Insurance Tiers, Consular Rules & Pre-Existing Strategy',
-      country.id==="portugal"?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
+      ['portugal','spain'].includes(country.id)?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2400,17 +2412,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06B',
       'Private Out-of-Pocket Cash Tariffs & Regional Medical Hubs',
-      country.id==='portugal'?'CUF Tejo, Lisbon. Selected self-pay prices published 1 February 2026. Confirm current fees including extras.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
+      country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='portugal'?'CUF Tejo, Lisbon. Selected self-pay prices published 1 February 2026. Confirm current fees including extras.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
       VIOLET_600,
       VIOLET_LIGHT
     );
 
-    if(country.id!=="portugal") embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
+    if(!['spain','portugal'].includes(country.id)) embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
-      head: [['Medical Procedure / Diagnostic Service', country.id==='portugal'?'CUF Tejo (EUR)':'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
+      head: [['Medical Procedure / Diagnostic Service', country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='spain'?'Pricing':country.id==='portugal'?'CUF Tejo (EUR)':'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
       body: hc.insurance.outOfPocketBenchmarks.map(item => [
         sanitizePdfText(item.procedure),
         sanitizePdfText(item.privateCashPriceUSD),
@@ -2451,8 +2463,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     drawCalloutBox(
-      country.id==='portugal'?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
-      country.id==='portugal'?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
+      ['spain','portugal'].includes(country.id)?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
+      ['spain','portugal'].includes(country.id)?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
       TEAL_600,
       TEAL_LIGHT
     );
@@ -2495,7 +2507,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Total Baseline Living Budget (Single Retiree)',
           `$${singleMo.toLocaleString('en-US')} (${toLocalStr(singleMo)})`,
           `$${(singleMo * 12).toLocaleString('en-US')} / yr`,
-          'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
+          country.id==='spain'?'Planning scenario in EUR 1,870. Replace rent and health reserves with personal quotes.':'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
         ],
         [
           'Total Baseline Living Budget (Retired Couple)',
@@ -2534,10 +2546,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           `Household grocery allowance. Adjust to your diet.`,
         ],
         [
-          country.id==='portugal'?'Health spending reserve':'Comprehensive Private Health Insurance',
+          ['spain','portugal'].includes(country.id)?'Health spending reserve':'Comprehensive Private Health Insurance',
           `$${col.healthcareMonthlyUSD.toLocaleString('en-US')} (${toLocalStr(col.healthcareMonthlyUSD)})`,
           `$${(col.healthcareMonthlyUSD * 12).toLocaleString('en-US')} / yr`,
-          country.id==='portugal'?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
+          ['spain','portugal'].includes(country.id)?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
         ],
         [
           'Casual Restaurant Dining (Per Meal Benchmark)',
@@ -3112,7 +3124,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       doc.setFontSize(6.5);
       doc.setTextColor(...SLATE_600);
       doc.text(
-        '*Recommended Planning Headline: Fully Loaded Target includes annualized periodic reserves (Ch. 07B). 4.0% and 3.5% withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
+        country.id==='spain'?'*Loaded totals include periodic costs (07B). The 4% and 3.5% withdrawal rates are illustrations, not guarantees.':'*Recommended Planning Headline: Fully Loaded Target includes annualized periodic reserves (Ch. 07B). 4.0% and 3.5% withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
         margin,
         currentY
       );
@@ -3614,7 +3626,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawCalloutBox(
       'DRIVER LICENSE CONVERSION & SENIOR TRANSIT DISCOUNTS',
-      country.id==='portugal'?'Check IMT recognition rules for your licence and residence status before driving. Confirm senior fare eligibility directly with the transport operator.':`Most foreign retirees can drive legally in ${country.name} for their first 90 to 180 days using their home driver's license paired with an International Driving Permit (IDP). Once residency is granted, check bilateral license exchange deadlines early. Seniors aged 60–65+ frequently qualify for 25%–50% discounts on national rail and municipal metro passes.`,
+      country.id==='spain'?'Check licence validity and exchange rules with the DGT before driving.':country.id==='portugal'?'Check IMT recognition rules for your licence and residence status before driving. Confirm senior fare eligibility directly with the transport operator.':`Most foreign retirees can drive legally in ${country.name} for their first 90 to 180 days using their home driver's license paired with an International Driving Permit (IDP). Once residency is granted, check bilateral license exchange deadlines early. Seniors aged 60–65+ frequently qualify for 25%–50% discounts on national rail and municipal metro passes.`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -3897,7 +3909,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       head: [['Climatic Parameter', 'Empirical Measurement', 'Seasonal Lifestyle & Housing Impact']],
       body: [
         ['Climate Classification', sanitizePdfText(country.climate.category), 'Determines home insulation, heating/cooling needs, and outdoor lifestyle.'],
-        ['Annual Sunny Days', `${country.climate.annualSunnyDays} Sunny Days / year`, 'Supports year-round walking, golf, terrace dining, and active longevity.'],
+        country.id==='spain'?['Climate model','Illustrative coastal inputs','These are planning inputs. Check AEMET station normals for your town.']:['Annual Sunny Days', `${country.climate.annualSunnyDays} Sunny Days / year`, 'Supports year-round walking, golf, terrace dining, and active longevity.'],
         [
           'Average Annual Temperature',
           `${country.climate.averageTempC}C (${Math.round((country.climate.averageTempC * 9) / 5 + 32)}F)`,
@@ -4019,7 +4031,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '16',
       'Demographics, Social Integration & Dating Culture',
-      country.id==="portugal"?"Eurostat, 1 January 2025. Median age: demo_pjanind. ReFIREly ratios from demo_pjan. Social ratings are editorial.":`Population metrics, gender ratios, dating culture, and social atmosphere in ${country.name}`,
+      ['portugal','spain'].includes(country.id)?"Eurostat, 1 January 2025. Median age: demo_pjanind. ReFIREly ratios from demo_pjan. Social ratings are editorial.":`Population metrics, gender ratios, dating culture, and social atmosphere in ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );

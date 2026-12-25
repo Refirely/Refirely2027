@@ -1,3 +1,4 @@
+import {primary,panel} from './CommerceUi';
 import {ReadingList} from './ReadingList';
 import React, { useState } from 'react';
 import { BookOpen, Download, ReceiptText } from 'lucide-react';
@@ -51,7 +52,6 @@ export function DossierAccount({ section, data, countries, browse, select, prela
   const [error, setError] = useState('');
   const library = section === 'library';
   const orders = data?.orders.filter(o => !library || o.status === 'Ready') ?? [];
-  const button = 'rounded-xl px-4 py-3 text-sm font-bold bg-gradient-to-r from-teal-600 via-indigo-600 to-slate-900 text-white inline-flex items-center justify-center gap-2 disabled:opacity-60';
   async function download(order: Order) {
     if (!data || busy || order.status !== 'Ready') return;
     setBusy(order.id);
@@ -65,12 +65,12 @@ export function DossierAccount({ section, data, countries, browse, select, prela
     }
   }
 
-  return <section aria-label="Dossier account" className="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-6 space-y-5 text-slate-900">
-    <div className="grid grid-cols-2 gap-1 bg-slate-100 rounded-xl p-1">
+  return <section aria-label="Dossier account" className={panel+' space-y-5'}>
+    <div className="grid grid-cols-2 gap-1 bg-indigo-100/70 rounded-xl p-1">
       {(['library', 'purchases'] as const).map(key =>
         <button type="button" key={key} aria-pressed={section === key}
           onClick={() => { setSelected(''); select(key); }}
-          className={`flex items-center justify-center gap-2 min-h-11 font-bold text-xs sm:text-sm rounded-lg ${section === key ? 'bg-white shadow-sm text-indigo-700' : 'text-slate-600'}`}>
+          className={`flex items-center justify-center gap-2 min-h-11 font-bold text-xs sm:text-sm rounded-lg ${section === key ? 'bg-white shadow-sm text-indigo-800 ring-1 ring-indigo-200' : 'text-slate-600'}`}>
           {key === 'library' ? <><BookOpen size={16}/>My Library</> : <><ReceiptText size={16}/>My Purchases</>}
         </button>)}
     </div>
@@ -80,7 +80,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
       <button type="button" onClick={browse} className="font-semibold text-sm text-indigo-700">Browse dossiers →</button>
     </div>}
     {prelaunch ? <div className="space-y-3 text-sm text-slate-600">
-      {library ? <button type="button" className={button} onClick={browse}>Browse country dossiers →</button> :
+      {library ? <button type="button" className={primary} onClick={browse}>Browse country dossiers →</button> :
       <div className="rounded-2xl bg-indigo-50 p-5 space-y-2">
         <h3 className="font-bold text-indigo-950">Order history unavailable</h3>
         <p>Please try again later. Free downloads and bookmarks don’t create orders.</p>
@@ -91,16 +91,16 @@ export function DossierAccount({ section, data, countries, browse, select, prela
         <a href="mailto:hola@refirely.com?subject=Dossier%20support">Contact dossier support</a>
       </div>
     </div> : !data ? <p>Purchase history and saved editions are currently unavailable.</p> :
-      !orders.length ? <p>{library ? 'Your PDFs will appear here once they’re ready.' : 'You have no purchases yet.'}</p> :
+      !orders.length ? <p className="rounded-xl bg-white/80 border border-dashed border-indigo-200 p-6 text-center text-sm text-slate-600">{library ? 'Your PDFs will appear here once they’re ready.' : 'You have no purchases yet.'}</p> :
       orders.filter(o => !library || !orders.some(item=>item.id===selected) || o.id === selected).map(o => {
         const country = countries.find(c => c.id === o.countryId);
-        return <article key={o.id} className="border-t border-slate-100 pt-5 flex flex-col sm:flex-row gap-5 sm:items-center">
+        return <article key={o.id} className="rounded-xl bg-white border border-indigo-100 p-4 shadow-xs flex flex-col sm:flex-row gap-4 sm:items-center">
           {library && country && <DossierBookShowcase variant="shelf" country={country} coverSubtitle={o.edition} pageCount={o.pages}/>}
           <div className="flex-1 min-w-0 space-y-2 text-sm text-slate-600">
             <span className={`inline-block px-2 py-1 rounded-lg font-bold text-xs ${o.status === 'Ready' ? 'text-teal-800 bg-teal-50' : 'bg-slate-100'}`}>{library ? 'PDF ready' : o.status}</span>
             <h3 className="text-slate-900 text-lg font-bold">{country?.name ?? o.countryId} · {o.edition}</h3>
             <p>{o.date} · {o.total}</p>
-            <p className="break-all text-xs">Order {o.id}</p>
+            <p className="break-all select-all text-xs font-mono">Order {o.id}</p>
             {!library && <details className="rounded-xl bg-slate-50 p-3">
               <summary className="cursor-pointer font-semibold">Order details and support</summary>
               <p className="mt-2">Digital PDF · {o.pages} pages · {o.status}</p>
@@ -111,10 +111,10 @@ export function DossierAccount({ section, data, countries, browse, select, prela
               </div>
             </details>}
             <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
-            {!library && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-sm">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
-            {library ? <button type="button" className={button} disabled={!!busy} onClick={() => download(o)}>
+            {!library && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-xs leading-relaxed bg-amber-50 border border-amber-100 text-amber-950 rounded-xl p-3">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
+            {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>
               <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
-            </button> : o.status === 'Ready' && <button type="button" className={button} onClick={() => { setSelected(o.id); select('library'); }}>View in My Library</button>}
+            </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.id); select('library'); }}>View in My Library</button>}
             {library && error === o.id && <p role="alert">Download unavailable. Please try again or contact hola@refirely.com.</p>}
           </div>
         </article>;

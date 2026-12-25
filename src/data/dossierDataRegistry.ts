@@ -20,7 +20,7 @@ export interface CanonicalExchangeRate {
  */
 export const CANONICAL_EXCHANGE_RATES: Record<string, CanonicalExchangeRate> = {
   portugal: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
-  spain: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
+  spain: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
   thailand: { rate: 34.2, symbol: '฿', code: 'THB', name: 'Thai Baht', dateChecked: '2026-12-22', source: 'Bank of Thailand weighted-average interbank rate (~34.197 THB/USD on Dec 21, 2026: https://www.bot.or.th/en/statistics/exchange-rate.html)', verified: true },
   'costa-rica': { rate: 520, symbol: '₡', code: 'CRC', name: 'Costa Rican Colón', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
   panama: { rate: 1.0, symbol: '$', code: 'USD', name: 'US Dollar', dateChecked: '2026-12-22', source: 'USD legal tender (1:1 peg)', verified: true },
@@ -67,6 +67,7 @@ const DEFAULT_ADVISORY_PORTALS =
   'https://www.gov.uk/foreign-travel-advice';
 
 export const GOVERNMENT_TRAVEL_ADVISORIES: Record<string, TravelAdvisoryEntry> = {
+  spain:{level:'Pickpocketing and distraction theft',summary:'Keep bags in sight at stations, crowded attractions and outdoor tables. Call 112 for an emergency.',borderStatus:'Check Schengen days and passport requirements before departure.',dateChecked:'2026-12-25',status:'verified',sourceName:'UK FCDO, Spain',sourceUrl:'https://www.gov.uk/foreign-travel-advice/spain/safety-and-security'},
   portugal:{level:'Street crime and nightlife precautions',summary:'Secure valuables on crowded transport and at tram stops. Keep your drink in sight. For immediate danger call 112.',borderStatus:'Check current entry requirements for your passport before departing.',dateChecked:'2026-12-25',status:'verified',sourceName:'UK FCDO, Portugal',sourceUrl:'https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security'},
   thailand: {
     level: 'Regional warnings active — avoid essential-only border & Deep South zones',
@@ -105,6 +106,7 @@ export interface RoadSafetyEntry {
 }
 
 export const ROAD_SAFETY_DATA: Record<string, RoadSafetyEntry> = {
+  spain:{deathsPer100k:3.7,year:2024,sourceName:'Eurostat tran_sf_roadus, 37 per million divided by 10',sourceUrl:'https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table',status:'verified',note:'National road deaths per 100,000 residents. Local risk varies.'},
   portugal:{deathsPer100k:5.8,year:2024,sourceName:'Eurostat tran_sf_roadus, 58 per million divided by 10',sourceUrl:'https://ec.europa.eu/eurostat/databrowser/view/tran_sf_roadus/default/table',status:'verified',note:'2024 national rate. No neighbourhood inference.'},
   thailand: {
     deathsPer100k: 25.4,
@@ -169,6 +171,11 @@ export interface DossierLicenseAudit {
  * commercial license verification before paid distribution.
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
+  if(country.id==='spain') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
+    'ReFIREly monthly budgets in EUR for one / two adults: rent 1100 / 1540, groceries 300 / 525, utilities 140 / 180, health 180 / 360, meals out 90 / 180, transport 60 / 120. Total 1870 / 2905 before tax and irregular costs. Replace these allowances with quotes.',
+    'Prepared by the author using data extracted from the INE website: www.ine.es. Household Budget Survey (25 Jun 2026), Rental Housing Price Index (11 May 2026) and Urban Indicators table 69302 (21 Oct 2026). CC BY 4.0. Historical rents cover existing primary homes, not new listings.',
+    'Alhambra, Granada. Jebulon, Wikimedia Commons, CC0 1.0.'
+  ]};
   if(country.id==='portugal') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
     'ReFIREly monthly scenarios in EUR, single / couple: rent 1000 / 1400, groceries 280 / 490, utilities 150 / 180, health 150 / 300, meals out 80 / 160 and transport 50 / 100. Totals 1710 / 2630 before periodic costs. Obtain quotes for local services and medical care.',
     'Lisbon by Deensel, Wikimedia Commons (cropped), CC BY 2.0. See cover credit.'

@@ -1057,9 +1057,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-rose-900 via-slate-900 to-indigo-950',
   },
   'spain': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/960px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Toit_salle_Abencerrages_Alhambra_Espagne.jpg/960px-Toit_salle_Abencerrages_Alhambra_Espagne.jpg',
-    landmarkLabel: 'Barcelona, Alhambra & San Sebastián',
+    photoUrl: '/assets/countries/spain.jpg',
+    fallbackPhotoUrl: '/assets/countries/spain.jpg',
+    landmarkLabel: 'Hall of the Abencerrajes, Alhambra · Granada',
     gradientFallback: 'from-cyan-800 via-teal-950 to-slate-900',
   },
   'sri-lanka': {

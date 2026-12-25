@@ -2,6 +2,7 @@ import { Country } from '../types';
 import { getCountryHealthcareProfile } from './countryHealthcare';
 
 export type EnglishOperatorStatus =
+  | 'Language availability varies'
   | '24/7 Direct English Operators'
   | 'English Transfer / Dedicated Tourist Line'
   | 'Local Language Primary — Use Tourist Line / Hotel';
@@ -86,15 +87,15 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
   },
   spain: {
     code: '+34',
-    police: '112 / 091 (National) / 092 (Local)',
-    ambulance: '112 / 061',
-    fire: '112 / 080',
-    touristLine: '902 102 112 (SATE Police English Line)',
-    touristNote: 'SATE provides multilingual phone assistance for foreign victims (thefts, lost passports) in English, French, German & Italian.',
+    police: '112 / 091',
+    ambulance: '112',
+    fire: '112',
+    touristLine: 'Local police station',
+    touristNote: 'Ask local police for a theft report and contact your consulate if a passport is lost.',
     womenCrisis: '016 (24/7 Free Confidential Women’s Line — English available)',
-    englishStatus: '24/7 Direct English Operators',
+    englishStatus: 'Language availability varies',
     englishOverview:
-      '112 connects directly to English-trained dispatchers across Spain. SATE (902 102 112) helps file English police reports (*denuncia*) needed for passport replacement and travel insurance.',
+      'Call 112 for urgent assistance. State your town and address first. Ask for an interpreter if needed.',
   },
   france: {
     code: '+33',

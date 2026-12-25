@@ -118,16 +118,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'banking',
       categoryLabel: 'Banking & Money',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'You must obtain a Número de Identidad de Extranjero (NIE). You initially open a "Cuenta No Residente" with passport and NIE, which later converts to a resident account once your TIE card is issued.',
-      detailedAnswer: 'In Spain, you cannot rent an apartment, set up electricity, or complete immigration filings without an NIE (tax identification number). Major banks like Banco Sabadell, CaixaBank, and BBVA allow foreigners to open non-resident accounts (*cuenta para no residentes*). Once your Non-Lucrative Visa (NLV) is approved and you receive your physical biometric residence card (TIE), you must visit your bank branch to convert the account into a resident account; otherwise, non-resident accounts incur hefty biannual maintenance and anti-money laundering certification fees. FATCA forms and evidence of pension origins are mandatory.',
-      actionableChecklist: [
-        'Apply for your NIE at the Spanish consulate in your home country or upon arrival via the National Police',
-        'Open an account at an expat-friendly bank (e.g., Sabadell Key Account or CaixaBank HolaBank) offering English digital interfaces',
-        'Update your banking status from non-resident to resident within 30 days of receiving your physical TIE card',
-        'Use transfer platforms like Wise or Revolut to avoid Spanish interbank incoming wire fees'
-      ],
+      shortSummary: 'Banks decide which documents they accept. An NIE identifies a foreign national. It does not grant residence.',
+      detailedAnswer: 'Ask two banks for a written checklist for your status. Confirm whether a non-resident account can be converted, which documents need translation and the total cost of card and transfer services.',
+      actionableChecklist: ['Confirm identity and address requirements.', 'Bring proof of pension or savings and tax residence.', 'Update your status with the bank when it changes.'],
       keyAgenciesOrForms: ['Comisaría General de Extranjería (NIE/TIE)', 'Banco Sabadell / CaixaBank / BBVA', 'Modelo 790 Codigo 012'],
-      estimatedResolutionTime: '2 to 3 weeks'
+      estimatedResolutionTime: 'Confirm timing with the responsible office',
     },
     {
       id: 'es-tax-residency',
@@ -135,16 +130,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'taxes',
       categoryLabel: 'Taxes & Residency',
       hurdleSeverity: 'High',
-      shortSummary: 'Residing in Spain for >183 days makes you a worldwide tax resident. Government pensions (civil service, military) remain taxable only in the home country, while private pensions/401(k) are taxable in Spain under progressive rates.',
-      detailedAnswer: 'Under Spanish law, living in Spain for more than 183 days in a calendar year triggers worldwide tax residency (IRPF). The Spain-US / Spain-UK Double Tax Treaty provides a crucial distinction: government-service pensions (e.g., US federal civil service, military retirement, UK government service) are taxed exclusively by the source country, though Spain uses the amount to calculate the progressive rate bracket. Private pensions, 401(k), IRAs, and Social Security are taxable in Spain as general income. Regarding Spain’s Wealth Tax (*Impuesto sobre el Patrimonio*) and Solidarity Tax: autonomous communities like Andalusia and Madrid offer a 100% regional rebate, effectively zeroing out the regional wealth tax for assets up to €3M.',
-      actionableChecklist: [
-        'Strategically choose your autonomous region: Andalusia (Costa del Sol, Seville) and Madrid offer generous wealth tax allowances',
-        'File Modelo 720 (declaration of overseas assets exceeding €50,000 in accounts, real estate, or securities) before March 31 of your second year',
-        'Engage a qualified Spanish *asesor fiscal* (tax accountant) before relocating to structure pension drawdowns and asset distributions',
-        'Ensure you claim foreign tax credits in your home jurisdiction to eliminate duplicate levies'
-      ],
+      shortSummary: 'Spain generally taxes residents on worldwide income. A pension can fall under a specific treaty article.',
+      detailedAnswer: 'Count days by calendar year. Spanish economic interests, family circumstances and treaty tie-breakers can matter even below 184 days. Separate government service, social security and private pensions. Wealth, solidarity and reporting obligations are separate tests.',
+      actionableChecklist: ['Map assets, acquisition costs and pension payers before moving.', 'Check both countries and the applicable treaty with an adviser.', 'Check regional rules and foreign asset declarations each year.'],
       keyAgenciesOrForms: ['Agencia Tributaria (Hacienda)', 'Modelo 720 (Overseas Assets)', 'Modelo 100 (IRPF Annual Return)'],
-      estimatedResolutionTime: 'Pre-move planning required; annual declaration April to June'
+      estimatedResolutionTime: 'Confirm timing with the responsible office',
     },
     {
       id: 'es-language-gestor',
@@ -152,16 +142,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'language',
       categoryLabel: 'Language & Bureaucracy',
       hurdleSeverity: 'High',
-      shortSummary: 'Yes, hiring a licensed "Gestor Administrativo" is virtually indispensable for securing police appointments (Citas Previas), padrón registration, and vehicle or healthcare paperwork.',
-      detailedAnswer: 'Spanish bureaucracy is notorious for its online appointment bottleneck (*Cita Previa*) for immigration cards (TIE) and local municipality registrations (*Empadronamiento*). Civil servants in Extranjería offices and town halls rarely speak English and are legally required to conduct administrative interviews in Castilian Spanish. A *Gestor Administrativo* is a state-licensed professional with official access to digital portals, certified to submit legal documents, book priority appointments, and interface with town halls on your behalf.',
-      actionableChecklist: [
-        'Budget €300–€600 for a reputable English-speaking gestor to manage your town hall padrón and police fingerprinting (huellas)',
-        'Have all foreign documents apostilled and translated by an official Spanish *Traductor Jurado* (sworn translator)',
-        'Carry physical photocopies of every single document, passport, and payment receipt (Modelo 790) to every in-person appointment',
-        'Enroll in language classes: Spanish immersion is expected for everyday social life, dining, and tradespeople outside resort zones'
-      ],
+      shortSummary: 'A gestor can help with forms and appointments. Many steps can also be handled directly.',
+      detailedAnswer: 'Ask for a written scope and an itemised fee including translations. Use the municipal office for registration instructions. Seek a qualified professional for disputed tax or immigration matters.',
+      actionableChecklist: ['Identify the agency and obtain its checklist.', 'Confirm representation requirements.', 'Keep submission receipts and control of digital credentials.'],
       keyAgenciesOrForms: ['Colegio de Gestores Administrativos', 'Extranjería (Cita Previa)', 'Ayuntamiento (Certificado de Empadronamiento)'],
-      estimatedResolutionTime: 'Ongoing support during the first 6 months'
+      estimatedResolutionTime: 'Confirm timing with the responsible office',
     },
     {
       id: 'es-healthcare-convenio',
@@ -169,16 +154,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'healthcare',
       categoryLabel: 'Healthcare & Prescriptions',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'Non-Lucrative Visa holders must maintain zero-copay private health insurance for year one. After 12 months of continuous residency, you can buy into the public health system via the Convenio Especial.',
-      detailedAnswer: 'For Non-Lucrative Visa approval, consulates mandate a comprehensive private insurance policy from an insurer licensed in Spain (e.g., Sanitas, Adeslas, DKV, or Asisa) with zero copays, zero deductibles, and no waiting periods. While Medicare is non-functional in Spain, Spanish private medicine is world-class and costs roughly €90–€180/month for seniors. Once you have lived in Spain legally for at least one continuous year and have your padrón registered, you become eligible for the *Convenio Especial*, a program allowing foreign retirees to pay roughly €60/month (under 65) or €157/month (65+) into the state public system (SNS) to cover all medical care without pre-existing condition exclusions.',
-      actionableChecklist: [
-        'Select a zero-copay policy from Sanitas or Adeslas specifically drafted for the Spanish consulate NLV requirement',
-        'Maintain continuous *padrón* registration in your municipality, as 12 months on the padrón is mandatory for Convenio Especial qualification',
-        'Bring detailed medical histories and physician notes translated into Spanish for any chronic health conditions',
-        'Local Spanish pharmacies can fulfill prescriptions using European chemical names (principio activo)'
-      ],
+      shortSummary: 'Check public entitlement before purchasing cover. Keep valid insurance until replacement coverage is confirmed.',
+      detailedAnswer: 'For the special agreement, verify one continuous year of effective residence immediately before application, municipal registration and no other public entitlement. Basic monthly fees are EUR 60 below age 65 and EUR 157 from 65. Regional additions and prescription costs may apply.',
+      actionableChecklist: ['Check your consulate’s insurance rules, including acceptable public cover.', 'Ask the regional service which documents establish residence.', 'Confirm exclusions and the effective date in writing.'],
       keyAgenciesOrForms: ['Sistema Nacional de Salud (SNS)', 'Convenio Especial de Prestación de Asistencia Sanitaria', 'Sanitas / Adeslas'],
-      estimatedResolutionTime: 'Private coverage immediately; Convenio Especial eligible after 12 months'
+      estimatedResolutionTime: 'Confirm timing with the responsible office',
     },
     {
       id: 'es-housing-padron',
@@ -186,16 +166,11 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'housing',
       categoryLabel: 'Housing & Settling In',
       hurdleSeverity: 'Low',
-      shortSummary: 'The Empadronamiento is the local municipal registry of residents. You cannot get your TIE card, register for healthcare, buy a car, or enroll in classes without it.',
-      detailedAnswer: 'Within days of leasing an apartment in Spain, you must visit the local Town Hall (*Ayuntamiento*) with your signed lease contract (minimum 6 months or 1 year) and the landlord’s authorization to obtain a *Certificado de Empadronamiento* (colloquially called the *padrón*). Spanish authorities consider this the only valid proof of your habitual address. Without a padrón certificate issued within the last 90 days, the National Police will immediately cancel your biometric TIE card appointment.',
-      actionableChecklist: [
-        'Ensure your rental contract explicitly grants you permission to register on the municipal padrón',
-        'Obtain 2 to 3 original stamped copies of your padrón certificate from the Ayuntamiento',
-        'Remember that padrón certificates are legally valid for only 3 months from issuance for immigration procedures',
-        'Always rent for your first year in Spain to test regional climates before buying property'
-      ],
+      shortSummary: 'The padrón records where you usually live. It is distinct from immigration permission.',
+      detailedAnswer: 'Ask the local council for current evidence requirements. A rental contract, proof of occupancy or owner authorisation may be requested. A registration certificate can help support health or school applications.',
+      actionableChecklist: ['Check the appointment process with your town hall.', 'Bring identity and address evidence.', 'Request a certificate and check renewal requirements.'],
       keyAgenciesOrForms: ['Ayuntamiento (Oficina de Atención Ciudadana)', 'Certificado de Empadronamiento', 'Contrato de Arrendamiento'],
-      estimatedResolutionTime: '1 to 5 business days depending on town hall appointment availability'
+      estimatedResolutionTime: 'Confirm timing with the responsible office',
     }
   ],
 

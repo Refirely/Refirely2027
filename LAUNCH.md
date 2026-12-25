@@ -187,3 +187,11 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - A deployed webhook mail claim safeguards and recovery visibility. Scheduled recovery, production backups, alert routing and a restore drill are still inactive. Owner approval needed before new billable resources or permission grants. Keep old payment windows closed. A stale checkout may still collect money. Review duplicate captures manually.
 - B deployed one-time multi-country catalogue with admin draft, publish and pause, revision checking, price and PDF snapshots, private delivery and public samples. [Release instructions](ops/commercial-release.md). Offline staging plan tool passed synthetic 41/6/1 page checks and rejected swapped inputs. Next gate is a real reviewed edition with file-scoped read access and live admin acceptance. The first real non-Portugal purchase and email remain untested. No subscription activation or broader storage access.
 - Research priorities are Spain then Thailand. Resolve independent cost evidence, visa and tax wording and media clearance before any release. No changes to public research for those countries.
+
+## Spain v2.7 published for review · sales closed
+
+- Firebase Hosting index-CYjGOXf_.js built 547 routes. All 12 apex and www probes passed. Live Spain shows €1,870 and €2,905 scenarios. Portugal billing selector and three launch prices verified without payment.
+- Only Spain changed among 209 country editions. Firestore revision 1 matched the release hash. Preserved revision 0 after checking v2.6 and absence of a pending draft.
+- Master 37 pages, preview 6 and contents 1. Matched 34 core sections and page references. India 39 and Brazil 38 pages each passed 35-section checks. No Numbeo matches in the five PDFs. Verified checksums and denied anonymous access for all three neutral files in private research-review storage.
+- Shared interface styling documented in AGENTS.md. Admin visual checks used simulated data. Review legacy exports and approve edition before Spain sales.
+- [Spain sources](ops/spain-v27.md) · [Costs](ops/spain-costs.md) · [Thailand follow-up](ops/thailand-followup.md). Thai rents and insurance remain open.
