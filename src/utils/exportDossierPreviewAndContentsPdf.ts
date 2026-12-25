@@ -210,7 +210,7 @@ export function buildMajorChapterIndex(
     push(
       '07',
       'Living Costs, Budget & Taxes',
-      3,
+      4,
       'Living costs, annual budget, banking, transfers and tax rules.',
       true
     );
