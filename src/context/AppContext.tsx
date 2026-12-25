@@ -4465,7 +4465,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setRegisteredAccounts(updatedAccounts);
       const activeAccToSync = updatedAccounts.find(a => a.id === activeId);
       if (activeAccToSync) {
-        await syncSingleAccountToFirestore(activeAccToSync).catch(() => {});
+        // A stalled Firestore write must not prevent sign-out on a shared device.
+        await Promise.race([syncSingleAccountToFirestore(activeAccToSync).catch(() => false), new Promise(resolve => setTimeout(resolve, 4000))]);
       }
       try {
         localStorage.setItem(`${LOCAL_STORAGE_KEY}_registered_accounts`, JSON.stringify(updatedAccounts));
