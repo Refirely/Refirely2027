@@ -6,7 +6,9 @@
 
 - Main 5722c44 deployed successfully through Pages workflow 51779927321. Cloud Run commerce-live-api-00005-bxt serves 100% of traffic. Checkout false and sales catalogue empty.
 - Bucket has uniform access and public access prevention enforced. Confirmed conditional storage.objectCreator binding limited to research-review/ with .pdf suffix. Existing read permission unchanged. No delete or overwrite grant.
-- TypeScript, 209 edition checks and emulator tests passed. Live admin acceptance pending verified Google sign-in and first publication. The local-only dashboard session correctly failed closed.
+- TypeScript, 209 edition checks and emulator tests passed. Verified the local-only dashboard session failed closed. Google sign-in restored verified access.
+- Live acceptance passed. Portugal v2.8 draft changed only the tagline. The public changes endpoint stayed empty until confirmation. Publication produced v2.8.1 with one historical revision. A new website tab showed the new wording, date and edition. The public API returned no private archive metadata.
+- Verified authenticated Cloud Storage downloads against Firestore SHA-256 values and extracted text. Master 43 pages and preview 6 pages both showed the revised tagline and version. The one-page contents showed the same version. Anonymous requests denied (403, 403, 401 respectively). Checkout remained disabled. No live rollback or payment test. Production archive covers confirmed CMS publications and restores, not Git changes. Keep the editor open until success.
 
 ## Phase 4 and Portugal v2.8 · 25 December 2026
 
