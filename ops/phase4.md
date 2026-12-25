@@ -1,0 +1,11 @@
+# Private archive deployment and recovery
+
+The admin publication path generates the Master, six-page preview and contents from the saved draft or restored snapshot using the existing renderer. The browser must remain open through confirmation. All three carry the next revision and UTC edition date. Only neutral files are shared. Individual passport and residence selections stay out of this archive. The service checks the verified administrator, revision token, source hash, version, date and basic PDF structure. It uploads new objects with ifGenerationMatch=0 before committing the public change and private archive manifest in Firestore. Existing purchases and the approved sales catalogue are independent.
+
+Before activation, obtain approval for storage.objects.create on the private bucket, conditioned on the research-review/ object prefix for commerce-live-api@refirely2026.iam.gserviceaccount.com. Do not grant overwrite, delete, public access or bucket-wide privileges. Check public access prevention and uniform access. After approval, deploy the matching Cloud Run service and CMS ResearchEditor together. A mismatched client will not be able to publish. Preserve all other service configuration. Roll back both together on failure.
+
+Acceptance checks
+
+1. Run python3 tools/check-archive.py and python3 tools/check-residence.py, then the country tests with FIRESTORE_EMULATOR_HOST pointing to localhost. Storage is simulated in those tests.
+2. Verify the live editor can save a private draft. Publish a genuine reviewed change. Verify three objects in the version prefix, hashes against the private manifest, content, formats, dates, edition label and updated data on the website. Confirm no archive metadata in the public changes endpoint. Verify checkout remains disabled.
+3. If publishing fails, reload before retrying. Storage may contain unreferenced partial uploads if a write fails or another editor wins the race. Compare manifests before any separate cleanup. No automatic deletion. Requests above 28 MB including base64 are rejected. Admin changes in the nine supported fields and restores are covered. Source-code edits and external database writes do not invoke this browser workflow.
