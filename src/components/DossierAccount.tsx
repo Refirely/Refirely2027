@@ -82,8 +82,8 @@ export function DossierAccount({ section, data, countries, browse, select, prela
     {prelaunch ? <div className="space-y-3 text-sm text-slate-600">
       {library ? <button type="button" className={button} onClick={browse}>Browse country dossiers →</button> :
       <div className="rounded-2xl bg-indigo-50 p-5 space-y-2">
-        <h3 className="font-bold text-indigo-950">Paid checkout is coming soon</h3>
-        <p>Once sales open, this is where you’ll find order details and links to your purchased PDFs. Free downloads and bookmarks don’t create orders.</p>
+        <h3 className="font-bold text-indigo-950">Order history unavailable</h3>
+        <p>Please try again later. Free downloads and bookmarks don’t create orders.</p>
         <a className="inline-block font-bold text-indigo-700 hover:underline" href="/delivery-policy">How digital delivery works →</a>
       </div>}
       <div className="flex flex-wrap gap-x-5 gap-y-2 font-semibold text-indigo-700">

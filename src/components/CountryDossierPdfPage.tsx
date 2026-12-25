@@ -1,3 +1,4 @@
+import {PortugalOffer} from './PortugalOffer';
 import {ResidenceFields,useResidence} from './ResidenceFields';
 import {SaveEdition} from './ReadingList';
 import React, { useState, useMemo, useEffect } from 'react';
@@ -107,6 +108,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   );
 
   const activeCurrencyPrice = resolvedProduct.prices[dossierDisplayCurrency];
+  const portugal = country.id === 'portugal';
   const isFreeByAccessMode =
     resolvedProduct.accessMode === 'public_free' ||
     resolvedProduct.accessMode === 'registered_free';
@@ -541,6 +543,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   });
 
   const handleDownloadPdf = async () => {
+    if(portugal){document.getElementById('portugal-offer')?.scrollIntoView({block:'center'});return;}
     if (isFullPdfDisabled) return;
     if (isPublicFreeMode || isOwnerAdmin) {
       await executeAuthorizedPdfDownload(true);
@@ -623,7 +626,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <nav className="flex flex-wrap gap-x-4 gap-y-1 py-2 text-sm font-bold" aria-label="Dossier navigation">
             <a href="/dossiers" className="inline-flex items-center gap-1 text-indigo-700 hover:underline"><ArrowLeft size={16}/> Dossier store</a>
             <a href={'/country/'+encodeURIComponent(country.id)} className="text-teal-800 hover:underline">{country.name} country guide →</a>
-            {country.id==='portugal'&&<a className="text-indigo-800 underline" href="/dossiers#portugal-offer">Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49 →</a>}
+            {country.id==='portugal'&&<a className="text-indigo-800 underline" href="#portugal-offer">Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49 →</a>}
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -631,7 +634,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.updated}</span>
             <span aria-hidden="true">·</span>
-            <span className="font-semibold text-slate-800">About {estimatedPageCount} pages</span>
+            <span className="font-semibold text-slate-800">{portugal ? '41 pages' : `About ${estimatedPageCount} pages`}</span>
           </div>
         </div>
       </div>
@@ -648,9 +651,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <div className="lg:col-span-5 flex flex-col items-center">
               <DossierBookShowcase
                 country={country}
-                pageCount={estimatedPageCount}
+                pageCount={portugal ? 41 : estimatedPageCount}
                 variant="cover"
-                coverSubtitle={resolvedProduct.editionLabel}
+                coverSubtitle={portugal ? 'Master' : resolvedProduct.editionLabel}
                 onOpenEdition={handleDownloadPdf}
               />
               <div className="mt-6 w-full max-w-sm rounded-2xl bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 p-5 text-white">
@@ -660,7 +663,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <li><strong className="text-amber-200">Healthcare</strong> · Routine care, insurance and emergency contacts</li>
                   <li><strong className="text-amber-200">Living costs</strong> · Compare single and couple budgets across three lifestyles</li>
                 </ul>
-                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">Choose chapters for your PDF ↓</a>
+                <a href="#chapters" className="text-sm font-bold text-teal-200 hover:underline">{portugal ? 'Explore the chapters ↓' : 'Choose chapters for your PDF ↓'}</a>
               </div>
             </div>
 
@@ -676,7 +679,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     className="w-7 h-5 rounded-[2px] ring-1 ring-slate-200 shrink-0"
                   />
                   <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-700">
-                    {country.region} · {resolvedProduct.editionLabel}
+                    {country.region} · {portugal ? 'Master' : resolvedProduct.editionLabel}
                   </span>
                 </div>
 
@@ -691,24 +694,31 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
                 {/* Quiet editorial metadata strip */}
                 <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2.5 gap-y-1 text-xs font-medium text-slate-600 pt-1">
-                  <span className="font-semibold text-slate-900">About {estimatedPageCount} pages</span>
+                  <span className="font-semibold text-slate-900">{portugal ? '41 pages' : `About ${estimatedPageCount} pages`}</span>
+                  {!portugal && <>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>{activeSectionsCount} Modules Selected</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>A4 Vector PDF</span>
                   <span aria-hidden="true" className="text-slate-300">·</span>
                   <span>Font: {activePdfFontInfo.label}</span>
+                  </>}
                 </div>
               </div>
 
               {/* Action Card */}
               <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
+                {portugal ? (
+                  <div id="portugal-offer" className="scroll-mt-24">
+                    <PortugalOffer />
+                  </div>
+                ) : <>
                 {/* Commercial Edition & Pricing Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
                   <div className="min-w-0 space-y-0.5">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-extrabold text-slate-900">
-                        {resolvedProduct.editionLabel}
+                        {portugal ? 'Master' : resolvedProduct.editionLabel}
                       </span>
                       {resolvedProduct.badge && (
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
@@ -927,6 +937,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       : `Unlock & Download PDF (Free)`}
                   </span>
                 </motion.button>
+                </>}
 
                 <p className="text-sm font-bold text-slate-800">Try a sample without signing in</p>
                 <p className="text-xs text-slate-600 leading-relaxed">Read six illustrated pages or download the one-page contents list to check which chapters you need.</p>
@@ -963,6 +974,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     </span>
                   </button>
 
+                  {!portugal && (
                   <button
                     type="button"
                     onClick={handleBrowserPrint}
@@ -972,6 +984,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     <Printer className="w-3.5 h-3.5 text-slate-500 shrink-0" />
                     <span>Print View</span>
                   </button>
+                  )}
                 </div>
 
                 {exportError && (
@@ -979,6 +992,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 )}
 
                 <SaveEdition id={country.id} name={country.name}/>
+                {!portugal && <>
                 {exportSuccess ? (
                   <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
                     <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -998,6 +1012,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     </span>
                   </div>
                 )}
+                </>}
               </div>
             </div>
           </div>
@@ -1021,7 +1036,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           <div className="md:border-l md:border-slate-200 md:pl-6">
             <h2 className="font-bold text-slate-900">Comparing several destinations?</h2>
             <p className="my-2 text-sm leading-relaxed text-slate-600">
-              Compare the proposed one-time purchase for {country.name} with monthly and annual plans covering 209 destinations. Paid checkout is coming soon.
+              {portugal ? 'Portugal Master is a one-time purchase. No subscription is required.' : <>Compare the proposed one-time purchase for {country.name} with monthly and annual plans covering 209 destinations. Paid checkout is coming soon.</>}
             </p>
             <a className="text-sm font-bold text-indigo-700 hover:underline" href="/pricing">Compare membership plans →</a>
           </div>
@@ -1112,7 +1127,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               <div className="flex items-center gap-2 text-indigo-700">
                 <SlidersHorizontal className="w-4 h-4 shrink-0" />
                 <span className="text-xs font-bold uppercase tracking-[0.14em]">
-                  Table of Contents &amp; Custom Chapters
+                  {portugal ? 'Chapter overview' : 'Table of Contents & Custom Chapters'}
                 </span>
               </div>
               <h2 className="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">
@@ -1120,6 +1135,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               </h2>
             </div>
 
+            {!portugal && (
             <button
               type="button"
               onClick={selectAllChapters}
@@ -1127,6 +1143,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             >
               Select All ({activeSectionsCount}/{chapterItems.length})
             </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1141,12 +1158,14 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       : 'bg-slate-50/70 border-slate-200/80 opacity-65 hover:opacity-90'
                   }`}
                 >
+                  {!portugal && (
                   <input
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleOption(item.key)}
                     className="sr-only"
                   />
+                  )}
                   <span
                     className={`mt-0.5 w-5 h-5 rounded-md flex items-center justify-center border shrink-0 transition-colors ${
                       checked
@@ -1198,9 +1217,10 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               {country.name} Dossier
             </p>
             <p className="text-[11px] text-slate-500 truncate">
-              About {estimatedPageCount} pages · {activeSectionsCount} modules
+              {portugal ? 'Master · 41 pages' : `About ${estimatedPageCount} pages · ${activeSectionsCount} modules`}
             </p>
           </div>
+          {portugal ? <a href="#portugal-offer" className="rounded-xl bg-teal-800 text-white font-bold text-sm px-4 py-3">View offer</a> : (
           <button
             type="button"
             onClick={handleDownloadPdf}
@@ -1224,6 +1244,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 : 'Download PDF'}
             </span>
           </button>
+          )}
         </div>
       </div>
     </div>

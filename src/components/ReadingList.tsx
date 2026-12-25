@@ -67,8 +67,8 @@ export function ReadingList({dashboard=false}:{dashboard?:boolean}){
     </div>
     {dashboard && <div className="mt-5 border-t border-slate-100 pt-4">
       <h3 className="font-bold text-slate-900">Purchase history</h3>
-      <p className="text-sm text-slate-600 mt-1">Paid checkout is coming soon. Confirmed orders and receipts will appear here after launch. Free downloads and saved titles do not count as purchases.</p>
-      <a className="inline-block mt-3 text-sm font-bold text-indigo-700 hover:underline" href="/pricing">Preview membership benefits →</a>
+      <p className="text-sm text-slate-600 mt-1">Find confirmed orders in My Purchases and purchased PDFs in My Library. Free downloads and saved titles do not count as purchases.</p>
+      <a className="inline-block mt-3 text-sm font-bold text-indigo-700 hover:underline" href="/dashboard#purchases">View my purchases →</a>
     </div>}
   </section>;
 }

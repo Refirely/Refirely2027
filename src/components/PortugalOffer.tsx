@@ -9,6 +9,7 @@ import {useApp} from '../context/AppContext';
 export function PortugalOffer(){
  const {loginWithGoogle}=useApp();
  const [buyer,setBuyer]=useState('');
+ const [attempt,retry]=useState(0);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
  const [order,setOrder]=useState('');
@@ -25,16 +26,24 @@ export function PortugalOffer(){
      setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
-         const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
+         const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
          const offer=r.ok?await r.json():null;
-         if(current&&auth.currentUser?.uid===user.uid)setBuyer(offer?.owned?'owned':offer?.available?user.uid:'');
-       }else if(!test&&!user&&current&&(await (await fetch(accountOrigin+'/health')).json()).checkout&&current&&!auth.currentUser)setBuyer('login');
-     }catch{ /* No offer when the service is unavailable. */ }
+         if(current&&auth.currentUser?.uid===user.uid)setBuyer(offer?.owned?'owned':offer?.available?user.uid:'unavailable');
+        }else if(!test&&!user){
+         const r=await fetch(accountOrigin+'/health',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+         const open=r.ok&&(await r.json()).checkout;
+         if(current&&!auth.currentUser)setBuyer(open?'login':'unavailable');
+       }else if(current)setBuyer('unavailable');
+     }catch{if(current&&auth.currentUser===user)setBuyer('unavailable')}
    });
    return ()=>{current=false;stop()};
- },[endpoint]);
- if(buyer==='owned')return <a className="inline-block bg-white text-teal-900 p-4 rounded-xl font-bold" href="/dashboard#purchases">Portugal Master · View purchase status →</a>;
- if(!buyer)return null;
+ },[endpoint,attempt]);
+ if(buyer==='unavailable')return <div role="status" className="rounded-xl bg-white text-slate-900 p-4">Checkout unavailable. <button type="button" className="font-bold underline" onClick={()=>retry(n=>n+1)}>Try again</button> · <a href="/dashboard#library">My Library</a></div>;
+ if(buyer==='owned')return <div className="rounded-2xl bg-white text-slate-900 p-5 space-y-3">
+ <p className="font-bold text-teal-800">Portugal Master · 41 pages</p>
+ <a className="inline-block rounded-xl bg-teal-800 text-white px-5 py-3 font-bold" href="/dashboard#library">Open My Library</a>
+ <a className="inline-block px-3 underline" href="/dashboard#purchases">View purchase status</a></div>;
+ if(!buyer)return <p role="status" className="text-sm rounded-xl bg-white text-slate-800 p-4">Checking Portugal Master availability…</p>;
  async function checkout(){
    if(buyer==='login'){await loginWithGoogle();return}
    const user=auth.currentUser;
@@ -107,7 +116,7 @@ export function PortugalOffer(){
  {!test&&<a className="inline-block underline font-semibold" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Portugal Master '+order)}>Contact support</a>}
  </div>:<>
  <p className="text-sm">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
- <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy':busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
+ <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="bg-teal-800 text-white font-bold px-5 py-3 rounded-xl">{buyer==='login'?'Sign in to buy Portugal Master':busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
  <a className="inline-block px-3 underline" href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'}</a>
  </section>;
 }

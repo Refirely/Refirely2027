@@ -39,7 +39,8 @@ type StorefrontSort = 'featured' | 'name-asc' | 'price-asc' | 'price-desc' | 'do
 const INITIAL_GRID_COUNT = 24;
 
 function estimateQuickPageCount(countryId: string): number {
-  if (countryId === 'portugal' || countryId === 'thailand') return 40;
+  if (countryId === 'portugal') return 41;
+  if (countryId === 'thailand') return 40;
   return 36;
 }
 
@@ -50,12 +51,13 @@ const StorefrontBookCard: React.FC<{
   onOpen: () => void;
 }> = ({ product, currency, index, onOpen }) => {
   const { country } = product;
+  const portugal = product.countryId === 'portugal';
   const priceInfo = product.prices[currency];
   const freeAccess = product.accessMode === 'public_free' || product.accessMode === 'registered_free';
   const isPaidHolding =
     product.accessMode === 'paid_premium' && !priceInfo.isFree && !product.isCheckoutReady;
 
-  const ctaLabel =
+  const ctaLabel = portugal ? "View Portugal Master" :
     product.accessMode === 'public_free'
       ? 'Open free edition'
       : product.accessMode === 'registered_free'
@@ -68,7 +70,7 @@ const StorefrontBookCard: React.FC<{
       ? 'View edition'
       : 'Preview edition';
 
-  const badgeText =
+  const badgeText = portugal ? "Launch offer" :
     product.badge ||
     (!freeAccess && priceInfo.hasPromoDiscount && priceInfo.promoLabel
       ? priceInfo.promoLabel
@@ -87,7 +89,7 @@ const StorefrontBookCard: React.FC<{
           pageCount={estimateQuickPageCount(country.id)}
           variant="shelf"
           onOpenEdition={onOpen}
-          coverSubtitle={product.editionLabel}
+          coverSubtitle={portugal ? 'Master' : product.editionLabel}
           badgeText={badgeText}
           floatDelay={floatDelay}
         />
@@ -107,17 +109,17 @@ const StorefrontBookCard: React.FC<{
               priceInfo.isFree ? 'text-emerald-700' : 'text-slate-900'
             }`}
           >
-            {formatDossierPrice(priceInfo.effective, currency)}
+            {portugal ? ({INR:'₹999',USD:'US$17.49',EUR:'€17.49'} as Record<string,string>)[currency] || 'View pricing' : formatDossierPrice(priceInfo.effective, currency)}
           </span>
-          {!freeAccess && priceInfo.hasPromoDiscount && (
+          {!portugal && !freeAccess && priceInfo.hasPromoDiscount && (
             <span className="text-[11px] text-slate-400 line-through tabular-nums font-mono">
               {formatDossierPrice(priceInfo.base, currency)}
             </span>
           )}
         </div>
 
-        <p className="text-xs text-slate-600 font-medium">{product.countryId==='portugal'?'Member edition':product.editionLabel} · Digital PDF</p>
-        {isPaidHolding && (
+        <p className="text-xs text-slate-600 font-medium">{portugal?'Master · 41 pages':product.editionLabel} · Digital PDF</p>
+        {!portugal && isPaidHolding && (
           <p className="text-[10px] font-semibold text-amber-700 flex items-center justify-center gap-1">
             <Lock className="w-2.5 h-2.5" />
             <span>Checkout launching soon</span>
@@ -597,8 +599,8 @@ export const DossiersStorefrontPage: React.FC = () => {
           <h2 className="text-xl font-black mb-3">Before you download</h2>
           {[
             ['What can I preview?', 'Open a country edition and choose the six-page preview or one-page contents index. Both are free without signing in.'],
-            ['Why do I see prices and free editions?', 'The three tiers describe planned pricing. A free member edition costs nothing when you sign in. No payment details are needed for a free download.'],
-            ['How do I receive my dossier?', 'Download the PDF directly in your browser. Save a copy for offline reading or printing. No physical book is shipped.'],
+            ['Why do I see prices and free editions?', 'Portugal Master is a one-time purchase priced by billing country. A free member edition costs nothing when you sign in. No payment details are needed for a free download.'],
+            ['How do I receive my dossier?', 'Download purchased PDFs from My Library using your checkout account. Save a copy for offline reading or printing. No physical book is shipped.'],
             ['What if my download fails?', 'Try the download again with the same account. If you still need help, contact hola@refirely.com with the country and edition.'],
           ].map(([question, answer]) => (
             <details key={question} className="border-t border-slate-200 py-3 text-sm">
