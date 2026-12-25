@@ -1,0 +1,47 @@
+"""Isolated Chromium test for TestCheckout. All non-local traffic is intercepted."""
+import hashlib, json, sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+script, port, result, digest = sys.argv[1:]
+callback = json.loads(result)
+api = 'https://refirely-test.asia-south1.run.app'
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path='/usr/bin/chromium')
+    page = browser.new_page(service_workers='block')
+    page.set_default_timeout(8000)
+    def route_request(route):
+        req = route.request
+        if req.url == 'https://refirely.com/dossiers':
+            return route.fulfill(content_type='text/html',body='<div id="root"></div>')
+        if req.url == 'https://checkout.razorpay.com/v1/checkout.js':
+            return route.fulfill(content_type='application/javascript',body="""
+                window.Razorpay=class {
+                  constructor(options){ this.o=options }
+                  open(){
+                    const o=this.o;
+                    if(!o.key.startsWith('rzp_test_') || o.amount!==99900 || o.currency!=='INR'
+                      || o.order_id!==window.result.razorpay_order_id) throw Error();
+                    if(window.cancel) o.modal.ondismiss();
+                    else o.handler(window.result);
+                  }
+                }
+            """)
+        if req.url.startswith(api+'/api/dossiers'):
+            response=route.fetch(url='http://127.0.0.1:'+str(int(port))+req.url[len(api):],max_redirects=0)
+            return route.fulfill(response=response)
+        route.abort()
+    page.route('**/*',route_request)
+    page.goto('https://refirely.com/dossiers')
+    page.evaluate("""r=>{sessionStorage.setItem('refirely-private-test','yes');
+                    window.result=r;window.cancel=true}""",callback)
+    page.add_script_tag(path=script)
+    buy=page.get_by_role('button',name='Test Portugal checkout')
+    buy.click()
+    page.get_by_text('Checkout unconfirmed.',exact=False).wait_for()
+    page.evaluate('window.cancel=false')
+    buy.click()
+    with page.expect_download() as download:
+        page.get_by_text('Download test file').click()
+    assert hashlib.sha256(Path(download.value.path()).read_bytes()).hexdigest()==digest
+    browser.close()

@@ -9,7 +9,7 @@ export function PilotOperations(){
   const [summary,show]=React.useState<Summary>();
   const [busy,setBusy]=React.useState(false);
   const [failed,error]=React.useState(false);
-  if(!user?.emailVerified || !/^https:\/\/[a-z0-9-]+\.run\.app$/.test(origin) ||
+  if(!user?.emailVerified || !/^https:\/\/[a-z0-9-]+(\.asia-south1)?\.run\.app$/.test(origin) ||
      location.origin!=='https://refirely.com' || sessionStorage.getItem('refirely-private-test')!=='yes')return null;
   async function refresh(recover=false){
     if(!user || busy || user!==auth.currentUser)return;

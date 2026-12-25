@@ -36,3 +36,7 @@ Run npm test with the local emulator described above. journey.test.mjs uses the 
 
 For hosted acceptance, use the separate test revision and verified tester described above. Confirm the provider shows a captured INR 999 test payment, one matching order in My Library and one message in the tester inbox. Compare the downloaded file against the approved digest. Confirm a second account cannot download it. Process a full test refund and check that My Library and admin show the refund and fresh download requests are denied. Record the outcome without credentials or personal details. Disable test checkout after the session and keep recovery active for pending events.
 The private reader alone uses a separately approved 41-page test file pinned in pilot.mjs. Do not enable checkout for this file. The original checkout digest remains unchanged.
+
+### Browser checkout regression
+
+With the emulator running, install the root JS dependencies, Python Playwright and Chromium at /usr/bin/chromium. Run `TEST_BROWSER=yes npm test` here. The optional journey bundles TestCheckout and dossierClient with a stub Firebase user. Chromium intercepts the storefront, regional Cloud Run URL and Razorpay widget and routes API requests to the local service. It cancels once, retries, verifies the downloaded fixture checksum and continues with webhook and refund tests. No merchant requests are made. Run this only with fictional accounts.

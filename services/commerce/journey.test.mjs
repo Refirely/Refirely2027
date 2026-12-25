@@ -57,7 +57,10 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
   assert.equal((await verify()).status,403);
   assert.equal((await request(path+'/pdf')).status,403);
   payment.captured=true;
-  assert.equal((await verify()).status,200);
+  if(process.env.TEST_BROWSER==='yes'){
+    const {browserJourney}=await import('../../tools/checkout-browser.mjs');
+    await browserJourney(server.address().port,env.TEST_UID,callback,hash(file));
+  }else assert.equal((await verify()).status,200);
   const notify=(id,payload)=>{
     const raw=JSON.stringify({payload});
     return request('/webhooks/razorpay-test',raw,'unused',{'x-razorpay-event-id':id,
