@@ -1,5 +1,5 @@
 import {message} from './transactional.mjs';
-import {eligible,start,blocksSale} from "./launch.mjs";
+import {eligible,start,blocksSale,master} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -180,6 +180,13 @@ async function applyPayment(ref,id,payment,event){
       payment,
       event,
     );
+    if(change?.state==="Ready" && row.editionId===master){
+      // An older browser tab can still complete a superseded provider order.
+      const lock=db.collection("launchReservations").doc(row.uid);
+      const previous=(await tx.get(lock)).data()?.paidOrder;
+      if(previous && previous!==id)change.state="Under review";
+      else tx.set(lock,{paidOrder:id},{merge:true});
+    }
     if (change) tx.update(ref, change);
   });
   await notify(ref,event);

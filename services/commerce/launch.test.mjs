@@ -45,23 +45,44 @@ test('existing purchases block another order and retries require all attempts to
  }
  assert.equal(await reusable(o.id,o,o,async()=>({items:[]})),false);
 });
-test('public sale requires a declared region, repeats the same quote and blocks country changes',async()=>{
+test('public unpaid checkout changes country safely and preserves each quote',async()=>{
  const {readFileSync}=await import('node:fs');
- const user={uid:'fixture',email:'buyer@example.invalid',email_verified:true};
  assert.deepEqual(JSON.parse(readFileSync('regions.json')),JSON.parse(readFileSync('../../src/data/portugalRegions.json')));
- let lock,row,order,count=0;
- const ref={update:d=>Object.assign(lock,d),get:()=>({data:()=>lock})};
- const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({get:()=>({exists:!!lock,data:()=>lock}),create:(_,d)=>{lock=d}})};
- const orders={where:()=>({get:()=>({docs:row?[{id:'order_one',data:()=>row}]:[]})}),doc:()=>({create:d=>{row=d},get:()=>({data:()=>row})})};
+ const user={uid:'fixture',email:'buyer@example.invalid',email_verified:true};
+ const rows=new Map(), remote=new Map();
+ const ref={};
+ const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({
+  get:d=>({data:()=>d.row}),set:(d,v)=>d.row={...d.row,...v},update:(d,v)=>Object.assign(d.row,v)
+ })};
+ const orders={where:()=>({get:()=>({docs:[...rows].map(([id,d])=>({id,data:()=>d.row}))})}),
+ doc:id=>rows.get(id)??{create:row=>rows.set(id,{row})}};
  const api=async(path,data)=>{
- if(!data)return order;
- count++;return order={...data,id:'order_one',status:'created',amount_paid:0,attempts:0}};
+  if(!data)return remote.get(path.split('/')[1]);
+  const id='order_'+remote.size;
+  const result={...data,id,status:'created',amount_paid:0,attempts:0};
+  remote.set(id,result);return result;
+ };
  const args={env:{PORTUGAL_OFFER:'public',KEY_ID:'rzp_live_fixture'},user,db,orders,api,pdf:async()=>{}};
- await assert.rejects(start(args));
- const result=await start({...args,billingCountry:'PT'});
- assert.equal(result.amount,1749);assert.equal(result.currency,'EUR');
- assert.deepEqual(await start({...args,billingCountry:'PT'}),result);
- assert.equal(await start({...args,billingCountry:'IN'}),null);
- row.state='Ready';assert.equal(await start({...args,billingCountry:'PT'}),null);
- assert.equal(count,1);
+ const buy=billingCountry=>start({...args,billingCountry});
+ await assert.rejects(buy('XX'));
+ const india=await buy('IN');
+ ref.row={uid:user.uid,id:india.id};
+ const us=await buy('US');
+ assert.equal(us.currency,'USD');assert.equal(us.amount,1749);
+ const de=await buy('DE');
+ assert.equal(de.currency,'EUR');assert.equal(de.amount,1749);
+ assert.deepEqual(await buy('US'),us);
+ assert.deepEqual(await buy('IN'),india);
+ assert.equal(rows.get(india.id).row.amount,99900);
+ remote.get(us.id).amount_paid=1749;
+ assert.equal(await buy('DE'),null);
+ remote.get(us.id).amount_paid=0;
+ ref.row.until=Date.now()+5000;
+ assert.equal(await buy('US'),null);
+ ref.row.until=0;
+ await assert.rejects(start({...args,billingCountry:'DE',api:async()=>{throw Error('offline')}}));
+ assert.deepEqual(await buy('DE'),de);
+ rows.get(india.id).row.state='Ready';
+ assert.equal(await buy('US'),null);
+ assert.equal(remote.size,3);
 });

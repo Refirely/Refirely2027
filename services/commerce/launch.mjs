@@ -1,3 +1,4 @@
+import {randomUUID} from 'node:crypto';
 import {reserve,price} from './live-orders.mjs';
 import {edition} from './live-catalog.mjs';
 import {readFileSync} from 'node:fs';
@@ -13,13 +14,8 @@ export async function start({env,user,db,orders,api,pdf,billingCountry}){
  if(mode!=='public')billingCountry='IN';
  const quote=price(billingCountry);
  if(mode==='public'){
-   const history=await orders.where('uid','==',user.uid).get();
-   if(history.docs.some(doc=>blocksSale(doc.data())))return null;
-   const pending=history.docs.filter(d=>d.data().editionId===master&&d.data().state==='Pending');
-   if(pending.length){
-     const held=(await db.collection('launchReservations').doc(user.uid).get()).data();
-     if(pending.some(d=>d.id!==held?.id))return null;
-   }
+   if(!/^rzp_live_[A-Za-z0-9]+$/.test(env.KEY_ID))throw Error('Missing live publishable key');
+   return publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key:env.KEY_ID});
  }
  if(mode==='owner-once'){
    const previous=(await db.collection('launchReservations').doc('single-v212').get()).data();
@@ -47,9 +43,7 @@ export async function start({env,user,db,orders,api,pdf,billingCountry}){
    const row=(await orders.doc(id).get()).data();
    if(row?.uid!==user.uid||row.editionId!==master||row.payment||!['Failed','Pending'].includes(row.state))return null;
    const remote=await api('orders/'+id);
-   if(mode==='public'){
-     if(row.billingCountry!==billingCountry||row.amount!==quote.amount||row.currency!==quote.currency||!await reusable(id,row,remote,api))return null;
-   }else if(remote.status!=='created'||remote.amount_paid!==0||remote.attempts!==0)return null;
+   if(remote.status!=='created'||remote.amount_paid!==0||remote.attempts!==0)return null;
  }else{
    ({id}=await reserve(user,orders,api,master,undefined,billingCountry));
    await lock.update({id});
@@ -67,4 +61,63 @@ export async function reusable(id,row,o,api){
  if(o.status!=='attempted'||!Number.isInteger(o.attempts)||o.attempts<1)return false;
  const {items}=await api('orders/'+id+'/payments');
  return Array.isArray(items)&&items.length===o.attempts&&items.every(p=>p.order_id===id&&p.status==='failed'&&!p.captured);
+}
+
+// Provider orders keep their original receipt and quote. Never perform
+// external writes inside Firestore's retryable transaction callbacks.
+async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key}){
+ const ref=db.collection('launchReservations').doc(user.uid);
+ const token=randomUUID();
+ const prior=await db.runTransaction(async tx=>{
+   const snap=await tx.get(ref);
+   const old=snap.data()??{};
+   if(old.uid && old.uid!==user.uid || old.until>Date.now())return null;
+   tx.set(ref,{uid:user.uid,token,until:Date.now()+120000},{merge:true});
+   return old;
+ });
+ if(!prior)return null;
+ const ids=new Set([...(prior.ids??[]),...(prior.id?[prior.id]:[])]);
+ let released=false;
+ try{
+   const history=await orders.where('uid','==',user.uid).get();
+   const rows=new Map(history.docs.map(d=>[d.id,d.data()]));
+   for(const [id,row] of rows){
+     if(blocksSale(row))return null;
+     // Recover orders persisted before a process interruption.
+     if(row.editionId===master && row.state==='Pending')ids.add(id);
+   }
+   let selected;
+   for(const id of ids){
+     const row=rows.get(id);
+     if(!row||row.uid!==user.uid||row.editionId!==master||!/^order_[a-zA-Z0-9]+$/.test(id))return null;
+     const q=price(row.billingCountry??'IN');
+     if(row.amount!==q.amount||(row.currency??'INR')!==q.currency)return null;
+     if(!await reusable(id,row,await api('orders/'+id),api))return null;
+     if((row.billingCountry??'IN')===billingCountry)selected=id;
+   }
+   edition(master,true);
+   await pdf({editionId:master});
+   if(!selected){
+     // Bound outstanding gateway orders and verification calls per buyer.
+     if(ids.size>=6)return null;
+     selected=(await reserve(user,orders,api,master,undefined,billingCountry)).id;
+     ids.add(selected);
+   }
+   const ok=await db.runTransaction(async tx=>{
+     const current=(await tx.get(ref)).data();
+     if(current.token!==token||current.until<=Date.now()||current.paidOrder)return false;
+     for(const id of ids){
+       const row=(await tx.get(orders.doc(id))).data();
+       if(!row||row.uid!==user.uid||row.editionId!==master||blocksSale(row))return false;
+     }
+     tx.update(ref,{id:selected,ids:[...ids],token:null,until:0});
+     return true;
+   });
+   released=ok;
+   return ok?{id:selected,key,...quote,sdk:'https://checkout.razorpay.com/v1/checkout.js'}:null;
+ }finally{
+   if(!released)await db.runTransaction(async tx=>{
+     if((await tx.get(ref)).data()?.token===token)tx.update(ref,{token:null,until:0});
+   });
+ }
 }
