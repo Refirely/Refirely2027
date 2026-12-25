@@ -1,0 +1,97 @@
+import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
+import assert from "node:assert/strict";
+
+export const amount = 99900;
+export const sku = "portugal-master-rc1";
+export function signed(raw, signature, key) {
+  return (
+    !!key &&
+    /^[a-f0-9]{64}$/.test(signature || "") &&
+    timingSafeEqual(
+      createHmac("sha256", key).update(raw).digest(),
+      Buffer.from(signature, "hex"),
+    )
+  );
+}
+// No public route invokes this until checkout is separately enabled.
+export async function reserve(user, orders, api) {
+  assert(
+    user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
+  );
+  const receipt = randomUUID();
+  const order = await api("orders", {
+    amount,
+    currency: "INR",
+    receipt,
+    notes: { sku },
+  });
+  assert(
+    /^order_[a-zA-Z0-9]+$/.test(order.id) &&
+      order.receipt === receipt &&
+      order.amount === amount &&
+      order.currency === "INR" &&
+      order.status === "created",
+  );
+  await orders
+    .doc(order.id)
+    .create({
+      uid: user.uid,
+      email: user.email,
+      receipt,
+      amount,
+      sku,
+      created: Date.now(),
+      state: "Pending",
+      mail: "waiting",
+    });
+  return { id: order.id, amount, currency: "INR" };
+}
+export async function reconcile(id, row, paymentId, api) {
+  assert(
+    row.sku === sku &&
+      row.amount === amount &&
+      /^pay_[a-zA-Z0-9]+$/.test(paymentId),
+  );
+  const [p, o] = await Promise.all([
+    api("payments/" + paymentId),
+    api("orders/" + id),
+  ]);
+  assert(
+    o.id === id &&
+      o.receipt === row.receipt &&
+      o.amount === amount &&
+      o.currency === "INR" &&
+      p.id === paymentId &&
+      p.order_id === id &&
+      p.amount === amount &&
+      p.currency === "INR",
+  );
+  if (p.status === "failed") return "Failed";
+  if (p.status === "refunded" || p.amount_refunded === amount)
+    return "Refunded";
+  if (p.amount_refunded !== 0 || p.refund_status) return "Under review";
+  assert(
+    p.status === "captured" &&
+      p.captured === true &&
+      o.status === "paid" &&
+      o.amount_paid === amount,
+  );
+  const refunds = await api("payments/" + paymentId + "/refunds");
+  assert(Array.isArray(refunds.items));
+  return refunds.items.some((x) => x.status !== "failed")
+    ? "Under review"
+    : "Ready";
+}
+export function transition(row, state, payment, event) {
+  if (row.state === "Refunded" || (row.payment && row.payment !== payment))
+    return null;
+  if (state === "Failed") return row.payment ? null : { state };
+  if (event === "refund.created" && state === "Ready") state = "Under review";
+  if (
+    row.state === "Under review" &&
+    state === "Ready" &&
+    event !== "refund.failed"
+  )
+    return null;
+  return { state, payment };
+}

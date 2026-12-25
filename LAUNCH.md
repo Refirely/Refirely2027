@@ -2,6 +2,9 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Live preparation · checkout disabled
+Public release f98e3c5 passed deployment. The store, guides and dossier pages link together and the pricing hero uses the branded social image. Mumbai database, isolated identity, artifact repository and secret containers created. Webhook secret stored. RC1 approved for private staging only. Production order and refund fixture tests passed. Pending provider verification, deployment and end-to-end validation.
+
 ## Baseline
 Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilot verified customer and operator roles, test capture, signed payment and refund events, two matching PDF downloads, refund and access removal. The pilot briefly allowed a download during webhook delay. The deployed fix rechecks payment and has a regression test. Workspace Gmail accepted a separate review attachment and the recipient confirmed receipt. Hosted automatic library-link email accepted by Gmail. Recipient confirmed exactly one message. Checkout and the one-time attachment route were disabled.
 

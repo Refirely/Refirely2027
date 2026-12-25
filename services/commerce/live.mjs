@@ -1,0 +1,278 @@
+import { createServer } from "node:http";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { initializeApp } from "firebase-admin/app";
+import { getFirestore } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
+import { getAuth } from "firebase-admin/auth";
+import { signed, reconcile, transition } from "./live-orders.mjs";
+import assert from "node:assert/strict";
+const env = process.env,
+  app = initializeApp({ projectId: "refirely2026" });
+const db = getFirestore(app, "commerce-live"),
+  orders = db.collection("orders");
+const { apiKey } = JSON.parse(readFileSync("pilot-config.json"));
+const sender = "hola@refirely.com";
+const requireThat = assert;
+async function sendRaw(env, transport, raw, beforeSend) {
+  const opts = {
+    method: "POST",
+    redirect: "error",
+    signal: AbortSignal.timeout(10000),
+  };
+  const token = await transport("https://oauth2.googleapis.com/token", {
+    ...opts,
+    body: new URLSearchParams({
+      client_id: env.GMAIL_CLIENT_ID,
+      client_secret: env.GMAIL_CLIENT_SECRET,
+      refresh_token: env.GMAIL_REFRESH_TOKEN,
+      grant_type: "refresh_token",
+    }),
+  });
+  requireThat(token.ok);
+  const { access_token } = await token.json();
+  requireThat(access_token);
+  await beforeSend();
+  const reply = await transport(
+    "https://gmail.googleapis.com/gmail/v1/users/" + sender + "/messages/send",
+    {
+      ...opts,
+      headers: {
+        Authorization: "Bearer " + access_token,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ raw }),
+    },
+  );
+  requireThat(reply.ok);
+  const result = await reply.json();
+  return result.id;
+}
+async function session(token) {
+  const id = await getAuth(app).verifyIdToken(token);
+  assert(id.email_verified);
+  const response = await fetch(
+    "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + apiKey,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ idToken: token }),
+      signal: AbortSignal.timeout(8000),
+      redirect: "error",
+    },
+  );
+  assert(response.ok);
+  const [user] = (await response.json()).users;
+  assert(
+    user.localId === id.uid &&
+      user.emailVerified &&
+      !user.disabled &&
+      user.email === id.email &&
+      id.auth_time >= Number(user.validSince || 0),
+  );
+  return id;
+}
+async function api(path, data) {
+  assert(env.KEY_ID.startsWith("rzp_live_"));
+  const response = await fetch("https://api.razorpay.com/v1/" + path, {
+    redirect: "error",
+    signal: AbortSignal.timeout(6000),
+    method: data ? "POST" : "GET",
+    body: data ? JSON.stringify(data) : undefined,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization:
+        "Basic " +
+        Buffer.from(env.KEY_ID + ":" + env.KEY_SECRET).toString("base64"),
+    },
+  });
+  assert(response.ok);
+  return response.json();
+}
+async function pdf() {
+  const [data] = await getStorage(app)
+    .bucket("refirely2026-private-dossiers")
+    .file("live/portugal-rc1.pdf")
+    .download();
+  assert(
+    createHash("sha256").update(data).digest("hex") ===
+      "c86766473af4a446b86ffed60101dcd4449f9e7203e65c304de7dc9ae997483e",
+  );
+  return data;
+}
+async function notify(ref) {
+  const row = (await ref.get()).data();
+  if (row.state !== "Ready" || row.mail !== "waiting") return;
+  assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
+  await pdf();
+  const raw = Buffer.from(
+    [
+      "From: ReFIREly <" + sender + ">",
+      "To: " + row.email,
+      "Subject: Your Portugal Master dossier is ready",
+      "Message-ID: <" + ref.id + "@refirely.com>",
+      "Content-Type: text/plain; charset=utf-8",
+      "",
+      "Thank you for your purchase. Order " + ref.id + " | INR 999.00",
+      "Sign in with this email address and open My Library to download your Portugal Master dossier.",
+      "https://refirely.com/dashboard",
+      "",
+      "For help, reply with your order number.",
+    ].join("\r\n"),
+  ).toString("base64url");
+  let claimed = false;
+  try {
+    await sendRaw(env, fetch, raw, async () => {
+      const ok = await db.runTransaction(async (t) => {
+        const r = (await t.get(ref)).data();
+        if (
+          r.state !== "Ready" ||
+          r.mail !== "waiting" ||
+          r.email !== row.email
+        )
+          return false;
+        t.update(ref, { mail: "sending" });
+        return true;
+      });
+      assert(ok);
+      claimed = true;
+    });
+    await ref.update({ mail: "sent" });
+  } catch (err) {
+    if (claimed) await ref.update({ mail: "review" });
+    throw err;
+  }
+}
+async function webhook(req, reply) {
+  let size = 0;
+  const chunks = [];
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > 262144) return reply(413);
+    chunks.push(chunk);
+  }
+  const raw = Buffer.concat(chunks);
+  if (!signed(raw, req.headers["x-razorpay-signature"], env.WEBHOOK_SECRET))
+    return reply(403);
+  const { event, payload } = JSON.parse(raw);
+  if (
+    ![
+      "payment.captured",
+      "payment.failed",
+      "order.paid",
+      "payment.refunded",
+      "refund.created",
+      "refund.failed",
+      "refund.processed",
+    ].includes(event)
+  )
+    return reply(204);
+  const payment =
+    payload.refund?.entity?.payment_id || payload.payment?.entity?.id;
+  assert(/^pay_[A-Za-z0-9]+$/.test(payment));
+  const id =
+    payload.payment?.entity?.order_id ||
+    (await api("payments/" + payment)).order_id;
+  if (!/^order_[A-Za-z0-9]+$/.test(id)) return reply(204);
+  const ref = orders.doc(id);
+  if (!(await ref.get()).exists) return reply(204);
+  await db.runTransaction(async (tx) => {
+    const row = (await tx.get(ref)).data();
+    if (row.state === "Refunded" || (row.payment && row.payment !== payment))
+      return;
+    const change = transition(
+      row,
+      await reconcile(id, row, payment, api),
+      payment,
+      event,
+    );
+    if (change) tx.update(ref, change);
+  });
+  await notify(ref);
+  return reply(204);
+}
+function view(doc) {
+  const row = doc.data();
+  return {
+    id: doc.id,
+    countryId: "portugal",
+    edition: "Portugal Master",
+    date: new Date(row.created).toISOString().slice(0, 10),
+    pages: 41,
+    total: "₹999",
+    status: row.state,
+  };
+}
+if (env.K_SERVICE) {
+  await orders.limit(1).get();
+  await pdf();
+  if (env.KEY_ID) await api("orders?count=1");
+  console.log("Startup checks passed");
+}
+createServer(async (req, res) => {
+  res.setHeader("Cache-Control", "private, no-store");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  function reply(status, data) {
+    res.writeHead(status, {
+      "Content-Type": Buffer.isBuffer(data)
+        ? "application/pdf"
+        : "application/json",
+    });
+    res.end(Buffer.isBuffer(data) ? data : JSON.stringify(data));
+  }
+  try {
+    const path = req.url;
+    if (path === "/webhooks/razorpay" && req.method === "POST")
+      return await webhook(req, reply);
+    if (path === "/health" && req.method === "GET")
+      return reply(200, { checkout: false });
+    if (req.headers.origin !== "https://refirely.com") return reply(403);
+    res.setHeader("Access-Control-Allow-Origin", "https://refirely.com");
+    res.setHeader("Access-Control-Allow-Headers", "Authorization");
+    res.setHeader("Access-Control-Allow-Methods", "GET");
+    if (req.method === "OPTIONS") return reply(204);
+    if (req.method !== "GET") return reply(403);
+    const user = await session(
+      (req.headers.authorization || "").replace(/^Bearer /, ""),
+    ).catch(() => null);
+    if (!user) return reply(401);
+    if (path === "/api/operations/orders") {
+      if (
+        user.uid !== env.ADMIN_UID ||
+        user.email.toLowerCase() !== "ganesh.indireddy@gmail.com"
+      )
+        return reply(403);
+      const { docs } = await orders.orderBy("created", "desc").limit(200).get();
+      return reply(200, {
+        records: docs.map((d) => ({
+          ...view(d),
+          order: d.data().state.toLowerCase(),
+          delivery: d.data().mail,
+          recovery: false,
+        })),
+      });
+    }
+    if (path === "/api/dossiers") {
+      const { docs } = await orders.where("uid", "==", user.uid).get();
+      return reply(200, {
+        ownerId: user.uid,
+        orders: docs.map(view).reverse(),
+      });
+    }
+    const id = path.match(/^\/api\/dossiers\/(order_[a-zA-Z0-9]+)\/pdf$/)?.[1];
+    if (!id) return reply(404);
+    const ref = orders.doc(id),
+      row = (await ref.get()).data();
+    if (row?.uid !== user.uid || row.state !== "Ready") return reply(404);
+    const file = await pdf();
+    if (
+      (await reconcile(id, row, row.payment, api)) !== "Ready" ||
+      (await ref.get()).data()?.state !== "Ready"
+    )
+      return reply(403);
+    return reply(200, file);
+  } catch {
+    console.error("Commerce request failed");
+    reply(503);
+  }
+}).listen(env.PORT || 8080);
