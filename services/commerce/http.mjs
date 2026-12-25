@@ -9,7 +9,12 @@ async function body(req){
   for await(const chunk of req){size+=chunk.length;requireThat(size<=262144);chunks.push(chunk);}
   return Buffer.concat(chunks);
 }
-export function service({pilot,db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
+export function service({reviewMail,pilot,db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
+  async function sendQueued(){
+    if(env.TEST_MAIL_ENABLED!=='yes')return;
+    const id=hash(JSON.stringify([gateway.scope,env.TEST_UID,env.EDITION_SHA256]));
+    await deliver({db,auth,transport:mailTransport,ref:db.collection('commerceTestOrders').doc(id),env});
+  }
 return createServer(async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -35,15 +40,18 @@ return createServer(async(req,res)=>{
       const {event}=JSON.parse(raw);
       if(['payment.captured','payment.failed','refund.processed','payment.refunded','order.paid'].includes(event))
         console.info(JSON.stringify({message:'Verified Razorpay test notification',event}));
+      if(['payment.captured','order.paid'].includes(event))
+        await sendQueued().catch(()=>console.warn('Test mail pending review'));
       return json(200,{received:true});
+    }
+    if(post && path==='/internal/review-email' && reviewMail){
+      requireThat(req.headers.authorization==='Bearer '+env.RECOVERY_TOKEN && !(await body(req)).length);
+      return json(200,{status:await reviewMail()});
     }
     if(post && path==='/internal/recover'){
       requireThat(req.headers.authorization==='Bearer '+env.RECOVERY_TOKEN);
       await api.recover(env.TEST_UID);
-      if(env.TEST_MAIL_ENABLED==='yes'){
-        const id=hash(JSON.stringify([gateway.scope,env.TEST_UID,env.EDITION_SHA256]));
-        await deliver({db,auth,transport:mailTransport,ref:db.collection('commerceTestOrders').doc(id),env});
-      }
+      await sendQueued();
       return json(200,{done:true});
     }
     const origin=req.headers.origin;
@@ -72,15 +80,6 @@ return createServer(async(req,res)=>{
     if(post && standard && path==='/api/membership'){
       return json(200,await terms.start(JSON.parse((await body(req)).toString())));
     }
-    if(pilot && req.method==='GET' && ['/pilot','/pilot.js'].includes(path)){
-      res.setHeader('X-Frame-Options','DENY');
-      res.setHeader('X-Robots-Tag','noindex');
-      if(path==='/pilot.js'){res.setHeader('Content-Type','application/javascript');return res.end(pilot);}
-      res.setHeader('Content-Type','text/html; charset=utf-8');
-      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>ReFIREly | Portugal test</title><style>body{font:16px/1.5 system-ui;color:#123348;background:#f3f8f8;margin:6vh auto;padding:20px;max-width:850px}button{cursor:pointer;background:#105954;color:white;border:0;padding:12px 18px;border-radius:8px;margin:5px}button:disabled{opacity:.55}svg{width:20px;height:20px;vertical-align:middle}pre{white-space:pre-wrap}</style>
-        <h1>ReFIREly · Portugal</h1><p>Private test · 41-page review edition · No real charges</p><main id="root"></main><script src="/pilot.js"></script>`);
-    }
     if(post && env.SUBSCRIPTIONS_TEST_ENABLED==='yes' && path==='/api/membership/cancel'){
       await terms.cancel(JSON.parse((await body(req)).toString()));
       return json(200,{cancelled:true});
@@ -105,6 +104,8 @@ return createServer(async(req,res)=>{
     requireThat(match);
     if(post && match[2]==='verify'){
       const state=await api.confirm(uid,match[1],JSON.parse((await body(req)).toString()));
+      // A mail outage must not turn a confirmed purchase into a failed checkout.
+      if(state==='delivered')await sendQueued().catch(()=>console.warn('Test mail pending review'));
       return json(200,{status:state});
     }
     requireThat(req.method==='GET' && match[2]==='pdf');

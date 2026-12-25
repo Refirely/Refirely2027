@@ -74,6 +74,8 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
   // A signed browser callback may arrive after the capture webhook.
   assert.equal((await verify()).status,200);
   assert.equal((await request(path+'/verify',JSON.stringify({...callback,razorpay_signature:'bad'}))).status,403);
+  assert.equal(sent.length,1,'send automatically before recovery');
+  assert.ok(sent[0].includes('https://commerce-test-api-795180907285.asia-south1.run.app/pilot'));
   const recover=()=>request('/internal/recover','',env.RECOVERY_TOKEN);
   for(const response of await Promise.all([recover(),recover()]))assert.equal(response.status,200);
   assert.equal(sent.length,1);

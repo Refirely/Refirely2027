@@ -40,3 +40,11 @@ The reader and isolated Test Mode checkout use the 41-page Portugal review file.
 ### Browser checkout regression
 
 With the emulator running, install the root JS dependencies, Python Playwright and Chromium at /usr/bin/chromium. Run `TEST_BROWSER=yes npm test` here. The optional journey bundles TestCheckout and dossierClient with a stub Firebase user. Chromium intercepts the storefront, regional Cloud Run URL and Razorpay widget and routes API requests to the local service. It cancels once, retries, verifies the downloaded fixture checksum and continues with webhook and refund tests. No merchant requests are made. Run this only with fictional accounts.
+
+## Private Gmail delivery
+
+Pin TEST_RECIPIENT to the verified email for TEST_UID. Only bind the three Gmail secrets to the private service. The Google OAuth testing grant can expire in seven days. Check authorization before a new test. The send-only scope cannot confirm inbox placement.
+
+With TEST_MAIL_ENABLED=yes the captured payment webhook or checkout callback attempts one queued library-link notification. Recovery handles missed work. Check the Gmail Sent folder before retrying any ambiguous result.
+
+The one-off review attachment is independent of purchase records. Enable TEST_REVIEW_ATTACHMENT=yes only with TEST_CHECKOUT_ENABLED=no. The authenticated internal POST /internal/review-email takes no body. It verifies the pinned PDF digest and reserves a Firestore record per tester and edition before contacting Gmail. Disable the flag after the test. An accepted result indicates Gmail returned a message ID. Attachments cannot be revoked on refund.

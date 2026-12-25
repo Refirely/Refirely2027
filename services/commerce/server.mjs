@@ -1,4 +1,5 @@
 import {portugalDigest} from './edition.mjs';
+import {sendReview} from './mail.mjs';
 import {service} from './http.mjs';
 import {research} from './research.mjs';
 import {subscriptions} from './subscriptions.mjs';
@@ -19,6 +20,8 @@ import {readFileSync} from 'node:fs';
 const {apiKey}=JSON.parse(readFileSync('pilot-config.json'));
 const pilot=readFileSync('pilot.js');
 requireThat(env.TEST_ADMIN_UID && env.TEST_ADMIN_UID!==env.TEST_UID);
+if(env.TEST_MAIL_ENABLED==='yes')requireThat(env.TEST_RECIPIENT && env.GMAIL_CLIENT_ID &&
+  env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN && env.MAIL_SETUP!=='yes');
 const auth={async verifyIdToken(token,checkRevoked){
   const id=await getAuth(app).verifyIdToken(token);
   requireThat(checkRevoked && id.email_verified && [env.TEST_UID,env.TEST_ADMIN_UID].includes(id.uid));
@@ -30,6 +33,8 @@ const auth={async verifyIdToken(token,checkRevoked){
   const [user]=(await response.json()).users;
   requireThat(user.localId===id.uid && user.emailVerified && !user.disabled && user.email===id.email &&
     id.auth_time>=Number(user.validSince||0));
+  if(env.TEST_MAIL_ENABLED==='yes' && id.uid===env.TEST_UID)
+    requireThat(user.email.toLowerCase()===env.TEST_RECIPIENT);
   return {...id,commerceAdmin:id.uid===env.TEST_ADMIN_UID};
 }};
 const db=getFirestore(app,'commerce-test');
@@ -51,4 +56,25 @@ const notes=env.RESEARCH_MANIFEST_SHA256?await (async()=>{
   requireThat(hash(index)===env.RESEARCH_MANIFEST_SHA256);
   return research({orders:api,standard,index:JSON.parse(index),read:readPrivate});
 })():null;
-service({pilot,db,env,auth,gateway,terms,api,standard,notes}).listen(Number(env.PORT||8080));
+// One private attachment test, independent of purchases. Disable after acceptance.
+const reviewMail=env.TEST_REVIEW_ATTACHMENT==='yes'?async()=>{
+  requireThat(env.TEST_MAIL_ENABLED==='yes' && env.TEST_CHECKOUT_ENABLED==='no');
+  const ref=db.collection('commerceTestReviewMail').doc(hash(env.TEST_UID+portugalDigest));
+  const [pdf]=await file.download({validation:'crc32c'});
+  const status=await db.runTransaction(async tx=>{
+    const prior=await tx.get(ref);
+    if(prior.exists)return prior.data().status;
+    tx.create(ref,{status:'preparing',started:Date.now()});
+  });
+  if(status)return status;
+  try{
+    const message=await sendReview({env,to:env.TEST_RECIPIENT,pdf,digest:portugalDigest});
+    requireThat(message);
+    await ref.update({status:'accepted',accepted:Date.now(),message});
+    return 'accepted';
+  }catch{
+    await ref.update({status:'review'});
+    return 'review';
+  }
+}:null;
+service({reviewMail,pilot,db,env,auth,gateway,terms,api,standard,notes}).listen(Number(env.PORT||8080));
