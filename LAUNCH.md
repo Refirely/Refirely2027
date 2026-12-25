@@ -2,6 +2,13 @@
 
 **Hold public sales.** Owner completed Video KYC. Razorpay shows account activated on 25 December 2026, access Complete, and https://refirely.com Approved. Production payments and settlements remain untested. This file is the cross-session record on [release3/portugal-pilot](https://github.com/Refirely/Refirely2027/blob/release3/portugal-pilot/LAUNCH.md). Use the latest branch version. Update it after each verified milestone. Record code, deployment and acceptance separately. Never put secrets or customer records here.
 
+## Phases 1–3 · 25 December 2026
+
+- Live main 4e37b81 passed Pages deployment. Mumbai commerce-live-api-00004-t8h serves the research API. Health reports checkout false. Anonymous editorial read returned 401. Signed-in CMS opened Portugal v2.7 and displayed Published research loaded. No production test changes or new payments.
+- Firestore commerce-live holds all 209 base records. All initial hashes verified, then Portugal advanced alone to v2.7 with a guarded write after the FAQ correction. Nine existing CMS fields support drafts, comparisons, publication and version restoration. Emulator covered invalid inputs, private draft, conflict, publication and rollback. Public clients load a bundled baseline plus published changes on load and focus. Extended modules, new countries and deletion still require separate maintenance. Before updating a baseline compare the source hash and reconcile drafts and revisions. The seed tool intentionally refuses conflicts.
+- Passport, current residence and multiple tax jurisdictions are separate. Residence choices are temporary. scripts/check-personalisation.ts exercised 43,681 combinations and client rollback. Live Brazil passport, Colombia home and Brazil tax residence matched the original generator on Portugal page 41. Generic prompts remain where research is missing. Verify more bilateral rules before promoting coverage. Paid checkout profile capture and automatic stored PDF rebuilds remain pending.
+- [Portugal v2.7 review](ops/portugal-phase3.md) supersedes earlier page counts. Private samples generated only. Sales blocked on rights, factual verification and release acceptance. No AI Studio edits or replacement edition.
+
 ## Global personalisation · owner decision
 
 P0 · [Global personalisation strategy](ops/global-personalisation.md) supersedes any India-only product plan. All nationalities must be selectable for every destination. Current neutral and India files are historical examples. Separate citizenship, residence, tax status and destination. Show verified coverage before purchase. Implementation pending.
