@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Restricted live order verified • 25 December 2026
+
+Cloud Run commerce-live-api-00008-2n8 owner-only. Admin to customer and back passed under one login. One ₹999 capture matched one inbox receipt with protected access link, My Purchases Ready, My Library Portugal Master v2.12 (41 pages), download event and authenticated HTTP 200 response after service SHA-256 verification. Admin order showed Payment ready and Delivery sent. Earlier failed payment separate. Standard refund pending confirmation. Public health checkout false.
+
 ## Same-account checkout and sandbox • 25 December 2026
 
 Main caba856 workflow 51802537390 and TypeScript passed. Admin/customer navigation shares one identity with no role write. Account switch needs signed-in owner verification. Isolated commerce-test-api-00011-nem has no default traffic. Test Mode launched on refirely.com and returned confirmed and unsuccessful responses from the demo bank. An incomplete attempt remained pending. No sandbox orders in production purchases. 13 commerce tests passed, 2 skipped. New isolation and owner gate tests passed separately. Prior live attempt still failed, owner reports debit outstanding and requested another restricted test. Authorise one owner-only order after checking all earlier attempts failed. No public checkout until delivery, email, library and refund proven.
