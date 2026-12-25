@@ -4198,11 +4198,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext): Prom
       body: [
         [
           '1. Banking & Cross-Border Capital',
-          `Obtain ${getLocalTaxIdLabel(country)} early; maintain a US/UK brokerage account alongside Wise/Revolut multi-currency accounts for low-fee transfers into ${country.currency}.`,
+          'Check whether a local tax identifier is required. Compare transfer fees and confirm which accounts you can keep after relocating.',
         ],
         [
-          '2. Tax Residency & 183-Day Rule',
-          `Spending >183 days/year in ${country.name} typically triggers worldwide tax residency. Consult a cross-border CPA 6 months before moving to structure pensions and Roth/capital gains.`,
+          '2. Tax Residence',
+          country.id==='portugal' ? 'Check both Article 16 tests. More than 183 days in a relevant 12-month period or a home indicating habitual residence can qualify. Review pension and treaty rules.' : 'Check the local day count, residence ties and applicable treaties before moving. Ask about pensions and capital gains.',
         ],
         [
           '3. Healthcare & Insurance Bridge',

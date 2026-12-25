@@ -30,12 +30,12 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'taxes',
       categoryLabel: 'Taxes & Residency',
       hurdleSeverity: 'High',
-      shortSummary: 'You become a tax resident after spending 183 days in Portugal (or holding a permanent abode). The classic NHR closed to new entrants in 2024; IFICI (NHR 2.0) gives NO benefit on foreign or domestic pensions, so resident retirees pay progressive IRS rates (12.2%–48% for 2026 after the Nov 2026 retroactive cut; initially 12.5% under OE 2026).',
-      detailedAnswer: 'You become tax resident in Portugal if you spend more than 183 days in a 12-month period in Portugal or maintain a habitual residence that implies an intention to reside permanently. Portugal historically offered the Non-Habitual Resident (NHR) 10% flat pension tax, which closed to new applicants after 2023 (replaced for qualifying scientific/innovation workers by IFICI, often called NHR 2.0, which explicitly excludes foreign and domestic pensions). New resident retirees now fall under the standard 2026 mainland Portuguese progressive IRS tax scale (Código do IRS art. 68): initially 12.5%–48% under Lei n.º 73-A/2025 (OE 2026), with brackets 1–6 retroactively reduced to 12.2%–34.6% by Decreto-Lei n.º 212/2026 of 4 Nov 2026. Existing bilateral Double Taxation Treaties (DTT) with over 75 countries (including the US, UK, and Canada) protect against double taxation. US citizens can utilize the Foreign Tax Credit (FTC) to offset Portuguese taxes against US liabilities. Capital gains from real estate abroad and dividends are subject to specific treaty articles.',
+      shortSummary: 'Portuguese tax residence can arise after more than 183 days in a relevant 12-month period or sooner if you have a home that indicates habitual residence. Check pension and treaty treatment individually.',
+      detailedAnswer: 'Under Article 16 of the Portuguese IRS Code, count days in any 12-month period starting or ending in the tax year. A home held in circumstances indicating an intention to keep and occupy it as a habitual residence can qualify even with fewer days. Separate rules and exceptions apply. Ask a qualified adviser to check the effective date, competing residence claims, pension type and applicable treaty before estimating tax.',
       actionableChecklist: [
         'Track physical days in Portugal rigorously using an entry log or passport stamps',
-        'Consult a cross-border international tax CPA familiar with the US-Portugal or UK-Portugal tax treaty before arriving',
-        'Remember that US citizens must still file annual Form 1040, FinCEN 114 (FBAR) if aggregate foreign accounts exceed $10,000, and IRS Form 8938 (FATCA)',
+        'Consult an adviser familiar with your residence jurisdictions, pension sources and applicable treaties',
+        'Check home-country filing and foreign account reporting obligations separately',
         'Register with the Portal das Finanças to monitor your Portuguese tax status once residency is granted'
       ],
       keyAgenciesOrForms: ['Portal das Finanças', 'FinCEN Form 114 (FBAR)', 'IRS Form 8938', 'Model 3 (Portuguese IRS)'],
