@@ -420,14 +420,14 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
   const passport =
     isSharedPreviewMode && sharedPassportViewData ? sharedPassportViewData : ownerPassport;
 
-  const persistPassport = (next: DigitalPassportData) => {
+  const persistPassport = (next: DigitalPassportData, selectedPassport?:string) => {
     if (isSharedPreviewMode) return;
     const stamped: DigitalPassportData = {
       ...next,
       updatedAt: new Date().toISOString(),
     };
     setOwnerPassport(stamped);
-    updateUserProfile({ digitalPassport: stamped });
+    updateUserProfile({ digitalPassport: stamped, ...(selectedPassport?{passportCountry:selectedPassport}:{}) });
     syncRedactedPassportToCloud(stamped);
   };
 
@@ -2067,7 +2067,7 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
                       nationality: nextNat,
                       issuingAuthority: nextSpec.issuingAuthority,
                       coverThemeOverride: undefined,
-                    });
+                    },nextNat);
                   }}
                   className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-amber-50/40 text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-500"
                 >

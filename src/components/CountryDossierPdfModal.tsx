@@ -139,10 +139,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     if (isOpen) {
       preloadDossierBrandAssets();
       const shouldBeCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
-      const savedNat = !shouldBeCommercial ? getUserSavedNationality(userProfile) : '';
-      const nextNat = shouldBeCommercial
-        ? GLOBAL_NEUTRAL_ID
-        : !isGlobalNeutralOrUnset(initialBuyerNationality)
+      const savedNat = getUserSavedNationality(userProfile);
+      const nextNat = !isGlobalNeutralOrUnset(initialBuyerNationality)
         ? normalizeNationalitySelection(initialBuyerNationality)
         : savedNat
         ? normalizeNationalitySelection(savedNat)
@@ -178,7 +176,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const activeCountryName = isGlobalNeutralOrUnset(buyerNationality)
     ? ''
     : getDisplayNationalityName(buyerNationality);
-  const [residence,setResidence]=useResidence(currentUserId,country.id);
+  const [residence,setResidence,residenceStatus]=useResidence(currentUserId,country.id);
   const showAnyCountryDropdown = true;
   const savedNationalityRaw = !showAnyCountryDropdown ? getUserSavedNationality(userProfile) : '';
   const savedNationalityNormalized = savedNationalityRaw
@@ -1419,7 +1417,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                           </option>
                         ))}
                       </select>
- <ResidenceFields countries={countries} value={residence} change={setResidence}/>
+ <ResidenceFields status={residenceStatus} destination={country.name} countries={countries} value={residence} change={setResidence}/>
                     </div>
                     {buyerNationalityBundle && (
                       <div className="p-3 rounded-xl bg-amber-50/60 border border-amber-200 text-[11px] text-slate-800 space-y-1">

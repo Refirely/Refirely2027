@@ -154,7 +154,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';
   const [selectedBuyerNationality, setSelectedBuyerNationality] = useState<BuyerNationalityId>(() => {
-    if (isOwnerAdmin) return GLOBAL_NEUTRAL_ID;
+
     return savedUserNationality
       ? normalizeNationalitySelection(savedUserNationality)
       : GLOBAL_NEUTRAL_ID;
@@ -163,13 +163,12 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
 
   // Auto-select saved nationality when a signed-in member loads or updates their profile
   useEffect(() => {
-    if (isOwnerAdmin) return;
     if (savedUserNationality) {
       setSelectedBuyerNationality(normalizeNationalitySelection(savedUserNationality));
     } else {
       setSelectedBuyerNationality(GLOBAL_NEUTRAL_ID);
     }
-  }, [country.id, isOwnerAdmin, savedUserNationality]);
+  }, [country.id, currentUserId, savedUserNationality]);
 
   const openDossierPdfPage = (nationality?: BuyerNationalityId) => {
     const raw = nationality ?? selectedBuyerNationality;
@@ -1774,7 +1773,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 selectedNationality={selectedBuyerNationality}
                 onChangeNationality={setSelectedBuyerNationality}
                 onOpenPdfModal={() => openDossierPdfPage(selectedBuyerNationality)}
-                viewerId={currentUserId} savedPassportNationality={userProfile.passportCountry}
+                viewerId={currentUserId} savedPassportNationality={savedUserNationality}
                 savedResidenceCountry={userProfile.residingCountry || userProfile.originCountry}
                 isOwnerAdmin={isOwnerAdmin}
                 isAuthenticated={isSignedInMember}

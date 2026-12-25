@@ -1,3 +1,4 @@
+import {DashboardResidence} from './ResidenceFields';
 import {AccountLibrary} from './AccountLibrary';
 import { CommerceContext } from './CommerceContext';
 import {ReadingList} from './ReadingList';
@@ -2244,7 +2245,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <label className="text-xs font-semibold">Passport country for personalised dossiers
+                <label className="text-xs font-semibold">Passport nationality · used on country pages and PDFs
                   <select className="block w-full rounded-lg border p-2" value={userProfile.passportCountry||''}
                     onChange={e=>updateUserProfile({passportCountry:e.target.value})}>
                     <option value="">Choose per dossier</option>
@@ -2271,28 +2272,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
                   </select>
                 </div>
 
-                <div>
-                  <label className="text-[11px] font-semibold text-slate-700 block mb-1">
-                    Residing Country
-                  </label>
-                  <select
-                    value={userProfile.residingCountry || userProfile.originCountry || 'United States'}
-                    onChange={e => updateUserProfile({ residingCountry: e.target.value })}
-                    className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 bg-white font-medium text-slate-800"
-                  >
-                    {!WORLD_COUNTRIES.some(c => c.name === (userProfile.residingCountry || userProfile.originCountry)) &&
-                      (userProfile.residingCountry || userProfile.originCountry) && (
-                        <option value={userProfile.residingCountry || userProfile.originCountry}>
-                          🌍 {userProfile.residingCountry || userProfile.originCountry}
-                        </option>
-                      )}
-                    {WORLD_COUNTRIES.map(c => (
-                      <option key={`dash-residing-${c.code}-${c.name}`} value={c.name}>
-                        {c.flag} {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+                <DashboardResidence/>
               </div>
 
               {userProfile.aboutMe ? (
