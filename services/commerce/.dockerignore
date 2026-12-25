@@ -3,3 +3,6 @@
 !package-lock.json
 !*.mjs
 *.test.mjs
+
+!pilot.js
+!pilot-config.json

@@ -1,1 +1,1 @@
-export const portugalDigest = '6dd1f49556b99c59bf33fc129aed754952c3b3af6cdc1c6ad666e4bb60ac2bc8';
+export const portugalDigest = '6abbc19cb57ef1bd881724283d3a601b9fd51585d11924cc2b3e6539949f4ce4';

@@ -29,7 +29,7 @@ export function TestCheckout({children}:React.PropsWithChildren){
   const [busy,setBusy]=useState(false);
   const [version,refresh]=useState(0);
   const enabled=user?.emailVerified && sessionStorage.getItem('refirely-private-test')==='yes' && /^https:\/\/[a-z0-9-]+(\.asia-south1)?\.run\.app$/.test(origin)
-    && location.origin==='https://refirely.com' && (currentView==='dashboard'||currentView==='dossiers'||currentView==='compare'||currentView==='country-detail');
+    && (location.origin==='https://refirely.com'||location.origin===origin) && (currentView==='dashboard'||currentView==='dossiers'||currentView==='compare'||currentView==='country-detail');
   useEffect(()=>{
     load(undefined);
     if(!enabled||!user)return;

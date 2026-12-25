@@ -19,6 +19,7 @@ export async function browserJourney(port,uid,callback,digest){
         b.onLoad({filter:/.*/,namespace:'mock'},()=>({contents:`
           const firebaseUser={uid:${JSON.stringify(uid)},emailVerified:true,getIdToken:async()=>'tester'};
           export const auth={currentUser:firebaseUser};
+          export const db=null, OperationType={}, handleFirestoreError=()=>{throw Error()};
           export const useApp=()=>({firebaseUser,countries:[],currentView:'dossiers',setCurrentView:()=>{}});
         `}));
       }}],
@@ -27,11 +28,13 @@ export async function browserJourney(port,uid,callback,digest){
         import {createRoot} from 'react-dom/client';
         import {TestCheckout} from './src/components/TestCheckout';
         import {CommerceContext} from './src/components/CommerceContext';
+        import {DossierAccount} from './src/components/DossierAccount';
+        import {INITIAL_COUNTRIES} from './src/data/countries';
         function Panel(){
           const ctx=React.useContext(CommerceContext);
-          const order=ctx?.data.orders[0];
-          return <>{ctx?.storefront}{order?.status==='Ready' &&
-            <button onClick={()=>ctx.data.download(order.id)}>Download test file</button>}</>;
+          const [section,select]=React.useState('purchases');
+          return <>{ctx?.storefront}{ctx && <DossierAccount section={section}
+              data={ctx.data} countries={INITIAL_COUNTRIES} browse={()=>{}} select={select}/>}</>;
         }
         createRoot(document.getElementById('root')).render(<TestCheckout><Panel/></TestCheckout>);
       `}});

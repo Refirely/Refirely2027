@@ -11,11 +11,28 @@ import {commerce,hash} from './orders.mjs';
 import {testGateway,requireThat} from './processor.mjs';
 
 const env=process.env;
-requireThat(env.MODE==='razorpay-test' && env.TEST_UID && env.PRIVATE_BUCKET && env.EDITION_SHA256===portugalDigest &&
+requireThat(env.MODE==='razorpay-test' && env.TEST_UID && env.PRIVATE_BUCKET==='refirely2026-private-dossiers' && env.EDITION_SHA256===portugalDigest &&
   !env.FIRESTORE_EMULATOR_HOST && !env.FIREBASE_AUTH_EMULATOR_HOST && !env.STORAGE_EMULATOR_HOST &&
   env.RAZORPAY_TEST_WEBHOOK_SECRET && env.RECOVERY_TOKEN?.length>=32);
 const app=initializeApp({projectId:'refirely2026'});
-const auth=getAuth(app),db=getFirestore(app,'ai-studio-refirelywhereyou-d4069d3a-9327-4f47-b892-ddea95bbd6c0');
+import {readFileSync} from 'node:fs';
+const {apiKey}=JSON.parse(readFileSync('pilot-config.json'));
+const pilot=readFileSync('pilot.js');
+requireThat(env.TEST_ADMIN_UID && env.TEST_ADMIN_UID!==env.TEST_UID);
+const auth={async verifyIdToken(token,checkRevoked){
+  const id=await getAuth(app).verifyIdToken(token);
+  requireThat(checkRevoked && id.email_verified && [env.TEST_UID,env.TEST_ADMIN_UID].includes(id.uid));
+  // Verify this session against its own account without project-wide user read access.
+  const response=await fetch('https://identitytoolkit.googleapis.com/v1/accounts:lookup?key='+apiKey,{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:token}),
+    signal:AbortSignal.timeout(8000),redirect:'error'});
+  requireThat(response.ok);
+  const [user]=(await response.json()).users;
+  requireThat(user.localId===id.uid && user.emailVerified && !user.disabled && user.email===id.email &&
+    id.auth_time>=Number(user.validSince||0));
+  return {...id,commerceAdmin:id.uid===env.TEST_ADMIN_UID};
+}};
+const db=getFirestore(app,'commerce-test');
 const file=getStorage(app).bucket(env.PRIVATE_BUCKET).file('private/dossiers/portugal/v1.pdf');
 const gateway=testGateway(env);
 const readPrivate=async path=>(await getStorage(app).bucket(env.PRIVATE_BUCKET).file(path).download({validation:'crc32c'}))[0];
@@ -26,11 +43,12 @@ const standard=env.STANDARD_MANIFEST_SHA256?await (async()=>{
 })():null;
 const terms=subscriptions({db,env,scope:gateway.scope});
 const api=commerce({db,gateway,hook:env.RAZORPAY_TEST_WEBHOOK_SECRET,
-  edition:{countryId:'portugal',amount:99900,currency:'INR',pages:49,label:'Portugal test edition',digest:env.EDITION_SHA256},
+  edition:{countryId:'portugal',amount:99900,currency:'INR',pages:41,label:'Portugal Master · Test only',digest:env.EDITION_SHA256},
   read:async()=>(await file.download({validation:'crc32c'}))[0]});
+await api.checkEdition();
 const notes=env.RESEARCH_MANIFEST_SHA256?await (async()=>{
   const index=await readPrivate('private/research/manifest.json');
   requireThat(hash(index)===env.RESEARCH_MANIFEST_SHA256);
   return research({orders:api,standard,index:JSON.parse(index),read:readPrivate});
 })():null;
-service({db,env,auth,gateway,terms,api,standard,notes}).listen(Number(env.PORT||8080));
+service({pilot,db,env,auth,gateway,terms,api,standard,notes}).listen(Number(env.PORT||8080));

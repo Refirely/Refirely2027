@@ -86,7 +86,7 @@ export function commerce({db,gateway,edition,read,hook}){
   }
   async function confirm(uid,id,callback){
     const ref=refFor(uid),row=(await ref.get()).data();
-    requireThat(row && row.id===id && row.uid===uid && callback && !row.delivered);
+    requireThat(row && row.id===id && row.uid===uid && callback);
     return reconcile(ref,callback);
   }
   async function notify(event,signature,raw){
@@ -145,5 +145,5 @@ export function commerce({db,gateway,edition,read,hook}){
     return order.data()?.state==='delivered' && order.data().uid===uid && access?.active===true &&
       access.uid===uid && access.edition===edition.digest ? access.onlineUntil : 0;
   }
-  return {start,confirm,notify,recover,list,download,onlineUntil};
+  return {checkEdition:async()=>{await bytes()},start,confirm,notify,recover,list,download,onlineUntil};
 }

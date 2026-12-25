@@ -18,7 +18,7 @@ test('HTTP pilot verifies users and grants, isolates downloads and rejects inact
   const env={TEST_UID:uid,TEST_ADMIN_UID:randomUUID(),EDITION_SHA256:hash(file),RECOVERY_TOKEN:randomUUID()};
   const gateway={scope,create:async()=>randomUUID(),inspect:async()=>({state:'paid',payment})};
   const api=commerce({db,gateway,hook:randomUUID(),read:async()=>file,
-    edition:{countryId:'portugal',digest:hash(file),amount:99900,currency:'INR',label:'Test',pages:49}});
+    edition:{countryId:'portugal',digest:hash(file),amount:99900,currency:'INR',label:'Test',pages:41}});
   const auth={verifyIdToken:async(token,revocation)=>{
     assert.equal(revocation,true);
     if(token==='revoked')throw Error();

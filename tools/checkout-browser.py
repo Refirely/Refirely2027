@@ -41,7 +41,11 @@ with sync_playwright() as p:
     page.get_by_text('Checkout unconfirmed.',exact=False).wait_for()
     page.evaluate('window.cancel=false')
     buy.click()
-    with page.expect_download() as download:
-        page.get_by_text('Download test file').click()
-    assert hashlib.sha256(Path(download.value.path()).read_bytes()).hexdigest()==digest
+    page.get_by_role('button',name='View in My Library').click()
+    page.get_by_text('PDF ready', exact=True).wait_for()
+    for _ in range(2):
+        with page.expect_download() as download:
+            page.get_by_role('button',name='Download PDF').click()
+        assert hashlib.sha256(Path(download.value.path()).read_bytes()).hexdigest()==digest
+        download.value.delete()
     browser.close()

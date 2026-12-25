@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {portugalDigest} from './edition.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID,createHmac} from 'node:crypto';
@@ -11,7 +13,9 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
   process.env.FIRESTORE_EMULATOR_HOST='127.0.0.1:8488';
   const app=initializeApp({projectId:'demo-refirely'}),db=getFirestore(app);
   t.after(async()=>{await db.terminate();await deleteApp(app)});
-  const file=Buffer.from('%PDF-fixture'),hook=randomUUID(),secret=randomUUID();
+  const file=process.env.LOCAL_PILOT_PDF?await readFile(process.env.LOCAL_PILOT_PDF):Buffer.from('%PDF-fixture');
+  if(process.env.LOCAL_PILOT_PDF)assert.equal(hash(file),portugalDigest);
+  const hook=randomUUID(),secret=randomUUID();
   const suffix=randomUUID().replaceAll('-','');
   const env={TEST_UID:randomUUID(),TEST_ADMIN_UID:randomUUID(),TEST_CHECKOUT_ENABLED:'yes',
     EDITION_SHA256:hash(file),RECOVERY_TOKEN:randomUUID(),TEST_MAIL_ENABLED:'yes',
@@ -28,7 +32,7 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
       currency:'INR',amount:99900}]});
   });
   const api=commerce({db,gateway,hook,read:async()=>file,edition:{countryId:'portugal',
-    amount:99900,currency:'INR',digest:hash(file),label:'Test',pages:49}});
+    amount:99900,currency:'INR',digest:hash(file),label:'Test',pages:41}});
   const auth={getUser:async()=>({emailVerified:true,email:'reader@example.invalid'}),
     verifyIdToken:async token=>({email_verified:true,uid:token==='admin'?env.TEST_ADMIN_UID:env.TEST_UID,
       commerceAdmin:token==='admin'})};
@@ -67,6 +71,9 @@ test('Portugal checkout through HTTP, recovery mail, duplicate notification and 
       'x-razorpay-signature':sign(hook,raw)});
   };
   for(let i=0;i<2;i++)assert.equal((await notify('capture',{payment:{entity:payment}})).status,200);
+  // A signed browser callback may arrive after the capture webhook.
+  assert.equal((await verify()).status,200);
+  assert.equal((await request(path+'/verify',JSON.stringify({...callback,razorpay_signature:'bad'}))).status,403);
   const recover=()=>request('/internal/recover','',env.RECOVERY_TOKEN);
   for(const response of await Promise.all([recover(),recover()]))assert.equal(response.status,200);
   assert.equal(sent.length,1);

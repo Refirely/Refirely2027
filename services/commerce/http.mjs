@@ -9,19 +9,32 @@ async function body(req){
   for await(const chunk of req){size+=chunk.length;requireThat(size<=262144);chunks.push(chunk);}
   return Buffer.concat(chunks);
 }
-export function service({db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
+export function service({pilot,db,env,auth,gateway,terms,api,standard,notes,mailTransport}){
 return createServer(async(req,res)=>{
   res.setHeader('Cache-Control','private, no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   function json(code,data){res.writeHead(code,{'Content-Type':'application/json'});res.end(JSON.stringify(data));}
   try{
     const post=req.method==='POST',path=req.url;
-    if(post && path==='/webhooks/subscription-test'){
+    if(pilot && req.method==='GET' && ['/pilot','/pilot.js'].includes(path)){
+      res.setHeader('X-Frame-Options','DENY');
+      res.setHeader('X-Robots-Tag','noindex');
+      if(path==='/pilot.js'){res.setHeader('Content-Type','application/javascript');return res.end(pilot);}
+      res.setHeader('Content-Type','text/html; charset=utf-8');
+      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>ReFIREly | Portugal test</title><style>body{font:16px/1.5 system-ui;color:#123348;background:#f3f8f8;margin:6vh auto;padding:20px;max-width:850px}button{cursor:pointer;background:#105954;color:white;border:0;padding:12px 18px;border-radius:8px;margin:5px}button:disabled{opacity:.55}svg{width:20px;height:20px;vertical-align:middle}pre{white-space:pre-wrap}</style>
+        <h1>ReFIREly · Portugal</h1><p>Private test · 41-page review edition · No real charges</p><main id="root"></main><script src="/pilot.js"></script>`);
+    }
+    if(post && env.SUBSCRIPTIONS_TEST_ENABLED==='yes' && path==='/webhooks/subscription-test'){
       await terms.charged(req.headers['x-razorpay-signature'],await body(req));
       return json(200,{received:true});
     }
     if(post && path==='/webhooks/razorpay-test'){
-      await api.notify(req.headers['x-razorpay-event-id'],req.headers['x-razorpay-signature'],await body(req));
+      const raw=await body(req);
+      await api.notify(req.headers['x-razorpay-event-id'],req.headers['x-razorpay-signature'],raw);
+      const {event}=JSON.parse(raw);
+      if(['payment.captured','payment.failed','refund.processed','payment.refunded','order.paid'].includes(event))
+        console.info(JSON.stringify({message:'Verified Razorpay test notification',event}));
       return json(200,{received:true});
     }
     if(post && path==='/internal/recover'){
@@ -35,7 +48,7 @@ return createServer(async(req,res)=>{
     }
     const origin=req.headers.origin;
     if(origin){
-      requireThat(origin==='https://refirely.com');
+      requireThat(origin==='https://refirely.com'||(pilot && origin==='https://commerce-test-api-795180907285.asia-south1.run.app'));
       res.setHeader('Access-Control-Allow-Origin',origin);
       res.setHeader('Vary','Origin');
       res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');
@@ -59,7 +72,16 @@ return createServer(async(req,res)=>{
     if(post && standard && path==='/api/membership'){
       return json(200,await terms.start(JSON.parse((await body(req)).toString())));
     }
-    if(post && path==='/api/membership/cancel'){
+    if(pilot && req.method==='GET' && ['/pilot','/pilot.js'].includes(path)){
+      res.setHeader('X-Frame-Options','DENY');
+      res.setHeader('X-Robots-Tag','noindex');
+      if(path==='/pilot.js'){res.setHeader('Content-Type','application/javascript');return res.end(pilot);}
+      res.setHeader('Content-Type','text/html; charset=utf-8');
+      return res.end(`<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>ReFIREly | Portugal test</title><style>body{font:16px/1.5 system-ui;color:#123348;background:#f3f8f8;margin:6vh auto;padding:20px;max-width:850px}button{cursor:pointer;background:#105954;color:white;border:0;padding:12px 18px;border-radius:8px;margin:5px}button:disabled{opacity:.55}svg{width:20px;height:20px;vertical-align:middle}pre{white-space:pre-wrap}</style>
+        <h1>ReFIREly · Portugal</h1><p>Private test · 41-page review edition · No real charges</p><main id="root"></main><script src="/pilot.js"></script>`);
+    }
+    if(post && env.SUBSCRIPTIONS_TEST_ENABLED==='yes' && path==='/api/membership/cancel'){
       await terms.cancel(JSON.parse((await body(req)).toString()));
       return json(200,{cancelled:true});
     }
