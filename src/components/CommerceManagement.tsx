@@ -1,6 +1,8 @@
 import React,{useState} from 'react';
 import type {User} from 'firebase/auth';
-import {ArrowUpRight, BookOpen, ChartColumn, CalendarDays, LayoutDashboard, ListChecks, Mail, RefreshCw, ShoppingBag, Users, Wallet, Layers, History} from 'lucide-react';
+import {ArrowUpRight, BookOpen, ChartColumn, CalendarDays, LayoutDashboard, ListChecks, Mail, RefreshCw, ShoppingBag, Users, Wallet, Layers, History, Download, ChartBar, Files} from 'lucide-react';
+import {Analytics,Customers,Monitoring,Reports,RevenueCards} from './CommerceInsights';
+import {money} from './commerceReports';
 import {plans} from './PricingPage';
 import {control,secondary} from './CommerceUi';
 import {useReleases} from './CommercialCatalog';
@@ -8,7 +10,7 @@ import {OrderList,paymentName,useOrders,type Summary} from './OrderDesk';
 
 const sections={
   Overview:LayoutDashboard, Orders:ListChecks, Sales:ChartColumn, 'Email delivery':Mail,
-  Publishing:BookOpen, 'Purchase history':History, Subscriptions:Users, 'Comparison access':Layers,
+  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, 'Comparison access':Layers,
 };
 type Section=keyof typeof sections;
 const periods=['All time','Today','Yesterday','Last 7 days','This month','Last month','Financial year','Custom'];
@@ -28,7 +30,7 @@ function dates(period:string){
     default:return {from:'',to:''};
   }
 }
-const money=(amount:number,currency:string)=>new Intl.NumberFormat(currency==='INR'?'en-IN':'en-US',{style:'currency',currency}).format(amount/100);
+
 const box='rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 shadow-xs min-w-0';
 const tiles=[
   {label:'Orders',icon:ShoppingBag,color:'from-indigo-50 text-indigo-900'},
@@ -37,7 +39,7 @@ const tiles=[
   {label:'Pending',icon:CalendarDays,color:'from-amber-50 text-amber-900'}
 ];
 
-function Sales({summary,open}:{summary:Summary;open:(key:string)=>void}){
+function Sales({summary,open,children}:{summary:Summary;open:(key:string)=>void;children:React.ReactNode}){
   const values=[summary.orders,summary.counts.ready||0,summary.customers,summary.counts.pending||0];
   const currencies=Object.entries(summary.currencies);
   return <>
@@ -47,6 +49,7 @@ function Sales({summary,open}:{summary:Summary;open:(key:string)=>void}){
         <p className="mt-2 text-2xl font-extrabold tabular-nums">{values[i].toLocaleString()}</p>
       </div>)}
     </div>
+    {children}
     <section className={box}>
       <h3 className="font-extrabold">Sales by currency</h3>
       {!currencies.length&&<p className="text-sm text-slate-600">No sales recorded in this period.</p>}
@@ -87,8 +90,9 @@ export function CommerceManagement({manage,user,origin,publishing}:Props){
   const range=from&&to?'?'+new URLSearchParams({from,to}).toString():'';
   const {report,message,refresh}=useOrders({user:invalid?null:user,origin},range);
   const catalog=useReleases();
-  const data=['Overview','Sales','Orders','Purchase history','Email delivery'].includes(section);
+  const data=!['Publishing','Subscriptions','Comparison access'].includes(section);
   const summary=section==='Overview'||section==='Sales';
+  const all=useOrders({user:summary&&range&&!invalid?user:null,origin},'');
   const jump=(name:Section,key='')=>{filter(key);select(name)};
   const active=[...catalog.items.values()].filter(i=>!catalog.paused.includes(i.countryId));
   return <section className="space-y-4 text-slate-900 min-w-0">
@@ -114,15 +118,19 @@ export function CommerceManagement({manage,user,origin,publishing}:Props){
         {period==='Custom'?(<>{(['from','to'] as const).map(key=><label key={key} className="capitalize">{key}
           <input type="date" className={control} value={custom[key]} onChange={e=>setCustom({...custom,[key]:e.target.value})}/>
         </label>)}</>):from&&<span className="py-3">{from} – {to}</span>}
-        <button className={secondary+' ml-auto'} disabled={invalid||!user} onClick={refresh}><RefreshCw size={15}/>Refresh orders</button>
+        <button className={secondary+' ml-auto'} disabled={invalid||!user} onClick={()=>{refresh();all.refresh()}}><RefreshCw size={15}/>Refresh orders</button>
       </div>
       {(invalid||message)?<p role="status" className={box}>{invalid?'Choose a valid start and end date.':message}</p>:report&&(summary?
-        report.summary?<Sales summary={report.summary} open={key=>jump('Orders',key)}/>:<p role="status" className={box}>Sales totals unavailable. Open Orders to review individual records.</p>
+        report.summary?<Sales summary={report.summary} open={key=>jump('Orders',key)}>
+          <RevenueCards rows={(range?all.report:report)?.records}/>
+        </Sales>:<p role="status" className={box}>Sales totals unavailable. Open Orders to review individual records.</p>
+      :section==='Purchase history'?<Customers key={range} rows={report.records}/>
+      :section==='Analytics'?<Analytics rows={report.records}/>
+      :section==='Reports'?<Reports key={range} rows={report.records}/>
+      :section==='Email delivery'||section==='Downloads'?<Monitoring key={section+range} rows={report.records} email={section==='Email delivery'}/>
       :<section className={box}>
-        <h3 className="font-extrabold">{section}</h3>
-        {section==='Email delivery'&&<p className="text-sm text-slate-600">hola@refirely.com · Verified purchases receive a secure My Library link. Sent indicates provider acceptance.</p>}
-        {section==='Purchase history'&&<p className="text-sm text-slate-600">Paid and refunded orders across customer accounts. Customers can review their own purchases in My Dashboard.</p>}
-        <OrderList key={section+status+range} initial={status} email={section==='Email delivery'} rows={section==='Purchase history'?report.records.filter(r=>['ready','refunded','partially refunded'].includes(r.order)):report.records}/>
+        <h3 className="font-extrabold">Orders</h3>
+        <OrderList key={status+range} initial={status} rows={report.records}/>
       </section>)}
     </>}
     {section==='Overview'&&<div className="flex flex-wrap gap-4 text-xs font-bold text-indigo-700">

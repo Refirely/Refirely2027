@@ -55,6 +55,13 @@ export async function report(docs,view,recoveryNeeded,api) {
       money.net+=amount-refundAmount;
     }
     records.push({...view(doc),date:dateKey(row.created),amount,currency,refundAmount,order,
+      // These fields are restricted to the verified operations route.
+      email:row.email??'', payment:row.payment??'',
+      attempts:row.mailAttempts??(row.mail==='sent'?1:0),
+      refundDelivery:row.refundMail??'not applicable',
+      refundAttempts:row.refundMailAttempts??(row.refundMail==='sent'?1:0),
+      downloads:row.downloads??null,
+      lastDownload:row.lastDownload?.toDate?.().toISOString()??null,
       delivery:row.mail??'waiting',recovery:recoveryNeeded(row),
       access:state==='Ready'?'Active':state==='Refunded'?'Revoked':state==='Under review'?'On hold':'Inactive'});
   }

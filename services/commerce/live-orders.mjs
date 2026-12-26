@@ -66,6 +66,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
       editionId,
       created: Date.now(),
       state: "Pending",
+      downloads: 0,
       mail: "waiting",
     });
   return { id: order.id, amount, currency };

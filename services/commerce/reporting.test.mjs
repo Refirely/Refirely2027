@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {bounds,report} from './reporting.mjs';
 const range=s=>bounds(new URLSearchParams(s));
 const day=Date.parse('2026-01-01T18:30Z');
-const doc=(state,currency='INR',uid='one')=>({id:'order_a',data:()=>({state,currency,amount:currency==='INR'?99900:1749,created:day,uid,email:'secret',payment:'pay_a'})});
+const doc=(state,currency='INR',uid='one')=>({id:'order_a',data:()=>({state,currency,amount:currency==='INR'?99900:1749,created:day,uid,email:'buyer@example.invalid',receipt:'secret',payment:'pay_a'})});
 const run=(docs,api)=>report(docs,d=>({id:d.id}),()=>false,api);
 test('inclusive IST dates and invalid filters',()=>{
  assert.deepEqual(range('from=2026-01-02&to=2026-01-02'),[day,day+86400000]);
@@ -23,4 +23,14 @@ test('count confirmed partial refund once, hold access',async()=>{
  const result=await run([doc('Under review')],api);
  assert.equal(result.summary.currencies.INR.net,66600);assert.equal(result.records[0].access,'On hold');
  p.order_id='order_other';assert.equal((await run([doc('Under review')],api)).summary.currencies.INR.captured,0);
+});
+test('admin history distinguishes unknown and zero downloads, excludes internal fields',async()=>{
+ const original=doc('Ready');
+ const tracked={...original,data:()=>({...original.data(),downloads:2,lastDownload:{toDate:()=>new Date(day)},mailAttempts:3,refundMail:'waiting',refundMailAttempts:1})};
+ const {records:[a,b,c]}=await run([original,tracked,{...original,data:()=>({...original.data(),downloads:0})}]);
+ assert.equal(a.downloads,null);assert.equal(c.downloads,0);
+ assert.equal(b.downloads,2);assert.equal(b.lastDownload,new Date(day).toISOString());
+ assert.equal(b.email,'buyer@example.invalid');assert.equal(b.payment,'pay_a');
+ assert.equal(b.attempts,3);assert.equal(b.refundDelivery,'waiting');assert.equal(b.refundAttempts,1);
+ assert(!('uid' in b || 'receipt' in b));
 });

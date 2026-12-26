@@ -10,7 +10,7 @@ import { createServer } from "node:http";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { initializeApp } from "firebase-admin/app";
-import { getFirestore } from "firebase-admin/firestore";
+import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import { getAuth } from "firebase-admin/auth";
 import { signed, reconcile, transition, price, total } from "./live-orders.mjs";
@@ -358,6 +358,11 @@ if(env.CLOUD_RUN_JOB){
       (await ref.get()).data()?.state !== "Ready"
     )
       return reply(403);
+    // Record authorised PDF requests only after both ownership and payment checks.
+    // Monitoring must never prevent a paid customer from receiving their file.
+    try {
+      await ref.update({downloads:FieldValue.increment(1),lastDownload:FieldValue.serverTimestamp()});
+    } catch { console.error("Download telemetry unavailable"); }
     return reply(200, file);
   } catch {
     console.error("Commerce request failed");

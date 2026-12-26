@@ -1,9 +1,13 @@
-import {RefreshCw, Search} from 'lucide-react';
+import {orderCsv,saveCsv,stamp} from './commerceReports';
+import {Download, RefreshCw, Search} from 'lucide-react';
 import {secondary,control} from './CommerceUi';
 import React,{useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 
-type Row={id:string;edition:string;order:string;date:string;total:string;delivery:string;recovery:boolean;access?:string;currency?:string;amount?:number;refundAmount?:number};
+export type Row={
+  email?:string; payment?:string; countryId?:string; downloads?:number|null; lastDownload?:string|null;
+  refundDelivery?:string; attempts?:number; refundAttempts?:number;
+  id:string;edition:string;order:string;date:string;total:string;delivery:string;recovery:boolean;access?:string;currency?:string;amount?:number;refundAmount?:number};
 export type Summary={orders:number;customers:number;counts:Record<string,number>;currencies:Record<string,{gross:number;refunds:number;net:number;captured:number}>};
 type Report={records:Row[];summary?:Summary};
 type Access={user?:User|null;origin:string};
@@ -55,7 +59,7 @@ export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:str
   const [page,go]=useState(0);
   const visible=rows.filter(row=>
     (!status||row.order===status)&&(!currency||row.currency===currency)&&(!delivery||row.delivery===delivery)&&
-    [row.id,row.order,paymentName(row.order),row.delivery,row.edition,row.access].join(' ').toLowerCase().includes(term.trim().toLowerCase()));
+    [row.id,row.order,paymentName(row.order),row.delivery,row.edition,row.access,row.email,row.payment,row.refundDelivery].join(' ').toLowerCase().includes(term.trim().toLowerCase()));
   if(oldest)visible.reverse();
   const last=Math.max(0,Math.ceil(visible.length/pageSize)-1);
   const index=Math.min(page,last);
@@ -68,7 +72,7 @@ export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:str
     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-bold text-slate-600" onChange={()=>go(0)}>
       <label className="col-span-2 sm:col-span-4">Find an order
         <span className="relative block"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={16}/>
-        <input className={control} style={{paddingLeft:'2.5rem'}} type="search" placeholder="Reference, status or edition" value={term} onChange={e=>search(e.target.value)}/></span>
+        <input className={control} style={{paddingLeft:'2.5rem'}} type="search" placeholder="Reference, email, status or edition" value={term} onChange={e=>search(e.target.value)}/></span>
       </label>
       {filters.map(f=><label key={f.name}>{f.name}
         <select className={control} value={f.value} onChange={e=>f.set(e.target.value)}>
@@ -80,8 +84,9 @@ export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:str
         <option value="desc">Newest first</option><option value="asc">Oldest first</option>
       </select></label>
     </div>
-    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
       <p role="status">{visible.length} of {rows.length} orders</p>
+      {visible.length>0&&visible[0].amount!=null&&<button className="flex gap-1 items-center text-indigo-700 hover:underline" onClick={()=>saveCsv('orders',orderCsv(visible))}><Download size={14}/>Export filtered CSV</button>}
       <button className="text-indigo-700 hover:underline" onClick={()=>{choose('');mail('');select('');search('');sort(false);go(0)}}>Reset filters</button>
     </div>
     {!visible.length&&<p className="rounded-xl p-6 text-center text-sm bg-slate-50">No orders match this view.</p>}
@@ -89,7 +94,9 @@ export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:str
       {visible.slice(index*pageSize,(index+1)*pageSize).map(row=><article key={row.id} className="grid sm:grid-cols-[1fr_auto] items-center py-4 gap-3 text-xs">
         <div className="min-w-0">
           <h4 className="font-extrabold text-sm">{row.edition}</h4>
+          {row.email&&<p className="font-semibold text-slate-700 break-all mt-1">{row.email}</p>}
           <p className="text-slate-600 mt-1">{row.date} · <span className="font-mono break-all select-all">{row.id}</span></p>
+          {row.payment&&<p className="font-mono break-all select-all text-slate-600">{row.payment}</p>}
         </div>
         <span className="font-bold text-base sm:text-right tabular-nums">{row.total}
           {!!row.refundAmount&&row.currency&&<small className="block text-xs text-rose-700">Refunded {new Intl.NumberFormat('en-IN',{style:'currency',currency:row.currency}).format(row.refundAmount/100)}</small>}
@@ -102,6 +109,13 @@ export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:str
           {row.delivery==='review'&&<span className="text-amber-900">Check Sent mail before retrying.</span>}
           {!row.access&&row.order==='refunded'&&<span>Download access revoked</span>}
         </div>
+      {email&&<div className="sm:col-span-2 text-slate-600">
+          Purchase attempts · {row.attempts??'Unknown'}
+          {!!row.refundDelivery&&<span> · Refund email · {row.refundDelivery} · Attempts · {row.refundAttempts??'Unknown'}</span>}
+        </div>}
+        {row.downloads!==undefined&&<div className="sm:col-span-2 text-slate-600">
+          Downloads recorded · {row.downloads??'Unknown'}{row.lastDownload?' · Last served '+stamp(row.lastDownload)+' IST':''}
+        </div>}
       </article>)}
     </div>
     {last>0&&<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
