@@ -13,6 +13,10 @@ const action='rounded-xl bg-teal-700 text-white text-sm font-bold px-4 py-2.5 ho
 const panel='rounded-2xl border border-indigo-100 bg-linear-to-br from-white to-indigo-50 p-4 space-y-4';
 const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10);
 async function request(user:User,admin:boolean,input?:object){
+ try{return await once(user,admin,input)}
+ catch(e){if(input||auth.currentUser?.uid!==user.uid)throw e;return once(user,admin)}
+}
+async function once(user:User,admin:boolean,input?:object){
  const res=await fetch(accountOrigin+(admin?'/api/operations/campaigns':'/api/waitlist'),{
   method:input?'POST':'GET',headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/json'},
   body:input?JSON.stringify(input):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(20000)});
@@ -21,28 +25,37 @@ async function request(user:User,admin:boolean,input?:object){
 }
 
 export function Interest(){
- const {loginWithGoogle}=useApp();
+ const {loginWithGoogle,isAuthenticated}=useApp();
  const [member,set]=useState<{uid:string,monthly:boolean,annual:boolean,plan:Plan|null}>();
  const [message,note]=useState(''),[busy,lock]=useState(false);
  const [attempt,retry]=useState(0);
- useEffect(()=>auth.onAuthStateChanged(async user=>{
-  set(undefined);note('');
-  if(user&&accountOrigin)try{const result=await request(user,false);if(auth.currentUser?.uid===user.uid)set({...result,uid:user.uid})}catch{note('Could not load the waitlist.')}
- }),[attempt]);
+ useEffect(()=>{
+  let generation=0;
+  const stop=auth.onAuthStateChanged(async user=>{
+   const seq=++generation;
+   set(undefined);note('');
+   if(!isAuthenticated||!user?.emailVerified||!accountOrigin)return;
+   try{
+    const result=await request(user,false);
+    if(seq===generation&&auth.currentUser?.uid===user.uid)set({...result,uid:user.uid});
+   }catch{if(seq===generation&&auth.currentUser?.uid===user.uid)note('Could not load the waitlist.')}
+  });
+  return ()=>{generation++;stop()};
+ },[attempt,isAuthenticated]);
  async function save(plan:Plan|null){
   const user=auth.currentUser;if(!user||member?.uid!==user.uid||busy)return;
-  lock(true);
+  lock(true);note('');
   try{await request(user,false,{plan});set({...member,plan});note(plan?'Your preference is saved.':'You left the waitlist.')}
   catch{note('Please refresh your waitlist status and retry.')}finally{lock(false)}
  }
  return <section className={panel+' my-6'} aria-label="Membership waitlist">
   <h2 className="text-xl font-black text-indigo-950">Membership waitlist</h2>
   <p className="text-sm text-slate-700">Choose one plan to receive a launch update at your account email. No payment or automatic enrolment. Change your choice or leave here anytime.</p>
-  <div className="flex flex-wrap gap-3">{member?<>{(['monthly','annual'] as const).map(p=>
+  <div className="flex flex-wrap gap-3">{isAuthenticated&&member&&member.uid===auth.currentUser?.uid?<>{(['monthly','annual'] as const).map(p=>
    <button key={p} className={member.plan===p?secondary:action} disabled={busy||!member[p]||member.plan===p} onClick={()=>save(p)}>
     {p==='annual'?'Annual':'Monthly'} · {member.plan===p?'Joined':!member[p]?'Paused':member.plan?'Switch plan':'Join waitlist'}</button>)}
    {member.plan&&<button className={secondary} disabled={busy} onClick={()=>save(null)}>Leave waitlist</button>}</>:
-   <button className={action} onClick={()=>auth.currentUser?retry(n=>n+1):loginWithGoogle()}>{message?'Refresh waitlist':'Sign in to join'}</button>}</div>
+   <button className={action} onClick={()=>isAuthenticated&&auth.currentUser?.emailVerified?retry(n=>n+1):loginWithGoogle()}>{message?'Refresh waitlist':'Sign in to join'}</button>}</div>
   <p role="status" className="text-sm">{message}</p>
  </section>;
 }

@@ -1,3 +1,4 @@
+import {Engagement} from './Engagement';
 import {Campaigns} from './Campaigns';
 import React,{useState} from 'react';
 import type {User} from 'firebase/auth';
@@ -78,9 +79,9 @@ function Sales({summary,open,children}:{summary:Summary;open:(key:string)=>void;
   </>;
 }
 
-type Props={user?:User|null;origin:string;manage:()=>void;publishing:React.ReactNode};
-export function CommerceManagement({manage,user,origin,publishing}:Props){
-  const [section,select]=useState<Section>('Overview');
+type Props={initialDownloads?:boolean;user?:User|null;origin:string;manage:()=>void;publishing:React.ReactNode};
+export function CommerceManagement({initialDownloads,manage,user,origin,publishing}:Props){
+  const [section,select]=useState<Section>(initialDownloads?'Downloads':'Overview');
   const [visitor,choose]=useState('Signed in');
   const current=visitor!=='Guest', proposed=visitor==='Monthly'||visitor==='Annual';
   const [period,change]=useState(periods[0]);
@@ -128,7 +129,8 @@ export function CommerceManagement({manage,user,origin,publishing}:Props){
       :section==='Purchase history'?<Customers key={range} rows={report.records}/>
       :section==='Analytics'?<Analytics rows={report.records}/>
       :section==='Reports'?<Reports key={range} rows={report.records}/>
-      :section==='Email delivery'||section==='Downloads'?<Monitoring key={section+range} rows={report.records} email={section==='Email delivery'}/>
+      :section==='Downloads'?<Engagement rows={report.records} from={from} to={to}/>
+      :section==='Email delivery'?<Monitoring key={section+range} rows={report.records} email={section==='Email delivery'}/>
       :<section className={box}>
         <h3 className="font-extrabold">Orders</h3>
         <OrderList key={status+range} initial={status} rows={report.records}/>

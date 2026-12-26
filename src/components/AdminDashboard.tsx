@@ -1124,7 +1124,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               </span>
             </button>
 
-            <button onClick={() => setActiveTab('commerce')} aria-pressed={activeTab === 'commerce'}
+            <button onClick={() => setActiveTab('commerce')} aria-pressed={activeTab === 'commerce'||activeTab==='downloads'}
               className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors">
               <ShoppingBag className="w-4 h-4 shrink-0 text-teal-500"/> Commerce Management
             </button>
@@ -1188,27 +1188,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 }`}
               >
                 9:16
-              </span>
-            </button>
-
-            <button
-              onClick={() => setActiveTab('downloads')}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'downloads'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-              }`}
-            >
-              <span className="flex items-center gap-2.5">
-                <Download className="w-4 h-4 text-teal-600" />
-                <span>Dossier Downloads</span>
-              </span>
-              <span
-                className={`font-mono tabular-nums text-[11px] px-1.5 py-0.5 rounded ${
-                  activeTab === 'downloads' ? 'bg-white/15 text-white' : 'bg-teal-50 text-teal-800'
-                }`}
-              >
-                {dossierDownloads.length}
               </span>
             </button>
 
@@ -2126,7 +2105,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                             Module 09 · Expat Demand &amp; Dossier Telemetry
                           </span>
                           <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Country Dossier Downloads ({downloadStats.total})
+                            Dossier activity ({downloadStats.total})
                           </h2>
                           <p className="text-xs text-slate-500 mt-0.5">
                             Real-time tracking of 35-page comprehensive dossier exports by registered members and guest visitors.
@@ -3543,14 +3522,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.8: COUNTRY DOSSIER DOWNLOADS & AUDIT LOG
             ========================================================= */}
-            {activeTab === 'downloads' && (
-              <AdminDossierDownloadsModule />
-            )}
-
-            {/* =========================================================
-                TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
-            ========================================================= */}
-            {activeTab === 'commerce' && <CommerceManagement key={firebaseUser?.uid}
+            {(activeTab === 'commerce'||activeTab==='downloads') && <CommerceManagement initialDownloads={activeTab==='downloads'} key={activeTab+firebaseUser?.uid}
               user={accountEnabled ? firebaseUser : null} origin={accountOrigin}
               manage={() => setActiveTab('dossiers')}
               publishing={firebaseUser && <ReleaseManager user={firebaseUser} countries={countries}/>} />}

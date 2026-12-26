@@ -579,11 +579,18 @@ service cloud.firestore {
       allow delete: if isBootstrappedAdmin() && isValidId(settingId);
     }
 
-    // 9. Top-level /dossierDownloads/{downloadId} (Admin-only list & delete; public create for download analytics)
+    // 9. Top-level /dossierDownloads/{downloadId} (Admin-only reads, validated creation, no client edits or deletion)
     match /dossierDownloads/{downloadId} {
-      allow get: if isValidId(downloadId);
+      allow get: if isBootstrappedAdmin() && isValidId(downloadId);
       allow list: if isBootstrappedAdmin();
-      allow create: if isValidId(downloadId) &&
+      allow create: if isValidId(downloadId) && downloadId.matches('^evt-[a-f0-9-]{36}$') &&
+        incoming().keys().hasOnly(['id','countryId','countryName','countryCode','flag','isRegisteredUser','userName','userEmail','exportFormat','downloadedAt']) &&
+        (!('countryCode' in incoming()) || (incoming().countryCode is string && incoming().countryCode.size() <= 12)) &&
+        (!('flag' in incoming()) || (incoming().flag is string && incoming().flag.size() <= 64)) &&
+        (!incoming().isRegisteredUser || (isSignedIn() && request.auth.token.email_verified == true)) &&
+        (!('userEmail' in incoming()) || (incoming().isRegisteredUser && incoming().userEmail == request.auth.token.email)) &&
+        incoming().countryId.matches('^[a-z0-9-]+$') &&
+        incoming().downloadedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$') &&
         incoming().id == downloadId &&
         incoming().countryId is string && incoming().countryId.size() > 0 && incoming().countryId.size() <= 64 &&
         incoming().countryName is string && incoming().countryName.size() > 0 && incoming().countryName.size() <= 100 &&
@@ -591,8 +598,8 @@ service cloud.firestore {
         incoming().userName is string && incoming().userName.size() > 0 && incoming().userName.size() <= 120 &&
         incoming().exportFormat is string && incoming().exportFormat.size() > 0 && incoming().exportFormat.size() <= 150 &&
         incoming().downloadedAt is string && incoming().downloadedAt.size() > 0 && incoming().downloadedAt.size() <= 40;
-      allow update: if isBootstrappedAdmin() && isValidId(downloadId);
-      allow delete: if isBootstrappedAdmin() && isValidId(downloadId);
+      allow update: if false;
+      allow delete: if false;
     }
 
     // 10. Top-level /mentorApplications/{applicationId} (Strictly private PII: public create, admin-only review & list)

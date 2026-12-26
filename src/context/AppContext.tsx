@@ -378,7 +378,8 @@ interface AppContextType {
   // Dossier Downloads Tracking & Analytics
   dossierDownloads: DossierDownloadRecord[];
   trackDossierDownload: (countryId: string, countryName: string, exportFormat?: string) => void;
-  clearAllDossierDownloads: () => void;
+  activity:DossierDownloadRecord[];
+  activityStatus:'loading'|'ready'|'error';
 
   // Firebase Auth & Cloud Sync
   firebaseUser: FirebaseUser | null;
@@ -2310,49 +2311,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } catch {}
   }, [feedbackReports]);
 
-  // Dossier Downloads Tracking State with localStorage & real-time Firestore persistence
-  const [dossierDownloads, setDossierDownloads] = useState<DossierDownloadRecord[]>(() => {
-    try {
-      const isExplicitlyCleared = localStorage.getItem(`${LOCAL_STORAGE_KEY}_dossier_downloads_cleared_v2`) === 'true';
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_dossier_downloads`);
-      const parsedLocal: DossierDownloadRecord[] = saved ? JSON.parse(saved) : [];
-
-      if (isExplicitlyCleared) {
-        return Array.isArray(parsedLocal) ? parsedLocal : [];
-      }
-
-      // Merge INITIAL_DOSSIER_DOWNLOADS (with updated April 2026 timestamps + Sri Lanka & Brazil)
-      // and any custom downloads saved in localStorage
-      const mergedMap = new Map<string, DossierDownloadRecord>();
-      INITIAL_DOSSIER_DOWNLOADS.forEach(item => {
-        mergedMap.set(item.id, item);
-      });
-      if (Array.isArray(parsedLocal)) {
-        parsedLocal.forEach(item => {
-          if (!item || !item.id) return;
-          // If it's a seed record (dl-1001..dl-1015), prefer the normalized April 2026 seed timestamp
-          if (mergedMap.has(item.id) && item.id.startsWith('dl-10')) {
-            return;
-          }
-          mergedMap.set(item.id, item);
-        });
-      }
-
-      return Array.from(mergedMap.values()).sort(
-        (a, b) => new Date(b.downloadedAt).getTime() - new Date(a.downloadedAt).getTime()
-      );
-    } catch {
-      return INITIAL_DOSSIER_DOWNLOADS;
-    }
-  });
-
-  const dossierDownloadsRef = React.useRef<DossierDownloadRecord[]>(dossierDownloads);
-  useEffect(() => {
-    dossierDownloadsRef.current = dossierDownloads;
-    try {
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_dossier_downloads`, JSON.stringify(dossierDownloads));
-    } catch {}
-  }, [dossierDownloads]);
+  const [activity,setActivity]=useState<DossierDownloadRecord[]>([]);
+  const [activityStatus,setActivityStatus]=useState<'loading'|'ready'|'error'>('loading');
+  const dossierDownloads=activity.filter(r=>r.exportFormat!=='Country visit'&&!INITIAL_DOSSIER_DOWNLOADS.some(seed=>seed.id===r.id));
 
   // Helper to sanitize a DossierDownloadRecord for Firestore (strips undefined values which Firestore rejects)
   const buildCleanFirestoreDownloadDoc = React.useCallback((rec: DossierDownloadRecord): Record<string, any> => {
@@ -2373,137 +2334,37 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return docData;
   }, []);
 
-  // Real-time listener on top-level /dossierDownloads collection (Admin only to match hardened Firestore rules)
-  useEffect(() => {
-    if (!db) return;
-    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
-    const isAdminSession =
-      Boolean(firebaseUser?.uid) &&
-      emailLower === 'ganesh.indireddy@gmail.com';
-    if (!isAdminSession) return;
-
-    let unsubscribe: (() => void) | undefined;
-    try {
-      const downloadsColl = collection(db, 'dossierDownloads');
-      unsubscribe = onSnapshot(
-        downloadsColl,
-        snapshot => {
-          if (snapshot.empty) return;
-          const isExplicitlyCleared =
-            safeStorageGet(`${LOCAL_STORAGE_KEY}_dossier_downloads_cleared_v2`) === 'true';
-
-          const remoteRecords: DossierDownloadRecord[] = [];
-          snapshot.forEach(docSnap => {
-            const data = docSnap.data() as DossierDownloadRecord;
-            if (data && data.id && data.countryId && data.countryName) {
-              const matchingSeed = INITIAL_DOSSIER_DOWNLOADS.find(s => s.id === data.id);
-              remoteRecords.push(
-                matchingSeed && data.id.startsWith('dl-10') ? matchingSeed : data
-              );
-            }
-          });
-
-          if (remoteRecords.length > 0) {
-            setDossierDownloads(prev => {
-              const map = new Map<string, DossierDownloadRecord>();
-              if (!isExplicitlyCleared) {
-                INITIAL_DOSSIER_DOWNLOADS.forEach(seed => map.set(seed.id, seed));
-              }
-              prev.forEach(item => {
-                if (item && item.id) map.set(item.id, item);
-              });
-              let changed = false;
-              remoteRecords.forEach(rem => {
-                if (!map.has(rem.id)) {
-                  changed = true;
-                }
-                map.set(rem.id, rem);
-              });
-
-              const sorted = Array.from(map.values()).sort(
-                (a, b) => new Date(b.downloadedAt).getTime() - new Date(a.downloadedAt).getTime()
-              );
-              if (changed || sorted.length !== prev.length) {
-                try {
-                  localStorage.setItem(`${LOCAL_STORAGE_KEY}_dossier_downloads`, JSON.stringify(sorted));
-                } catch {}
-                return sorted;
-              }
-              return prev;
-            });
-          }
-        },
-        err => {
-          console.warn('Real-time dossierDownloads listener notice:', err);
-        }
-      );
-    } catch (e) {
-      console.warn('Real-time dossierDownloads setup notice:', e);
-    }
-    return () => {
-      if (unsubscribe) unsubscribe();
-    };
-  }, [firebaseUser?.uid, firebaseUser?.email]);
-
-  // Push local/seed dossier downloads up to Firestore server so all devices share the complete audit trail
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      if (!db) return;
-      const currentDownloads = dossierDownloadsRef.current;
-      currentDownloads.forEach(rec => {
-        if (!rec || !rec.id) return;
-        try {
-          const docRef = doc(db, 'dossierDownloads', rec.id);
-          setDoc(docRef, buildCleanFirestoreDownloadDoc(rec), { merge: true }).catch(() => {});
-        } catch {}
-      });
-    }, 1800);
-    return () => clearTimeout(timer);
-  }, [buildCleanFirestoreDownloadDoc]);
+  useEffect(()=>{
+    setActivity([]);setActivityStatus('loading');
+    if(!db||!firebaseUser?.emailVerified||firebaseUser.email?.toLowerCase()!=='ganesh.indireddy@gmail.com')return;
+    return onSnapshot(collection(db,'dossierDownloads'),snapshot=>{
+      setActivity(snapshot.docs.map(d=>d.data() as DossierDownloadRecord)
+        .filter(d=>typeof d.id==='string'&&typeof d.countryId==='string'&&typeof d.exportFormat==='string'&&Number.isFinite(Date.parse(d.downloadedAt)))
+        .sort((a,b)=>Date.parse(b.downloadedAt)-Date.parse(a.downloadedAt)));
+      setActivityStatus('ready');
+    },()=>{setActivity([]);setActivityStatus('error')});
+  },[firebaseUser?.uid,firebaseUser?.email,firebaseUser?.emailVerified]);
 
   const trackDossierDownload = React.useCallback(
     (countryId: string, countryName: string, exportFormat: string = 'Comprehensive 35-Page PDF Dossier') => {
-      const isAuth = isAuthenticatedRef.current;
-      const currentProfile = userProfileRef.current;
-      const currentId = currentUserIdRef.current;
-      const targetCountry = countriesRef.current.find(c => c.id === countryId);
-
-      const resolvedUserName =
-        isAuth && currentProfile?.name && currentProfile.name !== 'Guest User'
-          ? currentProfile.name
-          : 'Guest (Anonymous)';
-
-      const resolvedEmail =
-        isAuth && currentProfile?.email && !currentProfile.email.includes('guest')
-          ? currentProfile.email
-          : undefined;
+      const member=auth?.currentUser;
+      const isAuth=Boolean(member?.emailVerified);
+      const visit=exportFormat==='Country visit';
+      const targetCountry=countriesRef.current.find(c=>c.id===countryId);
+      const resolvedEmail=!visit&&isAuth?member?.email:undefined;
 
       const newRecord: DossierDownloadRecord = {
-        id: `dl-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
+        id: 'evt-'+Array.from(crypto.getRandomValues(new Uint8Array(18)),x=>x.toString(16).padStart(2,"0")).join(""),
         countryId,
         countryName: countryName || targetCountry?.name || countryId,
         countryCode: targetCountry?.code,
         flag: targetCountry?.flag,
-        isRegisteredUser: Boolean(isAuth && currentId !== 'guest'),
-        userId: isAuth && currentId !== 'guest' ? currentId : 'guest',
-        userName: resolvedUserName,
+        isRegisteredUser:isAuth,
+        userName:isAuth?'Member':'Guest',
         ...(resolvedEmail ? { userEmail: resolvedEmail } : {}),
         exportFormat,
         downloadedAt: new Date().toISOString(),
-        deviceInfo:
-          typeof navigator !== 'undefined'
-            ? `${navigator.platform || 'Desktop'} · ${navigator.userAgent.includes('Mobile') ? 'Mobile' : 'Desktop'}`
-            : 'Desktop Browser',
       };
-
-      setDossierDownloads(prev => {
-        const updated = [newRecord, ...prev];
-        dossierDownloadsRef.current = updated;
-        try {
-          localStorage.setItem(`${LOCAL_STORAGE_KEY}_dossier_downloads`, JSON.stringify(updated));
-        } catch {}
-        return updated;
-      });
 
       // Immediately persist clean undefined-free record to Firestore /dossierDownloads/{id}
       try {
@@ -2517,7 +2378,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
       // Fire Google Analytics 4 event
       try {
-        trackAnalyticsEvent('dossier_pdf_download', {
+        trackAnalyticsEvent(visit?'country_visit':'dossier_pdf_download', {
           country_id: countryId,
           country_name: countryName,
           export_format: exportFormat,
@@ -2527,23 +2388,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     },
     [buildCleanFirestoreDownloadDoc]
   );
-
-  const clearAllDossierDownloads = React.useCallback(() => {
-    const existingToClear = [...dossierDownloadsRef.current];
-    setDossierDownloads([]);
-    dossierDownloadsRef.current = [];
-    try {
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_dossier_downloads`, JSON.stringify([]));
-      localStorage.setItem(`${LOCAL_STORAGE_KEY}_dossier_downloads_cleared_v2`, 'true');
-    } catch {}
-    if (db) {
-      existingToClear.forEach(rec => {
-        if (rec?.id) {
-          deleteDoc(doc(db, 'dossierDownloads', rec.id)).catch(() => {});
-        }
-      });
-    }
-  }, []);
 
   // Firebase auth state (declared above admin-gated real-time listeners)
   const [isFirebaseConnected, setIsFirebaseConnected] = useState<boolean>(true);
@@ -6737,7 +6581,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         closeFeedbackModal,
         dossierDownloads,
         trackDossierDownload,
-        clearAllDossierDownloads,
+        activity,activityStatus,
         firebaseUser,
         isFirebaseConnected,
         isFirebaseSyncing,

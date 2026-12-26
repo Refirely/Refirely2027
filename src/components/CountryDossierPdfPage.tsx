@@ -583,6 +583,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreePreview = async () => {
+    trackDossierDownload(country.id,country.name,'Preview request');
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/preview');return;}
     setIsGeneratingPreview(true);
     setPreviewSuccess(false);
@@ -599,6 +600,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreeIndex = async () => {
+    trackDossierDownload(country.id,country.name,'Contents request');
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/contents');return;}
     setIsGeneratingIndex(true);
     setIndexSuccess(false);

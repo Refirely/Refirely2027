@@ -116,8 +116,14 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     isOwnerAdmin,
     openAuthModal,
     toggleRsvpMeetup,
-    thailandMentorsEnabled,
+    thailandMentorsEnabled,trackDossierDownload,
   } = useApp();
+  const seenCountry=React.useRef('');
+  useEffect(()=>{
+    if(seenCountry.current===country.id)return;
+    seenCountry.current=country.id;
+    trackDossierDownload(country.id,country.name,'Country visit');
+  },[country.id,country.name,trackDossierDownload]);
 
   const nomadProfile = getCountryNomadProfile(country);
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
