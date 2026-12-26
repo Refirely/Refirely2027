@@ -4,7 +4,7 @@ import { getCountryTravelMobility } from './countryTravelMobility';
 export interface VettedSafeNeighborhood {
   city: string;
   neighborhood: string;
-  safetyTier: 'Top Solo-Female Pick' | 'Very Safe & Walkable' | 'Calm Expat Enclave';
+  safetyTier: 'Check the address' | 'Top Solo-Female Pick' | 'Very Safe & Walkable' | 'Calm Expat Enclave';
   whyVetted: string;
   transitAndLighting: string;
   eveningCaution: string;
@@ -732,6 +732,7 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
   const primaryApp = transit.rideHailingAndTaxis[0] || 'Uber / Official App';
   const secondaryApp = transit.rideHailingAndTaxis[1] || 'Official Radio Taxi';
 
+  const addressCheck = ['colombia','malaysia','greece'].includes(country.id);
   const nightScore = Math.min(96, Math.max(48, Math.round((sf.femaleSafetyScore + country.lifestyle.walkabilityScore) / 2)));
   let nightVerdict: SoloFemaleCountryProfile['nightWalkabilityVerdict'] = 'Safe in Illuminated Central Zones';
   if (nightScore >= 88) nightVerdict = 'High Comfort After Dark';
@@ -753,7 +754,7 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
     rideshareReliabilityVerdict: rideshareVerdict,
     streetHarassmentLevel: sf.streetHarassmentLevel,
     realityHeadline: `${sf.safetyVerdict} for solo women in ${primaryCity}, with ${nightVerdict.toLowerCase()}`,
-    whyGenericScoresMissTheMark: `Headline national peace scores overlook neighborhood lighting, evening transport reliability, and street-level verbal attention. In ${country.name}, solo female experience is sharpest inside central ${primaryCity} and ${secondaryCity} hubs.`,
+    whyGenericScoresMissTheMark: addressCheck ? "These planning scores derive from general safety and walkability inputs. They do not measure reported incidents or establish the safety of any street. Check current local advice before choosing a stay." : `Headline national peace scores overlook neighborhood lighting, evening transport reliability, and street-level verbal attention. In ${country.name}, solo female experience is sharpest inside central ${primaryCity} and ${secondaryCity} hubs.`,
     nightWalkabilityDetail: `${sf.nighttimeTransitAdvice} Central avenues around ${primaryCity} are noticeably easier to navigate than quiet outer residential roads after 10 PM.`,
     rideshareDetail: `Prefer tracked ride apps (${transit.rideHailingAndTaxis.slice(0, 2).join(', ')}) or hotel-arranged licensed radio cabs over flagging down unmarked cars after dark.`,
     rideshareApps: [
@@ -773,7 +774,14 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
       'Share live ride tracking with a trusted contact when traveling solo late at night.',
       'Wait indoors at cafes or hotel lobbies until your driver pulls directly up to the entrance.',
     ],
-    vettedNeighborhoods: country.topCities.slice(0, 3).map((city, idx) => ({
+    vettedNeighborhoods: country.topCities.slice(0, 3).map((city, idx) => addressCheck ? ({
+      city: city.name,
+      neighborhood: 'Check the route to your accommodation',
+      safetyTier: 'Check the address' as const,
+      whyVetted: 'Ask your host for the exact entrance and a staffed arrival point. Compare recent reviews from solo travellers.',
+      transitAndLighting: 'Walk the route in daylight. Check the last service and arrange a backup ride before going out.',
+      eveningCaution: 'Confirm after-hours access and choose a well-lit pickup point.',
+    }) : ({
       city: city.name,
       neighborhood: idx === 0 ? `${city.name} Central Walkable Core` : `${city.name} Residential Hub`,
       safetyTier: idx === 0 ? 'Top Solo-Female Pick' : 'Very Safe & Walkable',

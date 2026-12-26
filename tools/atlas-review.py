@@ -53,7 +53,7 @@ ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type',
 if extra:ignore.add('incomeThresholdUSD')
 clearing=cid in ('colombia','greece','malaysia')
 if clearing:
- ignore.update(['minimumIncomeUSD','incomeThresholdUSD','remoteWorkVisaIncomeUSD','averageMonthlyFxCostOn3000USD','fintechCostOn3000USD','refNum','verifiedInternetMbps','safetyRating','walkabilityScore','youngPopulationPercent','medianAge'])
+ ignore.update(['travelMedicalInsuranceRecommendation','powerAndBackupStability','minimumIncomeUSD','incomeThresholdUSD','remoteWorkVisaIncomeUSD','averageMonthlyFxCostOn3000USD','fintechCostOn3000USD','refNum','verifiedInternetMbps','safetyRating','walkabilityScore','youngPopulationPercent','medianAge'])
 if clearing:
  aliases.update(femalesPer100Males='Females per 100 males (World Bank, 2024)',avgRent1BedUSD='One-bedroom scenario',avgRent2BedUSD='Two-bedroom scenario')
 review=data.get('review',{})
@@ -116,6 +116,9 @@ def build(entries):
  article(4,'Monthly spending limits' if extra else 'Monthly price examples',blocks(cost,'Budget in US dollars'),'Compare individual prices with local quotes before signing a lease.')
  if extra:article(4,'Local checks before a lease',pairs(**{x['name']:x['text'] for x in extra['cities']},priceChecks=extra['costCheck']))
  if review:article(4,'Your spending limits in USD' if extra else 'Budget in '+currency,pairs(localCurrencyPlan=review['plan'],eligibility=review['note']))
+ if clearing:
+  rent,route,localRule,insurance=review['checks']
+  article(4,'Check your assumptions',pairs(rentalEvidence=rent,residence=route,localRules=localRule,medicalCover=insurance))
  if extra:article(4,'How to test the budget',pairs(annualLease='Collect three current offers with the same lease length, floor area and furnishing. Compare the all-in monthly payment.',cityExamples='City amounts apply a zero, plus 150 or minus 100 US dollar test to one shared plan. Neighbourhood amounts vary the housing allowance in increments of USD 100. They do not rank areas by price.',food='Allow ten casual meals each month. The food chapter uses multiples of that per-meal limit for other choices. Replace these limits with actual menus.',health='Set aside a separate medical reserve. Premiums vary with age, benefits and underwriting. Request personal quotes before moving.'))
  special('Working remotely','Runway measures how long your savings can cover expenses if work pauses. Reserve money for deposits and emergencies separately.',5,'Remote work budget, connectivity and cash runway')
  stats(205,[('Monthly plan',money(burn),'One remote worker'),('Furnished rent',money(n['furnishedShortTermRentUSD']),'Monthly estimate'),('Coworking',money(n['coworkingMonthlyUSD']),'Monthly estimate')])

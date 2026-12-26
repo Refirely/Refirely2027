@@ -1,6 +1,6 @@
 import {sixPlans} from './sixReviews'
 // Explicit local-currency scenarios. Prices represent spending choices, not national averages.
-export type ReviewPlan={credit:string;license:string;licenseName:string;image:string;plan:string;visa:string;note:string;groceries:number;refs:{label:string;url:string}[];fx:number;sha256:string};
+export type ReviewPlan={checks?:string[];credit:string;license:string;licenseName:string;image:string;plan:string;visa:string;note:string;groceries:number;refs:{label:string;url:string}[];fx:number;sha256:string};
 export const reviewPlans:Record<string,ReviewPlan|undefined>={
   ...sixPlans,
   "colombia": {
@@ -12,6 +12,12 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "visa": "3 x SMLMV",
     "note": "Budget in pesos. Three times a COP 1,750,905 wage is COP 5,252,715 per month. Confirm the wage in force, pension evidence and health cover with Cancillería before applying.",
     "groceries": 251,
+    "checks": [
+      "Rent check · 26 December 2026. Medellín · Three advertised one-bedroom units of 39–45 m² with administration included asked COP 2.50m, 3.50m and 4.355m per month. All exceed the COP 2.10m rent allowance. Using the middle ask takes the solo plan to COP 6.15m before any change in utilities. Compare the same lease length and furnishing before deciding. These are three advertised amounts, not a market average or completed leases.",
+      "A qualifying lifetime pension and remote earnings are different tests. Check three current statutory monthly minimum wages against the pension certificate or remote income evidence. The V remote route is restricted by nationality and work arrangement. Confirm eligibility, policy duration and registration with the issuing consulate. Passive rentier income follows separate rules.",
+      "Article 16 of Law 820 prohibits requiring cash deposits or real security to guarantee tenant obligations in covered urban housing contracts. Article 15 treats public utilities separately. Confirm whether your accommodation falls within this law before transferring money.",
+      "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
+    ],
     "refs": [
       {
         "label": "TRM exchange rate",
@@ -33,7 +39,38 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
         "label": "Travel safety and local laws for UK visitors",
         "url": "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
       },
-      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=CO"}
+      {
+        "label": "World Bank WDI, 2024 female share converted to ratio",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=CO"
+      },
+      {
+        "label": "Medellín one-bedroom asking rents",
+        "url": "https://www.fincaraiz.com.co/arriendo/apartamentos/medellin/1-habitacion"
+      },
+      {
+        "label": "MinVivienda • Law 820, Articles 15 and 16",
+        "url": "https://www.minvivienda.gov.co/sites/default/files/normativa/0820%20-%202003.pdf"
+      },
+      {
+        "label": "Pension route • practitioner guidance",
+        "url": "https://www.colombianvisaservices.com/retirement-visa"
+      },
+      {
+        "label": "Remote route • practitioner guidance",
+        "url": "https://www.colombianvisaservices.com/colombian-digital-nomad-visa"
+      },
+      {
+        "label": "Rentista • practitioner guidance",
+        "url": "https://www.colombianvisaservices.com/blog/rentista-visa"
+      },
+      {
+        "label": "SafetyWing • cover and exclusions",
+        "url": "https://safetywing.com/nomad-insurance"
+      },
+      {
+        "label": "Cigna Global • age bands and benefit limits",
+        "url": "https://www.cignaglobal.com/international-health-insurance-plans"
+      }
     ],
     "fx": 3386.6,
     "sha256": "0663fc3809ae6d52e901090b4ecbcdc2cd0e34cc800a0ab2bd440ce2c49cdaa8"
@@ -47,6 +84,12 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "visa": "By tier",
     "note": "Silver requires a USD 150,000 fixed deposit and a home costing at least MYR 600,000 after approval. This is capital, not a monthly income test. Sarawak has a separate programme.",
     "groceries": 228,
+    "checks": [
+      "Rent check · 26 December 2026. Kuala Lumpur · Three one-bedroom listings of 350–400 sq ft advertised MYR 1,500, 2,500 and 2,800 per month. At the middle ask, replace the MYR 2,300 rent allowance with MYR 2,500. The solo plan becomes MYR 5,600. Check whether a listing covers a private unit and which bills are extra. These are three advertised amounts, not a market average or completed leases.",
+      "Sarawak is separate from federal MM2H. The state brochure lists a MYR 500,000 fixed deposit for the principal, additional financial evidence and at least 30 days in Sarawak each year. Its age guidance differs from the FAQ for younger applicants. Ask the state office for written confirmation before paying an agent.",
+      "Foreign income received by a Malaysian tax resident may qualify for a conditional exemption through 31 December 2036. Check the source of income, tax paid abroad, timing of receipt and Malaysian partnership exceptions. Working from Malaysia can produce Malaysian-source income even if the payer is overseas.",
+      "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
+    ],
     "refs": [
       {
         "label": "Federal MM2H Silver",
@@ -68,7 +111,34 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
         "label": "Travel safety and local laws for UK visitors",
         "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
       },
-      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=MY"}
+      {
+        "label": "World Bank WDI, 2024 female share converted to ratio",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=MY"
+      },
+      {
+        "label": "Kuala Lumpur asking rents",
+        "url": "https://www.speedhome.com/rent/kuala-lumpur"
+      },
+      {
+        "label": "Sarawak Tourism Board • programme guidance",
+        "url": "https://smm2h.sarawaktourism.com/wp-content/uploads/2025/05/SMM2H-Application-Guidelines_English-Mandarin-2.pdf"
+      },
+      {
+        "label": "Sarawak Tourism Board • eligibility FAQ",
+        "url": "https://smm2h.sarawaktourism.com/faqs/"
+      },
+      {
+        "label": "PwC Malaysia • foreign income conditions",
+        "url": "https://taxsummaries.pwc.com/malaysia/individual/income-determination"
+      },
+      {
+        "label": "SafetyWing • cover and exclusions",
+        "url": "https://safetywing.com/nomad-insurance"
+      },
+      {
+        "label": "Cigna Global • age bands and benefit limits",
+        "url": "https://www.cignaglobal.com/international-health-insurance-plans"
+      }
     ],
     "fx": 4.159046283309959,
     "sha256": "d22c0422e3ced04d4e64781f644f39c1d12d12c4c6e0bc2fca379044260dbb30"
@@ -79,9 +149,15 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "licenseName": "CC BY 2.0",
     "image": "https://commons.wikimedia.org/wiki/File:Oia_Sunset_4.jpg",
     "plan": "Monthly EUR plan. Rent, groceries, services, health reserve, meals out and other costs, in order. One adult: 850 + 310 + 170 + 200 + 160 + 210 = 1,900. Two: 1,150 + 542.5 + 220 + 400 + 288 + 300 = 2,900.5.",
-    "visa": "EUR 3,500*",
+    "visa": "Confirm I.8 means",
     "note": "Use EUR 3,500 a month as a planning test only. Ask the consulate to confirm current FIP resources, family increments and evidence. Remote work and property investment are separate routes.",
     "groceries": 332,
+    "checks": [
+      "Rent check · 26 December 2026. Athens · One-bedroom asking rents started at EUR 720 in Exarcheia, EUR 800 in Pagkrati and EUR 900 in Agios Pavlos. With EUR 800 instead of the EUR 850 allowance, the solo plan becomes EUR 1,850. Check the actual dates, utilities, platform fees and deposit before comparing totals. These are three advertised amounts, not a market average or completed leases.",
+      "The I.8 sufficient-resources route and the digital nomad route use different evidence. Law 5038/2023 describes a three-year I.8 residence permit in its original text. Check amendments and the applicable means decision with your Greek consulate. Ask for written figures for each dependant before committing to a lease.",
+      "For digital nomads, the EUR 3,500 monthly test concerns net resources. The original code adds 20% for a spouse or partner and 15% per child. For one partner and one child, the illustration is EUR 4,725. Do not use this calculation for I.8. Article 5B pension taxation requires a separate application.",
+      "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
+    ],
     "refs": [
       {
         "label": "Pensions and Article 5B",
@@ -107,7 +183,26 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
         "label": "Travel safety and local laws for UK visitors",
         "url": "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security"
       },
-      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=GR"}
+      {
+        "label": "World Bank WDI, 2024 female share converted to ratio",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=GR"
+      },
+      {
+        "label": "Athens one-bedroom asking rents",
+        "url": "https://www.spotahome.com/s/athens/for-rent:apartments"
+      },
+      {
+        "label": "Greek Ministry of Foreign Affairs • national visas",
+        "url": "https://www.mfa.gr/en/visas/visa-types/national-visas.html"
+      },
+      {
+        "label": "SafetyWing • cover and exclusions",
+        "url": "https://safetywing.com/nomad-insurance"
+      },
+      {
+        "label": "Cigna Global • age bands and benefit limits",
+        "url": "https://www.cignaglobal.com/international-health-insurance-plans"
+      }
     ],
     "fx": 0.9350163627863488,
     "sha256": "191800204046bb0fd772ef59b8c68332388bbb1d422acbea467c32599b6d3812"

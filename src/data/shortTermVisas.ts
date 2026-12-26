@@ -526,8 +526,8 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
       incomeThresholdUSD: 5170,
       allowedActivities: "Check restrictions on employment and investment income.",
       processingMethod: 'Online via Ministry of Foreign Affairs.',
-      processingTime: '30 days',
-      estimatedCost: '~$250 USD total fees',
+      processingTime: 'Confirm appointment availability with the issuing authority.',
+      estimatedCost: 'Check the current fee by nationality.',
       idealFor: 'Retirees evaluating Colombia who prefer a structured temporary visitor status over an immediate permanent visa.',
       keyConditions: [
         'Certification of passive revenue apostilled and translated into Spanish by an official translator.',

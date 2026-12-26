@@ -128,6 +128,8 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   },[country.id,country.name,trackDossierDownload]);
 
   const nomadProfile = getCountryNomadProfile(country);
+  const researchChecks=reviewPlans[country.id]?.checks;
+  const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
   const dossierDetail = getCountryDossierDetail(country);
   const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
@@ -645,7 +647,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {
                 id: 'soloFemale',
                 label: 'Solo Female Travelers',
-                title: 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
+                title: ['colombia','malaysia','greece'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
               },
               {
                 id: 'emergency',
@@ -768,6 +770,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <p>{reviewPlans[country.id]!.plan}</p>
  <p>These are ReFIREly planning limits, including illustrative rents, meals and health reserves. Get current quotes before choosing a neighbourhood or insurance plan. Dollar amounts are rounded.</p>
  <p>{reviewPlans[country.id]!.note}</p>
+ {researchChecks && <div className="grid gap-3 md:grid-cols-2">{researchChecks.map((text,i)=><section key={i} className="rounded-xl border border-teal-100 bg-white/90 p-4"><h4 className="font-bold text-teal-900 mb-1">{['Testing your rent budget','Choosing a residence route','Local rules','Comparing medical cover'][i]}</h4><p>{text}</p></section>)}</div>}
  {six[country.id] && <>
  <p><strong>Working remotely · </strong>{six[country.id]!.remote}</p>
  {six[country.id]!.cities.map(city=><p key={city.name}><strong>{city.name} · </strong>{city.text}</p>)}
@@ -1109,7 +1112,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {nomadProfile.remoteWorkVisaName}
                         </h4>
                         <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                          {nomadProfile.remoteWorkVisaIncomeUSD > 0
+                          {incomeTest ? incomeTest+" · "+nomadProfile.remoteWorkVisaDetails : nomadProfile.remoteWorkVisaIncomeUSD > 0
                             ? `Requires verified remote monthly earnings of ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo. Duration: ${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`
                             : `${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`}
                         </p>
@@ -1319,13 +1322,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                             : 'Healthcare Access, Emergency Services & Expat Insurance'}
                         </h4>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-teal-100/80 text-teal-900 border border-teal-200">
-                          {currentPersona === 'nomad'
+                          {researchChecks ? 'Request an age-specific quote' : currentPersona === 'nomad'
                             ? `SafetyWing Nomad Insurance · ~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo`
                             : `Score: ${country.lifestyle.healthcareScore}/100 · ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`}
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                        {currentPersona === 'nomad'
+                        {researchChecks ? researchChecks[3] : currentPersona === 'nomad'
                           ? `For remote creators and nomads in ${country.name}, lock-in annual expat policies aren’t required. We recommend SafetyWing Nomad Insurance (~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo) for flexible month-to-month medical, outpatient accidents, and 30-day visits back to your home country.`
                           : `${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess}`}
                       </p>
@@ -1450,9 +1453,9 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-emerald-950">
                           {currentPersona === 'nomad'
-                            ? (nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
+                            ? incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
                              : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString()}`}
-                          {(country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
+                          {!researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
                         </span>
                       </div>
                       <div className="w-px h-8 bg-indigo-200/80" />
@@ -1504,10 +1507,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     {(currentPersona === 'nomad'
                       ? [
                           'Valid passport with minimum 6 months validity beyond intended stay',
-                          nomadProfile.remoteWorkVisaIncomeUSD > 0
+                          incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0
                             ? `Documented remote employment contracts or foreign clients earning ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo`
-                            : 'Proof of liquid savings or deposit certificate demonstrating financial independence',
-                          `Active rolling travel medical insurance (e.g., SafetyWing Nomad Insurance ~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo)`,
+                            : 'Proof of liquid savings or deposit certificate demonstrating financial independence'),
+                          researchChecks ? 'Obtain written confirmation of required medical and evacuation cover before buying a policy.' : `Active rolling travel medical insurance (e.g., SafetyWing Nomad Insurance ~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo)`,
                           'Clear criminal background clearance and verified local accommodation address',
                         ]
                       : country.visa.keyRequirements

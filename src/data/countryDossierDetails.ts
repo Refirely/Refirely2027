@@ -382,7 +382,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
           refNum: 1,
         },
         {
-          program: 'Sarawak S-MM2H (Separate State Scheme — Age 30+)',
+          program: 'Sarawak S-MM2H (state eligibility check)',
           detail: 'Sarawak sets separate evidence, sponsor and residence conditions. Obtain its current checklist before comparing programmes.',
           refNum: 1,
         },
@@ -405,8 +405,8 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         topic: 'Sarawak S-MM2H (State Scheme)',
-        summary: 'Independent East Malaysia scheme open from age 30+ with RM 500k FD, offshore income proof (RM 10k/mo), and 30 days/yr stay.',
-        caveat: 'Property purchase optional; separate from Peninsular Malaysia rules.',
+        summary: 'Check the state age rules directly. The current brochure lists MYR 500,000 fixed deposit plus financial evidence and at least 30 days per year in Sarawak.',
+        caveat: 'The state FAQ describes age-specific exceptions. Confirm the property rules in writing before applying.',
         refNum: 1,
       },
     ],

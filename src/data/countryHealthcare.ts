@@ -280,7 +280,9 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     `${country.topCities[1]?.name || country.capital} Private Outpatient & Urgent Care Clinic`,
   ];
 
-  const pharmacyAndPrescriptions = isEurope
+  const pharmacyAndPrescriptions = ['colombia','malaysia','greece'].includes(country.id)
+    ? 'Bring a prescription and a list of active ingredients. Confirm local availability, import limits and current prices with a licensed pharmacist before travel.'
+    : isEurope
     ? `Pharmacies in ${country.name} are strictly regulated and staffed by licensed clinical pharmacists who can advise on minor ailments. Most maintenance medications (statins, blood pressure, thyroid, diabetes) cost 50%–80% less than US retail prices. However, European pharmacies require a local or EU physician's prescription using the active chemical name (INN) rather than US brand names.`
     : isAmericas
     ? `Local pharmacies (Farmacias) in ${country.name} are abundant, often offer 24-hour home delivery, and many feature an adjacent walk-in physician consultorio ($5–$15 consultation). Many routine blood pressure, cholesterol, and gastrointestinal medications are available easily over the counter at a fraction of North American prices, while antibiotics, sleep aids, and pain medications strictly require a local doctor's script.`

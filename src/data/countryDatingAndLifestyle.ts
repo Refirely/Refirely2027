@@ -223,7 +223,7 @@ export function getCountryDatingAndLifestyleProfile(
           `Dress neatly (collared shirt, clean shoes) when meeting a date in ${city}; locals judge sincerity by personal grooming.`,
           `Suggest daytime dates—cafés, botanical gardens, art galleries, or brunch—to build genuine connection outside nightlife zones.`,
           `Learn polite local greetings and basic phrases in ${country.language}; it immediately earns warmth from her/his friends.`,
-          `Keep your calm ("cool heart") in traffic, restaurants, and misunderstandings—humor solves 90% of cultural friction.`,
+          country.id === "malaysia" ? "When misunderstandings arise, ask for clarification in private." : `Keep your calm ("cool heart") in traffic, restaurants, and misunderstandings—humor solves 90% of cultural friction.`,
           `Be transparent about your retirement lifestyle and long-term plans in ${name} from the start.`,
         ],
         dontsList: [
@@ -317,7 +317,7 @@ export function getCountryDatingAndLifestyleProfile(
           `Dress sharply—well-fitted trousers/jeans, collared shirt, and clean shoes—and practice chivalrous etiquette.`,
           `Verify a dating app match with a quick video call before meeting in person.`,
           `Keep your drink in your hand or sight at all times when socializing in nightlife venues.`,
-          `Rent in buildings with 24/7 front-desk security ("portería") that logs visitor IDs—this deters 99% of bad actors.`,
+          country.id === "colombia" ? "Check the guest policy and how reception handles unexpected visitors." : `Rent in buildings with 24/7 front-desk security ("portería") that logs visitor IDs—this deters 99% of bad actors.`,
         ],
         dontsList: [
           `Never invite a stranger from Tinder/Bumble directly to your apartment or hotel room on the first or second date.`,

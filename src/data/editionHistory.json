@@ -30,8 +30,8 @@
     "updated": "2026-12-26"
   },
   "greece": {
-    "hash": "2dd0e6dcf56f9ac1a92dcc08c0e7d38737ec2040cd9cb00528e9e6029a1751d5",
-    "revision": 4,
+    "hash": "ca8adb10fcd89d563adbd016d6acac7e94e84cae67f0684141ece95caf259ee2",
+    "revision": 6,
     "updated": "2026-12-26"
   },
   "italy": {
@@ -40,13 +40,13 @@
     "updated": "2026-12-26"
   },
   "malaysia": {
-    "hash": "5a1d057056fe1ccb1ef621e12c070764fcc32dacfdeb9df37071db2fa5e76d1a",
-    "revision": 4,
+    "hash": "5a1000fffc139b21dc01abf915f55f6a7906409ac986926663b7cfcc4f9338c2",
+    "revision": 6,
     "updated": "2026-12-26"
   },
   "colombia": {
-    "hash": "5e2ead09a786fcb98f9fde61d90959a2a6f904780db289e6b0c6353c768618b7",
-    "revision": 4,
+    "hash": "fb5a28c0185c44cba8779317eebf6a887b9b204b5fad2e221f393187afd95911",
+    "revision": 6,
     "updated": "2026-12-26"
   },
   "philippines": {

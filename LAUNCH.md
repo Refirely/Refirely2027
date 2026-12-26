@@ -323,3 +323,8 @@ Private design review only for the other 19 countries. Six original illustrated 
 
 ### Colombia, Malaysia and Greece • approved designs, commercial hold
 [Country decisions and source checks](ops/colombia-malaysia-greece-clearance.md). Updated the private records and regenerated 80, 79 and 78 page Masters respectively. All nine files passed companion checks. Verified 14 chapter destinations and 55 fillable fields per Master. Removed unsupported application, fee, tenancy and emergency claims and labelled scenario figures. No changes to production, grants or checkout. Release only after the outstanding evidence and reuse gaps are resolved. The approved launch amounts are INR 999, USD 17.49 and EUR 17.49.
+
+### 26 December 2026 · Colombia, Malaysia and Greece
+- Updated the public research pages with lease comparisons, eligibility distinctions and medical quote guidance. Removed generated neighbourhood assurances from the three solo travel profiles.
+- Private illustrated Masters (82/81/80 pages), previews and indexes regenerated. Chapter ranges, 14 chapter links and 55 worksheet fields per Master passed.
+- Keep all three products disabled pending [source and commercial review](ops/three-country-clearance.md). No production commerce or storage permission changes.
