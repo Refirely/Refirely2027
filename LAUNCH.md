@@ -301,3 +301,8 @@ The owner selected the bright Cartagena illustration. Updated cover, caption and
 [Next six research brief](ops/next-six-research.md) and [source audit](ops/next-six-audit.csv). Prioritise Mexico, Costa Rica and Panama, then Italy, Ecuador and France. All six inherited a Numbeo cost/rent citation. Trace dependent figures before replacement. No edits to their public records.
 
 Owner approved read-only access for commerce-live-api to exactly seven new files (Portugal Master and Spain and Thailand Master, preview and contents). Pending authentication. No permission has been applied. No access to Colombia, Malaysia or Greece is included.
+
+### Neutral paper and next six • 26 December
+Owner approved neutral white. Staged 19 files, 593 pages, matched previous text and link counts. Rebuilt the scoped 547-route website, checked public document hashes and regenerated the seven-object manifest. No live change. Use the Neutral folder in place of Approved for staging. Private keyless workflow and IAM plan in ops/cloud passed actionlint and local rejection tests. No authenticated Google session, no IAM changes and no activated workflow. Verify protections, repository and app identity before bootstrap.
+
+[Six destination briefs](ops/six-briefs.md) and [32 sources](ops/six-sources.csv). Mexico, Costa Rica, Panama, Italy, Ecuador and France remain private research. Open work includes replacing inherited cost inputs, matching visa requirements to the applicant’s consulate, local insurance and tax evidence, and rights verification.
