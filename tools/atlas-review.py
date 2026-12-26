@@ -51,6 +51,11 @@ if extra:
  ignore.update(['groceriesIndex','minimumIncomeUSD','remoteWorkVisaIncomeUSD','allowedToWork','processingMonths'])
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
 if extra:ignore.add('incomeThresholdUSD')
+clearing=cid in ('colombia','greece','malaysia')
+if clearing:
+ ignore.update(['minimumIncomeUSD','incomeThresholdUSD','remoteWorkVisaIncomeUSD','averageMonthlyFxCostOn3000USD','fintechCostOn3000USD','refNum','verifiedInternetMbps','safetyRating','walkabilityScore','youngPopulationPercent','medianAge'])
+if clearing:
+ aliases.update(femalesPer100Males='Females per 100 males (World Bank, 2024)',avgRent1BedUSD='One-bedroom scenario',avgRent2BedUSD='Two-bedroom scenario')
 review=data.get('review',{})
 info=json.load(open('src/data/guideCredits.json')).get(cid)
 if extra:
@@ -94,7 +99,7 @@ def build(entries):
  b=Canvas(output if entries else io.BytesIO(),pagesize=(W,H),pageCompression=1)
  b.setTitle(name+' Master v1.0 | ReFIREly');b.setAuthor('ReFIREly');toc=[]
  cover();contents(entries)
- special('Two ways to live in '+name,'Illustrative limits in US dollars. City amounts are spending tests, not market rents. Get dated quotes before committing.' if extra else 'Use these monthly estimates as starting points in US dollars. Compare like for like before choosing a long lease or furnished stay.',1,'Compare the costs of retirement and working remotely')
+ special('Two ways to live in '+name,'Illustrative limits in US dollars. City amounts are spending tests, not market rents. Get dated quotes before committing.' if extra or clearing else 'Use these monthly estimates as starting points in US dollars. Compare like for like before choosing a long lease or furnished stay.',1,'Compare the costs of retirement and working remotely')
  stats(202,[('Retiree',money(single),'One adult per month'),('Remote worker',money(burn),'One adult per month'),('Couple',money(pair),'Retirement budget')])
  txt(46,355,'Compare monthly plans',18,navy,'Display')
  bars(391,[('One retiree',single),('Remote worker',burn),('Retired couple',pair)])
@@ -132,7 +137,7 @@ def build(entries):
    article(i,'Nightlife and adult entertainment',blocks(c['adultEntertainment'],'Evening plans'))
  section(12,'Questions before you move','Practical questions from the country guide',blocks(data['countryFaqs'],'Questions'))
  for i in range(5):form(i)
- refs=data['countryDossierDetails']['references'] if extra else data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]
+ refs=data['countryDossierDetails']['references'] if extra or clearing else data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]
  for j in range(0,len(refs),7):
   start(14,'Source directory','Research links and planning assumptions' if not j else None)
   heading('Source directory','Select a source to open it. Confirm current requirements before acting on an estimate or rule.')

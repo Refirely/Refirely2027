@@ -918,7 +918,7 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
           const dialStr = p === a ? p : `${p} or ${a}`;
           return `Dial ${dialStr} directly without adding ${curated.code}. On most GSM networks, universal emergency numbers connect even without call balance (keep an active local/roaming eSIM if unlocked).`;
         })(),
-        fromLocalLandline: country.id === 'thailand'
+        fromLocalLandline: ['thailand','greece','malaysia','colombia'].includes(country.id)
           ? 'Ask reception to help place the call. Give the hotel name, street address and room number. Do not assume dispatch can see your location.'
           : `Dial the short emergency code directly with zero trunk or city area prefix. Hotel front-desk landlines automatically transmit your exact street address to municipal dispatch.`,
         fromInternationalRoaming:

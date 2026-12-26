@@ -536,7 +536,7 @@ const baseCountries: Country[] = [
     demographics: {
       medianAge: 45.8,
       youngPopulationPercent: 26,
-      femalesPer100Males: 104.3,
+      femalesPer100Males: 106.4, // World Bank SP.POP.TOTL.FE.ZS, 2024
       datingRating: 4,
       datingCultureSummary: 'Passionate, lively, and centered on shared seaside taverna dinners, lively wine bars, and long afternoon conversations.',
       socialAtmosphere: 'Slow Aegean island pace, philoxenia (hospitality to strangers), olive oil harvests, and marina sailing.',
@@ -691,7 +691,7 @@ const baseCountries: Country[] = [
     demographics: {
       medianAge: 30.3,
       youngPopulationPercent: 47,
-      femalesPer100Males: 95.8,
+      femalesPer100Males: 91.0, // World Bank SP.POP.TOTL.FE.ZS, 2024
       datingRating: 4,
       datingCultureSummary: 'Multicultural, respectful social environment with active food, hiking, and expat clubs in Penang and Kuala Lumpur.',
       socialAtmosphere: 'Hawker markets, heritage architecture, tropical parks, and modern urban districts.',
@@ -767,7 +767,7 @@ const baseCountries: Country[] = [
     demographics: {
       medianAge: 31.4,
       youngPopulationPercent: 46,
-      femalesPer100Males: 103.5,
+      femalesPer100Males: 102.7, // World Bank SP.POP.TOTL.FE.ZS, 2024
       datingRating: 5,
       datingCultureSummary: 'Passionate, affectionate, and socially magnetic. Dance (salsa and bachata) is woven into daily life, making social connections effortless.',
       socialAtmosphere: 'Coffee shops, outdoor salsa clubs, mountain cable cars, botanical gardens, and flower festivals.',

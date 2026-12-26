@@ -792,9 +792,16 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     centralBankReportingThreshold,
     averageMonthlyFxCostOn3000USD: 148,
     fintechCostOn3000USD: 16,
-    banks,
+    banks:['malaysia','greece','colombia'].includes(id)?banks.map(b=>({...b,
+      atmAndWireHighlights:'Confirm current transfer fees, cash withdrawal limits and third-party ATM fees in the account terms.',
+      bestForRetirees:'Check eligibility by residence and available currencies before moving a pension payment.'
+    })):banks,
     accountOpeningChecklist:review?['Request the bank’s current eligibility checklist.', 'Bring valid identification and accepted proof of address.', 'Ask which local tax ID and residence documents apply.', 'Prepare source-of-funds and tax residence evidence.', 'Confirm fees and remote access before funding the account.']:accountOpeningChecklist,
-    remittanceChannels:review?remittanceChannels.map(c=>({...c,typicalCostOn3000USD:'Quote required',idealUseCase:'Compare recipient amount after the spread, fixed fees and intermediary charges.'})):remittanceChannels,
+    remittanceChannels:['malaysia','greece','colombia'].includes(id)?remittanceChannels.map(c=>({
+      ...c,transferFeeStructure:'Request an itemised fee quote for this route.',fxSpreadPercent:'Compare the quoted rate to a same-time mid-market rate.',
+      typicalCostOn3000USD:'Quote required',settlementSpeed:'Check cut-off times, weekends and any compliance review.',
+      idealUseCase:'Compare the final amount received after all fees.',proTip:'Check account eligibility and transfer limits before sending funds.'
+    })):review?remittanceChannels.map(c=>({...c,typicalCostOn3000USD:'Quote required',idealUseCase:'Compare recipient amount after the spread, fixed fees and intermediary charges.'})):remittanceChannels,
     taxRulesMatrix,
     savingStrategies:review?savingStrategies.slice(0,2).map((s,i)=>({...s,title:i?'Document incoming funds':'Compare transfer quotes',estimatedAnnualSavingsUSD:'Depends on the quote',description:i?transferNote:'Compare same-day quotes for the same destination account.',actionStep:i?'Retain statements and transaction confirmations.':'Compare the final amount delivered.'})):savingStrategies,
   };

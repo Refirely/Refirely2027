@@ -1024,7 +1024,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
   }
 
   // Generate safe expat neighborhoods if not provided in overlay
-  const defaultSafeNeighborhoods: NeighborhoodRentalProfile[] = overlay.safeExpatNeighborhoods || [
+  const defaultSafeNeighborhoods: NeighborhoodRentalProfile[] = overlay.safeExpatNeighborhoods?.map(item=>({...item})) || [
     {
       name: `${country.capital} Diplomatic & Embassy Quarter`,
       city: country.capital,
@@ -1076,7 +1076,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
   ];
 
   // Generate areas to avoid or exercise caution
-  const defaultAreasToAvoid: DistrictToAvoidCaution[] = overlay.areasToAvoidOrCaution || [
+  const defaultAreasToAvoid: DistrictToAvoidCaution[] = overlay.areasToAvoidOrCaution?.map(item=>({...item})) || [
     {
       districtName: `${country.capital} Central Railway & Intercity Bus Terminal at Night`,
       city: country.capital,
@@ -1129,7 +1129,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
   };
 
   // Legal rules
-  const legalRules: RentalContractLegalRules = overlay.legalRules || {
+  const legalRules: RentalContractLegalRules = overlay.legalRules ? {...overlay.legalRules} : {
     standardLeaseDuration: leaseDuration,
     earlyTerminationNotice: terminationNotice,
     tenantProtectionsAndRentCaps: `Tenancy laws protect against arbitrary rent hikes during the contract term. Rent updates are normally tied to official government cost-of-living indexation.`,
@@ -1153,6 +1153,39 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     `• In warm climates, test the air conditioning efficiency and verify whether electricity is billed at the standard government municipal rate rather than private markups.`,
     `• Keep a digital PDF copy of your signed lease, landlord’s ID, and registered tax receipt on cloud storage—essential for opening local bank accounts and visa renewals.`,
   ];
+
+  if (['colombia','malaysia','greece'].includes(country.id)) {
+    // The default generator invents district names and transport connections.
+    // Retain the planning amounts without implying verified local listings.
+    const locations = country.id === 'colombia'
+      ? ['Bogotá','Bogotá','Medellín','Manizales and Pereira']
+      : ['Athens','Athens','Chania and Rethymno','Glyfada'];
+    defaultSafeNeighborhoods.forEach((item,index)=>{
+      if(country.id !== 'malaysia') {
+        item.city=locations[index] || country.capital;
+        item.name=item.city+' · housing scenario '+(index+1);
+      }
+      item.transitAccess='Check the route to work, medical care and shops from the actual address.';
+      item.vibeAndHighlights='Planning allowance only. Compare at least three current offers with the same lease length and furnishing.';
+      item.bestFor='Testing a budget before viewing homes. Verify the block and access in person.';
+    });
+    defaultAreasToAvoid.forEach((item,index)=>{
+      item.districtName=index===0?'Arrivals after dark':'Unfamiliar routes';
+      item.reason='General planning precaution, not a district crime assessment.';
+      item.actionableSafetyAdvice='Check local alerts and return transport before leaving. Share your route with a trusted contact.';
+    });
+    Object.assign(legalRules,{
+      standardLeaseDuration:'Confirm whether this is a residential tenancy or a short stay. Request start and end dates in writing.',
+      earlyTerminationNotice:'Check the notice period, delivery method and any penalty with a local adviser.',
+      tenantProtectionsAndRentCaps:'Ask which rent adjustment rules apply to the address and tenancy type.',
+      evictionRegulations:'If given notice, keep the dated documents and seek local housing advice promptly.',
+      registrationRequirement:'Confirm who must register the lease and what proof you should receive.',
+      inventoryAndDepositReturn:'Document the inventory and meter readings together. Check whether security is lawful before paying anything.'
+    });
+    mustCheckClausesChecklist[3]='4. Confirm whether the owner may request security. For any lawful payment, document deductions, receipts and return deadlines.';
+    mustCheckClausesChecklist[5]='6. Identify who pays for appliances, structural repairs and routine maintenance. Check that these clauses comply with local law.';
+    expatRentingGoldenRules[expatRentingGoldenRules.length-1]='Keep your signed lease and receipts secure. Verify the owner without retaining unnecessary identity documents.';
+  }
 
   return {
     countryId: country.id,

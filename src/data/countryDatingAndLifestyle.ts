@@ -178,7 +178,7 @@ export function getCountryDatingAndLifestyleProfile(
         courtshipPace: 'Fast initial connection; steady progression toward family introduction',
         ageGapNorms: 'Age-gap relationships (10–25+ years) are socially common when mutually respectful',
         billSplittingNorm: 'The inviting/senior partner (especially an expat) is expected to cover dates',
-        popularAppsAndVenues: `Thaifriendly / Pinalove / Bumble / Tinder, expat social clubs in ${city}, golf & badminton clubs, language exchanges`,
+        popularAppsAndVenues: country.id === "malaysia" ? `Consider language exchanges, badminton clubs and organised walks in ${city}. Meet in public.` : `Thaifriendly / Pinalove / Bumble / Tinder, expat social clubs in ${city}, golf & badminton clubs, language exchanges`,
         datingStyleOverview: `Dating in ${name} blends warm hospitality, humor, and strong family loyalty with deeply ingrained "saving face" (keeping calm and polite in public). Expats and retirees find it very easy to meet partners in ${city}, but successful long-term relationships depend on distinguishing between cosmopolitan professionals, traditional family-oriented locals, and transactional nightlife circles.`,
         partnerExpectations: [
           {

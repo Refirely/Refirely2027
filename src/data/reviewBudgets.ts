@@ -24,7 +24,16 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       {
         "label": "Medical care and insurance",
         "url": "https://www.gov.uk/foreign-travel-advice/colombia/health"
-      }
+      },
+      {
+        "label": "DIAN tax statute, Article 10",
+        "url": "https://normograma.dian.gov.co/dian/compilacion/docs/estatuto_tributario.htm"
+      },
+      {
+        "label": "Travel safety and local laws for UK visitors",
+        "url": "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
+      },
+      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=CO"}
     ],
     "fx": 3386.6,
     "sha256": "0663fc3809ae6d52e901090b4ecbcdc2cd0e34cc800a0ab2bd440ce2c49cdaa8"
@@ -50,7 +59,16 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       {
         "label": "Health and treatment (UK guidance)",
         "url": "https://www.gov.uk/foreign-travel-advice/malaysia/health"
-      }
+      },
+      {
+        "label": "MDEC DE Rantau FAQ v11, 1 November 2026",
+        "url": "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf"
+      },
+      {
+        "label": "Travel safety and local laws for UK visitors",
+        "url": "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+      },
+      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=MY"}
     ],
     "fx": 4.159046283309959,
     "sha256": "d22c0422e3ced04d4e64781f644f39c1d12d12c4c6e0bc2fca379044260dbb30"
@@ -76,7 +94,20 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       {
         "label": "Digital nomad route",
         "url": "https://workfromgreece.gr/"
-      }
+      },
+      {
+        "label": "AADE tax residence guide, Article 5B",
+        "url": "https://www.aade.gr/sites/default/files/2026-12/Enallaktiki-manual-EN.pdf"
+      },
+      {
+        "label": "Greek Migration Code, Law 5038/2023, I.8",
+        "url": "https://migration.gov.gr/nomothesia-1-2/kodikas-metanasteysis/"
+      },
+      {
+        "label": "Travel safety and local laws for UK visitors",
+        "url": "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security"
+      },
+      {"label": "World Bank WDI, 2024 female share converted to ratio", "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=GR"}
     ],
     "fx": 0.9350163627863488,
     "sha256": "191800204046bb0fd772ef59b8c68332388bbb1d422acbea467c32599b6d3812"
