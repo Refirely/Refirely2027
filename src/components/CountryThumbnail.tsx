@@ -112,6 +112,11 @@ export const CountryThumbnail: React.FC<CountryThumbnailProps> = ({
 
       {/* Overlaid Content Slot */}
       {children}
+      {country.id==='greece' && activeSrc?.includes('/countries/greece.jpg') && (
+        <span className="absolute right-1 bottom-1 z-20 rounded bg-slate-950/80 px-1.5 py-0.5 text-[10px] text-white" onClick={e=>e.stopPropagation()}>
+          <a className="underline" href="https://commons.wikimedia.org/wiki/File:Oia_Sunset_4.jpg">Oia Sunset 4 · karol m</a> · crop · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>
+        </span>
+      )}
     </div>
   );
 };

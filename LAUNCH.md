@@ -332,3 +332,7 @@ Private design review only for the other 19 countries. Six original illustrated 
 ### 26 December 2026 · Independent indicators
 - National indicators in Colombia, Malaysia and Greece use 2023 WDI data from WHO and UNODC under CC BY 4.0. The three illustrated Masters now span 82, 81 and 79 pages respectively. Preview and chapter tests passed, including 165 field save/reopen checks.
 - Sales withheld. See [current clearance record](ops/three-country-clearance.md) for outstanding immigration and attribution checks. Legacy comparisons and customised exports need a separate migration.
+
+### 26 December 2026 · Public checkout expanded to six countries
+- Colombia (82), Malaysia (82) and Greece (79) v1.0 published at ₹999 / US$17.49 / €17.49, revision 2. Existing editions unchanged. [Release evidence](ops/three-country-release.md).
+- Firebase 1be4fe1b917417a9. Commerce transaction at 19:51:29 UTC. Six public companion downloads matched the approved files. No real order or refund.

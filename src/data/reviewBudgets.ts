@@ -15,11 +15,14 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "groceries": 251,
     "checks": [
       "Rent check · 26 December 2026. Medellín · Three advertised one-bedroom units of 39–45 m² with administration included asked COP 2.50m, 3.50m and 4.355m per month. All exceed the COP 2.10m rent allowance. Using the middle ask takes the solo plan to COP 6.15m before any change in utilities. Compare the same lease length and furnishing before deciding. These are three advertised amounts, not a market average or completed leases.",
-      "A qualifying lifetime pension and remote earnings are different tests. Check three current statutory monthly minimum wages against the pension certificate or remote income evidence. The V remote route is restricted by nationality and work arrangement. Confirm eligibility, policy duration and registration with the issuing consulate. Passive rentier income follows separate rules.",
+      "Compare monthly amounts in current statutory minimum wages. Pensionado generally needs a certified lifetime pension of at least three. Eligible remote applicants should document three over each of the last three months and check passport eligibility and insurance. Rentista generally needs ten from qualifying passive income. Ask the consulate about evidence and work limits.",
       "Article 16 of Law 820 prohibits requiring cash deposits or real security to guarantee tenant obligations in covered urban housing contracts. Article 15 treats public utilities separately. Confirm whether your accommodation falls within this law before transferring money.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "Medellín Guru · pension evidence", "url": "https://medellinguru.com/retirement-visa/"},
+      {"label": "Medellín Guru · passive income", "url": "https://medellinguru.com/rentista-visa/"},
+      {"label": "Medellín Guru · remote workers", "url": "https://medellinguru.com/digital-nomad-visa/"},
       {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=COL"},
       {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=COL"},
       {
@@ -90,11 +93,12 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "groceries": 228,
     "checks": [
       "Rent check · 26 December 2026. Kuala Lumpur · Three one-bedroom listings of 350–400 sq ft advertised MYR 1,500, 2,500 and 2,800 per month. At the middle ask, replace the MYR 2,300 rent allowance with MYR 2,500. The solo plan becomes MYR 5,600. Check whether a listing covers a private unit and which bills are extra. These are three advertised amounts, not a market average or completed leases.",
-      "Sarawak is separate from federal MM2H. The state brochure lists a MYR 500,000 fixed deposit for the principal, additional financial evidence and at least 30 days in Sarawak each year. Its age guidance differs from the FAQ for younger applicants. Ask the state office for written confirmation before paying an agent.",
-      "Foreign income received by a Malaysian tax resident may qualify for a conditional exemption through 31 December 2036. Check the source of income, tax paid abroad, timing of receipt and Malaysian partnership exceptions. Working from Malaysia can produce Malaysian-source income even if the payer is overseas.",
+      "Sarawak is separate from federal MM2H. Its brochure lists age 30+, a MYR 500,000 principal deposit and 30 days a year in the state. The FAQ restricts applicants under 50 to specific property, medical or schooling cases. Get written confirmation of age and evidence requirements before paying.",
+      "PwC reports conditional relief through 31 December 2036 for certain foreign income received by residents. Check pension source, tax paid abroad, partnership exclusions and treaty rules. Work performed in Malaysia may be taxable even when paid abroad.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "MM2H agency · state exceptions", "url": "https://www.mm2h.com/sarawak-mm2h/"},
       {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=MYS"},
       {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=MYS"},
       {
@@ -161,11 +165,12 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "groceries": 332,
     "checks": [
       "Rent check · 26 December 2026. Athens · One-bedroom asking rents started at EUR 720 in Exarcheia, EUR 800 in Pagkrati and EUR 900 in Agios Pavlos. With EUR 800 instead of the EUR 850 allowance, the solo plan becomes EUR 1,850. Check the actual dates, utilities, platform fees and deposit before comparing totals. These are three advertised amounts, not a market average or completed leases.",
-      "The I.8 sufficient-resources route and the digital nomad route use different evidence. Law 5038/2023 describes a three-year I.8 residence permit in its original text. Check amendments and the applicable means decision with your Greek consulate. Ask for written figures for each dependant before committing to a lease.",
+      "I.8 is a passive-resources route. Specialist guidance gives EUR 3,500 monthly for one applicant, plus 20% for a spouse and 15% per dependent child. Plan for a three-year permit and renewed proof of resources and residence. Confirm absence limits and health insurance with the consulate. Do not assume employment rights.",
       "For digital nomads, the EUR 3,500 monthly test concerns net resources. The original code adds 20% for a spouse or partner and 15% per child. For one partner and one child, the illustration is EUR 4,725. Do not use this calculation for I.8. Article 5B pension taxation requires a separate application.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "Global Citizen Solutions · FIP renewal", "url": "https://www.globalcitizensolutions.com/greece-financially-independent-person-visa/"},
       {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=GRC"},
       {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=GRC"},
       {
