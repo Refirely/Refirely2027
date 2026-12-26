@@ -1,53 +1,113 @@
-import {ListChecks, RefreshCw} from 'lucide-react';
-import {PanelHeading,panel,secondary,control} from './CommerceUi';
+import {RefreshCw, Search} from 'lucide-react';
+import {secondary,control} from './CommerceUi';
 import React,{useEffect,useState} from 'react';
 import type {User} from 'firebase/auth';
 
-type Row={id:string;edition:string;order:string;date:string;total:string;delivery:string;recovery:boolean};
-export function OrderDesk({user,origin}:{user:User;origin:string}){
-  const [rows,setRows]=useState<Row[]>([]);
-  const [filter,search]=useState('');
-  const [message,status]=useState('Checking orders…');
-  const [version,refresh]=useState(0);
+type Row={id:string;edition:string;order:string;date:string;total:string;delivery:string;recovery:boolean;access?:string;currency?:string;amount?:number;refundAmount?:number};
+export type Summary={orders:number;customers:number;counts:Record<string,number>;currencies:Record<string,{gross:number;refunds:number;net:number;captured:number}>};
+type Report={records:Row[];summary?:Summary};
+type Access={user?:User|null;origin:string};
+export const paymentName=(key:string)=>key==='ready'?'Paid':key[0]?.toUpperCase()+key.slice(1);
+
+export function useOrders({user,origin}:Access,range:string){
+  const [result,set]=useState<{range:string;report?:Report;error?:string}>();
+  const [version,retry]=useState(0);
   useEffect(()=>{
+    if(!user)return;
     const controller=new AbortController();
-    setRows([]);status('Checking orders…');
+    set(undefined);
     (async()=>{
-      const response=await fetch(origin+'/api/operations/orders',{signal:controller.signal,
-        headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',credentials:'omit',cache:'no-store'});
+      const token=await user.getIdToken();
+      const response=await fetch(origin+'/api/operations/orders'+range,{signal:controller.signal,
+        headers:{Authorization:'Bearer '+token},redirect:'error',credentials:'omit',cache:'no-store'});
       if(!response.ok)throw Error();
-      const {records}=await response.json();
-      if(!Array.isArray(records))throw Error();
-      controller.signal.throwIfAborted();
-      setRows(records);status('');
-    })().catch(()=>{if(!controller.signal.aborted)status('Order service unavailable. Check your admin access and retry.');});
+      const report=await response.json();
+      if(!Array.isArray(report.records))throw Error();
+      if(!controller.signal.aborted)set({range,report});
+    })().catch(()=>{if(!controller.signal.aborted)set({range,error:'Order service unavailable. Check admin access and retry.'});});
     return ()=>controller.abort();
-  },[user,origin,version]);
-  const visible=rows.filter(row=>[row.id,row.order,row.delivery,row.edition].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
-  return <section aria-label="Order support" className={panel+' from-orange-50 to-rose-50 my-5 space-y-4'}>
-    <PanelHeading icon={ListChecks} caption="Commerce">Order support</PanelHeading>
-    <div className="flex flex-wrap gap-3 items-end">
-      <label className="flex-1 min-w-0 basis-56 text-sm font-bold">Find an order
-        <input className={control} type="search" placeholder="Reference, status or edition" value={filter} onChange={e=>search(e.target.value)}/>
+  },[user,origin,version,range]);
+  const current=user&&result?.range===range?result:undefined;
+  return {report:current?.report,message:!user?'Verified admin access required.':current?.error||(current?.report?'':'Loading orders…'),refresh:()=>retry(x=>x+1)};
+}
+
+// The private pilot also uses this standalone list without sales reporting.
+export function OrderDesk(props:Access){
+  const {report,message,refresh}=useOrders(props,'');
+  return <section className="space-y-4">
+    <button className={secondary} onClick={refresh}><RefreshCw size={16}/>Refresh orders</button>
+    {message?<p role="status">{message}</p>:report&&<OrderList rows={report.records}/>}
+  </section>;
+}
+
+const paymentStyle:Record<string,string>={
+  ready:'bg-teal-50 text-teal-800',failed:'bg-rose-50 text-rose-800',
+  refunded:'bg-purple-50 text-purple-800','partially refunded':'bg-orange-50 text-orange-900',
+};
+const pageSize=20;
+
+export function OrderList({rows,initial='',email=false}:{rows:Row[];initial?:string;email?:boolean}){
+  const [term,search]=useState('');
+  const [status,choose]=useState(initial);
+  const [currency,select]=useState('');
+  const [delivery,mail]=useState('');
+  const [oldest,sort]=useState(false);
+  const [page,go]=useState(0);
+  const visible=rows.filter(row=>
+    (!status||row.order===status)&&(!currency||row.currency===currency)&&(!delivery||row.delivery===delivery)&&
+    [row.id,row.order,paymentName(row.order),row.delivery,row.edition,row.access].join(' ').toLowerCase().includes(term.trim().toLowerCase()));
+  if(oldest)visible.reverse();
+  const last=Math.max(0,Math.ceil(visible.length/pageSize)-1);
+  const index=Math.min(page,last);
+  const filters=[
+    {name:'Payment',value:status,set:choose,options:rows.map(r=>r.order)},
+    {name:'Delivery',value:delivery,set:mail,options:rows.map(r=>r.delivery)},
+    {name:'Currency',value:currency,set:select,options:rows.map(r=>r.currency)}
+  ];
+  return <section aria-label="Order support" className="space-y-4">
+    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs font-bold text-slate-600" onChange={()=>go(0)}>
+      <label className="col-span-2 sm:col-span-4">Find an order
+        <span className="relative block"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" size={16}/>
+        <input className={control} style={{paddingLeft:'2.5rem'}} type="search" placeholder="Reference, status or edition" value={term} onChange={e=>search(e.target.value)}/></span>
       </label>
-      <button className={secondary} type="button" onClick={()=>refresh(v=>v+1)}><RefreshCw size={16} aria-hidden/>Refresh orders</button>
+      {filters.map(f=><label key={f.name}>{f.name}
+        <select className={control} value={f.value} onChange={e=>f.set(e.target.value)}>
+          <option value="">All</option>
+          {[...new Set([...f.options,f.value].filter((value): value is string => !!value))].sort().map(v=><option key={v} value={v}>{f.name==='Payment'?paymentName(v):v}</option>)}
+        </select>
+      </label>)}
+      <label>Order date<select className={control} value={oldest?'asc':'desc'} onChange={e=>sort(e.target.value==='asc')}>
+        <option value="desc">Newest first</option><option value="asc">Oldest first</option>
+      </select></label>
     </div>
-    <p role="status" className="text-sm font-medium text-slate-600">{message||visible.length+' of '+rows.length+' orders'}</p>
-    <div className="grid gap-3 lg:grid-cols-2">
-      {visible.map(row=><article key={row.id} className="rounded-xl bg-white shadow-xs p-4 border border-slate-200 min-w-0 space-y-2">
-        <div className="flex flex-wrap justify-between items-center gap-2 font-extrabold text-sm">
-          <h3 className="break-words">{row.edition}</h3>
-          <span className="text-teal-800 tabular-nums">{row.total}</span>
+    <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+      <p role="status">{visible.length} of {rows.length} orders</p>
+      <button className="text-indigo-700 hover:underline" onClick={()=>{choose('');mail('');select('');search('');sort(false);go(0)}}>Reset filters</button>
+    </div>
+    {!visible.length&&<p className="rounded-xl p-6 text-center text-sm bg-slate-50">No orders match this view.</p>}
+    <div className="divide-y divide-slate-100">
+      {visible.slice(index*pageSize,(index+1)*pageSize).map(row=><article key={row.id} className="grid sm:grid-cols-[1fr_auto] items-center py-4 gap-3 text-xs">
+        <div className="min-w-0">
+          <h4 className="font-extrabold text-sm">{row.edition}</h4>
+          <p className="text-slate-600 mt-1">{row.date} · <span className="font-mono break-all select-all">{row.id}</span></p>
         </div>
-        <p className="text-xs text-slate-600">{row.date} · <span className="font-mono break-all select-all">{row.id}</span></p>
-        <div className="flex flex-wrap gap-2 text-xs font-semibold">
-          <span className={'px-2.5 py-1 rounded-full '+(row.order==='ready'?'bg-teal-50 text-teal-800':row.order==='failed'?'bg-rose-50 text-rose-800':'bg-slate-100 text-slate-700')}>Payment · {row.order}</span>
-          <span className="bg-indigo-50 text-indigo-800 px-2.5 py-1 rounded-full">Delivery · {row.delivery}</span>
+        <span className="font-bold text-base sm:text-right tabular-nums">{row.total}
+          {!!row.refundAmount&&row.currency&&<small className="block text-xs text-rose-700">Refunded {new Intl.NumberFormat('en-IN',{style:'currency',currency:row.currency}).format(row.refundAmount/100)}</small>}
+        </span>
+        <div className="sm:col-span-2 flex flex-wrap items-center gap-2 font-semibold">
+          <span className={'px-2.5 py-1 rounded-full '+(paymentStyle[row.order]||'bg-amber-50 text-amber-900')}>{paymentName(row.order)}</span>
+          <span className={'rounded-full px-2.5 py-1 '+(email?'order-first ':'')+(['failed','review'].includes(row.delivery)?'bg-rose-50 text-rose-800':'bg-indigo-50 text-indigo-800')}>Email · {row.delivery||'Unknown'}</span>
+          {row.access&&<span className="text-slate-600">Access · {row.access}</span>}
+          {row.recovery&&<span className="text-indigo-700">Verification queued</span>}
+          {row.delivery==='review'&&<span className="text-amber-900">Check Sent mail before retrying.</span>}
+          {!row.access&&row.order==='refunded'&&<span>Download access revoked</span>}
         </div>
-        {row.recovery&&<p className="text-xs font-bold text-indigo-700">Verification queued</p>}
-        {row.delivery==='review'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 px-3 py-2 rounded-lg">Check Sent mail before retrying.</p>}
-        {row.order==='refunded'&&<p className="text-xs font-semibold text-slate-600">Download access revoked</p>}
       </article>)}
     </div>
+    {last>0&&<div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+      <button className={secondary} disabled={!index} onClick={()=>go(index-1)}>Previous</button>
+      {index+1} / {last+1}
+      <button className={secondary} disabled={index===last} onClick={()=>go(index+1)}>Next</button>
+    </div>}
   </section>;
 }

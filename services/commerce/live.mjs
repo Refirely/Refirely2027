@@ -1,3 +1,4 @@
+import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
 import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
 import {adminState,change,listing,readFile,country} from './releases.mjs';
@@ -305,22 +306,22 @@ if(env.CLOUD_RUN_JOB){
       const result=await start({env,user,db,orders,api,pdf,billingCountry});
       return result?reply(200,result):reply(409);
     }
-    if (edit || path === "/api/operations/orders") {
+    if (edit || path.split("?")[0] === "/api/operations/orders") {
       if (
         user.uid !== env.ADMIN_UID ||
         user.email.toLowerCase() !== "ganesh.indireddy@gmail.com"
       )
         return reply(403);
       if(edit){publishedCache=null;return await countryApi(db,req,reply,user,getStorage(app).bucket("refirely2026-private-dossiers"))}
-      const { docs } = await orders.orderBy("created", "desc").limit(200).get();
-      return reply(200, {
-        records: docs.map((d) => ({
-          ...view(d),
-          order: d.data().state.toLowerCase(),
-          delivery: d.data().mail,
-          recovery: recoveryNeeded(d.data()),
-        })),
-      });
+      let range;
+      try { range=bounds(new URLSearchParams(req.url.split('?')[1])); }
+      catch { return reply(400); }
+      const [from,end]=range;
+      let query=orders.orderBy("created","desc");
+      if(from!==null) query=query.where("created",">=",from);
+      if(end!==null) query=query.where("created","<",end);
+      const {docs}=await query.get();
+      return reply(200,await report(docs,view,recoveryNeeded,api));
     }
     if (path === "/api/dossiers") {
       const mine=orders.where("uid","==",user.uid);

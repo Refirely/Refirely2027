@@ -1,48 +1,139 @@
-import React, {useState} from 'react';
+import React,{useState} from 'react';
+import type {User} from 'firebase/auth';
+import {ArrowUpRight, BookOpen, ChartColumn, CalendarDays, LayoutDashboard, ListChecks, Mail, RefreshCw, ShoppingBag, Users, Wallet, Layers, History} from 'lucide-react';
 import {plans} from './PricingPage';
+import {control,secondary} from './CommerceUi';
+import {useReleases} from './CommercialCatalog';
+import {OrderList,paymentName,useOrders,type Summary} from './OrderDesk';
 
-const sections = {
-  'Orders': ['Order management','Search the latest 200 orders below by reference or status.'],
-  'Purchase history': ['Customer purchase history','Customers can see their own purchases in My Dashboard. Library bookmarks are excluded.'],
-  'Subscriptions': ['Plan preview','Recurring billing and member access changes are off.'],
-  'Email delivery': ['Transactional emails','hola@refirely.com · Verified purchases receive a secure My Library link.'],
-  'Sales': ['Revenue and sales','Review individual refunds below. Revenue totals are not yet available.'],
-  'Comparison access': ['Comparison access preview','Choose a visitor type to review the rules. This preview leaves public access unchanged.'],
+const sections={
+  Overview:LayoutDashboard, Orders:ListChecks, Sales:ChartColumn, 'Email delivery':Mail,
+  Publishing:BookOpen, 'Purchase history':History, Subscriptions:Users, 'Comparison access':Layers,
 };
-type Section = keyof typeof sections;
+type Section=keyof typeof sections;
+const periods=['All time','Today','Yesterday','Last 7 days','This month','Last month','Financial year','Custom'];
+const day=(date:Date)=>date.toISOString().slice(0,10);
+function dates(period:string){
+  const today=new Date(Date.now()+330*60000);
+  const y=today.getUTCFullYear(),m=today.getUTCMonth(),d=today.getUTCDate();
+  const offset=(n:number)=>day(new Date(Date.UTC(y,m,d+n)));
+  const to=day(today);
+  switch(period){
+    case 'Today':return {from:to,to};
+    case 'Yesterday':return {from:offset(-1),to:offset(-1)};
+    case 'Last 7 days':return {from:offset(-6),to};
+    case 'This month':return {from:offset(1-d),to};
+    case 'Last month':return {from:day(new Date(Date.UTC(y,m-1,1))),to:offset(-d)};
+    case 'Financial year':return {from:String(y-(m<3?1:0))+'-04-01',to};
+    default:return {from:'',to:''};
+  }
+}
+const money=(amount:number,currency:string)=>new Intl.NumberFormat(currency==='INR'?'en-IN':'en-US',{style:'currency',currency}).format(amount/100);
+const box='rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 space-y-4 shadow-xs min-w-0';
+const tiles=[
+  {label:'Orders',icon:ShoppingBag,color:'from-indigo-50 text-indigo-900'},
+  {label:'Paid',icon:Wallet,color:'from-teal-50 text-teal-900'},
+  {label:'Buyers',icon:Users,color:'from-violet-50 text-violet-900'},
+  {label:'Pending',icon:CalendarDays,color:'from-amber-50 text-amber-900'}
+];
 
-export function CommerceManagement({manage}: {manage:()=>void}) {
-  const [section, select] = useState<Section>('Orders');
-  const [visitor, choose] = useState('Signed in');
-  const [heading, description] = sections[section];
-  const current = visitor !== 'Guest';
-  const proposed = visitor === 'Monthly' || visitor === 'Annual';
-  return <section className="space-y-5 text-slate-900 min-w-0">
-    <header className="bg-slate-950 rounded-2xl p-5 text-white flex flex-wrap items-center justify-between gap-4">
-      <div><p className="text-xs font-bold text-amber-300">Preview · Checkout off</p>
-        <h2 className="text-xl font-black mt-1">Commerce Management</h2>
-        <p className="text-sm text-slate-300 mt-2">Public sales are closed. Review existing orders in Order support.</p>
-      </div>
-      <button onClick={manage} className="bg-white hover:bg-indigo-50 transition-colors text-indigo-900 rounded-xl px-4 py-3 text-sm font-bold">Pricing &amp; promotions →</button>
-    </header>
-    <section aria-label="Launch review" className="grid gap-4 md:grid-cols-3">
-      {[
-        ['Catalogue','Review Portugal','Check the public preview, contents and country guide.','/dossier/portugal'],
-        ['Pricing','Compare offers','Check the displayed currencies and membership benefits.','/pricing'],
-        ['Delivery','Review buyer guidance','Check download instructions and support details.','/delivery-policy']
-      ].map(([label,title,copy,path])=><a key={label} href={path} target="_blank" rel="noopener noreferrer" className="p-5 border rounded-2xl border-slate-200 hover:border-teal-500 bg-white">
-        <span className="block uppercase text-xs text-teal-700 tracking-widest font-bold">{label}</span>
-        <span className="block my-2 font-extrabold">{title} ↗</span><span className="text-sm text-slate-600">{copy}</span>
-      </a>)}
-    </section>
-    <div className="flex flex-wrap gap-2">
-      {(Object.keys(sections) as Section[]).map(name=>
-        <button key={name} aria-pressed={name===section} onClick={()=>select(name)}
-          className="text-xs font-bold rounded-xl px-3 py-2.5 bg-white border border-slate-200 hover:border-indigo-400 aria-pressed:bg-indigo-700 aria-pressed:text-white transition-colors">{name}</button>)}
+function Sales({summary,open}:{summary:Summary;open:(key:string)=>void}){
+  const values=[summary.orders,summary.counts.ready||0,summary.customers,summary.counts.pending||0];
+  const currencies=Object.entries(summary.currencies);
+  return <>
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      {tiles.map(({label,icon:Icon,color},i)=><div key={label} className={'p-4 border border-slate-200 rounded-2xl bg-linear-to-br to-white shadow-xs '+color}>
+        <div className="flex items-center justify-between gap-1 text-xs font-bold">{label}<Icon size={16}/></div>
+        <p className="mt-2 text-2xl font-extrabold tabular-nums">{values[i].toLocaleString()}</p>
+      </div>)}
     </div>
-    <article aria-live="polite" className="rounded-2xl border border-slate-200 bg-white p-5 space-y-4">
-      <h3 className="font-black text-lg">{heading}</h3>
-      <p className="text-sm text-slate-600 break-words">{description}</p>
+    <section className={box}>
+      <h3 className="font-extrabold">Sales by currency</h3>
+      {!currencies.length&&<p className="text-sm text-slate-600">No sales recorded in this period.</p>}
+      {currencies.map(([currency,v])=><div key={currency} className="flex flex-wrap items-center gap-4 border-t border-slate-100 pt-4">
+        <span className="rounded-lg text-xs font-black px-3 py-2 bg-indigo-50 text-indigo-900">{currency}</span>
+        <dl className="grid grid-cols-2 sm:grid-cols-4 flex-1 basis-96 gap-3 text-xs text-slate-600">
+          <div><dt>Captured · {v.captured}</dt><dd className="font-bold text-slate-900">{money(v.gross,currency)}</dd></div>
+          <div><dt>Refunds</dt><dd className="font-bold text-rose-700">{money(v.refunds,currency)}</dd></div>
+          <div><dt>After refunds</dt><dd className="font-extrabold text-teal-800">{money(v.net,currency)}</dd></div>
+          <div><dt>Avg. captured</dt><dd className="font-bold text-slate-900">{v.captured?money(v.gross/v.captured,currency):'—'}</dd></div>
+        </dl>
+      </div>)}
+      <p className="text-xs leading-relaxed text-slate-600">Orders created in the selected period, including subsequent refunds. Buyers include refunded purchases. Amounts exclude unresolved payments and precede processing fees. Financial years start 1 April.</p>
+    </section>
+    <section className={box}>
+      <h3 className="font-extrabold">Orders by payment status</h3>
+      <div className="grid sm:grid-cols-2 gap-2">
+        {Object.entries(summary.counts).map(([key,count])=><button key={key} onClick={()=>open(key)} className="text-left p-3 rounded-xl bg-slate-50 hover:bg-indigo-50 transition-colors">
+          <span className="flex items-center gap-2 text-xs font-semibold">{paymentName(key)} <strong className="ml-auto">{count}</strong><ArrowUpRight size={14}/></span>
+          <span className="block rounded-full h-1 mt-2 bg-slate-200"><span className={'block rounded-full h-full '+(key==='ready'?'bg-teal-500':key==='failed'?'bg-rose-400':'bg-indigo-400')} style={{width:100*count/Math.max(1,summary.orders)+'%'}}/></span>
+        </button>)}
+      </div>
+      <button className={secondary} onClick={()=>open('')}>View all orders <ArrowUpRight size={15}/></button>
+    </section>
+  </>;
+}
+
+type Props={user?:User|null;origin:string;manage:()=>void;publishing:React.ReactNode};
+export function CommerceManagement({manage,user,origin,publishing}:Props){
+  const [section,select]=useState<Section>('Overview');
+  const [visitor,choose]=useState('Signed in');
+  const current=visitor!=='Guest', proposed=visitor==='Monthly'||visitor==='Annual';
+  const [period,change]=useState(periods[0]);
+  const [custom,setCustom]=useState(dates('Last 7 days'));
+  const {from,to}=period==='Custom'?custom:dates(period);
+  const invalid=period==='Custom'&&(!from||!to||from>to);
+  const [status,filter]=useState('');
+  const range=from&&to?'?'+new URLSearchParams({from,to}).toString():'';
+  const {report,message,refresh}=useOrders({user:invalid?null:user,origin},range);
+  const catalog=useReleases();
+  const data=['Overview','Sales','Orders','Purchase history','Email delivery'].includes(section);
+  const summary=section==='Overview'||section==='Sales';
+  const jump=(name:Section,key='')=>{filter(key);select(name)};
+  const active=[...catalog.items.values()].filter(i=>!catalog.paused.includes(i.countryId));
+  return <section className="space-y-4 text-slate-900 min-w-0">
+    <div className="bg-linear-to-r from-indigo-50 via-white to-teal-50 border border-indigo-100 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap gap-2 items-center text-xs font-semibold">
+        <span>Published editions</span>
+        {origin&&catalog.state==='ready'?active.map(item=><a key={item.countryId} className="inline-flex gap-1 items-center rounded-full px-3 py-1.5 bg-teal-100 text-teal-900 hover:underline" href={'/dossier/'+item.countryId} target="_blank" rel="noopener noreferrer">{item.name} {item.version}<ArrowUpRight size={12}/></a>):<span>{catalog.state==='loading'?'Checking…':'Catalogue unavailable'}</span>}
+        {catalog.paused.map(id=><span key={id} className="text-amber-900 capitalize">{id} paused</span>)}
+        <button aria-label="Refresh catalogue" className="p-2 hover:bg-white rounded-lg" onClick={catalog.refresh}><RefreshCw size={14}/></button>
+      </div>
+      <button onClick={manage} className={secondary}>Pricing &amp; promotions →</button>
+    </div>
+    <nav aria-label="Commerce sections" className="flex flex-wrap gap-1 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-xs">
+      {(Object.keys(sections) as Section[]).map(name=>{
+        const Icon=sections[name];
+        return <button key={name} aria-pressed={section===name} onClick={()=>jump(name)}
+          className="flex items-center gap-2 text-xs font-bold rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors"><Icon size={15}/>{name}</button>
+      })}
+    </nav>
+    {data&&<>
+      <div className="flex flex-wrap items-end gap-3 text-xs font-bold text-slate-600">
+        <label>Order date · IST<select className={control} value={period} onChange={e=>change(e.target.value)}>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
+        {period==='Custom'?(<>{(['from','to'] as const).map(key=><label key={key} className="capitalize">{key}
+          <input type="date" className={control} value={custom[key]} onChange={e=>setCustom({...custom,[key]:e.target.value})}/>
+        </label>)}</>):from&&<span className="py-3">{from} – {to}</span>}
+        <button className={secondary+' ml-auto'} disabled={invalid||!user} onClick={refresh}><RefreshCw size={15}/>Refresh orders</button>
+      </div>
+      {(invalid||message)?<p role="status" className={box}>{invalid?'Choose a valid start and end date.':message}</p>:report&&(summary?
+        report.summary?<Sales summary={report.summary} open={key=>jump('Orders',key)}/>:<p role="status" className={box}>Sales totals unavailable. Open Orders to review individual records.</p>
+      :<section className={box}>
+        <h3 className="font-extrabold">{section}</h3>
+        {section==='Email delivery'&&<p className="text-sm text-slate-600">hola@refirely.com · Verified purchases receive a secure My Library link. Sent indicates provider acceptance.</p>}
+        {section==='Purchase history'&&<p className="text-sm text-slate-600">Paid and refunded orders across customer accounts. Customers can review their own purchases in My Dashboard.</p>}
+        <OrderList key={section+status+range} initial={status} email={section==='Email delivery'} rows={section==='Purchase history'?report.records.filter(r=>['ready','refunded','partially refunded'].includes(r.order)):report.records}/>
+      </section>)}
+    </>}
+    {section==='Overview'&&<div className="flex flex-wrap gap-4 text-xs font-bold text-indigo-700">
+      <a href="/dossier/portugal" target="_blank" rel="noopener">Review Portugal ↗</a>
+      <a href="/pricing" target="_blank" rel="noopener">Compare offers ↗</a>
+      <a href="/delivery-policy" target="_blank" rel="noopener">Delivery guidance ↗</a>
+    </div>}
+    <div hidden={section!=='Publishing'}>{publishing||<p>Admin access required.</p>}</div>
+    {!data&&section!=='Publishing'&&<article className={box}>
+      <h3 className="font-extrabold">{section} preview</h3>
+      <p className="text-sm text-slate-600">{section==='Subscriptions'?'Recurring billing and member access changes are off.':'Choose a visitor type to review the rules. This preview leaves public access unchanged.'}</p>
       {section==='Subscriptions' && <div className="grid lg:grid-cols-3 gap-3">{plans.map(plan=>
         <div key={plan.name} className="rounded-xl p-4 bg-indigo-50">
           <h4 className="font-bold">{plan.name}</h4><p className="text-indigo-800 font-bold">{plan.price} {plan.period}</p>
@@ -59,6 +150,6 @@ export function CommerceManagement({manage}: {manage:()=>void}) {
         </p>)}
         <a href="/compare/" target="_blank" rel="noopener" className="inline-block text-indigo-700 underline">View comparison page</a>
       </>}
-    </article>
+    </article>}
   </section>;
 }

@@ -1,6 +1,6 @@
 import {ReleaseManager} from './ReleaseManager';
 import {ResearchEditor} from './ResearchEditor';
-import {OrderDesk} from './OrderDesk';
+
 import {accountEnabled,accountOrigin} from './AccountLibrary';
 import { CommerceManagement } from './CommerceManagement';
 import React, { useState, useMemo } from 'react';
@@ -15,7 +15,7 @@ import {
   MapPin, DollarSign, Briefcase, Award, Pin, Sparkles,
   ArrowUpRight, Clock, BookOpen, Plane, UserPlus, MessageSquarePlus,
   IndianRupee, MessageCircle, LogOut, Copy, Check, FlaskConical, Languages,
-  Crown, Star, CheckSquare
+  Crown, Star, CheckSquare, Menu, ShoppingBag, ChevronDown
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { AdminFeedbackManagement } from './AdminFeedbackManagement';
@@ -93,6 +93,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   } = useApp();
 
   const [activeTab, setActiveTab] = useState<AdminTab>('overview');
+  const [modulesOpen, showModules] = useState(false);
   const [pioneerInput, setPioneerInput] = useState<string>(String(earlyPioneerThreshold));
   const [isSavingThreshold, setIsSavingThreshold] = useState(false);
   const [pendingMentorAppsCount, setPendingMentorAppsCount] = useState<number>(0);
@@ -852,13 +853,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-slate-50/70">
+    <div className="min-h-[calc(100vh-4rem)] bg-linear-to-b from-indigo-50/50 via-slate-50 to-slate-50">
       {/* Clean Contextual Governance Header (Zero Redundant Module Buttons) */}
-      <div className="bg-white border-b border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-linear-to-r from-white via-indigo-50/70 to-teal-50/60 border-b border-indigo-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-wrap items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 text-xs text-slate-500">
-              <span>Admin Console</span>
+              <span className="font-bold text-indigo-700 shrink-0">Admin Console</span>
               <span aria-hidden="true">/</span>
               <span className="text-slate-900 font-semibold">
                 {activeTab === 'overview' && 'All-Modules Executive Snapshot'}
@@ -867,7 +868,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 {activeTab === 'badges' && `Expat Honors & Profile Badges Hub`}
                 {activeTab === 'thailand-mentors' && 'Thailand Mentor Applications (India → Thailand)'}
                 {activeTab === 'countries' && `Country Catalog CMS (${countries.length})`}
-                {activeTab === 'commerce' && 'Commerce Management'}
+                {activeTab === 'commerce' && 'Store operations'}
                 {activeTab === 'dossiers' && `Dossier Store & Pricing (${countries.length})`}
                 {activeTab === 'community' && 'Expats Forum & Meetups Moderation'}
                 {activeTab === 'feedback' && `User Feedback & Bug Reports (${feedbackReports.length})`}
@@ -896,7 +897,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
           </div>
 
           {/* Primary Creation & Asset Actions Only */}
-          <div className="flex items-center flex-wrap gap-2 shrink-0">
+          <div className="flex items-center flex-wrap gap-2 min-w-0">
             {activeTab !== 'overview' && (
               <button
                 onClick={() => setActiveTab('overview')}
@@ -958,8 +959,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
 
         <div className="flex flex-col lg:flex-row gap-6 items-start">
           {/* Left Navigation Sidebar — Single Canonical Module Rail */}
-          <aside className="w-full lg:w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-2.5 space-y-1 shadow-2xs">
-            <div className="px-3 py-2 border-b border-slate-100 mb-1">
+          <aside className="w-full lg:w-60 shrink-0 bg-white border border-slate-200 rounded-2xl p-2 shadow-sm shadow-indigo-100/40">
+            <button type="button" aria-controls="admin-modules" aria-expanded={modulesOpen} onClick={()=>showModules(v=>!v)}
+              className="lg:hidden flex items-center w-full px-3 py-2 gap-2 text-sm font-bold text-indigo-900">
+              <Menu size={17}/> Admin modules <ChevronDown size={16} className={'ml-auto transition-transform '+(modulesOpen?'rotate-180':'')}/>
+            </button>
+            <nav id="admin-modules" aria-label="Admin modules" className={'lg:block space-y-1 '+(modulesOpen?'block':'hidden')}
+              onClick={event=>{if((event.target as HTMLElement).closest('button'))showModules(false)}}>
+
+            <div className="hidden lg:block px-3 py-2 border-b border-slate-100 mb-1">
               <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                 Admin Modules
               </p>
@@ -1117,8 +1125,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             </button>
 
             <button onClick={() => setActiveTab('commerce')} aria-pressed={activeTab === 'commerce'}
-              className="w-full flex items-center gap-2 px-3 py-2.5 rounded-xl text-left text-xs font-bold text-indigo-800 bg-indigo-50 hover:bg-indigo-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors">
-              <BookOpen className="w-4 h-4 shrink-0"/> Commerce Management
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-xs font-bold text-slate-700 hover:bg-slate-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors">
+              <ShoppingBag className="w-4 h-4 shrink-0 text-teal-500"/> Commerce Management
             </button>
             <button
               onClick={() => setActiveTab('dossiers')}
@@ -1294,6 +1302,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 </span>
               </button>
             </div>
+            </nav>
           </aside>
 
           {/* Main Content Viewport */}
@@ -1303,8 +1312,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             ========================================================= */}
             {activeTab === 'overview' && (
               <>
-                <button onClick={() => setActiveTab('commerce')} className="w-full rounded-2xl bg-indigo-50 border border-indigo-100 text-indigo-950 p-4 flex flex-wrap justify-between gap-2 text-sm font-bold hover:bg-indigo-100 transition-colors">
-                  Commerce Management → <span className="font-medium">Review catalogue, pricing and delivery · Checkout off</span>
+                <button onClick={() => setActiveTab('commerce')} className="w-full rounded-2xl bg-linear-to-r from-indigo-50 via-white to-teal-50 border border-indigo-100 text-indigo-950 p-4 flex flex-wrap justify-between gap-2 text-sm font-bold hover:bg-indigo-100 transition-colors">
+                  Commerce Management → <span className="font-medium">Orders, sales, delivery and publishing</span>
                 </button>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
                   <div
@@ -3541,9 +3550,10 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.85: DOSSIER COMMERCIAL MANAGER (ALL 209 COUNTRIES)
             ========================================================= */}
-            {activeTab === 'commerce' && firebaseUser && <ReleaseManager user={firebaseUser} countries={countries}/>}
-            {activeTab === 'commerce' && accountEnabled && firebaseUser && <OrderDesk key={firebaseUser.uid} user={firebaseUser} origin={accountOrigin}/>}
-            {activeTab === 'commerce' && <CommerceManagement manage={() => setActiveTab('dossiers')} />}
+            {activeTab === 'commerce' && <CommerceManagement key={firebaseUser?.uid}
+              user={accountEnabled ? firebaseUser : null} origin={accountOrigin}
+              manage={() => setActiveTab('dossiers')}
+              publishing={firebaseUser && <ReleaseManager user={firebaseUser} countries={countries}/>} />}
             {activeTab === 'dossiers' && (
               <AdminDossierManagerModule onOpenPdfModal={c => setPdfExportCountry(c)} />
             )}
