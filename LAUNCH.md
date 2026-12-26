@@ -217,3 +217,7 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - Master 39 pages and 34 sections, preview 6 and contents 1. India 41 and Brazil 40 with 35 sections. Checked all five files for index agreement, bounds, old benchmark terms, commercial photo credit links where applicable and file checksums. Fixed the grocery scaling and health chart cap. TypeScript passed. The public sales path needs ECB notice and release review before enabling Thailand.
 - Palette-only commit fc6c2e0 built as index-FAo2_quQ.js. No new Thailand data in this public build. Layout checks passed at 390, 1024 and 1366 px. Hosting deployment pending until the payment handoff ends.
 - Spain ₹999 live Razorpay window opened for owner. No payment completion confirmed at this checkpoint. Verify receipt, entitlement and signed-in PDF hash when owner returns. Do not repeat a pending charge.
+
+### Spain live fulfilment and dossier colours
+- Spain Master v2.7 live ₹999 order confirmed by production payment reconciliation. Email marked sent and receipt confirmed by buyer. My Purchases and My Library showed Ready. The authenticated 37-page download matched the approved SHA-256. No refund initiated.
+- Released fc6c2e0 on Firebase Hosting. Verified index-FAo2_quQ.js across six routes on both hostnames, Spain catalogue, preview and contents. Anonymous paid access returned HTTP 401. Thailand remains private.
