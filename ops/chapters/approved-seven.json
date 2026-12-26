@@ -1,0 +1,37 @@
+[
+  {
+    "file": "Portugal/Portugal-Master.pdf",
+    "pages": 100,
+    "object": "editions/portugal/v1.0/none/4e247d1d0c127f01f25515d311d5ed65c480b91bbd017d3afe78e13387c0141a.pdf"
+  },
+  {
+    "file": "Spain/Spain-Contents.pdf",
+    "pages": 1,
+    "object": "editions/spain/v1.0/contents/de6593521591ec7e405700c019b001dd071a371f81dbfda2ed507d8f6967021d.pdf"
+  },
+  {
+    "file": "Spain/Spain-Master.pdf",
+    "pages": 91,
+    "object": "editions/spain/v1.0/none/5cd596814db1309f9178ce8ffdd3d4eae445433377a6854e25f24af6aeeedccf.pdf"
+  },
+  {
+    "file": "Spain/Spain-Preview.pdf",
+    "pages": 6,
+    "object": "editions/spain/v1.0/preview/9164606a2f7e2510dafecbc7502e89ef6e6669451f183fcc47f643756ee18978.pdf"
+  },
+  {
+    "file": "Thailand/Thailand-Contents.pdf",
+    "pages": 1,
+    "object": "editions/thailand/v1.0/contents/377ca45919a714c396a06b38d9390faed5bd6aa32289dcd189929731dcce8f32.pdf"
+  },
+  {
+    "file": "Thailand/Thailand-Master.pdf",
+    "pages": 98,
+    "object": "editions/thailand/v1.0/none/9749f8ba67999d50e941c5da1d507f01a45766000da9dad845ff0dab602218ca.pdf"
+  },
+  {
+    "file": "Thailand/Thailand-Preview.pdf",
+    "pages": 6,
+    "object": "editions/thailand/v1.0/preview/a77db01ebb75b2bd92bca302db70568d1501383a70f6739553178e558d50c804.pdf"
+  }
+]
