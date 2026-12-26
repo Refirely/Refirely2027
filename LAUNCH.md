@@ -309,3 +309,6 @@ Owner approved neutral white. Staged 19 files, 593 pages, matched previous text 
 
 ### Next six Master review sets • 26 December 2026
 Mexico 93 pages, Costa Rica 91, Panama 85, Italy 88, Ecuador 84 and France 83. [Review and licensing limits](ops/six-review.md). All six local website pages rendered the new guidance and illustrations. The build produced 547 routes and only six research records changed. All six document sets passed chapter, range, glyph and worksheet checks. New spending plans are editorial scenarios. Independent market substantiation, remaining factual and rights checks and owner approval are outstanding. Private branch only. Cloud deployment and checkout remain unchanged.
+
+### Next ten • initial screening
+[Priority list and verification questions](ops/next-ten.md). All ten inherited cost references require tracing. Existing nine review dossiers remain private pending clearance and deployment.
