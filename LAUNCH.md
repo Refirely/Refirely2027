@@ -280,3 +280,6 @@ Review validation • All 18 full exports passed chapter and link checks. Six pr
 
 ## Portugal Master v1.0 • production candidate
 New document series, independent of research v2.12. 100 pages, 14 chapters, five worksheets. Chapter 11 covers lifestyle, dating and nightlife. Six-page sample and single-page contents generated together. Commerce regression suite passed. Original orders stay pinned. Google Cloud deployment pending verification. Other destinations unchanged.
+
+## Five private v1.0 review sets
+Spain 91 pages, Thailand 98, Colombia 83, Malaysia 83 and Greece 80. Each Master has 14 linked chapters and 55 fillable fields across five worksheets. Matched six-page sample and single-page contents checked against each saved Master. No public changes for these destinations. Commercial approval remains separate.
