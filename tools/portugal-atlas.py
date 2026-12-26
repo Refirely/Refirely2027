@@ -39,6 +39,34 @@ def tile(x,y,r,color):
   pts=[(x+r*i*cos(a)-r*j*sin(a),y+r*i*sin(a)+r*j*cos(a)) for i,j in [(0,0),(.58,.29),(1,0),(.58,-.29)]]
   poly(pts,color)
  dot(x,y,r*.16,gold)
+navy,teal,light,gold,pattern,landmark,strap=json.load(open('src/data/guidePalettes.json'))[c['id']]
+palette[0]=(teal,light)
+def signature(x,y,r,color):
+ def point(a,b):return (x+r*a,y+r*b)
+ def shape(*pts):poly([point(*p) for p in pts],color)
+ def path(*pts):
+  for s,t in zip(pts,pts[1:]):line(*point(*s),*point(*t),color,max(1,r*.14))
+ if pattern=='tile':tile(x,y,r,color)
+ elif pattern=='fan':
+  for k in range(7):
+   a=-pi+.18+k*.4
+   shape((0,.63),(1.08*cos(a),.63+1.08*sin(a)),(1.08*cos(a+.32),.63+1.08*sin(a+.32)))
+  dot(x,y+.63*r,.1*r,color)
+ elif pattern=='lotus':
+  shape((0,.36),(-.29,-.24),(0,-.95),(.29,-.24))
+  for sign in [-1,1]:
+   shape((sign*.1,.55),(sign*.46,-.15),(sign*.98,-.42),(sign*.78,.24))
+   path((0,.76),(.68*sign,.67))
+ elif pattern=='ridge':
+  path((-1,.55),(-.33,-.52),(.03,.02),(.42,-.68),(1,.55))
+  path((-.6,.61),(-.32,.15),(.02,.61))
+ elif pattern=='leaf':
+  shape((-.73,.59),(-.6,-.24),(.04,-.67),(.8,-.75))
+  shape((-.57,.75),(.29,.59),(.68,.05),(.84,-.58))
+ elif pattern=='key':
+  path((-1,.68),(.6,.68),(.6,-.25),(-.27,-.25),(-.27,.18),(.16,.18))
+  path((-.73,.44),(-.73,-.72),(1,-.72))
+
 def coast(y,variant):
  # Original vector coastal frieze. Hill, rooftops, lighthouse and ocean.
  base,soft=palette[variant%4];box(0,y,612,173,soft)
@@ -121,6 +149,12 @@ def illustration(y,idx):
    for k in range(6):block(x+9+k*15,130,2,12,navy)
    for k in range(4):circle(x+23+k*11,116,9,'#78B47F');circle(x+25+k*11,110,4,gold)
 
+def country_flag(x,top,height):
+ width=height*(2 if c['id']=='malaysia' else 1.5)
+ b.saveState();clip=b.beginPath();clip.roundRect(x,H-top-height,width,height,height*.12)
+ b.clipPath(clip,stroke=0,fill=0)
+ b.drawImage('public/guide-art/'+c['id']+'.png',x,H-top-height,width,height,mask='auto')
+ b.restoreState()
 def start(idx,title,section=None):
  global accent,tint
  accent,tint=palette[(idx-1)%4];p=b.getPageNumber();b.bookmarkPage('p'+str(p));box(0,0,W,H,paper)
@@ -129,9 +163,11 @@ def start(idx,title,section=None):
  b.prev_title=title
  if section:
   b.addOutlineEntry(title,'p'+str(p),0);toc.append((idx,title,section,p))
- tile(52,36,10,accent);txt(70,40,'ReFIREly   /   PORTUGAL',10,navy,'Bold')
+ country_flag(46,28,16)
+ txt(86,40,'ReFIREly   /   PORTUGAL',10,navy,'Bold')
  txt(566,40,('%02d    /    '%idx if idx else '')+title.upper(),9,accent,'Bold','right',300)
  line(46,56,566,56);line(46,815,566,815)
+ for j in range(3):signature(284+22*j,36,8,teal)
  txt(46,839,'CONTENTS    +',9,accent,'Bold')
  b.linkRect('', 'p2',(40,12,132,47),relative=0,thickness=0)
  txt(306,839,'MASTER    /    v1.0    /    DEC 2026',8.7,muted,'Bold','center')
@@ -162,15 +198,27 @@ def cover(sample=False):
  b.bookmarkPage('p1');box(0,0,612,864,paper)
  b.drawImage(logo,40,H-83,148,51,mask='auto',preserveAspectRatio=True)
  txt(566,60,'THE RELOCATION SERIES     /     01',10,teal,'Bold','right')
- txt(39,177,'Portugal',82,navy,'Display');txt(47,236,'Retirement & remote work',24,teal,'Book')
+ from pathlib import Path
+ ratio=2 if c['id']=='malaysia' else 1.5
+ txt(39,177,'Portugal',82,navy,'Display',width=424)
+ country_flag(566-52*ratio,114,52)
+ txt(47,236,'Retirement & remote work',24,teal,'Book')
  txt(48,266,'A practical guide to choosing a home and planning your first year',12,muted)
- b.drawImage('public/assets/countries/portugal.jpg',0,H-614,612,317)
+ info=json.load(open('src/data/guideCredits.json')).get(c['id'])
+ pic='public/guide-art/'+c['id']+'.jpg' if info else 'public/assets/countries/portugal.jpg'
+ from reportlab.lib.utils import ImageReader
+ w,h=ImageReader(pic).getSize();scale=max(612/w,317/h)
+ b.saveState();clip=b.beginPath();clip.rect(0,H-614,612,317);b.clipPath(clip,stroke=0)
+ b.drawImage(pic,(612-w*scale)/2,H-297-h*scale+(h*scale-317)*(.07 if c['id']=='colombia' else .5),w*scale,h*scale)
+ b.restoreState()
+ box(40,556,202,34,navy,8);txt(141,578,landmark,12,white,'Bold','center',182)
  box(0,614,W,250,navy)
- for j in range(17):tile(18+j*36,615,14,[gold,'#89D2BF',white][j%3])
- txt(46,677,'FREE PREVIEW    /    PORTUGAL MASTER' if sample else 'PORTUGAL    /    MASTER DOSSIER',11,'#A1E0D4','Bold')
- txt(46,722,'Two ways to live on the Atlantic',25,white,'Book')
+ box(0,609,612,40,navy)
+ for j in range(17):signature(18+j*36,628,14,[gold,light,white][j%3])
+ txt(46,677,'FREE PREVIEW    /    PORTUGAL MASTER' if sample else 'PORTUGAL    /    MASTER DOSSIER',11,light,'Bold')
+ txt(46,722,strap,25,white,'Book',width=518)
  txt(46,761,'Four sample pages and the complete chapter index' if sample else 'Country research   /   Budget comparisons   /   Five fillable worksheets',11.5,white)
- line(46,791,566,791,'#4F6F80');txt(46,822,'MASTER EDITION     /     v1.0     /     DECEMBER 2026',9,gold,'Bold');txt(566,822,'Lisbon by Deensel  /  Crop  /  CC BY 2.0',9,white,'Body','right')
+ line(46,791,566,791,light);txt(46,822,'MASTER EDITION     /     v1.0     /     DECEMBER 2026',9,gold,'Bold');txt(566,822,'Lisbon by Deensel  /  Crop  /  CC BY 2.0',9,white,'Body','right')
  b.linkURL('https://creativecommons.org/licenses/by/2.0/',(508,30,572,57),relative=0,thickness=0)
  b.linkURL('https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg',(391,30,508,57),relative=0,thickness=0)
  end()
@@ -489,7 +537,9 @@ def free_downloads():
     assert 'PRIVATE REVIEW' not in page.get_text()
  raw=canvas()
  box(0,0,W,H,paper);b.drawImage(logo,39,H-75,126,43,mask='auto',preserveAspectRatio=True)
- txt(565,52,'PORTUGAL    /    MASTER v1.0',10,teal,'Bold','right')
+ country_flag(531,41,17)
+ txt(520,52,'PORTUGAL    /    MASTER v1.0',10,teal,'Bold','right')
+ for j in range(3):signature(284+22*j,49,8,teal)
  txt(45,113,'Table of contents',30,navy,'Display')
  txt(46,142,f'{len(master)} pages   /   {len(entries)} chapters   /   5 fillable worksheets',12,muted)
  for j,(num,title,desc,p) in enumerate(entries):

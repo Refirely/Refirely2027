@@ -6,14 +6,14 @@ cid=json.load(open(sys.argv[1]))['country']['id']
 name=cid.title()
 currency={'spain':'EUR','colombia':'COP','malaysia':'MYR','greece':'EUR','thailand':'THB'}[cid]
 def local(s):
- return s.replace('PORTUGAL',name.upper()).replace('Portugal',name).replace('portugal',cid).replace('in Portuguese','in the local language').replace('winter visit','trial stay').replace("'EUR'",repr(currency)).replace("'euros'","'local currency'").replace('Two ways to live on the Atlantic','Retiring or working remotely?').replace('Lisbon by Deensel  /  Crop  /  CC BY 2.0','REVIEW COPY').replace("82,navy,'Display'","82,navy,'Display',width=528").replace("b.linkURL('https://creativecommons.","#b.linkURL('https://creativecommons.").replace("b.linkURL('https://commons.","#b.linkURL('https://commons.")
+ return s.replace('PORTUGAL',name.upper()).replace('Portugal',name).replace('portugal',cid).replace('in Portuguese','in the local language').replace('winter visit','trial stay').replace("'EUR'",repr(currency)).replace("'euros'","'local currency'").replace('Two ways to live on the Atlantic','Retiring or working remotely?').replace('Lisbon by Deensel  /  Crop  /  CC BY 2.0','REVIEW COPY').replace("b.linkURL('https://creativecommons.","#b.linkURL('https://creativecommons.").replace("b.linkURL('https://commons.","#b.linkURL('https://commons.")
 layout=local(src[:src.index('def prepare()')])
 layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,author+'   /   Wikimedia Commons   /   cropped photo',9,white,'Body',width=390)
  txt(566,846,lic,9,white,'Bold','right')
  b.linkURL(photo,(46,10,440,29),relative=0,thickness=0)
  b.linkURL(licurl,(460,10,570,29),relative=0,thickness=0)
  #b.linkURL('https://creativecommons.""")
-exec(layout[:layout.index('def illustration(')]+layout[layout.index('def start('):])
+exec(layout[:layout.index('def illustration(')]+layout[layout.index('def country_flag('):])
 # Country-led chapter panels. No destination-specific artwork is inherited.
 def illustration(y,idx):
  a,t=palette[(idx-1)%4]
@@ -46,10 +46,11 @@ def illustration(y,idx):
 
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
 review=data.get('review',{})
-if review:
+info=json.load(open('src/data/guideCredits.json')).get(cid)
+if info:
+ author,lic,photo,licurl,_=info
+elif review:
  photo,author,lic,licurl=map(review.get,['image','credit','licenseName','license'])
-elif cid=='spain':
- photo,author,lic,licurl='https://commons.wikimedia.org/w/index.php?title=File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg&oldid=1304510435','Alhambra · Jebulon','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'
 else:
  photo,author,lic,licurl='https://commons.wikimedia.org/w/index.php?title=File:Railay_Beach_5.jpg&oldid=1312103811','Railay Beach 5 · kallerna','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'
 if cid=='thailand':

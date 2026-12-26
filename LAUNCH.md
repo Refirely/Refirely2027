@@ -290,4 +290,7 @@ Cloud Run commerce-live-api-00026-kon serves 100% of traffic. Temporary routing 
 ## Illustration and Compare review • private
 Replaced Portugal-specific art in five country drafts with destination data, added shaped Thai font runs and validated chapter links, saved form fields and sample pages. Thai rendering requires uharfbuzz and Noto Sans Thai Regular and Bold. Run python tools/check-country-review.py against the directory containing the five country folders. Editorial and legal accuracy remains a separate review.
 
-Compare has a six-page illustrated option for 2–4 selections among these six countries on the review branch. Existing detailed report and access checks retained. Generate the four-country sample using tsx tools/compare-review.ts. No public update to Compare or the five review sets.
+Compare has a 16-page illustrated option for 2–4 selections among these six countries on the review branch. Existing detailed report and access checks retained. Generate the four-country sample using tsx tools/compare-review.ts. No public update to Compare or the five review sets.
+
+### Country identity review
+Rounded flags are now a project design principle. Six country sets with distinct motifs and replacement Seville and Cartagena photos passed export checks across 577 pages. The four-country comparison passed 16 pages of flag and navigation checks. Build passed 547 routes. Private review only, no live replacements.

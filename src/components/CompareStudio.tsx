@@ -160,6 +160,9 @@ export const CompareStudio: React.FC = () => {
     [comparedMetrics]
   );
 
+  const guideAvailable = comparedMetrics.length>=2 && comparedMetrics.length<=4 &&
+    comparedMetrics.every(r=>['portugal','spain','thailand','colombia','malaysia','greece'].includes(r.country.id));
+  const pageCount = guideAvailable && guideLayout ? 16 : 6;
   const executePdfExport = async () => {
     if (comparedCountries.length === 0 || isGeneratingPdf) return;
     setPdfError(null);
@@ -170,7 +173,7 @@ export const CompareStudio: React.FC = () => {
         const access=await pilot.comparison(comparedCountries.map(c=>c.id),AbortSignal.timeout(12000));
         if(access.subscription!==true)throw Error();
       }
-      if(guideLayout && comparedMetrics.length >= 2 && comparedMetrics.length <= 4 && comparedMetrics.every(r=>['portugal','spain','thailand','colombia','malaysia','greece'].includes(r.country.id))){
+      if(guideLayout && guideAvailable){
         const {downloadGuide}=await import('../utils/comparisonGuide');
         await downloadGuide(comparedMetrics);
       } else await generateComparisonPdf(comparedCountries);
@@ -199,14 +202,18 @@ export const CompareStudio: React.FC = () => {
         {
           badge: 'FREE VISUAL PDF BRIEFING',
           title: `Download Your ${label} Visual Comparison PDF`,
-          subtitle: `Sign in to download your six-page comparison. Choose the illustrated guide for selected destinations or the detailed report for the full set of metrics.`,
-          perks: [
+          subtitle: `Sign in to download your ${pageCount}-page comparison. Choose the illustrated guide for selected destinations or the detailed report for the full set of metrics.`,
+          perks: pageCount===16 ? [
+            'Linked index, country flags and destination photography',
+            'Monthly costs, cash runway and retirement savings',
+            'Residence, healthcare and a scouting trip worksheet',
+          ] : [
             'Real destination hero photos & color-coded Category Winner strip',
             'Retina Radar overlay, Budget/Rent bars & 4% vs. 3.5% FIRE graphs',
             'Full visa, tenancy, healthcare, safety, reception & climate tables',
           ],
           ctaLabel: 'Create Free Account & Download PDF',
-          pageCount: 6,
+          pageCount,
         },
         () => {
           void executePdfExport();
@@ -355,9 +362,9 @@ export const CompareStudio: React.FC = () => {
 
               {comparedCountries.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
-                  {comparedMetrics.length>=2 && comparedMetrics.length<=4 && comparedMetrics.every(r=>['portugal','spain','thailand','colombia','malaysia','greece'].includes(r.country.id)) && (
+                  {guideAvailable && (
                     <select aria-label="Comparison PDF layout" className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900" value={guideLayout?'guide':'detail'} disabled={isGeneratingPdf} onChange={e=>setGuideLayout(e.target.value==='guide')}>
-                      <option value="guide">Illustrated guide</option>
+                      <option value="guide">Illustrated guide · 16 pages</option>
                       <option value="detail">Detailed tables &amp; radar</option>
                     </select>
                   )}
@@ -375,7 +382,7 @@ export const CompareStudio: React.FC = () => {
                     title={
                       isGuestUser
                         ? 'Sign up free to download the multicolored visual comparison PDF'
-                        : 'Download multicolored 6-page visual comparison PDF'
+                        : `Download ${pageCount}-page comparison PDF`
                     }
                   >
                     {isGeneratingPdf ? (
@@ -723,7 +730,7 @@ export const CompareStudio: React.FC = () => {
                   ) : (
                     <>
                       <Download className="w-3.5 h-3.5" />
-                      <span>Download Visual PDF (6 Pages)</span>
+                      <span>Download Visual PDF ({pageCount} Pages)</span>
                     </>
                   )}
                 </button>
