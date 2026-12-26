@@ -226,3 +226,8 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - Owner confirmed Spain transaction in admin. Source review of the hosting release confirms OrderDesk sits above CommerceManagement and stays visible across sections. Static checkout-off banner conflicts with active sales.
 - Priority 1 — integrate orders under tabs, show actual product availability, separate payment and delivery statuses. Add server-side counts and captured/refunded totals by currency and period across all records. Current latest 200 rows cannot support lifetime totals.
 - Priority 2 — customer history, delivery exceptions, dossier and date filters, export. Keep subscriptions explicitly marked as preview.
+
+### Commerce A and B live, Thailand private
+- Cloud Run commerce-live-api-00019-zif at 100%. Hosting index-Dv1_eNcg.js built from fc6c2e0 with the three admin components in c30473d. Verified twelve public routes, catalogue, Spain sample integrity and rejection of anonymous order queries. No live money movement. Production aggregate checked read-only. Authenticated admin UI exercised with fixtures only.
+- Sales by original order date in IST, separate currencies, net after refunds before fees, review exceptions excluded. All matching orders read per query. Plan server pagination and summary storage as volume grows.
+- Thailand v2.9 private review only. Five files checked. Conditional ECB notice prepared for checkout, library and delivery email. Validate on staging before activation. Verify outstanding mission and central immigration guidance in ops/thailand-followup.md. No public Thailand changes.
