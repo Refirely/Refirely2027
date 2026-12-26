@@ -221,3 +221,8 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 ### Spain live fulfilment and dossier colours
 - Spain Master v2.7 live ₹999 order confirmed by production payment reconciliation. Email marked sent and receipt confirmed by buyer. My Purchases and My Library showed Ready. The authenticated 37-page download matched the approved SHA-256. No refund initiated.
 - Released fc6c2e0 on Firebase Hosting. Verified index-FAo2_quQ.js across six routes on both hostnames, Spain catalogue, preview and contents. Anonymous paid access returned HTTP 401. Thailand remains private.
+
+### Admin Commerce review
+- Owner confirmed Spain transaction in admin. Source review of the hosting release confirms OrderDesk sits above CommerceManagement and stays visible across sections. Static checkout-off banner conflicts with active sales.
+- Priority 1 — integrate orders under tabs, show actual product availability, separate payment and delivery statuses. Add server-side counts and captured/refunded totals by currency and period across all records. Current latest 200 rows cannot support lifetime totals.
+- Priority 2 — customer history, delivery exceptions, dossier and date filters, export. Keep subscriptions explicitly marked as preview.
