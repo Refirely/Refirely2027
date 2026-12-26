@@ -242,3 +242,9 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 Deployed Cloud Run commerce-live-api-00024-nup and Firebase index-7dbzkCq8.js. Admins can manage scheduled promotions, coupon codes and monthly/annual waitlists. Best eligible discount wins. No new campaigns activated. Customers can join, switch or leave via Pricing. Recurring charges remain off pending benefits verification.
 
 Thailand v2.10 live catalogue ₹999, preview and contents hashes passed. Anonymous campaign, waitlist, offer and order access rejected. Local mock checkout handed INR 99900 to simulated Razorpay for India. No live order or charge. Thailand capture, email and paid library delivery remain unverified. Signed-in admin and customer changes still need live acceptance testing. Commerce suite 46 passed, 2 skipped. Type check and build passed.
+
+## Catalogue recovery and download audit
+
+Storefront waits for live editions, retries once and provides manual recovery. Local checks passed for success, transient failure, persistent failure and unmount. Build and TypeScript passed. Recurring billing remains disabled.
+
+Download review only, pending owner approval. Legacy client analytics mix 17 bundled records, browser storage and Firestore. Reset attempts shared deletion without confirming completion. Existing browser copies can write records back. Paid delivery records aggregate authorized requests per order. Preserve both histories. Proposed Commerce Downloads tabs for free activity, paid access and reconciliation, with a reporting baseline instead of deleting source data. Review direct document read access before expanding analytics.

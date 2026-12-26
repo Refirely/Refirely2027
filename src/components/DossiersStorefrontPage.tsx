@@ -187,14 +187,14 @@ export const DossiersStorefrontPage: React.FC = () => {
   const promoActive = isPromoCurrentlyActive(promo, now);
   const discount = promoActive ? (promo.makeAllFree ? 100 : promo.discountPercent ?? 0) : 0;
 
-  const {items,paused}=useReleases();
+  const {items,paused,state,refresh}=useReleases();
   const publishedProducts = useMemo(
     () =>
       resolveAllDossierProducts(
         countries,
         dossierStoreSettings,
         dossierCatalogOverrides, now
-      ).map(p=>mergeRelease(p,items.get(p.countryId))).filter(p => p.isVisibleOnStorefront && !paused.includes(p.countryId) && (p.countryId !== 'spain' || items.has(p.countryId))),
+      ).map(p=>mergeRelease(p,items.get(p.countryId))).filter(p => p.isVisibleOnStorefront && !paused.includes(p.countryId) && (!['spain','thailand'].includes(p.countryId) || items.has(p.countryId))),
     [countries, dossierStoreSettings, dossierCatalogOverrides, now,items,paused]
   );
 
@@ -557,7 +557,12 @@ export const DossiersStorefrontPage: React.FC = () => {
         </section>
 
         {/* Animated 3D Bookshelf Grid */}
-        {displayedProducts.length > 0 ? (
+        {state!=='ready' ? (
+          <section role="status" className="rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-8 text-center text-indigo-950">
+            {state==='loading' ? <span className="motion-safe:animate-pulse">Checking editions and prices…</span> :
+              <>We couldn’t load current editions and prices. <button type="button" onClick={refresh} className="font-bold underline text-indigo-700">Retry catalogue</button></>}
+          </section>
+        ) : displayedProducts.length > 0 ? (
           <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12 pt-2">
             {displayedProducts.map((product, index) => (
               <StorefrontBookCard release={items.get(product.countryId)}

@@ -23,10 +23,12 @@ export function useReleases(){
    if(!accountOrigin)return;
    let active=true;
    set('loading');
-   (async()=>{
-     const r=await fetch(accountOrigin+'/api/catalog',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(12000)});
+   const controller=new AbortController();
+   async function load(){
+     const r=await fetch(accountOrigin+'/api/catalog',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)])});
      if(!r.ok)throw Error();
      const {products,paused=[]}=await r.json();
+     if(!Array.isArray(products)||!Array.isArray(paused)||!paused.every(id=>typeof id==='string'))throw Error();
      const releases=new Map([['portugal',portugal]]);
      for(const p of products){
        if(p.countryId==='portugal')continue;
@@ -35,8 +37,12 @@ export function useReleases(){
        releases.set(p.countryId,p);
      }
      if(active){put(releases);pause(paused);set('ready')}
-   })().catch(()=>{if(active)set('error')});
-   return ()=>{active=false};
+   }
+   let timer:ReturnType<typeof setTimeout>;
+   load().catch(()=>{
+     if(active)timer=setTimeout(()=>load().catch(()=>{if(active)set('error')}),800);
+   });
+   return ()=>{active=false;clearTimeout(timer);controller.abort()};
  },[retry]);
  return {items,paused,state,refresh:()=>reload(x=>x+1)};
 }
