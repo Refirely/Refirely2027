@@ -128,6 +128,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   },[country.id,country.name,trackDossierDownload]);
 
   const nomadProfile = getCountryNomadProfile(country);
+  const indicator=reviewPlans[country.id];
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
   const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
@@ -591,10 +592,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         title="Click to open full Healthcare, Emergency & Insurance guide"
                       >
                         <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
-                          Healthcare →
+                          {indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
                         </span>
                         <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-indigo-950 whitespace-nowrap">
-                          {country.lifestyle.healthcareScore}/100
+                          {indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
                         </span>
                       </button>
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
@@ -911,10 +912,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
-                        Safety Index
+                        {indicator?.homicideRate?'Homicides / 100k · 2023':'Safety Index'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-emerald-950 mt-1">
-                        {country.lifestyle.safetyScore}/100
+                        {indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
                       </div>
                       <span className="text-[11px] text-emerald-700/80 font-medium mt-0.5 block">
                         Global Peace metric
@@ -928,10 +929,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800 block">
-                        Walkability Score
+                        {indicator?.healthShare?'Walkability':'Walkability Score'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-indigo-950 mt-1">
-                        {country.lifestyle.walkabilityScore}/100
+                        {indicator?.healthShare?'Check locally':country.lifestyle.walkabilityScore+'/100'}
                       </div>
                       <span className="text-[11px] text-indigo-700/80 font-medium mt-0.5 block">
                         Town center accessibility
@@ -1128,7 +1129,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 )}
 
                 {/* Recharts Radar Comparison: Country vs. Global Benchmark */}
-                <CountryRadarComparison country={country} />
+                {indicator?.healthShare ? <section className="rounded-3xl bg-teal-50 p-6 text-slate-800"><h3 className="text-lg font-bold">National indicators · 2023</h3><p className="my-3">Households paid {indicator.healthShare} of current health spending out of pocket. Individual bills depend on coverage and treatment.</p><p>There were {indicator.homicideRate} intentional homicides per 100,000 residents. Check local travel advice for the specific district and route.</p><p className="mt-3 text-sm">World Bank WDI · <a className="underline" href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">WHO</a> and <a className="underline" href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5">UNODC</a> · rounded · <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section> : <CountryRadarComparison country={country} />}
 
                 {/* Pros & Cons Balanced Summary */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1888,10 +1889,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-rose-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
-                        Dating Openness Score
+                        {indicator?.healthShare?'Dating and social life':'Dating Openness Score'}
                       </span>
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-amber-950 mt-1 block">
-                        {country.demographics.datingRating} / 5
+                        {indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
                       </span>
                     </motion.div>
                   </div>

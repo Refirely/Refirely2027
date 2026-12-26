@@ -1,3 +1,4 @@
+import {reviewPlans} from '../data/reviewBudgets';
 import React from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -55,12 +56,12 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
             </h2>
             <p className="text-sm font-bold text-slate-800 mt-2">{sf.realityHeadline}</p>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              {sf.whyGenericScoresMissTheMark}
+              {reviewPlans[country.id]?.healthShare?'Check the exact route, arrival time and recent local advice. National figures cannot establish safety for women travelling alone.':sf.whyGenericScoresMissTheMark}
             </p>
           </div>
 
           {/* 4 Female-Specific Calibration Tiles */}
-          <div className="grid grid-cols-2 gap-3 shrink-0 lg:w-96">
+{!reviewPlans[country.id]?.healthShare && (          <div className="grid grid-cols-2 gap-3 shrink-0 lg:w-96">
             <div className="relative overflow-hidden p-3.5 rounded-2xl bg-gradient-to-br from-violet-50/90 to-white border border-violet-200/90">
               <span className="text-[10px] font-bold uppercase tracking-wider text-violet-800 block">
                 Solo Female Score
@@ -102,7 +103,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                 {sf.streetHarassmentLevel}
               </span>
             </div>
-          </div>
+          </div>)}
         </div>
       </div>
 

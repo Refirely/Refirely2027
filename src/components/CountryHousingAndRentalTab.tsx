@@ -1,3 +1,4 @@
+import {reviewPlans} from '../data/reviewBudgets';
 import React, { useState, useMemo } from 'react';
 import { Country } from '../types';
 import { useApp } from '../context/AppContext';
@@ -468,7 +469,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
                 <div className="flex items-center justify-between text-slate-600">
                   <div className="flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>Safety (est.): <strong className="text-slate-800 font-mono">{n.safetyRating}/100</strong></span>
+{!reviewPlans[country.id]?.healthShare && (                    <span>Safety (est.): <strong className="text-slate-800 font-mono">{n.safetyRating}/100</strong></span>)}
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Compass className="w-3.5 h-3.5 text-indigo-600" />
@@ -484,7 +485,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
             </motion.div>
           ))}
         </div>
-        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+{!reviewPlans[country.id]?.healthShare && (        <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
           <strong className="text-slate-900">
             Standardized Methodology Note — District Ratings vs. National Safety Score ({country.lifestyle.safetyScore}/100):
           </strong>{' '}
@@ -499,7 +500,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               </>
             );
           })()}
-        </div>
+        </div>)}
       </div>
 
       {/* SECTION 4: PLACES & DISTRICTS TO AVOID / EXERCISE CAUTION */}

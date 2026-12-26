@@ -4,7 +4,15 @@
 The public country pages were updated. The three new products are withheld from sale. Approved price tiers are ₹999, US$17.49 and €17.49. No payments were attempted.
 
 ## Corrections and evidence
-The rental observations below are asking prices. The listing pages are dynamic. No listing photography or descriptions were reproduced. The insurance material now asks readers to check age, exclusions, deductible and renewal terms. It no longer treats a young traveller's quote as a retiree premium. The generated solo-travel neighbourhood recommendations have been replaced with checks on the actual accommodation. The solo-travel score is an estimate based on general safety, multiplied by 0.98, with two points added in Europe and a 50–99 cap. It cannot establish neighbourhood safety.
+The rental observations below are asking prices. The listing pages are dynamic. No listing photography or descriptions were reproduced. The insurance material now asks readers to check age, exclusions, deductible and renewal terms. It no longer treats a young traveller's quote as a retiree premium. The generated solo-travel neighbourhood recommendations have been replaced with checks on the actual accommodation. The new Masters omit numerical healthcare, safety, night walking, social and lifestyle ratings. The public country overview now uses the following 2023 observations. The old data still exists in other comparison and custom export paths. Review those separately before making claims about the whole platform.
+
+| Country | Household share of current health expenditure | Intentional homicides per 100,000 residents |
+|---|---:|---:|
+| Colombia | 14.6% | 24.91 |
+| Malaysia | 37.1% | 0.73 |
+| Greece | 34.3% | 0.84 |
+
+Source: World Development Indicators, [WHO expenditure](https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS) and [UNODC homicide rate](https://data.worldbank.org/indicator/VC.IHR.PSRC.P5), rounded for display under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Latest shared year for all three countries and both series. These measures cannot establish healthcare quality or personal risk.
 
 ### Colombia · 82 pages
 
@@ -37,7 +45,7 @@ Foreign income received by a Malaysian tax resident may qualify for a conditiona
 - [Sarawak Tourism Board • eligibility FAQ](https://smm2h.sarawaktourism.com/faqs/)
 - [PwC Malaysia • foreign income conditions](https://taxsummaries.pwc.com/malaysia/individual/income-determination)
 
-### Greece · 80 pages
+### Greece · 79 pages
 
 Athens · One-bedroom asking rents started at EUR 720 in Exarcheia, EUR 800 in Pagkrati and EUR 900 in Agios Pavlos. With EUR 800 instead of the EUR 850 allowance, the solo plan becomes EUR 1,850. Check the actual dates, utilities, platform fees and deposit before comparing totals.
 
@@ -51,7 +59,7 @@ For digital nomads, the EUR 3,500 monthly test concerns net resources. The origi
 - [Greek Ministry of Foreign Affairs • national visas](https://www.mfa.gr/en/visas/visa-types/national-visas.html)
 
 ## Common release conditions
-The inherited healthcare ratings on page 5 (Colombia 87, Malaysia 93, Greece 86) and inputs to general safety ratings lack reproducible provenance. Verify the inputs and reuse rights or replace unsupported values with directly sourced indicators before enabling paid distribution. The absence of a Numbeo reference does not prove independent origin. Review remaining modelled living expenses as spending limits only. Do not promise insurance eligibility.
+The national indicators have documented licensing. The rental observations are illustrative only. The absence of a Numbeo reference does not prove independent origin. Review remaining modelled living expenses as spending limits only. Do not promise insurance eligibility.
 
 Keep the original AI artwork disclosure, statistical credits, font notices and [asset register](https://github.com/Refirely/Refirely2027/blob/review/combined-paths/ops/colombia-malaysia-greece.md). The Greece web photo requires the karol m credit, CC BY 2.0 link and crop disclosure. Check all placements. No paid master has been uploaded for these releases. After clearance, pin the approved files, confirm restricted delivery and verify catalogue pricing and access before opening sales.
 

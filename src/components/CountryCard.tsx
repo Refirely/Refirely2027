@@ -1,3 +1,4 @@
+import {reviewPlans} from '../data/reviewBudgets';
 import {six} from '../data/sixReviews'
 import React from 'react';
 import { motion } from 'motion/react';
@@ -367,12 +368,12 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
             {/* Metric 2: Healthcare */}
             <div className="px-2 py-1.5 rounded-lg bg-slate-50/90 border border-slate-200/75">
               <div className="flex items-center justify-between text-[10px] font-medium text-slate-500">
-                <span>Healthcare</span>
+                <span>{reviewPlans[country.id]?.healthShare ? 'Out of pocket' : 'Healthcare'}</span>
                 <HeartPulse className="w-3 h-3 text-rose-500 shrink-0" />
               </div>
               <div className="font-mono tabular-nums text-slate-900 font-bold text-xs mt-0.5">
-                {country.lifestyle.healthcareScore}
-                <span className="text-slate-400 font-normal text-[10px]">/100</span>
+                {reviewPlans[country.id]?.healthShare ? <>{reviewPlans[country.id]?.healthShare} · 2023</> : <>{country.lifestyle.healthcareScore}
+                <span className="text-slate-400 font-normal text-[10px]">/100</span></>}
               </div>
             </div>
 
@@ -391,12 +392,12 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
             {/* Metric 4: Safety */}
             <div className="px-2 py-1.5 rounded-lg bg-slate-50/90 border border-slate-200/75">
               <div className="flex items-center justify-between text-[10px] font-medium text-slate-500">
-                <span>Safety</span>
+                <span>{reviewPlans[country.id]?.healthShare ? 'Homicides / 100k' : 'Safety'}</span>
                 <ShieldCheck className="w-3 h-3 text-indigo-600 shrink-0" />
               </div>
               <div className="font-mono tabular-nums text-slate-900 font-bold text-xs mt-0.5">
-                {country.lifestyle.safetyScore}
-                <span className="text-slate-400 font-normal text-[10px]">/100</span>
+                {reviewPlans[country.id]?.homicideRate ? <>{reviewPlans[country.id]?.homicideRate} · 2023</> : <>{country.lifestyle.safetyScore}
+                <span className="text-slate-400 font-normal text-[10px]">/100</span></>}
               </div>
             </div>
           </div>

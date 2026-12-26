@@ -1,9 +1,10 @@
 import {sixPlans} from './sixReviews'
 // Explicit local-currency scenarios. Prices represent spending choices, not national averages.
-export type ReviewPlan={checks?:string[];credit:string;license:string;licenseName:string;image:string;plan:string;visa:string;note:string;groceries:number;refs:{label:string;url:string}[];fx:number;sha256:string};
+export type ReviewPlan={healthShare?:string;homicideRate?:string;checks?:string[];credit:string;license:string;licenseName:string;image:string;plan:string;visa:string;note:string;groceries:number;refs:{label:string;url:string}[];fx:number;sha256:string};
 export const reviewPlans:Record<string,ReviewPlan|undefined>={
   ...sixPlans,
   "colombia": {
+    "healthShare": "14.6%", "homicideRate": "24.91",
     "credit": "El Peñol · Sebastian Reategui",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "licenseName": "CC0 1.0",
@@ -19,6 +20,8 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=COL"},
+      {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=COL"},
       {
         "label": "TRM exchange rate",
         "url": "https://www.datos.gov.co/resource/32sa-8pi3.json?$order=vigenciadesde%20DESC&$limit=1"
@@ -76,6 +79,7 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "sha256": "0663fc3809ae6d52e901090b4ecbcdc2cd0e34cc800a0ab2bd440ce2c49cdaa8"
   },
   "malaysia": {
+    "healthShare": "37.1%", "homicideRate": "0.73",
     "credit": "Kuala Lumpur at dusk · Zukiman Mohamad",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
     "licenseName": "CC0 1.0",
@@ -91,6 +95,8 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=MYS"},
+      {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=MYS"},
       {
         "label": "Federal MM2H Silver",
         "url": "https://www.mm2h.gov.my/category/silver"
@@ -144,6 +150,7 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "sha256": "d22c0422e3ced04d4e64781f644f39c1d12d12c4c6e0bc2fca379044260dbb30"
   },
   "greece": {
+    "healthShare": "34.3%", "homicideRate": "0.84",
     "credit": "Oia Sunset 4 · karol m",
     "license": "https://creativecommons.org/licenses/by/2.0/",
     "licenseName": "CC BY 2.0",
@@ -159,6 +166,8 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
     "refs": [
+      {"label": "WHO via World Bank \u00b7 health spending", "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=GRC"},
+      {"label": "UNODC via World Bank \u00b7 homicide rate", "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=GRC"},
       {
         "label": "Pensions and Article 5B",
         "url": "https://www.aade.gr/en/greeks-abroad-non-residents/income-taxation/tax-incentives-order-attract-new-tax-residents"

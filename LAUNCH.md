@@ -328,3 +328,7 @@ Private design review only for the other 19 countries. Six original illustrated 
 - Updated the public research pages with lease comparisons, eligibility distinctions and medical quote guidance. Removed generated neighbourhood assurances from the three solo travel profiles.
 - Private illustrated Masters (82/81/80 pages), previews and indexes regenerated. Chapter ranges, 14 chapter links and 55 worksheet fields per Master passed.
 - Keep all three products disabled pending [source and commercial review](ops/three-country-clearance.md). No production commerce or storage permission changes.
+
+### 26 December 2026 · Independent indicators
+- National indicators in Colombia, Malaysia and Greece use 2023 WDI data from WHO and UNODC under CC BY 4.0. The three illustrated Masters now span 82, 81 and 79 pages respectively. Preview and chapter tests passed, including 165 field save/reopen checks.
+- Sales withheld. See [current clearance record](ops/three-country-clearance.md) for outstanding immigration and attribution checks. Legacy comparisons and customised exports need a separate migration.

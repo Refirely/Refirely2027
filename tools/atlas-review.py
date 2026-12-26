@@ -57,6 +57,9 @@ if clearing:
 if clearing:
  aliases.update(femalesPer100Males='Females per 100 males (World Bank, 2024)',avgRent1BedUSD='One-bedroom scenario',avgRent2BedUSD='Two-bedroom scenario')
 review=data.get('review',{})
+if clearing:
+ ignore.update(['overallScore','easeScore','easeVerdict','responseReliabilityScore','responseVerdict','headlineVerdict','eatingOutHygieneScore','publicTransitScore','socialEaseRating','warmthScore','nightlifeScore','adultEntertainmentScore','rideshareReliabilityVerdict','healthcareScore','safetyScore','femaleSafetyScore','soloFemaleSafetyScore','nightWalkabilityScore','nightWalkabilityVerdict','safetyVerdict','streetHarassmentLevel','whyGenericScoresMissTheMark','datingRating'])
+
 info=json.load(open('src/data/guideCredits.json')).get(cid)
 if extra:
  author,lic,photo,licurl=extra['landmark']+' · ReFIREly','AI illustration','',''
@@ -107,6 +110,7 @@ def build(entries):
  def section(i,title,desc,arr):
   article(i,title,arr,desc,desc)
  section(2,'Getting your bearings','Climate, local life and a shortlist of cities',pairs(overview=c['overview'],capital=c['capital'],language=c['language'],currency=c['currency'],climate=c['climate'],localLife=c['lifestyle'],advantages=c['pros'],tradeOffs=c['cons'],cities=c['topCities']))
+ if clearing:article(2,'National indicators',pairs(healthSpending=review['healthShare']+' of current health expenditure was paid out of pocket by households in 2023. Your bill depends on treatment and cover. This figure does not measure hospital quality.',personalSafety=review['homicideRate']+' intentional homicides per 100,000 residents in 2023. This national measure cannot predict safety for a particular neighbourhood or a solo traveller.',sources='WHO and UNODC via World Bank World Development Indicators. SH.XPD.OOPC.CH.ZS and VC.IHR.PSRC.P5. Rounded by ReFIREly. CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'))
  section(3,'Entry and residence','Visas, eligibility and permitted activities',pairs(residence=c['visa'],entryOptions=data['visas'],ageRules=data['countryDossierDetails'].get('ageEligibilityGuide',[])))
  special('Retirement and FIRE','These examples use the country budget for one adult. They exclude tax, portfolio fees and changes in purchasing power.',4,'Monthly expenses, annual spending and savings targets')
  stats(204,[('Month',money(single),'Single adult'),('Year',money(single*12),'Twelve months'),('Stress test',money(single*13.2),'Annual cost plus 10%')])

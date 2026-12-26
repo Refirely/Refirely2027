@@ -1,3 +1,4 @@
+import {reviewPlans} from '../data/reviewBudgets';
 import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -53,7 +54,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               </span>
               <span className="text-xs text-slate-400">·</span>
               <span className="text-xs font-bold text-indigo-800">
-                {profile.headlineVerdict}
+                {reviewPlans[country.id]?.healthShare ? 'Compare local facilities, coverage and direct billing.' : profile.headlineVerdict}
               </span>
             </div>
 
@@ -73,12 +74,12 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             >
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500" />
               <span className="text-[10px] font-bold text-violet-900 uppercase tracking-wider block">
-                Healthcare Score
+                {reviewPlans[country.id]?.healthShare?'Out of pocket · 2023':'Healthcare Score'}
               </span>
               <span className="text-xl font-extrabold text-violet-950 font-mono tabular-nums mt-0.5 block">
-                {country.lifestyle.healthcareScore}/100
+                {reviewPlans[country.id]?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
               </span>
-              <span className="text-[10px] text-violet-800 font-medium">Editorial Est. (Quality &amp; Access)</span>
+              <span className="text-[10px] text-violet-800 font-medium">{reviewPlans[country.id]?.healthShare?'Share of current health spending · WHO via WDI':'Editorial Est. (Quality & Access)'}</span>
             </motion.div>
 
             <motion.div
@@ -87,12 +88,12 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             >
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-emerald-500" />
               <span className="text-[10px] font-bold text-teal-900 uppercase tracking-wider block">
-                Routine Access
+                {reviewPlans[country.id]?.healthShare ? 'Routine care' : 'Routine Access'}
               </span>
               <span className="text-xl font-extrabold text-teal-950 font-mono tabular-nums mt-0.5 block">
-                {routineCare.easeScore}/100
+                {reviewPlans[country.id]?.healthShare ? 'Ask clinic' : routineCare.easeScore + ' / 100'}
               </span>
-              <span className="text-[10px] text-teal-800 font-medium">Indicative Private Access</span>
+              <span className="text-[10px] text-teal-800 font-medium">{reviewPlans[country.id]?.healthShare ? 'Confirm appointment times' : 'Indicative Private Access'}</span>
             </motion.div>
 
             <motion.div
@@ -184,7 +185,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 self-start sm:self-auto">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              {routineCare.easeVerdict}
+              {reviewPlans[country.id]?.healthShare ? 'Check appointment availability directly.' : routineCare.easeVerdict}
             </span>
           </div>
 
@@ -361,7 +362,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 self-start sm:self-auto">
               <PhoneCall className="w-3.5 h-3.5 text-rose-600" />
-              {emergencyServices.responseVerdict}
+              {reviewPlans[country.id]?.healthShare ? 'Confirm the nearest emergency department.' : emergencyServices.responseVerdict}
             </span>
           </div>
 
@@ -389,10 +390,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
 
             <div className="px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-right shrink-0 self-start md:self-center">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
-                EMS Reliability Index
+                {reviewPlans[country.id]?.healthShare ? 'Emergency number' : 'EMS Reliability Index'}
               </span>
               <span className="font-mono tabular-nums text-lg font-extrabold text-rose-700">
-                {emergencyServices.responseReliabilityScore}/100
+                {reviewPlans[country.id]?.healthShare ? emergencyServices.emergencyNumberPrimary : emergencyServices.responseReliabilityScore + ' / 100'}
               </span>
             </div>
           </div>
