@@ -1,3 +1,4 @@
+import {ThailandRates} from './ThailandRates';
 import {BookOpen,CheckCircle2,Clock3,TriangleAlert,LoaderCircle,ShieldCheck,ArrowRight,LibraryBig} from 'lucide-react';
 import {PanelHeading,panel,primary,secondary,control} from './CommerceUi';
 import {money,portugal,type Release} from './CommercialCatalog';
@@ -131,6 +132,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>setBilling(e.target.value)}>
  <option value="">Select your billing country</option>
  {countries.map(c=><option key={c.code} value={c.code}>{String.fromCodePoint(...Array.from(c.code, ch=>127397+ch.charCodeAt(0)))} {c.label}</option>)}</select></label>}
+            <ThailandRates countryId={product.countryId}/>
  {display&&<p aria-live="polite" className="flex flex-wrap gap-2 justify-between text-base font-bold border-t border-slate-200 pt-3">Total <span className="text-teal-800 tabular-nums">{display} {currency}</span></p>}
  {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
  <h3 className="text-base font-extrabold flex gap-2 items-center"><StatusIcon size={18} aria-hidden className="shrink-0"/>{test?'Test · ':''}{message}</h3>

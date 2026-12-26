@@ -381,7 +381,7 @@ export async function generateDossierContentsPdf(
   doc.setFontSize(7.6);
   doc.setTextColor(...WHITE);
   doc.text('View Full Dossier ->', btnX + btnW / 2, btnY + 6.6, { align: 'center' });
-  const countryUrl = `https://refirely.com/countries/${country.id}`;
+  const countryUrl = `https://refirely.com/country/${country.id}`;
   doc.link(btnX, btnY, btnW, btnH, { url: countryUrl });
 
   doc.setFont(font, 'bold');
@@ -432,7 +432,7 @@ export async function generateDossierPreviewPdf(
   const gastronomy = getCountryGastronomyProfile(country);
   const reception = getCountryExpatReceptionProfile(country);
   const {rows,displayTotalPages}=await measureStandard(country,staging);
-  const countryUrl = `https://refirely.com/countries/${country.id}`;
+  const countryUrl = `https://refirely.com/country/${country.id}`;
 
   // Pre-render visual charts safely (never throw if any individual chart fails)
   const safe = <T,>(fn: () => T | null): T | null => {
@@ -635,6 +635,14 @@ export async function generateDossierPreviewPdf(
     doc.text(c.sub, cx + pW / 2, p1Y + 18.6, { align: 'center' });
   });
 
+  if (country.id === 'thailand') {
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7);
+    doc.setTextColor(...SLATE_600);
+    doc.textWithLink('ECB rates free at www.ecb.europa.eu (24 Dec 2026). ReFIREly converted THB to USD and rounded.', pageW / 2, p1Y + pH + 5, {
+      align: 'center', url: 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml'
+    });
+  }
   p1Y += pH + 9;
 
   // "What's Inside" Executive Overview Card

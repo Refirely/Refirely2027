@@ -166,3 +166,35 @@ The locally stored [Railay Beach 5](https://commons.wikimedia.org/w/index.php?ti
     70240bd162d2ed43d8e7244ea18c4b4c59245db150bc8970edca5d95fff2f2e9  ReFIREly-Thailand-Contents-v2.7.pdf
     a1059f220d70b2d554934979536a5c51a743593d5190dc6cddaacb0a6d58f328  ReFIREly-Thailand-Master-v2.7.pdf
     1a5487fd9c2fb2f7ac340500c811527e25394c7fb2405e395a7aec968c79647a  ReFIREly-Thailand-Preview-v2.7.pdf
+
+## Supplementary evidence and v2.7 output audit, 26 December 2026
+
+### How residence and citizenship affect the guidance
+
+- **Filing from France.** The [Royal Thai Embassy in Paris, O-A](https://www.thaiembassy.fr/fr/visa-rdv/les-types-de-visa-et-les-documents-necessaires/visa-o-long-stay/) asks for the most recent tax return as residence evidence, a passport valid at least 18 months at departure, and monthly income of at least €2,000 or a bank statement showing €24,000 in an unrestricted account over the last three months. The post lists a €175 fee, police and medical records, and a year of insurance starting on arrival. Its French wording says over 50 while its English purpose field includes age 50. Direct an applicant exactly 50 to confirm before filing. Keep these fixed euro figures tied to Paris. Do not convert Bern’s Thai thresholds into local filing requirements.
+- **Different passport, same filing post.** Item 5 of [Paris’s O checklist](https://www.thaiembassy.fr/fr/visa-rdv/les-types-de-visa-et-les-documents-necessaires/visa-non-immigrant-o/) calls for recent French address evidence for European passport holders and a residence permit for non-European nationals. An Indian citizen resident in France should therefore see the French filing guidance where eligible and Indian consular contacts in Thailand. Eligibility still depends on the route and post.
+- **Indian nationals in Thailand.** [Embassy of India, Bangkok, emergency contact](https://embassyofindiabangkok.gov.in/eoibk_pages/MTY1) and [consular contact](https://embassyofindiabangkok.gov.in/eoibk_pages/NTk,) agree on +66 61 881 9218 for Indian nationals in distress outside working hours and on holidays only. Keep routine enquiries separate at cons.bangkok@mea.gov.in. Do not describe this as a 24-hour visa helpdesk.
+- **British nationals.** [British Embassy Bangkok](https://www.gov.uk/world/organisations/british-embassy-bangkok) directs urgent cases first to local responders, including medical emergency 1669, police 191 and English-speaking tourist police 1155, then to FCDO support when needed.
+- **Scope of verification.** Phuket still lists Order 242/2566. The [Chiang Mai announcement page](https://chiangmai.immigration.go.th/en/announce-order/) did not establish a superseding section 2.22. The central and Bangkok Immigration sites denied automated access. Thai issuing posts in New Delhi, London, Washington and Brasília returned HTTP 429 and the [e-Visa portal](https://www.thaievisa.go.th/) redirected to maintenance. Leave jurisdiction-specific filing checklists for those posts unconfirmed. For applicants without a verified supplement, show the named source jurisdiction and a prompt to consult the responsible Thai post. Do not claim worldwide document equivalence or definitive absence of amendments.
+
+### Rights and presentation checks against the files above
+
+- The [ECB terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html) still require the notices described above. Master chapter 07 contains a free-source note and page 38 identifies the calculation, date and free data. The free preview contains converted estimates without ECB attribution in its extracted text. Add the source, date and calculation disclosure there. Check pre-payment and every-access notices separately in the actual buying and download views before charging.
+- The Commons revision confirms kallerna and CC BY-SA 3.0. Both Master and preview page 1 include crop credit and working PDF annotations to the source and licence. The contents file has no such photo attribution. Keep it photo-free unless the same credits are added.
+- Master cover text extraction ends at “Western” where the preview continues with “cities”. Use a shorter complete cover sentence. Page 3 repeats “established large established” in the community description. All three outputs should use the canonical country route. The preview and contents currently link to the plural path /countries/thailand. Recheck that redirect or use /country/thailand directly.
+
+### Private v2.8 corrections
+
+Only the Thailand research fingerprint changed among 209 destinations. The shared country record now has a shorter cover line and distinguishes tax factors from visa status. The Indian emergency contact now specifies after-hours or holiday distress use. The retirement matrix distinguishes Paris from Bern. The summary no longer repeats the community description. Preview and contents use the canonical /country/ path. The preview includes the ECB source, rate date, free availability and conversion notice. The prior audit above describes v2.7 only. The public buying and delivery notices remain a separate site-level check.
+
+### Private v2.9 tax and entry update
+
+The preceding v2.8 draft is superseded. Review of its rendered visa matrix identified a dated statement about the legislative status of proposed tax relief. The v2.9 country record, FAQ, detailed guidance and table instead explain the earning-year residence test, remittance timing and treaty checks. The source list links to the [Thai Revenue Department instructions](https://www.rd.go.th/1598.html). The tourist-entry caveat distinguishes bilateral treatment without suggesting that every passport changed from 60 to 30 days. No new sales or release permissions are implied.
+
+#### Private review files and SHA-256 digests
+
+    6a40974c56b3fa0a3b4470de40e2e14be388fa81152563f7ac6e1cb404884736  ReFIREly-Thailand-Brazil-v2.9.pdf
+    459a59b3e9ec79634df707ed4b5320f2a0c116f1ba33a255ddfc4e8bcdea6a36  ReFIREly-Thailand-Contents-v2.9.pdf
+    c9150af5dbfb2a93c6ddb175e454c634fd19019b3904bf3eca44690f5271c7fe  ReFIREly-Thailand-India-v2.9.pdf
+    01f28dd09c621da7601411e58592cee43f5d0509daa61f238966e5119a8ec3ba  ReFIREly-Thailand-Master-v2.9.pdf
+    605b3b190ec954f7ad7a761770c41ab56f5fd0de9582b774c92612be3390bd9c  ReFIREly-Thailand-Preview-v2.9.pdf

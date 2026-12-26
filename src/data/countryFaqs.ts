@@ -202,7 +202,7 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       detailedAnswer: "Keep bank records that trace each transfer to the year and source of the underlying funds. Check treaty residence and pension classification before remitting.",
       actionableChecklist: [
         'Distinguish between pre-2024 accumulated savings and post-2024 assessable income when remitting funds to Thailand',
-        'Do not rely on proposed remitted-income tax relief until it is formally enacted into Thai law (not yet law as of Oct 28, 2026)',
+        'Confirm any exemption under current Thai law and applicable treaties before transferring foreign income',
         'Check whether your visa category qualifies for Royal Decree No. 743 (LTR foreign-income exemption)',
         'Consult a licensed cross-border tax advisor regarding bilateral Double Taxation Agreements',
         'U.S. persons only: verify annual IRS Form 1040 and FinCEN 114 (FBAR) obligations for aggregate foreign balances exceeding US$10,000'

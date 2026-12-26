@@ -100,9 +100,9 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         num: 4,
         domain: 'Foreign-Income Tax Rule',
-        title: 'Thai Revenue Department Orders P.161/2566 & P.162/2566 (remitted foreign income; draft relief NOT yet law as of Oct 28, 2026)',
-        url: 'https://www.rd.go.th',
-        accessed: ACCESSED_DATE,
+        title: 'Thai Revenue Department Orders P.161/2566 & P.162/2566 (foreign income and remittances)',
+        url: 'https://www.rd.go.th/1598.html',
+        accessed: '2026-12-26',
       },
       {
         num: 5,
@@ -190,7 +190,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
         },
         {
           title: 'Remitted Foreign-Income Tax Relief Status',
-          body: 'Thai tax residents (180+ days/yr) remain taxable on remitted foreign-sourced income under Revenue Dept. Order P.161/2566 (pre-2024 income grandfathered under P.162/2566). Proposed relief for remitted income was NOT yet law as of October 28, 2026 — plan conservatively with a Thai tax advisor.',
+          body: 'For years from 2024 with at least 180 days in Thailand, assessable foreign income earned that year may be taxable when remitted. P.162/2566 excludes earlier income from the new interpretation. Check exemptions and treaty credits with a Thai tax adviser.',
           tone: 'indigo',
           refNum: 4,
         },
@@ -249,13 +249,13 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         topic: 'Tourist entry by passport',
         summary: "Tourism from 15 September 2026: India, US, UK and EU passports generally 30 days. Brazil may qualify for 90 days by treaty. Confirm your entry stamp and purpose.",
-        caveat: 'Cut from 60 to 30 days on Sept 15, 2026 (Royal Gazette Aug 31, 2026).',
+        caveat: 'Bilateral exemptions differ. Check the current rules before booking.',
         refNum: 1,
       },
       {
-        topic: 'Remitted-Income Tax Relief',
-        summary: 'Tax residents (180+ days/yr) are subject to tax on remitted foreign income under Order P.161/2566 (pre-2024 income grandfathered under P.162/2566).',
-        caveat: 'Proposed relief for remitted income was NOT yet law as of Oct 28, 2026.',
+        topic: 'Foreign income',
+        summary: 'Income earned from 2024 in a Thai resident year (180+ days) may be taxed when remitted. Check treaty treatment.',
+        caveat: 'Keep dated income, transfer and foreign tax records.',
         refNum: 4,
       },
     ],

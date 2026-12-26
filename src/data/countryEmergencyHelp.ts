@@ -1011,7 +1011,7 @@ const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
     thailand: {
       missionName: 'Embassy of India, Bangkok',
       cityAndDistrict: '46, Prasarnmitr, Sukhumvit Soi 23, Watthana, Bangkok 10110',
-      emergencyPhone: '+66 61 881 9218 (24/7 Consular Distress Mobile)',
+      emergencyPhone: '+66 61 881 9218 (Indian nationals in distress after hours or on holidays only)',
       regularPhone: '+66 2 258 0300–0306 (Switchboard)',
       consularEmail: 'cons.bangkok@mea.gov.in',
       portalUrl: 'https://embassyofindiabangkok.gov.in',

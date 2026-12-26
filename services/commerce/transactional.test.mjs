@@ -19,3 +19,10 @@ test('reject header and markup injection',()=>{
  assert.throws(()=>message({...opt,to:'a@example.org\r\nBcc: x@example.org'}));
  assert.throws(()=>message({...opt,order:'<a>'}));
 });
+
+test('ECB notice accompanies Thailand delivery only',()=>{
+ for(const country of ['Thailand','Spain','Portugal']){
+  const {html}=message({...opt,kind:'purchase',country});
+  assert.equal(html.includes('exchange rates free of charge'),country==='Thailand');
+ }
+});

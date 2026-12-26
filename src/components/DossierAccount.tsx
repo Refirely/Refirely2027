@@ -1,3 +1,4 @@
+import {ThailandRates} from './ThailandRates';
 import {primary,panel} from './CommerceUi';
 import {ReadingList} from './ReadingList';
 import React, { useState } from 'react';
@@ -110,6 +111,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
                 <a href="/delivery-policy">Delivery</a><a href="/refund-policy">Refunds</a>
               </div>
             </details>}
+            <ThailandRates countryId={o.countryId}/>
             <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
             {!library && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-xs leading-relaxed bg-amber-50 border border-amber-100 text-amber-950 rounded-xl p-3">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
             {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>

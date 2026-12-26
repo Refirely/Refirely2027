@@ -239,8 +239,8 @@ export function getStructuredVisaRows(c: Country) {
   if(c.id==='thailand')return [
     ['Application','Non-Immigrant O-A','For retirement. Confirm the mission handling your residence.'],
     ['Minimum age','50 years','Check the O route or LTR separately.'],
-    ['Monthly income','THB 65,000','Example evidence route at the embassy in Bern.'],
-    ['Bank alternative','THB 800,000','Check the accepted account and evidence period.'],
+    ['Monthly income','THB 65,000','Bern example. Paris requires EUR 2,000 monthly.'],
+    ['Bank alternative','THB 800,000','Bern example. Paris asks for EUR 24,000 in accessible funds over three months.'],
     ['Health cover','USD 100,000 or THB 3 million','Check wording and insurer with the filing post.'],
     ['Documents','Police and medical certificates','Check validity and legalisation before filing.'],
     ['Employment','No work on O-A','Remote activities need separate permission.'],
@@ -1763,7 +1763,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         affordabilityScore >= 80
           ? 'exceptional cost-of-living purchasing power'
           : 'high clinical infrastructure and lifestyle quality'
-      }, paired with an established ${country.lifestyle.expatCommunitySize.toLowerCase()} expat community.`,
+      }, paired with ${country.id === 'thailand' ? 'a large international community' : `an established ${country.lifestyle.expatCommunitySize.toLowerCase()} expat community`}.`,
       INDIGO_600,
       INDIGO_LIGHT
     );
