@@ -615,14 +615,14 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/35 to-teal-50 text-slate-900 pb-24 lg:pb-16">
+    <div className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-amber-50 text-slate-900 pb-24 lg:pb-16">
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 flex items-center justify-between gap-4">
           <nav className="flex flex-wrap gap-x-4 gap-y-1 py-2 text-sm font-bold" aria-label="Dossier navigation">
             <a href="/dossiers" className="inline-flex items-center gap-1 text-indigo-700 hover:underline"><ArrowLeft size={16}/> Dossier store</a>
             <a href={'/country/'+encodeURIComponent(country.id)} className="text-teal-800 hover:underline">{country.name} country guide →</a>
-            {commercial&&<a className="text-indigo-800 underline" href={'#'+offerId}>{country.name} Master · {commercial.pages} pages · {money(commercial.prices,dossierDisplayCurrency)} →</a>}
+            {commercial&&<a className="text-teal-800 underline" href={'#'+offerId}>{country.name} Master · {commercial.pages} pages · {money(commercial.prices,dossierDisplayCurrency)} →</a>}
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
@@ -636,10 +636,10 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
       </div>
 
       {/* Editorial Book Launch Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-sky-50 to-teal-50 border-b border-indigo-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50/95 via-white to-amber-50/90 border-b border-indigo-100">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500"
+          className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 via-indigo-500 to-amber-400"
         />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
           <div className="grid gap-3 md:gap-5 grid-cols-[34%_minmax(0,1fr)] md:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[274px_minmax(0,1fr)_minmax(0,1.38fr)] items-center">
@@ -667,7 +667,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   </span>
                 </div>
 
-                <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 bg-clip-text text-transparent leading-tight">
+                <h1 className="text-xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-teal-700 via-indigo-700 to-orange-700 bg-clip-text text-transparent leading-tight">
                   {country.name} Retirement &amp; Relocation Dossier
                 </h1>
 
@@ -690,7 +690,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 </div>
               </div>
 
-              <div className="max-md:col-span-2 max-md:row-start-3 md:mt-4 rounded-2xl border border-teal-200 bg-gradient-to-br from-white via-teal-50 to-sky-50 p-4 text-slate-700 shadow-sm">
+              <div className="max-md:col-span-2 max-md:row-start-3 md:mt-4 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-emerald-50/70 to-cyan-50/80 p-4 text-slate-700 shadow-sm">
                 <h2 className="text-xs font-extrabold uppercase tracking-widest text-teal-800">Inside the guide</h2>
                 <ul className="my-2 space-y-1.5 text-[13px]">
                   <li><strong className="text-indigo-800">Residency</strong> · {country.visa.retirementVisaName}</li>
@@ -716,7 +716,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         {commercial ? 'Master' : resolvedProduct.editionLabel}
                       </span>
                       {resolvedProduct.badge && !isFreeByAccessMode && (
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-100 text-orange-900">
                           {resolvedProduct.badge}
                         </span>
                       )}
@@ -877,7 +877,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   whileTap={isFullPdfDisabled ? undefined : { scale: 0.99 }}
                   onClick={handleDownloadPdf}
                   disabled={isGenerating || activeSectionsCount === 0 || isFullPdfDisabled}
-                  className="w-full py-3.5 px-5 min-h-[48px] rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 hover:from-teal-700 hover:via-indigo-700 hover:to-slate-950 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-indigo-900/15 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  className="w-full py-3.5 px-5 min-h-[48px] rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 hover:from-teal-700 hover:via-indigo-700 hover:to-slate-950 disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-bold shadow-md shadow-indigo-900/15 flex items-center justify-center gap-2 transition-all cursor-pointer"
                 >
                   {isFullPdfDisabled || (!isSignedInMember && !isPublicFreeMode && !isOwnerAdmin) ? (
                     <Lock className="w-4 h-4 shrink-0" />
@@ -1197,7 +1197,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             type="button"
             onClick={handleDownloadPdf}
             disabled={isGenerating || activeSectionsCount === 0 || isFullPdfDisabled}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-violet-700 text-white text-xs font-bold shadow-sm disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 text-white text-xs font-bold shadow-sm disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
             {isFullPdfDisabled || (!isSignedInMember && !isPublicFreeMode && !isOwnerAdmin) ? (
               <Lock className="w-3.5 h-3.5 shrink-0" />

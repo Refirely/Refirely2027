@@ -130,7 +130,7 @@ const StorefrontBookCard: React.FC<{
             type="button"
             onClick={onOpen}
             aria-label={`${ctaLabel} for ${country.name}`}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-indigo-700 to-violet-700 hover:brightness-110 text-white text-[11px] font-bold shadow-sm transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-teal-700 to-indigo-700 hover:brightness-110 text-white text-[11px] font-bold shadow-sm transition-all cursor-pointer whitespace-nowrap"
           >
             {product.accessMode === 'public_free' || product.accessMode === 'registered_free' ? (
               <Download className="w-3.5 h-3.5 shrink-0" />
@@ -306,9 +306,9 @@ export const DossiersStorefrontPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/40 to-teal-50 text-slate-900 pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-amber-50 text-slate-900 pb-20">
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-sky-50 to-teal-50 text-slate-900 border-b border-indigo-100">
+      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50/95 via-white to-amber-50/90 text-slate-900 border-b border-indigo-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
@@ -317,7 +317,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 <span>Digital PDF Dossier Catalogue</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 bg-clip-text text-transparent font-black tracking-tight leading-[1.08]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-teal-700 via-indigo-700 to-orange-700 bg-clip-text text-transparent font-black tracking-tight leading-[1.08]">
                 Country Retirement &amp; Relocation Dossiers
               </h1>
 
@@ -345,7 +345,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                       className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
                         dossierDisplayCurrency === curr
                           ? 'bg-indigo-700 text-white shadow-xs'
-                          : 'text-slate-700 hover:text-violet-700'
+                          : 'text-slate-700 hover:text-orange-700'
                       }`}
                     >
                       {DOSSIER_CURRENCY_META[curr].label}
@@ -380,7 +380,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigateToDossierPdf(featuredProducts[0].countryId)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 hover:text-violet-700 cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 hover:text-orange-700 cursor-pointer"
                 >
                   <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-400" />
                   <span>
