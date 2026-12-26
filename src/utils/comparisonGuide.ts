@@ -13,7 +13,7 @@ for(const [id,v] of Object.entries(changes))credits[id]=[v[0],v[1],v[2],v[3]]
 export const guidePhoto=(id:string)=> id==='colombia'?'guide-art/cartagena.png':(id in changes?'guide-art/':'assets/countries/')+id+'.jpg'
 export const guideFlag=(id:string)=>'guide-art/'+id+'.png'
 const themes:Record<string,string[]>=palettes
-const ink='#122E43',muted='#455F70',paper='#FFFDF8',usd=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')
+const ink='#122E43',muted='#455F70',paper='#FCFCFC',usd=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')
 export function comparisonGuide(rows:Row[],assets:Record<string,string>){
  const rgb=rows.map(r=>r.country.id==='portugal'?'#235485':themes[r.country.id][1])
  const pale=rows.map(r=>r.country.id==='portugal'?'#EAF1FC':themes[r.country.id][2])

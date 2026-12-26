@@ -1,0 +1,42 @@
+name: Approved ReFIREly release
+on:
+  push:
+    branches: [release/keyless]
+    paths: [ops/cloud/request.json]
+permissions:
+  contents: read
+concurrency:
+  group: refirely-production
+  cancel-in-progress: false
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    outputs:
+      target: ${{ steps.read.outputs.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - id: read
+        run: |
+          test "$GITHUB_REF_PROTECTED" = true
+          target=$(jq -er '.target | select(.=="hosting" or .=="editions" or .=="backend")' ops/cloud/request.json)
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+  release:
+    needs: request
+    environment: rf-${{ needs.request.outputs.target }}
+    permissions: {contents: read, id-token: write}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      TARGET: ${{ needs.request.outputs.target }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with: {persist-credentials: false}
+      - name: Prepare one reviewed release
+        run: bash ops/cloud/prepare.sh
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: projects/795180907285/locations/global/workloadIdentityPools/refirely-releases/providers/${{ env.TARGET }}
+          service_account: rf-${{ env.TARGET }}-release@refirely2026.iam.gserviceaccount.com
+          project_id: refirely2026
+      - run: bash ops/cloud/publish.sh

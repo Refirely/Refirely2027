@@ -12,7 +12,7 @@ c=data['country'];n=data['countryNomadProfiles'];cost=c['costOfLiving'];single=c
 for key,file in [('Body','open-sans/OpenSans-Regular'),('Bold','open-sans/OpenSans-Bold'),('Display','noto/NotoSerif-Bold'),('Book','noto/NotoSerif-Regular')]:
  pm.registerFont(TTFont(key,'/usr/share/fonts/truetype/'+file+'.ttf'))
 W,H=612,864
-navy='#122E43';ink='#213D50';muted='#4A6373';teal='#00756E';terra='#AF472E';blue='#275598';purple='#654592';gold='#FFD071';white='#FFFFFF';paper='#FFFDF8';light='#E4F4EE';sky='#EAF1FC';peach='#FCECE3';lilac='#F1ECFA'
+navy='#122E43';ink='#213D50';muted='#4A6373';teal='#00756E';terra='#AF472E';blue='#275598';purple='#654592';gold='#FFD071';white='#FFFFFF';paper='#FCFCFC';light='#E4F4EE';sky='#EAF1FC';peach='#FCECE3';lilac='#F1ECFA'
 palette=[(teal,light),(blue,sky),(terra,peach),(purple,lilac)]
 def money(v):return '$'+(format(v,',.2f') if abs(v-round(v))>0.001 else format(round(v),','))
 def box(x,y,w,h,color,r=0):

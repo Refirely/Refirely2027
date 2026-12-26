@@ -8,3 +8,5 @@ Use light, distinct colour pairings for major features, dark readable text, comp
 
 ## ReFIREly country identity
 Use softly rounded national flags beside country names on country cards, selectors where supported, comparison charts and tables, and guide covers, previews and contents. Clip only the displayed corners at 12% of flag height. Keep the source artwork unchanged, its native proportions, colours and emblems intact, and a readable country name alongside. Preserve rectangular artwork for formal reproductions. Never imply government or UN endorsement. Pair rounded destination cards with rounded inset photos. Use verified local landmarks, credited images and a distinct palette and motif per country. Check all exports for mismatched places, currencies and missing glyphs.
+
+Use neutral white #FCFCFC for PDF paper across Masters, samples, contents, worksheets and illustrated comparisons. Preserve country accent colours and white cards.
