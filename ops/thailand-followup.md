@@ -198,3 +198,23 @@ The preceding v2.8 draft is superseded. Review of its rendered visa matrix ident
     c9150af5dbfb2a93c6ddb175e454c634fd19019b3904bf3eca44690f5271c7fe  ReFIREly-Thailand-India-v2.9.pdf
     01f28dd09c621da7601411e58592cee43f5d0509daa61f238966e5119a8ec3ba  ReFIREly-Thailand-Master-v2.9.pdf
     605b3b190ec954f7ad7a761770c41ab56f5fd0de9582b774c92612be3390bd9c  ReFIREly-Thailand-Preview-v2.9.pdf
+
+### Private v2.10 safety and nationality review
+
+The v2.9 local mobile instruction accidentally combined an ambulance number with a private provider description. Its hotel instruction also implied dispatch always receives the caller's address automatically. Both are superseded. Chapter 18C now distinguishes 191 (police) from 1669 (medical), asks callers to give the location and callback number, and recommends asking reception for help. The [British Embassy emergency guidance](https://www.gov.uk/world/organisations/british-embassy-bangkok) supports the short codes.
+
+For the short-visit table, use the exemption and bilateral evidence above and check individual entry conditions. No fixed extension fee, universal visa-processing time, automatic extension or assured bank account opening is promised. Consular supplements distinguish 30-day Indian and 90-day Brazilian ordinary-passport tourism examples from residence and employment. The Brazilian edition links to [Brazil's Bangkok mission](https://www.gov.br/mre/pt-br/embaixada-bangkok) without claiming an unverified phone number, address or opening hours. India-specific tax collection and transfer limits are questions for the bank or adviser because residence and purpose determine treatment. This version makes no claim that a particular TCS rate, treaty article or LRS threshold applies to everyone with that passport.
+
+[ECB exchange rates, 24 December 2026](https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml) were checked again. EUR 1 equals THB 36.267, INR 99.3505 and BRL 6.0418. ReFIREly converted the original THB 43,700 and 71,600 monthly scenarios directly into INR 119,713 and 196,142 or BRL 7,280 and 11,928, rounding once. The earlier provisional INR 94.5/USD and inconsistent back-conversions from rounded USD budgets are superseded.
+
+The local offer and library components include the Thailand-specific free-source notice. Confirm the notices appear on the intended production paths when the product is enabled. Missing filing checklists outside the explicitly named examples do not preclude publication of those examples. Check only the jurisdictions and claims being offered. Approval and live release are separate decisions.
+
+The regenerated Master contains 39 pages and 34 indexed sections. The six-page preview and one-page contents match all 34. Both nationality editions contain 40 pages and match all 35 sections. Hashes, emergency guidance, expected conversions, licence links, country links and page boundaries were checked. No launch-blocking discrepancy remains in the checked outputs. This is a scoped verification of the files, not a commercial release.
+
+#### Private v2.10 SHA-256 digests
+
+    de4438a04d2156882bf736709717f77652a1a2eac13ca92b9ec6aaf177143623  ReFIREly-Thailand-Master-v2.10.pdf
+    4d3b24efc7baa19fb23eaa01e42c972e1eec3e418682c0bf07c2142260e5f7e2  ReFIREly-Thailand-Preview-v2.10.pdf
+    c378dc1f4cc8ceb44563c5e69007a068fe573cc588be63ed840e7881958fbabc  ReFIREly-Thailand-Contents-v2.10.pdf
+    484a9165d1b82b6b2b6c25389cc4dd1d5fc0eb22b0f5c284c6685c5f40faedc3  ReFIREly-Thailand-India-v2.10.pdf
+    1ce57ac71db584a93339ce23ddeb52fa22091d9ce046adf8eb811b38679c2037  ReFIREly-Thailand-Brazil-v2.10.pdf

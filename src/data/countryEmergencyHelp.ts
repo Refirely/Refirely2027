@@ -910,13 +910,17 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
       ],
       dialing: {
         internationalDialCode: curated.code,
-        fromLocalMobile: (() => {
+        fromLocalMobile: country.id === 'thailand'
+          ? 'Dial 191 for police or 1669 for emergency medical help. State your exact address, nearest landmark and callback number.'
+          : (() => {
           const p = curated.police.split('/')[0].trim();
           const a = curated.ambulance.split('/')[0].trim();
           const dialStr = p === a ? p : `${p} or ${a}`;
           return `Dial ${dialStr} directly without adding ${curated.code}. On most GSM networks, universal emergency numbers connect even without call balance (keep an active local/roaming eSIM if unlocked).`;
         })(),
-        fromLocalLandline: `Dial the short emergency code directly with zero trunk or city area prefix. Hotel front-desk landlines automatically transmit your exact street address to municipal dispatch.`,
+        fromLocalLandline: country.id === 'thailand'
+          ? 'Ask reception to help place the call. Give the hotel name, street address and room number. Do not assume dispatch can see your location.'
+          : `Dial the short emergency code directly with zero trunk or city area prefix. Hotel front-desk landlines automatically transmit your exact street address to municipal dispatch.`,
         fromInternationalRoaming:
           curated.roamingNote ||
           `Some 3-digit domestic short codes (such as ${curated.police.split('/')[0].trim()}) can occasionally fail on foreign roaming SIMs or Wi-Fi calling. Keep a local eSIM/SIM with voice capability or dial full ${curated.code} non-short tourist/Embassy lines if roaming.`,
@@ -1003,7 +1007,15 @@ interface CuratedEmbassySeed {
 }
 
 const CURATED_EMBASSIES: Record<string, Record<string, CuratedEmbassySeed>> = {
-  brazil:{portugal:{missionName:'Consulate-General of Brazil in Lisbon',cityAndDistrict:'Lisbon. Check which consulate serves your address.',
+  brazil:{
+    thailand: {
+      missionName: 'Embassy of Brazil in Bangkok',
+      cityAndDistrict: 'Bangkok. Check the official mission page for appointments and location.',
+      emergencyPhone: 'Local emergencies in Thailand: 191 police, 1669 medical. For consular emergencies consult the mission page.',
+      consularEmail: 'Use the consular contact information on the official mission page.',
+      portalUrl: 'https://www.gov.br/mre/pt-br/embaixada-bangkok',
+    },
+    portugal:{missionName:'Consulate-General of Brazil in Lisbon',cityAndDistrict:'Lisbon. Check which consulate serves your address.',
     emergencyPhone:'Confirm the current emergency line on the consular portal',consularEmail:'Use the official consulate contact page',
     portalUrl:'https://www.gov.br/pt-br/servicos/obter-passaporte-brasileiro-no-exterior'}},
 

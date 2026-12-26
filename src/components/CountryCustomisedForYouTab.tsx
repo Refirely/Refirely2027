@@ -282,7 +282,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
                               : 'bg-amber-50 text-amber-800 border-amber-200'
                           }`}
                         >
-                          {row.status === 'verified' ? 'Verified' : 'Needs human review'}
+                          {row.status === 'verified' ? 'Verified' : country.id === 'thailand' ? 'Confirm with the issuing authority' : 'Needs human review'}
                         </span>
                       </div>
                       <div className="md:col-span-9 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">

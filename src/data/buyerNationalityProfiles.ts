@@ -205,6 +205,32 @@ export function getBuyerNationalityDossierBundle(
 
   const label=getDisplayNationalityName(nationalityId);
   const shared=guidance(country,label,residence);
+  if (country.id === 'thailand') {
+    const rows = shared.map(row => {
+      if (row.code === 'stay' && (label === 'India' || label === 'Brazil')) {
+        const days = label === 'Brazil' ? 90 : 30;
+        return {...row, status: 'verified' as const,
+          summary: `Ordinary passport holders from ${label} may qualify for up to ${days} days for tourism under the rules effective 15 September 2026. Check the admission stamp. Long stays and work require separate permission.`,
+          sourceLabel: 'Royal Thai Embassy, Bern', sourceUrl: 'https://www.thaiembassy.ch/Content/Embassy/188.html'};
+      }
+      return row;
+    });
+    if (label === 'India' || label === 'Brazil') {
+      const [code, perEuro] = label === 'India' ? ['INR', 99.3505] as const : ['BRL', 6.0418] as const;
+      const convert = (thb: number) => `${code} ${Math.round(thb * perEuro / 36.267).toLocaleString('en-US')}`;
+      rows.push({code:'budget', category:'Budget', title:'Monthly illustration', status:'verified',
+        summary:`Single THB 43,700 (about ${convert(43700)}). Couple THB 71,600 (about ${convert(71600)}). ReFIREly rounded conversions using free ECB rates for 24 Dec 2026. EUR 1 = THB 36.267 = ${code} ${perEuro}. Check bank fees separately.`,
+        sourceLabel:'ECB free exchange rates', sourceUrl:'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml'});
+    }
+    if (label === 'India') {
+      rows.push({code:'transfer',category:'India',title:'Before sending funds',status:'needs_review',
+        summary:'Ask your bank which LRS limits, tax collection rules and account designations apply given your FEMA residence. Check the tax treaty separately for private pensions, public pensions and investment income with a cross-border adviser.',
+        sourceLabel:'Reserve Bank of India',sourceUrl:'https://www.rbi.org.in/'});
+    }
+    return {nationalityId: isIndiaNationality(nationalityId) ? 'india' : nationalityId, nationalityLabel:label,
+      headline:label+' passport in Thailand',
+      disclaimer:'Confirm your travel purpose and legal residence with the Thai mission handling your application. Passport nationality alone does not determine tax residence or eligibility for a treaty benefit.',rows};
+  }
   if (isIndiaNationality(nationalityId)) {
     const inr = getInrPerUsdInfo();
     const localFx = CANONICAL_EXCHANGE_RATES[country.id];

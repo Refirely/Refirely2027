@@ -4697,9 +4697,9 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         margin: { left: margin, right: margin },
         head: [['Section', `${buyerBundle.nationalityLabel} Rules & ${country.name} Notes`, 'Status & Source']],
         body: buyerBundle.rows.map(row => [
-          sanitizePdfText(`${row.code.toUpperCase()}. ${row.category}\n${row.title}`),
+          sanitizePdfText(country.id === 'thailand' ? row.title : `${row.code.toUpperCase()}. ${row.category}\n${row.title}`),
           sanitizePdfText(row.summary),
-          sanitizePdfText(`${row.status === 'verified' ? 'Verified' : 'Needs human review'}\n${row.sourceLabel || ''}\n${row.sourceUrl || ''}`),
+          sanitizePdfText(`${row.status === 'verified' ? 'Verified' : country.id === 'thailand' ? 'Check your circumstances' : 'Needs human review'}\n${row.sourceLabel || ''}\n${row.sourceUrl || ''}`),
         ]),
         theme: 'grid',
         headStyles: { fillColor: VIOLET_600, textColor: [255, 255, 255], fontSize: 7.2 },

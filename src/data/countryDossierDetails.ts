@@ -79,9 +79,9 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         num: 1,
         domain: 'Visa Exemption (2026)',
-        title: 'Royal Gazette (pub. Aug 31, 2026, eff. Sep 15, 2026): Visa-exempt tourist stay cut from 60 to 30 days (extendable once +30 days)',
-        url: 'https://www.thaievisa.go.th',
-        accessed: ACCESSED_DATE,
+        title: 'Royal Thai Embassy in Bern, ordinary passport exemptions effective 15 September 2026',
+        url: 'https://www.thaiembassy.ch/Content/Embassy/188.html',
+        accessed: '2026-12-26',
       },
       {
         num: 2,
@@ -93,9 +93,9 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         num: 3,
         domain: 'DTV Remote Work Visa',
-        title: 'Thai e-Visa Portal (DTV) — remote work / soft-power activities; criminal record certificate required since Aug 31, 2026',
-        url: 'https://www.thaievisa.go.th',
-        accessed: ACCESSED_DATE,
+        title: 'Royal Thai Embassy in Bern, Destination Thailand Visa and local filing checklists',
+        url: 'https://www.thaiembassy.ch/Content/Embassy/217.html',
+        accessed: '2026-12-26',
       },
       {
         num: 4,
@@ -107,9 +107,9 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       {
         num: 5,
         domain: 'Embassy / O-A Rules',
-        title: 'Royal Thai Embassy official visa guidelines — Non-O, O-A (3M THB insurance), and 800,000 THB deposit thresholds',
-        url: 'https://www.thaiembassy.org',
-        accessed: ACCESSED_DATE,
+        title: 'Thai Immigration Bureau Order 242/2566, section 2.22, in-country retirement extensions',
+        url: 'https://www.phuketimmigration.go.th/downloads/imm242-66.pdf',
+        accessed: '2026-12-26',
       },
       {
         num: 6,

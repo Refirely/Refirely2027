@@ -1,0 +1,21 @@
+{
+  "name": "Thailand",
+  "countryId": "thailand",
+  "pages": 39,
+  "version": "v2.10",
+  "prices": {
+    "INR": 99900,
+    "EUR": 1749,
+    "USD": 1749
+  },
+  "regular": {
+    "INR": 249900,
+    "EUR": 3499,
+    "USD": 3499
+  },
+  "sha256": "de4438a04d2156882bf736709717f77652a1a2eac13ca92b9ec6aaf177143623",
+  "previewSha256": "4d3b24efc7baa19fb23eaa01e42c972e1eec3e418682c0bf07c2142260e5f7e2",
+  "contentsSha256": "c378dc1f4cc8ceb44563c5e69007a068fe573cc588be63ed840e7881958fbabc",
+  "reviewed": "2026-12-26",
+  "rightsApproved": true
+}
