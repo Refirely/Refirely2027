@@ -62,6 +62,7 @@ export const CompareStudio: React.FC = () => {
   const [authError, setAuthError] = useState<string | null>(null);
   const [unlockedBanner, setUnlockedBanner] = useState<string | null>(null);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
+  const [guideLayout,setGuideLayout] = useState(true);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
   const [pdfSuccess, setPdfSuccess] = useState(false);
   const [pdfError, setPdfError] = useState<string | null>(null);
@@ -169,7 +170,10 @@ export const CompareStudio: React.FC = () => {
         const access=await pilot.comparison(comparedCountries.map(c=>c.id),AbortSignal.timeout(12000));
         if(access.subscription!==true)throw Error();
       }
-      await generateComparisonPdf(comparedCountries);
+      if(guideLayout && comparedMetrics.length >= 2 && comparedMetrics.length <= 4 && comparedMetrics.every(r=>['portugal','spain','thailand','colombia','malaysia','greece'].includes(r.country.id))){
+        const {downloadGuide}=await import('../utils/comparisonGuide');
+        await downloadGuide(comparedMetrics);
+      } else await generateComparisonPdf(comparedCountries);
       setPdfSuccess(true);
       setTimeout(() => setPdfSuccess(false), 4500);
     } catch {
@@ -195,7 +199,7 @@ export const CompareStudio: React.FC = () => {
         {
           badge: 'FREE VISUAL PDF BRIEFING',
           title: `Download Your ${label} Visual Comparison PDF`,
-          subtitle: `Unlock a gorgeous, multicolored 6-page landscape report packed with destination photography, overlaid radar charts, FIRE nest-egg graphs, and 50+ side-by-side metrics. Sign up or sign in free to download instantly.`,
+          subtitle: `Sign in to download your six-page comparison. Choose the illustrated guide for selected destinations or the detailed report for the full set of metrics.`,
           perks: [
             'Real destination hero photos & color-coded Category Winner strip',
             'Retina Radar overlay, Budget/Rent bars & 4% vs. 3.5% FIRE graphs',
@@ -351,6 +355,12 @@ export const CompareStudio: React.FC = () => {
 
               {comparedCountries.length > 0 && (
                 <div className="flex flex-wrap items-center gap-2">
+                  {comparedMetrics.length>=2 && comparedMetrics.length<=4 && comparedMetrics.every(r=>['portugal','spain','thailand','colombia','malaysia','greece'].includes(r.country.id)) && (
+                    <select aria-label="Comparison PDF layout" className="rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 text-xs font-bold text-teal-900" value={guideLayout?'guide':'detail'} disabled={isGeneratingPdf} onChange={e=>setGuideLayout(e.target.value==='guide')}>
+                      <option value="guide">Illustrated guide</option>
+                      <option value="detail">Detailed tables &amp; radar</option>
+                    </select>
+                  )}
                   <button
                     type="button"
                     onClick={handleDownloadComparisonPdf}

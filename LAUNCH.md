@@ -283,3 +283,11 @@ New document series, independent of research v2.12. 100 pages, 14 chapters, five
 
 ## Five private v1.0 review sets
 Spain 91 pages, Thailand 98, Colombia 83, Malaysia 83 and Greece 80. Each Master has 14 linked chapters and 55 fillable fields across five worksheets. Matched six-page sample and single-page contents checked against each saved Master. No public changes for these destinations. Commercial approval remains separate.
+
+## Portugal Master v1.0 live • 26 December 2026
+Cloud Run commerce-live-api-00026-kon serves 100% of traffic. Temporary routing tag removed. File-only access to the private Master verified by the startup SHA-256 check. Firebase Hosting release complete. Signed-out production buttons for the six-page preview and one-page index resolved to the checked files with identical hashes. The store reports 100 pages and 14 chapters. Anonymous paid download denied. No new purchase or authenticated v1.0 buyer download tested. Earlier purchases retain their original edition.
+
+## Illustration and Compare review • private
+Replaced Portugal-specific art in five country drafts with destination data, added shaped Thai font runs and validated chapter links, saved form fields and sample pages. Thai rendering requires uharfbuzz and Noto Sans Thai Regular and Bold. Run python tools/check-country-review.py against the directory containing the five country folders. Editorial and legal accuracy remains a separate review.
+
+Compare has a six-page illustrated option for 2–4 selections among these six countries on the review branch. Existing detailed report and access checks retained. Generate the four-country sample using tsx tools/compare-review.ts. No public update to Compare or the five review sets.

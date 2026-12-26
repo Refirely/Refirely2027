@@ -13,7 +13,37 @@ layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,au
  b.linkURL(photo,(46,10,440,29),relative=0,thickness=0)
  b.linkURL(licurl,(460,10,570,29),relative=0,thickness=0)
  #b.linkURL('https://creativecommons.""")
-exec(layout)
+exec(layout[:layout.index('def illustration(')]+layout[layout.index('def start('):])
+# Country-led chapter panels. No destination-specific artwork is inherited.
+def illustration(y,idx):
+ a,t=palette[(idx-1)%4]
+ box(0,y,612,173,t)
+ cities=[v['name'].split(' (')[0] for v in c['topCities'][:3]]
+ dishes=[v['name'] for v in data['countryFoodAndGastronomy']['nationalDishes'][:3]]
+ if not dishes:dishes={'greece':['Spanakopita','Fasolada','Moussaka'],'colombia':['Arepas','Ajiaco','Bandeja paisa']}[cid]
+ labels={7:('Money in '+name,[currency,'Transfer fees','Net deposit']),8:('A care plan for '+name,['Clinic','Pharmacy','Hospital']),9:('Dishes to explore in '+name,dishes),10:('Places to compare in '+name,cities),11:('Meeting people in '+name,['Local groups','Shared interests','Public venues'])}
+ title,items=labels[idx]
+ assert len(items)==3
+ txt(306,y+32,title,16,navy,'Display','center')
+ for j,label in enumerate(items):
+  x=119+187*j;v=y+87
+  dot(x,v,35,white)
+  if idx==7:
+   dot(x,v,27,gold);dot(x,v,23,white);txt(x,v+5,[currency,'%','+'][j],14,a,'Bold','center')
+  elif idx==8:
+   b.setLineWidth(3);b.setStrokeColor(col(a));b.circle(x,H-v,22,fill=0,stroke=1)
+   line(x-28,v,x-10,v,a,3);line(x-10,v,x-4,v-12,a,3);line(x-4,v-12,x+3,v+13,a,3);line(x+3,v+13,x+10,v,a,3);line(x+10,v,x+28,v,a,3)
+  elif idx==9:
+   dot(x,v,26,a);dot(x,v,23,white);dot(x,v,18,t)
+   for k in range(5):dot(x+10*cos(k*1.26),v+10*sin(k*1.26),5,[terra,teal,gold][(k+j)%3])
+  elif idx==10:
+   poly([(x-16,v-2),(x+16,v-2),(x,v+25)],a);dot(x,v-6,17,a);dot(x,v-6,7,white)
+  else:
+   for k in [-1,1,0]:
+    h=v+6*(k==0);cc=teal if k else navy
+    dot(x+k*16,h-11,8,cc);box(x+k*16-10,h,20,16,cc,7)
+  txt(x,y+148,label,12,navy,'Bold','center',164)
+
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
 review=data.get('review',{})
 if review:
@@ -22,6 +52,33 @@ elif cid=='spain':
  photo,author,lic,licurl='https://commons.wikimedia.org/w/index.php?title=File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg&oldid=1304510435','Alhambra · Jebulon','CC0 1.0','https://creativecommons.org/publicdomain/zero/1.0/'
 else:
  photo,author,lic,licurl='https://commons.wikimedia.org/w/index.php?title=File:Railay_Beach_5.jpg&oldid=1312103811','Railay Beach 5 · kallerna','CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'
+if cid=='thailand':
+ import uharfbuzz
+ for style,file in [('Thai','Regular'),('ThaiBold','Bold')]:
+  pm.registerFont(TTFont(style,'/usr/share/fonts/truetype/noto/NotoSansThai-'+file+'.ttf',shapable=True))
+ plain_text=txt
+ def runs(text,font):
+  return [(s,('ThaiBold' if font in ['Bold','Display'] else 'Thai') if '\u0e00'<=s[0]<='\u0e7f' else font) for s in re.findall(r'[\u0e00-\u0e7f]+|[^\u0e00-\u0e7f]+',str(text))]
+ def measure_text(text,font,size):
+  return sum(pm.stringWidth(s,f,size) for s,f in runs(text,font))
+ def txt(x,y,t,size=12,color=ink,font='Body',anchor='left',width=None):
+  if not re.search(r'[\u0e00-\u0e7f]',str(t)):return plain_text(x,y,t,size,color,font,anchor,width)
+  length=measure_text(t,font,size)
+  if width and length>width:size*=width/length;length=width
+  x-={'left':0,'right':length,'center':length/2}[anchor]
+  for part,face in runs(t,font):
+   b.setFont(face,size);b.setFillColor(col(color))
+   b.drawString(x,H-y,part,shaping=face.startswith('Thai'))
+   x+=pm.stringWidth(part,face,size)
+ def wrap(t,w,sz=12,font='Body'):
+  if not re.search(r'[\u0e00-\u0e7f]',str(t)):return simpleSplit(str(t),font,sz,w)
+  rows=[];row=''
+  for word in str(t).split():
+   new=(row+' '+word).strip()
+   if row and measure_text(new,font,sz)>w:rows.append(row);row=word
+   else:row=new
+  return rows+[row]
+
 def build(entries):
  global b,toc
  import io

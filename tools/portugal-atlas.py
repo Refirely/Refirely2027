@@ -499,7 +499,7 @@ def free_downloads():
   if num==11:desc=f"Dating and relationships {bytitle['Dating and relationships']}–{bytitle['Nightlife and adult entertainment']-1}   /   Nightlife and adult entertainment {bytitle['Nightlife and adult entertainment']}"
   txt(89,y+15,desc,10,muted,width=400)
   last=entries[j+1][-1]-1 if j+1<len(entries) else len(master)
-  txt(565,y+6,str(p)+'–'+str(last),12,ac,'Bold','right')
+  txt(565,y+6,(str(p) if p==last else str(p)+'–'+str(last)),12,ac,'Bold','right')
   line(89,y+21,566,y+21)
  link(46,754,248,'Explore Portugal online',country,blue)
  link(306,754,260,'View the Master dossier',offer,teal)
