@@ -20,7 +20,12 @@ test('discount boundaries, scope, no stacking or invalid rules',()=>{
 });
 test('waitlist is user scoped and management is private',async()=>{
  const data=new Map();
- const db={collection:name=>({doc:id=>({id:name+id,get:()=>({data:()=>data.get(name+id)})})}),runTransaction:fn=>fn({get:r=>r.get(),set:(r,v)=>data.set(r.id,v),delete:r=>data.delete(r.id)})};
+ const db={collection:name=>({
+  orderBy:(field,direction)=>{
+   assert.deepEqual([name,field,direction],['membershipInterest','joined','desc']);
+   return {get:async()=>({docs:[...data.entries()].filter(([k])=>k.startsWith(name)).map(([,v])=>({data:()=>v}))})};
+  },
+  doc:id=>({id:name+id,get:()=>({data:()=>data.get(name+id)})})}),runTransaction:fn=>fn({get:r=>r.get(),set:(r,v)=>data.set(r.id,v),delete:r=>data.delete(r.id)})};
  const call=(uid,plan,admin=false)=>manageCampaigns(db,{uid,email:'demo@example.test'},false,Object.assign([Buffer.from(JSON.stringify({plan}))],{method:plan===undefined?'GET':'POST'}),(status,x)=>({status,x}),admin);
  assert.equal((await call('a',undefined,true)).status,403);
  assert.equal((await call('a','unknown')).status,400);
@@ -28,6 +33,9 @@ test('waitlist is user scoped and management is private',async()=>{
   assert.equal((await call('a',plan)).status,200);
   assert.equal((await call('a')).x.plan,plan);
   assert.equal((await call('b')).x.plan,null);
+  const list=await manageCampaigns(db,{uid:'owner'},true,{method:'GET'},(status,x)=>({status,x}),true);
+  assert.equal(list.status,200);
+  assert.deepEqual(list.x.people.map(p=>[p.email,p.plan]),plan?[['demo@example.test',plan]]:[]);
  }
 });
 test('Thailand public checkout, simulated Razorpay only, immutable discounted receipts',async()=>{
