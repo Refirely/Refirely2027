@@ -312,3 +312,6 @@ Mexico 93 pages, Costa Rica 91, Panama 85, Italy 88, Ecuador 84 and France 83. [
 
 ### Next ten • initial screening
 [Priority list and verification questions](ops/next-ten.md). All ten inherited cost references require tracing. Existing nine review dossiers remain private pending clearance and deployment.
+
+### Private review • illustrated dossiers
+[Ten drafts and standing illustration standard](ops/ten-review.md) · [Source directory](ops/ten-sources.csv). Revised cover proofs for Greece, Malaysia, Portugal, Spain and Thailand. No production changes.
