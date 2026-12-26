@@ -6,12 +6,12 @@ cid=json.load(open(sys.argv[1]))['country']['id']
 name=cid.title()
 currency={'spain':'EUR','colombia':'COP','malaysia':'MYR','greece':'EUR','thailand':'THB'}[cid]
 def local(s):
- return s.replace('PORTUGAL',name.upper()).replace('Portugal',name).replace('portugal',cid).replace('in Portuguese','in the local language').replace('winter visit','trial stay').replace("'EUR'",repr(currency)).replace("'euros'","'local currency'").replace('Two ways to live on the Atlantic','Retiring or working remotely?').replace('Lisbon by Deensel  /  Crop  /  CC BY 2.0','REVIEW COPY').replace("b.linkURL('https://creativecommons.","#b.linkURL('https://creativecommons.").replace("b.linkURL('https://commons.","#b.linkURL('https://commons.")
+ return s.replace('PORTUGAL',name.upper()).replace('Portugal',name).replace('portugal',cid).replace('in Portuguese','in the local language').replace('winter visit','trial stay').replace("'EUR'",repr(currency)).replace("'euros'","'local currency'").replace('Two ways to live on the Atlantic','Retiring or working remotely?').replace('Lisbon by Deensel  /  Crop  /  CC BY 2.0','ReFIREly').replace("b.linkURL('https://creativecommons.","#b.linkURL('https://creativecommons.").replace("b.linkURL('https://commons.","#b.linkURL('https://commons.")
 layout=local(src[:src.index('def prepare()')])
-layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,author+'   /   Wikimedia Commons   /   cropped photo',9,white,'Body',width=390)
+layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,author if cid=='colombia' else author+'   /   Wikimedia Commons   /   cropped photo',9,white,'Body',width=390)
  txt(566,846,lic,9,white,'Bold','right')
- b.linkURL(photo,(46,10,440,29),relative=0,thickness=0)
- b.linkURL(licurl,(460,10,570,29),relative=0,thickness=0)
+ if photo:b.linkURL(photo,(46,10,440,29),relative=0,thickness=0)
+ if licurl:b.linkURL(licurl,(460,10,570,29),relative=0,thickness=0)
  #b.linkURL('https://creativecommons.""")
 exec(layout[:layout.index('def illustration(')]+layout[layout.index('def country_flag('):])
 # Country-led chapter panels. No destination-specific artwork is inherited.
@@ -84,7 +84,7 @@ def build(entries):
  global b,toc
  import io
  b=Canvas(output if entries else io.BytesIO(),pagesize=(W,H),pageCompression=1)
- b.setTitle(name+' Master v1.0 | Review');b.setAuthor('ReFIREly');toc=[]
+ b.setTitle(name+' Master v1.0 | ReFIREly');b.setAuthor('ReFIREly');toc=[]
  cover();contents(entries)
  special('Two ways to live in '+name,'Use these monthly estimates as starting points in US dollars. Compare like for like before choosing a long lease or furnished stay.',1,'Compare the costs of retirement and working remotely')
  stats(202,[('Retiree',money(single),'One adult per month'),('Remote worker',money(burn),'One adult per month'),('Couple',money(pair),'Retirement budget')])

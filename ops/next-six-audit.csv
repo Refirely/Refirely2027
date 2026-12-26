@@ -1,0 +1,37 @@
+Destination,Field to hold,Inherited value only,Action
+Mexico,Visa income USD,2800,Verify by route and consulate
+Mexico,Solo USD,1650,Trace source and replace dependent data before sale
+Mexico,Couple USD,2400,Trace source and replace dependent data before sale
+Mexico,Nomad USD,1650,Trace source and replace dependent data before sale
+Mexico,Furnished rent USD,950,Trace source and replace dependent data before sale
+Mexico,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale
+Costa Rica,Visa income USD,1000,Verify by route and consulate
+Costa Rica,Solo USD,1750,Trace source and replace dependent data before sale
+Costa Rica,Couple USD,2550,Trace source and replace dependent data before sale
+Costa Rica,Nomad USD,2100,Trace source and replace dependent data before sale
+Costa Rica,Furnished rent USD,1250,Trace source and replace dependent data before sale
+Costa Rica,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale
+Panama,Visa income USD,1000,Verify by route and consulate
+Panama,Solo USD,1850,Trace source and replace dependent data before sale
+Panama,Couple USD,2650,Trace source and replace dependent data before sale
+Panama,Nomad USD,1950,Trace source and replace dependent data before sale
+Panama,Furnished rent USD,1100,Trace source and replace dependent data before sale
+Panama,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale
+Italy,Visa income USD,2900,Verify by route and consulate
+Italy,Solo USD,2200,Trace source and replace dependent data before sale
+Italy,Couple USD,3150,Trace source and replace dependent data before sale
+Italy,Nomad USD,2400,Trace source and replace dependent data before sale
+Italy,Furnished rent USD,1350,Trace source and replace dependent data before sale
+Italy,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale
+Ecuador,Visa income USD,1380,Verify by route and consulate
+Ecuador,Solo USD,1200,Trace source and replace dependent data before sale
+Ecuador,Couple USD,1750,Trace source and replace dependent data before sale
+Ecuador,Nomad USD,1439,Trace source and replace dependent data before sale
+Ecuador,Furnished rent USD,513,Trace source and replace dependent data before sale
+Ecuador,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale
+France,Visa income USD,1650,Verify by route and consulate
+France,Solo USD,2350,Trace source and replace dependent data before sale
+France,Couple USD,3350,Trace source and replace dependent data before sale
+France,Nomad USD,2779,Trace source and replace dependent data before sale
+France,Furnished rent USD,1242,Trace source and replace dependent data before sale
+France,Citation,Numbeo cost and rent reference,Trace source and replace dependent data before sale

@@ -205,7 +205,7 @@ def cover(sample=False):
  txt(47,236,'Retirement & remote work',24,teal,'Book')
  txt(48,266,'A practical guide to choosing a home and planning your first year',12,muted)
  info=json.load(open('src/data/guideCredits.json')).get(c['id'])
- pic='public/guide-art/'+c['id']+'.jpg' if info else 'public/assets/countries/portugal.jpg'
+ pic='public/guide-art/cartagena.png' if c['id']=='colombia' else 'public/guide-art/'+c['id']+'.jpg' if info else 'public/assets/countries/portugal.jpg'
  from reportlab.lib.utils import ImageReader
  w,h=ImageReader(pic).getSize();scale=max(612/w,317/h)
  b.saveState();clip=b.beginPath();clip.rect(0,H-614,612,317);b.clipPath(clip,stroke=0)

@@ -10,7 +10,7 @@ const credits:Record<string,[string,string,string,string]>={
 for(const [id,c] of Object.entries(reviewPlans))if(c)credits[id]=[c.credit,c.licenseName,c.image,c.license]
 const fonts=['Figtree-Regular','Figtree-Bold','NotoSerif-Bold']
 for(const [id,v] of Object.entries(changes))credits[id]=[v[0],v[1],v[2],v[3]]
-export const guidePhoto=(id:string)=> (id in changes?'guide-art/':'assets/countries/')+id+'.jpg'
+export const guidePhoto=(id:string)=> id==='colombia'?'guide-art/cartagena.png':(id in changes?'guide-art/':'assets/countries/')+id+'.jpg'
 export const guideFlag=(id:string)=>'guide-art/'+id+'.png'
 const themes:Record<string,string[]>=palettes
 const ink='#122E43',muted='#455F70',paper='#FFFDF8',usd=(n:number)=>'$'+Math.round(n).toLocaleString('en-US')
@@ -61,7 +61,7 @@ export function comparisonGuide(rows:Row[],assets:Record<string,string>){
   if(pic){
    const img=c.id==='spain'?{width:1280,height:853}:d.getImageProperties(pic),scale=Math.max(254/img.width,112/img.height)
    d.saveGraphicsState();d.roundedRect(x+6,y+6,242,105,18,18,null);d.clip();d.discardPath()
-   d.addImage(pic,'JPEG',x+(254-img.width*scale)/2,y+6+(105-img.height*scale)*(c.id==='colombia' ? .055 : c.id==='spain' ? .35 : .5),img.width*scale,img.height*scale);d.restoreGraphicsState()
+   d.addImage(pic,c.id==='colombia'?'PNG':'JPEG',x+(254-img.width*scale)/2,y+6+(105-img.height*scale)*(c.id==='colombia' ? .055 : c.id==='spain' ? .35 : .5),img.width*scale,img.height*scale);d.restoreGraphicsState()
   }else{text(x+127,y+64,c.capital,23,rgb[i],2,217,'center')}
   flag(i,x+15,y+124,18);text(x+59,y+140,c.name,19,ink,2,185);text(x+14,y+166,'Retirement',11,muted,1);text(x+130,y+166,'Remote work',11,muted,1)
   text(x+14,y+192,usd(r.coreSingleMo),19,rgb[i],1);text(x+130,y+192,usd(r.nomad.monthlyNomadBurnUSD),19,rgb[i],1)
@@ -166,10 +166,10 @@ export function comparisonGuide(rows:Row[],assets:Record<string,string>){
  })
  text(46,593,'About the figures',17,ink,2);para(46,617,'Source: ReFIREly country profiles and Compare estimates. Budgets vary by city, household and exchange rate. Confirm current prices, medical cover and immigration rules independently.',510)
  text(46,668,'National flags from FlagCDN · shown for identification',10,muted,0);d.link(46,655,285,18,{url:'https://flagcdn.com/'})
- text(46,691,'Cover photography   /   Wikimedia Commons   /   cropped images',11,muted,1)
+ text(46,691,'Cover art   /   Wikimedia Commons photography and credited illustrations',11,muted,1)
  rows.forEach(({country:c},i)=>{const credit=credits[c.id];if(!credit)return
  const y=713+i*21;text(46,y,c.name+'   /   '+credit[0],10,rgb[i],1,390);text(566,y,credit[1],10,rgb[i],1,110,'right')
- d.link(46,y-12,390,16,{url:credit[2]});d.link(455,y-12,111,16,{url:credit[3]})})
+ if(credit[2])d.link(46,y-12,390,16,{url:credit[2]});if(credit[3])d.link(455,y-12,111,16,{url:credit[3]})})
  return d
 }
 export async function downloadGuide(rows:Row[]){

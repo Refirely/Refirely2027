@@ -294,3 +294,8 @@ Compare has a 16-page illustrated option for 2–4 selections among these six co
 
 ### Country identity review
 Rounded flags are now a project design principle. Six country sets with distinct motifs and replacement Seville and Cartagena photos passed export checks across 577 pages. The four-country comparison passed 16 pages of flag and navigation checks. Build passed 547 routes. Private review only, no live replacements.
+
+### Approved design • staging complete, deployment blocked
+The owner selected the bright Cartagena illustration. Updated cover, caption and comparison credits. Verified 577 country pages, 16 comparison pages and ZIP integrity. Release candidate built from the current Portugal production source plus the illustrated comparison, logo, fonts, flags and photography. Only the previously live Portugal sample and index have been verified against the production files. Google CLI did not receive its localhost callback and Firebase CLI has no authorized account. No publication or sales changes. Keep historical entitlements pinned. Confirm access on seven new objects, then deploy and verify live public samples, protected delivery and comparison. Colombia, Malaysia and Greece remain gated by the country-specific evidence in ops/colombia-malaysia-greece.md, rights review and separate release approval.
+
+[Next six research brief](ops/next-six-research.md) and [source audit](ops/next-six-audit.csv). Prioritise Mexico, Costa Rica and Panama, then Italy, Ecuador and France. All six inherited a Numbeo cost/rent citation. Trace dependent figures before replacement. No edits to their public records.
