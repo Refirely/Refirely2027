@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React, { useState, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { Country, UserFinancialPortfolio } from '../types';
@@ -239,9 +240,10 @@ export const UserFinancialsDashboard: React.FC = () => {
 
     // Visa qualification comparison
     const visaReq = country.visa.minimumIncomeUSD || 0;
-    const meetsVisaWithSalary = monthlySalary >= visaReq;
-    const meetsVisaWithPassive = (passiveMonthlyIncome + swrMonthlyIncome) >= visaReq;
-    const visaCoveragePct = visaReq > 0 ? Math.round((monthlySalary / visaReq) * 100) : 100;
+    const manualVisa = !!six[country.id] && !visaReq;
+    const meetsVisaWithSalary = !manualVisa && monthlySalary >= visaReq;
+    const meetsVisaWithPassive = !manualVisa && (passiveMonthlyIncome + swrMonthlyIncome) >= visaReq;
+    const visaCoveragePct = manualVisa ? 0 : visaReq > 0 ? Math.round((monthlySalary / visaReq) * 100) : 100;
 
     // Living cost coverage with current salary
     const salaryLivingSurplusUSD = monthlySalary - monthlyCost;
@@ -265,7 +267,8 @@ export const UserFinancialsDashboard: React.FC = () => {
     // Readiness Score (0 to 100)
     let score = 0;
     // 1. Visa income score (max 30 pts)
-    if (visaReq === 0 || monthlySalary >= visaReq * 2) score += 30;
+    if (manualVisa) score += 15;
+    else if (visaReq === 0 || monthlySalary >= visaReq * 2) score += 30;
     else if (monthlySalary >= visaReq) score += 25;
     else if (meetsVisaWithPassive) score += 20;
     else score += Math.min(15, Math.round((monthlySalary / visaReq) * 25));

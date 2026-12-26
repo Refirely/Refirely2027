@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React, { useState, useMemo } from 'react';
 import { scaleLinear } from 'd3-scale';
 import { motion } from 'motion/react';
@@ -152,7 +153,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
     };
 
     const computeVisaScore = (c: Country) => {
-      const incScore = visaIncomeScale(c.visa.minimumIncomeUSD);
+      const incScore = six[c.id] && !c.visa.minimumIncomeUSD ? 50 : visaIncomeScale(c.visa.minimumIncomeUSD);
       const spdScore = visaSpeedScale(c.visa.processingMonths);
       return Math.round(incScore * 0.65 + spdScore * 0.35);
     };
@@ -220,7 +221,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
           country: c,
           slotIndex: idx,
           score: computeVisaScore(c),
-          raw: `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
+          raw: six[c.id]?.visa ?? `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
         })),
       },
       {

@@ -1,3 +1,4 @@
+import {six,scenario} from './sixReviews'
 import { Country, PreRetirementFaqItem } from '../types';
 
 /**
@@ -446,6 +447,21 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
  * language barriers, healthcare, and housing nuances based on empirical country metadata.
  */
 export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
+ const value=originalgetFaqsForCountry(country)
+ const r=six[country.id]
+ if(!r)return value
+ const b=scenario(country.id)
+
+ return value.map(item=>{
+  if(item.category==='healthcare')return {...item,detailedAnswer:country.lifestyle.publicHealthcareAccess+' '+r.safety,
+   actionableChecklist:['Confirm registration and contributions.', 'Obtain written insurance terms.', 'Locate an emergency department.']}
+  if(item.category==='housing')return {...item,detailedAnswer:r.cities.map(c=>c.name+': '+c.text).join(' ')}
+  return item
+ })
+
+ return value
+}
+function originalgetFaqsForCountry(country: Country): PreRetirementFaqItem[] {
   // If specific curated entries exist for this country, use them!
   if (COUNTRY_SPECIFIC_FAQS[country.id]) {
     return COUNTRY_SPECIFIC_FAQS[country.id];

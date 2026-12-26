@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { SPAIN_USD_PER_EUR } from '../data/spainCosts';
 import React, { useState, useEffect } from 'react';
@@ -474,7 +475,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </span>
                   <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-semibold text-slate-700 truncate">
-                    {reviewPlans[country.id]?<><a className="underline" href={reviewPlans[country.id]!.image}>{reviewPlans[country.id]!.credit} (crop)</a> · <a className="underline" href={reviewPlans[country.id]!.license}>{reviewPlans[country.id]!.licenseName}</a></>:country.id==='thailand'?<><a className="underline" href="https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg">Railay Beach 5 · kallerna (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></>:country.id==='spain'?<a className="underline" href="https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg">Alhambra · Jebulon · CC0</a>:country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
+                    {six[country.id]?photoConfig.landmarkLabel:reviewPlans[country.id]?<><a className="underline" href={reviewPlans[country.id]!.image}>{reviewPlans[country.id]!.credit} (crop)</a> · <a className="underline" href={reviewPlans[country.id]!.license}>{reviewPlans[country.id]!.licenseName}</a></>:country.id==='thailand'?<><a className="underline" href="https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg">Railay Beach 5 · kallerna (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></>:country.id==='spain'?<a className="underline" href="https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg">Alhambra · Jebulon · CC0</a>:country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
                   </span>
                 </div>
 
@@ -767,6 +768,11 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <p>{reviewPlans[country.id]!.plan}</p>
  <p>These are ReFIREly planning limits, including illustrative rents, meals and health reserves. Get current quotes before choosing a neighbourhood or insurance plan. Dollar amounts are rounded.</p>
  <p>{reviewPlans[country.id]!.note}</p>
+ {six[country.id] && <>
+ <p><strong>Working remotely · </strong>{six[country.id]!.remote}</p>
+ {six[country.id]!.cities.map(city=><p key={city.name}><strong>{city.name} · </strong>{city.text}</p>)}
+ <p>{six[country.id]!.costCheck}</p><p><strong>Emergency help · {six[country.id]!.emergency}</strong> {six[country.id]!.safety}</p>
+ <p>City and neighbourhood amounts are spending scenarios. Confirm rents, clinic fees and insurance directly. Research reviewed 26 December 2026.</p></>}
  <div className="flex flex-wrap gap-3">{reviewPlans[country.id]!.refs.map(r=><a href={r.url} key={r.url} className="text-indigo-700 underline font-semibold">{r.label}</a>)}</div>
  </aside>}
  {country.id==='spain'&&<aside className="mt-5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 shadow-sm">

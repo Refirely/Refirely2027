@@ -1,6 +1,8 @@
+import {sixPlans} from './sixReviews'
 // Explicit local-currency scenarios. Prices represent spending choices, not national averages.
 export type ReviewPlan={credit:string;license:string;licenseName:string;image:string;plan:string;visa:string;note:string;groceries:number;refs:{label:string;url:string}[];fx:number;sha256:string};
 export const reviewPlans:Record<string,ReviewPlan|undefined>={
+  ...sixPlans,
   "colombia": {
     "credit": "El Peñol · Sebastian Reategui",
     "license": "https://creativecommons.org/publicdomain/zero/1.0/",
@@ -80,4 +82,4 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "sha256": "191800204046bb0fd772ef59b8c68332388bbb1d422acbea467c32599b6d3812"
   }
 };
-export const reviewSources=(id:string)=>reviewPlans[id]!.refs.map(({label,url},i)=>({num:i+1,domain:['Guidance','Planning','Further reading'][i],title:label,url,accessed:'2026-12-26'}));
+export const reviewSources=(id:string)=>reviewPlans[id]!.refs.map(({label,url},i)=>({num:i+1,domain:['Guidance','Planning','Further reading'][i] ?? 'Local resources',title:label,url,accessed:'2026-12-26'}));

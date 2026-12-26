@@ -1,3 +1,4 @@
+import {six} from './sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type { Country } from '../types';
 
@@ -617,103 +618,6 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
     },
   },
 
-  panama: {
-    references: [
-      {
-        num: 1,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 2,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Panama crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Panama',
-        accessed: ACCESSED_DATE,
-      },
-    ],
-    ageEligibilityGuide: {
-      eyebrow: 'Age Eligibility Check',
-      headline: 'Under-50 Eligibility: Pensionado Has No Senior Age Floor',
-      badgeText: 'Open Age 18+',
-      eligibleTitle: 'Available to Adults of Any Age (18+)',
-      eligibleItems: [
-        {
-          program: 'Panama Pensionado Visa',
-          detail: 'Despite the name, Panama law has no senior minimum age — any adult age 18+ with a guaranteed lifetime pension of US$1,000+/mo qualifies.',
-        },
-      ],
-    },
-  },
-
-  'costa-rica': {
-    references: [
-      {
-        num: 1,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 2,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Costa Rica crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Costa+Rica',
-        accessed: ACCESSED_DATE,
-      },
-    ],
-    ageEligibilityGuide: {
-      eyebrow: 'Age Eligibility Check',
-      headline: 'Under-50 Eligibility: Pensionado & Rentista Have No Age Floor',
-      badgeText: 'Open Age 18+',
-      eligibleTitle: 'Available to Adults of Any Age (18+)',
-      eligibleItems: [
-        {
-          program: 'Pensionado Visa',
-          detail: 'No senior minimum age — requires a certified lifetime pension of at least US$1,000/month regardless of chronological age.',
-        },
-        {
-          program: 'Rentista Visa',
-          detail: 'For under-50s without a lifetime pension, proving US$2,500/mo stable income for 2 years (or US$60,000 bank deposit) provides residency.',
-        },
-      ],
-    },
-  },
-
-  mexico: {
-    references: [
-      {
-        num: 1,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 2,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Mexico crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Mexico',
-        accessed: ACCESSED_DATE,
-      },
-    ],
-    ageEligibilityGuide: {
-      eyebrow: 'Age Eligibility Check',
-      headline: 'Under-50 Eligibility: No Senior Age Floor for Temporary Residency',
-      badgeText: 'Open Age 18+',
-      eligibleTitle: 'Available to Adults of Any Age (18+)',
-      eligibleItems: [
-        {
-          program: 'Residente Temporal (Economic Solvency)',
-          detail: 'Mexico has no age-gated retirement visa. Adults of any age meeting consular monthly income or investment/savings balance thresholds qualify.',
-        },
-      ],
-    },
-  },
-
   colombia: {
     references: reviewSources('colombia'),
     ageEligibilityGuide: {
@@ -738,6 +642,10 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
 };
 
 export function getCountryDossierDetail(country: Country): CountryDossierDetail {
+  const row=six[country.id]
+  if(row)return {references:reviewSources(country.id),ageEligibilityGuide:{
+    eyebrow:'Residence eligibility',headline:'Confirm the route before comparing income',badgeText:'Check by route',
+    eligibleTitle:'Applicant and household evidence',eligibleItems:[{program:country.visa.retirementVisaName,detail:row.residence},{program:'Working remotely',detail:row.remote}]}}
   const curated = COUNTRY_DOSSIER_DETAILS[country.id];
   if (curated) {
     return curated;

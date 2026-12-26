@@ -1,3 +1,4 @@
+import {six,scenario} from './sixReviews'
 import { Country } from '../types';
 
 export interface RoutineCareProfile {
@@ -180,6 +181,24 @@ const ISLAND_OR_ARCHIPELAGO_IDS = new Set([
  * Generates comprehensive, empirical healthcare, emergency, and insurance intelligence for any of the 147 countries.
  */
 export function getCountryHealthcareProfile(country: Country): CountryHealthcareIntelligence {
+ const value=originalgetCountryHealthcareProfile(country)
+ const r=six[country.id]
+ if(!r)return value
+ const b=scenario(country.id)
+
+ const routine=value.routineCare
+ routine.publicSystemOverview=country.lifestyle.publicHealthcareAccess
+ routine.pharmacyAndPrescriptions='Bring prescriptions with generic names and doses. Check local dispensing and import rules before travelling.'
+ routine.privateSystemOverview='Ask your insurer which nearby hospitals accept direct billing and whether admission requires a payment guarantee.'
+ routine.executiveSummary=r.safety
+ value.insurance.publicHealthcareEligibility=country.lifestyle.publicHealthcareAccess
+ value.insurance.visaInsuranceDetails='Confirm policy duration, coverage and exclusions with the issuing consulate. '+r.check
+ value.emergencyServices.emergencyActionChecklist=['Call for urgent help when needed. Save local numbers before travel.','Keep your address, medication list and emergency contacts available offline.','Contact your insurer as soon as practical.']
+ value.emergencyServices.erTriageAndAdmissionProtocol='In an emergency, seek care immediately. Ask the facility about admission and payment procedures.'
+
+ return value
+}
+function originalgetCountryHealthcareProfile(country: Country): CountryHealthcareIntelligence {
   const score = country.lifestyle.healthcareScore;
   const baseMonthlyUSD = country.costOfLiving.healthcareMonthlyUSD;
   const isIsland = ISLAND_OR_ARCHIPELAGO_IDS.has(country.id);
@@ -475,7 +494,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   const th=country.id==='thailand';
   const es=country.id==='spain';
   const pt=country.id==='portugal'||es;
-  const review=['malaysia','greece','colombia'].includes(country.id);
+  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id);
   if(es||th||review){
     for(const [i,t] of insuranceTiers.entries()){
       const amount=i?'Request a quote':'Check eligibility';

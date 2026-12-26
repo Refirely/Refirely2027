@@ -1,0 +1,334 @@
+{
+  "mexico": {
+    "name": "Mexico",
+    "landmark": "Guanajuato",
+    "currency": "MXN",
+    "residence": "Toronto gives an example of monthly tax-free employment or pension income above CAD 4,610 over six months. Its temporary residence page also lists other ways to qualify. This is a local example, never a worldwide minimum.",
+    "remote": "Treat a visitor waiver, a temporary resident visa and permission to work as three separate questions. Confirm the employer’s location, who pays and whether the assignment involves Mexican clients.",
+    "check": "Replace the claim of automatic conversion after four years. Check the application, eligibility and timing with INM. A pensioner may have a separate route to permanent residence.",
+    "visa": "Check consulate",
+    "cities": [
+      {
+        "name": "Mérida",
+        "text": "Price cooling in the hottest billing period. Check water storage, a backup internet connection and travel time to specialist care."
+      },
+      {
+        "name": "Mexico City",
+        "text": "Compare an unfurnished annual lease with a furnished monthly rental in the same neighbourhood. Include building fees and test the commute during rush hour."
+      }
+    ],
+    "costCheck": "Use PROFECO’s grocery tool for matching package sizes and dates. Obtain independent local rent quotes and CFE tariff bands. Retire the inherited USD 2,800 universal visa threshold.",
+    "emergency": "911",
+    "safety": "Use indoor ATMs during daylight. Check state-level travel guidance before planning a road journey. Confirm the hospital’s payment policy before relying on direct insurance billing.",
+    "refs": [
+      {
+        "label": "Toronto consulate",
+        "url": "https://consulmex.sre.gob.mx/toronto/en/servicesforeigners/visas?view=article&id=233:temporary-resident&catid=53"
+      },
+      {
+        "label": "Mexican embassy",
+        "url": "https://embamex.sre.gob.mx/finlandia/index.php/traveling/visas"
+      },
+      {
+        "label": "PROFECO prices",
+        "url": "https://qqp.profeco.gob.mx/"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/mexico/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+      }
+    ],
+    "limits": [
+      800,
+      275,
+      110,
+      180,
+      120,
+      265,
+      1100,
+      160
+    ]
+  },
+  "costa-rica": {
+    "name": "Costa Rica",
+    "landmark": "Arenal Volcano",
+    "currency": "CRC",
+    "residence": "Article 81 of Law 8764 specifies at least USD 1,000 a month in stable, permanent pension income from abroad. Article 82 describes a separate USD 2,500 rentista route. Check the consolidated law and filing guidance.",
+    "remote": "The tourism board lists USD 3,000 net monthly income for an individual and USD 4,000 with dependants. It calls for medical coverage of at least USD 50,000. Confirm the application checklist for each family member.",
+    "check": "Confirm when CCSS registration starts and which proof is needed at renewal. A nomad’s insurance policy and a resident’s social insurance obligations serve different purposes.",
+    "visa": "USD 1,000 pension",
+    "cities": [
+      {
+        "name": "Central Valley",
+        "text": "INCOFER lists weekday fares of CRC 550 between San José and Heredia and CRC 710 between San José and Cartago. Forty single trips cost CRC 22,000 or CRC 28,400 respectively."
+      },
+      {
+        "name": "Guanacaste",
+        "text": "Test a dry-season and a wet-season lease. Include a last-mile transport quote, water reliability, cooling and a backup plan for medical appointments."
+      }
+    ],
+    "costCheck": "Use ordinary fares until senior eligibility is confirmed. Price comparable leases separately by region. Check ARESEP tariffs for the actual bus route before adding them to the budget.",
+    "emergency": "911",
+    "safety": "Check ambulance coverage outside urban centres. Keep valuables out of parked vehicles and test the daytime route to the nearest emergency department.",
+    "refs": [
+      {
+        "label": "Law 8764, arts. 80–82",
+        "url": "https://www.acnur.org/fileadmin/Documentos/BDL/2009/7261.pdf"
+      },
+      {
+        "label": "Tourism board",
+        "url": "https://www.visitcostarica.com/digital-nomads"
+      },
+      {
+        "label": "Heredia train",
+        "url": "https://www.incofer.go.cr/transporte-de-personas/ruta-san-jose-heredia-alajuela/"
+      },
+      {
+        "label": "Cartago train",
+        "url": "https://www.incofer.go.cr/transporte-de-personas/ruta-san-jose-cartago/"
+      },
+      {
+        "label": "Bus regulator",
+        "url": "https://aresep.go.cr/autobus/tarifas/"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
+      }
+    ],
+    "limits": [
+      950,
+      350,
+      140,
+      200,
+      150,
+      310,
+      1300,
+      170
+    ]
+  },
+  "panama": {
+    "name": "Panama",
+    "landmark": "Casco Viejo, Panama City",
+    "currency": "USD",
+    "residence": "The embassy describes a verifiable pension of USD 1,000 a month, plus USD 250 per qualifying dependant. Ask a Panamanian immigration lawyer which pension letters and authentication steps apply in the issuing country.",
+    "remote": "Keep employment separate from pension eligibility. Confirm the remote-worker category, foreign income, insurance and duration directly with migration authorities before making a work-rights claim.",
+    "check": "Hold the lower pension figure linked to property ownership until the current official rule and title conditions are documented. Use the standard pension example in the meantime.",
+    "visa": "USD 1,000 pension",
+    "cities": [
+      {
+        "name": "Panama City",
+        "text": "Metro’s published base tariff of B/. 0.35 gives B/. 14 for 40 single rides. The B/. 0.24 special fare gives B/. 9.60 only with eligibility and the required card. Check the line and transfers."
+      },
+      {
+        "name": "Boquete",
+        "text": "Compare a central home with a hillside rental. Include travel to David, specialist care, a driver or car, and a rainy-season backup for internet and access."
+      }
+    ],
+    "costCheck": "Verify the current line-specific fare before using it in a city total. Obtain a separate quote for chronic conditions and an annual lease with maintenance included.",
+    "emergency": "103 / 911",
+    "safety": "Call 103 for an ambulance or 911 for emergencies. Specialist access outside the capital can be limited. Map the journey to an appropriate clinic before choosing a home.",
+    "refs": [
+      {
+        "label": "Embassy pension guide",
+        "url": "https://www.embassyofpanama.org/retire-in-panama"
+      },
+      {
+        "label": "Migration service",
+        "url": "https://www.migracion.gob.pa/home/procesosmigratorios/permisosmigratorios/"
+      },
+      {
+        "label": "Metro tariff",
+        "url": "https://elmetrodepanama.com/tarifa-del-metro/"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/panama/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/panama/safety-and-security"
+      }
+    ],
+    "limits": [
+      1000,
+      300,
+      150,
+      190,
+      130,
+      230,
+      1350,
+      180
+    ]
+  },
+  "italy": {
+    "name": "Italy",
+    "landmark": "Rialto Bridge, Venice",
+    "currency": "EUR",
+    "residence": "The Los Angeles consulate excludes income from work for elective residence. It asks for evidence of independent resources and tax records. Confirm the applicant’s consulate, housing documents and requirements for a spouse.",
+    "remote": "New York distinguishes independent digital nomads from employees working remotely. Its guidance targets highly specialised work. Check experience, qualifications, employer evidence and insurance separately.",
+    "check": "The New York page dates its EUR 24,789 example to 2024. Verify the current statutory calculation before publishing a number. Never apply that example to elective residence.",
+    "visa": "Independent income",
+    "cities": [
+      {
+        "name": "Lecce",
+        "text": "Compare year-round contracts with temporary listings. Ask for summer availability, building charges, electricity history and the cost of furnishing a long-term home."
+      },
+      {
+        "name": "Abruzzo",
+        "text": "Choose a named town before quoting rent. Compare winter heating and access to a railway station, hospital and pharmacy. Check driving needs outside town."
+      }
+    ],
+    "costCheck": "Collect current local rental ranges from the revenue agency’s OMI zone data and cross-check contract type. Verify health registration by permit and region, plus pension treaty treatment.",
+    "emergency": "118",
+    "safety": "Call 118 for an ambulance. Check local health enrolment and private cover separately. Visitor health cards alone cannot establish long-term eligibility. Watch belongings at stations.",
+    "refs": [
+      {
+        "label": "Elective residence",
+        "url": "https://conslosangeles.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visa-type/elective-residency-visa/"
+      },
+      {
+        "label": "Nomad and remote work",
+        "url": "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/digital-nomad-remote-worker-visa/"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/italy/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+      }
+    ],
+    "limits": [
+      950,
+      325,
+      190,
+      170,
+      165,
+      300,
+      1300,
+      210
+    ]
+  },
+  "ecuador": {
+    "name": "Ecuador",
+    "landmark": "Quito and El Panecillo",
+    "currency": "USD",
+    "residence": "Hold the inherited USD 1,380 pension figure. Obtain the current Jubilado rule, wage reference, proof of pension and dependant additions directly from the issuing authority before offering an eligibility calculation.",
+    "remote": "Ecuador Travel describes foreign income of three unified basic salaries per month over the prior three months, or 36 per year. Confirm the applicable wage and the evidence of foreign work at filing.",
+    "check": "Keep the remote rentista calculation separate from retirement. A tourist entry allowance depends on the passport and cannot establish long-stay or work eligibility.",
+    "visa": "Check wage rule",
+    "cities": [
+      {
+        "name": "Cuenca",
+        "text": "Test the effect of altitude with a clinician before committing to a lease. Ask whether the preferred hospital requires a card guarantee. Check backup power for remote work."
+      },
+      {
+        "name": "Salinas",
+        "text": "Price an annual coastal rental separately from holiday lets. Check building charges, air conditioning, water supply and access to specialist care."
+      }
+    ],
+    "costCheck": "INEC recorded a national basic family basket of USD 838.28 in November 2026. It is a household reference. Do not divide it into a single retiree budget or add rent without inspecting the basket.",
+    "emergency": "911",
+    "safety": "Review current regional security restrictions before travel. Ask the insurer about evacuation and hospital guarantees. SBU means the unified basic salary used by the official guidance.",
+    "refs": [
+      {
+        "label": "Remote work guidance",
+        "url": "https://ecuador.travel/digital-nomad/"
+      },
+      {
+        "label": "INEC family basket",
+        "url": "https://www.ecuadorencifras.gob.ec/canasta-familiar-basica-de-consumo-cfbc/"
+      },
+      {
+        "label": "UK entry example",
+        "url": "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/ecuador/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/ecuador/safety-and-security"
+      }
+    ],
+    "limits": [
+      600,
+      240,
+      90,
+      160,
+      110,
+      200,
+      820,
+      120
+    ]
+  },
+  "france": {
+    "name": "France",
+    "landmark": "Paris and the Seine",
+    "currency": "EUR",
+    "residence": "Service Public lists EUR 18,023.34 net annually for a single visitor residence card applicant. Its page was verified on 1 December 2026. Confirm the amount at filing and distinguish the entry visa from renewal.",
+    "remote": "The visitor route requires a commitment against working in France. A self-employed applicant should investigate the entrepreneur or liberal profession route and demonstrate a viable activity. Employees need a separate review.",
+    "check": "Check acceptable evidence, medical insurance, housing, dependants and any nationality-specific rules. Never substitute the site’s inherited US-dollar conversion for the official euro figure.",
+    "visa": "EUR 18,023.34 net/year",
+    "cities": [
+      {
+        "name": "Dordogne",
+        "text": "Check winter heating, car ownership, distance to specialist care and a reliable broadband connection. Shortlist homes within a practical drive of a larger town."
+      },
+      {
+        "name": "Montpellier",
+        "text": "Use local transit tariffs. As a separate Paris-region example, 40 full-price metro rides at EUR 2.55 cost EUR 102. Forty bus or tram rides at EUR 2.05 cost EUR 82. Airport exceptions apply."
+      }
+    ],
+    "costCheck": "Annual amount divided by 12 and rounded to cents. Compare long-term rents by dwelling size. Account for building charges, supplementary healthcare and applicable pension treaties.",
+    "emergency": "112",
+    "safety": "Use 112 for emergencies. Verify reimbursement and registration before budgeting out-of-pocket costs. Keep bags secure on public transport and in stations.",
+    "refs": [
+      {
+        "label": "Visitor permit",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en"
+      },
+      {
+        "label": "Independent work",
+        "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795?lang=en"
+      },
+      {
+        "label": "Paris rail",
+        "url": "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-metro-train-rer"
+      },
+      {
+        "label": "Paris bus",
+        "url": "https://www.iledefrance-mobilites.fr/en/titres-et-tarifs/detail/ticket-bus-tram"
+      },
+      {
+        "label": "Medical care",
+        "url": "https://www.gov.uk/foreign-travel-advice/france/health"
+      },
+      {
+        "label": "Safety",
+        "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+      }
+    ],
+    "limits": [
+      1250,
+      375,
+      210,
+      175,
+      190,
+      350,
+      1650,
+      230
+    ]
+  }
+}

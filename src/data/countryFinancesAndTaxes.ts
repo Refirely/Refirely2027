@@ -686,7 +686,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
-  const review=['malaysia','greece','colombia'].includes(id);
+  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(id);
   if(review){
     taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
       ['Pensions','Identify the payer','Separate public service pensions from private plans. Compare source taxation, local rules and any treaty relief.'],

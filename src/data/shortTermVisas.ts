@@ -1,3 +1,4 @@
+import {six} from './sixReviews'
 import { ShortTermVisaOption } from '../types';
 
 export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
@@ -813,3 +814,16 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
     },
   ],
 };
+
+for(const [id,r] of Object.entries(six)){
+ if(!r) continue
+ SHORT_TERM_VISA_DATABASE[id]=SHORT_TERM_VISA_DATABASE[id].map(v=>{
+  const remote=/nomad|remote|libérale/i.test(v.name)
+  const visit=/tourist|scout|schengen|fmm/i.test(v.name)
+  return {...v,name:remote?'Remote work eligibility':visit?'Short visit by passport':v.name,
+   allowedActivities:remote?r.remote:visit?'Check visitor restrictions. Confirm work rights separately.':r.residence,
+   financialRequirement:remote?r.remote:visit?'Verify proof of means for your passport.':r.visa,
+   incomeThresholdUSD:remote&&id==='costa-rica'?3000:0,estimatedCost:'Check the issuing office fee schedule',
+   duration:'Verify permitted stay for the selected route',keyConditions:[visit?'Check passport validity and entry conditions.':remote?r.remote:r.check]}
+ })
+}

@@ -3,12 +3,15 @@ from pathlib import Path
 import json,sys
 src=Path('tools/portugal-atlas.py').read_text()
 cid=json.load(open(sys.argv[1]))['country']['id']
-name=cid.title()
-currency={'spain':'EUR','colombia':'COP','malaysia':'MYR','greece':'EUR','thailand':'THB'}[cid]
+if cid=='costa-rica':src=src.replace('data=json.load(open(sys.argv[1]))',"data=json.loads(open(sys.argv[1]).read().replace('₡','CRC'))")
+extra=json.load(open('src/data/sixReviews.json')).get(cid)
+name=cid.replace('-',' ').title()
+currency=extra['currency'] if extra else {'spain':'EUR','colombia':'COP','malaysia':'MYR','greece':'EUR','thailand':'THB'}[cid]
 def local(s):
  return s.replace('PORTUGAL',name.upper()).replace('Portugal',name).replace('portugal',cid).replace('in Portuguese','in the local language').replace('winter visit','trial stay').replace("'EUR'",repr(currency)).replace("'euros'","'local currency'").replace('Two ways to live on the Atlantic','Retiring or working remotely?').replace('Lisbon by Deensel  /  Crop  /  CC BY 2.0','ReFIREly').replace("b.linkURL('https://creativecommons.","#b.linkURL('https://creativecommons.").replace("b.linkURL('https://commons.","#b.linkURL('https://commons.")
 layout=local(src[:src.index('def prepare()')])
-layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,author if cid=='colombia' else author+'   /   Wikimedia Commons   /   cropped photo',9,white,'Body',width=390)
+if extra:layout=layout.replace("'ReFIREly',9,white","('SAMPLE' if sample else 'PRIVATE REVIEW'),9,white")
+layout=layout.replace(" #b.linkURL('https://creativecommons.", """ txt(46,846,author if extra or cid=='colombia' else author+'   /   Wikimedia Commons   /   cropped photo',9,white,'Body',width=390)
  txt(566,846,lic,9,white,'Bold','right')
  if photo:b.linkURL(photo,(46,10,440,29),relative=0,thickness=0)
  if licurl:b.linkURL(licurl,(460,10,570,29),relative=0,thickness=0)
@@ -20,7 +23,7 @@ def illustration(y,idx):
  box(0,y,612,173,t)
  cities=[v['name'].split(' (')[0] for v in c['topCities'][:3]]
  dishes=[v['name'] for v in data['countryFoodAndGastronomy']['nationalDishes'][:3]]
- if not dishes:dishes={'greece':['Spanakopita','Fasolada','Moussaka'],'colombia':['Arepas','Ajiaco','Bandeja paisa']}[cid]
+ if not dishes:dishes={'panama':['Sancocho','Carimañolas','Arroz con pollo'],'france':['Ratatouille','Cassoulet','Galettes'],'ecuador':['Locro de papa','Bolón de verde','Encebollado'],'greece':['Spanakopita','Fasolada','Moussaka'],'colombia':['Arepas','Ajiaco','Bandeja paisa']}[cid]
  labels={7:('Money in '+name,[currency,'Transfer fees','Net deposit']),8:('A care plan for '+name,['Clinic','Pharmacy','Hospital']),9:('Dishes to explore in '+name,dishes),10:('Places to compare in '+name,cities),11:('Meeting people in '+name,['Local groups','Shared interests','Public venues'])}
  title,items=labels[idx]
  assert len(items)==3
@@ -44,10 +47,15 @@ def illustration(y,idx):
     dot(x+k*16,h-11,8,cc);box(x+k*16-10,h,20,16,cc,7)
   txt(x,y+148,label,12,navy,'Bold','center',164)
 
+if extra:
+ ignore.update(['groceriesIndex','minimumIncomeUSD','remoteWorkVisaIncomeUSD','allowedToWork','processingMonths'])
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
+if extra:ignore.add('incomeThresholdUSD')
 review=data.get('review',{})
 info=json.load(open('src/data/guideCredits.json')).get(cid)
-if info:
+if extra:
+ author,lic,photo,licurl=extra['landmark']+' · ReFIREly','AI illustration','',''
+elif info:
  author,lic,photo,licurl,_=info
 elif review:
  photo,author,lic,licurl=map(review.get,['image','credit','licenseName','license'])
@@ -86,7 +94,7 @@ def build(entries):
  b=Canvas(output if entries else io.BytesIO(),pagesize=(W,H),pageCompression=1)
  b.setTitle(name+' Master v1.0 | ReFIREly');b.setAuthor('ReFIREly');toc=[]
  cover();contents(entries)
- special('Two ways to live in '+name,'Use these monthly estimates as starting points in US dollars. Compare like for like before choosing a long lease or furnished stay.',1,'Compare the costs of retirement and working remotely')
+ special('Two ways to live in '+name,'Illustrative limits in US dollars. City amounts are spending tests, not market rents. Get dated quotes before committing.' if extra else 'Use these monthly estimates as starting points in US dollars. Compare like for like before choosing a long lease or furnished stay.',1,'Compare the costs of retirement and working remotely')
  stats(202,[('Retiree',money(single),'One adult per month'),('Remote worker',money(burn),'One adult per month'),('Couple',money(pair),'Retirement budget')])
  txt(46,355,'Compare monthly plans',18,navy,'Display')
  bars(391,[('One retiree',single),('Remote worker',burn),('Retired couple',pair)])
@@ -100,8 +108,10 @@ def build(entries):
  txt(46,353,'Savings to fund one year’s spending repeatedly',17,navy,'Display',width=520)
  bars(390,[(f'{v}% withdrawal',round(single*1200/v)) for v in (3,3.5,4)])
  steps(570,[('Subtract reliable income','Deduct annual pension income after tax from annual spending. Divide the gap by the withdrawal rate as a decimal.'),('Check the risk','These are illustrations, not guaranteed returns. A market decline early in retirement could reduce your options.'),('Plan for irregular expenses','Budget separately for medical treatment, travel, deposits and permits.')],78);end()
- article(4,'Monthly price examples',blocks(cost,'Budget in US dollars'),'Compare individual prices with local quotes before signing a lease.')
- if review:article(4,'Budget in '+currency,pairs(localCurrencyPlan=review['plan'],eligibility=review['note']))
+ article(4,'Monthly spending limits' if extra else 'Monthly price examples',blocks(cost,'Budget in US dollars'),'Compare individual prices with local quotes before signing a lease.')
+ if extra:article(4,'Local checks before a lease',pairs(**{x['name']:x['text'] for x in extra['cities']},priceChecks=extra['costCheck']))
+ if review:article(4,'Your spending limits in USD' if extra else 'Budget in '+currency,pairs(localCurrencyPlan=review['plan'],eligibility=review['note']))
+ if extra:article(4,'How to test the budget',pairs(annualLease='Collect three current offers with the same lease length, floor area and furnishing. Compare the all-in monthly payment.',cityExamples='City amounts apply a zero, plus 150 or minus 100 US dollar test to one shared plan. Neighbourhood amounts vary the housing allowance in increments of USD 100. They do not rank areas by price.',food='Allow ten casual meals each month. The food chapter uses multiples of that per-meal limit for other choices. Replace these limits with actual menus.',health='Set aside a separate medical reserve. Premiums vary with age, benefits and underwriting. Request personal quotes before moving.'))
  special('Working remotely','Runway measures how long your savings can cover expenses if work pauses. Reserve money for deposits and emergencies separately.',5,'Remote work budget, connectivity and cash runway')
  stats(205,[('Monthly plan',money(burn),'One remote worker'),('Furnished rent',money(n['furnishedShortTermRentUSD']),'Monthly estimate'),('Coworking',money(n['coworkingMonthlyUSD']),'Monthly estimate')])
  txt(46,355,'How much cash buys time?',19,navy,'Display');bars(394,[(str(v)+' months',v*burn) for v in (1,3,6)])
@@ -114,6 +124,7 @@ def build(entries):
    steps(442,list(zip(['Before you arrive','During your first week','For the longer term'],tips)),109);end()
    article(i,{7:'Managing your money',8:'Finding care',9:'Eating locally',10:'Local transport',11:'Neighbours and community'}[i],blocks(data['country'+k],title))
   else:section(i,title,desc,blocks(data['country'+k],title))
+  if i==8 and extra:article(8,'Before an emergency',pairs(emergencyNumber=extra['emergency'],planning=extra['safety']))
   if i==8:article(i,'Getting urgent help',blocks(data['countryEmergencyHelp'],'Emergency help'))
   if i==10:article(i,'Solo travel',blocks(data['countrySoloFemaleTravel'],'Solo travel'))
   if i==11:
@@ -121,7 +132,7 @@ def build(entries):
    article(i,'Nightlife and adult entertainment',blocks(c['adultEntertainment'],'Evening plans'))
  section(12,'Questions before you move','Practical questions from the country guide',blocks(data['countryFaqs'],'Questions'))
  for i in range(5):form(i)
- refs=data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]
+ refs=data['countryDossierDetails']['references'] if extra else data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]
  for j in range(0,len(refs),7):
   start(14,'Source directory','Research links and planning assumptions' if not j else None)
   heading('Source directory','Select a source to open it. Confirm current requirements before acting on an estimate or rule.')

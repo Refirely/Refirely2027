@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import {ReadingFocus} from './ReadingFocus';
 import {supportsPaths,type Focus} from '../utils/readingPaths';
 import {getWorldCountryFlag} from '../data/userAccounts';
@@ -1041,7 +1042,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               Primary Visa Income
             </span>
             <span className="mt-1 block font-mono text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">
-              ${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo
+              {six[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`}
             </span>
             <span className="text-[11px] text-slate-500 truncate block">
               {country.visa.retirementVisaName}

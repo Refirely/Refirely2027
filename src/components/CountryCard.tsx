@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -414,7 +415,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
                   </span>
                 </div>
                 <span className="font-mono tabular-nums text-slate-900 font-bold shrink-0">
-                  {country.id==='malaysia'?'Capital by tier':`$${country.visa.minimumIncomeUSD.toLocaleString()}/m`}
+                  {six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`$${country.visa.minimumIncomeUSD.toLocaleString()}/m`)}
                 </span>
               </div>
             ) : (

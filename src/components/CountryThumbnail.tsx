@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React, { useState, useEffect } from 'react';
 import { Country } from '../types';
 import { COUNTRY_LANDMARK_PHOTOS, CountryPhotoConfig } from '../data/countryLandmarkPhotos';
@@ -35,6 +36,11 @@ export function getCountryPhotoConfig(countryId: string, customImageUrl?: string
   gradientFallback: string;
   candidateUrls: string[];
 } {
+  const guide=six[countryId]
+  if(guide && !isAdminUploadedCustomImage(customImageUrl)){
+    const photoUrl='/guide-art/'+countryId+'-cover.png'
+    return {...DEFAULT_PHOTO,photoUrl, fallbackPhotoUrl:photoUrl,landmarkLabel:guide.landmark+' · AI illustration',candidateUrls:[photoUrl]}
+  }
   const curated = COUNTRY_LANDMARK_PHOTOS[countryId];
   const config = curated || DEFAULT_PHOTO;
 

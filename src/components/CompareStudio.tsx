@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React, { useState, useMemo, useEffect } from 'react';
 import { CommerceContext } from './CommerceContext';
 import { useApp } from '../context/AppContext';
@@ -1050,7 +1051,7 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          {m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`}
+                          {six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">

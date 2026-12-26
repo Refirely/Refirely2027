@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Country, ShortTermVisaOption } from '../types';
@@ -147,7 +148,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             {country.visa.retirementVisaName}
           </span>
           <span className="text-[11px] text-teal-800 font-mono font-bold mt-0.5 block">
-            {country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`} · Tier{' '}
+            {six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`)} · Tier{' '}
             {country.visa.difficultyRating}/5
           </span>
         </div>

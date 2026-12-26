@@ -1,3 +1,4 @@
+import {six} from './sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { Country } from '../types';
 
@@ -173,6 +174,7 @@ export interface DossierLicenseAudit {
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
   const plan=reviewPlans[country.id];
+  if(six[country.id] && plan)return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[plan.plan,'Private review. ReFIREly AI illustration. Historical prose and independent market evidence still require clearance.']}
   if(plan)return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
     plan.plan,
     'Illustrative spending limits, not observed averages or insurance quotes. Replace with local offers. FX: '+(country.id==='colombia'?'Colombian TRM 25 Dec 2026.':'ECB, 24 Dec 2026. Exchange rates available free at www.ecb.europa.eu.'),

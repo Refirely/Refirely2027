@@ -1,0 +1,32 @@
+import records from './sixReviews.json'
+import type {Country} from '../types'
+type Entry = typeof records.mexico
+export const six:Partial<Record<string,Entry>>=records
+export function scenario(id:string){
+ const r=six[id]!
+ const [rent,food,services,health,meals,other,furnished,desk]=r.limits
+ const solo=[rent,food,services,health,meals,other]
+ const pair=[rent+200,food*1.7,services+40,health*2,meals*2,other+120].map(Math.round)
+ const total=(v:number[])=>v.reduce((a,b)=>a+b,0)
+ const single=total(solo), couple=total(pair), work=single-rent+furnished+desk
+ return {rent,food,services,health,meals,other,furnished,desk,single,couple,work,
+ plan:`Illustrative monthly spending limits in US dollars. Rent, groceries, utilities, health reserve, meals out and other costs in that order. One adult: ${solo.join(' + ')} = ${single}. Two adults: ${pair.join(' + ')} = ${couple}. Remote work replaces rent with ${furnished} for furnished housing and adds ${desk} for a desk, giving ${work}. Get local quotes before relying on any allowance.`}
+}
+export function applyReview(c:Country):Country {
+ const r=six[c.id]
+ if(!r)return c
+ const b=scenario(c.id)
+ return {...c, sources:r.refs,
+ lifestyle:{...c.lifestyle,publicHealthcareAccess:'Verify enrolment, waiting periods and any contribution with the local health authority.',
+ healthcareSummary:r.safety}, costOfLiving:{...c.costOfLiving,monthlyBudgetSingleUSD:b.single,monthlyBudgetCoupleUSD:b.couple,
+ rent1BedCenterUSD:b.rent,rent1BedOutsideUSD:b.rent-150,utilitiesMonthlyUSD:b.services,healthcareMonthlyUSD:b.health,
+ mealInexpensiveUSD:Math.round(b.meals/10),groceriesIndex:0},
+ visa:{...c.visa,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
+ keyRequirements:[r.residence,r.remote],pathwayToPR:r.check},
+ topCities:c.topCities.map((x,i)=>({...x,monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
+}
+export const sixPlans=Object.fromEntries(Object.keys(records).map(id=>{
+ const r=six[id]!,b=scenario(id)
+ return [id,{credit:r.landmark+' · ReFIREly',image:'/guide-art/'+id+'-cover.png',licenseName:'AI illustration',license:'',fx:1,sha256:'',visa:r.visa,plan:b.plan,
+ note:r.residence+' '+r.check,groceries:b.food,refs:r.refs}]
+}))

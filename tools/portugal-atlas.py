@@ -46,7 +46,17 @@ def signature(x,y,r,color):
  def shape(*pts):poly([point(*p) for p in pts],color)
  def path(*pts):
   for s,t in zip(pts,pts[1:]):line(*point(*s),*point(*t),color,max(1,r*.14))
- if pattern=='tile':tile(x,y,r,color)
+ if pattern=='sun':
+  dot(x,y,r*.4,color)
+  for k in range(8):
+   a=k*pi/4;path((.56*cos(a),.56*sin(a)),(.86*cos(a),.86*sin(a)))
+ elif pattern=='arch':
+  path((-.75,.55),(-.75,-.18),(-.45,-.5),(0,-.65),(.45,-.5),(.75,-.18),(.75,.55))
+  path((-.95,.6),(.95,.6))
+ elif pattern=='waves':
+  for h in [-.3,.3]:path((-.94,h),(-.45,h-.25),(0,h),(.45,h+.25),(.94,h))
+ elif pattern=='diamond':path((0,-.86),(.62,0),(0,.86),(-.62,0),(0,-.86));dot(x,y,.18*r,color)
+ elif pattern=='tile':tile(x,y,r,color)
  elif pattern=='fan':
   for k in range(7):
    a=-pi+.18+k*.4
@@ -150,7 +160,7 @@ def illustration(y,idx):
    for k in range(4):circle(x+23+k*11,116,9,'#78B47F');circle(x+25+k*11,110,4,gold)
 
 def country_flag(x,top,height):
- width=height*(2 if c['id']=='malaysia' else 1.5)
+ width=height*{'malaysia':2,'costa-rica':5/3,'mexico':7/4}.get(c['id'],1.5)
  b.saveState();clip=b.beginPath();clip.roundRect(x,H-top-height,width,height,height*.12)
  b.clipPath(clip,stroke=0,fill=0)
  b.drawImage('public/guide-art/'+c['id']+'.png',x,H-top-height,width,height,mask='auto')
@@ -199,13 +209,13 @@ def cover(sample=False):
  b.drawImage(logo,40,H-83,148,51,mask='auto',preserveAspectRatio=True)
  txt(566,60,'THE RELOCATION SERIES     /     01',10,teal,'Bold','right')
  from pathlib import Path
- ratio=2 if c['id']=='malaysia' else 1.5
+ ratio={'malaysia':2,'costa-rica':5/3,'mexico':7/4}.get(c['id'],1.5)
  txt(39,177,'Portugal',82,navy,'Display',width=424)
  country_flag(566-52*ratio,114,52)
  txt(47,236,'Retirement & remote work',24,teal,'Book')
  txt(48,266,'A practical guide to choosing a home and planning your first year',12,muted)
  info=json.load(open('src/data/guideCredits.json')).get(c['id'])
- pic='public/guide-art/cartagena.png' if c['id']=='colombia' else 'public/guide-art/'+c['id']+'.jpg' if info else 'public/assets/countries/portugal.jpg'
+ pic='public/guide-art/'+c['id']+'-cover.png' if c['id'] in json.load(open('src/data/sixReviews.json')) else 'public/guide-art/cartagena.png' if c['id']=='colombia' else 'public/guide-art/'+c['id']+'.jpg' if info else 'public/assets/countries/portugal.jpg'
  from reportlab.lib.utils import ImageReader
  w,h=ImageReader(pic).getSize();scale=max(612/w,317/h)
  b.saveState();clip=b.beginPath();clip.rect(0,H-614,612,317);b.clipPath(clip,stroke=0)
@@ -560,7 +570,7 @@ def free_downloads():
  for j,title in enumerate(['Two ways to live in Portugal','Getting your bearings','Working remotely','Food and daily routines'],2):
   p=bytitle[title]
   sample.insert_pdf(master,from_page=p-1,to_page=p-1,links=False,annots=False,widgets=False)
-  page=sample[-1];page.add_redact_annot(fitz.Rect(0,817,612,864),fill=(1,.992,.973));page.apply_redactions()
+  page=sample[-1];page.add_redact_annot(fitz.Rect(0,817,612,864),fill=(.988,.988,.988));page.apply_redactions()
   raw=canvas()
   txt(46,839,'FREE PREVIEW    /    '+str(j)+' OF 6',9,teal,'Bold')
   txt(306,839,'MASTER PAGE    '+str(p),9,muted,'Bold','center')

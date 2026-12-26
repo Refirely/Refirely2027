@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
 import { Country } from '../types';
@@ -152,9 +153,9 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     ? `${country.visa.pathwayToPR} (confirm Lei Orgânica n.º 1/2026 transitional rules with a PT lawyer)`
     : country.visa.pathwayToPR;
 
-  const visaIncomeDisplay = isPortugal
+  const visaIncomeDisplay = six[country.id]?.visa || (isPortugal
     ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo floor (EUR 920 baseline; consulates may require higher buffers)`
-    : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`;
+    : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`);
 
   const topHubsSummary =
     country.topCities && country.topCities.length > 0
@@ -255,9 +256,9 @@ export function computeComparisonWinners(metrics: CountryComparisonMetrics[]): C
       slotIndex: sunIdx,
     },
     {
-      label: 'LOWEST VISA FLOOR',
+      label: metrics.some(m=>six[m.country.id])?'RESIDENCE CHECK':'LOWEST VISA FLOOR',
       countryName: metrics[visaIdx].country.name,
-      value: `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+      value: six[metrics[visaIdx].country.id]?.visa ?? `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
       slotIndex: visaIdx,
     },
   ];
@@ -626,7 +627,7 @@ function renderVisaAndHealthMiniStrip(metrics: CountryComparisonMetrics[]): Rend
       sub: 'Baseline reference; check consulate buffers',
       accent: '#7c3aed',
       valFn: (m: CountryComparisonMetrics) => m.country.visa.minimumIncomeUSD,
-      fmt: (v: number) => `$${Math.round(v).toLocaleString('en-US')}`,
+      fmt: (v: number) => !v?'Check route':`$${Math.round(v).toLocaleString('en-US')}`,
     },
     {
       title: 'Est. Visa Processing (Months)',

@@ -1,3 +1,4 @@
+import {applyReview} from './sixReviews'
 import { spainMonthly, spainSingle } from './spainCosts';
 import { Country } from '../types';
 import { ADDITIONAL_COUNTRIES } from './additionalCountries';
@@ -6,7 +7,7 @@ import { TIER_1_COUNTRIES } from './tier1Countries';
 import { TIER_2_AFRICA_COUNTRIES } from './tier2AfricaCountries';
 import { TIER_2_ASIA_OCEANIA_ATLANTIC_COUNTRIES } from './tier2AsiaOceaniaAtlanticCountries';
 
-export const INITIAL_COUNTRIES: Country[] = [
+const baseCountries: Country[] = [
   {
     id: 'portugal',
     name: 'Portugal',
@@ -6400,3 +6401,5 @@ export const INITIAL_COUNTRIES: Country[] = [
 
 
 
+
+export const INITIAL_COUNTRIES: Country[] = baseCountries.map(applyReview)

@@ -1,3 +1,4 @@
+import {six,scenario} from './sixReviews'
 import { spainRent } from './spainCosts';
 import { Country } from '../types';
 
@@ -979,6 +980,17 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
  * synthesizes an accurate, region-tailored housing profile from the Country's core data metrics.
  */
 export function getCountryHousingProfile(country: Country): CountryHousingProfile {
+ const value=originalgetCountryHousingProfile(country)
+ const r=six[country.id]
+ if(!r)return value
+ const b=scenario(country.id)
+
+ value.safeExpatNeighborhoods=value.safeExpatNeighborhoods.map((n,i)=>({...n,avgRent1BedUSD:b.rent+(i%3-1)*100,avgRent2BedUSD:b.rent+200+(i%3-1)*100}))
+ value.avgNationalRent2BedCenterUSD=b.rent+200
+
+ return value
+}
+function originalgetCountryHousingProfile(country: Country): CountryHousingProfile {
   const overlay = COUNTRY_HOUSING_OVERLAYS[country.id] || {};
 
   const rent1BedCenter = country.costOfLiving.rent1BedCenterUSD || 800;
@@ -1092,7 +1104,7 @@ export function getCountryHousingProfile(country: Country): CountryHousingProfil
     outlookSummary: `Steady rental market for long-term expat retirees. Excellent inventory is accessible outside the hyper-central tourist core, saving up to 30–45% on monthly rent.`,
   };
 
-  const reviewed=['greece','colombia','malaysia'].includes(country.id);
+  const reviewed=['greece','colombia','malaysia','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id);
   if(reviewed)Object.assign(marketTrends,{
    marketVelocity:'Compare similar properties by district',inventoryAvailability:'Check current listings',
    yearOverYearRentChange:'Obtain renewal terms in writing',

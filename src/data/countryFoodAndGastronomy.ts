@@ -1,3 +1,4 @@
+import {six,scenario} from './sixReviews'
 import { spainFoodUSD, spainMonthly } from './spainCosts';
 import { Country } from '../types';
 import {
@@ -1863,6 +1864,25 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
  * nationalDishes is empty, UI and SSR hide the dishes showcase cleanly.
  */
 export function getCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
+ const value=originalgetCountryGastronomyProfile(country)
+ const r=six[country.id]
+ if(!r)return value
+ const b=scenario(country.id)
+
+ const meal=Math.round(b.meals/10)
+ value.expatHurdles=value.expatHurdles.map(h=>({...h,
+  workaroundTip:/[$€]\d/.test(h.workaroundTip)?'Confirm the unit price, serving size and service charge before ordering.':h.workaroundTip,
+  description:/[$€]\d/.test(h.description)?'Check whether the quoted price includes local taxes and service.':h.description}))
+
+ value.nationalDishes=value.nationalDishes.map(v=>({...v,typicalCostUSD:meal,typicalCostLocalCurrency:"Check the current menu"}))
+ value.costsAndHygiene={...value.costsAndHygiene,produceWashingAdvice:'Use safe water to wash produce. Follow local public health guidance.',streetFoodOrMarketMealUSD:Math.round(meal/2),
+ casualRestaurantMealUSD:meal,midRangeDinnerForTwoUSD:meal*4,highEndFineDiningUSD:meal*6,
+ localBeerOrWineGlassUSD:Math.round(meal/3),specialtyCoffeeUSD:Math.round(meal/4),
+ groceriesVsDiningOutVerdict:'These are spending limits for planning. Check a dated menu and compare ten meals with your grocery allowance.'}
+
+ return value
+}
+function originalgetCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
   const existing = CURATED_GASTRONOMY_PROFILES[country.id];
   if (existing) {
     return existing;

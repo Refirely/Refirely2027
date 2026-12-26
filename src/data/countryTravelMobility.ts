@@ -1,3 +1,4 @@
+import {six,scenario} from './sixReviews'
 import { Country, CountryTravelMobility, RetireeActivity } from '../types';
 
 /**
@@ -618,6 +619,17 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
  * Activities & Domestic Mobility data for all 100 countries in the database.
  */
 export function getCountryTravelMobility(country: Country): CountryTravelMobility {
+ const value=originalgetCountryTravelMobility(country)
+ const r=six[country.id]
+ if(!r)return value
+ const b=scenario(country.id)
+
+ if(country.id==='mexico')value.domesticTransit.domesticAirAndFerries='Compare direct flights and intercity coaches including baggage and terminal transfers.'
+ if(country.id==='costa-rica')value.solo.solitaryDiningAndCafeCulture='Try a local soda for lunch. Check today’s casado menu and ask what is included.'
+
+ return value
+}
+function originalgetCountryTravelMobility(country: Country): CountryTravelMobility {
   // Check if a fully bespoke profile exists
   const existing = BESPOKE_TRAVEL_MOBILITY[country.id];
 

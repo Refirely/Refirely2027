@@ -1,3 +1,4 @@
+import {six} from '../data/sixReviews'
 import React from 'react';
 import { Country } from '../types';
 import { getCountryDossierFreshness } from '../utils/dossierFreshness';
@@ -175,14 +176,14 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         category: 'Financial Threshold (Single)',
         icon: <DollarSign className="w-4 h-4 text-emerald-600" />,
         detail: 'Minimum Monthly Passive Income',
-        requirement: singleIncome,
+        requirement: six[c.id]?.visa ?? singleIncome,
         notes: 'Verifiable via state pension, social security, annuity, or certified dividend yield.',
       },
       {
         category: 'Financial Threshold (Couple)',
         icon: <DollarSign className="w-4 h-4 text-indigo-600" />,
         detail: 'Spouse & Dependent Allowance',
-        requirement: coupleIncome,
+        requirement: c.id==='panama'?'USD 1,250 per month with one qualifying dependant':six[c.id]?'Confirm household evidence with the issuing office':coupleIncome,
         notes: 'Marriage certificate legalized with apostille required for spouse inclusion.',
       },
       {
