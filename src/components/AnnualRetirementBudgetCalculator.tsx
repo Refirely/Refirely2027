@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -71,7 +72,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   }
 
   // 2. Monthly Groceries
-  const baseGroceriesUSD = Math.round(country.costOfLiving.groceriesIndex * 7.5);
+  const baseGroceriesUSD = reviewPlans[country.id]?.groceries ?? Math.round(country.costOfLiving.groceriesIndex * 7.5);
   let monthlyGroceriesUSD = household === 'couple' ? baseGroceriesUSD * 1.75 : baseGroceriesUSD;
   if (groceryStyle === 'imported') {
     monthlyGroceriesUSD = Math.round(monthlyGroceriesUSD * 1.35);
@@ -291,7 +292,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
             Customize Lifestyle & Cost Parameters
           </span>
           <span className="text-xs text-slate-500">
-            Local CoL Index: <strong className="font-mono text-slate-900">{country.costOfLiving.groceriesIndex}</strong> (NYC=100)
+            {reviewPlans[country.id]?`Monthly grocery allowance · US$${baseGroceriesUSD}`:`Local CoL Index: ${country.costOfLiving.groceriesIndex} (NYC=100)`}
           </span>
         </div>
 

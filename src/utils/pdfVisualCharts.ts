@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { Country, ShortTermVisaOption } from '../types';
 import { COUNTRY_LANDMARK_PHOTOS } from '../data/countryLandmarkPhotos';
 import { CountryHealthcareIntelligence } from '../data/countryHealthcare';
@@ -258,7 +259,7 @@ async function fetchBestCountryPhoto(country: Country): Promise<{
 
   if (cfg?.photoUrl) candidates.push(cfg.photoUrl);
   if (cfg?.fallbackPhotoUrl) candidates.push(cfg.fallbackPhotoUrl);
-  if (country.imageUrl) candidates.push(country.imageUrl);
+  if (!reviewPlans[country.id] && country.imageUrl) candidates.push(country.imageUrl);
 
   for (const rawUrl of candidates) {
     const cleanUrl = rawUrl.startsWith('//') ? `https:${rawUrl}` : rawUrl;
@@ -1084,9 +1085,9 @@ export function renderBudgetDonutAndTiersChart(country: Country): RenderedVisual
   const rentEst = country.id==="portugal"?col.rent1BedCenterUSD:Math.min(col.rent1BedCenterUSD, Math.round(single * 0.56));
   const healthEst = country.id==='thailand' ? col.healthcareMonthlyUSD : Math.min(col.healthcareMonthlyUSD, Math.round(single * 0.22));
   const utilEst = Math.min(col.utilitiesMonthlyUSD, Math.round(single * 0.14));
-  const grocEst = Math.max(120, Math.round(col.groceriesIndex * 7.5));
+  const grocEst = reviewPlans[country.id]?.groceries ?? Math.max(120, Math.round(col.groceriesIndex * 7.5));
   const remaining = Math.max(100, single - rentEst - healthEst - utilEst - grocEst);
-  const diningEst = country.id==='thailand' ? Math.round(col.mealInexpensiveUSD * 10) : country.id==="portugal"?Math.round(80*1.0695):Math.round(remaining * 0.62);
+  const diningEst = reviewPlans[country.id] || country.id==='thailand' ? Math.round(col.mealInexpensiveUSD * 10) : country.id==="portugal"?Math.round(80*1.0695):Math.round(remaining * 0.62);
   const transitEst = Math.max(40, remaining - diningEst);
 
   const slices = [

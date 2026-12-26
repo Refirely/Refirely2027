@@ -235,9 +235,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-orange-900 via-amber-950 to-slate-900',
   },
   'colombia': {
-    photoUrl: '/assets/countries/colombia.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg/960px-El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg',
-    landmarkLabel: 'Cartagena de Indias Walled City',
+    photoUrl: "/assets/countries/colombia.jpg",
+    fallbackPhotoUrl: "/assets/countries/colombia.jpg",
+    landmarkLabel: "El Peñol de Guatapé",
     gradientFallback: 'from-rose-900 via-slate-900 to-indigo-950',
   },
   'comoros': {
@@ -439,9 +439,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-cyan-800 via-teal-950 to-slate-900',
   },
   'greece': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Oia_Sunset_4.jpg/960px-Oia_Sunset_4.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Santorini%2C_Oia_port%2C_sunset_%286247349000%29.jpg/960px-Santorini%2C_Oia_port%2C_sunset_%286247349000%29.jpg',
-    landmarkLabel: 'Santorini Oia & Caldera',
+    photoUrl: "/assets/countries/greece.jpg",
+    fallbackPhotoUrl: "/assets/countries/greece.jpg",
+    landmarkLabel: "Oia, Santorini",
     gradientFallback: 'from-teal-900 via-slate-900 to-cyan-950',
   },
   'greenland': {
@@ -679,9 +679,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-cyan-800 via-teal-950 to-slate-900',
   },
   'malaysia': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Kuala_Lumpur_Skyline_at_dusk.jpg/960px-Kuala_Lumpur_Skyline_at_dusk.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Kuala_Lumpur_Skyline_at_dusk_1.jpg/960px-Kuala_Lumpur_Skyline_at_dusk_1.jpg',
-    landmarkLabel: 'Kuala Lumpur Twilight Skyline',
+    photoUrl: "/assets/countries/malaysia.jpg",
+    fallbackPhotoUrl: "/assets/countries/malaysia.jpg",
+    landmarkLabel: "Kuala Lumpur at dusk",
     gradientFallback: 'from-teal-900 via-slate-900 to-cyan-950',
   },
   'maldives': {

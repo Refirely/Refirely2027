@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type {ArchiveOutput} from './archiveEdition';
 import {getCountryFinanceAndTaxProfile} from '../data/countryFinancesAndTaxes';
 import { jsPDF } from 'jspdf';
@@ -236,6 +237,13 @@ export function getStructuredVisaRows(c: Country) {
       ? 'O-A / LTR: Criminal background check + medical cert. DTV: Criminal record certificate MANDATORY since Aug 31, 2026 (plus 500k THB funds & activity proof)'
       : 'Police clearance and civil records as required by the relevant consulate';
 
+  const plan=reviewPlans[c.id];
+  if(plan)return [
+   ['Route',c.visa.retirementVisaName,plan.note],
+   ...c.visa.keyRequirements.slice(1).map((item,i)=>['Check '+(i+1),'Before application',item]),
+   ['Tax residence','Review separately',c.visa.taxStatus],
+   ['Longer stays','Confirm renewal terms',c.visa.pathwayToPR]
+  ];
   if(c.id==='thailand')return [
     ['Application','Non-Immigrant O-A','For retirement. Confirm the mission handling your residence.'],
     ['Minimum age','50 years','Check the O route or LTR separately.'],
@@ -1270,6 +1278,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
     doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,77.5+heroDrawH+3,{url:'https://creativecommons.org/licenses/by/2.0/'});
   }
+  const photoPlan=reviewPlans[country.id];
+  if(photoPlan&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink(photoPlan.credit+' (crop) | Commons',26,77.5+heroDrawH+3,{url:photoPlan.image});
+    doc.textWithLink(photoPlan.licenseName+' | creativecommons.org',117,77.5+heroDrawH+3,{url:photoPlan.license});
+  }
   if(country.id==='thailand'&&heroBanner){
     doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
     doc.textWithLink('Railay Beach 5 by kallerna (crop) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg'});
@@ -1298,7 +1312,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       value:
         country.id === 'portugal'
           ? `EUR 920 (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}) / mo`
-          : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`,
+          : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`,
       sub:
         country.id === 'portugal'
           ? 'D7 Passive Income'
@@ -1396,7 +1410,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   ];
 
   const rightSpecs: Array<[string, string]> = [
-    [['spain','portugal','thailand'].includes(country.id)?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
+    [['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
     ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
     ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
@@ -1501,7 +1515,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       'Primary Sources:',
       country.id === 'portugal'
         ? 'AIMA, Financas, EU, GPI, WHO (see Ch. 19C)'
-        : country.id==='spain'?'BOE, INE, Eurostat (see Ch. 19C)': 'Official Ministries, GPI, WHO (see Ch. 19C)',
+        : country.id==='spain'?'BOE, INE, Eurostat (see Ch. 19C)': reviewPlans[country.id]?'Planning inputs and sources (Ch. 19C)':'Official Ministries, GPI, WHO (see Ch. 19C)',
     ],
   ];
 
@@ -1610,7 +1624,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       body: [[
         `$${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString('en-US')}/mo`,
         `$${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString('en-US')}/mo`,
-        `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+        reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
         `${country.lifestyle.healthcareScore}/100`,
         `${country.lifestyle.safetyScore}/100`,
         `${country.lifestyle.walkabilityScore}/100`,
@@ -1701,7 +1715,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         `${visaEaseScore} / 100`,
         '70 / 100',
         `${visaEaseScore >= 70 ? '+' : ''}${visaEaseScore - 70} pts`,
-        `${country.visa.retirementVisaName} (${country.visa.difficultyRating}/5 difficulty; ~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo req.)`,
+        reviewPlans[country.id]?.note ?? `${country.visa.retirementVisaName} (${country.visa.difficultyRating}/5 difficulty; ~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo req.)`,
       ],
       [
         '5. Climate & Sunshine Comfort',
@@ -1885,26 +1899,26 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '02',
       'Consular Architecture & Long-Term Visa Pathways',
-      `Official legal requirements, statutory income thresholds, and procedural stages for ${country.name}`,
+      reviewPlans[country.id]?'Confirm route conditions, costs and processing time with the issuing authority.':`Official legal requirements, statutory income thresholds, and procedural stages for ${country.name}`,
       INDIGO_600,
       INDIGO_LIGHT
     );
 
-    embedVisual(renderVisaTimelineAndIncomeChart(country), 0.5, 4.5);
+    if(!reviewPlans[country.id])embedVisual(renderVisaTimelineAndIncomeChart(country), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
       head: [[
         'Primary Retirement Visa',
-        'Min. Passive Income',
+        reviewPlans[country.id]?'Financial test':'Min. Passive Income',
         'Processing Time',
         'Work Permitted',
         'Consular Difficulty',
       ]],
       body: [[
         sanitizePdfText(country.visa.retirementVisaName),
-        `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`,
+        reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`,
         `~${country.visa.processingMonths} months`,
         country.id === 'portugal'
           ? 'Permit Allows (Art. 83)*'
@@ -1991,8 +2005,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawChapterHeader(
       '02B',
-      '10-Point Consular Eligibility & In-Country Settlement Matrix',
-      `Detailed statutory benchmarks, spouse/dependent multipliers, and compliance rules for ${country.name}`,
+      reviewPlans[country.id]?'Consular Eligibility & In-Country Settlement Matrix':'10-Point Consular Eligibility & In-Country Settlement Matrix',
+      reviewPlans[country.id]?'Confirm dependant rules, evidence dates and permitted activities before applying.':`Detailed statutory benchmarks, spouse/dependent multipliers, and compliance rules for ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );
@@ -2142,17 +2156,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         [
           '1. 30-to-90 Day Scouting Trip',
           country.id==='spain'?'Visa exemption or Schengen visa, by passport':'Tourist Entry Waiver / e-Visa',
-          country.id==='spain'?'Check your passport and count Schengen days across all member states. Tax residence requires a separate assessment.':'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
+          reviewPlans[country.id]?'Check passport-specific limits. A short stay can have tax consequences.':country.id==='spain'?'Check your passport and count Schengen days across all member states. Tax residence requires a separate assessment.':'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
         ],
         [
           '2. Semi-Retired / Consulting Income',
           'Digital Nomad / Remote Work Visa',
-          country.id==='spain'?'Check permission for your contracts, employer and social security coverage before working.':'Legally continue earning overseas consulting, business, or remote employment income while living in-country.',
+          reviewPlans[country.id]||country.id==='spain'?'Check permission for your contracts, employer and social security coverage before working.':'Legally continue earning overseas consulting, business, or remote employment income while living in-country.',
         ],
         [
-          country.id==='spain'?'3. Repeat winter visits':'3. Seasonal Snowbird (Under 6 Mos/Yr)',
+          reviewPlans[country.id]||country.id==='spain'?'3. Repeat winter visits':'3. Seasonal Snowbird (Under 6 Mos/Yr)',
           country.id==='spain'?'Count 90 days in every rolling 180-day period.':'Temporary Visitor / Multiple-Entry Permit',
-          country.id==='spain'?'Visitor days and tax residence are separate tests. A multiple-entry visa does not reset your Schengen allowance.':'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
+          reviewPlans[country.id]?'Count permitted days and tax residence separately. Confirm each re-entry with immigration.':country.id==='spain'?'Visitor days and tax residence are separate tests. A multiple-entry visa does not reset your Schengen allowance.':'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
         ],
       ],
       theme: 'striped',
@@ -2323,7 +2337,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06',
       'Expat Health Insurance Tiers, Consular Rules & Pre-Existing Strategy',
-      ['portugal','spain','thailand'].includes(country.id)?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
+      ['portugal','spain','thailand','malaysia','colombia','greece'].includes(country.id)?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2434,7 +2448,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       VIOLET_LIGHT
     );
 
-    if(!['spain','portugal','thailand'].includes(country.id)) embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
+    if(!['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)) embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
@@ -2480,8 +2494,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     drawCalloutBox(
-      ['spain','portugal','thailand'].includes(country.id)?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
-      ['spain','portugal','thailand'].includes(country.id)?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
+      ['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
+      ['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
       TEAL_600,
       TEAL_LIGHT
     );
@@ -2535,13 +2549,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Total Baseline Living Budget (Single Retiree)',
           `$${singleMo.toLocaleString('en-US')} (${toLocalStr(singleMo)})`,
           `$${(singleMo * 12).toLocaleString('en-US')} / yr`,
-          country.id==='spain'?'Planning scenario in EUR 1,870. Replace rent and health reserves with personal quotes.':'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
+          reviewPlans[country.id]?'ReFIREly spending plan, not a market average. See chapter 19C for local inputs.':country.id==='spain'?'Planning scenario in EUR 1,870. Replace rent and health reserves with personal quotes.':'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
         ],
         [
           'Total Baseline Living Budget (Retired Couple)',
           `$${coupleMo.toLocaleString('en-US')} (${toLocalStr(coupleMo)})`,
           `$${(coupleMo * 12).toLocaleString('en-US')} / yr`,
-          'Shared 1-2 bedroom residence with combined household groceries, dining & insurance',
+          reviewPlans[country.id]?'Two adults sharing housing. Health reserves are not insurance quotes.':'Shared 1-2 bedroom residence with combined household groceries, dining & insurance',
         ],
         [
           'Central rent scenario (50 m2)',
@@ -2569,15 +2583,15 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         ],
         [
           'Fresh Markets & Local Groceries (Single / Couple)',
-          `$${Math.round(col.groceriesIndex * 7.5)} / $${Math.round(col.groceriesIndex * 7.5 * 1.75)}`,
-          `$${(Math.round(col.groceriesIndex * 7.5) * 12).toLocaleString('en-US')} / yr (Single)`,
+          `$${(reviewPlans[country.id]?.groceries ?? Math.round(col.groceriesIndex * 7.5))} / $${Math.round((reviewPlans[country.id]?.groceries ?? col.groceriesIndex * 7.5) * 1.75)}`,
+          `$${((reviewPlans[country.id]?.groceries ?? Math.round(col.groceriesIndex * 7.5)) * 12).toLocaleString('en-US')} / yr (Single)`,
           `Household grocery allowance. Adjust to your diet.`,
         ],
         [
-          ['spain','portugal','thailand'].includes(country.id)?'Health spending reserve':'Comprehensive Private Health Insurance',
+          ['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'Health spending reserve':'Comprehensive Private Health Insurance',
           `$${col.healthcareMonthlyUSD.toLocaleString('en-US')} (${toLocalStr(col.healthcareMonthlyUSD)})`,
           `$${(col.healthcareMonthlyUSD * 12).toLocaleString('en-US')} / yr`,
-          ['spain','portugal','thailand'].includes(country.id)?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
+          ['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
         ],
         [
           'Casual Restaurant Dining (Per Meal Benchmark)',
@@ -2609,7 +2623,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     );
 
     // Compute the 3 lifestyle configurations from AnnualRetirementBudgetCalculator
-    const calcBaseGroceries = Math.round(col.groceriesIndex * 7.5);
+    const calcBaseGroceries = (reviewPlans[country.id]?.groceries ?? Math.round(col.groceriesIndex * 7.5));
     const coastalSingleMo =
       col.rent1BedOutsideUSD +
       calcBaseGroceries +

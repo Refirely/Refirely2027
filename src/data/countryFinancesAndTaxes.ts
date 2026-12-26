@@ -176,36 +176,36 @@ const COUNTRY_BANKS_DATABASE: Record<
   },
   malaysia: {
     taxIdName: 'TIN (Nombor Pengenalan Cukai — LHDN)',
-    depositProtection: '250,000 MYR (~$57,000 USD) per depositor via PIDM (Perbadanan Insurans Deposit Malaysia)',
-    centralBankThreshold: '50,000 MYR+ (~$11,500 USD) cross-border transfers require a simple purpose-of-transfer code under Bank Negara Malaysia FEA rules',
+    depositProtection: "PIDM protects eligible deposits up to MYR 250,000 per depositor per member bank. Confirm the treatment of each deposit.",
+    centralBankThreshold: "Obtain the receiving bank’s reporting checklist before sending money. Property and investment transfers can have additional registration rules.",
     stateBank: {
       name: 'Maybank (Permodalan Nasional State-Linked) & BSN',
-      highlights: 'Malaysia’s flagship financial institution (Maybank2u / MAE app) and Bank Simpanan Nasional; top choice for MM2H fixed deposits.',
+      highlights: 'Check branch requirements for foreign residents and source-of-funds records.',
     },
     privateBank1: {
       name: 'CIMB Bank & Public Bank',
-      highlights: 'Premier private banking groups with high-yield MM2H fixed deposit rates (3.5%–4.1% p.a.), English apps, and ASEAN-wide fee-free ATMs.',
+      highlights: 'Compare account charges and transfer limits with the receiving branch.',
     },
     privateBank2: {
       name: 'HSBC Malaysia & Standard Chartered Malaysia',
-      highlights: 'International Premier banking allowing pre-arrival account opening from the US, UK, or Australia and instant global Premier transfers.',
+      highlights: 'Check foreign exchange spreads, card access and support when overseas.',
     },
   },
   greece: {
     taxIdName: 'AFM (Arithmos Forologikou Mitroou — Greek Tax Number)',
-    depositProtection: '€100,000 per depositor via TEKE (Hellenic Deposit and Investment Guarantee Fund - EU Directive)',
-    centralBankThreshold: '€10,000+ international wires require source-of-funds documentation for Golden Visa or property deeds',
+    depositProtection: "Check TEKE membership and coverage for your accounts. Standard eligible deposits generally have a EUR 100,000 limit per depositor per bank.",
+    centralBankThreshold: "Obtain the receiving bank’s reporting checklist before sending money. Property and investment transfers can have additional registration rules.",
     stateBank: {
       name: 'National Bank of Greece (NBG — Ethniki Trapeza)',
-      highlights: 'Greece’s oldest and most trusted historic national bank (founded 1841); offers non-resident digital onboarding via the NBG Mobile app.',
+      highlights: 'Check branch requirements for foreign residents and source-of-funds records.',
     },
     privateBank1: {
       name: 'Eurobank & Alpha Bank',
-      highlights: 'Leading private banks with dedicated International Clients / Non-Resident desks that allow opening an account without a local Greek phone number.',
+      highlights: 'Compare account charges and transfer limits with the receiving branch.',
     },
     privateBank2: {
       name: 'Piraeus Bank',
-      highlights: 'Largest branch footprint across Greek islands (Crete, Rhodes, Corfu, Cyclades) and Winbank English online portal.',
+      highlights: 'Check foreign exchange spreads, card access and support when overseas.',
     },
   },
   italy: {
@@ -278,19 +278,19 @@ const COUNTRY_BANKS_DATABASE: Record<
   },
   colombia: {
     taxIdName: 'NIT / RUT (Registro Único Tributario — DIAN)',
-    depositProtection: '50,000,000 COP (~$12,000 USD) per depositor via Fogafín (Fondo de Garantías de Instituciones Financieras)',
-    centralBankThreshold: 'All inbound wires for real estate or Investor/M-Visas MUST be registered with Banco de la República using Formulario 4 (Foreign Investment) to guarantee repatriation rights!',
+    depositProtection: "Verify institution, product and current limits with Fogafín before transferring funds.",
+    centralBankThreshold: "Obtain the receiving bank’s reporting checklist before sending money. Property and investment transfers can have additional registration rules.",
     stateBank: {
       name: 'Banco Agrario de Colombia (100% State-Owned)',
-      highlights: 'State bank with nationwide presence, while Bancolombia serves as the de facto national retail backbone.',
+      highlights: 'Check branch requirements for foreign residents and source-of-funds records.',
     },
     privateBank1: {
       name: 'Bancolombia',
-      highlights: 'Used by 80%+ of Colombian landlords and merchants; requires a Cédula de Extranjería (Residency ID) to open a local savings account.',
+      highlights: 'Compare account charges and transfer limits with the receiving branch.',
     },
     privateBank2: {
       name: 'Davivienda & Scotiabank Colpatria',
-      highlights: 'Davivienda ATM withdrawals offer high single-transaction limits (up to 2,000,000 COP) and strong international wire desks for property buyers.',
+      highlights: 'Check foreign exchange spreads, card access and support when overseas.',
     },
   },
   ecuador: {
@@ -686,6 +686,16 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
+  const review=['malaysia','greece','colombia'].includes(id);
+  if(review){
+    taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
+      ['Pensions','Identify the payer','Separate public service pensions from private plans. Compare source taxation, local rules and any treaty relief.'],
+      ['Savings','Preserve evidence','Keep pre-move statements and separate capital from dividends, gains and pension receipts.'],
+      ['Investments','Record cost basis','Keep acquisition dates, purchase costs and exchange records before moving a portfolio.'],
+      ['Remote work','Check payroll','Identify where duties are performed. Immigration permission does not settle social contributions or employer registration.'],
+      ['Reporting','Check both jurisdictions','Ask about foreign assets, withholding and credit deadlines in both countries.']
+    ].map(([category,applicableRateOrVerdict,detailedExplanation])=>({category,applicableRateOrVerdict,detailedExplanation,severity:'Progressive Worldwide Tax' as const})));
+  }
   const es=id==='spain';
   const pt = country.id === 'portugal'||es;
   const transferNote = 'Keep statements separating original savings from interest, gains and pension income. Moving cash alone does not determine its tax treatment. Check the source and date of each amount.';
@@ -774,18 +784,18 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     countryId: country.id,
     countryName: country.name,
     taxRegimeClassification,
-    headlineSummary: pt ? country.visa.taxStatus : `Comprehensive banking, cross-border remittance cost benchmarks, and expat retirement tax rules for relocating to ${country.name} (${country.currency}).`,
-    inboundRemittanceTaxedVerdict: pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
-    inboundRemittanceExplanation: pt?transferNote:inboundRemittanceExplanation,
+    headlineSummary: review||pt ? country.visa.taxStatus : `Comprehensive banking, cross-border remittance cost benchmarks, and expat retirement tax rules for relocating to ${country.name} (${country.currency}).`,
+    inboundRemittanceTaxedVerdict: review||pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
+    inboundRemittanceExplanation: review||pt?transferNote:inboundRemittanceExplanation,
     localTaxIdName,
     depositInsuranceLimit,
     centralBankReportingThreshold,
     averageMonthlyFxCostOn3000USD: 148,
     fintechCostOn3000USD: 16,
     banks,
-    accountOpeningChecklist,
-    remittanceChannels,
+    accountOpeningChecklist:review?['Request the bank’s current eligibility checklist.', 'Bring valid identification and accepted proof of address.', 'Ask which local tax ID and residence documents apply.', 'Prepare source-of-funds and tax residence evidence.', 'Confirm fees and remote access before funding the account.']:accountOpeningChecklist,
+    remittanceChannels:review?remittanceChannels.map(c=>({...c,typicalCostOn3000USD:'Quote required',idealUseCase:'Compare recipient amount after the spread, fixed fees and intermediary charges.'})):remittanceChannels,
     taxRulesMatrix,
-    savingStrategies,
+    savingStrategies:review?savingStrategies.slice(0,2).map((s,i)=>({...s,title:i?'Document incoming funds':'Compare transfer quotes',estimatedAnnualSavingsUSD:'Depends on the quote',description:i?transferNote:'Compare same-day quotes for the same destination account.',actionStep:i?'Retain statements and transaction confirmations.':'Compare the final amount delivered.'})):savingStrategies,
   };
 }

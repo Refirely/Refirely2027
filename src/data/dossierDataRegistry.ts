@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { Country } from '../types';
 
 export interface CanonicalExchangeRate {
@@ -25,10 +26,10 @@ export const CANONICAL_EXCHANGE_RATES: Record<string, CanonicalExchangeRate> = {
   'costa-rica': { rate: 520, symbol: '₡', code: 'CRC', name: 'Costa Rican Colón', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
   panama: { rate: 1.0, symbol: '$', code: 'USD', name: 'US Dollar', dateChecked: '2026-12-22', source: 'USD legal tender (1:1 peg)', verified: true },
   mexico: { rate: 18.2, symbol: '$', code: 'MXN', name: 'Mexican Peso', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
-  greece: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
+  greece: { rate: 0.9350163627863488, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB reference rates, ReFIREly conversion', verified: true },
   italy: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
-  malaysia: { rate: 4.65, symbol: 'RM', code: 'MYR', name: 'Malaysian Ringgit', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
-  colombia: { rate: 4050, symbol: 'COP $', code: 'COP', name: 'Colombian Peso', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
+  malaysia: { rate: 4.159046283309959, symbol: 'RM', code: 'MYR', name: 'Malaysian Ringgit', dateChecked: '2026-12-24', source: 'ECB reference rates, ReFIREly conversion', verified: true },
+  colombia: { rate: 3386.6, symbol: 'COP $', code: 'COP', name: 'Colombian Peso', dateChecked: '2026-12-25', source: 'Colombian TRM, datos.gov.co', verified: true },
   philippines: { rate: 56.5, symbol: '₱', code: 'PHP', name: 'Philippine Peso', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
   vietnam: { rate: 25400, symbol: '₫', code: 'VND', name: 'Vietnamese Dong', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
   france: { rate: 0.92, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-22', source: 'Needs live ECB/FX verification', verified: false },
@@ -171,6 +172,12 @@ export interface DossierLicenseAudit {
  * commercial license verification before paid distribution.
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
+  const plan=reviewPlans[country.id];
+  if(plan)return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
+    plan.plan,
+    'Illustrative spending limits, not observed averages or insurance quotes. Replace with local offers. FX: '+(country.id==='colombia'?'Colombian TRM 25 Dec 2026.':'ECB, 24 Dec 2026. Exchange rates available free at www.ecb.europa.eu.'),
+    plan.credit+' (crop), Wikimedia Commons, '+plan.licenseName+'. The photograph retains its own licence.'
+  ]};
   if(country.id==='thailand') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
     'Monthly THB plan for one / two: rent 18,000 / 24,000, food 7,500 / 13,000, services 2,700 / 3,600, health 12,000 / 24,000, meals 1,500 / 3,000 and travel 2,000 / 4,000. Total 43,700 / 71,600 before tax and irregular costs. Get individual quotes.',
     'Exchange rates are available free from www.ecb.europa.eu. ReFIREly calculated and rounded the cross rate. Scores and climate assumptions are editorial.',

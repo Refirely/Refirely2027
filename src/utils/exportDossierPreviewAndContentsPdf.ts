@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type {ArchiveOutput} from './archiveEdition';
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
@@ -298,7 +299,7 @@ export async function generateDossierContentsPdf(
     },
     {
       label: 'VISA BASELINE',
-      value: `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+      value: reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
       sub: cleanText(country.visa.retirementVisaName).slice(0, 24),
       accent: VIOLET_600,
       bg: VIOLET_LIGHT,
@@ -573,6 +574,12 @@ export async function generateDossierPreviewPdf(
     doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,bannerEndY+3.5,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
     doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,bannerEndY+3.5,{url:'https://creativecommons.org/licenses/by/2.0/'});
   }
+  const photoPlan=reviewPlans[country.id];
+  if(photoPlan&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink(photoPlan.credit+' (crop) | Commons',26,bannerEndY+3.5,{url:photoPlan.image});
+    doc.textWithLink(photoPlan.licenseName+' | creativecommons.org',117,bannerEndY+3.5,{url:photoPlan.license});
+  }
   if(country.id==='thailand'&&heroBanner){
     doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
     doc.textWithLink('Railay Beach 5 by kallerna (crop) | Wikimedia Commons',26,bannerEndY+3.5,{url:'https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg'});
@@ -743,10 +750,10 @@ export async function generateDossierPreviewPdf(
   doc.setFont(font, 'normal');
   doc.setFontSize(7.0);
   doc.setTextColor(...SLATE_700);
-  const visaSnippet =
+  const visaSnippet = reviewPlans[country.id]?.note ?? (
     country.id === 'portugal'
       ? `Track: ${country.visa.retirementVisaName}\nIllustration: EUR 920/month for one adult. Verify current evidence with your consulate. Check residence and citizenship requirements separately.`
-      : `Track: ${cleanText(country.visa.retirementVisaName)}\nMin. Income Baseline: $${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo (confirm consular checklist).\nPathway: ${cleanText(country.visa.pathwayToPR)}`;
+      : `Track: ${cleanText(country.visa.retirementVisaName)}\nMin. Income Baseline: $${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo (confirm consular checklist).\nPathway: ${cleanText(country.visa.pathwayToPR)}`);
   doc.text(doc.splitTextToSize(visaSnippet, halfW - 9).slice(0, 8), rx + 4.5, y2 + 12.2);
 
   // Teaser strip
@@ -758,7 +765,7 @@ export async function generateDossierPreviewPdf(
   doc.setFontSize(7.5);
   doc.setTextColor(...AMBER_600);
   doc.text(
-    `UNLOCKED IN FULL EDITION:  10-Point Consular Matrix, Apostille Checklist, Short-Stay Visas & Post-Arrival Deadlines (Ch. 02-03)`,
+    `UNLOCKED IN FULL EDITION:  Consular Matrix, Apostille Checklist, Short-Stay Visas & Post-Arrival Deadlines (Ch. 02-03)`,
     pageW / 2,
     y2 + 8.0,
     { align: 'center' }
@@ -813,7 +820,7 @@ export async function generateDossierPreviewPdf(
     4,
     'CH 08, 13C, 14 & 15',
     'Rental Benchmarks, Climate Curve & Safety Ratings',
-    ['spain','portugal','thailand'].includes(country.id)?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
+    ['spain','portugal','thailand','malaysia','colombia','greece'].includes(country.id)?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
     VIOLET_600
   );
 
@@ -921,7 +928,7 @@ export async function generateDossierPreviewPdf(
       head: [['What You Get', 'Free Preview (6p)', `Full Master Edition (${displayTotalPages}p)`]],
       body: [
         ['Hero Photo, Charts & Infographics', 'Curated highlights (11 visuals)', 'Complete visual suite (16+ visuals)'],
-        ['Visa, PR & Legal Matrices', 'Headline teaser only', 'Full 10-point matrix, Apostilles & short-stay tracks'],
+        ['Visa, PR & Legal Matrices', 'Headline teaser only', 'Full consular matrix, Apostilles & short-stay tracks'],
         ['Healthcare, ER & Insurance', '3-gauge overview', 'Hospital hubs, cash tariffs, policy tiers & triage'],
         ['Budget, Housing & Lease Law', 'Snapshot & rent chart', 'Reconciled bridge, lease clauses & caution zones'],
         ['Sources, Access Dates & Formulas', 'Summary notice', 'Clickable official URLs, diplomas & exact formulas'],

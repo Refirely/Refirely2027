@@ -57,6 +57,7 @@ export interface ListingPortal {
 
 export interface BrokerAndFeeStructure {
   whoPaysBrokerFee:
+    | 'Confirm before signing'
     | 'Landlord Strictly (0% for Tenant)'
     | 'Typically Landlord (confirm in writing)'
     | 'Tenant Pays (1 Month Rent)'
@@ -485,8 +486,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Tanjung Tokong & Gurney',
         city: 'George Town',
         districtType: 'Coastal & Beachfront',
-        avgRent1BedUSD: 460,
-        avgRent2BedUSD: 760,
+        avgRent1BedUSD: 525,
+        avgRent2BedUSD: 761,
         safetyRating: 88,
         walkabilityScore: 82,
         transitAccess: 'Rapid Penang buses, Grab, and short drive to the UNESCO World Heritage historic core.',
@@ -497,8 +498,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Mont Kiara',
         city: 'Kuala Lumpur',
         districtType: 'Diplomatic & Luxury',
-        avgRent1BedUSD: 620,
-        avgRent2BedUSD: 1050,
+        avgRent1BedUSD: 730,
+        avgRent2BedUSD: 1058,
         safetyRating: 89,
         walkabilityScore: 76,
         transitAccess: 'Ride-hailing (Grab) and highway links to central Kuala Lumpur.',
@@ -509,8 +510,8 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
         name: 'Bangsar & KL Sentral',
         city: 'Kuala Lumpur',
         districtType: 'Expat Favorite & Walkable',
-        avgRent1BedUSD: 520,
-        avgRent2BedUSD: 860,
+        avgRent1BedUSD: 597,
+        avgRent2BedUSD: 866,
         safetyRating: 85,
         walkabilityScore: 84,
         transitAccess: 'Direct LRT, MRT, and KLIA Ekspres rail link from KL Sentral.',
@@ -1091,6 +1092,13 @@ export function getCountryHousingProfile(country: Country): CountryHousingProfil
     outlookSummary: `Steady rental market for long-term expat retirees. Excellent inventory is accessible outside the hyper-central tourist core, saving up to 30–45% on monthly rent.`,
   };
 
+  const reviewed=['greece','colombia','malaysia'].includes(country.id);
+  if(reviewed)Object.assign(marketTrends,{
+   marketVelocity:'Compare similar properties by district',inventoryAvailability:'Check current listings',
+   yearOverYearRentChange:'Obtain renewal terms in writing',
+   keyNomadOrTourismPressure:'Compare annual leases with short stays over the same dates. Check furniture, building charges and utilities.',
+   outlookSummary:'Amounts are ReFIREly planning scenarios. Obtain at least three comparable listings and confirm the lease type.'
+  });
   // Broker and fees
   const brokerAndFees: BrokerAndFeeStructure = {
     whoPaysBrokerFee: overlay.brokerAndFees?.whoPaysBrokerFee || whoPaysBroker,
@@ -1146,7 +1154,11 @@ export function getCountryHousingProfile(country: Country): CountryHousingProfil
     avgMonthlyUtilitiesUSD: utilitiesMonthly,
     highSpeedInternetUSD: internetMonthly,
     marketTrends,
-    brokerAndFees,
+    brokerAndFees:reviewed?{...brokerAndFees,whoPaysBrokerFee:'Confirm before signing',
+     typicalBrokerCommission:'Get an itemised quote and identify the paying party.',
+     securityDepositRequirement:'Check local restrictions, permitted guarantees and return conditions.',
+     guarantorRequirements:'Confirm which documents and guarantees the owner accepts.',
+     utilityRegistrationProcess:'Record opening meter readings and who is liable for outstanding balances.'}:brokerAndFees,
     legalRules,
     safeExpatNeighborhoods: defaultSafeNeighborhoods,
     areasToAvoidOrCaution: defaultAreasToAvoid,

@@ -1860,7 +1860,7 @@ async function renderPortraitPromoToDataUrl(
     ctx.fillStyle = '#334155';
     ctx.textAlign = 'center';
     ctx.fillText(
-      `🏠 Outside Center 1-Bed: $${cd.rentOutside}/mo   ·   🍽️ Local Meal: $${cd.mealInexpensive}   ·   🛒 Groceries Index: ${cd.groceriesIndex}/100`,
+      `🏠 Outside Center 1-Bed: $${cd.rentOutside}/mo   ·   🍽️ Local Meal: $${cd.mealInexpensive}   ·   🛒 Groceries Index: ${cd.groceriesIndex?cd.groceriesIndex+'/100':'N/A'}`,
       width / 2,
       stripY + (isStory ? 38 : 28)
     );

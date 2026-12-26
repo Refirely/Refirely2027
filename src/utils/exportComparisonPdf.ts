@@ -1328,7 +1328,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       ['Rent — 1-Bed Outside Center', ...metrics.map(m => `${fmtUsd(m.country.costOfLiving.rent1BedOutsideUSD)} / mo`)],
       ['Rent — 2-Bed Center (avg)', ...metrics.map(m => `${fmtUsd(m.housing.avgNationalRent2BedCenterUSD)} / mo`)],
       ['Monthly Utilities (avg)', ...metrics.map(m => `${fmtUsd(m.country.costOfLiving.utilitiesMonthlyUSD)} / mo`)],
-      ['Groceries Index (NYC = 100)', ...metrics.map(m => `${m.country.costOfLiving.groceriesIndex} / 100`)],
+      ['Groceries Index (NYC = 100)', ...metrics.map(m => m.country.costOfLiving.groceriesIndex ? `${m.country.costOfLiving.groceriesIndex} / 100` : '—')],
       ['Meal (Inexpensive Diner)', ...metrics.map(m => `$${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}`)],
       ['High-Speed Fiber & Monthly Cost', ...metrics.map(m => `${m.nomad.verifiedInternetMbps} Mbps median (~${fmtUsd(m.housing.highSpeedInternetUSD)}/mo)`)],
 

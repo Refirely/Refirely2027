@@ -258,3 +258,7 @@ Download review only, pending owner approval. Legacy client analytics mix 17 bun
 - [Colombia, Malaysia and Greece research](ops/colombia-malaysia-greece.md) started. Fifteen private baseline PDFs passed nonempty-page checks. Each general edition contains 137 in-range internal links. Chapter accuracy, factual review and licensing remain open.
 
 Final Firebase build index-D82myjlP.js verified on all 12 route checks. Signed-out Pricing remained on Sign in to join after logout and all three purchase buttons appeared. The general PDF contents check matched 34 section title prefixes and starting page numbers against each destination in all three private editions. Standalone preview/index parity, legal and factual review still pending.
+
+## 2026-12-26 • Colombia, Malaysia and Greece v2.8
+
+Firebase country pages verified on apex and www. Three private Masters and six companions passed 34-section checks. [Review, source limits and persona proposal](ops/colombia-malaysia-greece.md). Sales withheld pending evidence and approval.

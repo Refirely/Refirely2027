@@ -147,7 +147,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             {country.visa.retirementVisaName}
           </span>
           <span className="text-[11px] text-teal-800 font-mono font-bold mt-0.5 block">
-            Min. ${country.visa.minimumIncomeUSD.toLocaleString()}/mo · Tier{' '}
+            {country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`} · Tier{' '}
             {country.visa.difficultyRating}/5
           </span>
         </div>
@@ -164,21 +164,21 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-emerald-500" />
             <strong className="text-teal-950 block mb-0.5">Winter Snowbirding (2–6 Mos):</strong>
             <span>
-              Use Tourist Waivers or e-Visas. Avoids local tax residency and requires zero Apostille police certificates.
+              {['malaysia','colombia','greece'].includes(country.id)?'Check visa eligibility, permitted days and tax ties before planning repeat visits.':<>Use Tourist Waivers or e-Visas. Avoids local tax residency and requires zero Apostille police certificates.</>}
             </span>
           </div>
           <div className="relative overflow-hidden p-3 bg-white rounded-xl border border-indigo-200/80 shadow-2xs">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-violet-500" />
             <strong className="text-indigo-950 block mb-0.5">Pre-Retirement Remote Work:</strong>
             <span>
-              Use Digital Nomad Visas (DTV, D8, Estancia). Lets you earn consulting income legally while testing the country.
+              {['malaysia','colombia','greece'].includes(country.id)?'Confirm employer, client location and work permissions before consulting abroad.':<>Use Digital Nomad Visas (DTV, D8, Estancia). Lets you earn consulting income legally while testing the country.</>}
             </span>
           </div>
           <div className="relative overflow-hidden p-3 bg-white rounded-xl border border-amber-200/80 shadow-2xs">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-500" />
             <strong className="text-amber-950 block mb-0.5">Scouting &amp; Bank Accounts:</strong>
             <span>
-              Enter on short stay to lease an apartment, register a local tax number (NIF/NIE), and complete paperwork.
+              {['malaysia','colombia','greece'].includes(country.id)?'Check whether a residence application must be made abroad before you sign a lease.':<>Enter on short stay to lease an apartment, register a local tax number (NIF/NIE), and complete paperwork.</>}
             </span>
           </div>
         </div>

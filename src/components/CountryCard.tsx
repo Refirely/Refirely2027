@@ -414,7 +414,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
                   </span>
                 </div>
                 <span className="font-mono tabular-nums text-slate-900 font-bold shrink-0">
-                  ${country.visa.minimumIncomeUSD.toLocaleString()}/m
+                  {country.id==='malaysia'?'Capital by tier':`$${country.visa.minimumIncomeUSD.toLocaleString()}/m`}
                 </span>
               </div>
             ) : (

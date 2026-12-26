@@ -475,7 +475,8 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   const th=country.id==='thailand';
   const es=country.id==='spain';
   const pt=country.id==='portugal'||es;
-  if(es||th){
+  const review=['malaysia','greece','colombia'].includes(country.id);
+  if(es||th||review){
     for(const [i,t] of insuranceTiers.entries()){
       const amount=i?'Request a quote':'Check eligibility';
       t.singleAge55to64MonthlyUSD=t.singleAge65to74MonthlyUSD=t.coupleAge60MonthlyUSD=amount;
@@ -512,15 +513,15 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
         : `Urban Private Clinics; Evacuation Planning Advised (internal index: ${score}/100)`,
     routineCare: {
       easeScore: routineEaseScore,
-      easeVerdict:pt?'Editorial access score':easeVerdict,
-      executiveSummary: pt?country.lifestyle.healthcareSummary:`${country.lifestyle.healthcareSummary} For routine care, retirees in ${country.name} enjoy ${gpWaitTimePrivate.toLowerCase()} for private doctors and affordable cash prices ($${gpCash} per GP visit), allowing many expats to pay out-of-pocket for everyday checkups while reserving insurance for hospitalization.`,
-      gpWaitTimePrivate:pt?'Ask the clinic for its next available appointment.':gpWaitTimePrivate,
-      specialistWaitTimePrivate:pt?'Confirm referral requirements and waiting time by specialty.':specialistWaitTimePrivate,
-      publicWaitTimeNote:pt?'Availability varies by facility and urgency.':publicWaitTimeNote,
-      englishSpeakingStaff:pt?'Request your preferred language when booking.':englishSpeakingStaff,
+      easeVerdict:review?'Editorial access score':pt?'Editorial access score':easeVerdict,
+      executiveSummary: review?country.lifestyle.healthcareSummary:pt?country.lifestyle.healthcareSummary:`${country.lifestyle.healthcareSummary} For routine care, retirees in ${country.name} enjoy ${gpWaitTimePrivate.toLowerCase()} for private doctors and affordable cash prices ($${gpCash} per GP visit), allowing many expats to pay out-of-pocket for everyday checkups while reserving insurance for hospitalization.`,
+      gpWaitTimePrivate:review?'Request a dated quote and appointment.':pt?'Ask the clinic for its next available appointment.':gpWaitTimePrivate,
+      specialistWaitTimePrivate:review?'Check referral and network rules.':pt?'Confirm referral requirements and waiting time by specialty.':specialistWaitTimePrivate,
+      publicWaitTimeNote:review?'Varies by facility and urgency.':pt?'Availability varies by facility and urgency.':publicWaitTimeNote,
+      englishSpeakingStaff:review?'Ask for an interpreter when booking.':pt?'Request your preferred language when booking.':englishSpeakingStaff,
       publicSystemName:es?'Sistema Nacional de Salud (SNS)':publicSystemName,
-      publicSystemOverview:th?'Confirm entitlement or self-pay rates directly. Retirement alone does not provide free treatment.':es?country.lifestyle.publicHealthcareAccess:pt?'ERS explains that the RNU registration category determines financial responsibility and access to primary care registration.':publicSystemOverview,
-      privateSystemOverview:pt?'Confirm the provider network, referral rules, fees and pre-authorisation requirements before a planned visit.':privateSystemOverview,
+      publicSystemOverview:review?country.lifestyle.publicHealthcareAccess:th?'Confirm entitlement or self-pay rates directly. Retirement alone does not provide free treatment.':es?country.lifestyle.publicHealthcareAccess:pt?'ERS explains that the RNU registration category determines financial responsibility and access to primary care registration.':publicSystemOverview,
+      privateSystemOverview:review?'Check coverage, admission deposits and pre-authorisation directly.':pt?'Confirm the provider network, referral rules, fees and pre-authorisation requirements before a planned visit.':privateSystemOverview,
       topHospitalNetworks:pt&&!es?['Hospital da Luz', 'CUF', 'Lusíadas Saúde']:topHospitalNetworks,
       pharmacyAndPrescriptions,
       prescriptionRulesChecklist,
@@ -530,34 +531,34 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       emergencyNumberNote: emergencyLookup.note,
       responseReliabilityScore,
       responseVerdict:pt?'Editorial assessment. Response times vary.':responseVerdict,
-      ambulanceGuidance:th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
-      erTriageAndAdmissionProtocol:th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
-      publicVsPrivateEr:th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
+      ambulanceGuidance:review?'Call '+emergencyLookup.number+'. Give the exact address and a local landmark.':th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
+      erTriageAndAdmissionProtocol:review?'Seek emergency care immediately. Contact the insurer once safe.':th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
+      publicVsPrivateEr:review?'Ask about the nearest equipped emergency department and referral pathway.':th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
       medevacAndTraumaReadiness:pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
-      emergencyActionChecklist:th?['Medical emergency: 1669. Police: 191. Tourist Police: 1155.', 'Save your location in Thai and list medications and allergies.', 'Check coverage for transfers, scooters and existing conditions.']:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
+      emergencyActionChecklist:review?['Save the emergency number and home address.','Carry a medication list and insurance details.','Confirm the nearest 24-hour facility.']:th?['Medical emergency: 1669. Police: 191. Tourist Police: 1155.', 'Save your location in Thai and list medications and allergies.', 'Check coverage for transfers, scooters and existing conditions.']:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
     },
     insurance: {
       visaInsuranceMandatory,
-      visaRequirementHeadline:th?'Route-specific. Check O-A, Non-O and LTR separately.':pt?'Check the insurance checklist for your route and consular post.':visaRequirementHeadline,
-      visaInsuranceDetails:es?'Check accepted public or private coverage with the consulate. A travel policy alone may be insufficient. Confirm limits and waiting periods.':visaInsuranceDetails,
+      visaRequirementHeadline:review?'Check the current route-specific checklist':th?'Route-specific. Check O-A, Non-O and LTR separately.':pt?'Check the insurance checklist for your route and consular post.':visaRequirementHeadline,
+      visaInsuranceDetails:review?'Confirm territory, dates, benefit limits, emergency evacuation and accepted proof before paying.':es?'Check accepted public or private coverage with the consulate. A travel policy alone may be insufficient. Confirm limits and waiting periods.':visaInsuranceDetails,
       publicHealthcareEligibility: country.lifestyle.publicHealthcareAccess,
-      publicBuyInTimeline:th?'Check eligibility before relying on public care.': pt?'Ask your local health centre to confirm registration before relying on coverage.':isEurope
+      publicBuyInTimeline:review?'Confirm eligibility and start date with the relevant authority.':th?'Check eligibility before relying on public care.': pt?'Ask your local health centre to confirm registration before relying on coverage.':isEurope
         ? 'Typically eligible upon receiving physical residency card (or after 3–12 months of continuous registered residence depending on bilateral/regional rules).'
         : isAmericas
         ? 'Available upon temporary/permanent residency approval via monthly social security contribution.'
         : 'Public hospitals accept foreign residents on a subsidized fee-for-service basis; private insurance remains the primary shield.',
-      publicMonthlyCostEstimate:th?'Request a written estimate. Costs vary by hospital and treatment.': es?'Special agreement basic monthly fee per eligible person under RD 576/2013, art. 6. EUR 60 under 65 or EUR 157 at 65 and above. Check regional additions.':pt?"Confirm cost responsibility with SNS":publicBuyInCost,
+      publicMonthlyCostEstimate:review?'Ask for a written assessment.':th?'Request a written estimate. Costs vary by hospital and treatment.': es?'Special agreement basic monthly fee per eligible person under RD 576/2013, art. 6. EUR 60 under 65 or EUR 157 at 65 and above. Check regional additions.':pt?"Confirm cost responsibility with SNS":publicBuyInCost,
       homeCountryCoverageNote:
         'HOME-COUNTRY COVERAGE CHECK: Most domestic public health schemes and private policies (including national systems in your home country) do NOT provide routine coverage once you reside abroad. Verify overseas portability, return-home re-enrollment rules, waiting periods, and any late-enrollment penalties with your home-country insurer or health authority before cancelling domestic cover.',
       preExistingConditionsStrategy:
         'If you have significant pre-existing conditions (such as prior cardiac stents, cancer history, or insulin-dependent diabetes), private insurers commonly exclude those conditions, apply waiting periods, or add a premium loading. Verify whether this destination permits legal foreign residents to enroll in a public healthcare scheme and whether pre-existing conditions are covered. Where public enrollment is unavailable or restricted, compare comprehensive underwriting vs. holding an inpatient policy for new events while budgeting separately for routine specialist care.',
       insuranceTiers,
-      ...(!th && AGE_BANDED_INSURANCE_QUOTES[country.id]
+      ...(!review && !th && AGE_BANDED_INSURANCE_QUOTES[country.id]
         ? { ageBandedQuotes: AGE_BANDED_INSURANCE_QUOTES[country.id] }
         : {}),
       outOfPocketBenchmarks,
     },
-    cityMedicalHubs:es?cityMedicalHubs.map(h=>({...h,facilitiesSummary:'Confirm the nearest health centre, urgent care hours, insurer network and emergency transport route.'})):pt?cityMedicalHubs.map((hub,i)=>({...hub,facilitiesSummary:[
+    cityMedicalHubs:review||es?cityMedicalHubs.map(h=>({...h,facilitiesSummary:'Confirm the nearest health centre, urgent care hours, insurer network and emergency transport route.'})):pt?cityMedicalHubs.map((hub,i)=>({...hub,facilitiesSummary:[
       'CUF Tejo publishes private tariffs. Check the exact campus and whether your policy includes the clinician.',
       'Confirm the closest year-round urgent care centre and the onward transfer plan before renting.',
       'Ask about appointment language, referrals and after-hours care before committing to a provider.'

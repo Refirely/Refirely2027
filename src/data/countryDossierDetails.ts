@@ -1,3 +1,4 @@
+import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type { Country } from '../types';
 
 export interface DossierReference {
@@ -362,29 +363,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
   },
 
   malaysia: {
-    references: [
-      {
-        num: 1,
-        domain: 'Federal MM2H Portal',
-        title: 'Immigration Department of Malaysia (JIM) — Federal MM2H Silver (age 25+), Gold, Platinum & SEZ/Forest City (age 21+) rules',
-        url: 'https://www.imi.gov.my',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 2,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 3,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Malaysia crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Malaysia',
-        accessed: ACCESSED_DATE,
-      },
-    ],
+    references: reviewSources('malaysia'),
     ageEligibilityGuide: {
       eyebrow: 'Age Eligibility & Tiered Stay Check',
       headline: 'Under-50 Rules: Lower Age Floors, Stricter Stay & Deposit Rules',
@@ -398,12 +377,12 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
         },
         {
           program: 'MM2H SEZ / Forest City Tier (Age 21+)',
-          detail: 'Age 21–49 requires a US$65,000 fixed deposit (drops to US$32,000 at age 50+) plus qualifying developer property inside the zone (min. RM 500,000).',
+          detail: 'The special zone route uses different deposit and qualifying home conditions. Check the zone and developer before reserving a unit.',
           refNum: 1,
         },
         {
           program: 'Sarawak S-MM2H (Separate State Scheme — Age 30+)',
-          detail: 'Open from age 30 (optional property purchase). Requires RM 500,000 fixed deposit + offshore income proof (RM 10,000/mo) and 30 days/yr minimum stay.',
+          detail: 'Sarawak sets separate evidence, sponsor and residence conditions. Obtain its current checklist before comparing programmes.',
           refNum: 1,
         },
       ],
@@ -736,29 +715,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
   },
 
   colombia: {
-    references: [
-      {
-        num: 1,
-        domain: 'Pensionado Visa Rule',
-        title: 'Cancillería de Colombia — Migrant Pensionado Visa (no senior age floor; 3× monthly legal minimum wage lifetime pension)',
-        url: 'https://www.cancilleria.gov.co',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 2,
-        domain: 'Safety & Global Peace Index',
-        title: 'Institute for Economics & Peace — Global Peace Index interactive map',
-        url: 'https://www.visionofhumanity.org/maps/#/',
-        accessed: ACCESSED_DATE,
-      },
-      {
-        num: 3,
-        domain: 'Living Costs & Rents',
-        title: 'Numbeo Colombia crowd-sourced urban cost & rental index',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Colombia',
-        accessed: ACCESSED_DATE,
-      },
-    ],
+    references: reviewSources('colombia'),
     ageEligibilityGuide: {
       eyebrow: 'Age Eligibility Check',
       headline: 'Under-50 Eligibility: Pensionado Open to Any Adult with Lifetime Pension',
@@ -825,6 +782,6 @@ export function getCountryDossierDetail(country: Country): CountryDossierDetail 
   );
 
   return {
-    references: baseRefs,
+    references: reviewPlans[country.id]?reviewSources(country.id):baseRefs,
   };
 }

@@ -947,7 +947,7 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Groceries Index (NYC = 100)</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                        {m.country.costOfLiving.groceriesIndex} / 100
+                        {m.country.costOfLiving.groceriesIndex ? m.country.costOfLiving.groceriesIndex+' / 100' : '—'}
                       </td>
                     ))}
                   </tr>
@@ -1033,7 +1033,7 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          ${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo
+                          {m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">

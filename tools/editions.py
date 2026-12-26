@@ -59,7 +59,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
   manifest=folder/'manifest.json'
   cached=json.loads(manifest.read_text()) if manifest.exists() else {}
   row['files']={}
-  origins=list(dict.fromkeys(os.getenv('DOSSIER_PASSPORTS','india,brazil').split(',')))
+  origins=list(dict.fromkeys(v.strip() for v in os.getenv('DOSSIER_PASSPORTS','').split(',') if v.strip()))
   if any(origin not in history for origin in origins):raise ValueError('Unknown passport country')
   for variant in ['none',*origins,'preview','contents']:
    dest=folder/(variant+'.pdf')
