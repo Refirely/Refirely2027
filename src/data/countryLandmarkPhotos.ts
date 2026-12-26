@@ -1117,9 +1117,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-teal-900 via-slate-900 to-cyan-950',
   },
   'thailand': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Railay_Beach_5.jpg/960px-Railay_Beach_5.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Long-tail_boat_in_Railay.jpg/960px-Long-tail_boat_in_Railay.jpg',
-    landmarkLabel: 'Phi Phi Islands & Krabi Cliffs',
+    photoUrl: "/assets/countries/thailand.jpg",
+    fallbackPhotoUrl: "/assets/countries/thailand.jpg",
+    landmarkLabel: "West Railay Beach, Krabi",
     gradientFallback: 'from-amber-900 via-slate-900 to-teal-950',
   },
   'timor-leste': {

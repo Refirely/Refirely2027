@@ -1082,11 +1082,11 @@ export function renderBudgetDonutAndTiersChart(country: Country): RenderedVisual
   const couple = Math.max(single * 1.1, col.monthlyBudgetCoupleUSD);
 
   const rentEst = country.id==="portugal"?col.rent1BedCenterUSD:Math.min(col.rent1BedCenterUSD, Math.round(single * 0.56));
-  const healthEst = Math.min(col.healthcareMonthlyUSD, Math.round(single * 0.22));
+  const healthEst = country.id==='thailand' ? col.healthcareMonthlyUSD : Math.min(col.healthcareMonthlyUSD, Math.round(single * 0.22));
   const utilEst = Math.min(col.utilitiesMonthlyUSD, Math.round(single * 0.14));
   const grocEst = Math.max(120, Math.round(col.groceriesIndex * 7.5));
   const remaining = Math.max(100, single - rentEst - healthEst - utilEst - grocEst);
-  const diningEst = country.id==="portugal"?Math.round(80*1.0695):Math.round(remaining * 0.62);
+  const diningEst = country.id==='thailand' ? Math.round(col.mealInexpensiveUSD * 10) : country.id==="portugal"?Math.round(80*1.0695):Math.round(remaining * 0.62);
   const transitEst = Math.max(40, remaining - diningEst);
 
   const slices = [

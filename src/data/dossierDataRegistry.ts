@@ -21,7 +21,7 @@ export interface CanonicalExchangeRate {
 export const CANONICAL_EXCHANGE_RATES: Record<string, CanonicalExchangeRate> = {
   portugal: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
   spain: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
-  thailand: { rate: 34.2, symbol: '฿', code: 'THB', name: 'Thai Baht', dateChecked: '2026-12-22', source: 'Bank of Thailand weighted-average interbank rate (~34.197 THB/USD on Dec 21, 2026: https://www.bot.or.th/en/statistics/exchange-rate.html)', verified: true },
+  thailand: { verified:true, rate: 36.267/1.0695, symbol: '฿', code:'THB', name:'Thai Baht', dateChecked:'2026-12-24', source:'ECB cross rate, rounded by ReFIREly. Free data at www.ecb.europa.eu' },
   'costa-rica': { rate: 520, symbol: '₡', code: 'CRC', name: 'Costa Rican Colón', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
   panama: { rate: 1.0, symbol: '$', code: 'USD', name: 'US Dollar', dateChecked: '2026-12-22', source: 'USD legal tender (1:1 peg)', verified: true },
   mexico: { rate: 18.2, symbol: '$', code: 'MXN', name: 'Mexican Peso', dateChecked: '2026-12-22', source: 'Needs live FX verification', verified: false },
@@ -171,6 +171,11 @@ export interface DossierLicenseAudit {
  * commercial license verification before paid distribution.
  */
 export function getDossierLicenseAudit(country: Country): DossierLicenseAudit {
+  if(country.id==='thailand') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
+    'Monthly THB plan for one / two: rent 18,000 / 24,000, food 7,500 / 13,000, services 2,700 / 3,600, health 12,000 / 24,000, meals 1,500 / 3,000 and travel 2,000 / 4,000. Total 43,700 / 71,600 before tax and irregular costs. Get individual quotes.',
+    'Exchange rates are available free from www.ecb.europa.eu. ReFIREly calculated and rounded the cross rate. Scores and climate assumptions are editorial.',
+    'Railay Beach 5 by kallerna, Wikimedia Commons. Cropped photo remains CC BY-SA 3.0 and is excluded from text restrictions.'
+  ]};
   if(country.id==='spain') return {numbeoFlagged:false,photoLicenseFlagged:false,notes:[
     'ReFIREly monthly budgets in EUR for one / two adults: rent 1100 / 1540, groceries 300 / 525, utilities 140 / 180, health 180 / 360, meals out 90 / 180, transport 60 / 120. Total 1870 / 2905 before tax and irregular costs. Replace these allowances with quotes.',
     'Prepared by the author using data extracted from the INE website: www.ine.es. Household Budget Survey (25 Jun 2026), Rental Housing Price Index (11 May 2026) and Urban Indicators table 69302 (21 Oct 2026). CC BY 4.0. Historical rents cover existing primary homes, not new listings.',

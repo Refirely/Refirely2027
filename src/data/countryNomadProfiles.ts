@@ -42,9 +42,9 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
     coworkingDensity: 'Abundant & Vibrant',
     topNomadCities: ['Chiang Mai (Nimman / Santitham)', 'Bangkok (Thonglor / Ari)', 'Phuket (Rawai / Bang Tao)', 'Koh Phangan'],
     remoteWorkVisaName: 'Destination Thailand Visa (DTV)',
-    remoteWorkVisaIncomeUSD: 0, // Solvency 500k THB (≈US$14,620 at ~34.2 THB/USD), no monthly income threshold
-    remoteWorkVisaStay: '5-Year Multi-Entry (180 days/entry + 180-day extension)',
-    remoteWorkVisaDetails: 'Mainly for remote workers and approved activities (e.g., Muay Thai, cooking, medical) — NOT a retirement visa. Requires 500,000 THB savings proof plus a criminal record certificate (required since August 31, 2026). Note: visa-exempt tourist stays were cut from 60 to 30 days on Sep 15, 2026 for US, UK, EU, China, India, and most eligible passports. Verify tax residency rules (rd.go.th) if staying 180+ days/year.',
+    remoteWorkVisaIncomeUSD: 0, // Solvency 500k THB (≈US$14,745 at ~33.91 THB/USD), no monthly income threshold
+    remoteWorkVisaStay: "Five-year multiple entry. Up to 180 days per entry. Extensions need approval.",
+    remoteWorkVisaDetails: "DTV is for qualifying activities or remote work, not retirement. Bern requires police clearance and THB 500,000 financial evidence. Check your own mission before applying.",
     creatorVibe: 'Established remote-work hubs across Chiang Mai, Bangkok, Phuket, and Koh Phangan with coworking spaces and laptop-friendly cafes.',
     cafeWorkCulture: 'Legendary Laptop Friendly',
     powerAndBackupStability: 'Very Stable',

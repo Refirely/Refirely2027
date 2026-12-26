@@ -467,7 +467,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </span>
                   <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
                   <span className="text-[11px] font-semibold text-slate-700 truncate">
-                    {country.id==='spain'?<a className="underline" href="https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg">Alhambra · Jebulon · CC0</a>:country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
+                    {country.id==='thailand'?<><a className="underline" href="https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg">Railay Beach 5 · kallerna (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></>:country.id==='spain'?<a className="underline" href="https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg">Alhambra · Jebulon · CC0</a>:country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
                   </span>
                 </div>
 

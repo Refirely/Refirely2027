@@ -108,11 +108,11 @@ const COUNTRY_BANKS_DATABASE: Record<
   },
   thailand: {
     taxIdName: 'Thai TIN (Taxpayer Identification Number — Revenue Department)',
-    depositProtection: '1,000,000 THB (≈$29,240 USD at ~34.2 THB/USD) per depositor via Deposit Protection Agency (DPA)',
-    centralBankThreshold: 'Inbound foreign-currency wires used for freehold condo purchases require a Foreign Exchange Transaction (FET) Form from the receiving Thai bank (convert to THB in Thailand; confirm bank minimum threshold).',
+    depositProtection: "Eligible baht deposits are protected up to THB 1 million per depositor per covered institution. Check membership with the DPA.",
+    centralBankThreshold: "For property transfers, agree the purpose code and documentary evidence with your bank and land office before sending funds.",
     stateBank: {
       name: 'Krungthai Bank (KTB) & Government Savings Bank (GSB)',
-      highlights: 'State-controlled commercial giants with nationwide branches, PaoTang wallet integration, and reliable 800,000 THB retirement visa seasoning letters.',
+      highlights: 'Banking options with nationwide branches, PaoTang wallet integration, and reliable 800,000 THB retirement visa seasoning letters.',
     },
     privateBank1: {
       name: 'Bangkok Bank',

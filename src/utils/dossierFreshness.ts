@@ -76,7 +76,7 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   thailand: {
     primaryAuthority: 'Thai Ministry of Foreign Affairs (mfa.go.th), BOI (ltr.boi.go.th) & Revenue Department (rd.go.th)',
     latestRegulatoryHighlight:
-      'Visa-exempt tourist entry dropped from 60 to 30 days on Sep 15, 2026 (Royal Gazette Aug 31, 2026) for US, UK, EU, China, India, and most eligible passports. DTV targets remote workers & approved activities (not retirement) and requires a criminal record certificate since Aug 31, 2026. LTR Wealthy Pensioner (age 50+) requires US$80,000/yr passive income, or US$40,000/yr + US$250,000 invested in Thailand (plus US$50k insurance / Thai SS / US$100k deposit). Proposed tax relief on remitted foreign income was not yet law as of Oct 28, 2026.',
+      "Tourism from 15 September 2026: India, US, UK and EU passports generally 30 days. Brazil may qualify for 90 days by treaty. Confirm your entry stamp and purpose. DTV is for qualifying activities or remote work, not retirement. Bern requires police clearance and THB 500,000 financial evidence. Check your own mission before applying.",
   },
   malaysia: {
     primaryAuthority: 'Ministry of Tourism, Arts and Culture (motac.gov.my) & InvestSarawak (investsarawak.gov.my)',

@@ -356,7 +356,7 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
       streetHarassmentLevel: 'Very Low',
       easeOfMovement: 'Convenient & Accessible',
       excitementLevel: 'High Cultural Immersion',
-      summary: 'Thailand has an exceptionally low rate of violent crime and street harassment due to Buddhist cultural values of gentleness and respect. Solo women travel freely on night trains and throughout resort towns.',
+      summary: 'Plan transport home, check recent local safety advice and avoid isolated routes after dark. For assistance call Tourist Police on 1155.',
       culturalDressAndEtiquette: 'Cover shoulders and knees when visiting temples and government offices. Beachwear should be reserved strictly for beaches.',
       nighttimeTransitAdvice: 'SRT sleeper trains offer dedicated "Ladies Only" sleeper carriages with female attendants. Grab car rides are GPS tracked and cashless.',
       recommendedPrecautions: [

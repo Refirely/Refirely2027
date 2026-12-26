@@ -181,8 +181,8 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'banking',
       categoryLabel: 'Banking & Money',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'You must open an account at Bangkok Bank or Kasikorn Bank. For the Non-O Retirement Visa, you must keep 800,000 THB (≈$23,400 USD at ~34.2 THB/USD) seasoned in the account for 2 months prior to application and 3 months after.',
-      detailedAnswer: 'Opening an account without a long-term visa can be challenging in Thailand due to tight Anti-Money Laundering (AML) regulations. Foreign retirees typically open an account during a 90-day Non-O entry or with the assistance of a licensed Thai visa agency at major Bangkok Bank, Kasikorn Bank (K-Bank), or SCB branches. The Thai Immigration Bureau enforces the financial rule strictly: either an ongoing monthly pension remittance of at least 65,000 THB (≈$1,901 USD) or a lump sum of 800,000 THB (≈$23,400 USD) deposited from an overseas source into your Thai bank book and seasoned untouched for 60 days before visa renewal, and remaining above 400,000 THB for the rest of the year.',
+      shortSummary: "On the deposit route, ask Immigration about the THB 800,000 balance, seasoning and evidence for your extension. Bank onboarding and branch requirements vary.",
+      detailedAnswer: "Order 242/2566, section 2.22: for the deposit route hold THB 800,000 for two months before filing and three months after approval. Keep at least THB 400,000 thereafter and restore the higher balance before the next qualifying period. Verify local evidence requirements.",
       actionableChecklist: [
         'Transfer funds via international SWIFT or Wise with the transaction code showing "International Funds Transfer" to secure a bank foreign exchange certificate (FET)',
         'Keep your physical blue bank passbook updated at branch automatic updating machines weekly',
@@ -198,8 +198,8 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'taxes',
       categoryLabel: 'Taxes & Residency',
       hurdleSeverity: 'High',
-      shortSummary: 'Under Thai Revenue Department instructions Paw 161/2566 and Paw 162/2566, tax residents (>180 days) remitting foreign income face Thai Personal Income Tax (5%–35%), subject to DTAs and visa exemptions (LTR Royal Decree No. 743). Proposed relief for remitted income was NOT yet law as of October 28, 2026.',
-      detailedAnswer: 'Under Departmental Instructions Paw 161/2566 and Paw 162/2566, individuals who reside in Thailand for 180+ days in a calendar year are Thai tax residents and are generally subject to Thai Personal Income Tax (progressive 5%–35%) on assessable foreign-sourced income earned from January 1, 2024 onward when remitted into Thailand. Income earned prior to 2024 is generally not taxable under Paw 162/2566 if documented. A proposed government relief measure for remitted foreign income was NOT yet law as of October 28, 2026, so conservative planning should assume current rules remain in force until formally enacted. Certain Long-Term Resident (LTR) visa categories qualify for foreign-income tax exemption under Royal Decree No. 743 (while Highly Skilled LTR holders pay a 17% flat rate on qualifying Thai employment income). Bilateral Double Taxation Agreements (DTAs) may provide relief or credits. Verify rules with the Thai Revenue Department (rd.go.th). This is general information, not tax advice.',
+      shortSummary: "Count 180 days or more in a calendar year. Assessable foreign income earned from 2024 while Thai resident may be taxable when remitted, even later. Separate principal and earlier income. Check treaty credits and route-specific relief.",
+      detailedAnswer: "Keep bank records that trace each transfer to the year and source of the underlying funds. Check treaty residence and pension classification before remitting.",
       actionableChecklist: [
         'Distinguish between pre-2024 accumulated savings and post-2024 assessable income when remitting funds to Thailand',
         'Do not rely on proposed remitted-income tax relief until it is formally enacted into Thai law (not yet law as of Oct 28, 2026)',
@@ -233,8 +233,8 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
       category: 'healthcare',
       categoryLabel: 'Healthcare & Prescriptions',
       hurdleSeverity: 'Moderate',
-      shortSummary: 'The Non-Immigrant O-A visa (applied for abroad, age 50+) requires health insurance of at least 3,000,000 THB (≈US$87,700 at ~34.2 THB/USD). The Non-O visa extended in-country has no mandatory federal health insurance rule. LTR requires US$50,000+ insurance, Thai Social Security, or US$100,000 deposit.',
-      detailedAnswer: 'Insurance mandates depend strictly on your Thai visa category. The Non-Immigrant O-A visa (applied for at a Thai embassy/consulate abroad) requires approved health insurance covering at least 3,000,000 THB (thaiembassy.org). The Non-Immigrant O retirement visa (extended inside Thailand) has no mandatory federal health insurance requirement, though private coverage is advisable for hospital costs. The Long-Term Resident (LTR) visa (boi.go.th, mfa.go.th) requires health insurance of at least US$50,000, Thai Social Security benefits, or a US$100,000 deposit maintained for at least 12 months. Verify current policy approval lists with the Thai embassy or Thai General Insurance Association. This is general information, not legal or medical advice.',
+      shortSummary: "O-A applicants should confirm accepted coverage with their embassy. Bern lists USD 100,000 or THB 3 million. Other O, extension and LTR routes have distinct requirements. Obtain written acceptance, exclusions and renewal terms.",
+      detailedAnswer: "Check outpatient limits, chronic illness exclusions, age at renewal and transfer costs. Request pre-authorisation before planned private care.",
       actionableChecklist: [
         'If over age 70, consider applying for the Non-O visa inside Thailand to avoid age-based insurance premium spikes or exclusions required by the Non-OA visa',
         'Keep a local emergency card in Thai listing your blood type, chronic allergies, and private hospital choice',

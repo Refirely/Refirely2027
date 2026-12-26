@@ -573,6 +573,11 @@ export async function generateDossierPreviewPdf(
     doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,bannerEndY+3.5,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
     doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,bannerEndY+3.5,{url:'https://creativecommons.org/licenses/by/2.0/'});
   }
+  if(country.id==='thailand'&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink('Railay Beach 5 by kallerna (crop) | Wikimedia Commons',26,bannerEndY+3.5,{url:'https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg'});
+    doc.textWithLink('CC BY-SA 3.0 | creativecommons.org/licenses/by-sa/3.0/',109,bannerEndY+3.5,{url:'https://creativecommons.org/licenses/by-sa/3.0/'});
+  }
   let p1Y = bannerEndY > bannerTop ? bannerEndY + 7 : bannerTop + 8;
 
   // 4-Pillar Highlight Strip
@@ -800,7 +805,7 @@ export async function generateDossierPreviewPdf(
     4,
     'CH 08, 13C, 14 & 15',
     'Rental Benchmarks, Climate Curve & Safety Ratings',
-    ['spain','portugal'].includes(country.id)?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
+    ['spain','portugal','thailand'].includes(country.id)?'Indicative rental ranges, seasonal weather and neighbourhood comparisons':`Dec 2026 rental snapshot (Numbeo/local blend), weather patterns & editorial safety profiles`,
     VIOLET_600
   );
 

@@ -120,10 +120,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 7,
-        domain: 'FX Rate (Bank of Thailand)',
-        title: 'Bank of Thailand daily weighted-average interbank exchange rate (~34.197 THB/USD on Dec 21, 2026)',
-        url: 'https://www.bot.or.th/en/statistics/exchange-rate.html',
-        accessed: ACCESSED_DATE,
+        domain: 'Foreign exchange', title: 'ECB reference rates, 24 December 2026. ReFIREly divides THB 36.267 by USD 1.0695 per EUR and rounds conversions. Underlying data are free at www.ecb.europa.eu.', url: 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml', accessed: '2026-12-26',
       },
       {
         num: 8,
@@ -141,10 +138,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         num: 10,
-        domain: 'Living Costs & Rents (Review Flag)',
-        title: 'Numbeo Thailand crowd-sourced index (requires commercial licence before paid redistribution)',
-        url: 'https://www.numbeo.com/cost-of-living/country_result.jsp?country=Thailand',
-        accessed: ACCESSED_DATE,
+        domain: 'Spending plan', title: 'ReFIREly planning allowances, including a local travel budget checked against Phuket Smart Bus fares.', url: 'https://phuketsmartbus.com/payment', accessed: '2026-12-26',
       },
     ],
     ageEligibilityGuide: {
@@ -167,7 +161,7 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       eligibleTitle: 'Viable Pathways Before Age 50',
       eligibleItems: [
         {
-          program: 'DTV (5-yr Multi-Entry, 180+180 days/entry)',
+          program: 'DTV (5-yr Multi-Entry, up to 180 days/entry, extension by approval)',
           detail: 'Primarily for remote workers and approved soft-power activities — NOT a retirement visa. Requires 500,000 THB proof of funds and, since August 31, 2026, a criminal record certificate.',
           refNum: 3,
         },
@@ -204,21 +198,21 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
     },
     fireReconciliation: {
       title: 'Single Retiree FIRE Reconciliation (Thailand)',
-      badgeText: 'Incl. 800k THB Deposit',
-      coreLabel: 'Core baseline ($1,350/mo × 12 × 25)',
-      coreValue: '$405,000',
-      loadedLabel: 'Fully loaded (+$3,650/yr periodic extras)*',
-      loadedValue: '$496,250',
-      adjustedLabel: '+ Locked 800,000 THB deposit (≈$23,400 @ 34.2 THB/USD)',
-      adjustedValue: '~$519,650 (4.0% SWR)',
-      conservativeLabel: 'Conservative 3.5% SWR (+≈$23,400 deposit)',
-      conservativeValue: '~$590,543 (~$591k)',
-      footnote: '*Periodic extras = $1,400 flights + $450 visa/admin + $1,200 insurance/health buffer + $600 home/misc ($3,650/yr). Deposit converted at Bank of Thailand Dec 21, 2026 rate (~34.2 THB/USD). Rounded targets: ~$520,000 (4.0%) or ~$591,000 (3.5%). Withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
+      badgeText: 'Optional deposit scenario',
+      coreLabel: "Single plan ($1,289 per month x 12 x 25)",
+      coreValue: "$386,700",
+      loadedLabel: "Including $3,650 of annual extras",
+      loadedValue: "$477,950",
+      adjustedLabel: "If ring-fencing THB 800,000 separately",
+      adjustedValue: "About $501,542 at 4%",
+      conservativeLabel: "3.5% plus the same optional reserve",
+      conservativeValue: "About $569,820",
+      footnote: "Allow $1,400 travel, $450 administration, $1,200 medical contingencies and $600 other costs. Do not double count the optional reserve. Withdrawal rates are illustrative.",
       refNum: 7,
     },
     nomadBudgetBreakdown: {
       title: 'Itemized Nomad Budget vs. Retiree Baseline',
-      badgeText: '$1,520/mo (+$170)',
+      badgeText: '$1,520/mo (+$231)',
       totalMonthlyUSD: 1520,
       sixMonthRunwayUSD: 9120,
       items: [
@@ -227,11 +221,11 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
         { label: 'Food & dining', amountUSD: 380 },
         { label: 'Utilities & 5G SIM', amountUSD: 85 },
         { label: 'Local transport', amountUSD: 95 },
-        { label: 'Travel/health ins.', amountUSD: 55 },
-        { label: 'Visa-run buffer', amountUSD: 55 },
+        { label: 'Travel cover reserve', amountUSD: 55 },
+        { label: 'Visa administration', amountUSD: 55 },
         { label: 'Personal & misc', amountUSD: 120 },
       ],
-      note: 'Reflects furnished flexible leases and coworking, placing nomad burn $170/mo above the $1,350/mo long-lease single retiree baseline.',
+      note: 'Reflects furnished flexible leases and coworking, placing nomad burn $231/mo above the $1,289/mo long-lease single retiree baseline.',
     },
     keyRuleRows: [
       {
@@ -242,8 +236,8 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
       },
       {
         topic: 'DTV Scope & Police Cert.',
-        summary: '5-year multi-entry (180+180 days/entry) for remote workers and approved soft-power activities. Requires 500,000 THB proof of funds.',
-        caveat: 'NOT a retirement visa. Criminal record certificate mandatory since Aug 31, 2026.',
+        summary: '5-year multi-entry (up to 180 days/entry, extension by approval) for remote workers and approved soft-power activities. Requires 500,000 THB proof of funds.',
+        caveat: 'NOT a retirement visa. Check local police clearance requirements.',
         refNum: 3,
       },
       {
@@ -253,8 +247,8 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
         refNum: 2,
       },
       {
-        topic: 'Visa-Exempt Entry (All Eligible)',
-        summary: '30 days visa-free entry on arrival for US, UK, EU, China, India, and most eligible nationalities (extendable once +30 days, 1,900 THB).',
+        topic: 'Tourist entry by passport',
+        summary: "Tourism from 15 September 2026: India, US, UK and EU passports generally 30 days. Brazil may qualify for 90 days by treaty. Confirm your entry stamp and purpose.",
         caveat: 'Cut from 60 to 30 days on Sept 15, 2026 (Royal Gazette Aug 31, 2026).',
         refNum: 1,
       },

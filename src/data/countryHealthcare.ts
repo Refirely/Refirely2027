@@ -321,7 +321,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
   ];
 
   // 3. Insurance & Costs Profile
-  const visaInsuranceMandatory = isEurope || ['thailand', 'costa-rica', 'united-arab-emirates', 'cyprus', 'malaysia', 'philippines'].includes(country.id) || country.visa.keyRequirements.some(r => r.toLowerCase().includes('insurance') || r.toLowerCase().includes('health'));
+  const visaInsuranceMandatory = isEurope || ['costa-rica', 'united-arab-emirates', 'cyprus', 'malaysia', 'philippines'].includes(country.id) || country.visa.keyRequirements.some(r => r.toLowerCase().includes('insurance') || r.toLowerCase().includes('health'));
 
   const visaRequirementHeadline = visaInsuranceMandatory
     ? `Mandatory for ${country.visa.retirementVisaName} Approval`
@@ -333,7 +333,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       : country.id === 'portugal'
       ? 'Check medical coverage, duration and repatriation requirements with your filing post. Ask AIMA which insurance or SNS documents to bring. The cost examples below are scenarios. Obtain age-specific quotes and written confirmation of exclusions.'
       : country.id === 'thailand'
-      ? `Insurance mandates depend strictly on your Thai visa category: Non-Immigrant O-A (abroad, age 50+) requires approved health insurance of at least 3,000,000 THB (≈US$87,700 at ~34.2 THB/USD); Non-Immigrant O (in-country retirement extension, age 50+) has no mandatory federal health insurance rule; LTR (10-year) requires at least US$50,000 health insurance, Thai Social Security, or a US$100,000 deposit held 12+ months. Note: the $90/mo figure in the headline budget reflects a lean age-45–50 inpatient-only allowance—real comprehensive premiums rise sharply with age (see age-banded quotes below).`
+      ? 'O-A: Bern lists USD 100,000 or THB 3 million in coverage. Confirm the accepted certificate with the filing mission. Non-O and LTR requirements differ. Ask about age limits, renewals, exclusions and evacuation.'
       : country.id === 'costa-rica'
       ? `Temporary residents (Pensionado / Rentista) are legally required to enroll in and contribute monthly to the state Caja (CCSS) system as a condition of residency card (DIMEX) issuance and renewal (typically 9%–13% of declared pension income).`
       : isEurope
@@ -472,9 +472,10 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
     }))),
   ].slice(0, 3);
 
+  const th=country.id==='thailand';
   const es=country.id==='spain';
   const pt=country.id==='portugal'||es;
-  if(es){
+  if(es||th){
     for(const [i,t] of insuranceTiers.entries()){
       const amount=i?'Request a quote':'Check eligibility';
       t.singleAge55to64MonthlyUSD=t.singleAge65to74MonthlyUSD=t.coupleAge60MonthlyUSD=amount;
@@ -518,7 +519,7 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       publicWaitTimeNote:pt?'Availability varies by facility and urgency.':publicWaitTimeNote,
       englishSpeakingStaff:pt?'Request your preferred language when booking.':englishSpeakingStaff,
       publicSystemName:es?'Sistema Nacional de Salud (SNS)':publicSystemName,
-      publicSystemOverview:es?country.lifestyle.publicHealthcareAccess:pt?'ERS explains that the RNU registration category determines financial responsibility and access to primary care registration.':publicSystemOverview,
+      publicSystemOverview:th?'Confirm entitlement or self-pay rates directly. Retirement alone does not provide free treatment.':es?country.lifestyle.publicHealthcareAccess:pt?'ERS explains that the RNU registration category determines financial responsibility and access to primary care registration.':publicSystemOverview,
       privateSystemOverview:pt?'Confirm the provider network, referral rules, fees and pre-authorisation requirements before a planned visit.':privateSystemOverview,
       topHospitalNetworks:pt&&!es?['Hospital da Luz', 'CUF', 'Lusíadas Saúde']:topHospitalNetworks,
       pharmacyAndPrescriptions,
@@ -529,29 +530,29 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
       emergencyNumberNote: emergencyLookup.note,
       responseReliabilityScore,
       responseVerdict:pt?'Editorial assessment. Response times vary.':responseVerdict,
-      ambulanceGuidance:pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
-      erTriageAndAdmissionProtocol:pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
-      publicVsPrivateEr:es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
+      ambulanceGuidance:th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
+      erTriageAndAdmissionProtocol:th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
+      publicVsPrivateEr:th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
       medevacAndTraumaReadiness:pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
-      emergencyActionChecklist:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
+      emergencyActionChecklist:th?['Medical emergency: 1669. Police: 191. Tourist Police: 1155.', 'Save your location in Thai and list medications and allergies.', 'Check coverage for transfers, scooters and existing conditions.']:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
     },
     insurance: {
       visaInsuranceMandatory,
-      visaRequirementHeadline:pt?'Check the insurance checklist for your route and consular post.':visaRequirementHeadline,
+      visaRequirementHeadline:th?'Route-specific. Check O-A, Non-O and LTR separately.':pt?'Check the insurance checklist for your route and consular post.':visaRequirementHeadline,
       visaInsuranceDetails:es?'Check accepted public or private coverage with the consulate. A travel policy alone may be insufficient. Confirm limits and waiting periods.':visaInsuranceDetails,
       publicHealthcareEligibility: country.lifestyle.publicHealthcareAccess,
-      publicBuyInTimeline: pt?'Ask your local health centre to confirm registration before relying on coverage.':isEurope
+      publicBuyInTimeline:th?'Check eligibility before relying on public care.': pt?'Ask your local health centre to confirm registration before relying on coverage.':isEurope
         ? 'Typically eligible upon receiving physical residency card (or after 3–12 months of continuous registered residence depending on bilateral/regional rules).'
         : isAmericas
         ? 'Available upon temporary/permanent residency approval via monthly social security contribution.'
         : 'Public hospitals accept foreign residents on a subsidized fee-for-service basis; private insurance remains the primary shield.',
-      publicMonthlyCostEstimate: es?'Special agreement basic monthly fee per eligible person under RD 576/2013, art. 6. EUR 60 under 65 or EUR 157 at 65 and above. Check regional additions.':pt?"Confirm cost responsibility with SNS":publicBuyInCost,
+      publicMonthlyCostEstimate:th?'Request a written estimate. Costs vary by hospital and treatment.': es?'Special agreement basic monthly fee per eligible person under RD 576/2013, art. 6. EUR 60 under 65 or EUR 157 at 65 and above. Check regional additions.':pt?"Confirm cost responsibility with SNS":publicBuyInCost,
       homeCountryCoverageNote:
         'HOME-COUNTRY COVERAGE CHECK: Most domestic public health schemes and private policies (including national systems in your home country) do NOT provide routine coverage once you reside abroad. Verify overseas portability, return-home re-enrollment rules, waiting periods, and any late-enrollment penalties with your home-country insurer or health authority before cancelling domestic cover.',
       preExistingConditionsStrategy:
         'If you have significant pre-existing conditions (such as prior cardiac stents, cancer history, or insulin-dependent diabetes), private insurers commonly exclude those conditions, apply waiting periods, or add a premium loading. Verify whether this destination permits legal foreign residents to enroll in a public healthcare scheme and whether pre-existing conditions are covered. Where public enrollment is unavailable or restricted, compare comprehensive underwriting vs. holding an inpatient policy for new events while budgeting separately for routine specialist care.',
       insuranceTiers,
-      ...(AGE_BANDED_INSURANCE_QUOTES[country.id]
+      ...(!th && AGE_BANDED_INSURANCE_QUOTES[country.id]
         ? { ageBandedQuotes: AGE_BANDED_INSURANCE_QUOTES[country.id] }
         : {}),
       outOfPocketBenchmarks,

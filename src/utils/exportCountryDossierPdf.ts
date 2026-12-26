@@ -236,6 +236,18 @@ export function getStructuredVisaRows(c: Country) {
       ? 'O-A / LTR: Criminal background check + medical cert. DTV: Criminal record certificate MANDATORY since Aug 31, 2026 (plus 500k THB funds & activity proof)'
       : 'Police clearance and civil records as required by the relevant consulate';
 
+  if(c.id==='thailand')return [
+    ['Application','Non-Immigrant O-A','For retirement. Confirm the mission handling your residence.'],
+    ['Minimum age','50 years','Check the O route or LTR separately.'],
+    ['Monthly income','THB 65,000','Example evidence route at the embassy in Bern.'],
+    ['Bank alternative','THB 800,000','Check the accepted account and evidence period.'],
+    ['Health cover','USD 100,000 or THB 3 million','Check wording and insurer with the filing post.'],
+    ['Documents','Police and medical certificates','Check validity and legalisation before filing.'],
+    ['Employment','No work on O-A','Remote activities need separate permission.'],
+    ['Deposit extension','THB 800,000 in Thailand','Two months before filing and three after approval. Then keep THB 400,000 or more.'],
+    ['Address','Confirm reports with Immigration','Keep filing receipts and check departure requirements.'],
+    ['Tax','Count days separately','180 days or more can trigger tax residence.']
+  ];
   if(c.id==='spain')return [
     ['Eligibility','Non-working residence','Check the separate EU and family routes first.'],
     ['Main applicant','EUR 2,400 per month','400% of the 2026 monthly IPREM of EUR 600.'],
@@ -1258,6 +1270,11 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     doc.textWithLink('Lisbon by Deensel (cropped) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'});
     doc.textWithLink('CC BY 2.0 | creativecommons.org/licenses/by/2.0/',109,77.5+heroDrawH+3,{url:'https://creativecommons.org/licenses/by/2.0/'});
   }
+  if(country.id==='thailand'&&heroBanner){
+    doc.setFont('helvetica','normal');doc.setFontSize(6.5);doc.setTextColor(45,63,80);
+    doc.textWithLink('Railay Beach 5 by kallerna (crop) | Wikimedia Commons',26,77.5+heroDrawH+3,{url:'https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg'});
+    doc.textWithLink('CC BY-SA 3.0 | creativecommons.org/licenses/by-sa/3.0/',109,77.5+heroDrawH+3,{url:'https://creativecommons.org/licenses/by-sa/3.0/'});
+  }
   const kpiCardsY = heroBanner ? 77.5 + heroDrawH + 4.5 : 112;
   const kpiCardH = 22.5;
   const kpiCardW = (kpiTotalW - kpiGap * 3) / 4; // 38.5mm
@@ -1365,7 +1382,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     [
       'Single 4% Loaded Est.:',
       country.id === 'thailand'
-        ? `$${singleFireTarget.toLocaleString('en-US')} (+~$22k dep. = ~$518,250)`
+        ? `$${singleFireTarget.toLocaleString('en-US')} (optional deposit separate)`
         : `$${singleFireTarget.toLocaleString('en-US')} (core: $${singleFireCore.toLocaleString('en-US')})`,
     ],
     ['1-Bed Center (est.):', `$${country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} USD / mo (estimate)`],
@@ -1379,7 +1396,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   ];
 
   const rightSpecs: Array<[string, string]> = [
-    [['spain','portugal'].includes(country.id)?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
+    [['spain','portugal','thailand'].includes(country.id)?'Health reserve:':'Private Health (Est.):', `~$${country.costOfLiving.healthcareMonthlyUSD}/mo (Ed. Score: ${hc.overallScore}/100)`],
     ['Couple 4% Loaded Est.:', `$${coupleFireTarget.toLocaleString('en-US')} (core: $${coupleFireCore.toLocaleString('en-US')})`],
     ['1-Bed Outside Center:', `$${country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} USD / mo (estimate)`],
     ['Emergency Dispatch:', `Dial ${hc.emergencyServices.emergencyNumberPrimary} (Ed. Score: ${hc.emergencyServices.responseReliabilityScore}/100)`],
@@ -2306,7 +2323,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06',
       'Expat Health Insurance Tiers, Consular Rules & Pre-Existing Strategy',
-      ['portugal','spain'].includes(country.id)?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
+      ['portugal','spain','thailand'].includes(country.id)?"Check the plan, age at entry, renewal conditions and exclusions before applying.":`Consular insurance compliance, age-banded monthly premiums, home-country portability, and chronic care strategy`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2412,17 +2429,17 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '06B',
       'Private Out-of-Pocket Cash Tariffs & Regional Medical Hubs',
-      country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='portugal'?'CUF Tejo, Lisbon. Selected self-pay prices published 1 February 2026. Confirm current fees including extras.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
+      country.id==='thailand'?'Ask for a hospital quote':country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='portugal'?'CUF Tejo, Lisbon. Selected self-pay prices published 1 February 2026. Confirm current fees including extras.':`Self-pay private procedure benchmarks and hospital infrastructure across ${country.name}'s top expat cities`,
       VIOLET_600,
       VIOLET_LIGHT
     );
 
-    if(!['spain','portugal'].includes(country.id)) embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
+    if(!['spain','portugal','thailand'].includes(country.id)) embedVisual(renderCashProcedureComparisonChart(country.name, hc), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
-      head: [['Medical Procedure / Diagnostic Service', country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='spain'?'Pricing':country.id==='portugal'?'CUF Tejo (EUR)':'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
+      head: [['Medical Procedure / Diagnostic Service', country.id==='thailand'?'Ask for a hospital quote':country.id==='spain'?'Private care pricing depends on the exact service. Ask for a written estimate.':country.id==='spain'?'Pricing':country.id==='portugal'?'CUF Tejo (EUR)':'Private Self-Pay Cash Tariff (USD)', 'Clinical Context & Notes']],
       body: hc.insurance.outOfPocketBenchmarks.map(item => [
         sanitizePdfText(item.procedure),
         sanitizePdfText(item.privateCashPriceUSD),
@@ -2463,8 +2480,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     drawCalloutBox(
-      ['spain','portugal'].includes(country.id)?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
-      ['spain','portugal'].includes(country.id)?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
+      ['spain','portugal','thailand'].includes(country.id)?'COMPARING QUOTES':'HIGH-DEDUCTIBLE + SELF-PAY OPTIMIZATION STRATEGY',
+      ['spain','portugal','thailand'].includes(country.id)?'Compare the annual premium plus expected co-payments with the cost of paying directly. Check exclusions, waiting periods, annual caps and renewal conditions. Budget separately for uncovered care.':`Because private GP consultations (${hc.insurance.outOfPocketBenchmarks[0]?.privateCashPriceUSD}) and specialist visits (${hc.insurance.outOfPocketBenchmarks[1]?.privateCashPriceUSD}) are highly affordable in ${country.name}, many savvy expat retirees select an inpatient hospital policy with a $1,500–$2,500 annual deductible (cutting monthly insurance premiums by 35%–45%) and pay cash out-of-pocket for routine clinic checkups and dental cleanings.`,
       TEAL_600,
       TEAL_LIGHT
     );
@@ -2499,10 +2516,21 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       head: [[
         'Expense Category',
         'Monthly (USD / Local)',
-        'Annualized (USD)',
+        country.id==='thailand'?'Annual USD / key':'Annualized (USD)',
         'Benchmark Context & Notes',
       ]],
-      body: [
+      body: country.id==='thailand' ? [
+        ['Single adult', '$1,289 (43,700 THB)', '$15,468', 'Monthly spending plan. Replace each limit with local quotes.'],
+        ['Two adults', '$2,111 (71,600 THB)', '$25,332', 'Excludes tax, relocation, emergencies and irregular expenses.'],
+        ['Housing', '18,000 / 24,000 THB', 'Single / pair', 'Search ceilings on an annual lease.'],
+        ['Food at home', '7,500 / 13,000 THB', 'Single / pair', 'Four shopping rounds including restocking.'],
+        ['Household services', '2,700 / 3,600 THB', 'Single / pair', 'Power, water, internet and phone. Check the meter rate.'],
+        ['Healthcare reserve', '12,000 / 24,000 THB', 'Single / pair', 'Not a premium quote. Budget separately for exclusions.'],
+        ['Meals out', '1,500 / 3,000 THB', 'Single / pair', 'Ten meals per adult at THB 150.'],
+        ['Local transport', '2,000 / 4,000 THB', 'Single / pair', 'Check routes before committing to a lease.'],
+        ['Annual plan in THB', '524,400 / 859,200', 'Single / pair', 'USD annual totals use rounded monthly conversions. ECB rates available free at www.ecb.europa.eu.']
+      ] : [
+
         [
           'Total Baseline Living Budget (Single Retiree)',
           `$${singleMo.toLocaleString('en-US')} (${toLocalStr(singleMo)})`,
@@ -2546,10 +2574,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           `Household grocery allowance. Adjust to your diet.`,
         ],
         [
-          ['spain','portugal'].includes(country.id)?'Health spending reserve':'Comprehensive Private Health Insurance',
+          ['spain','portugal','thailand'].includes(country.id)?'Health spending reserve':'Comprehensive Private Health Insurance',
           `$${col.healthcareMonthlyUSD.toLocaleString('en-US')} (${toLocalStr(col.healthcareMonthlyUSD)})`,
           `$${(col.healthcareMonthlyUSD * 12).toLocaleString('en-US')} / yr`,
-          ['spain','portugal'].includes(country.id)?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
+          ['spain','portugal','thailand'].includes(country.id)?'Planning allowance only. Request a written insurance quote.':`Healthcare Score ${country.lifestyle.healthcareScore}/100; private hospital & specialist coverage`,
         ],
         [
           'Casual Restaurant Dining (Per Meal Benchmark)',
