@@ -1,3 +1,5 @@
+import {getCountryNomadProfile} from '../data/countryNomadProfiles';
+import {fieldNote,pathGraphic,focusLabel,supportsPaths,type Focus} from './readingPaths';
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type {ArchiveOutput} from './archiveEdition';
 import {getCountryFinanceAndTaxProfile} from '../data/countryFinancesAndTaxes';
@@ -89,6 +91,7 @@ export interface DossierExportOptions {
 }
 
 export interface DossierExportContext {
+  focus?:Focus;
   indexOnly?: (rows:string[][],pages:number)=>void;
   country: Country;
   userProfile?: UserProfile;
@@ -567,6 +570,8 @@ if (typeof window !== 'undefined') {
 }
 
 export async function generateCountryDossierPdf(ctx: DossierExportContext, staging?:ArchiveOutput): Promise<void> {
+  const paths=supportsPaths(ctx.country.id);
+  const focus=paths?(ctx.focus??'both'):'both';
   const {
     country,
     userProfile,
@@ -1025,6 +1030,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
   // Helper to start a dedicated new page for a chapter
   const startNewChapterPage = () => {
+    const last=renderedChapters[renderedChapters.length-1];
+    if(paths && last)fieldNote(doc,last.num,Math.max(currentY,(doc as any).lastAutoTable?.finalY||0));
     doc.addPage();
     currentY = 24;
   };
@@ -1224,7 +1231,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   doc.setFont('helvetica','bold');
   doc.setFontSize(9);
   doc.setTextColor(...TEAL_600);
-  doc.text('RETIREMENT ABROAD    /    MASTER DOSSIER',centerX,42,{align:'center'});
+  doc.text(paths?focusLabel[focus].toUpperCase()+'    /    MASTER DOSSIER':'RETIREMENT ABROAD    /    MASTER DOSSIER',centerX,42,{align:'center'});
   doc.setFont('times','bold');
   doc.setFontSize(42);
   const destination = sanitizePdfText(country.name);
@@ -1336,6 +1343,15 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     },
   ];
 
+  const remotePlan=paths && focus!=='retiree'?getCountryNomadProfile(country):undefined;
+  const amount=(value:number)=>'$'+value.toLocaleString('en-US');
+  if(remotePlan){
+    const remoteOnly=focus==='nomad';
+    Object.assign(coverKpis[0],{label:remoteOnly?'MONTHLY SPEND':'MONTHLY PLANS',
+      value:(remoteOnly?'':amount(country.costOfLiving.monthlyBudgetSingleUSD)+' / ')+amount(remotePlan.monthlyNomadBurnUSD),
+      sub:remoteOnly?'Remote worker (USD)':'Retiree / Nomad (USD)'});
+    Object.assign(coverKpis[1],{label:'SIX-MONTH RUNWAY',value:amount(remotePlan.sixMonthRunwayUSD),sub:'Remote work (USD)'});
+  }
   coverKpis.forEach((kpi, idx) => {
     const cardX = kpiStartX + idx * (kpiCardW + kpiGap);
     doc.setFillColor(...kpi.bg);
@@ -1379,7 +1395,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   doc.setFontSize(7.5);
   doc.setTextColor(...INDIGO_900);
   doc.text(
-    'CORE COUNTRY, HEALTHCARE, FINANCIAL & RETIREMENT SPECIFICATION MATRIX',
+    paths?'AT A GLANCE    /    HOUSING, HEALTH AND FINANCES':'CORE COUNTRY, HEALTHCARE, FINANCIAL & RETIREMENT SPECIFICATION MATRIX',
     kpiStartX + 6,
     specCardY + 6.2
   );
@@ -1423,6 +1439,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     ],
   ];
 
+  if(remotePlan){
+    leftSpecs[1]=['Furnished rent:',amount(remotePlan.furnishedShortTermRentUSD)+' / month'];
+    rightSpecs[1]=['Desk membership:',amount(remotePlan.coworkingMonthlyUSD)+' / month'];
+    if(focus==='nomad'){
+      leftSpecs[2]=['Remote work route:',remotePlan.remoteWorkVisaName];
+      rightSpecs[2]=['Annual spending:',amount(remotePlan.monthlyNomadBurnUSD*12)+' before moving costs'];
+    }
+  }
   const drawFittedCoverValue = (text: string, x: number, y: number, maxW: number) => {
     const clean = sanitizePdfText(text);
     doc.setFontSize(6.2);
@@ -1590,6 +1614,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   // =========================================================================
   startNewChapterPage();
   const tocPageNumber = doc.getNumberOfPages();
+  if(paths){
+    startNewChapterPage();
+    drawChapterHeader('00',focus==='both'?'Retirement or remote work?':focusLabel[focus]+' planning guide',
+      country.name+'   /   '+(focus==='both'?'Compare a long-term home with a furnished stay and workspace.':'Use the figures below to test your spending plan.'),TEAL_600,TEAL_LIGHT);
+    pathGraphic(doc,country,focus,false);
+  }
 
   // =========================================================================
   // PAGE 3 & 4: CHAPTER 01 & 01B - EXECUTIVE COUNTRY PROFILE, RADAR & SWOT
@@ -2510,7 +2540,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawChapterHeader(
       '07',
-      'Monthly living costs in two currencies',
+      paths?'Long-term household costs in two currencies':'Monthly living costs in two currencies',
       `Illustrative monthly and annual budgets in USD and ${currencyInfo.code} (${Number(currencyInfo.rate.toFixed(5))} ${currencyInfo.code}/USD) for ${country.name}`,
       AMBER_600,
       AMBER_LIGHT
@@ -2611,13 +2641,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       bodyStyles: { fontSize: 7.5, cellPadding: 2 },
     });
 
+    if(focus!=='nomad'){
     // PAGE 13: CHAPTER 07B - ANNUAL RETIREMENT BUDGET CALCULATOR & PERIODIC OVERHEADS
     startNewChapterPage();
 
     drawChapterHeader(
       '07B',
       'Annual retirement budget and periodic costs',
-      `Complete lifestyle configuration modeling and annual one-time/periodic reserves from our Budget Calculator`,
+      `Plan for occasional bills, one-time moving costs and a cash reserve.`,
       INDIGO_600,
       INDIGO_LIGHT
     );
@@ -2847,6 +2878,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     doc.text(reconNote, margin, currentY);
     currentY += reconNote.length * 3.1 + 2;
 
+    }
     const finance=getCountryFinanceAndTaxProfile(country);
     startNewChapterPage();
     const drawFinanceTable=(heading:string, rows:string[][])=>{
@@ -3091,12 +3123,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     }
 
     // PAGE 16: CHAPTER 09 - FIRE FINANCIAL MODELING, SWR SENSITIVITY & GEO-ARBITRAGE
-    if (options.includeFIREModeling !== false) {
+    if (focus!=='nomad' && options.includeFIREModeling !== false) {
       startNewChapterPage();
 
       drawChapterHeader(
         '09',
-        'FIRE Financial Modeling, SWR Sensitivity & Geo-Arbitrage Economics',
+        paths?'Retirement and FIRE | Savings and withdrawal scenarios':'FIRE Financial Modeling, SWR Sensitivity & Geo-Arbitrage Economics',
         `Safe Withdrawal Rate (4.0% Standard vs. 3.5% Conservative) nest egg targets and US/UK domestic arbitrage savings`,
         EMERALD_700,
         TEAL_LIGHT
@@ -3166,14 +3198,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       doc.setFontSize(6.5);
       doc.setTextColor(...SLATE_600);
       doc.text(
-        country.id==='spain'?'*Loaded totals include periodic costs (07B). The 4% and 3.5% withdrawal rates are illustrations, not guarantees.':'*Recommended Planning Headline: Fully Loaded Target includes annualized periodic reserves (Ch. 07B). 4.0% and 3.5% withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
+        paths?'*Loaded totals include periodic costs (07B). The 4% and 3.5% withdrawal rates are illustrations, not guarantees.':'*Recommended Planning Headline: Fully Loaded Target includes annualized periodic reserves (Ch. 07B). 4.0% and 3.5% withdrawal rates are planning assumptions, not guaranteed safe outcomes.',
         margin,
         currentY
       );
       currentY += 4.5;
 
       const chapter9Detail = getCountryDossierDetail(country);
-      if (chapter9Detail.fireReconciliation || chapter9Detail.nomadBudgetBreakdown) {
+      if (chapter9Detail.fireReconciliation || (!paths && chapter9Detail.nomadBudgetBreakdown)) {
         const parts: string[] = [];
         if (chapter9Detail.fireReconciliation) {
           const fr = chapter9Detail.fireReconciliation;
@@ -3183,7 +3215,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
             } | ${fr.conservativeLabel} = ${fr.conservativeValue}.${fr.refNum ? ` [${fr.refNum}]` : ''}`
           );
         }
-        if (chapter9Detail.nomadBudgetBreakdown) {
+        if (!paths && chapter9Detail.nomadBudgetBreakdown) {
           const nb = chapter9Detail.nomadBudgetBreakdown;
           parts.push(
             `${nb.title} ($${nb.totalMonthlyUSD.toLocaleString('en-US')}/mo; 6-mo runway $${nb.sixMonthRunwayUSD.toLocaleString('en-US')}): ${nb.items
@@ -3256,6 +3288,12 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     }
 
     // =========================================================================
+    if(paths && focus!=='retiree'){
+      startNewChapterPage();
+      drawChapterHeader('09B','Digital Nomad | Work, housing and cash runway',
+        country.name+'   /   Plan for a month of remote work before signing a longer lease.',INDIGO_600,INDIGO_LIGHT);
+      pathGraphic(doc,country,focus,true);
+    }
     // PAGES 17, 18 & 19: CHAPTERS 10, 10B & 10C - FOOD & GASTRONOMY
     // =========================================================================
     if (options.includeFoodAndGastronomy !== false) {
@@ -3782,8 +3820,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 4.5;
 
     drawCalloutBox(
-      sanitizePdfText(`REALITY CHECK: ${soloFemale.realityHeadline}`),
-      `${soloFemale.whyGenericScoresMissTheMark}  Night Walkability: ${soloFemale.nightWalkabilityDetail}`,
+      'AFTER DARK   /   LOCAL CONDITIONS',
+      `${soloFemale.realityHeadline}. ${soloFemale.whyGenericScoresMissTheMark}  Night Walkability: ${soloFemale.nightWalkabilityDetail}`,
       ROSE_600,
       ROSE_LIGHT
     );
@@ -5156,7 +5194,7 @@ This dossier is licensed exclusively to the individual member who downloaded it 
     theme:'striped',
     headStyles:{fillColor:BRAND_NAVY,fontSize:9,cellPadding:1.6},
     alternateRowStyles:{fillColor:[241,247,248]},
-    bodyStyles:{fontSize:9.2,cellPadding:1.05,textColor:SLATE_900},
+    bodyStyles:{fontSize:9.1,cellPadding:0.93,textColor:SLATE_900},
     columnStyles:{
       0:{cellWidth:16,fontStyle:'bold',textColor:[0,105,100]},
       2:{cellWidth:20,fontStyle:'bold',textColor:INDIGO_600}
@@ -5271,5 +5309,5 @@ This dossier is licensed exclusively to the individual member who downloaded it 
 
   const safeSlug = country.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   if(staging)return staging.capture(doc.output('arraybuffer'),doc.getNumberOfPages());
-  doc.save(`ReFIREly-${safeSlug}-${totalPages}p-Master-Retirement-Dossier-${freshness.editionVersion}.pdf`);
+  doc.save(`ReFIREly-${safeSlug}-${totalPages}p-${paths?focus:"Master"}-Dossier-${freshness.editionVersion}.pdf`);
 }

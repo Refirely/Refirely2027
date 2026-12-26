@@ -1,3 +1,5 @@
+import {supportsPaths} from '../utils/readingPaths';
+import {useApp} from '../context/AppContext';
 import {ThailandRates} from './ThailandRates';
 import {primary,panel} from './CommerceUi';
 import {ReadingList} from './ReadingList';
@@ -27,9 +29,22 @@ export interface DossierAccountData {
   cancelled?: boolean;
   end?: number;
   orders: readonly Order[];
+  verifyPurchase?:(id:string,countryId:string)=>Promise<void>;
   download: (orderId: string) => Promise<void>;
 }
 
+const ExportStudio=React.lazy(()=>import('./CountryDossierPdfModal').then(m=>({default:m.CountryDossierPdfModal})));
+function PersonalCopy({country,verify}:{country:Country;verify:()=>Promise<void>}){
+ const [open,setOpen]=useState(false);
+ const {userProfile,isAuthenticated}=useApp();
+ return <div>
+   <button className="text-teal-800 font-semibold underline underline-offset-4" onClick={()=>setOpen(true)}>Customise a copy</button>
+   <p className="text-xs mt-1">Uses current research. Your original download stays available.</p>
+   {open&&<React.Suspense fallback={<p>Opening export options…</p>}><ExportStudio country={country} verifyPurchase={verify}
+     isOpen onClose={()=>setOpen(false)} userProfile={userProfile} isAuthenticated={isAuthenticated}
+     threads={[]} meetups={[]} discreetLifestyleEnabled={false}/></React.Suspense>}
+ </div>
+}
 const actions = {
   Ready: 'Your PDF is available in My Library.',
   Processing: 'Payment confirmed. We’re preparing your PDF.',
@@ -117,6 +132,8 @@ export function DossierAccount({ section, data, countries, browse, select, prela
             {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>
               <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
             </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.id); select('library'); }}>View in My Library</button>}
+            {library && country && supportsPaths(country.id) && data?.verifyPurchase && o.status==='Ready' && o.id.length!==64 &&
+              <PersonalCopy country={country} verify={()=>data.verifyPurchase!(o.id,country.id)}/>}
             {library && error === o.id && <p role="alert">Download unavailable. Please try again or contact hola@refirely.com.</p>}
           </div>
         </article>;

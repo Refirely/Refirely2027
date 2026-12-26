@@ -262,3 +262,11 @@ Final Firebase build index-D82myjlP.js verified on all 12 route checks. Signed-o
 ## 2026-12-26 • Colombia, Malaysia and Greece v2.8
 
 Firebase country pages verified on apex and www. Three private Masters and six companions passed 34-section checks. [Review, source limits and persona proposal](ops/colombia-malaysia-greece.md). Sales withheld pending evidence and approval.
+
+## Combined Master • private review branch
+
+- Six destinations in scope — Portugal, Spain, Thailand, Colombia, Malaysia and Greece. One general Master, two optional reading focuses and separate nationality/residence choices. See [review instructions](ops/research-editions.md).
+- New comparative budgets, furnished rent and desk costs, six-month runway, field checklists and a Portugal-only fillable layout option.
+- Hold publication for design review, staging access tests, new release identifiers and separate commercial clearance of Colombia, Malaysia and Greece. No changes to purchase history, prices, subscriptions or active inventory.
+
+Review validation • All 18 full exports passed chapter and link checks. Six previews and six separate indexes matched the combined Masters. Checked the selector at 360 and 860 pixels and tested simulated order access. Five fillable worksheets in a separate Portugal sample. No production deployment.

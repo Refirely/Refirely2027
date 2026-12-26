@@ -11,3 +11,13 @@ The original country records, topic profiles and nationality notes are the commo
 Suggested research order, subject to owner priorities, starts with Portugal, Spain, Thailand, Malaysia and Costa Rica. Each destination needs an independent release decision. This is a proposed batch, not a popularity ranking.
 
 Routine review generates the general Master, preview and contents. Set DOSSIER_PASSPORTS=india,brazil only for an explicit nationality check.
+
+## Combined paths • private review
+
+Use DOSSIER_PATHS=1 python tools/editions.py /workspace/reading-candidates portugal spain thailand colombia malaysia greece to build the general Master (none.pdf), retiree and nomad variants, standard preview and contents. Do not specify DOSSIER_PASSPORTS unless testing that separate dimension. Run python tools/check-reading-paths.py on each directory containing manifest.json. The data version is unchanged. Assign distinct release identifiers and immutable object paths before any future publication. Never overwrite an existing purchased object.
+
+The shared chapters intentionally keep cross-references to both lifestyles. The Retiree focus omits 09B. The Digital Nomad focus omits 07B and 09. The cost module controls whether the detailed budget worksheets appear. A different opening chart and cover are selected by focus. The standard index and preview always describe the complete Master.
+
+The private Portugal worksheet experiment is a separate post-processing option. Run python tools/worksheet-review.py /path/to/Portugal-Master.pdf /path/to/new-output.pdf on this 43-page review build only. Do not apply hardcoded page positions to other releases. If approved, move it into the renderer using measured remaining space. Never collect or upload the user's form values.
+
+The review branch adds a signed-in custom-access check to the live service source. Test it in staging with a real owner and a refunded order before release. Ship service support before the client. The client generates a copy from current research. Browser rendering cannot enforce confidentiality of the underlying public research. The purchased PDF remains a server-authorised download. The custom route does not increment original-file download counts.

@@ -13,6 +13,13 @@ export async function loadDossiers(signal: AbortSignal, session: {uid: string; g
   if (ownerId !== session.uid || !Array.isArray(orders)) throw new Error('Invalid account');
   return {
     ownerId, research, orders,plan,credits,plans,cancelled,end,
+    async verifyPurchase(id,countryId){
+      const fresh=await (await read('/'+encodeURIComponent(id)+'/custom-access', 'application/json')).json();
+      signal.throwIfAborted();
+      const order=fresh.order;
+      if(fresh.ownerId!==session.uid || order?.id!==id || order.countryId!==countryId || order.status!=='Ready')
+        throw Error('Access unavailable');
+    },
     async download(id) {
       const pdf = await (await read('/' + encodeURIComponent(id) + '/pdf', 'application/pdf')).blob();
       signal.throwIfAborted();

@@ -629,7 +629,7 @@ export function renderSuitabilityRadarChart(
     ctx.stroke();
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -838,7 +838,7 @@ export function renderVisaTimelineAndIncomeChart(
     ctx.fillText(`$${b.val.toLocaleString('en-US')}/mo`, bStartX + fillW + 8, ry);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -896,7 +896,7 @@ export function renderShortTermVisasChart(
     ctx.fillText(truncateText(ctx, `${v.duration}  (${v.estimatedCost})`, 118), barX + fw + 8, ry);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -951,7 +951,7 @@ export function renderHealthcareGaugeTrio(
     drawArcGauge(ctx, cx, 94, 42, g.score, g.color, g.track, g.label, g.sub);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1055,7 +1055,7 @@ export function renderCashProcedureComparisonChart(
     ctx.fillText(`$${r.local.toLocaleString('en-US')} (-${pctSave}%)`, barX + lW + 6, ry + 5);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1216,7 +1216,7 @@ export function renderBudgetDonutAndTiersChart(country: Country): RenderedVisual
     ctx.fillText(t.name, gx, chartBaseY + 15);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1284,7 +1284,7 @@ export function renderRentComparisonChart(
     ctx.fillText(`$${it.val.toLocaleString('en-US')}/mo`, bx + fw + 8, ry);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1410,7 +1410,7 @@ export function renderFireLongevityChart(country: Country): RenderedVisualAsset 
     lx += ctx.measureText(lg.label).width + 38;
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1513,7 +1513,7 @@ export function renderFoodVisualInfographic(
     ctx.fill();
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1553,7 +1553,7 @@ export function renderSafetyMetersInfographic(
     drawArcGauge(ctx, 88 + idx * 146, 94, 34, it.score, it.color, it.track, it.label);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1738,7 +1738,7 @@ export function renderClimateComboChart(country: Country): RenderedVisualAsset |
   ctx.fillStyle = PALETTE.emerald;
   ctx.fillText(`Best Window: ${truncateText(ctx, country.climate.bestMonths, 180)}`, px0 + 252, py0 - 13);
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1790,7 +1790,7 @@ export function renderExpatHubsBarChart(country: Country): RenderedVisualAsset |
     ctx.fillText(`$${ct.monthlyCostUSD.toLocaleString('en-US')}/mo`, barX + fw + 8, ry);
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1927,7 +1927,7 @@ export function renderDemographicsInfographic(country: Country): RenderedVisualA
     ctx.fill();
   }
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -1997,7 +1997,7 @@ export function renderReceptionWarmthBanner(
   ctx.textAlign = 'center';
   ctx.fillText(truncateText(ctx, `Sentiment: ${reception.sentiment}`, 180), 186 + 97.5, 135);
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }
 
 /**
@@ -2066,5 +2066,5 @@ export function renderRoadmapGanttChart(countryName: string): RenderedVisualAsse
     ctx.fill();
   });
 
-  return { dataUrl: c.canvas.toDataURL('image/png'), aspectRatio: w / h };
+  return { dataUrl: c.canvas.toDataURL('image/jpeg',0.96), format:'JPEG', aspectRatio: w / h };
 }

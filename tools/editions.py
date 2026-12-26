@@ -21,10 +21,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  single:c.costOfLiving.monthlyBudgetSingleUSD,couple:c.costOfLiving.monthlyBudgetCoupleUSD}));
  window.issue=({id,variant,pages})=>{
  const country=all.find(c=>c.id===id);
- const options=new Proxy({},{get:(_,key)=>key==='includeCustomisedForYou'?!['none','contents','preview'].includes(variant):!['includePersonalReadinessAndJournal','includeCommunityAndMeetups'].includes(key)});
+ const options=new Proxy({},{get:(_,key)=>key==='includeCustomisedForYou'?!['none','contents','preview','nomad','retiree'].includes(variant):!['includePersonalReadinessAndJournal','includeCommunityAndMeetups'].includes(key)});
  if(variant==='contents')return generateDossierContentsPdf(country,options,pages);
  if(variant==='preview')return generateDossierPreviewPdf(country,options,pages);
- return generate({country,currentUserId:'commercial',commercialEdition:true,threads:[],meetups:[],buyerNationality:all.find(c=>c.id===variant)?.name||'none',options});};
+ return generate({country,focus:['nomad','retiree'].includes(variant)?variant:'both',currentUserId:'commercial',commercialEdition:true,threads:[],meetups:[],buyerNationality:all.find(c=>c.id===variant)?.name||'none',options});};
 """
  subprocess.run(['node_modules/.bin/esbuild','--bundle','--platform=browser','--define:import.meta.env={}','--outfile='+str(js)],input=entry,text=True,check=True)
  # Use jsPDF's faster lossless PNG compression in this private batch only.
@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  assert len(rows)==len(requested)
  # A change to one destination must not invalidate every other destination.
  renderer=hashlib.sha256()
- for name in ['tools/editions.py','package.json','src/utils/exportCountryDossierPdf.ts','src/utils/exportDossierPreviewAndContentsPdf.ts','src/utils/pdfVisualCharts.ts','src/utils/pdfScriptFonts.ts','src/utils/exportBrandLogo.ts']:
+ for name in ['tools/editions.py','src/utils/readingPaths.ts','src/data/countryNomadProfiles.ts','package.json','src/utils/exportCountryDossierPdf.ts','src/utils/exportDossierPreviewAndContentsPdf.ts','src/utils/pdfVisualCharts.ts','src/utils/pdfScriptFonts.ts','src/utils/exportBrandLogo.ts']:
   renderer.update(pathlib.Path(name).read_bytes())
  template=renderer.hexdigest()
  for row in rows:
@@ -61,7 +61,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
   row['files']={}
   origins=list(dict.fromkeys(v.strip() for v in os.getenv('DOSSIER_PASSPORTS','').split(',') if v.strip()))
   if any(origin not in history for origin in origins):raise ValueError('Unknown passport country')
-  for variant in ['none',*origins,'preview','contents']:
+  for variant in ['none',*(['retiree','nomad'] if os.getenv('DOSSIER_PATHS')=='1' else []),*origins,'preview','contents']:
    dest=folder/(variant+'.pdf')
    old=cached.get('files',{}).get(variant,{})
    if not dest.exists() or old.get('sha256')!=hashlib.sha256(dest.read_bytes()).hexdigest():

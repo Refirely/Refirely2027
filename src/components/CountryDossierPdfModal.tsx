@@ -1,3 +1,5 @@
+import {ReadingFocus} from './ReadingFocus';
+import {supportsPaths,focusLabel,type Focus} from '../utils/readingPaths';
 import {getWorldCountryFlag} from '../data/userAccounts';
 import {ResidenceFields,useResidence} from './ResidenceFields';
 import React, { useState, useMemo, useEffect } from 'react';
@@ -76,6 +78,7 @@ import {
 
 interface CountryDossierPdfModalProps {
   country: Country;
+  verifyPurchase?:()=>Promise<void>;
   isOpen: boolean;
   onClose: () => void;
   userProfile?: UserProfile;
@@ -93,6 +96,7 @@ interface CountryDossierPdfModalProps {
 export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   country,
   isOpen,
+  verifyPurchase,
   onClose,
   userProfile,
   isAuthenticated,
@@ -105,6 +109,9 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
 }) => {
   const { trackDossierDownload, currentUserId, openAuthModal, isOwnerAdmin, countries } = useApp();
   const defaultCommercial = Boolean(forceCommercialEdition || isOwnerAdmin);
+  const {currentPersona}=useApp();
+  const [focus,setFocus]=useState<Focus>(defaultCommercial||!supportsPaths(country.id)?'both':currentPersona);
+  useEffect(()=>{setFocus(defaultCommercial||!supportsPaths(country.id)?'both':currentPersona)},[country.id,defaultCommercial,currentPersona]);
   const [commercialEdition, setCommercialEdition] = useState<boolean>(defaultCommercial);
   const [options, setOptions] = useState<DossierExportOptions>({
     includeExecutiveSummary: true,
@@ -127,6 +134,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   });
 
   const [isGenerating, setIsGenerating] = useState(false);
+  const [failed,setFailed]=useState(false);
   const [exportSuccess, setExportSuccess] = useState(false);
   const [isGeneratingPreview, setIsGeneratingPreview] = useState(false);
   const [previewSuccess, setPreviewSuccess] = useState(false);
@@ -283,16 +291,11 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     const activeIsAuthenticated =
       freshSession?.isAuthenticated ?? (forceAuthenticated || isSignedInMember);
 
-    // Record the download only after the member is authenticated
-    trackDossierDownload(
-      country.id,
-      country.name,
-      commercialEdition
-        ? `Publisher ${estimatedPageCount}-Page PDF Dossier`
-        : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
-    );
+    setFailed(false);
     try {
+      await verifyPurchase?.();
       await generateCountryDossierPdf({
+        focus,
         country,
         userProfile: commercialEdition ? undefined : activeProfile,
         isAuthenticated: commercialEdition ? false : activeIsAuthenticated,
@@ -304,7 +307,11 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         commercialEdition,
         buyerNationality,residence,
       });
+      trackDossierDownload(country.id,country.name,
+        (commercialEdition?'Publisher':'Custom')+' PDF Dossier · '+(supportsPaths(country.id)?focusLabel[focus]:'Master'));
       setExportSuccess(true);
+    } catch {
+      setFailed(true);
     } finally {
       setIsGenerating(false);
     }
@@ -313,7 +320,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
   const buildPdfAuthPrompt = (isPrintAction = false) => ({
     badge: isPrintAction ? 'FREE MEMBER PRINT & PDF' : 'FREE MEMBER DOWNLOAD',
     title: `Unlock Your ${country.name} Illustrated Master Dossier`,
-    subtitle: `Your custom ${estimatedPageCount}-page edition is ready with ${activeSectionsCount} selected chapters, rounded tables, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
+    subtitle: `Your custom edition is ready with ${activeSectionsCount} selected chapters, rounded tables, charts, infographics, and destination photos. Create a free account or sign in to ${isPrintAction ? 'print and save' : 'download'} instantly.`,
     perks: [
       'Instant vector PDF packed with visual charts, gauges & infographics',
       'Personalized with your 4% FIRE math, journal notes & embassy contacts',
@@ -376,7 +383,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     }
   };
 
-  const activeSectionsCount = Object.values(options).filter(Boolean).length;
+  const activeSectionsCount = Object.entries(options).filter(([key,value])=>value && (focus!=='nomad'||key!=='includeFIREModeling')).length;
 
   return (
     <motion.div
@@ -408,11 +415,11 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   id="pdf-export-modal-title"
                   className="text-base sm:text-lg font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent"
                 >
-                  {country.flag} {country.name} — Independent {estimatedPageCount}-Page Master Dossier Studio
+                  {country.flag} {country.name} — Master Dossier Studio
                 </h2>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-gradient-to-r from-teal-500/15 via-indigo-500/15 to-amber-500/15 text-indigo-950 border border-indigo-300/80">
                   <Sparkles className="w-3 h-3 text-indigo-600" />
-                  {estimatedPageCount}-Page Publication · 25 Chapters
+                  Custom edition · Dynamic contents
                 </span>
                 <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-teal-50 text-teal-800 border border-teal-200">
                   PDF Font: {activePdfFontInfo.label}
@@ -492,12 +499,12 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
               )}
               <span>
                 {isGenerating
-                  ? `Compiling ${estimatedPageCount}-Page Master Dossier...`
+                  ? `Compiling Master Dossier...`
                   : exportSuccess
-                  ? `Downloaded ${estimatedPageCount}-Page PDF ✓ (Re-Download)`
+                  ? `Download PDF again`
                   : isSignedInMember
-                  ? `Download ${estimatedPageCount}-Page ${country.name} Dossier PDF`
-                  : `Unlock & Download ${estimatedPageCount}-Page PDF (Free)`}
+                  ? `Download ${country.name} Dossier PDF`
+                  : `Sign in to download`}
               </span>
             </motion.button>
 
@@ -515,6 +522,8 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Column: Section Customizer (4 cols) */}
           <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-indigo-100 bg-gradient-to-b from-slate-50/90 via-indigo-50/25 to-teal-50/20 p-5 overflow-y-auto space-y-4">
+            {failed&&<p role="alert">Export unavailable. Refresh My Library and check access.</p>}
+            {supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
@@ -654,7 +663,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   accent: 'border-violet-300 bg-violet-50/40',
                   checkBg: 'from-violet-600 to-teal-500',
                 },
-              ].map(item => {
+              ].filter(item=>focus!=='nomad'||item.key!=='includeFIREModeling').map(item => {
                 const checked = Boolean(options[item.key]);
                 return (
                   <motion.label
@@ -695,7 +704,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
               <div className="flex items-center justify-between text-xs pt-0.5">
                 <span className="font-extrabold text-indigo-950">Publication Volume</span>
                 <span className="font-mono font-extrabold text-indigo-900 bg-white px-2.5 py-0.5 rounded-full border border-indigo-200 text-[11px]">
-                  {estimatedPageCount} Pages · A4 Vector PDF
+                  A4 · Dynamic contents
                 </span>
               </div>
               <div className="flex items-center justify-between text-[11px] pt-0.5">
@@ -710,7 +719,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
               {exportSuccess ? (
                 <div className="pt-2 flex items-center gap-1.5 text-xs font-extrabold text-emerald-700">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  <span>{estimatedPageCount}-Page Master PDF saved to your device!</span>
+                  <span>Your PDF download has started.</span>
                 </div>
               ) : !isSignedInMember ? (
                 <div className="pt-2 flex items-start gap-1.5 text-[11px] font-semibold text-indigo-900 bg-white/80 rounded-xl px-2.5 py-2 border border-indigo-200/80">
@@ -752,7 +761,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <div className="space-y-2 pt-1">
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-50 text-indigo-800 border border-indigo-200">
                       <Sparkles className="w-3 h-3 text-amber-500" />
-                      Independent Master Retirement Dossier · {estimatedPageCount}-Page Edition
+                      {supportsPaths(country.id)?focusLabel[focus]:"Master dossier"} · Layout preview
                     </span>
 
                     <div className="flex items-center justify-center gap-3 pt-1">
@@ -838,7 +847,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                       </span>
                     </div>
                     <span className="font-mono text-[10px] font-extrabold text-indigo-900 bg-white px-2.5 py-0.5 rounded-full border border-indigo-200">
-                      {estimatedPageCount}-Page Master Edition
+                      Custom edition
                     </span>
                   </div>
                 </div>
@@ -848,7 +857,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 to-indigo-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 01 &amp; 01B · Executive Profile, 6-Axis Radar Telemetry &amp; SWOT (Pages 3–4)
+                        Chapters 01 &amp; 01B · Executive Profile, 6-Axis Radar Telemetry &amp; SWOT
                       </h3>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -921,7 +930,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-indigo-600 bg-gradient-to-r from-indigo-50/90 to-violet-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 02 &amp; 02B · Visa Architecture &amp; 10-Point Consular Matrix (Pages 5–6)
+                        Chapters 02 &amp; 02B · Visa Architecture &amp; 10-Point Consular Matrix
                       </h3>
                     </div>
                     <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
@@ -987,7 +996,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 via-indigo-50/60 to-rose-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 04, 05, 06 &amp; 06B · Healthcare, Emergency &amp; Insurance Guide (Pages 8–11)
+                        Chapters 04, 05, 06 &amp; 06B · Healthcare, Emergency &amp; Insurance Guide
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">
                         4 Dedicated Pages
@@ -1033,7 +1042,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-indigo-600 bg-gradient-to-r from-indigo-50/90 to-amber-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 07 &amp; 07B · Cost of Living &amp; Budget Calculator Matrix (Pages 12–13)
+                        Chapters 07 &amp; 07B · Cost of Living &amp; Budget Calculator Matrix
                       </h3>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
@@ -1070,7 +1079,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-emerald-600 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 08 &amp; 08B · Housing &amp; Rental Market, Leases &amp; Caution Zones (Pages 14–15)
+                        Chapters 08 &amp; 08B · Housing &amp; Rental Market, Leases &amp; Caution Zones
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900">
                         2 Dedicated Pages
@@ -1109,11 +1118,11 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 )}
 
                 {/* Preview Section 8: FIRE Financial Modeling */}
-                {options.includeFIREModeling && (
+                {focus!=='nomad' && options.includeFIREModeling && (
                   <section className="space-y-3">
                     <div className="border-l-4 border-amber-500 bg-gradient-to-r from-amber-50/90 to-orange-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapter 09 · FIRE Financial Modeling &amp; Geo-Arbitrage Economics (Page 16)
+                        Chapter 09 · FIRE Financial Modeling &amp; Geo-Arbitrage Economics
                       </h3>
                     </div>
                     <div className="p-3.5 rounded-xl bg-amber-50/40 border border-amber-200 text-xs space-y-2">
@@ -1137,7 +1146,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-rose-500 bg-gradient-to-r from-rose-50/90 to-amber-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 10, 10B &amp; 10C · Food &amp; Gastronomy Heritage (Pages 17–19)
+                        Chapters 10, 10B &amp; 10C · Food &amp; Gastronomy Heritage
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-900">
                         3 Dedicated Pages
@@ -1180,7 +1189,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-amber-500 bg-gradient-to-r from-amber-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 11, 11B, 12, 13, 13B &amp; 13C · {mobility.retireeActivities.length} Pursuits, Transit, Safety &amp; Solo Female Travel (Pages 20–25)
+                        Chapters 11, 11B, 12, 13, 13B &amp; 13C · {mobility.retireeActivities.length} Pursuits, Transit, Safety &amp; Solo Female Travel
                       </h3>
                     </div>
                     <p className="text-xs text-slate-600 leading-relaxed">
@@ -1219,7 +1228,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-violet-600 bg-gradient-to-r from-violet-50/90 to-rose-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapter 16 · Demographics, Social Dynamics &amp; Dating Culture (Page 28)
+                        Chapter 16 · Demographics, Social Dynamics &amp; Dating Culture
                       </h3>
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
@@ -1237,7 +1246,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-rose-500 bg-gradient-to-r from-rose-50/90 to-amber-50/40 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapter 16B · Senior Nightlife Vibrancy &amp; Adult Entertainment Districts (Page 29)
+                        Chapter 16B · Senior Nightlife Vibrancy &amp; Adult Entertainment Districts
                       </h3>
                     </div>
                     <p className="text-xs text-slate-700 leading-relaxed">
@@ -1252,7 +1261,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-indigo-600 bg-gradient-to-r from-indigo-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 17, 17B &amp; 17C · 4-Pillar Readiness Checklist &amp; {faqs.length} Detailed Hurdle Guides (Pages 30–32)
+                        Chapters 17, 17B &amp; 17C · 4-Pillar Readiness Checklist &amp; {faqs.length} Detailed Hurdle Guides
                       </h3>
                     </div>
                     <div className="space-y-2">
@@ -1278,7 +1287,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                   <section className="space-y-3">
                     <div className="border-l-4 border-teal-500 bg-gradient-to-r from-teal-50/90 to-indigo-50/50 px-3.5 py-2 rounded-r-xl flex items-center justify-between">
                       <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                        Chapters 18 &amp; 18B · Expat Mentors, Local Foreigner Reception &amp; Social Climate (Pages 33–34)
+                        Chapters 18 &amp; 18B · Expat Mentors, Local Foreigner Reception &amp; Social Climate
                       </h3>
                       <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-teal-100 text-teal-900">
                         {reception.sentiment} · {reception.warmthScore}/100
@@ -1412,15 +1421,15 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 <section className="space-y-3">
                   <div className="border-l-4 border-emerald-600 bg-gradient-to-r from-emerald-50/90 to-teal-50/50 px-3.5 py-2 rounded-r-xl">
                     <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-                      Chapters 19, 19B &amp; 20 · 12-Month Master Roadmap &amp; Legal Seal (Pages 36–{estimatedPageCount})
+                      Chapters 19, 19B &amp; 20 · 12-Month Master Roadmap &amp; Legal Seal
                     </h3>
                   </div>
                   <div className="p-4 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-slate-200 text-xs space-y-2">
                     <div className="text-[11px] font-extrabold text-teal-300 uppercase tracking-wider">
-                      Official ReFIREly Global Intelligence Notice · {estimatedPageCount}-Page Master Volume
+                      Official ReFIREly Global Intelligence Notice · Master Dossier
                     </div>
                     <p className="text-[11px] text-slate-300 leading-relaxed">
-                      This {estimatedPageCount}-page master dossier is compiled for private informational, educational, and scouting benchmarking purposes across 25 chapters. All content is the proprietary copyright of ReFIREly (ReFIREly.com).
+                      For personal planning. The exported PDF includes final page numbers and third-party credits.
                     </p>
                   </div>
                 </section>

@@ -357,17 +357,17 @@ if(env.CLOUD_RUN_JOB){
         orders: docs.map(view).reverse(),
       });
     }
-    const id = path.match(/^\/api\/dossiers\/(order_[a-zA-Z0-9]+)\/pdf$/)?.[1];
+    const id = path.match(/^\/api\/dossiers\/(order_[a-zA-Z0-9]+)\/(?:pdf|custom-access)$/)?.[1];
     if (!id) return reply(404);
     const ref = orders.doc(id),
       row = (await ref.get()).data();
     if (row?.uid !== user.uid || row.state !== "Ready") return reply(404);
-    const file = await pdf(row);
-    if (
-      (await reconcile(id, row, row.payment, api)) !== "Ready" ||
-      (await ref.get()).data()?.state !== "Ready"
-    )
-      return reply(403);
+    const custom=path.endsWith('/custom-access');
+    const file = custom ? null : await pdf(row);
+    if ((await reconcile(id, row, row.payment, api)) !== "Ready") return reply(403);
+    const fresh=await ref.get();
+    if(fresh.data()?.state!=="Ready" || fresh.data()?.uid!==user.uid) return reply(403);
+    if(custom)return reply(200,{ownerId:user.uid,order:view(fresh)});
     // Record authorised PDF requests only after both ownership and payment checks.
     // Monitoring must never prevent a paid customer from receiving their file.
     try {

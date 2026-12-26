@@ -1,3 +1,5 @@
+import {ReadingFocus} from './ReadingFocus';
+import {supportsPaths,type Focus} from '../utils/readingPaths';
 import {getWorldCountryFlag} from '../data/userAccounts';
 import {useReleases,money} from './CommercialCatalog';
 import {accountOrigin} from './AccountLibrary';
@@ -142,6 +144,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     : '';
 
   const defaultCommercial = Boolean(isOwnerAdmin);
+  const {currentPersona}=useApp();
+  const [focus,setFocus]=useState<Focus>(defaultCommercial||!supportsPaths(country.id)?'both':currentPersona);
+  useEffect(()=>{setFocus(defaultCommercial||!supportsPaths(country.id)?'both':currentPersona)},[country.id,defaultCommercial,currentPersona]);
   const [commercialEdition, setCommercialEdition] = useState<boolean>(defaultCommercial);
   const [buyerNationality, setBuyerNationality] = useState<BuyerNationalityId>(() => {
 
@@ -290,7 +295,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     return pages;
   }, [options, faqs.length]);
 
-  const activeSectionsCount = Object.values(options).filter(Boolean).length;
+  const activeSectionsCount = Object.entries(options).filter(([key,value])=>value && (focus!=='nomad'||key!=='includeFIREModeling')).length;
 
   const chapterItems: Array<{
     key: keyof DossierExportOptions;
@@ -501,6 +506,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     );
     try {
       await generateCountryDossierPdf({
+        focus,
         country,
         userProfile: commercialEdition ? undefined : activeProfile,
         isAuthenticated: commercialEdition ? false : activeIsAuthenticated,
@@ -1096,6 +1102,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
         {/* Interactive Chapter Selector / Table of Contents */}
         <section id="chapters" className="space-y-4 scroll-mt-24">
+          {!commercial&&supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 text-indigo-700">
@@ -1121,7 +1128,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {chapterItems.map(item => {
+            {chapterItems.filter(item=>focus!=='nomad'||item.key!=='includeFIREModeling').map(item => {
               const checked = Boolean(options[item.key]);
               return (
                 <label

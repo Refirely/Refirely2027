@@ -1,3 +1,4 @@
+import {supportsPaths} from './readingPaths';
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import type {ArchiveOutput} from './archiveEdition';
 import { jsPDF } from 'jspdf';
@@ -556,7 +557,7 @@ export async function generateDossierPreviewPdf(
   doc.setFont(font, 'bold');
   doc.setFontSize(10.5);
   doc.setTextColor(...INDIGO_600);
-  doc.text(`Highlights from the ${displayTotalPages}-Page Master Retirement & Relocation Dossier`, pageW / 2, 60.5, {
+  doc.text(`Highlights from the ${displayTotalPages}-Page Master ${supportsPaths(country.id)?"Retirement & Remote Work":"Retirement & Relocation"} Dossier`, pageW / 2, 60.5, {
     align: 'center',
   });
 
