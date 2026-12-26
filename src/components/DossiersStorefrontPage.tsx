@@ -91,6 +91,7 @@ const StorefrontBookCard: React.FC<{
           pageCount={release?.pages??estimateQuickPageCount(country.id)}
           variant="shelf"
           onOpenEdition={onOpen}
+          releaseVersion={release?.version}
           coverSubtitle={release ? 'Master' : product.editionLabel}
           badgeText={badgeText}
           floatDelay={floatDelay}
@@ -375,6 +376,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                   pageCount={items.get(featuredProducts[0].countryId)?.pages??estimateQuickPageCount(featuredProducts[0].countryId)}
                   variant="cover"
                   onOpenEdition={() => navigateToDossierPdf(featuredProducts[0].countryId)}
+                  releaseVersion={items.get(featuredProducts[0].countryId)?.version}
                   coverSubtitle={featuredProducts[0].editionLabel}
                 />
                 <button

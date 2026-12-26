@@ -637,7 +637,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
-            <span>{(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
+            <span>{commercial?.version ?? (country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.updated}</span>
             <span aria-hidden="true">·</span>
@@ -659,6 +659,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 country={country}
                 pageCount={commercial ? commercial.pages : estimatedPageCount}
                 variant="cover"
+                releaseVersion={commercial?.version}
                 coverSubtitle={commercial ? 'Master' : resolvedProduct.editionLabel}
                 onOpenEdition={handleDownloadPdf}
               />
@@ -1068,7 +1069,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span className="mt-1 block text-base sm:text-lg font-extrabold text-slate-900">
               {freshness.lastCollectedDate}
             </span>
-            <span className="text-[11px] text-slate-500">{(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
+            <span className="text-[11px] text-slate-500">{commercial?.version ?? (country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
           </div>
         </section>
 

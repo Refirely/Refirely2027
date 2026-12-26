@@ -26,6 +26,7 @@ export interface DossierBookShowcaseProps {
   onSignUp?: () => void;
   onSignIn?: () => void;
   /** Optional custom short tagline on the book cover */
+  releaseVersion?: string;
   coverSubtitle?: string;
   /** Optional compact ribbon/badge shown inside the cover top edge in shelf mode */
   badgeText?: string;
@@ -49,6 +50,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
   isAuthenticated = true,
   onSignUp,
   onSignIn,
+  releaseVersion,
   coverSubtitle,
   badgeText,
   floatDelay = 0,
@@ -306,7 +308,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
 
             {/* Quiet footer stripe inside the cover */}
             <div className="pt-2.5 mt-1 border-t border-white/20 flex items-center justify-between gap-2 text-[9px] font-semibold text-slate-200/95">
-              <span className="font-mono tracking-tight">{(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
+              <span className="font-mono tracking-tight">{releaseVersion ?? (country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
               <span className="whitespace-nowrap">About {pageCount} Pages · PDF</span>
             </div>
           </div>
@@ -358,7 +360,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
           <div className="space-y-1.5">
             <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-indigo-700 inline-flex items-center gap-1.5">
               <BookOpen className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-              <span>Illustrated Master Dossier · {(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
+              <span>Illustrated Master Dossier · {releaseVersion ?? (country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
             </p>
             <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
               Own the Complete {country.name} Retirement Book
