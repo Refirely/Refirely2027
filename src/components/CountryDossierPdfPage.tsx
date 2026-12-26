@@ -1,3 +1,4 @@
+import {getWorldCountryFlag} from '../data/userAccounts';
 import {useReleases,money} from './CommercialCatalog';
 import {accountOrigin} from './AccountLibrary';
 import {PortugalOffer} from './PortugalOffer';
@@ -113,7 +114,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   const catalog=useReleases();
   const commercial=catalog.items.get(country.id);
   const offerId=country.id+'-offer';
-  const unavailable=!commercial && (catalog.state!=='ready'||catalog.paused.includes(country.id));
+  const unavailable=!commercial && (country.id==="spain"||catalog.state!=='ready'||catalog.paused.includes(country.id));
   const isFreeByAccessMode =
     resolvedProduct.accessMode === 'public_free' ||
     resolvedProduct.accessMode === 'registered_free';
@@ -245,7 +246,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
       savedNationalityLabel
         ? {
             id: savedNationalityNormalized,
-            label: `Your Nationality (${savedNationalityLabel})`,
+            label: `${savedNationalityLabel}`,
           }
         : {
             id: UNSET_NATIONALITY_SENTINEL,
@@ -478,19 +479,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
     setExportSuccess(false);
   };
 
-  const toggleCommercialEdition = () => {
-    setCommercialEdition(prev => {
-      const next = !prev;
-      setOptions(curr => ({
-        ...curr,
-        includePersonalReadinessAndJournal: !next,
-        includeCustomisedForYou: hasSelectedCountry,
-      }));
-      setExportSuccess(false);
-      return next;
-    });
-  };
-
   const executeAuthorizedPdfDownload = async (
     forceAuthenticated = false,
     freshSession?: AuthSuccessSession
@@ -508,7 +496,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
       country.id,
       country.name,
       commercialEdition
-        ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
+        ? `Publisher ${estimatedPageCount}-Page PDF Dossier`
         : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
     );
     try {
@@ -549,7 +537,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
   const handleDownloadPdf = async () => {
     if(commercial){document.getElementById(offerId)?.scrollIntoView({block:'center'});return;}
-    if (isFullPdfDisabled) return;
+    if (unavailable || isFullPdfDisabled) return;
     if (isPublicFreeMode || isOwnerAdmin) {
       await executeAuthorizedPdfDownload(true);
       return;
@@ -564,7 +552,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleBrowserPrint = () => {
-    if (isFullPdfDisabled) return;
+    if (commercial) return;
+    if (unavailable || isFullPdfDisabled) return;
     if (isPublicFreeMode || isOwnerAdmin) {
       trackDossierDownload(
         country.id,
@@ -653,9 +642,9 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           className="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-600 to-amber-500"
         />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left: Large Interactive 3D E-Book Cover */}
-            <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="lg:col-span-4 flex flex-col items-center min-w-0">
               <DossierBookShowcase
                 country={country}
                 pageCount={commercial ? commercial.pages : estimatedPageCount}
@@ -675,7 +664,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             </div>
 
             {/* Right: Contiguous Purchase / Download Module */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-8 min-w-0 space-y-5">
               <div className="space-y-3 text-center lg:text-left">
                 <div className="flex items-center justify-center lg:justify-start gap-2.5">
                   <CountryFlag
@@ -714,7 +703,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               </div>
 
               {/* Action Card */}
-              <div className="rounded-2xl bg-slate-50 border border-slate-200/90 p-5 sm:p-6 space-y-4">
+              <div className="rounded-2xl bg-gradient-to-br from-sky-50 via-white to-violet-50 border border-sky-100 p-4 sm:p-5 space-y-4 @container">
                 {unavailable ? <p role="status">{catalog.state==='loading'?'Checking edition availability…':'Edition unavailable.'} <button className="underline" onClick={catalog.refresh}>Refresh availability</button></p> : commercial ? (
                   <div id={offerId} className="scroll-mt-24">
                     <PortugalOffer key={country.id} product={commercial} />
@@ -722,12 +711,12 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                 ) : <>
                 {/* Commercial Edition & Pricing Strip */}
                 <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200/80">
-                  <div className="min-w-0 space-y-0.5">
+                  <div className="min-w-0 flex flex-wrap items-center gap-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-xs font-extrabold text-slate-900">
                         {commercial ? 'Master' : resolvedProduct.editionLabel}
                       </span>
-                      {resolvedProduct.badge && (
+                      {resolvedProduct.badge && !isFreeByAccessMode && (
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-100 text-indigo-800">
                           {resolvedProduct.badge}
                         </span>
@@ -735,7 +724,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-white border border-slate-200 text-slate-600">
                         {resolvedProduct.status === 'disabled'
                           ? 'Unavailable'
-                          : accessMeta.label}
+                          : isFreeByAccessMode ? (isPublicFreeMode ? 'Open access' : 'Members') : accessMeta.label}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-baseline gap-2 pt-0.5">
@@ -781,7 +770,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                           onClick={() => setDossierDisplayCurrency(cur)}
                           className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-colors cursor-pointer ${
                             active
-                              ? 'bg-slate-900 text-white'
+                              ? 'bg-sky-100 text-sky-900'
                               : 'text-slate-600 hover:text-slate-900'
                           }`}
                           title={DOSSIER_CURRENCY_META[cur].label}
@@ -807,7 +796,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
                 {/* Buyer Nationality Selector */}
                 <div className="space-y-3 pb-4 border-b border-slate-200/80">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <div className="grid grid-cols-1 @md:grid-cols-2 items-center gap-3 [&>section]:col-span-full">
                     <div className="flex items-center gap-2 min-w-0">
                       <Globe className="w-4 h-4 text-indigo-600 shrink-0" />
                       <div>
@@ -830,11 +819,11 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                       id="edition-buyer-nationality"
                       value={buyerNationality}
                       onChange={e => handleNationalityChange(e.target.value)}
-                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 min-h-[40px] max-w-full sm:max-w-[270px] focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-900 min-h-[40px] w-full min-w-0 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                     >
                       {nationalityDropdownOptions.map(opt => (
                         <option key={opt.id} value={opt.id}>
-                          {opt.label}
+                          {['none','unset'].includes(opt.id) ? '' : getWorldCountryFlag(opt.label)+' '}{opt.label}
                         </option>
                       ))}
                     </select>
@@ -862,29 +851,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     </div>
                   )}
                 </div>
-
-                {/* Owner Admin Commercial Edition Toggle */}
-                {isOwnerAdmin && (
-                  <label className="flex items-start gap-2.5 p-3 rounded-xl bg-white border border-slate-200 cursor-pointer select-none">
-                    <input
-                      type="checkbox"
-                      checked={commercialEdition}
-                      onChange={toggleCommercialEdition}
-                      className="mt-0.5 h-4 w-4 rounded accent-emerald-600 cursor-pointer"
-                    />
-                    <div className="min-w-0">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900">
-                        <Store className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                        Gumroad-Ready Commercial Edition
-                      </span>
-                      <span className="block text-[11px] text-slate-500 mt-0.5 leading-snug">
-                        {commercialEdition
-                          ? `Strips personal name, email, exact download timestamp, and user notes. Uses Data Reviewed (${freshness.lastCollectedDate}).`
-                          : 'Off: includes your personal profile, notes, and timestamp.'}
-                      </span>
-                    </div>
-                  </label>
-                )}
 
                 {/* Status / Access Notice when full download is paused */}
                 {isFullPdfDisabled && (

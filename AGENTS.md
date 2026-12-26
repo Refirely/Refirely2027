@@ -4,3 +4,4 @@ For launch tasks, read LAUNCH.md on release3/portugal-pilot and check the curren
 
 ## Frontend design continuity
 For every new or revised frontend feature, inspect the existing destination, discovery and store pages before styling. Match the existing typography, heading hierarchy, concise text, multicolour gradients, backgrounds, card radii, iconography, spacing and subtle motion. Reuse shared controls and CommerceUi where appropriate. Check the surrounding page, including loading, error and empty states, at mobile and desktop widths. Respect reduced motion and keyboard focus. Keep the customer and admin experiences visually consistent.
+Use light, distinct colour pairings for major features, dark readable text, compact responsive pricing and country flags beside dropdown names. Preserve option values independently of display labels.

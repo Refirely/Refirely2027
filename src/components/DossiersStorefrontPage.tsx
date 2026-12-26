@@ -197,7 +197,7 @@ export const DossiersStorefrontPage: React.FC = () => {
         countries,
         dossierStoreSettings,
         dossierCatalogOverrides, now
-      ).map(p=>mergeRelease(p,items.get(p.countryId))).filter(p => p.isVisibleOnStorefront&&!paused.includes(p.countryId)),
+      ).map(p=>mergeRelease(p,items.get(p.countryId))).filter(p => p.isVisibleOnStorefront && !paused.includes(p.countryId) && (p.countryId !== 'spain' || items.has(p.countryId))),
     [countries, dossierStoreSettings, dossierCatalogOverrides, now,items,paused]
   );
 

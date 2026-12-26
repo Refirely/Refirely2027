@@ -24,7 +24,7 @@ export function OrderDesk({user,origin}:{user:User;origin:string}){
     return ()=>controller.abort();
   },[user,origin,version]);
   const visible=rows.filter(row=>[row.id,row.order,row.delivery,row.edition].join(' ').toLowerCase().includes(filter.trim().toLowerCase()));
-  return <section aria-label="Order support" className={panel+' my-5 space-y-4'}>
+  return <section aria-label="Order support" className={panel+' from-orange-50 to-rose-50 my-5 space-y-4'}>
     <PanelHeading icon={ListChecks} caption="Commerce">Order support</PanelHeading>
     <div className="flex flex-wrap gap-3 items-end">
       <label className="flex-1 min-w-0 basis-56 text-sm font-bold">Find an order

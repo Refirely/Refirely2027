@@ -1,3 +1,4 @@
+import {getWorldCountryFlag} from '../data/userAccounts';
 import {MapPin,CheckCircle2} from 'lucide-react';
 import {control} from './CommerceUi';
 import React from 'react';
@@ -51,11 +52,11 @@ export function ResidenceFields({countries,value,change,status,destination}:Prop
  {suggestion&&options.includes(suggestion)&&<button type="button" className="text-indigo-800 underline" onClick={()=>change({...value,current:suggestion})}>Use profile residence · {suggestion}</button>}
  <label className="block">Where do you live now?
  <select value={value.current} className={control} onChange={e=>change({...value,current:e.target.value})}>
- <option value="">Unspecified</option>{options.map(n=><option key={n}>{n}</option>)}</select></label>
+ <option value="">Unspecified</option>{options.map(n=><option key={n} value={n}>{getWorldCountryFlag(n)} {n}</option>)}</select></label>
  <p>Choose where you are treated as a tax resident. Leave this blank if unsure. Citizenship alone does not determine it.</p>
  {[...value.tax,''].map((t,i)=><label key={i} className="block">{t?'Tax residence '+(i+1):value.tax.length?'Add another if applicable':'Tax residence (optional)'}
  <select className={control} value={t} onChange={e=>{const tax=value.tax.slice();tax[i]=e.target.value;change({...value,tax:tax.filter(Boolean)})}}>
- <option value="">{t?'Remove selection':'Unspecified'}</option>{options.filter(n=>n===t||!value.tax.includes(n)).map(n=><option key={n}>{n}</option>)}</select></label>)}
+ <option value="">{t?'Remove selection':'Unspecified'}</option>{options.filter(n=>n===t||!value.tax.includes(n)).map(n=><option key={n} value={n}>{getWorldCountryFlag(n)} {n}</option>)}</select></label>)}
  </fieldset></details>
  <p role="status" className={'flex gap-1 items-center font-medium '+(/Unable|failed/.test(status)?'text-rose-800':'text-teal-800')}>{status.startsWith('Saved')&&<CheckCircle2 size={14} aria-hidden/>}{status||'For this visit only'}</p>
  </section>

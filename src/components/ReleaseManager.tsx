@@ -16,13 +16,13 @@ export function ReleaseManager({user,countries}:{user:User;countries:Country[]})
  const [selected,setSelected]=useState('');
  const country=countries.find(c=>c.id===selected);
  if(!accountOrigin||!user.emailVerified)return null;
- return <section aria-label="Commercial publishing" className={panel+' my-5 space-y-4'}>
+ return <section aria-label="Commercial publishing" className={panel+' from-fuchsia-50 to-indigo-50 my-5 space-y-4'}>
  <PanelHeading icon={BookOpenCheck} caption="Commerce">Master edition publishing</PanelHeading>
  <p className="text-sm text-slate-600">Manage one-time purchases and approved files here. Portugal remains on its existing release. The storefront editor separately controls catalogue presentation.</p>
  <label className="block text-sm font-semibold">Destination
  <select className={input} value={selected} onChange={e=>setSelected(e.target.value)}>
  <option value="">Choose a destination</option>
- {countries.filter(c=>c.id!=='portugal').sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+ {countries.filter(c=>c.id!=='portugal').sort((a,b)=>a.name.localeCompare(b.name)).map(c=><option key={c.id} value={c.id}>{c.flag} {c.name}</option>)}
  </select></label>
  {country&&<Editor key={user.uid+':'+selected} user={user} country={country}/>}
  </section>

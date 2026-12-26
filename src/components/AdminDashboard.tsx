@@ -3330,7 +3330,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                             <button
                               onClick={() => setPdfExportCountry(c)}
                               className="inline-flex items-center gap-1 px-2 py-1 rounded text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 font-bold text-[11px] cursor-pointer align-middle"
-                              title={`Download Gumroad-ready ${c.name} PDF dossier (no name, email, or exact timestamp)`}
+                              title={`Download publisher ${c.name} PDF dossier (no name, email, or exact timestamp)`}
                             >
                               <Download className="w-3.5 h-3.5" />
                               <span>PDF</span>

@@ -43,19 +43,19 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    });
    return ()=>{current=false;stop()};
  },[endpoint,attempt]);
- if(buyer==='unavailable')return <div role="status" className={panel+' flex flex-wrap items-center gap-3 text-sm'}>
+ if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-sky-50 flex flex-wrap items-center gap-3 text-sm'}>
    <TriangleAlert className="text-amber-700" size={18} aria-hidden/>Checkout unavailable.
    <button type="button" className={secondary} onClick={()=>retry(n=>n+1)}>Try again</button>
    <a className="text-indigo-700 font-bold hover:underline" href="/dashboard#library">My Library</a>
  </div>;
- if(buyer==='owned')return <div className={panel+' space-y-4'}>
+ if(buyer==='owned')return <div className={panel+' from-teal-50 to-sky-50 space-y-4'}>
    <PanelHeading icon={LibraryBig} caption="Purchase history">{title} · {product.pages} pages</PanelHeading>
    <div className="flex flex-wrap gap-2">
      <a className={primary} href="/dashboard#library">Open My Library <ArrowRight size={16} aria-hidden/></a>
      <a className={secondary} href="/dashboard#purchases">View purchase status</a>
    </div>
  </div>;
- if(!buyer)return <p role="status" className={panel+' flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
+ if(!buyer)return <p role="status" className={panel+' from-teal-50 to-sky-50 flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
  async function checkout(){
    if(buyer==='login'){await loginWithGoogle();return}
    const user=auth.currentUser;
@@ -113,8 +113,8 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  const success=message==='Payment confirmed';
  const failed=message.startsWith('Checkout reported')||message==='Payment unsuccessful'||message==='Checkout unavailable';
  const StatusIcon=success?CheckCircle2:failed?TriangleAlert:Clock3;
- return <section className={panel+' @container space-y-4 overflow-hidden'}>
- <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-500 to-amber-500" aria-hidden/>
+ return <section className={panel+' from-teal-50 to-sky-50 @container space-y-4 overflow-hidden'}>
+ <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-300 via-sky-300 to-amber-200" aria-hidden/>
  {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
  <PanelHeading icon={BookOpen} caption={'One-time purchase · '+product.pages+'-page PDF'}>
    {title} <span className="align-middle text-xs font-semibold rounded-md bg-indigo-100 text-indigo-800 px-2 py-1">{product.version}</span>
@@ -130,7 +130,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  {!test&&buyer!=='login'&&<label className="block text-sm font-bold text-slate-800">Billing country
  <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>setBilling(e.target.value)}>
  <option value="">Select your billing country</option>
- {countries.map(c=><option key={c.code} value={c.code}>{c.label}</option>)}</select></label>}
+ {countries.map(c=><option key={c.code} value={c.code}>{String.fromCodePoint(...Array.from(c.code, ch=>127397+ch.charCodeAt(0)))} {c.label}</option>)}</select></label>}
  {display&&<p aria-live="polite" className="flex flex-wrap gap-2 justify-between text-base font-bold border-t border-slate-200 pt-3">Total <span className="text-teal-800 tabular-nums">{display} {currency}</span></p>}
  {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
  <h3 className="text-base font-extrabold flex gap-2 items-center"><StatusIcon size={18} aria-hidden className="shrink-0"/>{test?'Test · ':''}{message}</h3>

@@ -2264,7 +2264,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
                   <select className="block w-full rounded-lg border p-2" value={userProfile.passportCountry||''}
                     onChange={e=>updateUserProfile({passportCountry:e.target.value})}>
                     <option value="">Choose per dossier</option>
-                    {countries.map(c=><option key={c.id}>{c.name}</option>)}
+                    {countries.map(c=><option key={c.id} value={c.name}>{c.flag} {c.name}</option>)}
                   </select>
                 </label>
                 <div>

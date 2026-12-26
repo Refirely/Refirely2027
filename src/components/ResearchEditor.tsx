@@ -49,7 +49,7 @@ export function ResearchEditor({value,user,set,commit}:{value:Country;user?:User
  const saved=row?.draft&&fields.every(k=>values[k]===(row.draft?.[k]??published?.[k]));
  const disabled=busy||!row||conflict;
 
- return <section className={panel+' space-y-3 [&_summary]:cursor-pointer [&_summary]:text-indigo-800 [&_summary]:font-bold [&_details]:rounded-xl [&_details]:p-3 [&_details]:bg-white [&_details]:border [&_details]:border-indigo-100 text-sm'}>
+ return <section className={panel+' from-lime-50 to-emerald-50 space-y-3 [&_summary]:cursor-pointer [&_summary]:text-indigo-800 [&_summary]:font-bold [&_details]:rounded-xl [&_details]:p-3 [&_details]:bg-white [&_details]:border [&_details]:border-indigo-100 text-sm'}>
  <PanelHeading icon={BookMarked} caption={value.name}>Research publication {row?.version}</PanelHeading>
  <p role="status" className="text-slate-600">{msg}</p>
  {row&&<><details><summary>Compare with the record on this device</summary>

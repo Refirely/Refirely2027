@@ -120,7 +120,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
       dossierCatalogOverrides[country.id]
     );
     const activePrice = resolved.prices[dossierDisplayCurrency];
-    const requiresEditionPage =
+    const requiresEditionPage = ['spain','portugal'].includes(country.id) ||
       !isOwnerAdmin &&
       (resolved.status === 'disabled' ||
         resolved.accessMode === 'preview_only' ||
@@ -469,7 +469,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
             type="button"
             onClick={handleQuickExportPdf}
             className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-200 transition-colors py-1 px-2 rounded-lg whitespace-nowrap cursor-pointer"
-            title={`Download complete 35-page ${country.name} master retirement dossier PDF`}
+            title={`View ${country.name} dossier and PDF options`}
           >
             <Download className="w-3 h-3 text-slate-500" />
             <span>PDF</span>

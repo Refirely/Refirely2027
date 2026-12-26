@@ -1,3 +1,4 @@
+import {getWorldCountryFlag} from '../data/userAccounts';
 import {ResidenceFields,useResidence} from './ResidenceFields';
 import React from 'react';
 import { Country } from '../types';
@@ -110,7 +111,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
             >
               {dropdownOptions.map(opt => (
                 <option key={opt.id} value={opt.id}>
-                  {opt.label}
+                  {['none','unset'].includes(opt.id) ? '' : getWorldCountryFlag(opt.label)+' '}{opt.label}
                 </option>
               ))}
             </select>

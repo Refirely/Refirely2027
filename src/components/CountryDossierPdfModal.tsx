@@ -1,3 +1,4 @@
+import {getWorldCountryFlag} from '../data/userAccounts';
 import {ResidenceFields,useResidence} from './ResidenceFields';
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion } from 'motion/react';
@@ -83,7 +84,7 @@ interface CountryDossierPdfModalProps {
   threads: CommunityThread[];
   meetups: ExpatMeetup[];
   discreetLifestyleEnabled: boolean;
-  /** Forces Gumroad-ready (unpersonalized, no name/email/exact timestamp) mode by default. */
+  /** Forces publisher (unpersonalized, no name/email/exact timestamp) mode by default. */
   forceCommercialEdition?: boolean;
   /** Optional buyer nationality pre-selected from the website Customised for You tab (defaults to 'none'). */
   initialBuyerNationality?: BuyerNationalityId;
@@ -192,7 +193,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     return [
       { id: GLOBAL_NEUTRAL_ID, label: 'Global Neutral (None Selected)' },
       savedNationalityLabel
-        ? { id: savedNationalityNormalized, label: `Your Nationality (${savedNationalityLabel})` }
+        ? { id: savedNationalityNormalized, label: `${savedNationalityLabel}` }
         : { id: UNSET_NATIONALITY_SENTINEL, label: 'Your Nationality (Not set yet)' },
     ];
   }, [showAnyCountryDropdown, countries, savedNationalityLabel, savedNationalityNormalized]);
@@ -270,19 +271,6 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
     });
   };
 
-  const toggleCommercialEdition = () => {
-    setCommercialEdition(prev => {
-      const next = !prev;
-      setOptions(curr => ({
-        ...curr,
-        includePersonalReadinessAndJournal: !next,
-        includeCustomisedForYou: Boolean(activeCountryName),
-      }));
-      setExportSuccess(false);
-      return next;
-    });
-  };
-
   const executeAuthorizedPdfDownload = async (
     forceAuthenticated = false,
     freshSession?: AuthSuccessSession
@@ -300,7 +288,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
       country.id,
       country.name,
       commercialEdition
-        ? `Gumroad-Ready ${estimatedPageCount}-Page PDF Dossier`
+        ? `Publisher ${estimatedPageCount}-Page PDF Dossier`
         : `Comprehensive ${estimatedPageCount}-Page PDF Dossier`
     );
     try {
@@ -432,7 +420,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                 {commercialEdition && (
                   <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-300">
                     <Store className="w-3 h-3 text-emerald-600" />
-                    Gumroad-Ready · No Name / Email / Time
+                    Publisher · No Name / Email / Time
                   </span>
                 )}
               </div>
@@ -527,36 +515,6 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
         <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           {/* Left Column: Section Customizer (4 cols) */}
           <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-indigo-100 bg-gradient-to-b from-slate-50/90 via-indigo-50/25 to-teal-50/20 p-5 overflow-y-auto space-y-4">
-            {(isOwnerAdmin || forceCommercialEdition) && (
-              <div
-                className={`p-3.5 rounded-2xl border transition-all ${
-                  commercialEdition
-                    ? 'bg-emerald-50/90 border-emerald-300'
-                    : 'bg-amber-50/80 border-amber-300'
-                }`}
-              >
-                <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                  <input
-                    type="checkbox"
-                    checked={commercialEdition}
-                    onChange={toggleCommercialEdition}
-                    className="mt-0.5 h-4 w-4 rounded accent-emerald-600 cursor-pointer"
-                  />
-                  <div className="min-w-0">
-                    <span className="flex items-center gap-1.5 text-xs font-extrabold text-slate-900">
-                      <Store className="w-3.5 h-3.5 text-emerald-700 shrink-0" />
-                      Gumroad-Ready Commercial Edition
-                    </span>
-                    <span className="text-[11px] text-slate-600 block mt-0.5 leading-snug">
-                      {commercialEdition
-                        ? `Removes personal name, email, exact download timestamp, random Control ID & user notes. Uses Data Reviewed (${freshness.lastCollectedDate}) & single-buyer license.`
-                        : 'Off: includes your personal name, email, timestamp, and nationality details.'}
-                    </span>
-                  </div>
-                </label>
-              </div>
-            )}
-
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
@@ -1413,7 +1371,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                       >
                         {nationalityDropdownOptions.map(opt => (
                           <option key={opt.id} value={opt.id}>
-                            {opt.label}
+                            {['none','unset'].includes(opt.id) ? '' : getWorldCountryFlag(opt.label)+' '}{opt.label}
                           </option>
                         ))}
                       </select>
@@ -1442,7 +1400,7 @@ export const CountryDossierPdfModal: React.FC<CountryDossierPdfModalProps> = ({
                     ) : !buyerNationalityBundle ? (
                       <p className="text-[11px] text-slate-500 italic">
                         {commercialEdition
-                          ? 'Gumroad-Ready mode is ON with Global Neutral nationality selected — zero home-country assumptions included.'
+                          ? 'Neutral edition without passport-specific guidance.'
                           : 'Select a buyer nationality above (or save your Nationality in Digital Passport) to customize Chapter 18D.'}
                       </p>
                     ) : null}

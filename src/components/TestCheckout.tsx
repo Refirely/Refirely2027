@@ -126,7 +126,7 @@ export function TestCheckout({children}:React.PropsWithChildren){
       <p>{data.credits} Standard dossier credits left</p>
       <select className="rounded-xl p-2 max-w-full" aria-label="Standard edition" onChange={e=>choose(e.target.value)} value={country}>
         <option value="">Choose a country</option>
-        {countries.filter(c=>!data.orders.some(o=>o.countryId===c.id && o.edition==='Standard')).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}
+        {countries.filter(c=>!data.orders.some(o=>o.countryId===c.id && o.edition==='Standard')).map(c=><option key={c.id} value={c.id}>{c.flag} {c.name}</option>)}
       </select>
       <button className="rounded-xl bg-indigo-700 p-3 text-white" disabled={busy||!country||!data.credits} onClick={redeem}>Use one credit</button>
     </div>}

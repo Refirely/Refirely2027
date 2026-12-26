@@ -195,3 +195,11 @@ Public discovery site, Firebase sign-in and dashboard exist. Mumbai private pilo
 - Master 37 pages, preview 6 and contents 1. Matched 34 core sections and page references. India 39 and Brazil 38 pages each passed 35-section checks. No Numbeo matches in the five PDFs. Verified checksums and denied anonymous access for all three neutral files in private research-review storage.
 - Shared interface styling documented in AGENTS.md. Admin visual checks used simulated data. Review legacy exports and approve edition before Spain sales.
 - [Spain sources](ops/spain-v27.md) · [Costs](ops/spain-costs.md) · [Thailand follow-up](ops/thailand-followup.md). Thai rents and insurance remain open.
+
+## Spain release staging and lighter dossier controls
+
+- Hosting index-B5vC2_Rp.js deployed, 547 routes built and all 12 apex/www probes passed. Removed Gumroad checkbox and preserved the default privacy-safe admin export. Updated country flags and light palettes. Standard pricing and selector tested at 390 and 1366 px. Confirmed flags on live Thailand page. Thailand [research](ops/thailand-followup.md) updated separately, no pricing or country data published for Thailand.
+- Spain and Portugal quick-export paths now use the dossier offer. Spain stays unavailable until an active catalogue entry loads. This suppresses old free full exports and the store listing in the interim. Portugal remains open.
+- Rechecked the five PDFs and validated [Spain release input](ops/spain-release.json) with production release and readFile functions. Master, preview and contents staged privately under editions/spain/v2.7 with matching SHA-256 and anonymous access denied. This manifest is a candidate, not a publication record.
+- 38 commerce tests passed, 2 skipped (Firestore draft lifecycle and Portugal attachment). Simulated Spain IN, DE and US quotes passed at 99900, 1749 and 1749 minor units, Portugal INR and simulated admin controls passed. No financial action.
+- BLOCKED pending owner IAM confirmation for live service read access to exactly three immutable objects. Then publish via commerce release workflow and verify catalogue, sample hashes, protected master, offer and storefront. Current live catalogue has no Spain product. Spain sample endpoints return 404. No live Spanish order or email.

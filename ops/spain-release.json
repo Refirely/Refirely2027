@@ -1,0 +1,21 @@
+{
+  "name": "Spain",
+  "countryId": "spain",
+  "pages": 37,
+  "version": "v2.7",
+  "prices": {
+    "INR": 99900,
+    "EUR": 1749,
+    "USD": 1749
+  },
+  "regular": {
+    "INR": 249900,
+    "EUR": 3499,
+    "USD": 3499
+  },
+  "sha256": "0ebc9033e5497c19aaafbd62857b9c7eb1b5576943f13ce9e019ef3fda66addc",
+  "previewSha256": "e9d325e016ab0482fac6a83ab47d5d38bff16e68a70ca4c30e007c5fa7ab7e6b",
+  "contentsSha256": "fead73a7b80cc1d058a07075d1448baa94dcec5356ead4f2e9b8da89176fc6f8",
+  "reviewed": "2026-12-25",
+  "rightsApproved": true
+}

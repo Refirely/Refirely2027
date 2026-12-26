@@ -379,7 +379,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
                       className="bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer w-full truncate pr-1"
                     >
                       <option value={country.id} className="bg-slate-900 text-white">
-                        {country.name} ({country.region})
+                        {country.flag} {country.name} ({country.region})
                       </option>
                       {uncomparedCountries.map(c => (
                         <option
@@ -387,7 +387,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
                           value={c.id}
                           className="bg-slate-900 text-white"
                         >
-                          {c.name} ({c.region})
+                          {c.flag} {c.name} ({c.region})
                         </option>
                       ))}
                     </select>
@@ -465,7 +465,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
                         value={c.id}
                         className="bg-slate-900 text-white"
                       >
-                        {c.name} ({c.region})
+                        {c.flag} {c.name} ({c.region})
                       </option>
                     ))}
                   </select>

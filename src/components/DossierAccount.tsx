@@ -65,7 +65,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
     }
   }
 
-  return <section aria-label="Dossier account" className={panel+' space-y-5'}>
+  return <section aria-label="Dossier account" className={panel+' from-blue-50 to-purple-50 space-y-5'}>
     <div className="grid grid-cols-2 gap-1 bg-indigo-100/70 rounded-xl p-1">
       {(['library', 'purchases'] as const).map(key =>
         <button type="button" key={key} aria-pressed={section === key}
