@@ -1,6 +1,6 @@
 import records from './sixReviews.json'
 import type {Country} from '../types'
-type Entry = typeof records.mexico
+type Entry = Omit<typeof records.mexico,"checks"|"ratio"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax"> & Partial<Pick<typeof records.mexico,"checks"|"ratio"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax">>
 export const six:Partial<Record<string,Entry>>=records
 export function scenario(id:string){
  const r=six[id]!
@@ -16,17 +16,17 @@ export function applyReview(c:Country):Country {
  const r=six[c.id]
  if(!r)return c
  const b=scenario(c.id)
- return {...c, sources:r.refs,
- lifestyle:{...c.lifestyle,publicHealthcareAccess:'Verify enrolment, waiting periods and any contribution with the local health authority.',
+ return {...c, overview:r.overview??c.overview,pros:r.pros??c.pros,tagline:c.id==="panama"?"From the capital’s waterfront to the highlands of Chiriquí":c.tagline,sources:r.refs, demographics:{...c.demographics,femalesPer100Males:r.ratio??c.demographics.femalesPer100Males},
+ lifestyle:{...c.lifestyle,expatCommunitySize:r.tax?'Check local groups in the chosen city':c.lifestyle.expatCommunitySize,publicHealthcareAccess:c.id==='costa-rica'?r.check:'Verify enrolment, waiting periods and any contribution with the local health authority.',
  healthcareSummary:r.safety}, costOfLiving:{...c.costOfLiving,monthlyBudgetSingleUSD:b.single,monthlyBudgetCoupleUSD:b.couple,
  rent1BedCenterUSD:b.rent,rent1BedOutsideUSD:b.rent-150,utilitiesMonthlyUSD:b.services,healthcareMonthlyUSD:b.health,
  mealInexpensiveUSD:Math.round(b.meals/10),groceriesIndex:0},
- visa:{...c.visa,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
+ visa:{...c.visa,taxStatus:r.tax??c.visa.taxStatus,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
  keyRequirements:[r.residence,r.remote],pathwayToPR:r.check},
  topCities:c.topCities.map((x,i)=>({...x,monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
 }
 export const sixPlans=Object.fromEntries(Object.keys(records).map(id=>{
  const r=six[id]!,b=scenario(id)
- return [id,{credit:r.landmark+' · ReFIREly',image:'/guide-art/'+id+'-cover.png',licenseName:'AI illustration',license:'',fx:1,sha256:'',visa:r.visa,plan:b.plan,
+ return [id,{checks:r.checks,healthShare:r.healthShare,homicideRate:r.homicideRate,credit:r.landmark+' · ReFIREly',image:'/guide-art/'+id+'-cover.png',licenseName:'AI illustration',license:'',fx:1,sha256:'',visa:r.visa,plan:b.plan,
  note:r.residence+' '+r.check,groceries:b.food,refs:r.refs}]
 }))

@@ -648,7 +648,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {
                 id: 'soloFemale',
                 label: 'Solo Female Travelers',
-                title: ['colombia','malaysia','greece'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
+                title: ['colombia','malaysia','greece','mexico','costa-rica','panama'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
               },
               {
                 id: 'emergency',

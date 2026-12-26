@@ -1055,9 +1055,9 @@ export function getCountryNomadProfile(country: Country): CountryNomadProfile {
  const b=scenario(country.id)
 
  Object.assign(value,{monthlyNomadBurnUSD:b.work,furnishedShortTermRentUSD:b.furnished,coworkingMonthlyUSD:b.desk,
- sixMonthRunwayUSD:b.work*6,remoteWorkVisaDetails:r.remote,remoteWorkVisaIncomeUSD:country.id==='costa-rica'?3000:0,
- remoteWorkVisaStay:'Verify the route and duration before arrival',
- remoteWorkVisaName:({'mexico':'Work permission depends on activity','france':'Visitor status excludes work','italy':'Digital nomad or remote worker','panama':'Confirm short-stay eligibility','costa-rica':'Remote worker programme','ecuador':'Remote rentista route'} as Record<string,string>)[country.id],
+ sixMonthRunwayUSD:b.work*6,remoteWorkVisaDetails:r.remote,remoteWorkVisaIncomeUSD:['costa-rica','panama'].includes(country.id)?3000:0,
+ remoteWorkVisaStay:country.id==='panama'?'Nine months, renewable once for nine months':'Verify the route and duration before arrival',
+ remoteWorkVisaName:({'mexico':'Work permission depends on activity','france':'Visitor status excludes work','italy':'Digital nomad or remote worker','panama':'Short stay for remote workers','costa-rica':'Remote worker programme','ecuador':'Remote rentista route'} as Record<string,string>)[country.id],
  travelMedicalInsuranceRecommendation:{provider:'Personal coverage reserve',estimatedMonthlyUSD:b.health,highlight:'Illustrative allowance only. Check exclusions, legal requirements and hospital networks.'}})
 
  return value

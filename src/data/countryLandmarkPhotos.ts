@@ -253,9 +253,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-teal-900 via-slate-900 to-cyan-950',
   },
   'costa-rica': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Arenal_volcano_from_the_northeast_-_Costa_Rica_-_panoramio.jpg/960px-Arenal_volcano_from_the_northeast_-_Costa_Rica_-_panoramio.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/La_Fortuna_town%2C_Arenal_volcano%2C_Costa_Rica_-_panoramio.jpg/960px-La_Fortuna_town%2C_Arenal_volcano%2C_Costa_Rica_-_panoramio.jpg',
-    landmarkLabel: 'Arenal Volcano & Rainforest',
+    photoUrl: '/guide-art/costa-rica-cover.png',
+    fallbackPhotoUrl: '/guide-art/costa-rica-cover.png',
+    landmarkLabel: 'Arenal Volcano · ReFIREly illustration',
     gradientFallback: 'from-amber-900 via-slate-900 to-teal-950',
   },
   'cote-divoire': {
@@ -721,9 +721,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-rose-900 via-slate-900 to-indigo-950',
   },
   'mexico': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Chichen_Itza_3.jpg/960px-Chichen_Itza_3.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bellas_Artes_01.jpg/960px-Bellas_Artes_01.jpg',
-    landmarkLabel: 'Chichén Itzá & Palacio de Bellas Artes',
+    photoUrl: '/guide-art/mexico-cover.png',
+    fallbackPhotoUrl: '/guide-art/mexico-cover.png',
+    landmarkLabel: 'Guanajuato · ReFIREly illustration',
     gradientFallback: 'from-cyan-800 via-teal-950 to-slate-900',
   },
   'micronesia': {
@@ -865,9 +865,9 @@ export const COUNTRY_LANDMARK_PHOTOS: Record<string, CountryPhotoConfig> = {
     gradientFallback: 'from-rose-900 via-slate-900 to-indigo-950',
   },
   'panama': {
-    photoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Skyline_Panam%C3%A1_City_2017.jpg/960px-Skyline_Panam%C3%A1_City_2017.jpg',
-    fallbackPhotoUrl: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/GOLF_COURSE_AND_PANAMA_CITY_SKYLINE_-_panoramio.jpg/960px-GOLF_COURSE_AND_PANAMA_CITY_SKYLINE_-_panoramio.jpg',
-    landmarkLabel: 'Panama City Bay Skyline',
+    photoUrl: '/guide-art/panama-cover.png',
+    fallbackPhotoUrl: '/guide-art/panama-cover.png',
+    landmarkLabel: 'Casco Viejo, Panama City · ReFIREly illustration',
     gradientFallback: 'from-cyan-800 via-teal-950 to-slate-900',
   },
   'paraguay': {

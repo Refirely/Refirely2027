@@ -336,3 +336,6 @@ Private design review only for the other 19 countries. Six original illustrated 
 ### 26 December 2026 · Public checkout expanded to six countries
 - Colombia (82), Malaysia (82) and Greece (79) v1.0 published at ₹999 / US$17.49 / €17.49, revision 2. Existing editions unchanged. [Release evidence](ops/three-country-release.md).
 - Firebase 1be4fe1b917417a9. Commerce transaction at 19:51:29 UTC. Six public companion downloads matched the approved files. No real order or refund.
+
+### 26 December 2026 · Mexico, Costa Rica and Panama
+Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked. Private v1.0 owner review only. Mexico 90 pages, Costa Rica 89, Panama 83. All nine exports passed navigation, contents, glyph and form checks. No commerce, bucket or account changes. [Evidence and review scope](ops/mexico-costa-rica-panama.md). Await owner approval before any public sale.

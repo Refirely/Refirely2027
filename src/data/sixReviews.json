@@ -3,10 +3,10 @@
     "name": "Mexico",
     "landmark": "Guanajuato",
     "currency": "MXN",
-    "residence": "Toronto gives an example of monthly tax-free employment or pension income above CAD 4,610 over six months. Its temporary residence page also lists other ways to qualify. This is a local example, never a worldwide minimum.",
+    "residence": "The Toronto consulate lists monthly income above CAD 4,610 after tax from work or pension over six months as one temporary residence option. Use the figures and bank evidence required by your own consulate.",
     "remote": "Treat a visitor waiver, a temporary resident visa and permission to work as three separate questions. Confirm the employer’s location, who pays and whether the assignment involves Mexican clients.",
-    "check": "Replace the claim of automatic conversion after four years. Check the application, eligibility and timing with INM. A pensioner may have a separate route to permanent residence.",
-    "visa": "Check consulate",
+    "check": "After entry with a residence visa, apply to INM for your residence card within 30 calendar days. Permanent residence requires a separate application. Confirm the timing before your temporary card expires.",
+    "visa": "Consulate-specific income or savings",
     "cities": [
       {
         "name": "Mérida",
@@ -17,7 +17,7 @@
         "text": "Compare an unfurnished annual lease with a furnished monthly rental in the same neighbourhood. Include building fees and test the commute during rush hour."
       }
     ],
-    "costCheck": "Use PROFECO’s grocery tool for matching package sizes and dates. Obtain independent local rent quotes and CFE tariff bands. Retire the inherited USD 2,800 universal visa threshold.",
+    "costCheck": "In Mérida, compare summer electricity bills and air conditioning hours. Ask for the last two bills and check which tariff applies before agreeing to an all-inclusive rent.",
     "emergency": "911",
     "safety": "Use indoor ATMs during daylight. Check state-level travel guidance before planning a road journey. Confirm the hospital’s payment policy before relying on direct insurance billing.",
     "refs": [
@@ -30,16 +30,28 @@
         "url": "https://embamex.sre.gob.mx/finlandia/index.php/traveling/visas"
       },
       {
-        "label": "PROFECO prices",
-        "url": "https://qqp.profeco.gob.mx/"
-      },
-      {
         "label": "Medical care",
         "url": "https://www.gov.uk/foreign-travel-advice/mexico/health"
       },
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+      },
+      {
+        "label": "WHO health spending · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=MEX"
+      },
+      {
+        "label": "UNODC homicide rate · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=MEX"
+      },
+      {
+        "label": "Population by sex · World Bank WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=MEX"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/mexico/individual/residence"
       }
     ],
     "limits": [
@@ -51,6 +63,22 @@
       265,
       1100,
       160
+    ],
+    "healthShare": "41.2%",
+    "homicideRate": "24.86",
+    "ratio": 106.2,
+    "checks": [
+      "Try a rent ceiling of USD 800 for a long lease and USD 1100 for a furnished stay. Compare the same neighbourhood, utilities and lease length. These are spending limits, not asking rents.",
+      "The Toronto consulate lists monthly income above CAD 4,610 after tax from work or pension over six months as one temporary residence option. Use the figures and bank evidence required by your own consulate.",
+      "Mexico considers whether you have established a home there. With a home in another country too, the centre of vital interests matters. Review income sources, professional activity and the applicable treaty before assuming relief on a pension.",
+      "Use indoor ATMs during daylight. Check state-level travel guidance before planning a road journey. Confirm the hospital’s payment policy before relying on direct insurance billing. Request a written quote for your age and check exclusions, deductibles and renewal terms."
+    ],
+    "tax": "Mexico considers whether you have established a home there. With a home in another country too, the centre of vital interests matters. Review income sources, professional activity and the applicable treaty before assuming relief on a pension.",
+    "overview": "In Ajijic a walk to the lake may be easier than the journey to a specialist in Guadalajara. In Mérida a shaded courtyard can matter as much as floor area. Try your daily routine in two neighbourhoods and price summer electricity before committing to either.",
+    "pros": [
+      "Regional food markets and community festivals",
+      "Established international communities around Lake Chapala",
+      "Intercity coach links and flight options to North America"
     ]
   },
   "costa-rica": {
@@ -59,7 +87,7 @@
     "currency": "CRC",
     "residence": "Article 81 of Law 8764 specifies at least USD 1,000 a month in stable, permanent pension income from abroad. Article 82 describes a separate USD 2,500 rentista route. Check the consolidated law and filing guidance.",
     "remote": "The tourism board lists USD 3,000 net monthly income for an individual and USD 4,000 with dependants. It calls for medical coverage of at least USD 50,000. Confirm the application checklist for each family member.",
-    "check": "Confirm when CCSS registration starts and which proof is needed at renewal. A nomad’s insurance policy and a resident’s social insurance obligations serve different purposes.",
+    "check": "Article 80 of Law 8764 requires temporary residents to demonstrate continuous CCSS insurance from the grant of residence through renewal, subject to exceptions. Arrange enrolment promptly and keep payment records. The remote stay has separate insurance rules.",
     "visa": "USD 1,000 pension",
     "cities": [
       {
@@ -102,6 +130,22 @@
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
+      },
+      {
+        "label": "WHO health spending · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=CRI"
+      },
+      {
+        "label": "UNODC homicide rate · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=CRI"
+      },
+      {
+        "label": "Population by sex · World Bank WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=CRI"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/costa-rica/individual/residence"
       }
     ],
     "limits": [
@@ -113,15 +157,31 @@
       310,
       1300,
       170
+    ],
+    "healthShare": "24.1%",
+    "homicideRate": "17.75",
+    "ratio": 102.4,
+    "checks": [
+      "Try a rent ceiling of USD 950 for a long lease and USD 1300 for a furnished stay. Compare the same neighbourhood, utilities and lease length. These are spending limits, not asking rents.",
+      "Article 81 of Law 8764 specifies at least USD 1,000 a month in stable, permanent pension income from abroad. Article 82 describes a separate USD 2,500 rentista route. Check the consolidated law and filing guidance.",
+      "More than 183 days in a fiscal period can establish tax residence. Count arrival and departure days and check how temporary absences are treated. Verify where services are performed before treating overseas payments as foreign source.",
+      "Check ambulance coverage outside urban centres. Keep valuables out of parked vehicles and test the daytime route to the nearest emergency department. Request a written quote for your age and check exclusions, deductibles and renewal terms."
+    ],
+    "tax": "More than 183 days in a fiscal period can establish tax residence. Count arrival and departure days and check how temporary absences are treated. Verify where services are performed before treating overseas payments as foreign source.",
+    "overview": "Compare a Central Valley town with a coastal base during the rainy season. A short distance on a map can involve a mountain crossing. Test the trip to a clinic, a supermarket and an internet backup before choosing a home.",
+    "pros": [
+      "Highland and coastal climate choices",
+      "Separate pension and remote stay pathways",
+      "Wildlife reserves and a strong local coffee culture"
     ]
   },
   "panama": {
     "name": "Panama",
     "landmark": "Casco Viejo, Panama City",
     "currency": "USD",
-    "residence": "The embassy describes a verifiable pension of USD 1,000 a month, plus USD 250 per qualifying dependant. Ask a Panamanian immigration lawyer which pension letters and authentication steps apply in the issuing country.",
-    "remote": "Keep employment separate from pension eligibility. Confirm the remote-worker category, foreign income, insurance and duration directly with migration authorities before making a work-rights claim.",
-    "check": "Hold the lower pension figure linked to property ownership until the current official rule and title conditions are documented. Use the standard pension example in the meantime.",
+    "residence": "Pensionado requires a lifetime pension of at least B/.1,000 per month. Budget an additional B/.250 per dependant and confirm acceptable proof. Obtain authenticated pension documentation before filing.",
+    "remote": "PM18 permits eligible remote work for activities abroad with foreign income of at least B/.36,000 annually. The stay lasts nine months and can be extended once for another nine. Maintain local medical coverage. Do not take a local job on this visa.",
+    "check": "The PE2 checklist allows a B/.750 monthly pension if the applicant personally purchased property in Panama for more than B/.100,000. A purchase at exactly that price falls short. Verify the registered title with counsel before relying on the exception.",
     "visa": "USD 1,000 pension",
     "cities": [
       {
@@ -133,10 +193,18 @@
         "text": "Compare a central home with a hillside rental. Include travel to David, specialist care, a driver or car, and a rainy-season backup for internet and access."
       }
     ],
-    "costCheck": "Verify the current line-specific fare before using it in a city total. Obtain a separate quote for chronic conditions and an annual lease with maintenance included.",
+    "costCheck": "Panama Metro requires a personalised card for special fares. Use ordinary fares until eligibility is confirmed and include feeder buses in your commute.",
     "emergency": "103 / 911",
     "safety": "Call 103 for an ambulance or 911 for emergencies. Specialist access outside the capital can be limited. Map the journey to an appropriate clinic before choosing a home.",
     "refs": [
+      {
+        "label": "Migration service · PM18",
+        "url": "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PM18.pdf"
+      },
+      {
+        "label": "Migration service · PE2",
+        "url": "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PE2.pdf"
+      },
       {
         "label": "Embassy pension guide",
         "url": "https://www.embassyofpanama.org/retire-in-panama"
@@ -156,6 +224,22 @@
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/panama/safety-and-security"
+      },
+      {
+        "label": "WHO health spending · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=PAN"
+      },
+      {
+        "label": "UNODC homicide rate · World Bank WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=PAN"
+      },
+      {
+        "label": "Population by sex · World Bank WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=PAN"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/panama/individual/residence"
       }
     ],
     "limits": [
@@ -167,6 +251,22 @@
       230,
       1350,
       180
+    ],
+    "healthShare": "40.5%",
+    "homicideRate": "11.71",
+    "ratio": 100.0,
+    "checks": [
+      "Try a rent ceiling of USD 1000 for a long lease and USD 1350 for a furnished stay. Compare the same neighbourhood, utilities and lease length. These are spending limits, not asking rents.",
+      "Pensionado requires a lifetime pension of at least B/.1,000 per month. Budget an additional B/.250 per dependant and confirm acceptable proof. Obtain authenticated pension documentation before filing.",
+      "PwC highlights physical presence and income generation in Panama for more than 183 days during the year. Check the source of each payment separately. An overseas bank account alone does not establish an exemption.",
+      "Call 103 for an ambulance or 911 for emergencies. Specialist access outside the capital can be limited. Map the journey to an appropriate clinic before choosing a home. Request a written quote for your age and check exclusions, deductibles and renewal terms."
+    ],
+    "tax": "PwC highlights physical presence and income generation in Panama for more than 183 days during the year. Check the source of each payment separately. An overseas bank account alone does not establish an exemption.",
+    "overview": "Panama City offers rail access and specialist services. Boquete trades the capital’s humidity for a highland setting and a longer journey to major services. Compare transport and medical access in both places before signing a lease.",
+    "pros": [
+      "US dollars circulate alongside the balboa",
+      "Metro connections in the capital",
+      "Highland and coastal options for a trial stay"
     ]
   },
   "italy": {

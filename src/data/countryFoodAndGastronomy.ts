@@ -916,7 +916,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
       veganRating: 'Very Easy',
       glutenFreeRating: 'Effortless & Abundant',
       summary:
-        'Mexico is exceptionally hospitable for vegetarians and gluten-free eaters. Authentic Mexican corn tortillas are naturally 100% gluten-free (nixtamalized corn, water, and lime). Indigenous staples like beans, squash blossoms, nopales (cactus pads), avocados, and mushrooms are omnipresent. The main caution for vegetarians is asking whether refried beans are cooked with pork lard (manteca de cerdo).',
+        'Mexico is exceptionally hospitable for vegetarians and gluten-free eaters. Authentic Mexican corn tortillas may contain only maize, but check ingredients and cross-contact (nixtamalized corn, water, and lime). Indigenous staples like beans, squash blossoms, nopales (cactus pads), avocados, and mushrooms are omnipresent. The main caution for vegetarians is asking whether refried beans are cooked with pork lard (manteca de cerdo).',
       hiddenNonVegIngredients: [
         'Pork lard (Manteca de cerdo) frequently used in refried beans (frijoles refritos) and tamale dough',
         'Chicken bouillon (Knorr Suiza powder) commonly stirred into Mexican red rice (arroz rojo)',

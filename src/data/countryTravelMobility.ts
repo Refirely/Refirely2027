@@ -624,6 +624,10 @@ export function getCountryTravelMobility(country: Country): CountryTravelMobilit
  if(!r)return value
  const b=scenario(country.id)
 
+ if(r.tax){
+  value.solo.summary='Try a regular activity close to home. Check the last service and arrange an alternative route back.'
+  value.soloFemale.safetyAdvice=['Confirm the vehicle and driver before boarding. Share your trip with a trusted contact.','Check recent local advisories and choose a well-lit pickup point.']
+ }
  if(country.id==='mexico')value.domesticTransit.domesticAirAndFerries='Compare direct flights and intercity coaches including baggage and terminal transfers.'
  if(country.id==='costa-rica')value.solo.solitaryDiningAndCafeCulture='Try a local soda for lunch. Check today’s casado menu and ask what is included.'
 

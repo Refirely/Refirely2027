@@ -732,7 +732,7 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
   const primaryApp = transit.rideHailingAndTaxis[0] || 'Uber / Official App';
   const secondaryApp = transit.rideHailingAndTaxis[1] || 'Official Radio Taxi';
 
-  const addressCheck = ['colombia','malaysia','greece'].includes(country.id);
+  const addressCheck = ['colombia','malaysia','greece','mexico','costa-rica','panama'].includes(country.id);
   const nightScore = Math.min(96, Math.max(48, Math.round((sf.femaleSafetyScore + country.lifestyle.walkabilityScore) / 2)));
   let nightVerdict: SoloFemaleCountryProfile['nightWalkabilityVerdict'] = 'Safe in Illuminated Central Zones';
   if (nightScore >= 88) nightVerdict = 'High Comfort After Dark';

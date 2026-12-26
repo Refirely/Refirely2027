@@ -453,6 +453,8 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
  const b=scenario(country.id)
 
  return value.map(item=>{
+  if(r.tax && item.category==='taxes')return {...item,question:'What affects my tax residence?',shortSummary:r.tax,detailedAnswer:'Record the dates, source of each payment and location where you work. Check how any treaty applies to private and public pensions separately.',actionableChecklist:['Keep travel dates and tax certificates.','Review both filing calendars with a qualified adviser.'],keyAgenciesOrForms:['Local tax authority','Treaty applicable to your circumstances'],estimatedResolutionTime:'Before the move and at each year end'}
+  if(r.tax && item.category==='healthcare')return {...item,question:'How should I arrange medical cover?',shortSummary:r.safety,detailedAnswer:country.lifestyle.publicHealthcareAccess,actionableChecklist:['Check eligibility and waiting periods.', 'Confirm cover directly with a local provider.'],keyAgenciesOrForms:['Insurer and treating clinic'],estimatedResolutionTime:'Before arrival'}
   if(item.category==='healthcare')return {...item,detailedAnswer:country.lifestyle.publicHealthcareAccess+' '+r.safety,
    actionableChecklist:['Confirm registration and contributions.', 'Obtain written insurance terms.', 'Locate an emergency department.']}
   if(item.category==='housing')return {...item,detailedAnswer:r.cities.map(c=>c.name+': '+c.text).join(' ')}

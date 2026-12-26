@@ -51,7 +51,7 @@ if extra:
  ignore.update(['groceriesIndex','minimumIncomeUSD','remoteWorkVisaIncomeUSD','allowedToWork','processingMonths'])
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
 if extra:ignore.add('incomeThresholdUSD')
-clearing=cid in ('colombia','greece','malaysia')
+clearing=cid in ('colombia','greece','malaysia','mexico','costa-rica','panama')
 if clearing:
  ignore.update(['travelMedicalInsuranceRecommendation','powerAndBackupStability','minimumIncomeUSD','incomeThresholdUSD','remoteWorkVisaIncomeUSD','averageMonthlyFxCostOn3000USD','fintechCostOn3000USD','refNum','verifiedInternetMbps','safetyRating','walkabilityScore','youngPopulationPercent','medianAge'])
 if clearing:

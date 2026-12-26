@@ -806,10 +806,11 @@ for(const [id,r] of Object.entries(six)){
  SHORT_TERM_VISA_DATABASE[id]=SHORT_TERM_VISA_DATABASE[id].map(v=>{
   const remote=/nomad|remote|libérale/i.test(v.name)
   const visit=/tourist|scout|schengen|fmm/i.test(v.name)
-  return {...v,name:remote?'Remote work eligibility':visit?'Short visit by passport':v.name,
+  if(r.tax && ['pa-friendly-scouting','cr-estancia-medical'].includes(v.id))return {...v,name:'Pension-based residence planning',duration:'Check residence documentation and renewal conditions',financialRequirement:r.residence,incomeThresholdUSD:1000,allowedActivities:'Residence does not establish work rights.',processingMethod:'Apply through the relevant immigration authority.',processingTime:'Confirm before booking',estimatedCost:'Obtain the current fee schedule',idealFor:'Pension recipients',keyConditions:[r.check]}
+  return {...v,...(r.tax?{idealFor:remote?'People working for clients abroad':visit?'Scouting a potential move':'Applicants comparing residence options',processingTime:'Check the current appointment calendar',processingMethod:'Confirm the procedure with the issuing authority.'}:{}),name:remote?'Remote work eligibility':visit?'Short visit by passport':v.name,
    allowedActivities:remote?r.remote:visit?'Check visitor restrictions. Confirm work rights separately.':r.residence,
    financialRequirement:remote?r.remote:visit?'Verify proof of means for your passport.':r.visa,
-   incomeThresholdUSD:remote&&id==='costa-rica'?3000:0,estimatedCost:'Check the issuing office fee schedule',
+   incomeThresholdUSD:remote&&['costa-rica','panama'].includes(id)?3000:0,estimatedCost:'Check the issuing office fee schedule',
    duration:'Verify permitted stay for the selected route',keyConditions:[visit?'Check passport validity and entry conditions.':remote?r.remote:r.check]}
  })
 }

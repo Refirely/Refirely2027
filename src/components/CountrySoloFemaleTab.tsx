@@ -193,10 +193,10 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
               Street-Level Micro-Locations
             </span>
             <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-              {['colombia','malaysia','greece'].includes(country.id) ? 'Before you book a stay in' : 'Vetted Safe Neighborhoods for Solo Women in'} {country.name}
+              {['colombia','malaysia','greece','mexico','costa-rica','panama'].includes(country.id) ? 'Before you book a stay in' : 'Vetted Safe Neighborhoods for Solo Women in'} {country.name}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
-              {['colombia','malaysia','greece'].includes(country.id) ? 'Check the exact address, evening transport and building access before committing.' : 'Specific residential pockets chosen for street lighting, elevator/concierge housing, transit ease, and calm late-night ambiance.'}
+              {['colombia','malaysia','greece','mexico','costa-rica','panama'].includes(country.id) ? 'Check the exact address, evening transport and building access before committing.' : 'Specific residential pockets chosen for street lighting, elevator/concierge housing, transit ease, and calm late-night ambiance.'}
             </p>
           </div>
           {onNavigateTab && (
