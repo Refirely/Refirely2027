@@ -22,9 +22,29 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  const test=legacy&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('checkout')==='sandbox';
  const [billing,setBilling]=useState('');
  const currency=test?'INR':regions[billing as keyof typeof regions];
- const amount=currency?product.prices[currency as keyof typeof product.prices]:0;
- const display=currency?money(product.prices,currency as keyof typeof product.prices):'';
+ const [input,typeCode]=useState('');
+ const [code,apply]=useState('');
+ const [retryPrice,refreshPrice]=useState(0);
+ const [priceInfo,priceResult]=useState<{key:string,amount:number,percent?:number,error?:string}>();
+ const quoteKey=JSON.stringify([buyer,product.countryId,product.revision,billing,code,retryPrice]);
+ const ready=priceInfo?.key===quoteKey?priceInfo:undefined;
+ const amount=test?product.prices.INR:ready?.amount??0;
+ const display=currency&&amount?money({...product.prices,[currency]:amount},currency as keyof typeof product.prices):'';
  const endpoint=test?'https://checkoutlab---commerce-test-api-2zkseqz5za-el.a.run.app/api/checkout-lab':accountOrigin+(legacy?'/api/portugal-offer':'/api/offers/'+product.countryId);
+ useEffect(()=>{
+   const user=auth.currentUser;
+   if(test||!billing||!user||user.uid!==buyer)return;
+   const controller=new AbortController();
+   (async()=>{
+    const token=await user.getIdToken();
+    const r=await fetch(endpoint,{method:'POST',headers:{Authorization:'Bearer '+token,'X-Quote':'1','X-Coupon':code,'X-Billing-Country':billing,'X-Product-Revision':String(product.revision)},redirect:'error',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(20000)])});
+    if(!r.ok)throw Error(r.status===422?'This coupon is invalid, expired or unavailable for this purchase.':'Unable to confirm the price. Refresh and try again.');
+    const data=await r.json();
+    if(data.currency!==currency||!Number.isSafeInteger(data.amount)||data.amount<100)throw Error('Could not verify price.');
+    if(!controller.signal.aborted)priceResult({key:quoteKey,amount:data.amount,percent:data.discount?.percent});
+   })().catch(e=>{if(!controller.signal.aborted)priceResult({key:quoteKey,amount:0,error:e.message})});
+   return ()=>controller.abort();
+ },[quoteKey,endpoint,test]);
  useEffect(()=>{
    if(!accountOrigin||location.origin!=='https://refirely.com')return;
    let current=true;
@@ -63,7 +83,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    if(!display||!user||user.uid!==buyer||busy)return;
    setBusy(true);
    try{
-     const r=await fetch(endpoint,{method:'POST',body:test?JSON.stringify({start:true}):undefined,headers:{...(test?{}:{'X-Billing-Country':billing,...(legacy?{}:{'X-Product-Revision':String(product.revision)})}),Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
+     const r=await fetch(endpoint,{method:'POST',body:test?JSON.stringify({start:true}):undefined,headers:{...(test?{}:{'X-Expected-Amount':String(amount),'X-Coupon':code,'X-Billing-Country':billing,...(legacy?{}:{'X-Product-Revision':String(product.revision)})}),Authorization:'Bearer '+await user.getIdToken()},redirect:'error'});
      if(!r.ok||auth.currentUser?.uid!==buyer)throw Error();
      const result=await r.json();
      if(window.location.origin!=='https://refirely.com'||result.amount!==amount||result.currency!==currency||
@@ -129,10 +149,20 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    </div>
  </div>)}</div>}
  {!test&&buyer!=='login'&&<label className="block text-sm font-bold text-slate-800">Billing country
- <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>setBilling(e.target.value)}>
+ <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>{setBilling(e.target.value);apply('');typeCode('');refreshPrice(n=>n+1)}}>
  <option value="">Select your billing country</option>
  {countries.map(c=><option key={c.code} value={c.code}>{String.fromCodePoint(...Array.from(c.code, ch=>127397+ch.charCodeAt(0)))} {c.label}</option>)}</select></label>}
-            <ThailandRates countryId={product.countryId}/>
+ {!test&&billing&&buyer!=='login'&&!order&&<div className="space-y-2 text-sm">
+   <details><summary className="cursor-pointer font-bold text-indigo-800">Have a coupon?</summary>
+   <div className="flex flex-wrap gap-2 pt-2">
+    <input className="bg-white border border-indigo-200 rounded-xl p-2 min-w-0 flex-1 uppercase" placeholder="Coupon code" aria-label="Coupon code" disabled={busy} maxLength={24} value={input} onChange={e=>typeCode(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g,''))}/>
+    <button type="button" className={secondary} disabled={busy||input.length<3} onClick={()=>{apply(input);refreshPrice(n=>n+1)}}>Apply</button>
+   </div></details>
+   {code&&<button type="button" className="font-bold text-indigo-700 underline" disabled={busy} onClick={()=>{apply('');typeCode('')}}>Remove {code}</button>}
+   <p role="status" className={ready?.error?'text-rose-800':'text-teal-800'}>{!ready?'Checking price…':ready.error||(ready.percent?'Best discount applied · '+ready.percent+'% off':'')}</p>
+   {ready?.error&&<button type="button" className={secondary} onClick={()=>refreshPrice(n=>n+1)}>Retry price</button>}
+ </div>}
+ <ThailandRates countryId={product.countryId}/>
  {display&&<p aria-live="polite" className="flex flex-wrap gap-2 justify-between text-base font-bold border-t border-slate-200 pt-3">Total <span className="text-teal-800 tabular-nums">{display} {currency}</span></p>}
  {message?<div role="status" className={'rounded-xl border-l-4 p-4 space-y-2 '+(success?'border-emerald-600 bg-emerald-50':failed?'border-rose-600 bg-rose-50':'border-amber-500 bg-amber-50')}>
  <h3 className="text-base font-extrabold flex gap-2 items-center"><StatusIcon size={18} aria-hidden className="shrink-0"/>{test?'Test · ':''}{message}</h3>
@@ -146,7 +176,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  </div>:<>
  <p className="text-xs leading-relaxed text-slate-600">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
  {!test&&buyer!=='login'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">Close any earlier checkout before switching billing country.</p>}
- <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 text-white text-sm font-bold px-3 py-2 shadow-sm motion-safe:transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
+ <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 text-white text-sm font-bold px-3 py-2 shadow-sm motion-safe:transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Proceed to Pay · '+display:billing?'Check price above':'Choose a billing country'}</button></>}
  <a className={success?primary:"flex w-fit mx-auto gap-1 items-center text-sm text-indigo-800 font-bold hover:underline"} href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'} <ArrowRight size={15} aria-hidden/></a>
  </section>;
 }

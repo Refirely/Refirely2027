@@ -59,7 +59,7 @@ const StorefrontBookCard: React.FC<{
   const isPaidHolding =
     product.accessMode === 'paid_premium' && !priceInfo.isFree && !product.isCheckoutReady;
 
-  const ctaLabel = release ? 'View '+country.name+' Master' :
+  const ctaLabel = release ? 'Buy & Download' :
     product.accessMode === 'public_free'
       ? 'Open free edition'
       : product.accessMode === 'registered_free'

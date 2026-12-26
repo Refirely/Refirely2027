@@ -1,3 +1,4 @@
+import {Campaigns} from './Campaigns';
 import React,{useState} from 'react';
 import type {User} from 'firebase/auth';
 import {ArrowUpRight, BookOpen, ChartColumn, CalendarDays, LayoutDashboard, ListChecks, Mail, RefreshCw, ShoppingBag, Users, Wallet, Layers, History, Download, ChartBar, Files} from 'lucide-react';
@@ -10,7 +11,7 @@ import {OrderList,paymentName,useOrders,type Summary} from './OrderDesk';
 
 const sections={
   Overview:LayoutDashboard, Orders:ListChecks, Sales:ChartColumn, 'Email delivery':Mail,
-  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, 'Comparison access':Layers,
+  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, Promotions:ShoppingBag, 'Comparison access':Layers,
 };
 type Section=keyof typeof sections;
 const periods=['All time','Today','Yesterday','Last 7 days','This month','Last month','Financial year','Custom'];
@@ -90,7 +91,7 @@ export function CommerceManagement({manage,user,origin,publishing}:Props){
   const range=from&&to?'?'+new URLSearchParams({from,to}).toString():'';
   const {report,message,refresh}=useOrders({user:invalid?null:user,origin},range);
   const catalog=useReleases();
-  const data=!['Publishing','Subscriptions','Comparison access'].includes(section);
+  const data=!['Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
   const summary=section==='Overview'||section==='Sales';
   const all=useOrders({user:summary&&range&&!invalid?user:null,origin},'');
   const jump=(name:Section,key='')=>{filter(key);select(name)};
@@ -139,9 +140,10 @@ export function CommerceManagement({manage,user,origin,publishing}:Props){
       <a href="/delivery-policy" target="_blank" rel="noopener">Delivery guidance ↗</a>
     </div>}
     <div hidden={section!=='Publishing'}>{publishing||<p>Admin access required.</p>}</div>
-    {!data&&section!=='Publishing'&&<article className={box}>
+    {(section==='Promotions'||section==='Subscriptions')&&<Campaigns key={section+user?.uid} user={user} promos={section==='Promotions'}/>}
+    {!data&&section!=='Publishing'&&section!=='Promotions'&&<article className={box}>
       <h3 className="font-extrabold">{section} preview</h3>
-      <p className="text-sm text-slate-600">{section==='Subscriptions'?'Recurring billing and member access changes are off.':'Choose a visitor type to review the rules. This preview leaves public access unchanged.'}</p>
+      <p className="text-sm text-slate-600">{section==='Subscriptions'?'Planned benefits and prices. Joining the list does not start billing.':'Choose a visitor type to review the rules. This preview leaves public access unchanged.'}</p>
       {section==='Subscriptions' && <div className="grid lg:grid-cols-3 gap-3">{plans.map(plan=>
         <div key={plan.name} className="rounded-xl p-4 bg-indigo-50">
           <h4 className="font-bold">{plan.name}</h4><p className="text-indigo-800 font-bold">{plan.price} {plan.period}</p>

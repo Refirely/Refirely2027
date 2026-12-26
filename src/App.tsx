@@ -1,3 +1,4 @@
+import {Interest} from './components/Campaigns';
 import { CommerceContext } from './components/CommerceContext';
 import { PricingPage } from './components/PricingPage';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
@@ -260,7 +261,7 @@ const MainContent: React.FC = () => {
               >
                 {currentView === 'landing' && <LandingPage />}
                 {currentView === 'explore' && <DirectoryExplorer />}
-                {currentView === 'pricing' && <PricingPage tiers={dossierStoreSettings.pricingTiers} />}
+                {currentView === 'pricing' && <PricingPage waitlist={<Interest/>} tiers={dossierStoreSettings.pricingTiers} />}
                 {currentView === 'dossiers' && <>{commerce?.storefront}<DossiersStorefrontPage /></>}
                 {currentView === 'country-detail' &&
                   (selectedCountry ? <CountryDossier country={selectedCountry} /> : <DirectoryExplorer />)}

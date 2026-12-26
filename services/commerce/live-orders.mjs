@@ -14,6 +14,12 @@ export function price(country,product){
 }
 export function storedPrice(row){
  const q=price(row.billingCountry??'IN',row.product);
+ if(row.discount){
+  const d=row.discount;
+  assert(d.original===q.amount && d.currency===q.currency && Number.isInteger(d.percent) && d.percent>=1 && d.percent<=90);
+  q.amount=Math.round(q.amount*(100-d.percent)/100);
+  assert(q.amount===d.amount && q.amount>=100);
+ }
  assert(q.amount===row.amount && q.currency===(row.currency??'INR'));
  return q;
 }
@@ -33,10 +39,10 @@ export function signed(raw, signature, key) {
   );
 }
 // No public route invokes this until checkout is separately enabled.
-export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN') {
+export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN', discount=null) {
   const item=edition(editionId,true,catalog);
   const product=item.countryId?item:undefined;
-  const {amount,currency}=price(billingCountry,product);
+  const {amount,currency}=discount??price(billingCountry,product);
   const code=product?product.countryId+'-master':sku;
   assert(
     user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
@@ -61,7 +67,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
       uid: user.uid,
       email: user.email,
       receipt,
-      amount, currency, billingCountry,
+      amount, currency, billingCountry,...(discount?{discount}:{}),
       sku:code,...(product?{product}:{}),
       editionId,
       created: Date.now(),

@@ -1,3 +1,4 @@
+import {settings,selectDiscount,manageCampaigns} from "./campaigns.mjs";
 import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
 import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
@@ -244,18 +245,21 @@ if(env.CLOUD_RUN_JOB){
       return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision})),
         paused:records.filter(r=>r.published===null).map(r=>r.id)});
     }
+    const campaigns=path==='/api/operations/campaigns';
+    const membership=path==='/api/waitlist';
     const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)$/);
     const offerId=path.match(/^\/api\/offers\/([a-z0-9-]+)$/)?.[1];
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
-    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country, X-Product-Revision");
-    res.setHeader("Access-Control-Allow-Methods", (edit||offer||manage||offerId)?"GET, POST":"GET");
+    res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country, X-Product-Revision, X-Coupon, X-Quote, X-Expected-Amount");
+    res.setHeader("Access-Control-Allow-Methods", (campaigns||membership||edit||offer||manage||offerId)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET" && !((edit||offer||manage||offerId)&&req.method==="POST")) return reply(403);
+    if (req.method !== "GET" && !((campaigns||membership||edit||offer||manage||offerId)&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
+    if(campaigns||membership)return await manageCampaigns(db,user,user.uid===env.ADMIN_UID&&user.email.toLowerCase()==='ganesh.indireddy@gmail.com',req,reply,campaigns);
     if(manage){
       if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
       const id=country(manage[1]);
@@ -276,6 +280,20 @@ if(env.CLOUD_RUN_JOB){
         throw e;
       }
     }
+    const checkout=async(product,productRef,revision)=>{
+      const billingCountry=req.headers['x-billing-country'];
+      let original;
+      try{original=price(billingCountry,product)}catch{return reply(400)}
+      const code=req.headers['x-coupon']??'';
+      const discount=selectDiscount((await settings(db)).rules,product?.countryId??'portugal',original,code);
+      if(discount===false)return reply(422);
+      const amount=discount?.amount??original.amount;
+      if(req.headers['x-quote']==='1')return reply(200,{amount,currency:original.currency,discount});
+      const expected=req.headers['x-expected-amount'];
+      if((expected||discount||code)&&expected!==String(amount))return reply(409);
+      const result=await start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,discount});
+      return result?reply(200,result):reply(409);
+    };
     if(offerId){
       if(env.PORTUGAL_OFFER!=='public')return reply(403);
       const productRef=products.doc(country(offerId));
@@ -288,10 +306,7 @@ if(env.CLOUD_RUN_JOB){
         return reply(200,{...listing(product),revision,owned,available:!owned});
       }
       if(req.headers['x-product-revision']!==String(revision))return reply(409);
-      const billingCountry=req.headers['x-billing-country'];
-      try{price(billingCountry,product)}catch{return reply(400)}
-      const result=await start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision});
-      return result?reply(200,result):reply(409);
+      return await checkout(product,productRef,revision);
     }
     if(offer){
       if(!eligible(env.PORTUGAL_OFFER,user,env.ADMIN_UID))return reply(403);
@@ -299,12 +314,7 @@ if(env.CLOUD_RUN_JOB){
         const owned=env.PORTUGAL_OFFER==="public" && (await orders.where("uid","==",user.uid).get()).docs.some(d=>blocksSale(d.data()));
         return reply(200,{available:!owned,owned});
       }
-      const billingCountry=req.headers['x-billing-country'];
-      if(env.PORTUGAL_OFFER==='public'){
-        try{price(billingCountry)}catch{return reply(400)}
-      }
-      const result=await start({env,user,db,orders,api,pdf,billingCountry});
-      return result?reply(200,result):reply(409);
+      return await checkout();
     }
     if (edit || path.split("?")[0] === "/api/operations/orders") {
       if (

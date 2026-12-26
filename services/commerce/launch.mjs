@@ -1,6 +1,6 @@
 import {randomUUID} from 'node:crypto';
 import {release} from './releases.mjs';
-import {reserve,price} from './live-orders.mjs';
+import {reserve,price,storedPrice} from './live-orders.mjs';
 import {edition} from './live-catalog.mjs';
 import {readFileSync} from 'node:fs';
 const catalog=JSON.parse(readFileSync(new URL('./published-editions.json',import.meta.url)));
@@ -9,14 +9,14 @@ export function eligible(mode,user,adminUid){
  if(mode==="owner-once")return !!adminUid && user?.uid===adminUid && user.email_verified===true && user.email?.toLowerCase()==="ganesh.indireddy@gmail.com";
  return !!user?.email_verified && (mode==='public'||(mode==='single'&&user.email?.toLowerCase()==='ganesh.photolife@gmail.com'));
 }
-export async function start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision}){
+export async function start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,discount=null}){
  const mode=env.PORTUGAL_OFFER;
  if(!eligible(mode,user,env.ADMIN_UID))return null;
  if(mode!=='public')billingCountry='IN';
- const quote=price(billingCountry,product);
+ const quote=discount?{amount:discount.amount,currency:discount.currency}:price(billingCountry,product);
  if(mode==='public'){
    if(!/^rzp_live_[A-Za-z0-9]+$/.test(env.KEY_ID))throw Error('Missing live publishable key');
-   return publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key:env.KEY_ID,product,productRef,revision});
+   return publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key:env.KEY_ID,product,productRef,revision,discount});
  }
  if(mode==='owner-once'){
    const previous=(await db.collection('launchReservations').doc('single-v212').get()).data();
@@ -57,7 +57,7 @@ export function blocksSale(row){
  return row.editionId===master && (!!row.payment || !['Failed','Pending'].includes(row.state));
 }
 export async function reusable(id,row,o,api){
- if(o.id!==id||o.receipt!==row.receipt||o.amount!==price(row.billingCountry??'IN',row.product).amount||o.currency!==price(row.billingCountry??'IN',row.product).currency||o.amount_paid!==0)return false;
+ if(o.id!==id||o.receipt!==row.receipt||o.amount!==storedPrice(row).amount||o.currency!==storedPrice(row).currency||o.amount_paid!==0)return false;
  if(o.status==='created'&&o.attempts===0)return true;
  if(o.status!=='attempted'||!Number.isInteger(o.attempts)||o.attempts<1)return false;
  const {items}=await api('orders/'+id+'/payments');
@@ -75,7 +75,7 @@ export function belongs(row,product){
 export function blocked(row,product){
  return belongs(row,product) && (!!row.payment||!['Failed','Pending'].includes(row.state));
 }
-async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,product,productRef,revision}){
+async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,product,productRef,revision,discount=null}){
  const ref=reservation(db,user.uid,product);
  const {id:target,item}=product?release(product):{id:master};
  const entries=product?{[target]:item}:undefined;
@@ -102,17 +102,17 @@ async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,p
    for(const id of ids){
      const row=rows.get(id);
      if(!row||row.uid!==user.uid||!belongs(row,product)||!/^order_[a-zA-Z0-9]+$/.test(id))return null;
-     const q=price(row.billingCountry??'IN',row.product);
+     const q=storedPrice(row);
      if(row.amount!==q.amount||(row.currency??'INR')!==q.currency)return null;
      if(!await reusable(id,row,await api('orders/'+id),api))return null;
-     if(row.editionId===target && row.amount===quote.amount && (row.billingCountry??'IN')===billingCountry)selected=id;
+     if(row.discount?.code===discount?.code && row.editionId===target && row.amount===quote.amount && (row.billingCountry??'IN')===billingCountry)selected=id;
    }
    edition(target,true,entries);
    await pdf({editionId:target,product:item});
    if(!selected){
      // Bound outstanding gateway orders and verification calls per buyer.
      if(ids.size>=6)return null;
-     selected=(await reserve(user,orders,api,target,entries,billingCountry)).id;
+     selected=(await reserve(user,orders,api,target,entries,billingCountry,discount)).id;
      ids.add(selected);
    }
    const ok=await db.runTransaction(async tx=>{

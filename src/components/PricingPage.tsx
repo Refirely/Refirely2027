@@ -28,7 +28,7 @@ const faq = [
   ['Can I buy a single dossier instead?', 'We plan to offer one-time purchases with the PDF edition and 12 months of online access to that destination. No subscription would be required.'],
 ];
 
-export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
+export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS,waitlist = null as React.ReactNode}) {
   return (
     <div className="min-h-screen bg-gradient-to-b from-slate-50 via-[#faf8f4] to-slate-50 text-slate-900 pb-16">
       <style>{`
@@ -75,6 +75,7 @@ export function PricingPage({tiers = DEFAULT_DOSSIER_PRICING_TIERS}) {
             </article>
           ))}
         </section>
+        {waitlist}
         <aside className="rounded-2xl border border-teal-200 bg-teal-50 p-5 text-teal-950 sm:flex items-center justify-between gap-5">
           <strong className="text-lg">Save {money(year-annual)} over a year</strong>
           <p className="text-sm mt-1 sm:mt-0">12 monthly payments total {money(year)}. Annual works out to {money(annual/12)} a month, billed yearly.</p>
