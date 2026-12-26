@@ -134,7 +134,7 @@ def start(idx,title,section=None):
  line(46,56,566,56);line(46,815,566,815)
  txt(46,839,'CONTENTS    +',9,accent,'Bold')
  b.linkRect('', 'p2',(40,12,132,47),relative=0,thickness=0)
- txt(306,839,'PRIVATE REVIEW     /     DEC 2026',8.7,muted,'Bold','center')
+ txt(306,839,'MASTER    /    v1.0    /    DEC 2026',8.7,muted,'Bold','center')
  txt(566,840,f'{p:03}',11,navy,'Bold','right')
 def end():b.showPage()
 def heading(title,sub):
@@ -158,7 +158,7 @@ def steps(y,items,step=69):
  for i,(title,body) in enumerate(items):
   u=y+i*step;dot(59,u,13,tint);txt(59,u+4,str(i+1),10,accent,'Bold','center')
   txt(83,u+4,title,13,navy,'Bold');para(83,u+23,body,478,11.6,ink,'Body',16)
-def cover():
+def cover(sample=False):
  b.bookmarkPage('p1');box(0,0,612,864,paper)
  b.drawImage(logo,40,H-83,148,51,mask='auto',preserveAspectRatio=True)
  txt(566,60,'THE RELOCATION SERIES     /     01',10,teal,'Bold','right')
@@ -167,10 +167,12 @@ def cover():
  b.drawImage('public/assets/countries/portugal.jpg',0,H-614,612,317)
  box(0,614,W,250,navy)
  for j in range(17):tile(18+j*36,615,14,[gold,'#89D2BF',white][j%3])
- txt(46,677,'PORTUGAL    /    MASTER DOSSIER',11,'#A1E0D4','Bold')
+ txt(46,677,'FREE PREVIEW    /    PORTUGAL MASTER' if sample else 'PORTUGAL    /    MASTER DOSSIER',11,'#A1E0D4','Bold')
  txt(46,722,'Two ways to live on the Atlantic',25,white,'Book')
- txt(46,761,'Country research   /   Budget comparisons   /   Five fillable worksheets',11.5,white)
- line(46,791,566,791,'#4F6F80');txt(46,822,'PRIVATE DESIGN REVIEW     •     DECEMBER 2026',9,gold,'Bold');txt(566,822,'Lisbon  /  Deensel',9,white,'Body','right')
+ txt(46,761,'Four sample pages and the complete chapter index' if sample else 'Country research   /   Budget comparisons   /   Five fillable worksheets',11.5,white)
+ line(46,791,566,791,'#4F6F80');txt(46,822,'MASTER EDITION     /     v1.0     /     DECEMBER 2026',9,gold,'Bold');txt(566,822,'Lisbon by Deensel  /  Crop  /  CC BY 2.0',9,white,'Body','right')
+ b.linkURL('https://creativecommons.org/licenses/by/2.0/',(508,30,572,57),relative=0,thickness=0)
+ b.linkURL('https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg',(391,30,508,57),relative=0,thickness=0)
  end()
 def contents(entries):
  start(0,'Find your section');heading('Inside the guide','Select any section to jump to it. Use Contents at the foot of a page to return here.')
@@ -322,7 +324,7 @@ def build(entries):
  global b,toc
  import io
  b=Canvas(output if entries else io.BytesIO(),pagesize=(W,H),pageCompression=1)
- b.setTitle('Portugal | Retirement and remote work • ReFIREly field guide');b.setAuthor('ReFIREly');toc=[]
+ b.setTitle('Portugal Master v1.0 | Retirement and remote work | ReFIREly');b.setAuthor('ReFIREly');toc=[]
  cover();contents(entries)
  special('Two ways to live in Portugal','Both examples are for one adult. Start with how you will earn or draw income, then choose the housing arrangement that suits your stay.',1,'Start here, compare lifestyles and choose a base')
  stats(202,[('Retiree',money(single),'Monthly household plan'),('Remote worker',money(burn),'Monthly furnished stay'),('Difference',money(burn-single),'Extra per month for the remote plan')])
@@ -427,10 +429,10 @@ def build(entries):
   article(10,title,blocks(m[key],key),'Adjust the plan to your own needs and local conditions on the day.')
  article(10,'After dark',blocks(s,'nightTravel'),'A national rating cannot describe every street. Check your route on arrival.')
  a=data['countryDatingAndLifestyle'];e=data['countryExpatReception']
- chapter(11,'Building a local life','Community, relationships and evenings out','Learning a few words, visiting the same café and joining a local group can teach you more about a place than a weekend of sightseeing.',[('Hello','Bom dia','Good morning'),('Please','Por favor','A polite request'),('Excuse me','Com licença','Asking to pass')],[('Start with a small routine','Try the municipal library, a local language exchange or a regular walking group.'),('Be aware of housing pressure','Avoid treating low costs for visitors as a shared local experience. Ask neighbours what has changed.'),('Take generalisations lightly','The cultural notes describe possible experiences. Individual preferences and boundaries always come first.')])
+ chapter(11,'Lifestyle, dating and nightlife','Community, dating, relationship safety and adult entertainment','Learning a few words, visiting the same café and joining a local group can teach you more about a place than a weekend of sightseeing.',[('Hello','Bom dia','Good morning'),('Please','Por favor','A polite request'),('Excuse me','Com licença','Asking to pass')],[('Start with a small routine','Try the municipal library, a local language exchange or a regular walking group.'),('Be aware of housing pressure','Avoid treating low costs for visitors as a shared local experience. Ask neighbours what has changed.'),('Take generalisations lightly','The cultural notes describe possible experiences. Individual preferences and boundaries always come first.')])
  article(11,'Neighbours and community',blocks(e,'firstImpressions')+blocks(extract(c['demographics'],'socialAtmosphere datingCultureSummary'),'socialLife'),'These are qualitative observations. Experiences can differ even on the same street.')
- article(11,'Meeting people',blocks(a,'socialExpectations'),'Use these observations as conversation starters. Do not infer consent or financial trust.')
- article(11,'Evening plans',blocks(c['adultEntertainment'],'nightlife'),'Check the venue, door policy, local rules and the return journey.')
+ article(11,'Dating and relationships',blocks({'datingOpenness':str(c['demographics']['datingRating'])+' / 5 (editorial score)',**a},'socialExpectations'),'Use these observations as conversation starters. Do not infer consent or financial trust.')
+ article(11,'Nightlife and adult entertainment',blocks(c['adultEntertainment'],'venuesAndSafety'),'Check the venue, door policy, local rules and the return journey.')
  article(12,'Questions before you move',blocks(data['countryFaqs']),'Use the checklists to prepare for a call with the relevant authority.','Six practical questions from the country guide')
  for i in range(5):form(i)
  refs=data['countryDossierDetails']['references']
@@ -449,10 +451,73 @@ def build(entries):
  steps(205,[('Data and estimates','The Portugal country records supply costs, neighbourhood examples, visa notes and practical guidance. Budgets are planning choices. They are not surveyed national averages.'),('Exchange rates and timing','The examples use the December 2026 research snapshot. Euro requirements are separate from dollar conversions. Recheck the latest rate, visa thresholds and consular rules.'),('Personal circumstances','This general edition does not assume a nationality, tax residence or right to work. Ask the relevant authority about your specific route, treaty and family circumstances.'),('Third-party material','Cover photograph of Lisbon by Deensel via Wikimedia Commons, cropped, CC BY 2.0. Eurostat demographic indicators are credited in the source directory. Illustrations are original vector artwork.')],102)
  for y,t,url in [(644,'Lisbon photograph','https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg'),(674,'Creative Commons Attribution 2.0','https://creativecommons.org/licenses/by/2.0/'),(704,'Read the Portugal country page','https://refirely.com/country/portugal')]:
   txt(46,y,t,11,teal,'Bold');b.linkURL(url,(46,H-y-6,523,H-y+13),relative=0,thickness=0)
- txt(46,777,'© ReFIREly 2026    /    Private design review    /    Personal planning only',10,muted)
+ txt(46,777,'© ReFIREly 2026    /    Master v1.0    /    Personal planning only',10,muted)
  end()
  b.save();return toc
 entries=build([])
 assert len(entries)==14,entries
 assert build(entries)==entries
 print(entries)
+
+def free_downloads():
+ import io,fitz
+ from pathlib import Path
+ global b
+ folder=Path(output).parent
+ master=fitz.open(output)
+ bytitle={title:p for _,title,p in master.get_toc()}
+ offer='https://refirely.com/dossier/portugal'
+ country='https://refirely.com/country/portugal'
+ def canvas():
+  global b
+  raw=io.BytesIO()
+  b=Canvas(raw,pagesize=(W,H),pageCompression=1)
+  return raw
+ def finish(raw):
+  b.save();return fitz.open(stream=raw.getvalue(),filetype='pdf')
+ def link(x,y,w,text,url,color):
+  box(x,y,w,38,color,8);txt(x+w/2,y+24,text,10.5,white,'Bold','center')
+  b.linkURL(url,(x,H-y-38,x+w,H-y),relative=0,thickness=0)
+ def export(doc,filename,title):
+  doc.set_metadata({'title':'ReFIREly • Portugal Master v1.0 | '+title,'author':'ReFIREly'})
+  dest=folder/filename
+  doc.save(dest,garbage=4,deflate=True)
+  with fitz.open(dest) as pdf:
+   assert not pdf.is_form_pdf
+   for page in pdf:
+    assert all(l['kind']==fitz.LINK_URI for l in page.get_links())
+    assert 'PRIVATE REVIEW' not in page.get_text()
+ raw=canvas()
+ box(0,0,W,H,paper);b.drawImage(logo,39,H-75,126,43,mask='auto',preserveAspectRatio=True)
+ txt(565,52,'PORTUGAL    /    MASTER v1.0',10,teal,'Bold','right')
+ txt(45,113,'Table of contents',30,navy,'Display')
+ txt(46,142,f'{len(master)} pages   /   {len(entries)} chapters   /   5 fillable worksheets',12,muted)
+ for j,(num,title,desc,p) in enumerate(entries):
+  y=179+j*40;ac,ti=palette[j%4];box(46,y-15,32,31,ti,6)
+  txt(62,y+5,f'{num:02}',10,ac,'Bold','center')
+  txt(89,y,title,12,navy,'Bold')
+  if num==11:desc=f"Dating and relationships {bytitle['Dating and relationships']}–{bytitle['Nightlife and adult entertainment']-1}   /   Nightlife and adult entertainment {bytitle['Nightlife and adult entertainment']}"
+  txt(89,y+15,desc,10,muted,width=400)
+  last=entries[j+1][-1]-1 if j+1<len(entries) else len(master)
+  txt(565,y+6,str(p)+'–'+str(last),12,ac,'Bold','right')
+  line(89,y+21,566,y+21)
+ link(46,754,248,'Explore Portugal online',country,blue)
+ link(306,754,260,'View the Master dossier',offer,teal)
+ txt(306,823,'Page numbers refer to the complete Portugal Master edition.',10,muted,'Body','center')
+ end();index=finish(raw)
+ export(index,'Portugal-Contents.pdf','Table of contents')
+ raw=canvas();cover(True);sample=finish(raw)
+ for j,title in enumerate(['Two ways to live in Portugal','Getting your bearings','Working remotely','Food and daily routines'],2):
+  p=bytitle[title]
+  sample.insert_pdf(master,from_page=p-1,to_page=p-1,links=False,annots=False,widgets=False)
+  page=sample[-1];page.add_redact_annot(fitz.Rect(0,817,612,864),fill=(1,.992,.973));page.apply_redactions()
+  raw=canvas()
+  txt(46,839,'FREE PREVIEW    /    '+str(j)+' OF 6',9,teal,'Bold')
+  txt(306,839,'MASTER PAGE    '+str(p),9,muted,'Bold','center')
+  txt(566,839,'View Portugal Master',10,blue,'Bold','right')
+  end();foot=finish(raw);page.show_pdf_page(page.rect,foot,0)
+  page.insert_link({'kind':fitz.LINK_URI,'from':fitz.Rect(433,819,573,854),'uri':offer})
+ sample.insert_pdf(index)
+ assert len(sample)==6
+ export(sample,'Portugal-Preview.pdf','Free illustrated preview')
+free_downloads()

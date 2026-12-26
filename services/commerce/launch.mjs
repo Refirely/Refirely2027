@@ -4,7 +4,10 @@ import {reserve,price,storedPrice} from './live-orders.mjs';
 import {edition} from './live-catalog.mjs';
 import {readFileSync} from 'node:fs';
 const catalog=JSON.parse(readFileSync(new URL('./published-editions.json',import.meta.url)));
-export const master=Object.keys(catalog).find(id=>catalog[id].variant==='none'&&catalog[id].version==='v2.12');
+const active=Object.keys(catalog).filter(id=>id.startsWith('portugal/') && catalog[id].variant==='none' && catalog[id].onSale===true);
+if(active.length!==1)throw Error('Expected one active Portugal edition');
+export const master=active[0];
+export const portugalOrder=row=>typeof row?.editionId==='string' && row.editionId.startsWith('portugal/') && Object.hasOwn(catalog,row.editionId);
 export function eligible(mode,user,adminUid){
  if(mode==="owner-once")return !!adminUid && user?.uid===adminUid && user.email_verified===true && user.email?.toLowerCase()==="ganesh.indireddy@gmail.com";
  return !!user?.email_verified && (mode==='public'||(mode==='single'&&user.email?.toLowerCase()==='ganesh.photolife@gmail.com'));
@@ -54,7 +57,7 @@ export async function start({env,user,db,orders,api,pdf,billingCountry,product,p
 }
 
 export function blocksSale(row){
- return row.editionId===master && (!!row.payment || !['Failed','Pending'].includes(row.state));
+ return portugalOrder(row) && (!!row.payment || !['Failed','Pending'].includes(row.state));
 }
 export async function reusable(id,row,o,api){
  if(o.id!==id||o.receipt!==row.receipt||o.amount!==storedPrice(row).amount||o.currency!==storedPrice(row).currency||o.amount_paid!==0)return false;
@@ -70,7 +73,7 @@ export function reservation(db,uid,product){
  return product?db.collection('commerceProducts').doc(product.countryId).collection('reservations').doc(uid):db.collection('launchReservations').doc(uid);
 }
 export function belongs(row,product){
- return product?row.product?.countryId===product.countryId:row.editionId===master;
+ return product?row.product?.countryId===product.countryId:portugalOrder(row);
 }
 export function blocked(row,product){
  return belongs(row,product) && (!!row.payment||!['Failed','Pending'].includes(row.state));

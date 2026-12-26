@@ -3,8 +3,16 @@
     "version": "v2.12",
     "variant": "none",
     "approved": true,
-    "onSale": true,
+    "onSale": false,
     "pages": 41,
     "sha256": "b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f"
+  },
+  "portugal/v1.0/none/f5f8dcb4ecd43365e768e5a65ef8ab309d85367b51b79bcb21035228589e282e": {
+    "version": "v1.0",
+    "variant": "none",
+    "approved": true,
+    "onSale": true,
+    "pages": 100,
+    "sha256": "f5f8dcb4ecd43365e768e5a65ef8ab309d85367b51b79bcb21035228589e282e"
   }
 }

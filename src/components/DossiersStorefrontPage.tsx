@@ -40,7 +40,7 @@ type StorefrontSort = 'featured' | 'name-asc' | 'price-asc' | 'price-desc' | 'do
 const INITIAL_GRID_COUNT = 24;
 
 function estimateQuickPageCount(countryId: string): number {
-  if (countryId === 'portugal') return 41;
+  if (countryId === 'portugal') return 100;
   if (countryId === 'thailand') return 40;
   return 36;
 }
@@ -356,7 +356,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 {!dossierStoreSettings.checkoutEnabled && (
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-800 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49</span>
+                    <span>Portugal Master · 100 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49</span>
                   </span>
                 )}
               </div>

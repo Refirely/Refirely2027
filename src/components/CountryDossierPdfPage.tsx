@@ -590,6 +590,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
   const handleDownloadFreePreview = async () => {
     trackDossierDownload(country.id,country.name,'Preview request');
+    if(country.id==='portugal'){window.location.assign('/dossiers/portugal/v1.0/preview.pdf');return;}
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/preview');return;}
     setIsGeneratingPreview(true);
     setPreviewSuccess(false);
@@ -607,6 +608,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
 
   const handleDownloadFreeIndex = async () => {
     trackDossierDownload(country.id,country.name,'Contents request');
+    if(country.id==='portugal'){window.location.assign('/dossiers/portugal/v1.0/contents.pdf');return;}
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/contents');return;}
     setIsGeneratingIndex(true);
     setIndexSuccess(false);
@@ -634,7 +636,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           </nav>
 
           <div className="hidden sm:flex items-center gap-2 text-xs font-medium text-slate-500">
-            <span>{freshness.editionVersion}</span>
+            <span>{(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
             <span aria-hidden="true">·</span>
             <span>Updated {freshness.updated}</span>
             <span aria-hidden="true">·</span>
@@ -1065,7 +1067,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             <span className="mt-1 block text-base sm:text-lg font-extrabold text-slate-900">
               {freshness.lastCollectedDate}
             </span>
-            <span className="text-[11px] text-slate-500">{freshness.editionVersion}</span>
+            <span className="text-[11px] text-slate-500">{(country.id==='portugal'?'v1.0':freshness.editionVersion)}</span>
           </div>
         </section>
 
@@ -1101,7 +1103,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         )}
 
         {/* Interactive Chapter Selector / Table of Contents */}
-        <section id="chapters" className="space-y-4 scroll-mt-24">
+        {commercial && country.id==='portugal' ? <section id="chapters" className="space-y-4 scroll-mt-24"><h2 className="text-xl font-bold text-slate-900">Inside Portugal Master · 100 pages</h2><ol className="grid gap-3 md:grid-cols-2">{[["01", "Two ways to live in Portugal", "Start here, compare lifestyles and choose a base", "3–4"], ["02", "Getting your bearings", "Climate, public services and the rhythm of daily life", "5–8"], ["03", "Entry and residence", "D7, D8, short stays and supporting documents", "9–15"], ["04", "Retirement and FIRE", "Monthly costs, withdrawal rates and an annual stress test", "16–18"], ["05", "Working remotely", "Digital nomad budget, connectivity and cash runway", "19–20"], ["06", "Finding a home", "Rents, districts, deposits and lease checks", "21–31"], ["07", "Banking and taxes", "Transfers, accounts and income by source", "32–40"], ["08", "Healthcare and emergencies", "SNS registration, private cover and local care", "41–51"], ["09", "Food and daily routines", "Meal times, local dishes and dietary needs", "52–64"], ["10", "Travel and safety", "Local transport, trips for two and solo travel", "65–78"], ["11", "Lifestyle, dating and nightlife", "Dating and relationships 82–85   /   Nightlife and adult entertainment 86", "79–86"], ["12", "Questions before you move", "Six practical questions from the country guide", "87–92"], ["13", "Your planning workbook", "Five fillable planning sheets", "93–97"], ["14", "Sources and publication notes", "Official links, research limits and photograph credit", "98–100"]].map(([num,title,detail,pages])=><li key={num} className="rounded-2xl bg-white border border-teal-100 p-4"><span className="float-right text-sm text-teal-700">pp. {pages}</span><strong>{num} · {title}</strong><p className="mt-1 text-sm text-slate-600">{detail}</p></li>)}</ol></section> : (<section id="chapters" className="space-y-4 scroll-mt-24">
           {!commercial&&supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -1187,7 +1189,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               Every exported PDF also includes the dedicated cover page, clickable Table of Contents, 12-month execution checklist, source URLs, and general information notice.
             </p>
           </div>
-        </section>
+        </section>)}
       </main>
 
       {/* Mobile Sticky Bottom Download Bar */}

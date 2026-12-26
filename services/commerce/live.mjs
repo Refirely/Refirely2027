@@ -3,7 +3,7 @@ import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
 import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
 import {adminState,change,listing,readFile,country} from './releases.mjs';
-import {eligible,start,blocksSale,master,blocked,reservation} from "./launch.mjs";
+import {eligible,start,blocksSale,portugalOrder,blocked,reservation} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -166,7 +166,7 @@ async function applyPayment(ref,id,payment,event){
       payment,
       event,
     );
-    if(change?.state==="Ready" && (row.product || row.editionId===master)){
+    if(change?.state==="Ready" && (row.product || portugalOrder(row))){
       // An older browser tab can still complete a superseded provider order.
       const lock=reservation(db,row.uid,row.product);
       const previous=(await tx.get(lock)).data()?.paidOrder;

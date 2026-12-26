@@ -1,6 +1,6 @@
 # Publishing a new Master destination
 
-Portugal remains pinned to the owner-approved v2.12 purchase flow. The following applies to additional one-time Master purchases only.
+Portugal starts a new document series at v1.0. Keep exactly one approved Portugal Master on sale in services/commerce/published-editions.json. Increment the minor number for revisions and the major number for a redesign. Never reuse a published identifier or change an existing file. Keep original order references including v2.12 readable. Research versions are independent. Generate the preview and chapter ranges from the same Master and publish only those two sample files to Hosting. The remaining procedure applies to additional countries.
 
 1. Review source changes in the country editor. Check primary evidence, publication date, cost assumptions, photography, licensing, and any existing free full-edition download paths. Protect or remove premium material in old public bundles before claiming exclusivity. Do not mark rights approved until all three files are cleared.
 2. Generate and review the neutral Master and its six-page preview and one-page index from the same snapshot. Confirm every link, chapter and page number. Check that no personal information or premium chapters are included in either public sample. Record the research date and evidence.

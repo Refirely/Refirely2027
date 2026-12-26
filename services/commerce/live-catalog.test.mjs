@@ -10,3 +10,13 @@ test('Only approved original editions can be delivered. Withdrawing sales preser
  assert.throws(()=>edition(id,false,{[id]:{...item,variant:'none'}}));
  assert.throws(()=>edition(id,false,{[id]:{...item,approved:false}}));
 });
+
+import {master,blocksSale,belongs} from './launch.mjs';
+test('Public document numbering restarts without losing paid access',()=>{
+ const old='portugal/v2.12/none/b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f';
+ assert.equal(edition(old).pages,41);
+ assert.throws(()=>edition(old,true));
+ assert.equal(edition(master,true).version,'v1.0');
+ assert.ok(blocksSale({editionId:old,state:'Ready'}));
+ assert.ok(belongs({editionId:old,state:'Pending'}));
+});

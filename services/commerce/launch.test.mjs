@@ -7,7 +7,7 @@ test('Portugal single order gate and price',async()=>{
  assert.equal(eligible('single',{...user,email:'other@example.org'}),false);
  assert.equal(eligible('single',{...user,email_verified:false}),false);
  assert.equal(eligible(undefined,user),false);
- assert.equal(edition(master,true).pages,41);
+ assert.equal(edition(master,true).pages,100);
  let count=0,lock,row;
  const ref={update:async d=>Object.assign(lock,d)};
  const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({get:()=>({exists:!!lock,data:()=>lock}),create:(_,d)=>{lock=d}})};
