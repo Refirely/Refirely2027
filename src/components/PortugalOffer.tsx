@@ -113,18 +113,18 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  const success=message==='Payment confirmed';
  const failed=message.startsWith('Checkout reported')||message==='Payment unsuccessful'||message==='Checkout unavailable';
  const StatusIcon=success?CheckCircle2:failed?TriangleAlert:Clock3;
- return <section className={panel+' from-teal-50 to-sky-50 @container space-y-4 overflow-hidden'}>
- <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-300 via-sky-300 to-amber-200" aria-hidden/>
+ return <section className={'relative rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-teal-50 p-3 sm:p-4 @container space-y-3 overflow-hidden text-left text-slate-900'}>
+ <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-indigo-500 via-violet-500 to-teal-500" aria-hidden/>
  {test&&<p className="bg-amber-100 rounded-lg p-3 text-amber-950 font-semibold">Razorpay Test Mode · Simulated payments only. Never use a real UPI app or card.</p>}
  <PanelHeading icon={BookOpen} caption={'One-time purchase · '+product.pages+'-page PDF'}>
    {title} <span className="align-middle text-xs font-semibold rounded-md bg-indigo-100 text-indigo-800 px-2 py-1">{product.version}</span>
  </PanelHeading>
  {!test&&<div className="grid gap-2 @min-[23rem]:grid-cols-3">
- {(['INR','EUR','USD'] as const).map(c=><div key={c} className={'rounded-xl border px-3 py-2 text-left flex flex-wrap items-center justify-between gap-x-2 @min-[23rem]:block transition-colors '+(currency===c?'bg-teal-50 border-teal-500 ring-1 ring-teal-500':'bg-white border-slate-200')}>
+ {(['INR','EUR','USD'] as const).map(c=><div key={c} className={'rounded-xl border px-2 py-2 text-left flex flex-wrap items-center justify-between gap-x-2 @min-[23rem]:block transition-colors '+(currency===c?'bg-teal-50 border-teal-500 ring-1 ring-teal-500':'bg-white border-slate-200')}>
    <div className="text-xs font-bold text-slate-600">{{INR:'India',EUR:'Euro area',USD:'Other countries'}[c]}</div>
-   <div className="flex flex-wrap items-baseline gap-x-2 tabular-nums">
-     <span className="font-extrabold text-base text-teal-800">{money(product.prices,c)}</span>
-     {product.regular[c]>product.prices[c]&&<s className="text-xs text-slate-500">{money(product.regular,c)}</s>}
+   <div className="flex flex-wrap items-baseline gap-x-1 tabular-nums">
+     {product.regular[c]>product.prices[c]&&<s className="text-[11px] text-slate-500">{money(product.regular,c)}</s>}
+     <span className="font-extrabold text-sm text-teal-800">{money(product.prices,c)}</span>
    </div>
  </div>)}</div>}
  {!test&&buyer!=='login'&&<label className="block text-sm font-bold text-slate-800">Billing country
@@ -144,7 +144,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  </div>:<>
  <p className="text-xs leading-relaxed text-slate-600">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
  {!test&&buyer!=='login'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">Close any earlier checkout before switching billing country.</p>}
- <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className={primary+' w-full'}>{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
+ <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 text-white text-sm font-bold px-3 py-2 shadow-sm motion-safe:transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Continue to Razorpay · '+display:'Choose a billing country'}</button></>}
  <a className={success?primary:"flex w-fit mx-auto gap-1 items-center text-sm text-indigo-800 font-bold hover:underline"} href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'} <ArrowRight size={15} aria-hidden/></a>
  </section>;
 }

@@ -105,19 +105,16 @@ const StorefrontBookCard: React.FC<{
 
       {/* Minimal Bookshop Caption Underneath: Price & Action Only */}
       <div className="mt-3.5 w-full max-w-[232px] space-y-2">
-        <div className="flex items-baseline justify-center gap-1.5">
-          <span
-            className={`text-base font-black tabular-nums font-mono ${
-              priceInfo.isFree ? 'text-emerald-700' : 'text-slate-900'
-            }`}
-          >
-            {release ? money(release.prices,currency) : formatDossierPrice(priceInfo.effective, currency)}
-          </span>
-          {!release && !freeAccess && priceInfo.hasPromoDiscount && (
-            <span className="text-[11px] text-slate-400 line-through tabular-nums font-mono">
-              {formatDossierPrice(priceInfo.base, currency)}
-            </span>
+        <div className="flex flex-wrap items-baseline justify-center gap-2 tabular-nums">
+          {!freeAccess && priceInfo.hasPromoDiscount && priceInfo.base > priceInfo.effective && (
+            <s className="text-sm font-semibold text-slate-500">
+              <span className="sr-only">Regular price </span>
+              {release ? money(release.regular,currency) : formatDossierPrice(priceInfo.base, currency)}
+            </s>
           )}
+          <strong className="text-lg font-extrabold text-teal-800">
+            {release ? money(release.prices,currency) : formatDossierPrice(priceInfo.effective, currency)}
+          </strong>
         </div>
 
         <p className="text-xs text-slate-600 font-medium">{release?'Master · '+release.pages+' pages':product.editionLabel} · Digital PDF</p>
@@ -133,7 +130,7 @@ const StorefrontBookCard: React.FC<{
             type="button"
             onClick={onOpen}
             aria-label={`${ctaLabel} for ${country.name}`}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-[11px] font-bold shadow-sm transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[38px] rounded-xl bg-gradient-to-r from-indigo-700 to-violet-700 hover:brightness-110 text-white text-[11px] font-bold shadow-sm transition-all cursor-pointer whitespace-nowrap"
           >
             {product.accessMode === 'public_free' || product.accessMode === 'registered_free' ? (
               <Download className="w-3.5 h-3.5 shrink-0" />
@@ -309,33 +306,33 @@ export const DossiersStorefrontPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-[#faf8f4] to-slate-50 text-slate-900 pb-20">
+    <div className="min-h-screen bg-gradient-to-b from-sky-50 via-indigo-50/40 to-teal-50 text-slate-900 pb-20">
       {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-indigo-950 to-teal-950 text-white border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-sky-50 to-teal-50 text-slate-900 border-b border-indigo-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-bold uppercase tracking-[0.14em] text-teal-200">
-                <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-indigo-200 text-[11px] font-bold uppercase tracking-[0.14em] text-teal-800">
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
                 <span>Digital PDF Dossier Catalogue</span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.08]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-indigo-700 via-violet-700 to-teal-700 bg-clip-text text-transparent font-black tracking-tight leading-[1.08]">
                 Country Retirement &amp; Relocation Dossiers
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-200/90 max-w-2xl leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-700/90 max-w-2xl leading-relaxed">
                 Compare living costs, visas, healthcare and taxes across {publishedProducts.length} countries
                 and territories. Open any edition for a free six-page preview and one-page contents index.
                 No sign-in needed for either sample.
               </p>
 
-              <a className="inline-flex text-sm font-bold text-amber-200 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
+              <a className="inline-flex text-sm font-bold text-indigo-800 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
               <div id="portugal-offer"><PortugalOffer /></div>
               {/* Currency Switcher + Quick Notes */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <div
-                  className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/10 border border-white/15"
+                  className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/90 border border-indigo-200"
                   role="group"
                   aria-label="Display currency"
                 >
@@ -347,8 +344,8 @@ export const DossiersStorefrontPage: React.FC = () => {
                       onClick={() => setDossierDisplayCurrency(curr)}
                       className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
                         dossierDisplayCurrency === curr
-                          ? 'bg-white text-slate-950 shadow-xs'
-                          : 'text-slate-200 hover:text-white'
+                          ? 'bg-indigo-700 text-white shadow-xs'
+                          : 'text-slate-700 hover:text-violet-700'
                       }`}
                     >
                       {DOSSIER_CURRENCY_META[curr].label}
@@ -357,7 +354,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 </div>
 
                 {!dossierStoreSettings.checkoutEnabled && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-amber-200 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-800 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
                     <Lock className="w-3.5 h-3.5 shrink-0" />
                     <span>Portugal Master · 41 pages · India ₹999 · Euro area €17.49 · Elsewhere US$17.49</span>
                   </span>
@@ -371,7 +368,7 @@ export const DossiersStorefrontPage: React.FC = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45 }}
-                className="lg:col-span-5 flex flex-col items-center [&_p.text-slate-500]:text-slate-300"
+                className="lg:col-span-5 flex flex-col items-center [&_p.text-slate-500]:text-slate-600"
               >
                 <DossierBookShowcase
                   country={featuredProducts[0].country}
@@ -383,11 +380,15 @@ export const DossiersStorefrontPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => navigateToDossierPdf(featuredProducts[0].countryId)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-200 hover:text-white cursor-pointer"
+                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 hover:text-violet-700 cursor-pointer"
                 >
-                  <Star className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
+                  <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-400" />
                   <span>
                     Preview {featuredProducts[0].country.name} Edition (
+                    {featuredProducts[0].prices[dossierDisplayCurrency].hasPromoDiscount &&
+                      featuredProducts[0].prices[dossierDisplayCurrency].base > featuredProducts[0].prices[dossierDisplayCurrency].effective &&
+                      !featuredProducts[0].prices[dossierDisplayCurrency].isFree &&
+                      <s className="mr-1 text-slate-500">{formatDossierPrice(featuredProducts[0].prices[dossierDisplayCurrency].base,dossierDisplayCurrency)}</s>}
                     {formatDossierPrice(
                       featuredProducts[0].prices[dossierDisplayCurrency].effective,
                       dossierDisplayCurrency
