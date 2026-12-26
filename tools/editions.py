@@ -44,7 +44,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:
  assert len(rows)==len(requested)
  # A change to one destination must not invalidate every other destination.
  renderer=hashlib.sha256()
- for name in ['tools/editions.py','src/utils/readingPaths.ts','src/data/countryNomadProfiles.ts','package.json','src/utils/exportCountryDossierPdf.ts','src/utils/exportDossierPreviewAndContentsPdf.ts','src/utils/pdfVisualCharts.ts','src/utils/pdfScriptFonts.ts','src/utils/exportBrandLogo.ts']:
+ for name in ['tools/editions.py','src/utils/readingPaths.ts','src/utils/plannerSheets.ts','src/data/plannerSheets.json','src/data/countryNomadProfiles.ts','package.json','src/utils/exportCountryDossierPdf.ts','src/utils/exportDossierPreviewAndContentsPdf.ts','src/utils/pdfVisualCharts.ts','src/utils/pdfScriptFonts.ts','src/utils/exportBrandLogo.ts']:
   renderer.update(pathlib.Path(name).read_bytes())
  template=renderer.hexdigest()
  for row in rows:

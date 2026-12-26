@@ -11,7 +11,7 @@ def check(pages):
  chapters=[]
  for i,t in enumerate(pages[2:],3):
   m=re.match(r'^(\d{2}[A-Z]?)\. (.+)',t)
-  if m:chapters.append((i,m[1],m[2]))
+  if m and not (m[1]=="19B" and chapters and chapters[-1][1]=="19B"):chapters.append((i,m[1],m[2]))
  assert len(chapters)>=30 and chapters[-1][1]=='20'
  result=[]
  for k,(start,code,title) in enumerate(chapters):

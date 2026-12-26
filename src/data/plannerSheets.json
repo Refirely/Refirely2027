@@ -1,0 +1,97 @@
+[
+  {
+    "tag": "Document planner",
+    "title": "Work back from your appointment",
+    "desc": "List the records your consulate asks for. Check validity dates before paying for legalisation or translation.",
+    "cols": [
+      "Record to check",
+      "When to request",
+      "Expiry or deadline"
+    ],
+    "labels": [
+      "Passport validity",
+      "Police certificate",
+      "Proof of income",
+      "Health insurance",
+      "Civil records"
+    ],
+    "prompt": "Which document takes longest to obtain?",
+    "tip": "Start with the slowest record, then schedule documents with shorter validity periods."
+  },
+  {
+    "tag": "Trial stay",
+    "title": "Try an ordinary week",
+    "desc": "Use two possible bases. Compare everyday routines at the hours you would actually leave home.",
+    "cols": [
+      "Activity",
+      "First neighbourhood",
+      "Second neighbourhood"
+    ],
+    "labels": [
+      "Walk to groceries",
+      "Door to nearest clinic",
+      "Evening noise",
+      "Internet call test",
+      "Cost of a normal day"
+    ],
+    "prompt": "What would make you rule out one location?",
+    "tip": "Test both places on a working day and a weekend before comparing your notes."
+  },
+  {
+    "tag": "Housing",
+    "title": "Compare the true cost of two homes",
+    "desc": "Enter quotes in local currency. Use the same lease duration for both homes and check what the rent already covers.",
+    "cols": [
+      "Monthly cost in {currency}",
+      "First home",
+      "Second home"
+    ],
+    "labels": [
+      "Advertised rent",
+      "Power and water",
+      "Internet",
+      "Local transport",
+      "Monthly total"
+    ],
+    "prompt": "How much cash is due before you get the keys?",
+    "tip": "Keep a refundable deposit separate from monthly spending. Record it in your moving budget."
+  },
+  {
+    "tag": "Food budget",
+    "title": "Price your own weekly basket",
+    "desc": "Record seven days of actual spending. Compare a week of home cooking with one that includes more meals out.",
+    "cols": [
+      "Weekly cost in {currency}",
+      "Home cooking",
+      "More dining out"
+    ],
+    "labels": [
+      "Markets and groceries",
+      "Imported staples",
+      "Cafes and restaurants",
+      "Delivery and tips",
+      "Weekly total"
+    ],
+    "prompt": "What is your monthly allowance in local currency?",
+    "tip": "Multiply your preferred weekly total by 52 and divide by 12 for a monthly estimate."
+  },
+  {
+    "tag": "Research log",
+    "title": "Keep a record of the rules you checked",
+    "desc": "Note which authority answered your question and when you need to check again. Keep copies of the official guidance.",
+    "cols": [
+      "Topic",
+      "Authority or source",
+      "Date to recheck"
+    ],
+    "labels": [
+      "Immigration route",
+      "Right to work",
+      "Tax residence",
+      "Healthcare access",
+      "Licence recognition"
+    ],
+    "prompt": "Which question still needs a written answer?",
+    "tip": "Use the source links in chapter 19C as a starting point. Confirm the rule for your own circumstances."
+  }
+]

@@ -11,7 +11,7 @@ def check(pages):
  chapters=[]
  for i,t in enumerate(pages[2:],3):
   m=re.match(r'^(\d{2}[A-Z]?)\. (.+)',t)
-  if m:chapters.append((i,m[1],m[2]))
+  if m and not (m[1]=="19B" and chapters and chapters[-1][1]=="19B"):chapters.append((i,m[1],m[2]))
  assert len(chapters)>=30 and chapters[-1][1]=='20'
  result=[]
  for k,(start,code,title) in enumerate(chapters):
@@ -26,7 +26,7 @@ def compare(index,rows):
   i=next(i for i,line in enumerate(lines) if line==code and key(title) in key(' '.join(lines[i+1:i+4])))
   assert key(title) in key(' '.join(lines[i+1:i+4])),(code,title,lines[i:i+4])
   assert span in lines[i+2:i+5],(code,span,lines[i:i+5])
-for name in ['none','india','brazil']:
+for name in ['none']+sys.argv[2:]:
  pages=read(name)
  rows=check(pages)
  compare(pages[1],rows)

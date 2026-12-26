@@ -1,3 +1,4 @@
+import {plannerSheets} from './plannerSheets';
 import {getCountryNomadProfile} from '../data/countryNomadProfiles';
 import {fieldNote,pathGraphic,focusLabel,supportsPaths,type Focus} from './readingPaths';
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
@@ -4925,6 +4926,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
   );
 
   // =========================================================================
+  if(paths){
+    plannerSheets(doc,currencyInfo.code,(title,first)=>{
+      startNewChapterPage();
+      drawChapterHeader('19B',first?'Interactive relocation worksheets':title,
+        first?title:country.name+'   /   Personal planning workbook',TEAL_600,TEAL_LIGHT,first);
+      currentY=271;
+    });
+  }
   // CHAPTER 19C: OFFICIAL SOURCES, DATA METHODOLOGY & REVIEW LOG
   // =========================================================================
   startNewChapterPage();
