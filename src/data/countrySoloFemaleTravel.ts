@@ -88,7 +88,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
       {
         appName: 'Bolt',
         reliability: 'Solid Backup',
-        guidance: 'Often 20–30% cheaper than Grab in Bangkok & Phuket; double-check license plate and keep trip-sharing enabled.',
+        guidance: 'Compare the full fare before booking. Check the license plate and keep trip-sharing enabled.',
       },
       {
         appName: 'Street Tuk-Tuks / Unmetered Taxis',

@@ -47,7 +47,7 @@ test('billing country validation and legacy INR orders',()=>{
  assert.equal(total({amount:99900}),'₹999');
  assert.throws(()=>total({amount:1749}));
 });
-for(const [country,currency,value,display] of [['IN','INR',99900,'₹999'],['PT','EUR',1749,'€17.49'],['BR','USD',1749,'US$17.49'],['US','USD',1749,'US$17.49']]){
+for(const [country,currency,value,display] of [['IN','INR',49900,'₹499'],['PT','EUR',999,'€9.99'],['BR','USD',999,'US$9.99'],['US','USD',999,'US$9.99']]){
  test(country+' order, currency mismatch, delivery, refund and receipt',async()=>{
  let row,order;
  const user={uid:'unit',email_verified:true,email:'reader@example.invalid'};
@@ -67,7 +67,7 @@ for(const [country,currency,value,display] of [['IN','INR',99900,'₹999'],['PT'
  payment.amount=value;payment.amount_refunded=value;assert.equal(await verify(),'Refunded');
  for(const kind of ['purchase','refund']){
  const {html}=message({kind,charge:total(row),order:result.id,to:user.email});
- assert.ok(html.includes(display));if(currency!=='INR')assert.ok(!html.includes('₹999'));
+ assert.ok(html.includes(display));if(currency!=='INR')assert.ok(!html.includes('₹499'));
  }
  });
 }

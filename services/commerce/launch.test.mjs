@@ -7,14 +7,14 @@ test('Portugal single order gate and price',async()=>{
  assert.equal(eligible('single',{...user,email:'other@example.org'}),false);
  assert.equal(eligible('single',{...user,email_verified:false}),false);
  assert.equal(eligible(undefined,user),false);
- assert.equal(edition(master,true).pages,100);
+ assert.equal(edition(master,true).pages,107);
  let count=0,lock,row;
  const ref={update:async d=>Object.assign(lock,d)};
  const db={collection:()=>({doc:()=>ref}),runTransaction:fn=>fn({get:()=>({exists:!!lock,data:()=>lock}),create:(_,d)=>{lock=d}})};
  const orders={doc:()=>({create:d=>{row=d},get:()=>({data:()=>row})})};
  const api=async(path,data)=>{
  if(!data)return {status:'created',amount_paid:0,attempts:0};
- count++;assert.equal(data.amount,99900);return {...data,id:'order_one',status:'created'}};
+ count++;assert.equal(data.amount,49900);return {...data,id:'order_one',status:'created'}};
  const args={env:{PORTUGAL_OFFER:'single',KEY_ID:'rzp_live_fixture'},user,db,orders,api,pdf:async()=>{}};
  assert.equal((await start(args)).id,'order_one');
  assert.equal((await start(args)).id,'order_one');
@@ -68,13 +68,13 @@ test('public unpaid checkout changes country safely and preserves each quote',as
  const india=await buy('IN');
  ref.row={uid:user.uid,id:india.id};
  const us=await buy('US');
- assert.equal(us.currency,'USD');assert.equal(us.amount,1749);
+ assert.equal(us.currency,'USD');assert.equal(us.amount,999);
  const de=await buy('DE');
- assert.equal(de.currency,'EUR');assert.equal(de.amount,1749);
+ assert.equal(de.currency,'EUR');assert.equal(de.amount,999);
  assert.deepEqual(await buy('US'),us);
  assert.deepEqual(await buy('IN'),india);
- assert.equal(rows.get(india.id).row.amount,99900);
- remote.get(us.id).amount_paid=1749;
+ assert.equal(rows.get(india.id).row.amount,49900);
+ remote.get(us.id).amount_paid=999;
  assert.equal(await buy('DE'),null);
  remote.get(us.id).amount_paid=0;
  ref.row.until=Date.now()+5000;

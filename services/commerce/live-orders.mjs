@@ -2,18 +2,22 @@ import {edition} from "./live-catalog.mjs";
 import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 
-export const amount = 99900;
+const portugalEditions=JSON.parse(readFileSync(new URL('./published-editions.json',import.meta.url)));
+const launchPrices=Object.values(portugalEditions).find(item=>item.onSale).prices;
+export const amount = launchPrices.INR;
 import {readFileSync} from 'node:fs';
 const regions=JSON.parse(readFileSync(new URL('./regions.json',import.meta.url)));
 export function price(country,product){
  assert(typeof country==='string' && Object.hasOwn(regions,country));
  const currency=regions[country];
- const amount=product?product.prices[currency]:currency==='INR'?99900:1749;
+ const amount=(product?.prices ?? launchPrices)[currency];
  assert(Number.isSafeInteger(amount)&&amount>=100);
  return {currency,amount};
 }
 export function storedPrice(row){
- const q=price(row.billingCountry??'IN',row.product);
+ // Existing orders keep the price schedule of the immutable edition they bought.
+ const pinned=row.product ?? (row.editionId ? portugalEditions[row.editionId] : {prices:{INR:99900,USD:1749,EUR:1749}});
+ const q=price(row.billingCountry??'IN',pinned);
  if(row.discount){
   const d=row.discount;
   assert(d.original===q.amount && d.currency===q.currency && Number.isInteger(d.percent) && d.percent>=1 && d.percent<=90);

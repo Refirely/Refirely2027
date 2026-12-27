@@ -1,67 +1,67 @@
 {
   "portugal": {
-    "hash": "adb01c70a5254dae3444b6d68757b6df4dfce7c50bbe1b5cd89bc5649037cebe",
-    "revision": 8,
-    "updated": "2026-12-25"
+    "hash": "6fd48a4f532c9d74ec7899cfb44f82d486a214a245e0f85e3ce906bbd436197d",
+    "revision": 9,
+    "updated": "2026-12-27"
   },
   "spain": {
-    "hash": "61f3fcefea08e2753f76fac8039036cc0addc483a2693a51b336dfb9cb614157",
-    "revision": 3,
-    "updated": "2026-12-25"
+    "hash": "50d8f276f9dffe2e5d95d3cdc87e908194576cb2e311dca096d134037809cf6e",
+    "revision": 4,
+    "updated": "2026-12-27"
   },
   "thailand": {
-    "hash": "5449bbe094f8940e816f39d2bdb392bda8e60db497f5b423616d39507d22c5bd",
-    "revision": 6,
-    "updated": "2026-12-26"
+    "hash": "903e5a5bebe9c9604678a844eae971dd2b215d00b8a3fc5498326fe208fa6355",
+    "revision": 7,
+    "updated": "2026-12-27"
   },
   "costa-rica": {
-    "hash": "7920b383993fac3a1b2ef57cfb174076ceca1b92e898b6a0070a4ccee7396dac",
-    "revision": 4,
-    "updated": "2026-12-26"
+    "hash": "5668bd6065e0f25a5f6bde341024da50c1ecb61c976bf12805dd800ad7d54f84",
+    "revision": 5,
+    "updated": "2026-12-27"
   },
   "panama": {
-    "hash": "4ce178d78230412121b226ce63406394098ec8cc8799bd442785072d45e25136",
-    "revision": 4,
-    "updated": "2026-12-26"
+    "hash": "036c1e75c72125cbcbb6cb40017f98bf6cb91661856f541cd07dc9a10acee0f4",
+    "revision": 5,
+    "updated": "2026-12-27"
   },
   "mexico": {
-    "hash": "94488cc771e6be218e5bf77359359bb6d73debe73bcc686f8545362e81cac368",
-    "revision": 4,
-    "updated": "2026-12-26"
+    "hash": "4231bc01904075aa36d91f1f8efa7a5dfc584ab5587539e640362dc1474da33c",
+    "revision": 5,
+    "updated": "2026-12-27"
   },
   "greece": {
-    "hash": "6eee8223a0676c1ed6f18202e77c3985e31cb36a79b4c004e20b0c479322a308",
-    "revision": 8,
-    "updated": "2026-12-26"
+    "hash": "f10caded211cc5e89471ca9987e6ec02f9f90289d54995bf6a9beb7548f5697e",
+    "revision": 9,
+    "updated": "2026-12-27"
   },
   "italy": {
-    "hash": "d483e4edc5f86c32382743a8b4856e8acc6ecbe2973b2914807eab982c9d7dc2",
-    "revision": 4,
+    "hash": "198db8d8298cd606c6a6490001e53ec40780fd9f81e1d30734b374be18f42133",
+    "revision": 5,
     "updated": "2026-12-27"
   },
   "malaysia": {
-    "hash": "cb85fc5d4ea35066210355d1b3ad7cd9f6fa6644cfe3753b8bb760affddb8863",
-    "revision": 8,
-    "updated": "2026-12-26"
+    "hash": "02a7444c301cf8eb0df91d48105173ab30cc09649a18bb5aa90a68ebf93b3274",
+    "revision": 9,
+    "updated": "2026-12-27"
   },
   "colombia": {
-    "hash": "91977b5d30ed6e7a24de42d8fd08b63c1a9e76cbe28c4a3f95b839248ca55ce9",
-    "revision": 8,
-    "updated": "2026-12-26"
+    "hash": "a608cc7421a893118133afb5329071dd7768cbb554475ae7b4184f744198e7f1",
+    "revision": 9,
+    "updated": "2026-12-27"
   },
   "philippines": {
-    "hash": "e5ac54b06b58192ef5b680df4629ab967153381fb84a521d28c832b0b9d0ed49",
-    "revision": 3,
+    "hash": "ae2242ae7166af95fb0a4159772b02c4a17fabdbc3b1cdfa158b61b766b30815",
+    "revision": 4,
     "updated": "2026-12-27"
   },
   "vietnam": {
-    "hash": "b05774329a41fad4c8a82c9938f42603b06270bb4e1402eef920400a5cc36eff",
-    "revision": 3,
+    "hash": "69c160c5c8a7e9dfed3f85b1c984a2506f8baf573a8e4cf0367bfb25934fdfb3",
+    "revision": 4,
     "updated": "2026-12-27"
   },
   "france": {
-    "hash": "c57f0aebf372d26969f3d8a29f1a494c26b132547eb8206b6d63d6de80bb664d",
-    "revision": 4,
+    "hash": "2f4ad9b7a26c5acf6d961b310ca088717f72d908d06a2d21068aebfe588a5130",
+    "revision": 5,
     "updated": "2026-12-27"
   },
   "cyprus": {
@@ -70,8 +70,8 @@
     "updated": "2026-12-25"
   },
   "ecuador": {
-    "hash": "667bd18eaadbed0860b3818d4d68c0023602f5dbbbcf56b893e83dc8a5e682d0",
-    "revision": 4,
+    "hash": "124d603594a7f9980f59a6d511d64ab21fb0ac99178f1f608b1d61ed312c488e",
+    "revision": 5,
     "updated": "2026-12-27"
   },
   "malta": {
@@ -95,8 +95,8 @@
     "updated": "2026-12-25"
   },
   "indonesia": {
-    "hash": "bf0769f838e28238fbdd1e53b08ad8585e3fdf4374eff07b461fd3866a7b6464",
-    "revision": 3,
+    "hash": "7c047dc86f4d9e6ea17ff6b17b20f06944cf5a9415d102344002e64ea8ebd5e2",
+    "revision": 4,
     "updated": "2026-12-27"
   },
   "dominican-republic": {

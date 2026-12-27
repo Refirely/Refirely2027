@@ -5,14 +5,50 @@
     "approved": true,
     "onSale": false,
     "pages": 41,
-    "sha256": "b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f"
+    "sha256": "b981b0628fdef602074f5fef88e13aff2ae5c6038bfd0d97d23efaede55c768f",
+    "prices": {
+      "INR": 99900,
+      "USD": 1749,
+      "EUR": 1749
+    }
   },
   "portugal/v1.0/none/f5f8dcb4ecd43365e768e5a65ef8ab309d85367b51b79bcb21035228589e282e": {
     "version": "v1.0",
     "variant": "none",
     "approved": true,
-    "onSale": true,
+    "onSale": false,
     "pages": 100,
-    "sha256": "f5f8dcb4ecd43365e768e5a65ef8ab309d85367b51b79bcb21035228589e282e"
+    "sha256": "f5f8dcb4ecd43365e768e5a65ef8ab309d85367b51b79bcb21035228589e282e",
+    "prices": {
+      "INR": 99900,
+      "USD": 1749,
+      "EUR": 1749
+    }
+  },
+  "portugal/v1.0/none/4e247d1d0c127f01f25515d311d5ed65c480b91bbd017d3afe78e13387c0141a": {
+    "version": "v1.0",
+    "variant": "none",
+    "approved": true,
+    "onSale": false,
+    "pages": 100,
+    "sha256": "4e247d1d0c127f01f25515d311d5ed65c480b91bbd017d3afe78e13387c0141a",
+    "prices": {
+      "INR": 99900,
+      "USD": 1749,
+      "EUR": 1749
+    }
+  },
+  "portugal/v1.0/none/d4444acdd63dab8dcdffcc8e85e4719f25deb6218b7e67205a0f04cf85dc9dc2": {
+    "version": "v1.0",
+    "variant": "none",
+    "approved": true,
+    "onSale": true,
+    "pages": 107,
+    "sha256": "d4444acdd63dab8dcdffcc8e85e4719f25deb6218b7e67205a0f04cf85dc9dc2",
+    "prices": {
+      "INR": 49900,
+      "USD": 999,
+      "EUR": 999
+    }
   }
 }

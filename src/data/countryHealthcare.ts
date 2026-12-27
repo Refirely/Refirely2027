@@ -1,3 +1,4 @@
+import routeReview from './routeReview.json';
 import {six,scenario} from './sixReviews'
 import { Country } from '../types';
 
@@ -526,7 +527,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     countryId: country.id,
     countryName: country.name,
     overallScore: score,
-    headlineVerdict:
+    headlineVerdict: Object.hasOwn(routeReview,country.id) ? 'Compare hospital networks and cover for pre-existing conditions.' :
       score >= 85
         ? `Strong Private & Public Healthcare Options (internal index: ${score}/100)`
         : score >= 75
