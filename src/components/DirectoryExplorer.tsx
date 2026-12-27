@@ -6,12 +6,11 @@ import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
 import { CountryCard } from './CountryCard';
 import { CountryFlag } from './CountryFlag';
-import { WorldHavenMap } from './WorldHavenMap';
 import { HavenMatcherPromoCard } from './HavenMatcherPromoCard';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
 import {
   Search, SlidersHorizontal, Compass, RotateCcw,
-  Sun, Shield, DollarSign, Scale, ArrowRight, Map, X,
+  Sun, Shield, DollarSign, Scale, ArrowRight, X,
   Sparkles, Globe2, HeartHandshake, ChevronDown, Check, ArrowUp, ChevronRight,
   UserPlus, LogIn, Lock, Loader2, AlertCircle, CheckCircle2,
   Wifi, Coffee, Flame, HeartPulse, ShieldCheck, FileBadge, Coins,
@@ -305,7 +304,6 @@ export const DirectoryExplorer: React.FC = () => {
   }
   const orderName=order.startsWith('rank')?priorities[Number(order.slice(4))][0]:mode>=0?profiles[mode]:SORT_CHOCO_CHIPS.find(c=>c.value===sortBy)?.label
 
-  const [showMap, setShowMap] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [loadMoreGateOpen, setLoadMoreGateOpen] = useState(false);
@@ -739,56 +737,7 @@ export const DirectoryExplorer: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Flexible Filter Drawer Toggle (Desktop & Mobile) + Map + Compare */}
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={() => setFiltersOpen(prev => !prev)}
-                      aria-expanded={filtersOpen}
-                      className={`px-3.5 py-2.5 sm:py-3 rounded-xl sm:rounded-2xl border text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-2xs ${
-                        filtersOpen
-                          ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
-                          : activeFilterCount > 0
-                          ? 'bg-indigo-50 text-indigo-950 border-indigo-300 hover:bg-indigo-100'
-                          : 'bg-white text-slate-800 border-slate-200/90 hover:border-indigo-300 hover:bg-indigo-50/40'
-                      }`}
-                    >
-                      <SlidersHorizontal className={`w-4 h-4 ${filtersOpen ? 'text-teal-300' : 'text-indigo-600'}`} />
-                      <span>{filtersOpen ? 'Hide Filters' : 'Filters & Sort'}</span>
-                      {activeFilterCount > 0 && (
-                        <span
-                          className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono font-extrabold ${
-                            filtersOpen
-                              ? 'bg-teal-400 text-slate-950'
-                              : 'bg-indigo-600 text-white'
-                          }`}
-                        >
-                          {activeFilterCount}
-                        </span>
-                      )}
-                      <ChevronDown
-                        className={`w-4 h-4 transition-transform duration-200 ${
-                          filtersOpen ? 'rotate-180' : ''
-                        }`}
-                      />
-                    </button>
-
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => setShowMap(!showMap)}
-                      className={`px-3.5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold rounded-xl sm:rounded-2xl border transition-all flex items-center gap-2 shadow-2xs cursor-pointer ${
-                        showMap
-                          ? 'bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-600 text-white border-transparent shadow-sm'
-                          : 'bg-white text-slate-800 border-teal-200/90 hover:border-indigo-300 hover:bg-teal-50/40'
-                      }`}
-                    >
-                      <Map className={`w-4 h-4 ${showMap ? 'text-white' : 'text-teal-600'}`} />
-                      <span className="hidden sm:inline">{showMap ? 'Hide Atlas' : 'World Atlas'}</span>
-                      <span className="sm:hidden">{showMap ? 'Hide Map' : 'Atlas'}</span>
-                    </motion.button>
-
                     {comparedCountryIds.length >= 2 && (
                       <motion.button
                         type="button"
@@ -1059,16 +1008,40 @@ export const DirectoryExplorer: React.FC = () => {
                     <span>Clear filters</span>
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() => setFiltersOpen(true)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-800 hover:text-indigo-900 font-bold text-[11px] transition-colors cursor-pointer"
-                >
-                  <SlidersHorizontal className="w-3 h-3 text-indigo-600" />
-                  <span>Filters &amp; Sort</span>
-                  <ChevronDown className="w-3 h-3" />
-                </button>
               </div>
+          <motion.div
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -2 }}
+            className="flex mt-3 relative overflow-hidden p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-teal-50/90 via-indigo-50/70 to-amber-50/85 border border-teal-200/80 flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm"
+          >
+            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />
+            <div className="flex items-center gap-3.5">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 via-indigo-600 to-amber-500 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
+                <SlidersHorizontal className="w-5 h-5" />
+              </div>
+              <div>
+                <p className="font-extrabold text-slate-900 flex flex-wrap items-center gap-2 text-sm">
+                  <span>Where could you feel at home?</span>
+                  <span className="text-[10px] font-mono font-bold text-teal-900 bg-teal-100/90 border border-teal-200 px-2 py-0.5 rounded-md">
+                    {countries.length} destinations
+                  </span>
+                </p>
+                <p className="text-slate-600 text-xs mt-0.5">
+                  Pick a region, climate and monthly budget. Then sort by what matters to you, from healthcare to social life.
+                </p>
+              </div>
+            </div>
+            <motion.button
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              type="button" aria-expanded={false} onClick={() => { setFiltersOpen(true); requestAnimationFrame(() => document.getElementById("explore-filters")?.focus()) }}
+              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-violet-700 hover:from-teal-700 hover:via-indigo-700 hover:to-violet-800 text-white font-bold text-xs transition-all shrink-0 self-stretch justify-center sm:self-auto shadow-xs flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>{activeFilterCount || order ? 'Adjust my filters' : 'Personalise my results'}</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </motion.button>
+          </motion.div>
             </div>
           )}
 
@@ -1076,6 +1049,7 @@ export const DirectoryExplorer: React.FC = () => {
           <AnimatePresence initial={false}>
             {filtersOpen && (
               <motion.div
+                id="explore-filters" tabIndex={-1}
                 initial={{ height: 0, opacity: 0 }}
                 animate={{ height: 'auto', opacity: 1 }}
                 exit={{ height: 0, opacity: 0 }}
@@ -1334,57 +1308,6 @@ export const DirectoryExplorer: React.FC = () => {
               </button>
             </div>
           </div>
-        )}
-
-        {/* Interactive Spatial Map Component (Animated Expand/Collapse) */}
-        <AnimatePresence>
-          {showMap && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.3 }}
-            >
-              <WorldHavenMap />
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Quiet visual teaser card when spatial map is hidden (Desktop Only) */}
-        {!showMap && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            whileHover={{ y: -2 }}
-            className="hidden md:flex relative overflow-hidden p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-teal-50/90 via-indigo-50/70 to-amber-50/85 border border-teal-200/80 flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-sm"
-          >
-            <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />
-            <div className="flex items-center gap-3.5">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 via-indigo-600 to-amber-500 text-white flex items-center justify-center font-bold shadow-xs shrink-0">
-                <Globe2 className="w-5 h-5" />
-              </div>
-              <div>
-                <p className="font-extrabold text-slate-900 flex flex-wrap items-center gap-2 text-sm">
-                  <span>Interactive 3D Google Earth World Atlas</span>
-                  <span className="text-[10px] font-mono font-bold text-teal-900 bg-teal-100/90 border border-teal-200 px-2 py-0.5 rounded-md">
-                    {countries.length} destinations
-                  </span>
-                </p>
-                <p className="text-slate-600 text-xs mt-0.5">
-                  Rotate the 3D globe, zoom up to 9x, and select any country marker or territory for instant cost, healthcare, and visa previews.
-                </p>
-              </div>
-            </div>
-            <motion.button
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.98 }}
-              onClick={() => setShowMap(true)}
-              className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-teal-600 via-indigo-600 to-amber-600 hover:from-teal-700 hover:via-indigo-700 hover:to-amber-700 text-white font-bold text-xs transition-all shrink-0 self-start sm:self-auto shadow-xs flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>Open 3D World Atlas</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </motion.button>
-          </motion.div>
         )}
 
         {/* Directory Grid */}

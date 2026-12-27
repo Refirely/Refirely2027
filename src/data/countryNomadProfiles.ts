@@ -112,7 +112,7 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
     remoteWorkVisaName: 'Greece Digital Nomad Visa (Law 4825/2021)',
     remoteWorkVisaIncomeUSD: 3744,
     remoteWorkVisaStay: '1 Year (Consulate) + 2-Year Renewable Residence Permit',
-    remoteWorkVisaDetails: "The digital nomad route requires net income of at least EUR 3,500 per month for the main applicant. Confirm family supplements. The visa does not itself grant an income tax reduction.",
+    remoteWorkVisaDetails: "The 2023 code sets a remote income test of EUR 3,500 per month for the main applicant. Confirm family supplements. The visa does not itself grant an income tax reduction.",
     creatorVibe: 'Unrivaled archaeological heritage and Aegean island beauty combined with a blossoming Athenian tech-nomad hub and island colivings open year-round.',
     cafeWorkCulture: 'Legendary Laptop Friendly',
     powerAndBackupStability: 'Very Stable',

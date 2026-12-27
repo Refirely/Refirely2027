@@ -1,3 +1,4 @@
+import routeReview from '../data/routeReview.json'
 import {LifeMethod,LifeDetails} from "./LifeExplore"
 import React,{useState} from 'react'
 import {ArrowUpRight,ChevronDown,Globe2,HeartPulse,Laptop,Wallet,Compass} from 'lucide-react'
@@ -31,7 +32,7 @@ function Details({d}:{d:Entry}){
 }
 export function DestinationFit({id}:{id:Place}){
  const d=places.find(x=>x.id===id)!
- return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><LifeDetails id={id}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
+ return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><aside className="my-4 rounded-2xl bg-teal-50 p-5 text-slate-800"><strong>Before you apply · 27 Dec 2026</strong><p className="my-2">{routeReview[id].note}</p><a href={routeReview[id].url} target="_blank" rel="noopener noreferrer">Read the application source ↗</a></aside><LifeDetails id={id}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
 }
 export function RankingBoard(){
  const [lens,setLens]=useState(0),[selection,pick]=useState<Place|null>(null)

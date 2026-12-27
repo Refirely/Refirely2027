@@ -320,12 +320,12 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
               <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-500">
                 <span className="flex items-center gap-1 font-semibold text-emerald-700">
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Verified Legal Route</span>
+                  <span>Entry route</span>
                 </span>
                 <span className="text-indigo-900 font-mono font-bold">
                   {visa.incomeThresholdUSD > 0
                     ? `Min $${visa.incomeThresholdUSD.toLocaleString()}/mo`
-                    : 'No min. income'}
+                    : 'See income conditions'}
                 </span>
               </div>
             </motion.div>

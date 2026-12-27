@@ -383,3 +383,6 @@ Combined profiles and existing sorts. Region, climate, monthly budget and visa c
 
 ## 2026-12-27 · Combined Explore live
 Verified Firebase d133d0e12335b48d on both domains and tested desktop and mobile filters. Revised Masters remain private. See [15-country evidence and remaining release work](ops/explore-release-review.md).
+
+## 27 Dec 2026 · R2 private review
+15 standard Masters, 1,377 pages, 915 fields. [Notes and limitations](ops/master-review-r2.md). Chapter illustrations traced to 15 sheets. Route notes shared by country views and R2. Search and Compare retained, Explore atlas promotion replaced by Personalise my results. Review branch only. Keep payment, production Hosting and delivery versions unchanged. Open items include current consular evidence, historical prices and provider-specific rights.

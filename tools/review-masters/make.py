@@ -1,4 +1,7 @@
 from scan import *
+from corrections import correction
+routes=json.load(open('../ref/src/data/routeReview.json'))
+ranks=json.load(open('../ref/src/data/destinationRanks.json'))
 import io,sys
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as fm
@@ -26,7 +29,7 @@ warnings=[
 'In Vietnam, avoid unlabelled drinks. Choose the pickup side of a busy road before booking.',
 'In the Philippines, watch drinks being prepared. Check island-specific advice before a late crossing.']
 def make(i):
- row=rows[i];n=row['name'];cid=row['id'];a=life[cid];g=row['guide'];city=row['city'];r=a['ratios']
+ row={**rows[i],**ranks[rows[i]["id"]]};n=row['name'];cid=row['id'];a=life[cid];g=row['guide'];city=row['city'];r=a['ratios']
  d=fitz.open(path(i,n));toc=d.get_toc();ch=[p-1 for l,t,p in toc if l==1]
  ix=next((k for k,s in enumerate(scenes) if s.startswith(n+'|')),None)
  if i<3:
@@ -69,7 +72,7 @@ def make(i):
   start('11'+tag+'    /    SOCIAL LIFE',title,desc);panels(parts);end()
  stream=io.BytesIO();head=[];b=Canvas(stream,pagesize=(612,864))
  start('02    /    DECISION GUIDE','Before you shortlist','Compare retiring here with working remotely. Confirm the immigration route before signing a lease.')
- panels([('Residence and employment',row['route']+' '+g[2]),('Climate and everyday journeys',g[1]+' '+g[6]),('Community and personal safety',g[3]+' '+g[5])])
+ panels([('Residence and employment',routes[cid]['note']),('Climate and everyday journeys',g[1]+' '+g[6]),('Community and personal safety',g[3]+' '+g[5])])
  end()
  start('02    /    NATIONAL CONTEXT','Reading the evidence','These descriptions use fixed benchmarks. A local insurance quote, lease or connection test can change your decision.')
  for j,(label,value) in enumerate(zip(['Household prices','Health services and spending','Historical safety indicators','Retirement route','Remote work route','Digital access','Climate and air quality','Transport in '+city],[row['factors'][x] for x in [0,1,2,3,4,5,7,8]])):
@@ -136,11 +139,12 @@ def make(i):
  text(46,808,'Six editable fields   /   Save a copy to keep your notes.',11,'B',navy)
  end()
  start('14    /    RESEARCH','About these comparisons','Open a source below. National indicators describe populations. A local quote or a current official decision takes priority for your move.')
- sources=[('World Bank · Development Indicators','https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators'),('WHO · Data terms and attribution','https://data.who.int/about/data/terms-and-conditions'),('NASA POWER · Local climatology',row['sources'][0][1]),('FCDO · Safety in '+n,row['sources'][2][1]),('FCDO · Medical guidance',row['sources'][3][1]),('FTC · Romance scams','https://consumer.ftc.gov/articles/what-know-about-romance-scams'),('CC BY 4.0 · Attribution terms','https://creativecommons.org/licenses/by/4.0/')]
+ sources=[('World Bank · Development Indicators','https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators'),('WHO · Data terms and attribution','https://data.who.int/about/data/terms-and-conditions'),('NASA POWER · Local climatology',rows[i]['sources'][0][1]),('FCDO · Safety in '+n,rows[i]['sources'][2][1]),('FCDO · Medical guidance',rows[i]['sources'][3][1]),('FTC · Romance scams','https://consumer.ftc.gov/articles/what-know-about-romance-scams'),('CC BY 4.0 · Attribution terms','https://creativecommons.org/licenses/by/4.0/')]
+ sources.append(('Application guidance · '+n,routes[cid]['url']))
  for j,(t,url) in enumerate(sources):
   y=202+j*56;box(46,y,520,46,tint(color));text(64,y+28,t,14,'B',color);text(493,y+27,'OPEN  +',11,'B',navy)
- para(46,626,'Adapted by ReFIREly. World Bank WDI, 2024 except health spending and air pollution (2023). WHO Global Health Observatory, UHC_INDEX_REPORTED and RS_198 (2023), VIOLENCE_HOMICIDERATE (2021). CC BY 4.0 subject to provider terms. NASA POWER, MERRA-2. No endorsement implied.',518,12,17)
- para(46,736,'Safety advice draws on UK FCDO guidance under the Open Government Licence v3.0. Prices and activities are planning examples. Verify individual legal and medical decisions with qualified local professionals.',518,12,17)
+ para(46,670,'Adapted by ReFIREly. World Bank WDI, 2024 except health spending and air pollution (2023). WHO Global Health Observatory, UHC_INDEX_REPORTED and RS_198 (2023), VIOLENCE_HOMICIDERATE (2021). CC BY 4.0 subject to provider terms. No endorsement implied.',518,11,14)
+ para(46,744,'NASA POWER v2.10.2 · MERRA-2, 2001–25. NASA Langley Research Center, funded by NASA Earth Science Division. Reviewed 27 Dec 2026. UK FCDO safety guidance, Open Government Licence v3.0. Prices are planning examples.',518,11,14)
  end();b.save()
  extra=fitz.open(stream=stream.getvalue(),filetype='pdf')
  A,B=ch[10:12];cut=6 if i>=12 else ch[2];resume=cut+3 if i>=12 else cut
@@ -181,6 +185,12 @@ def make(i):
      for line in block.get('lines',[]):
       s=''.join(z['text'] for z in line['spans']).strip()
       rect=fitz.Rect(line['bbox'])
+      changed=correction(cid,s)
+      if changed:
+       size=min(line['spans'][0]['size'],(560-rect.x0)/fitz.get_text_length(changed,fontsize=1))
+       assert size>9,(cid,changed,size)
+       p.add_redact_annot(rect,fill=False)
+       repl.append((rect.x0,line['spans'][0]['origin'][1],changed,size,(.15,.24,.31),'helv'));continue
       if rect.y0>816 and rect.x0>500 and s.isdigit():red(rect);continue
       if re.search(r'(?i)^(.*?(score|rating|openness|young population|population under 30|median age|warmth|social ease) · [0-9]|[0-9]+ / 100$|Editorial rating$|Country guide rating$)',s):
        hints={'Safety':'Plan a well-lit return route.','Walkability':'Test the route on foot in daylight.','Healthcare':'Confirm insurer and clinic access.','Overall':'Compare the practical details below.','Ease':'Start with a recurring local activity.','Response':'Save emergency contacts offline.','Public':'Check the last departure.','Female':'Choose a staffed pickup point.','Solo':'Share your route with a trusted contact.','Night':'Check lighting and transport before dark.','Warmth':'Ask about local group activities.','Social':'Try a small group before a large event.','Eating':'Ask how dishes are prepared.','Population':'See Chapter 11 for the age breakdown.','Median':'Age mix varies by neighbourhood.','Dating':'Start with a public introduction.','Vegan':'Ask about stock and sauces.','Vegetarian':'Ask about stock and sauces.','Gluten':'Confirm cross-contact precautions.'}
@@ -209,7 +219,7 @@ def make(i):
     w=fitz.Widget();w.field_name=cid+'_social_'+str(j);w.field_label=title;w.field_type=fitz.PDF_WIDGET_TYPE_TEXT;w.field_flags=fitz.PDF_TX_FIELD_IS_MULTILINE;w.text_fontsize=12;w.rect=fitz.Rect(54,232+95*j,558,278+95*j);p.add_widget(w)
   for link in links:p.insert_link(link)
  out.set_toc(nt)
- out.set_metadata({'title':'ReFIREly | '+n+' Master | Private review','author':'ReFIREly'})
+ out.set_metadata({'title':'ReFIREly | '+n+' Master | 2026.12 R2 | Private review','author':'ReFIREly'})
  P('Final').mkdir(exist_ok=True)
  dest='Final/'+cid+'.pdf';out.save(dest,garbage=3,deflate=True);out.close()
  q=fitz.open(dest)

@@ -25,7 +25,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
     // 1. Age Eligibility
-    const ageReq =
+    const ageReq = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
       c.id === 'thailand'
         ? 'Age 50+ (Non-O, O-A & LTR Wealthy Pensioner); under-50 options exist via DTV (remote work/activities), LTR Work-From-Thailand, or Privilege'
         : c.id === 'malaysia'
@@ -47,11 +47,11 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : 'Any age with qualifying passive pension / investment income';
 
     // 2. Financial Thresholds
-    const singleIncome =
+    const singleIncome = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
       c.id === 'thailand'
         ? '65,000 THB/mo (~$1,850/mo) for Non-O / O-A; OR LTR Wealthy Pensioner: US$80,000/yr passive income (or US$40,000/yr + US$250,000 invested in Thailand)'
         : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
-    const coupleIncome = c.id === 'portugal'
+    const coupleIncome = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' : c.id === 'portugal'
       ? `€1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse)`
       : c.id === 'spain'
       ? `$${Math.round(c.visa.minimumIncomeUSD * 1.25).toLocaleString('en-US')} USD / mo (+100% IPREM for spouse)`

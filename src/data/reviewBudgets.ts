@@ -10,12 +10,12 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "licenseName": "CC0 1.0",
     "image": "https://commons.wikimedia.org/wiki/File:El_Pe%C3%B1ol_de_Guatap%C3%A9_%28The_Rock_of_Guatape%29_2017-04-10.jpg",
     "plan": "Monthly COP plan. Rent, groceries, services, health reserve, meals out and other costs, in order. One adult: 2,100,000 + 850,000 + 370,000 + 650,000 + 350,000 + 430,000 = 4,750,000. Two: 2,750,000 + 1,487,500 + 480,000 + 1,300,000 + 630,000 + 640,000 = 7,287,500.",
-    "visa": "3 x SMLMV",
-    "note": "Budget in pesos. Three times a COP 1,750,905 wage is COP 5,252,715 per month. Confirm the wage in force, pension evidence and health cover with Cancillería before applying.",
+    "visa": "Confirm wage basis at filing",
+    "note": "Budget in pesos. Prepare a separate visa budget. Confirm the wage in force, pension evidence and health cover with Cancillería before applying.",
     "groceries": 251,
     "checks": [
       "Rent check · 26 December 2026. Medellín · Three advertised one-bedroom units of 39–45 m² with administration included asked COP 2.50m, 3.50m and 4.355m per month. All exceed the COP 2.10m rent allowance. Using the middle ask takes the solo plan to COP 6.15m before any change in utilities. Compare the same lease length and furnishing before deciding. These are three advertised amounts, not a market average or completed leases.",
-      "Compare monthly amounts in current statutory minimum wages. Pensionado generally needs a certified lifetime pension of at least three. Eligible remote applicants should document three over each of the last three months and check passport eligibility and insurance. Rentista generally needs ten from qualifying passive income. Ask the consulate about evidence and work limits.",
+      "Separate lifetime pension, passive income and remote contracts. Ask Cancillería which passports qualify, which wage basis applies on filing and how many statements are required. Obtain proof of medical cover before applying.",
       "Article 16 of Law 820 prohibits requiring cash deposits or real security to guarantee tenant obligations in covered urban housing contracts. Article 15 treats public utilities separately. Confirm whether your accommodation falls within this law before transferring money.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
@@ -93,7 +93,7 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "groceries": 228,
     "checks": [
       "Rent check · 26 December 2026. Kuala Lumpur · Three one-bedroom listings of 350–400 sq ft advertised MYR 1,500, 2,500 and 2,800 per month. At the middle ask, replace the MYR 2,300 rent allowance with MYR 2,500. The solo plan becomes MYR 5,600. Check whether a listing covers a private unit and which bills are extra. These are three advertised amounts, not a market average or completed leases.",
-      "Sarawak is separate from federal MM2H. Its brochure lists age 30+, a MYR 500,000 principal deposit and 30 days a year in the state. The FAQ restricts applicants under 50 to specific property, medical or schooling cases. Get written confirmation of age and evidence requirements before paying.",
+      "Sarawak runs a separate programme. Its brochure and FAQ describe different eligibility conditions. Before paying, request written confirmation of the age, sponsor, deposit, annual stay and supporting evidence required for your circumstances.",
       "PwC reports conditional relief through 31 December 2036 for certain foreign income received by residents. Check pension source, tax paid abroad, partnership exclusions and treaty rules. Work performed in Malaysia may be taxable even when paid abroad.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],
@@ -161,11 +161,11 @@ export const reviewPlans:Record<string,ReviewPlan|undefined>={
     "image": "https://commons.wikimedia.org/wiki/File:Oia_Sunset_4.jpg",
     "plan": "Monthly EUR plan. Rent, groceries, services, health reserve, meals out and other costs, in order. One adult: 850 + 310 + 170 + 200 + 160 + 210 = 1,900. Two: 1,150 + 542.5 + 220 + 400 + 288 + 300 = 2,900.5.",
     "visa": "Confirm I.8 means",
-    "note": "Use EUR 3,500 a month as a planning test only. Ask the consulate to confirm current FIP resources, family increments and evidence. Remote work and property investment are separate routes.",
+    "note": "Ask the consulate to confirm current FIP resources, family increments and evidence. Remote work and property investment are separate routes.",
     "groceries": 332,
     "checks": [
       "Rent check · 26 December 2026. Athens · One-bedroom asking rents started at EUR 720 in Exarcheia, EUR 800 in Pagkrati and EUR 900 in Agios Pavlos. With EUR 800 instead of the EUR 850 allowance, the solo plan becomes EUR 1,850. Check the actual dates, utilities, platform fees and deposit before comparing totals. These are three advertised amounts, not a market average or completed leases.",
-      "I.8 is a passive-resources route. Specialist guidance gives EUR 3,500 monthly for one applicant, plus 20% for a spouse and 15% per dependent child. Plan for a three-year permit and renewed proof of resources and residence. Confirm absence limits and health insurance with the consulate. Do not assume employment rights.",
+      "I.8 is a passive-resources route. Ask for a separate schedule of resources for your household. Plan for a three-year permit and renewed proof of resources and residence. Confirm absence limits and health insurance with the consulate. Do not assume employment rights.",
       "For digital nomads, the EUR 3,500 monthly test concerns net resources. The original code adds 20% for a spouse or partner and 15% per child. For one partner and one child, the illustration is EUR 4,725. Do not use this calculation for I.8. Article 5B pension taxation requires a separate application.",
       "Ask for a quote at your age and again at renewal. SafetyWing lists exclusions for pre-existing conditions. Cigna lists different limits by age band and plan. Ask about deductibles, waiting periods, direct billing and evacuation. A travel policy may not meet residence requirements."
     ],

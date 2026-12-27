@@ -622,18 +622,18 @@ export const COUNTRY_DOSSIER_DETAILS: Record<string, CountryDossierDetail> = {
     references: reviewSources('colombia'),
     ageEligibilityGuide: {
       eyebrow: 'Age Eligibility Check',
-      headline: 'Under-50 Eligibility: Pensionado Open to Any Adult with Lifetime Pension',
-      badgeText: 'Open Age 18+',
-      eligibleTitle: 'Available to Adults of Any Age (18+)',
+      headline: 'Pensionado eligibility and evidence',
+      badgeText: 'Pension evidence',
+      eligibleTitle: 'Ask about age and pension conditions',
       eligibleItems: [
         {
           program: 'Migrant Pensionado Visa',
-          detail: 'No senior minimum age — requires a certified lifetime pension equal to 3× Colombia’s legal minimum monthly wage.',
+          detail: 'Obtain a lifetime pension certificate. Check the wage basis at filing.',
           refNum: 1,
         },
         {
           program: 'Rentista / Digital Nomad Visa',
-          detail: 'Under-50s without a lifetime pension can apply via Rentista (passive/investment income) or Colombia’s Digital Nomad Visa.',
+          detail: 'Compare passive income with remote earnings. Confirm passport eligibility.',
           refNum: 1,
         },
       ],
