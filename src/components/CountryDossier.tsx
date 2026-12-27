@@ -136,10 +136,12 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const report=insights[country.id as keyof typeof insights];
   const destination=places.find(x=>x.id===country.id);
   const edition = fiveEditions[country.id as keyof typeof fiveEditions]
+  const seasonal = edition?.fieldGuide.find(group => group.title === "A year beyond the postcard");
   const indicator=reviewPlans[country.id];
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
-  const freshness = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const collected = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
+  const freshness = seasonal && edition ? {...collected, lastCollectedDate:'27 December 2026',lastCollectedShort:'27 Dec 2026',latestRegulatoryHighlight:edition.check} : collected;
   const dossierDetail = getCountryDossierDetail(country);
   const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
   const [heroPhotoAttempt, setHeroPhotoAttempt] = useState<number>(0);
@@ -609,10 +611,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
                       <div>
                         <span className="text-[11px] text-amber-800 font-bold uppercase tracking-wider block whitespace-nowrap">
-                          Sunny Days
+                          {seasonal ? "Emergency medical" : "Sunny Days"}
                         </span>
                         <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-amber-900 whitespace-nowrap">
-                          {country.climate.annualSunnyDays} d/yr {country.id==='spain'&&'(est.)'}
+                          {seasonal ? edition?.emergency : country.climate.annualSunnyDays+' d/yr'+(country.id==='spain'?' (est.)':'')}
                         </span>
                       </div>
                     </>
@@ -779,7 +781,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <p>{reviewPlans[country.id]!.plan}</p>
  <p>These are ReFIREly planning limits, including illustrative rents, meals and health reserves. Get current quotes before choosing a neighbourhood or insurance plan. Dollar amounts are rounded.</p>
  <p>{reviewPlans[country.id]!.note}</p>
- {researchChecks && <div className="grid gap-3 md:grid-cols-2">{researchChecks.map((text,i)=><section key={i} className="rounded-xl border border-teal-100 bg-white/90 p-4"><h4 className="font-bold text-teal-900 mb-1">{(edition ? ['Neighbourhood trial','Transport fares','Budget assumptions','Residence','Tax planning','Medical help','Meeting people'] : ['Testing your rent budget','Choosing a residence route','Local rules','Comparing medical cover'])[i]}</h4><p>{text}</p></section>)}</div>}
+ {researchChecks && <div className="grid gap-3 md:grid-cols-2">{researchChecks.map((text,i)=><section key={i} className="rounded-xl border border-teal-100 bg-white/90 p-4"><h4 className="font-bold text-teal-900 mb-1">{(edition ? ['Neighbourhood trial','Local transport','Budget assumptions','Residence','Tax planning','Medical help','Meeting people'] : ['Testing your rent budget','Choosing a residence route','Local rules','Comparing medical cover'])[i]}</h4><p>{text}</p></section>)}</div>}
  {six[country.id] && <>
  <p><strong>Working remotely · </strong>{six[country.id]!.remote}</p>
  {six[country.id]!.cities.map(city=><p key={city.name}><strong>{city.name} · </strong>{city.text}</p>)}
@@ -807,7 +809,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <div className="text-xs text-slate-700 leading-relaxed">
                         <span className="font-extrabold text-emerald-950">
-                          Latest 2026 Regulatory &amp; Residency Audit ({freshness.lastCollectedDate}):{' '}
+                          {seasonal?'Residence planning':'Latest 2026 Regulatory & Residency Audit'} ({freshness.lastCollectedDate}):{' '}
                         </span>
                         <span>{freshness.latestRegulatoryHighlight}</span>
                       </div>
@@ -1127,10 +1129,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           Digital Nomad &amp; Remote Work Visa
                         </span>
                         <h4 className="text-base font-extrabold text-slate-900">
-                          {nomadProfile.remoteWorkVisaName}
+                          {edition ? 'Remote work permission' : nomadProfile.remoteWorkVisaName}
                         </h4>
                         <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
-                          {incomeTest ? incomeTest+" · "+nomadProfile.remoteWorkVisaDetails : nomadProfile.remoteWorkVisaIncomeUSD > 0
+                          {edition ? edition.remote : incomeTest ? incomeTest+" · "+nomadProfile.remoteWorkVisaDetails : nomadProfile.remoteWorkVisaIncomeUSD > 0
                             ? `Requires verified remote monthly earnings of ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo. Duration: ${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`
                             : `${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`}
                         </p>
@@ -1170,7 +1172,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                             nomadProfile.creatorVibe,
                             edition ? edition.remote : report ? report.digital : `Verified ${edition?'Test at address':nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
                             `Coworking hub network: ${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo hotdesk)`,
-                            `Remote visa pathway: ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay})`,
+                            `Remote visa pathway: ${edition ? 'Remote work permission' : nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay})`,
                           ]
                         : country.pros
                       ).map((pro: string, idx: number) => (
@@ -1216,6 +1218,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 </div>
 
                 {/* Climate & Meteorological Profile (Integrated under Overview) */}
+                {seasonal ? <section className="rounded-3xl bg-gradient-to-br from-sky-50 via-white to-amber-50 p-6 border border-sky-100">
+                  <h3 className="text-xl font-bold text-slate-900">Climate and seasonal planning</h3>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-2">{seasonal.cards.map(v=><div key={v.title}><h4 className="font-semibold text-teal-800">{v.title}</h4><p className="text-sm leading-relaxed text-slate-700">{v.text}</p></div>)}</div>
+                </section> : (
                 <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 p-6 sm:p-8 shadow-sm">
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-teal-500 to-indigo-500" />
                   <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700 block mb-0.5">
@@ -1324,7 +1330,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     </div>
                   </div>
                 </div>
-
+                )}
                 {/* Healthcare, Emergency & Insurance Snapshot Callout */}
                 <div className="relative overflow-hidden bg-gradient-to-r from-teal-50/90 via-white to-indigo-50/80 border border-teal-200/90 rounded-3xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-xs">
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-cyan-500 to-indigo-500" />
@@ -1455,7 +1461,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <p className="text-xs text-slate-500 mt-1">
                         Permitted to work locally:{' '}
                         <strong className="text-slate-800">
-                          {currentPersona === 'nomad'
+                          {edition ? 'Depends on the permit and activity' : currentPersona === 'nomad'
                             ? 'Yes — Remote employment & foreign clients fully permitted'
                             : country.visa.allowedToWork
                             ? 'Yes (Remote / Investment)'
@@ -1482,7 +1488,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {currentPersona === 'nomad' ? 'Stay Duration' : 'Processing Time'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-indigo-950">
-                          {currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : edition ? "By application" : `~${country.visa.processingMonths} mos`}
+                          {edition ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
                         </span>
                       </div>
                     </div>
@@ -1522,7 +1528,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     {currentPersona === 'nomad' ? 'Remote Worker & Nomad Checklist' : 'Key Qualification Requirements'}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {(currentPersona === 'nomad'
+                    {(edition ? country.visa.keyRequirements : currentPersona === 'nomad'
                       ? [
                           'Valid passport with minimum 6 months validity beyond intended stay',
                           incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0

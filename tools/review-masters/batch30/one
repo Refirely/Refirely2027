@@ -1,0 +1,9 @@
+set -e
+k=$1
+c=$(head -c200 "$k.json"|cut -d'"' -f8)
+c=$(python -c "import json;print(json.load(open('records.json'))['$k']['name'])")
+mkdir -p "ready/$c"
+cd ../tenwork
+PYTHONPATH=/tmp/ptshape python ../Batch30/render.py ../Batch30/$k.json public/compare-brand.png "../Batch30/ready/$c/$c-Master.pdf"
+cd ../Batch30
+python pack.py "$k"

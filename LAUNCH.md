@@ -440,3 +440,7 @@ Owner approved Brazil, Croatia, Cyprus, Mauritius and Uruguay. Firebase 07080618
 
 The five new v1.0 products were committed together at 09:15:35 UTC with create-only conditions. The existing 14 catalogue products plus standalone Portugal stayed in place. INR 499, USD 9.99 and EUR 9.99. All 15 price cases passed locally. The public catalogue matched each offer. Verified ten public sample files by SHA-256 and all 15 stored files by authenticated readback and anonymous denial. Existing service permissions only. All five unsigned offer requests returned HTTP 401. No charge, refund or purchase entitlement created. Paid customer delivery through My Library was not exercised.
 Live browser checks passed for each new dossier at desktop or mobile width, including the 83-page label, enabled sign-in to purchase and both sample controls.
+
+## Ten more destinations prepared privately · 27 December 2026
+
+Argentina, Türkiye, Dominican Republic, Bulgaria, Poland, South Africa, Sri Lanka, Georgia, Malta and Cambodia have v1.0 Master review files. [Review and QA record](ops/batch30-review.md). Recalculation changed only these ten of 209 research records. All ten passed chapter links, text layout, form round-trip and content matching. The private build corrects earlier currency and work-permission labels and adds local planning notes. Prices in the narrative are scenarios. No checkout, storage or hosting release. Owner approval pending. Prior 20 products remain separate.

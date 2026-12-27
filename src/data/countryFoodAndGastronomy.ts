@@ -1872,6 +1872,15 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
 
  const edition=fiveEditions[country.id as keyof typeof fiveEditions]
  if(edition){
+   if(edition.fieldGuide.some(g=>g.title==='One order, three decisions')){
+    value.nationalDishes=edition.dishes.map((dish,i)=>({
+     name:dish,category:'Signature Main',description:edition.kitchen[i],
+     traditionOrHistory:edition.fieldGuide.find(g=>g.title==='At the table')?.cards[i]?.text??'',
+     flavorProfile:'Preparation varies by kitchen',vegetarianFriendly:false,
+     vegetarianAlternative:'Ask about animal stock, cooking fat and shared utensils.',
+     typicalCostUSD:Math.round(b.meals/10),typicalCostLocalCurrency:'Meal allowance only',bestAuthenticPlaces:[]
+    }))
+   }
    value.cuisineHeadline='A first taste of '+country.name
    value.culinaryTraditionsOverview=edition.dishes.map((dish,i)=>dish+' · '+edition.kitchen[i]).join(' ')
  }
