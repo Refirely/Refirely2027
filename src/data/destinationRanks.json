@@ -2,211 +2,983 @@
   "portugal": {
     "name": "Portugal",
     "places": [
-      8,
+      3,
+      2,
+      11,
       7,
-      5,
-      7
+      4,
+      1,
+      1,
+      4,
+      4,
+      1,
+      1,
+      1
     ],
     "ratings": [
-      "Higher everyday costs",
-      "Mixed health indicators",
-      "Wider digital access"
+      "Good with considerations",
+      "Excellent",
+      "Exceptional"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Exceptional",
+      "Excellent",
+      "Excellent",
+      "Exceptional",
+      "Exceptional"
+    ],
+    "route": "D7 for independent income. D8 for qualifying remote earnings.",
+    "city": "Porto",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Porto",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-8.61&latitude=41.15&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Porto",
+        "https://en.wikivoyage.org/wiki/Porto"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/portugal/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/portugal-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/checklist_for_d7_new.pdf"
+      ],
+      [
+        "Work reference",
+        "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/CHECKLIST-FOR-DR-New.pdf"
+      ]
     ]
   },
   "spain": {
     "name": "Spain",
     "places": [
-      11,
-      3,
-      2,
-      6
+      1,
+      1,
+      13,
+      4,
+      1,
+      1,
+      1,
+      1,
+      1,
+      6,
+      1,
+      1
     ],
     "ratings": [
-      "Higher everyday costs",
-      "Stronger health indicators",
-      "Wider digital access"
+      "Good with considerations",
+      "Excellent",
+      "Exceptional"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Excellent",
+      "Exceptional",
+      "Excellent",
+      "Excellent",
+      "Exceptional",
+      "Exceptional",
+      "Very good",
+      "Exceptional",
+      "Exceptional"
+    ],
+    "route": "Non-lucrative residence precludes work. Telework has its own application.",
+    "city": "Valencia",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Valencia",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-0.38&latitude=39.47&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Valencia",
+        "https://en.wikivoyage.org/wiki/Valencia"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/spain/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/spain-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099"
+      ],
+      [
+        "Work reference",
+        "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074"
+      ]
     ]
   },
   "thailand": {
     "name": "Thailand",
     "places": [
       4,
-      11,
-      4,
-      4
+      6,
+      2,
+      2,
+      9,
+      1,
+      6,
+      10,
+      8,
+      10,
+      13,
+      6
     ],
     "ratings": [
-      "Lower everyday costs",
-      "Lower combined indicators",
-      "Moderate digital access"
+      "Excellent",
+      "Excellent",
+      "Excellent"
+    ],
+    "factors": [
+      "Excellent",
+      "Excellent",
+      "Good with considerations",
+      "Excellent",
+      "Very good",
+      "Excellent",
+      "Very good",
+      "Good with considerations",
+      "Good with considerations",
+      "Excellent"
+    ],
+    "route": "O-A requires age and insurance checks. DTV stays have per-entry limits.",
+    "city": "Chiang Mai",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Chiang Mai",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=98.98&latitude=18.79&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Chiang Mai",
+        "https://en.wikivoyage.org/wiki/Chiang_Mai"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/thailand/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/thailand-expats"
+      ],
+      [
+        "Residence reference",
+        "https://thaiembassy.ch/files_upload/editor_upload/VISA/1746035308_required-documents---non-immigrant-oa.pdf"
+      ],
+      [
+        "Work reference",
+        "https://www.thaiembassy.ch/Content/Embassy/217.html"
+      ]
     ]
   },
   "colombia": {
     "name": "Colombia",
     "places": [
+      7,
+      9,
+      6,
       3,
+      15,
       1,
-      8,
-      1
+      6,
+      11,
+      10,
+      4,
+      1,
+      6
     ],
     "ratings": [
-      "Mid-range prices",
-      "Stronger health indicators",
-      "Narrower digital access"
+      "Very good",
+      "Excellent",
+      "Excellent"
+    ],
+    "factors": [
+      "Very good",
+      "Excellent",
+      "Requires careful planning",
+      "Excellent",
+      "Very good",
+      "Excellent",
+      "Good with considerations",
+      "Very good",
+      "Exceptional",
+      "Excellent"
+    ],
+    "route": "Pension and remote routes differ. Confirm passport eligibility for remote work with the consulate.",
+    "city": "Medell\u00edn",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Medell\u00edn",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-75.56&latitude=6.25&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Medell\u00edn",
+        "https://en.wikivoyage.org/wiki/Medell%C3%ADn"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/colombia/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/colombia-expats"
+      ],
+      [
+        "Residence reference",
+        "https://medellinguru.com/retirement-visa/"
+      ],
+      [
+        "Work reference",
+        "https://medellinguru.com/digital-nomad-visa/"
+      ]
     ]
   },
   "malaysia": {
     "name": "Malaysia",
     "places": [
-      1,
+      8,
       5,
       3,
-      2
+      10,
+      7,
+      14,
+      6,
+      9,
+      4,
+      3,
+      8,
+      6
     ],
     "ratings": [
-      "Lower everyday costs",
-      "Mixed health indicators",
-      "Moderate digital access"
+      "Excellent",
+      "Very good",
+      "Excellent"
+    ],
+    "factors": [
+      "Excellent",
+      "Very good",
+      "Very good",
+      "Requires careful planning",
+      "Very good",
+      "Excellent",
+      "Excellent",
+      "Very good",
+      "Very good",
+      "Excellent"
+    ],
+    "route": "MM2H Silver involves substantial capital and property. DE Rantau has occupation rules.",
+    "city": "George Town",
+    "sources": [
+      [
+        "NASA POWER \u00b7 George Town",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=100.33&latitude=5.41&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 George Town",
+        "https://en.wikivoyage.org/wiki/George_Town_%28Malaysia%29"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/malaysia/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/malaysia-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.mm2h.gov.my/category/silver"
+      ],
+      [
+        "Work reference",
+        "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf"
+      ]
     ]
   },
   "greece": {
     "name": "Greece",
     "places": [
-      9,
-      9,
       6,
-      9
+      3,
+      10,
+      11,
+      5,
+      1,
+      1,
+      5,
+      4,
+      12,
+      1,
+      6
     ],
     "ratings": [
-      "Mid-range prices",
-      "Mixed health indicators",
-      "Wider digital access"
+      "Good with considerations",
+      "Very good",
+      "Exceptional"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Very good",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Exceptional",
+      "Excellent",
+      "Good with considerations",
+      "Exceptional",
+      "Excellent"
+    ],
+    "route": "Financial independence and remote employment are separate routes. Reconfirm income thresholds.",
+    "city": "Athens",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Athens",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=23.73&latitude=37.98&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Athens",
+        "https://en.wikivoyage.org/wiki/Athens"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/greece/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/greece-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.globalcitizensolutions.com/greece-financially-independent-person-visa/"
+      ],
+      [
+        "Work reference",
+        "https://workfromgreece.gr/"
+      ]
     ]
   },
   "mexico": {
     "name": "Mexico",
     "places": [
+      13,
+      0,
+      9,
       12,
-      10,
-      10,
-      13
+      14,
+      1,
+      0,
+      8,
+      11,
+      13,
+      8,
+      1
     ],
     "ratings": [
-      "Mid-range prices",
-      "Mixed health indicators",
-      "Moderate digital access"
+      "Good with considerations",
+      "Very good",
+      "Excellent"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Very good",
+      "Requires careful planning",
+      "Excellent",
+      "Route unconfirmed",
+      "Excellent",
+      "Good with considerations",
+      "Good with considerations",
+      "Very good",
+      "Exceptional"
+    ],
+    "route": "Economic solvency may support temporary residence. Remote employment permission remains unresolved.",
+    "city": "M\u00e9rida",
+    "sources": [
+      [
+        "NASA POWER \u00b7 M\u00e9rida",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-89.62&latitude=20.97&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 M\u00e9rida",
+        "https://en.wikivoyage.org/wiki/M%C3%A9rida_%28Mexico%29"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/mexico/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/mexico-expats"
+      ],
+      [
+        "Residence reference",
+        "https://consulmex.sre.gob.mx/toronto/en/servicesforeigners/visas?view=article&id=233:temporary-resident&catid=53"
+      ],
+      [
+        "Work reference",
+        "https://embamex.sre.gob.mx/finlandia/index.php/traveling/visas"
+      ]
     ]
   },
   "costa-rica": {
     "name": "Costa Rica",
     "places": [
-      13,
-      6,
       11,
-      8
+      8,
+      12,
+      5,
+      13,
+      1,
+      1,
+      6,
+      9,
+      2,
+      8,
+      14
     ],
     "ratings": [
-      "Higher everyday costs",
-      "Stronger health indicators",
-      "Moderate digital access"
+      "Good with considerations",
+      "Excellent",
+      "Excellent"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Excellent",
+      "Good with considerations",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Good with considerations",
+      "Very good",
+      "Very good",
+      "Requires careful planning"
+    ],
+    "route": "Compare Pensionado with the separate foreign-income remote worker programme.",
+    "city": "San Jos\u00e9",
+    "sources": [
+      [
+        "NASA POWER \u00b7 San Jos\u00e9",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-84.09&latitude=9.93&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 San Jos\u00e9",
+        "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_%28Costa_Rica%29"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/costa-rica/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/costa-rica-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.acnur.org/fileadmin/Documentos/BDL/2009/7261.pdf"
+      ],
+      [
+        "Work reference",
+        "https://www.visitcostarica.com/digital-nomads"
+      ]
     ]
   },
   "panama": {
     "name": "Panama",
     "places": [
       10,
+      11,
+      8,
+      9,
       12,
+      1,
+      6,
+      13,
+      7,
       14,
-      14
+      1,
+      11
     ],
     "ratings": [
-      "Mid-range prices",
-      "Lower combined indicators",
-      "Narrower digital access"
+      "Good with considerations",
+      "Very good",
+      "Very good"
+    ],
+    "factors": [
+      "Good with considerations",
+      "Very good",
+      "Good with considerations",
+      "Excellent",
+      "Very good",
+      "Very good",
+      "Very good",
+      "Good with considerations",
+      "Exceptional",
+      "Good with considerations"
+    ],
+    "route": "Pensionado is separate from the shorter remote worker stay, which needs renewal for a full year.",
+    "city": "Panama City",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Panama City",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-79.52&latitude=8.98&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Panama City",
+        "https://en.wikivoyage.org/wiki/Panama_City"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/panama/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/panama/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/panama-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PE2.pdf"
+      ],
+      [
+        "Work reference",
+        "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PM18.pdf"
+      ]
     ]
   },
   "italy": {
     "name": "Italy",
     "places": [
-      14,
+      5,
       4,
-      7,
-      11
+      14,
+      6,
+      2,
+      1,
+      6,
+      2,
+      1,
+      8,
+      8,
+      1
     ],
     "ratings": [
-      "Higher everyday costs",
-      "Stronger health indicators",
-      "Wider digital access"
+      "Requires careful planning",
+      "Excellent",
+      "Exceptional"
+    ],
+    "factors": [
+      "Requires careful planning",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Very good",
+      "Exceptional",
+      "Exceptional",
+      "Good with considerations",
+      "Very good",
+      "Exceptional"
+    ],
+    "route": "Elective residence excludes employment. Remote work requires qualifying professional skills.",
+    "city": "Bologna",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Bologna",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=11.34&latitude=44.49&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Bologna",
+        "https://en.wikivoyage.org/wiki/Bologna"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/italy/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/italy-expats"
+      ],
+      [
+        "Residence reference",
+        "https://conslosangeles.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visa-type/elective-residency-visa/"
+      ],
+      [
+        "Work reference",
+        "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/digital-nomad-remote-worker-visa/"
+      ]
     ]
   },
   "ecuador": {
     "name": "Ecuador",
     "places": [
-      5,
+      9,
+      7,
+      7,
       8,
+      10,
+      1,
+      1,
       12,
-      5
+      12,
+      9,
+      1,
+      14
     ],
     "ratings": [
-      "Mid-range prices",
-      "Mixed health indicators",
-      "Narrower digital access"
+      "Very good",
+      "Very good",
+      "Very good"
+    ],
+    "factors": [
+      "Very good",
+      "Very good",
+      "Good with considerations",
+      "Excellent",
+      "Excellent",
+      "Very good",
+      "Requires careful planning",
+      "Good with considerations",
+      "Exceptional",
+      "Requires careful planning"
+    ],
+    "route": "Pension and foreign remote income require different documentation. Verify current thresholds.",
+    "city": "Cuenca",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Cuenca",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-79&latitude=-2.9&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Cuenca",
+        "https://en.wikivoyage.org/wiki/Cuenca_%28Ecuador%29"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/ecuador/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/ecuador/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/ecuador-expats"
+      ],
+      [
+        "Residence reference",
+        "https://expatsecuador.com/visas/ecuador-retirement-visa/"
+      ],
+      [
+        "Work reference",
+        "https://ecuador.travel/digital-nomad/"
+      ]
     ]
   },
   "france": {
     "name": "France",
     "places": [
-      15,
       2,
-      9,
-      10
+      0,
+      15,
+      1,
+      3,
+      1,
+      0,
+      3,
+      1,
+      5,
+      1,
+      1
     ],
     "ratings": [
-      "Higher everyday costs",
-      "Stronger health indicators",
-      "Wider digital access"
+      "Requires careful planning",
+      "Excellent",
+      "Exceptional"
+    ],
+    "factors": [
+      "Requires careful planning",
+      "Excellent",
+      "Excellent",
+      "Excellent",
+      "Route unconfirmed",
+      "Exceptional",
+      "Exceptional",
+      "Very good",
+      "Exceptional",
+      "Exceptional"
+    ],
+    "route": "Visitor status excludes professional activity. Entrepreneurship is a separate case.",
+    "city": "Montpellier",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Montpellier",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=3.88&latitude=43.61&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Montpellier",
+        "https://en.wikivoyage.org/wiki/Montpellier"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/france/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/france-expats"
+      ],
+      [
+        "Residence reference",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en"
+      ],
+      [
+        "Work reference",
+        "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795?lang=en"
+      ]
     ]
   },
   "indonesia": {
     "name": "Indonesia",
     "places": [
+      12,
+      10,
+      4,
+      13,
+      8,
+      12,
       6,
       14,
+      15,
+      7,
       13,
-      12
+      6
     ],
     "ratings": [
-      "Lower everyday costs",
-      "Lower combined indicators",
-      "Narrower digital access"
+      "Excellent",
+      "Very good",
+      "Good with considerations"
+    ],
+    "factors": [
+      "Excellent",
+      "Very good",
+      "Very good",
+      "Very good",
+      "Very good",
+      "Good with considerations",
+      "Requires careful planning",
+      "Very good",
+      "Good with considerations",
+      "Excellent"
+    ],
+    "route": "Retirement and overseas employment categories exist. Confirm age, sponsor and contract terms.",
+    "city": "Sanur",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Sanur",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=115.26&latitude=-8.69&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Sanur",
+        "https://en.wikivoyage.org/wiki/Sanur"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/indonesia/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/indonesia-expats"
+      ],
+      [
+        "Residence reference",
+        "https://evisa.imigrasi.go.id/web/visa-selection"
+      ]
     ]
   },
   "vietnam": {
     "name": "Vietnam",
     "places": [
-      2,
-      13,
+      0,
+      0,
       1,
-      3
+      14,
+      6,
+      0,
+      0,
+      7,
+      14,
+      15,
+      8,
+      11
     ],
     "ratings": [
-      "Lower everyday costs",
-      "Lower combined indicators",
-      "Moderate digital access"
+      "Excellent",
+      "Very good",
+      "Excellent"
+    ],
+    "factors": [
+      "Excellent",
+      "Very good",
+      "Very good",
+      "Route unconfirmed",
+      "Route unconfirmed",
+      "Excellent",
+      "Requires careful planning",
+      "Requires careful planning",
+      "Very good",
+      "Good with considerations"
+    ],
+    "route": "An e-visa for a short visit does not establish long-term residence or remote work permission.",
+    "city": "Da Nang",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Da Nang",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=108.2&latitude=16.05&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Da Nang",
+        "https://en.wikivoyage.org/wiki/Da_Nang"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/vietnam/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/vietnam-expats"
+      ],
+      [
+        "Residence reference",
+        "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt"
+      ]
     ]
   },
   "philippines": {
     "name": "Philippines",
     "places": [
-      7,
+      14,
+      0,
+      5,
       15,
+      11,
+      12,
+      0,
       15,
-      15
+      13,
+      11,
+      13,
+      11
     ],
     "ratings": [
-      "Lower everyday costs",
-      "Lower combined indicators",
-      "Narrower digital access"
+      "Excellent",
+      "Good with considerations",
+      "Good with considerations"
+    ],
+    "factors": [
+      "Excellent",
+      "Good with considerations",
+      "Good with considerations",
+      "Very good",
+      "Route unconfirmed",
+      "Good with considerations",
+      "Requires careful planning",
+      "Good with considerations",
+      "Good with considerations",
+      "Good with considerations"
+    ],
+    "route": "SRRV can require a deposit. Remote visa reciprocity and application availability need confirmation.",
+    "city": "Dumaguete",
+    "sources": [
+      [
+        "NASA POWER \u00b7 Dumaguete",
+        "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=123.31&latitude=9.31&format=JSON"
+      ],
+      [
+        "Wikivoyage \u00b7 Dumaguete",
+        "https://en.wikivoyage.org/wiki/Dumaguete"
+      ],
+      [
+        "FCDO \u00b7 safety",
+        "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security"
+      ],
+      [
+        "FCDO \u00b7 health",
+        "https://www.gov.uk/foreign-travel-advice/philippines/health"
+      ],
+      [
+        "InterNations \u00b7 network",
+        "https://www.internations.org/philippines-expats"
+      ],
+      [
+        "Residence reference",
+        "https://pra.gov.ph/srrvisa"
+      ],
+      [
+        "Work reference",
+        "https://lawphil.net/executive/execord/eo2025/eo_86_2025.html"
+      ]
     ]
   }
 }

@@ -2,10 +2,18 @@ import ranks from './destinationRanks.json'
 export type Place=keyof typeof ranks
 export const listed=(id:string):id is Place=>Object.hasOwn(ranks,id)
 export const priorities=[
- ['Budget first','How far could my pension go?','Everyday prices matter most, with healthcare and internet access as secondary factors.'],
- ['Healthcare first','Where should I look for care?','Physician supply and the share households pay directly carry the most weight. These measures cannot tell you whether a hospital will accept your insurance.'],
- ['Remote work','Where can I stay connected?','This compares digital infrastructure and daily prices. Entry permission alone does not confer the right to work.'],
- ['Balanced costs','How do the trade-offs compare?','A broader look at household prices, healthcare and digital access. Residency, climate, safety and social life are separate decisions.']
+ ['Retirement','Where could I settle on a pension?','A single pensioner aged 60, without local employment. Prices and healthcare each carry one fifth of the decision.'],
+ ['Digital nomad','Where could I work remotely?','An employee of an overseas business planning a year abroad. Connectivity and prices carry equal weight.'],
+ ['Affordability','Where does money go further?','Household prices at purchasing power parity relative to market exchange rates. City rents can differ sharply.'],
+ ['Healthcare','How widely is care available?','Essential service coverage and protection from direct spending. Private insurance eligibility and premiums vary.'],
+ ['Safety','How do national risks compare?','Intentional killings and road deaths per resident. Historical national averages can miss recent changes and neighbourhood risks.'],
+ ['Pension route','Can I stay without working?','Compare residence pathways for overseas pension income. Equal conditions share a place.'],
+ ['Work route','Can I work for a foreign employer?','A visitor visa alone does not establish permission to work remotely.'],
+ ['Digital access','How widespread is connectivity?','Internet use, electricity access and fixed broadband subscriptions. Speeds vary by building.'],
+ ['Community','Where might I meet other newcomers?','International migrant share and organised events suggest network reach. Neither measures acceptance.'],
+ ['Environment','Where might the weather suit me?','Mild months in one city and national air quality. Monthly means hide extremes and humidity.'],
+ ['Transport','Can I get around without a car?','Local transport options in one example city. Pavements, hills and accessibility vary within it.'],
+ ['Social life','How varied are organised activities?','Interest groups listed by one network. Local clubs and informal activities can change the picture.']
 ]
 export const themes=['Climate','Residency','Community','Meeting people','Solo travel','Getting around']
 export const guides:Record<Place,string[]>={
@@ -26,4 +34,4 @@ export const guides:Record<Place,string[]>={
  philippines:['Dumaguete or Cebu','Tropical islands. Allow for storm-related ferry disruptions.','Consider SRRV Classic for retirement. Verify consular intake and reciprocity for remote work.','Manila has professional groups. Dumaguete’s waterfront offers more informal contact.','Try recurring waterfront activities or local interest groups.','Use door-to-door transport after dark and review security conditions by island.','Rizal Boulevard is a useful walking route. Cluster errands in Cebu to reduce traffic delays.']
 }
 export const places=(Object.keys(ranks) as Place[]).map(id=>({id,...ranks[id],guide:guides[id]}))
-export function ordered(i:number){return [...places].sort((a,b)=>a.places[i]-b.places[i]||a.name.localeCompare(b.name))}
+export function ordered(i:number){return [...places].sort((a,b)=>(a.places[i]||Infinity)-(b.places[i]||Infinity)||a.name.localeCompare(b.name))}
