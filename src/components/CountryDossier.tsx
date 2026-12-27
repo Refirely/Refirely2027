@@ -141,7 +141,9 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
   const collected = getCountryDossierFreshness(country.id, country.name, country.lastVerified);
-  const freshness = seasonal && edition ? {...collected, lastCollectedDate:'27 December 2026',lastCollectedShort:'27 Dec 2026',latestRegulatoryHighlight:edition.check} : collected;
+  const reviewedMaster = ["hungary", "peru", "czech-republic", "romania", "japan", "south-korea", "taiwan", "india", "guatemala", "el-salvador"].includes(country.id);
+  const populationGuide = reviewedMaster && edition ? edition.fieldGuide.find(g => g.title === 'Reading the population') : undefined;
+  const freshness = seasonal && edition ? {...collected, ...(reviewedMaster ? {editionVersion:'v1.0',updated:'December 27, 2026'} : {}), lastCollectedDate:'27 December 2026',lastCollectedShort:'27 Dec 2026',latestRegulatoryHighlight:edition.check} : collected;
   const dossierDetail = getCountryDossierDetail(country);
   const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
   const [heroPhotoAttempt, setHeroPhotoAttempt] = useState<number>(0);
@@ -790,7 +792,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <div className="flex flex-wrap gap-3">{reviewPlans[country.id]!.refs.map(r=><a href={r.url} key={r.url} className="text-indigo-700 underline font-semibold">{r.label}</a>)}</div>
  </aside>}
  {edition && <section className="my-6 rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 sm:p-7">
- <h3 className="text-xl font-bold text-slate-900">Planning your move to {country.name}</h3>
+ <h3 className="text-xl font-bold text-slate-900">{country.id === 'india' ? 'NRI & FIRE · Returning to India' : 'Planning your move to ' + country.name}</h3>
  <p className="my-2 text-sm text-slate-600">Explore local examples by topic. Chapter numbers match the Master dossier.</p>
  <div className="mt-4 space-y-2">{edition.fieldGuide.map(group=>
  <details key={group.title} data-guide-chapter={group.chapter} className="rounded-2xl border border-slate-100 bg-white px-4">
@@ -1864,7 +1866,18 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   </p>
 
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-                    <motion.div
+                    {populationGuide && edition ? <>
+                      {populationGuide.cards.slice(0,2).map(card =>
+                        <div className="rounded-2xl bg-indigo-50 p-4 text-sm leading-relaxed text-slate-700" key={card.title}>
+                          <strong className="mb-2 block text-indigo-800">{card.title}</strong>{card.text}
+                        </div>)}
+                      <div className="rounded-2xl bg-amber-50 p-4 text-sm leading-relaxed text-slate-700">
+                        {edition.ratio == null ? populationGuide.cards[3].text : <>
+                          <strong className="mb-2 block text-amber-900">{edition.ratio.toFixed(1)} women per 100 men</strong>
+                          World Bank, 2024 · All ages. Population counts do not indicate relationship availability.
+                        </>}
+                      </div>
+                    </> : <><motion.div
                       whileHover={{ y: -3 }}
                       className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-indigo-50/90 to-white border border-indigo-200/80 shadow-2xs"
                     >
@@ -1904,7 +1917,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-teal-950 mt-1 block">
                         {country.demographics.youngPopulationPercent}%
                       </span>
-                    </motion.div>
+                    </motion.div></>}
 
                     <motion.div
                       whileHover={{ y: -3 }}

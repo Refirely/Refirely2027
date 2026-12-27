@@ -1,0 +1,1 @@
+cat keys|xargs -n1 -P3 bash -c 'bash one "$0" >"$0.run" 2>&1'

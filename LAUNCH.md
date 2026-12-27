@@ -450,3 +450,7 @@ Argentina, Türkiye, Dominican Republic, Bulgaria, Poland, South Africa, Sri Lan
 Owner approved Argentina, Türkiye, Dominican Republic, Bulgaria, Poland, South Africa, Sri Lanka, Georgia, Malta and Cambodia. [Batch record](ops/batch30-review.md). Release 1798366437037000 / 038256a7e8e09f35 on Firebase, previous 070806181809e05f. All ten private page tests passed. The public checks covered both hosts, 98 routes and assets. The ten create-only offers were published together at 2026-12-27T10:15:19.178844Z. Total 29 products in the common catalogue plus Portugal. No new permissions.
 
 The 30 local price checks passed at INR 499, USD 9.99 and EUR 9.99. Live prices matched, the signed-out purchase buttons worked to the login boundary, and unauthenticated offer requests returned HTTP 401. All 20 live sample downloads matched SHA-256. Verified cloud readback and public access denial for all 30 files, including the ten approved Master hashes. No live order or charge created. Paid fulfilment through a customer account remains untested for this batch.
+
+## Private review for editions 31–40 · 27 December 2026
+
+[Ten v1.0 Masters and provenance](ops/batch40-review.md) prepared for approval. India has the NRI & FIRE edition. The private build passed ten page checks, 1,716 planning entries matched the PDF chapters, and the ten Masters passed link and form checks. Taiwan uses a local accessibility exercise where comparable population data was missing. Existing public catalogue unchanged. Await the owner's approval before deployment or sales.

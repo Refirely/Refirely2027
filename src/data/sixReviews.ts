@@ -1,9 +1,9 @@
 import existing from './sixReviews.json'
 import additions from './fiveEditions.json'
-const master30 = new Set<string>(["argentina", "turkey", "dominican-republic", "bulgaria", "poland", "south-africa", "sri-lanka", "georgia", "malta", "cambodia"])
+const master30 = new Set<string>(["hungary", "peru", "czech-republic", "romania", "japan", "south-korea", "taiwan", "india", "guatemala", "el-salvador", "argentina", "turkey", "dominican-republic", "bulgaria", "poland", "south-africa", "sri-lanka", "georgia", "malta", "cambodia"])
 const records = {...existing, ...additions}
 import type {Country} from '../types'
-type Entry = Omit<typeof records.mexico,"checks"|"ratio"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax"> & Partial<Pick<typeof records.mexico,"checks"|"ratio"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax">>
+type Entry = Omit<typeof records.mexico,"checks"|"ratio"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax"> & {ratio?: number | null} & Partial<Pick<typeof records.mexico,"checks"|"healthShare"|"homicideRate"|"overview"|"pros"|"tax">>
 export const six:Partial<Record<string,Entry>>=records
 export function scenario(id:string){
  const r=six[id]!
