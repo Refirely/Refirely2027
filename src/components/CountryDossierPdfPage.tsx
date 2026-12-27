@@ -1,3 +1,4 @@
+import {RelatedDossiers} from './RelatedDossiers'
 import {six} from '../data/sixReviews'
 import {ReadingFocus} from './ReadingFocus';
 import {supportsPaths,type Focus} from '../utils/readingPaths';
@@ -709,7 +710,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                   <li><strong className="text-teal-800">Healthcare</strong> · Routine care, insurance and emergency contacts</li>
                   <li><strong className="text-violet-800">Living costs</strong> · Compare single and couple budgets across three lifestyles</li>
                 </ul>
-                <a href="#chapters" className="text-sm font-bold text-teal-800 hover:underline">{commercial ? 'Explore the chapters ↓' : 'Choose chapters for your PDF ↓'}</a>
+                <a href="#chapters" className="text-sm font-bold text-teal-800 hover:underline">{commercial ? 'Personalisation & related guides ↓' : 'Choose chapters for your PDF ↓'}</a>
               </div>
             </div>
             <div className="min-w-0 col-span-2 xl:col-span-1">
@@ -930,7 +931,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     type="button"
                     onClick={handleDownloadFreePreview}
                     disabled={isGeneratingPreview}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-slate-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 hover:border-emerald-300 text-emerald-900 text-sm font-bold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                   >
                     <Eye className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                     <span>
@@ -938,7 +939,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         ? 'Building...'
                         : previewSuccess
                         ? 'Preview Ready ✓'
-                        : commercial&&country.id!=='portugal'?'Free preview':'Free 6-Page Preview'}
+                        : 'Free Preview'}
                     </span>
                   </button>
 
@@ -946,7 +947,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                     type="button"
                     onClick={handleDownloadFreeIndex}
                     disabled={isGeneratingIndex}
-                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-300 text-slate-800 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 hover:border-indigo-300 text-indigo-900 text-sm font-bold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
                   >
                     <ListTree className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
                     <span>
@@ -954,7 +955,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
                         ? 'Building...'
                         : indexSuccess
                         ? 'Index Ready ✓'
-                        : commercial&&country.id!=='portugal'?'Free contents':'Free 1-Page Index'}
+                        : 'Free Contents'}
                     </span>
                   </button>
 
@@ -1074,7 +1075,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         </section>
 
         {/* Active Customisation Callout (if a Nationality is enabled for Ch. 18D) */}
-        {activeCountryName && options.includeCustomisedForYou && (
+        {!commercial && activeCountryName && options.includeCustomisedForYou && (
           <section className="rounded-2xl bg-indigo-50/70 border border-indigo-200/80 p-5 space-y-2.5">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-900">
               <BookOpen className="w-4 h-4 text-indigo-600 shrink-0" />
@@ -1105,7 +1106,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         )}
 
         {/* Interactive Chapter Selector / Table of Contents */}
-        {commercial && country.id==='portugal' ? <section id="chapters" className="space-y-4 scroll-mt-24"><h2 className="text-xl font-bold text-slate-900">Inside Portugal Master · 107 pages</h2><ol className="grid gap-3 md:grid-cols-2">{[["01", "Two ways to live in Portugal", "Start here, compare lifestyles and choose a base", "3–4"], ["02", "Getting your bearings", "Climate, public services and the rhythm of daily life", "5–10"], ["03", "Entry and residence", "D7, D8, short stays and supporting documents", "11–17"], ["04", "Retirement and FIRE", "Monthly costs, withdrawal rates and an annual stress test", "18–20"], ["05", "Working remotely", "Digital nomad budget, connectivity and cash runway", "21–22"], ["06", "Finding a home", "Rents, districts, deposits and lease checks", "23–33"], ["07", "Banking and taxes", "Transfers, accounts and income by source", "34–42"], ["08", "Healthcare and emergencies", "SNS registration, private cover and local care", "43–53"], ["09", "Food and daily routines", "Meal times, local dishes and dietary needs", "54–66"], ["10", "Travel and safety", "Local transport, trips for two and solo travel", "67–80"], ["11", "Lifestyle, dating and nightlife", "Meeting people, dating, nightlife and personal safety", "81–92"], ["12", "Questions before you move", "Six practical questions from the country guide", "93–98"], ["13", "Your planning workbook", "Five fillable planning sheets", "99–103"], ["14", "Sources and publication notes", "Research notes, source links and credits", "104–107"]].map(([num,title,detail,pages])=><li key={num} className="rounded-2xl bg-white border border-teal-100 p-4"><span className="float-right text-sm text-teal-700">pp. {pages}</span><strong>{num} · {title}</strong><p className="mt-1 text-sm text-slate-600">{detail}</p></li>)}</ol></section> : (<section id="chapters" className="space-y-4 scroll-mt-24">
+        {commercial ? <RelatedDossiers country={country} items={catalog.items} paused={catalog.paused} ready={catalog.state==="ready"}/> : (<section id="chapters" className="space-y-4 scroll-mt-24">
           {!commercial&&supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>

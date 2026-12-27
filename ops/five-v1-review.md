@@ -4,11 +4,11 @@ The shared country inputs live in src/data/fiveEditions.json. The private build 
 
 | Master | Pages | Directory links | SHA-256 |
 |---|---:|---:|---|
-| Brazil | 63 | 8 | 5972be0a05e6b8dfbc03f637eee3d084fd1d1834f14c84335bb118148bd966c0 |
-| Cyprus | 64 | 9 | 6337e60f62fd6a1fa49eb1315abe4897f0d4444133fe34a4c18dd8104bab0178 |
-| Croatia | 63 | 7 | c2f9ecc1fd4227245c43ac6d6ed9c20584f6cb77f99663df89f9c58a92a9ac7b |
-| Uruguay | 63 | 8 | 4106bbb46c33514768db591bb54a0dc8dc4ea66de9014abe3ff28ba075317988 |
-| Mauritius | 63 | 11 | 3717161e83539df0895c367d6e785266b3515818489772f4c8e30bede9b952c5 |
+| Brazil | 69 | 8 | 1a12a1edba6eeb0d7b5586f703cd6fd2418dff707f0f269504480b48bc6487f4 |
+| Cyprus | 69 | 9 | 94cde932454d5a928e8a79567c5f31022bc57fdd09efb160068a766cf4f8da26 |
+| Croatia | 69 | 7 | a709c1dd3591080089eaf1082caae245f6608e4b6d292d6f933244b2d3c564c3 |
+| Uruguay | 69 | 8 | 4a0bae1c0e049f9f253858ce7b46c54539a76f7c709f45d12a5f0e66573a6799 |
+| Mauritius | 69 | 11 | 5886472edbbc84bf081ce73673d75514f44db6973ec466834cb352e0439a87bf |
 
 ## Review decisions
 
