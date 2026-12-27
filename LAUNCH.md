@@ -519,3 +519,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Shared thank-you screen for individual and bundle purchases with amount paid, country artwork, pages, order ID, Library and purchase history. Individual checkout also retains support access.
 - Tested simulated individual and bundle orders in INR, USD and EUR at phone and desktop widths. Wrong-owner response suppressed receipt and purchase event. No live payment made.
 - Verified public routes and matched hosted receipt JavaScript to the tested build.
+
+### Checkout recovery · Hosting 3ee74c30ed4ee894
+- Published shared failed, closed-window and pending states for individual and bundle purchases. A closed window does not establish cancellation of a bank payment. Status checks only read the authenticated order.
+- Simulated callbacks tested in INR on desktop and mobile for all three states, including delayed success. Regressed successful INR, USD and EUR checkouts. Verified public routes and the deployed receipt asset. No real charges.
+- Preview only, pending approval: collection entry beside personalisation. Tested seeded selection, three-guide price, owned-guide exclusion and zero order submissions with fixtures.

@@ -1,4 +1,4 @@
-import {PurchaseReceipt,type Receipt} from './PurchaseReceipt'
+import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
 import {funnel} from '../utils/growth'
 import {billingDefault,rememberBilling} from './billingDefault';
 import {ThailandRates} from './ThailandRates';
@@ -21,6 +21,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  const [attempt,retry]=useState(0);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
+ const [issue,setIssue]=useState<Issue|null>(null)
  const [receipt,setReceipt]=useState<Receipt|null>(null);
  const [order,setOrder]=useState('');
  const test=legacy&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('checkout')==='sandbox';
@@ -53,7 +54,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    if(!accountOrigin||location.origin!=='https://refirely.com')return;
    let current=true;
    const stop=auth.onAuthStateChanged(async user=>{
-     setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setReceipt(null);setBuyer('');setOrder(''); setBusy(false);setMessage('');
+     setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setIssue(null);setReceipt(null);setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -68,6 +69,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    });
    return ()=>{current=false;stop()};
  },[endpoint,attempt]);
+ if(issue&&issue.receipt.guides[0].id===product.countryId)return <PaymentIssue issue={issue} back={()=>{setIssue(null);setMessage('');setOrder('');refreshPrice(n=>n+1)}}/>
  if(receipt&&receipt.guides[0].id===product.countryId)return <PurchaseReceipt receipt={receipt}/>;
  if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-amber-50 flex flex-wrap items-center gap-3 text-sm'}>
    <TriangleAlert className="text-amber-700" size={18} aria-hidden/>Checkout unavailable.
@@ -103,8 +105,19 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
        document.head.append(script);
      });
      if(!win.Razorpay||auth.currentUser?.uid!==buyer)throw Error();
+     const monitor=monitorPurchase({order:result.id,total:display,guides:[{id:product.countryId,name:product.name,pages:product.pages}]},
+    async()=>{
+     const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
+     const data=await res.json()
+     if(!res.ok||data.ownerId!==buyer||!Array.isArray(data.orders))throw Error()
+     return data.orders
+    },()=>auth.currentUser?.uid===buyer,setIssue,receipt=>{setReceipt(receipt);funnel('purchase',product.countryId,result)},()=>setBusy(false),()=>setMessage('Payment refunded'))
      let settled=false, reportedFailure=false;
-     const finish=async(callback?:unknown)=>{
+     const finish=async(callback?:unknown,event:'success'|'failure'|'dismiss'='success')=>{
+       if(!test){
+         if(!settled){settled=true;setMessage('Checking payment')}
+         return monitor(event)
+       }
        if(settled)return;
        settled=true;
        setBusy(false);setMessage('Checking payment');
@@ -135,8 +148,8 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
      const payment=new win.Razorpay({key:result.key,order_id:result.id,amount,currency,
        name:'ReFIREly',description:test?'TEST ONLY · Portugal Master':title+' PDF',
        ...(test?{prefill:{contact:'9000090000',email:'checkout@example.com'}}:{}),
-       retry:{enabled:false},handler:finish,modal:{ondismiss:()=>finish()}});
-     payment.on('payment.failed',()=>{reportedFailure=true;void finish()});
+       retry:{enabled:false},handler:finish,modal:{ondismiss:()=>finish(undefined,'dismiss')}});
+     payment.on('payment.failed',()=>{reportedFailure=true;void finish(undefined,'failure')});
      payment.open();
      if(!test)funnel('begin_checkout',product.countryId,result);
    }catch{setMessage('Checkout unavailable');setBusy(false)}

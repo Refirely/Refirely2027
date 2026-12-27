@@ -1,4 +1,4 @@
-import {PurchaseReceipt,type Receipt} from './PurchaseReceipt'
+import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
 import React,{useState,useEffect,useRef} from 'react'
 import {CheckCircle2,LibraryBig,ArrowRight,FileCheck2} from 'lucide-react'
 import {auth} from '../firebase'
@@ -27,6 +27,7 @@ export function GuideBundles({items,paused,ready}:Props){
  const [pick,choose]=useState<string[]>(Array.from(new Set(seed)).slice(0,10))
  const [busy,setBusy]=useState(false)
  const [note,say]=useState('')
+ const [issue,setIssue]=useState<Issue|null>(null)
  const [receipt,done]=useState<Receipt|null>(null)
  const [checkingOrder,checkOrder]=useState(false)
  const heading=useRef<HTMLHeadingElement>(null)
@@ -56,7 +57,7 @@ export function GuideBundles({items,paused,ready}:Props){
   let active=true
   const stop=auth.onAuthStateChanged(async user=>{
    const id=user?.uid||''
-   setUid(id);setOwned([]);verify(false);done(null);checkOrder(false);say('')
+   setUid(id);setOwned([]);verify(false);setIssue(null);done(null);checkOrder(false);say('')
    if(!user)return
    if(!user.emailVerified){say('Verify your email before buying.');return}
    setBilling(billingDefault(id))
@@ -91,7 +92,7 @@ export function GuideBundles({items,paused,ready}:Props){
    if(!/^bundle\/[a-f0-9]{64}$/.test(q.revision))throw Error()
    const order=await request({'X-Product-Revision':q.revision,'X-Expected-Amount':String(amount)})
    if(!/^rzp_live_[a-zA-Z0-9]+$/.test(order.key)||!/^order_[a-zA-Z0-9]+$/.test(order.id))throw Error()
-   type Payment={open:()=>void}
+   type Payment={open:()=>void,on?:(event:string,callback:()=>void)=>void}
    const win=window as Window&{Razorpay?:new(o:Record<string,unknown>)=>Payment}
    if(!win.Razorpay)await new Promise<void>((ok,fail)=>{
     const script=document.createElement('script')
@@ -99,36 +100,26 @@ export function GuideBundles({items,paused,ready}:Props){
     script.onload=()=>ok();script.onerror=fail;document.head.appendChild(script)
    })
    if(!win.Razorpay||auth.currentUser?.uid!==uid)throw Error()
-   let checking=false
    const sku=['three','five','ten'][index]+'-guide-bundle'
-   const confirm=async()=>{
-    if(checking)return
-    checking=true;checkOrder(true);say('Confirming payment and library access…')
-    for(let i=0;i<7;i++){
-     if(auth.currentUser?.uid!==uid){finish();return}
-     try{
-      const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
-      const data=await res.json()
-      if(res.ok&&data.ownerId===uid&&auth.currentUser?.uid===uid&&ids.every(k=>data.orders.some((x:{id:string,status:string})=>x.id===order.id+'~'+k&&x.status==='Ready'))){
-       funnel('purchase',sku,order);done({
-        order:order.id,total:money(prices[index],currency),
-        guides:ids.map(id=>({
-         id,name:items.get(id)!.name,
-         pages:data.orders.find((x:{id:string})=>x.id===order.id+'~'+id)?.pages||items.get(id)!.pages
-        }))
-       });say('');finish();return
-      }
-     }catch{}
-     await new Promise(r=>setTimeout(r,2500))
-    }
-    say('Payment unconfirmed. Check My Library before retrying. Order '+order.id)
-    finish()
+   const monitor=monitorPurchase({order:order.id,total:money(prices[index],currency),guides:ids.map(id=>({id,name:items.get(id)!.name,pages:items.get(id)!.pages}))},
+    async()=>{
+     const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
+     const data=await res.json()
+     if(!res.ok||data.ownerId!==uid||!Array.isArray(data.orders))throw Error()
+     return data.orders
+    },()=>auth.currentUser?.uid===uid,setIssue,receipt=>{done(receipt);say('');funnel('purchase',sku,order)},finish)
+   let started=false
+   const confirm=(event:'dismiss'|'failure'|'success')=>{
+    if(!started){started=true;checkOrder(true)}
+    void monitor(event)
    }
-   const checkout=new win.Razorpay({key:order.key,order_id:order.id,amount,currency,name:'ReFIREly',description:ids.length+' Master guides',handler:confirm,modal:{ondismiss:confirm}})
+   const checkout=new win.Razorpay({key:order.key,order_id:order.id,amount,currency,name:'ReFIREly',description:ids.length+' Master guides',retry:{enabled:false},handler:()=>confirm('success'),modal:{ondismiss:()=>confirm('dismiss')}})
+   checkout.on?.('payment.failed',()=>confirm('failure'))
    checkout.open();funnel('begin_checkout',sku,order)
    say('Complete the payment in the secure window.')
   }catch{say('Checkout could not start. Check your selection and My Library, then refresh.');finish()}
  }
+ if(issue)return <PaymentIssue issue={issue} back={()=>{setIssue(null);say('')}}/>
  if(receipt)return <PurchaseReceipt receipt={receipt}/>
  if(checkingOrder)return <section ref={section} className="scroll-mt-24 max-w-4xl mx-auto px-4 my-6">
   <div role="status" className="bg-gradient-to-br from-indigo-50 via-white to-teal-50 p-6 rounded-3xl border border-indigo-100">
