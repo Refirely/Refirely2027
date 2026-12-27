@@ -1,3 +1,4 @@
+import {PurchaseReceipt,type Receipt} from './PurchaseReceipt'
 import {funnel} from '../utils/growth'
 import {billingDefault,rememberBilling} from './billingDefault';
 import {ThailandRates} from './ThailandRates';
@@ -20,6 +21,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
  const [attempt,retry]=useState(0);
  const [busy,setBusy]=useState(false);
  const [message,setMessage]=useState('');
+ const [receipt,setReceipt]=useState<Receipt|null>(null);
  const [order,setOrder]=useState('');
  const test=legacy&&typeof window!=='undefined'&&new URLSearchParams(window.location.search).get('checkout')==='sandbox';
  const [billing,setBilling]=useState('');
@@ -51,7 +53,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    if(!accountOrigin||location.origin!=='https://refirely.com')return;
    let current=true;
    const stop=auth.onAuthStateChanged(async user=>{
-     setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setBuyer('');setOrder(''); setBusy(false);setMessage('');
+     setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setReceipt(null);setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -66,6 +68,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    });
    return ()=>{current=false;stop()};
  },[endpoint,attempt]);
+ if(receipt&&receipt.guides[0].id===product.countryId)return <PurchaseReceipt receipt={receipt}/>;
  if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-amber-50 flex flex-wrap items-center gap-3 text-sm'}>
    <TriangleAlert className="text-amber-700" size={18} aria-hidden/>Checkout unavailable.
    <button type="button" className={secondary} onClick={()=>retry(n=>n+1)}>Try again</button>
@@ -114,10 +117,14 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
              redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)});
            if(!response.ok)throw Error();
            const data=await response.json();
-           const status=test?data.status:data.orders.find((item:{id:string})=>item.id===result.id)?.status;
+           const row=!test&&data.ownerId===buyer&&data.orders.find((item:{id:string,countryId:string})=>item.id===result.id&&item.countryId===product.countryId);
+           const status=test?data.status:row?.status;
            if(auth.currentUser?.uid!==buyer)return;
            if(status==='Under review'){setMessage('Payment under review');return}
-           if(status==='Ready'){if(!test)funnel('purchase',product.countryId,result);setMessage('Payment confirmed');return}
+           if(status==='Ready'){if(!test){
+             setReceipt({order:result.id,total:display,guides:[{id:product.countryId,name:product.name,pages:row.pages||product.pages}]});
+             funnel('purchase',product.countryId,result);
+           }setMessage('Payment confirmed');return}
            if(status==='Failed'){setMessage('Payment unsuccessful');return}
            if(status==='Refunded'){setMessage('Payment refunded');return}
          }catch{ /* Never infer payment from browser events. */ }

@@ -514,3 +514,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Confirmed one live ₹999 UPI capture for a three-guide bundle, one successful delivery email attempt and all three pinned Master PDF hashes. Buyer confirmed receipt and individual Library entries.
 - Added a focused thank-you receipt with total, order reference, covers, page counts, Library and order history links. Requires every guide on the signed-in buyer's order to be ready.
 - Isolated browser tests passed for 3/5/10 guides in INR/USD/EUR at phone and desktop widths. Checked analytics events and suppressed success for partial delivery. No repeat charge or refund.
+
+### Individual purchase receipt · Hosting b76e09a32d68c471
+- Shared thank-you screen for individual and bundle purchases with amount paid, country artwork, pages, order ID, Library and purchase history. Individual checkout also retains support access.
+- Tested simulated individual and bundle orders in INR, USD and EUR at phone and desktop widths. Wrong-owner response suppressed receipt and purchase event. No live payment made.
+- Verified public routes and matched hosted receipt JavaScript to the tested build.
