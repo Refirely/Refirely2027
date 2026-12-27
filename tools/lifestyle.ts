@@ -2,6 +2,9 @@ import {INITIAL_COUNTRIES} from '../src/data/countries'
 import {getSoloFemaleCountryProfile} from '../src/data/countrySoloFemaleTravel'
 import {getCountryTravelLeisureScore} from '../src/data/countryTravelMobility'
 const guidance:Record<string,string>={
+ portugal:'US State Department guidance reports no restrictions on consensual same-sex relations.',
+ italy:'US State Department guidance confirms legal recognition of same-sex civil unions.',
+ france:'US State Department guidance reports no restrictions on same-sex relationships or related events.',
  spain:'FCDO describes a generally tolerant environment.',
  thailand:'FCDO describes generally safe conditions for LGBTQ+ visitors.',
  colombia:'Same-sex activity is legal. Attitudes vary locally.',

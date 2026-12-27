@@ -166,7 +166,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
   // Clean, understated secondary metric line that adapts to active sort without loud boxes
   const renderKeySummaryRow = () => {
     if(ranked && sortBy==='dating-nightlife-desc') return <p className="text-xs text-slate-700">Meeting people · {life(country.id)?.dating} / Nightlife · {life(country.id)?.night}</p>
-    if (ranked && ['travel-leisure-desc','dating-nightlife-desc'].includes(sortBy)) return <p className="text-xs text-slate-700">{ranked.guide[sortBy==='travel-leisure-desc'?6:4]}</p>
+    if (ranked && sortBy==='travel-leisure-desc') return <p className="text-xs text-slate-700">{ranked.guide[6]}</p>
     if (sortBy === 'travel-leisure-desc') {
       return (
         <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 pt-1.5 border-t border-slate-100">

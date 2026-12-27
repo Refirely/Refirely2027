@@ -10,10 +10,10 @@ export const priorities=[
  ['Pension route','Can I stay without working?','Compare residence pathways for overseas pension income. Equal conditions share a place.'],
  ['Work route','Can I work for a foreign employer?','A visitor visa alone does not establish permission to work remotely.'],
  ['Digital access','How widespread is connectivity?','Internet use, electricity access and fixed broadband subscriptions. Speeds vary by building.'],
- ['Community','Where might I meet other newcomers?','International migrant share and organised events suggest network reach. Neither measures acceptance.'],
+ ['Community','Where might I meet other newcomers?','International migrant share and recurring activities in our guides suggest ways to connect. Neither measures acceptance.'],
  ['Environment','Where might the weather suit me?','Mild months in one city and national air quality. Monthly means hide extremes and humidity.'],
  ['Transport','Can I get around without a car?','Local transport options in one example city. Pavements, hills and accessibility vary within it.'],
- ['Social life','How varied are organised activities?','Interest groups listed by one network. Local clubs and informal activities can change the picture.']
+ ['Social life','How varied are organised activities?','Activity types suggested in our guides. Coverage varies by city.']
 ]
 export const themes=['Climate','Residency','Community','Meeting people','Solo travel','Getting around']
 export const guides:Record<Place,string[]>={

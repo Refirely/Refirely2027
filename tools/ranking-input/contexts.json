@@ -5,31 +5,27 @@
     "transit": 3,
     "events": 4,
     "groups": 5,
-    "uhc": 83.0,
+    "uhc": 83,
     "road": 6.6,
     "violence": 0.831499291,
     "air": 8.76550462748695,
     "migration": 10.8,
     "sources": [
       [
-        "NASA POWER \u00b7 Porto",
+        "NASA POWER · Porto",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-8.61&latitude=41.15&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Porto",
+        "Wikivoyage · Porto",
         "https://en.wikivoyage.org/wiki/Porto"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/portugal/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/portugal/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/portugal-expats"
       ],
       [
         "Residence reference",
@@ -39,39 +35,42 @@
         "Work reference",
         "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/CHECKLIST-FOR-DR-New.pdf"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "ESP": {
     "city": "Valencia",
     "mild": 7,
     "transit": 3,
-    "events": 5,
+    "events": 4,
     "groups": 5,
-    "uhc": 84.0,
+    "uhc": 84,
     "road": 3.9,
     "violence": 0.516828894,
     "air": 10.0808338779581,
     "migration": 18.5,
     "sources": [
       [
-        "NASA POWER \u00b7 Valencia",
+        "NASA POWER · Valencia",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-0.38&latitude=39.47&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Valencia",
+        "Wikivoyage · Valencia",
         "https://en.wikivoyage.org/wiki/Valencia"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/spain/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/spain/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/spain-expats"
       ],
       [
         "Residence reference",
@@ -81,39 +80,42 @@
         "Work reference",
         "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10074"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "THA": {
     "city": "Chiang Mai",
     "mild": 11,
     "transit": 1,
-    "events": 4,
-    "groups": 4,
-    "uhc": 82.0,
+    "events": 5,
+    "groups": 5,
+    "uhc": 82,
     "road": 21.9,
     "violence": 4.435484523,
     "air": 23.4870743016258,
     "migration": 4.4,
     "sources": [
       [
-        "NASA POWER \u00b7 Chiang Mai",
+        "NASA POWER · Chiang Mai",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=98.98&latitude=18.79&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Chiang Mai",
+        "Wikivoyage · Chiang Mai",
         "https://en.wikivoyage.org/wiki/Chiang_Mai"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/thailand/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/thailand-expats"
       ],
       [
         "Residence reference",
@@ -123,39 +125,42 @@
         "Work reference",
         "https://www.thaiembassy.ch/Content/Embassy/217.html"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "COL": {
-    "city": "Medell\u00edn",
+    "city": "Medellín",
     "mild": 12,
     "transit": 3,
-    "events": 3,
-    "groups": 4,
-    "uhc": 82.0,
+    "events": 2,
+    "groups": 3,
+    "uhc": 82,
     "road": 16.2,
     "violence": 35.7452807,
     "air": 18.3566187713727,
     "migration": 5.8,
     "sources": [
       [
-        "NASA POWER \u00b7 Medell\u00edn",
+        "NASA POWER · Medellín",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-75.56&latitude=6.25&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Medell\u00edn",
+        "Wikivoyage · Medellín",
         "https://en.wikivoyage.org/wiki/Medell%C3%ADn"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/colombia/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/colombia/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/colombia-expats"
       ],
       [
         "Residence reference",
@@ -165,39 +170,40 @@
         "Work reference",
         "https://medellinguru.com/digital-nomad-visa/"
       ]
+    ],
+    "themes": [
+      "culture",
+      "food",
+      "learning"
     ]
   },
   "MYS": {
     "city": "George Town",
     "mild": 11,
     "transit": 2,
-    "events": 4,
-    "groups": 4,
-    "uhc": 80.0,
+    "events": 5,
+    "groups": 5,
+    "uhc": 80,
     "road": 10.4,
     "violence": 2.619776612,
     "air": 15.8650142432827,
     "migration": 10.7,
     "sources": [
       [
-        "NASA POWER \u00b7 George Town",
+        "NASA POWER · George Town",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=100.33&latitude=5.41&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 George Town",
+        "Wikivoyage · George Town",
         "https://en.wikivoyage.org/wiki/George_Town_%28Malaysia%29"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/malaysia/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/malaysia/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/malaysia-expats"
       ],
       [
         "Residence reference",
@@ -207,6 +213,13 @@
         "Work reference",
         "https://www.mdec.my/api/media/file/DE-Rantau_Pass_FAQ_Version-11_%2029102026.pdf"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "GRC": {
@@ -215,31 +228,27 @@
     "transit": 3,
     "events": 4,
     "groups": 4,
-    "uhc": 77.0,
+    "uhc": 77,
     "road": 6.4,
     "violence": 1.082647184,
     "air": 14.118664022908,
     "migration": 14.2,
     "sources": [
       [
-        "NASA POWER \u00b7 Athens",
+        "NASA POWER · Athens",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=23.73&latitude=37.98&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Athens",
+        "Wikivoyage · Athens",
         "https://en.wikivoyage.org/wiki/Athens"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/greece/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/greece/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/greece-expats"
       ],
       [
         "Residence reference",
@@ -249,39 +258,41 @@
         "Work reference",
         "https://workfromgreece.gr/"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "learning",
+      "community"
     ]
   },
   "MEX": {
-    "city": "M\u00e9rida",
+    "city": "Mérida",
     "mild": 6,
     "transit": 2,
     "events": 4,
-    "groups": 5,
-    "uhc": 79.0,
+    "groups": 3,
+    "uhc": 79,
     "road": 11.2,
     "violence": 28.22944475,
     "air": 16.6099613756465,
     "migration": 1.3,
     "sources": [
       [
-        "NASA POWER \u00b7 M\u00e9rida",
+        "NASA POWER · Mérida",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-89.62&latitude=20.97&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 M\u00e9rida",
+        "Wikivoyage · Mérida",
         "https://en.wikivoyage.org/wiki/M%C3%A9rida_%28Mexico%29"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/mexico/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/mexico/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/mexico-expats"
       ],
       [
         "Residence reference",
@@ -291,39 +302,40 @@
         "Work reference",
         "https://embamex.sre.gob.mx/finlandia/index.php/traveling/visas"
       ]
+    ],
+    "themes": [
+      "culture",
+      "food",
+      "learning"
     ]
   },
   "CRI": {
-    "city": "San Jos\u00e9",
+    "city": "San José",
     "mild": 12,
     "transit": 2,
-    "events": 2,
-    "groups": 2,
-    "uhc": 84.0,
+    "events": 4,
+    "groups": 5,
+    "uhc": 84,
     "road": 17.9,
     "violence": 13.51692764,
     "air": 17.6979830088429,
     "migration": 12.2,
     "sources": [
       [
-        "NASA POWER \u00b7 San Jos\u00e9",
+        "NASA POWER · San José",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-84.09&latitude=9.93&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 San Jos\u00e9",
+        "Wikivoyage · San José",
         "https://en.wikivoyage.org/wiki/San_Jos%C3%A9_%28Costa_Rica%29"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/costa-rica/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/costa-rica/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/costa-rica-expats"
       ],
       [
         "Residence reference",
@@ -333,39 +345,42 @@
         "Work reference",
         "https://www.visitcostarica.com/digital-nomads"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "PAN": {
     "city": "Panama City",
     "mild": 5,
     "transit": 3,
-    "events": 3,
-    "groups": 3,
-    "uhc": 82.0,
-    "road": 5.0,
+    "events": 4,
+    "groups": 4,
+    "uhc": 82,
+    "road": 5,
     "violence": 20.30514384,
     "air": 15.1210531361735,
     "migration": 10.6,
     "sources": [
       [
-        "NASA POWER \u00b7 Panama City",
+        "NASA POWER · Panama City",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-79.52&latitude=8.98&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Panama City",
+        "Wikivoyage · Panama City",
         "https://en.wikivoyage.org/wiki/Panama_City"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/panama/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/panama/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/panama-expats"
       ],
       [
         "Residence reference",
@@ -375,39 +390,41 @@
         "Work reference",
         "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PM18.pdf"
       ]
+    ],
+    "themes": [
+      "active",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "ITA": {
     "city": "Bologna",
     "mild": 7,
     "transit": 2,
-    "events": 5,
-    "groups": 5,
-    "uhc": 82.0,
+    "events": 4,
+    "groups": 4,
+    "uhc": 82,
     "road": 5.3,
     "violence": 0.641589166,
     "air": 14.291805636343,
     "migration": 11,
     "sources": [
       [
-        "NASA POWER \u00b7 Bologna",
+        "NASA POWER · Bologna",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=11.34&latitude=44.49&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Bologna",
+        "Wikivoyage · Bologna",
         "https://en.wikivoyage.org/wiki/Bologna"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/italy/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/italy-expats"
       ],
       [
         "Residence reference",
@@ -417,39 +434,41 @@
         "Work reference",
         "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/digital-nomad-remote-worker-visa/"
       ]
+    ],
+    "themes": [
+      "active",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "ECU": {
     "city": "Cuenca",
     "mild": 9,
     "transit": 3,
-    "events": 2,
-    "groups": 2,
-    "uhc": 78.0,
+    "events": 4,
+    "groups": 4,
+    "uhc": 78,
     "road": 19.8,
     "violence": 6.551017286,
     "air": 18.6084478897872,
     "migration": 4.1,
     "sources": [
       [
-        "NASA POWER \u00b7 Cuenca",
+        "NASA POWER · Cuenca",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=-79&latitude=-2.9&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Cuenca",
+        "Wikivoyage · Cuenca",
         "https://en.wikivoyage.org/wiki/Cuenca_%28Ecuador%29"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/ecuador/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/ecuador/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/ecuador-expats"
       ],
       [
         "Residence reference",
@@ -459,39 +478,41 @@
         "Work reference",
         "https://ecuador.travel/digital-nomad/"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "learning",
+      "community"
     ]
   },
   "FRA": {
     "city": "Montpellier",
     "mild": 7,
     "transit": 3,
-    "events": 5,
+    "events": 4,
     "groups": 5,
-    "uhc": 82.0,
+    "uhc": 82,
     "road": 4.9,
     "violence": 1.000018356,
     "air": 8.22738625697416,
     "migration": 13.8,
     "sources": [
       [
-        "NASA POWER \u00b7 Montpellier",
+        "NASA POWER · Montpellier",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=3.88&latitude=43.61&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Montpellier",
+        "Wikivoyage · Montpellier",
         "https://en.wikivoyage.org/wiki/Montpellier"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/france/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/france-expats"
       ],
       [
         "Residence reference",
@@ -501,115 +522,122 @@
         "Work reference",
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F35795?lang=en"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "IDN": {
     "city": "Sanur",
     "mild": 12,
     "transit": 1,
-    "events": 2,
+    "events": 5,
     "groups": 4,
-    "uhc": 67.0,
+    "uhc": 67,
     "road": 11.4,
     "violence": 4.143442561,
     "air": 20.8444642120249,
     "migration": 0.2,
     "sources": [
       [
-        "NASA POWER \u00b7 Sanur",
+        "NASA POWER · Sanur",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=115.26&latitude=-8.69&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Sanur",
+        "Wikivoyage · Sanur",
         "https://en.wikivoyage.org/wiki/Sanur"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/indonesia/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/indonesia-expats"
       ],
       [
         "Residence reference",
         "https://evisa.imigrasi.go.id/web/visa-selection"
       ]
+    ],
+    "themes": [
+      "active",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "VNM": {
     "city": "Da Nang",
     "mild": 7,
     "transit": 2,
-    "events": 2,
-    "groups": 3,
-    "uhc": 71.0,
+    "events": 4,
+    "groups": 4,
+    "uhc": 71,
     "road": 12.9,
     "violence": 1.905279631,
     "air": 24.7845479100313,
     "migration": 0.3,
     "sources": [
       [
-        "NASA POWER \u00b7 Da Nang",
+        "NASA POWER · Da Nang",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=108.2&latitude=16.05&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Da Nang",
+        "Wikivoyage · Da Nang",
         "https://en.wikivoyage.org/wiki/Da_Nang"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/vietnam/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/vietnam-expats"
       ],
       [
         "Residence reference",
         "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt"
       ]
+    ],
+    "themes": [
+      "active",
+      "food",
+      "learning",
+      "community"
     ]
   },
   "PHL": {
     "city": "Dumaguete",
     "mild": 10,
     "transit": 1,
-    "events": 3,
-    "groups": 3,
-    "uhc": 69.0,
+    "events": 4,
+    "groups": 4,
+    "uhc": 69,
     "road": 8.3,
     "violence": 12.66447172,
     "air": 22.2053003753671,
     "migration": 0.1,
     "sources": [
       [
-        "NASA POWER \u00b7 Dumaguete",
+        "NASA POWER · Dumaguete",
         "https://power.larc.nasa.gov/api/temporal/climatology/point?parameters=T2M&community=RE&longitude=123.31&latitude=9.31&format=JSON"
       ],
       [
-        "Wikivoyage \u00b7 Dumaguete",
+        "Wikivoyage · Dumaguete",
         "https://en.wikivoyage.org/wiki/Dumaguete"
       ],
       [
-        "FCDO \u00b7 safety",
+        "FCDO · safety",
         "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security"
       ],
       [
-        "FCDO \u00b7 health",
+        "FCDO · health",
         "https://www.gov.uk/foreign-travel-advice/philippines/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/philippines-expats"
       ],
       [
         "Residence reference",
@@ -619,6 +647,12 @@
         "Work reference",
         "https://lawphil.net/executive/execord/eo2025/eo_86_2025.html"
       ]
+    ],
+    "themes": [
+      "active",
+      "culture",
+      "food",
+      "community"
     ]
   }
 }

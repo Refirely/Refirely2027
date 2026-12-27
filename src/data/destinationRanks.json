@@ -10,7 +10,7 @@
       1,
       1,
       4,
-      4,
+      2,
       1,
       1,
       1
@@ -52,10 +52,6 @@
         "https://www.gov.uk/foreign-travel-advice/portugal/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/portugal-expats"
-      ],
-      [
         "Residence reference",
         "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/checklist_for_d7_new.pdf"
       ],
@@ -76,7 +72,7 @@
       1,
       1,
       1,
-      1,
+      2,
       6,
       1,
       1
@@ -93,7 +89,7 @@
       "Excellent",
       "Excellent",
       "Exceptional",
-      "Exceptional",
+      "Excellent",
       "Very good",
       "Exceptional",
       "Exceptional"
@@ -118,10 +114,6 @@
         "https://www.gov.uk/foreign-travel-advice/spain/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/spain-expats"
-      ],
-      [
         "Residence reference",
         "https://www.boe.es/buscar/act.php?id=BOE-A-2024-24099"
       ],
@@ -134,18 +126,18 @@
   "thailand": {
     "name": "Thailand",
     "places": [
-      4,
-      6,
+      2,
+      5,
       2,
       2,
       9,
       1,
       6,
       10,
-      8,
+      9,
       10,
       13,
-      6
+      1
     ],
     "ratings": [
       "Excellent",
@@ -162,7 +154,7 @@
       "Very good",
       "Good with considerations",
       "Good with considerations",
-      "Excellent"
+      "Exceptional"
     ],
     "route": "O-A requires age and insurance checks. DTV stays have per-entry limits.",
     "city": "Chiang Mai",
@@ -184,10 +176,6 @@
         "https://www.gov.uk/foreign-travel-advice/thailand/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/thailand-expats"
-      ],
-      [
         "Residence reference",
         "https://thaiembassy.ch/files_upload/editor_upload/VISA/1746035308_required-documents---non-immigrant-oa.pdf"
       ],
@@ -200,18 +188,18 @@
   "colombia": {
     "name": "Colombia",
     "places": [
-      7,
-      9,
+      10,
+      10,
       6,
       3,
       15,
       1,
       6,
       11,
-      10,
+      15,
       4,
       1,
-      6
+      14
     ],
     "ratings": [
       "Very good",
@@ -228,7 +216,7 @@
       "Good with considerations",
       "Very good",
       "Exceptional",
-      "Excellent"
+      "Good with considerations"
     ],
     "route": "Pension and remote routes differ. Confirm passport eligibility for remote work with the consulate.",
     "city": "Medell\u00edn",
@@ -250,10 +238,6 @@
         "https://www.gov.uk/foreign-travel-advice/colombia/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/colombia-expats"
-      ],
-      [
         "Residence reference",
         "https://medellinguru.com/retirement-visa/"
       ],
@@ -266,18 +250,18 @@
   "malaysia": {
     "name": "Malaysia",
     "places": [
-      8,
       5,
+      3,
       3,
       10,
       7,
       14,
       6,
       9,
-      4,
+      1,
       3,
       8,
-      6
+      1
     ],
     "ratings": [
       "Excellent",
@@ -291,10 +275,10 @@
       "Requires careful planning",
       "Very good",
       "Excellent",
-      "Excellent",
+      "Exceptional",
       "Very good",
       "Very good",
-      "Excellent"
+      "Exceptional"
     ],
     "route": "MM2H Silver involves substantial capital and property. DE Rantau has occupation rules.",
     "city": "George Town",
@@ -316,10 +300,6 @@
         "https://www.gov.uk/foreign-travel-advice/malaysia/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/malaysia-expats"
-      ],
-      [
         "Residence reference",
         "https://www.mm2h.gov.my/category/silver"
       ],
@@ -332,18 +312,18 @@
   "greece": {
     "name": "Greece",
     "places": [
-      6,
-      3,
+      7,
+      4,
       10,
       11,
       5,
       1,
       1,
       5,
-      4,
+      2,
       12,
       1,
-      6
+      7
     ],
     "ratings": [
       "Good with considerations",
@@ -382,10 +362,6 @@
         "https://www.gov.uk/foreign-travel-advice/greece/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/greece-expats"
-      ],
-      [
         "Residence reference",
         "https://www.globalcitizensolutions.com/greece-financially-independent-person-visa/"
       ],
@@ -406,10 +382,10 @@
       1,
       0,
       8,
-      11,
+      12,
       13,
       8,
-      1
+      14
     ],
     "ratings": [
       "Good with considerations",
@@ -426,7 +402,7 @@
       "Good with considerations",
       "Good with considerations",
       "Very good",
-      "Exceptional"
+      "Good with considerations"
     ],
     "route": "Economic solvency may support temporary residence. Remote employment permission remains unresolved.",
     "city": "M\u00e9rida",
@@ -448,10 +424,6 @@
         "https://www.gov.uk/foreign-travel-advice/mexico/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/mexico-expats"
-      ],
-      [
         "Residence reference",
         "https://consulmex.sre.gob.mx/toronto/en/servicesforeigners/visas?view=article&id=233:temporary-resident&catid=53"
       ],
@@ -464,18 +436,18 @@
   "costa-rica": {
     "name": "Costa Rica",
     "places": [
-      11,
       8,
+      7,
       12,
       5,
       13,
       1,
       1,
       6,
-      9,
+      2,
       2,
       8,
-      14
+      1
     ],
     "ratings": [
       "Good with considerations",
@@ -489,10 +461,10 @@
       "Excellent",
       "Excellent",
       "Excellent",
-      "Good with considerations",
+      "Excellent",
       "Very good",
       "Very good",
-      "Requires careful planning"
+      "Exceptional"
     ],
     "route": "Compare Pensionado with the separate foreign-income remote worker programme.",
     "city": "San Jos\u00e9",
@@ -514,10 +486,6 @@
         "https://www.gov.uk/foreign-travel-advice/costa-rica/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/costa-rica-expats"
-      ],
-      [
         "Residence reference",
         "https://www.acnur.org/fileadmin/Documentos/BDL/2009/7261.pdf"
       ],
@@ -530,7 +498,7 @@
   "panama": {
     "name": "Panama",
     "places": [
-      10,
+      11,
       11,
       8,
       9,
@@ -538,10 +506,10 @@
       1,
       6,
       13,
-      7,
+      2,
       14,
       1,
-      11
+      7
     ],
     "ratings": [
       "Good with considerations",
@@ -555,10 +523,10 @@
       "Excellent",
       "Very good",
       "Very good",
-      "Very good",
+      "Excellent",
       "Good with considerations",
       "Exceptional",
-      "Good with considerations"
+      "Excellent"
     ],
     "route": "Pensionado is separate from the shorter remote worker stay, which needs renewal for a full year.",
     "city": "Panama City",
@@ -580,10 +548,6 @@
         "https://www.gov.uk/foreign-travel-advice/panama/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/panama-expats"
-      ],
-      [
         "Residence reference",
         "https://www.migracion.gob.pa/wp-content/uploads/2026/04/PE2.pdf"
       ],
@@ -596,18 +560,18 @@
   "italy": {
     "name": "Italy",
     "places": [
-      5,
-      4,
+      6,
+      6,
       14,
       6,
       2,
       1,
       6,
       2,
-      1,
+      2,
       8,
       8,
-      1
+      7
     ],
     "ratings": [
       "Requires careful planning",
@@ -621,10 +585,10 @@
       "Excellent",
       "Very good",
       "Exceptional",
-      "Exceptional",
+      "Excellent",
       "Good with considerations",
       "Very good",
-      "Exceptional"
+      "Excellent"
     ],
     "route": "Elective residence excludes employment. Remote work requires qualifying professional skills.",
     "city": "Bologna",
@@ -646,10 +610,6 @@
         "https://www.gov.uk/foreign-travel-advice/italy/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/italy-expats"
-      ],
-      [
         "Residence reference",
         "https://conslosangeles.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visa-type/elective-residency-visa/"
       ],
@@ -663,17 +623,17 @@
     "name": "Ecuador",
     "places": [
       9,
-      7,
+      8,
       7,
       8,
       10,
       1,
       1,
       12,
-      12,
+      10,
       9,
       1,
-      14
+      7
     ],
     "ratings": [
       "Very good",
@@ -687,10 +647,10 @@
       "Excellent",
       "Excellent",
       "Very good",
-      "Requires careful planning",
+      "Good with considerations",
       "Good with considerations",
       "Exceptional",
-      "Requires careful planning"
+      "Excellent"
     ],
     "route": "Pension and foreign remote income require different documentation. Verify current thresholds.",
     "city": "Cuenca",
@@ -712,10 +672,6 @@
         "https://www.gov.uk/foreign-travel-advice/ecuador/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/ecuador-expats"
-      ],
-      [
         "Residence reference",
         "https://expatsecuador.com/visas/ecuador-retirement-visa/"
       ],
@@ -728,7 +684,7 @@
   "france": {
     "name": "France",
     "places": [
-      2,
+      4,
       0,
       15,
       1,
@@ -736,7 +692,7 @@
       1,
       0,
       3,
-      1,
+      2,
       5,
       1,
       1
@@ -753,7 +709,7 @@
       "Excellent",
       "Route unconfirmed",
       "Exceptional",
-      "Exceptional",
+      "Excellent",
       "Very good",
       "Exceptional",
       "Exceptional"
@@ -778,10 +734,6 @@
         "https://www.gov.uk/foreign-travel-advice/france/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/france-expats"
-      ],
-      [
         "Residence reference",
         "https://www.service-public.gouv.fr/particuliers/vosdroits/F302?lang=en"
       ],
@@ -795,17 +747,17 @@
     "name": "Indonesia",
     "places": [
       12,
-      10,
+      9,
       4,
       13,
       8,
       12,
       6,
       14,
-      15,
+      11,
       7,
       13,
-      6
+      7
     ],
     "ratings": [
       "Excellent",
@@ -819,7 +771,7 @@
       "Very good",
       "Very good",
       "Good with considerations",
-      "Requires careful planning",
+      "Good with considerations",
       "Very good",
       "Good with considerations",
       "Excellent"
@@ -844,10 +796,6 @@
         "https://www.gov.uk/foreign-travel-advice/indonesia/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/indonesia-expats"
-      ],
-      [
         "Residence reference",
         "https://evisa.imigrasi.go.id/web/visa-selection"
       ]
@@ -864,10 +812,10 @@
       0,
       0,
       7,
-      14,
+      13,
       15,
       8,
-      11
+      7
     ],
     "ratings": [
       "Excellent",
@@ -881,10 +829,10 @@
       "Route unconfirmed",
       "Route unconfirmed",
       "Excellent",
-      "Requires careful planning",
+      "Good with considerations",
       "Requires careful planning",
       "Very good",
-      "Good with considerations"
+      "Excellent"
     ],
     "route": "An e-visa for a short visit does not establish long-term residence or remote work permission.",
     "city": "Da Nang",
@@ -906,10 +854,6 @@
         "https://www.gov.uk/foreign-travel-advice/vietnam/health"
       ],
       [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/vietnam-expats"
-      ],
-      [
         "Residence reference",
         "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt"
       ]
@@ -926,10 +870,10 @@
       12,
       0,
       15,
-      13,
+      14,
       11,
       13,
-      11
+      7
     ],
     "ratings": [
       "Excellent",
@@ -943,10 +887,10 @@
       "Very good",
       "Route unconfirmed",
       "Good with considerations",
-      "Requires careful planning",
       "Good with considerations",
       "Good with considerations",
-      "Good with considerations"
+      "Good with considerations",
+      "Excellent"
     ],
     "route": "SRRV can require a deposit. Remote visa reciprocity and application availability need confirmation.",
     "city": "Dumaguete",
@@ -966,10 +910,6 @@
       [
         "FCDO \u00b7 health",
         "https://www.gov.uk/foreign-travel-advice/philippines/health"
-      ],
-      [
-        "InterNations \u00b7 network",
-        "https://www.internations.org/philippines-expats"
       ],
       [
         "Residence reference",

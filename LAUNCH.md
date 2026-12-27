@@ -380,3 +380,6 @@ Implemented nine-factor profiles for 15 destinations and updated methodology and
 
 ### 2026-12-27 · One Explore filter drawer, private
 Combined profiles and existing sorts. Region, climate, monthly budget and visa controls still feed the original grid. Private desktop and phone run with Southeast Asia and Tropical found 12 matches and showed ranked guides first. Tested switching sorting and reset. Corrected the budget label after the capture to match the pre-existing single-person calculation. Public site unchanged.
+
+## 2026-12-27 · Combined Explore live
+Verified Firebase d133d0e12335b48d on both domains and tested desktop and mobile filters. Revised Masters remain private. See [15-country evidence and remaining release work](ops/explore-release-review.md).
