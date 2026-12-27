@@ -363,3 +363,8 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 ### Private review • destination fit pilot
 - [209-country audit and scoring notes](ops/fit-pilot.md). Pilot cards and existing /methodology section only. No live changes. Other countries retain older ratings.
 - Indonesia 91 pages, Vietnam 91 and Philippines 90. Page 7 shows both scores. All three passed chapter navigation, 38 bookmarks, 55 fillable fields, matching contents and source-link checks. Await feedback on scoring, thresholds and coverage before publication.
+
+### 15-destination rankings • private review only
+- Budget, healthcare, remote-work conditions and balanced costs share a fixed comparison group. The ordering uses World Bank WDI series (CC BY 4.0) from tools/ranking-input. Run python tools/rankings.py to regenerate ordinal positions and relative descriptions. The app consumes no component or composite scores from this calculation. The older pilot is for internal analysis only.
+- 2020 common physician year, 2023 household share of health spending, other inputs 2024. No measurement of insurance access, work permission or neighbourhood safety. Keep local guidance descriptive for residence, climate, social contacts, community, solo travel and mobility. Recheck country guidance and data freshness before publication.
+- Review branch Explore panel, featured destination cards, country overview and existing methodology section. No PDF generation or changes to Firebase, checkout, purchased files or the commercial catalogue. Await owner approval. Any future PDF rollout must replace the old scorecard in the generator first.

@@ -1,4 +1,5 @@
-import {fit} from '../data/destinationFit'
+import {listed,places} from '../data/shortlist'
+import insights from '../data/shortlistNotes.json'
 import {DestinationFit} from './DestinationFit'
 import {six} from '../data/sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
@@ -130,7 +131,8 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   },[country.id,country.name,trackDossierDownload]);
 
   const nomadProfile = getCountryNomadProfile(country);
-  const report=fit(country.id);
+  const report=insights[country.id as keyof typeof insights];
+  const destination=places.find(x=>x.id===country.id);
   const indicator=reviewPlans[country.id];
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
@@ -568,7 +570,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         <span className="text-[11px] text-teal-800 font-bold uppercase tracking-wider block whitespace-nowrap">
                           {report?'Internet use':'Fiber Speed'}
                         </span>
-                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-teal-950 whitespace-nowrap">
+                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-teal-950">
                           {report?report.web+'%':nomadProfile.verifiedInternetMbps+' Mbps'}
                         </span>
                       </div>
@@ -595,10 +597,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         title="Click to open full Healthcare, Emergency & Insurance guide"
                       >
                         <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
-                          {report?'Healthcare fit':indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
+                          {destination?'Healthcare':indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
                         </span>
-                        <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-indigo-950 whitespace-nowrap">
-                          {report?report.metrics[1][1]+'/100':indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
+                        <span className="font-semibold text-sm text-indigo-950 leading-tight whitespace-normal">
+                          {destination?destination.ratings[1]:indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
                         </span>
                       </button>
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
@@ -906,7 +908,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     </div>
                   )}
 
-                  {report ? <DestinationFit report={report} lens={currentPersona==='nomad'?'nomad':'retiree'}/> : (
+                  {listed(country.id) ? <DestinationFit id={country.id}/> : (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-indigo-100/80">
                     <motion.div
                       whileHover={{ y: -3 }}
@@ -1155,7 +1157,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       {(currentPersona === 'nomad'
                         ? [
                             nomadProfile.creatorVibe,
-                            report ? report.metrics[2][2] : `Verified ${nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
+                            report ? report.digital : `Verified ${nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
                             `Coworking hub network: ${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo hotdesk)`,
                             `Remote visa pathway: ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay})`,
                           ]
@@ -1327,13 +1329,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                             : 'Healthcare Access, Emergency Services & Expat Insurance'}
                         </h4>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-teal-100/80 text-teal-900 border border-teal-200">
-                          {report?'Healthcare access and costs':researchChecks ? 'Request an age-specific quote' : currentPersona === 'nomad'
+                          {destination?destination.ratings[1]:researchChecks ? 'Request an age-specific quote' : currentPersona === 'nomad'
                             ? `SafetyWing Nomad Insurance · ~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo`
                             : `Score: ${country.lifestyle.healthcareScore}/100 · ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`}
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                        {report?report.metrics[1][2]:researchChecks ? researchChecks[3] : currentPersona === 'nomad'
+                        {report?report.care:researchChecks ? researchChecks[3] : currentPersona === 'nomad'
                           ? `For remote creators and nomads in ${country.name}, lock-in annual expat policies aren’t required. We recommend SafetyWing Nomad Insurance (~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo) for flexible month-to-month medical, outpatient accidents, and 30-day visits back to your home country.`
                           : `${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess}`}
                       </p>
@@ -1893,10 +1895,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-rose-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
-                        {indicator?.healthShare?'Dating and social life':'Dating Openness Score'}
+                        {destination?'Social life':indicator?.healthShare?'Dating and social life':'Dating Openness Score'}
                       </span>
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-amber-950 mt-1 block">
-                        {indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
+                        {destination?destination.guide[0]:indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
                       </span>
                     </motion.div>
                   </div>
@@ -2302,7 +2304,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               </p>
               <p className="text-[11px] text-slate-500 leading-relaxed pt-1">
                 <strong className="text-slate-700">Update Policy:</strong> {freshness.updatePolicy}{' '}
-                All 0–100 category scores are ReFIREly editorial estimates—not government-issued rankings. Independent publication; not affiliated with any government or consulate.
+                {destination?'Rankings compare the 15 featured destinations. Read the methodology for the indicators and their limits.':'Category scores are ReFIREly editorial estimates.'} Independent publication, unaffiliated with governments.
               </p>
               {/* Unified Global Numbered References & Official Rule Citations */}
               <div className="pt-3 mt-2 border-t border-slate-100">

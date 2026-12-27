@@ -1,51 +1,47 @@
-import React from 'react'
-import {ArrowUpRight, ChevronDown, Compass, Globe2, HeartPulse, MapPin, ShieldCheck, Sun, Wallet, Wifi} from 'lucide-react'
-import {asOf,fit,methods,rule,weights,type Lens} from '../data/destinationFit'
-
-type Report=NonNullable<ReturnType<typeof fit>>
-const palette=['bg-emerald-50 text-emerald-800','bg-rose-50 text-rose-800','bg-sky-50 text-sky-800','bg-indigo-50 text-indigo-800','bg-amber-50 text-amber-900','bg-violet-50 text-violet-800','bg-orange-50 text-orange-800']
-const icons=[Wallet,HeartPulse,Wifi,ShieldCheck,MapPin,Globe2,Sun]
-
-export function DestinationFit({report:r,lens}:{report:Report,lens:Lens}){
- const remote=lens==='nomad'
- return <section id="destination-fit" className="mt-6 overflow-hidden rounded-3xl border border-teal-100 bg-white text-left shadow-sm">
-  <div className="bg-gradient-to-br from-teal-50 via-sky-50 to-indigo-100 p-5 sm:p-7">
-   <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-teal-800"><span className="flex items-center gap-2 uppercase tracking-widest"><Compass size={17}/> Destination fit</span>Research · {asOf}</div>
-   <h2 className="mt-3 text-2xl font-bold tracking-tight text-indigo-950">{remote?'Can I work here for a year?':'Could I retire here?'}</h2>
-   <div className="mt-4 grid gap-4 sm:grid-cols-[auto_1fr] sm:items-center">
-    <div className="flex gap-3">{(['retiree','nomad'] as const).map(k=><div key={k} className={'min-w-28 rounded-2xl border p-3 '+(k===lens?'border-teal-600 bg-teal-700 text-white shadow-sm':'border-white bg-white/80 text-indigo-950')}>
-     <span className="block text-xs font-semibold">{k==='retiree'?'Retiree':'Digital nomad'}</span><strong className="text-3xl tabular-nums">{r[k].score??'—'}</strong> <span className="text-xs">/ 100</span></div>)}</div>
-    <div><div className="mb-1 text-xs font-bold text-indigo-800">Route evidence · {r.routes[remote?1:0]}/100</div><p className="text-sm leading-relaxed text-slate-800">{remote?r.work:r.retire}</p></div>
-   </div>
-   <p className="mt-4 text-xs leading-relaxed text-slate-700"><b>Partial scores · {r[lens].covered}% coverage · limited confidence.</b> Price levels, healthcare, connectivity and route evidence count. The four local assessments below carry no points. Legal access comes first.</p>
-  </div>
-  <div className="grid gap-3 p-4 sm:grid-cols-2 sm:p-6">{r.metrics.map(([label,value,body],i)=>{
-   const Icon=icons[i]
-   return <div key={label} className={'rounded-2xl p-4 '+palette[i]+(i===6?' sm:col-span-2':'')}>
-    <div className="flex items-center justify-between gap-2"><h3 className="flex items-center gap-2 text-sm font-bold"><Icon size={17}/>{label}</h3>{value!=null&&<b className="text-sm">{value}/100</b>}</div>
-    {value!=null&&<div className="my-3 h-1.5 overflow-hidden rounded-full bg-white"><div className="h-full rounded-full bg-current opacity-75" style={{width:value+'%'}}/></div>}
-    <p className="mt-2 text-sm leading-relaxed text-slate-800">{body}</p>
-   </div>
-  })}</div>
-  <details className="border-t border-slate-100 px-5 py-4"><summary className="flex cursor-pointer items-center justify-between text-sm font-semibold text-indigo-800">Calculation, confidence and sources <ChevronDown size={16}/></summary>
-   <p className="my-3 text-sm leading-relaxed">{rule}</p>
-   <p className="text-sm">Personal safety, climate, community and transport lack comparable local measures. Older physician data limit confidence. WDI figures adapted by ReFIREly under <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-   <div className="my-3 flex flex-wrap gap-2">{r.sources.map(([label,url])=><a className="rounded-lg bg-teal-50 p-2 text-xs font-medium text-teal-900 hover:underline" href={url} key={url}>{label} ↗</a>)}</div>
-  </details>
-  <a href="/methodology#fit-method" className="flex items-center gap-2 px-5 pb-5 text-sm font-bold text-teal-800 hover:underline">How the two scores work <ArrowUpRight size={16}/></a>
- </section>
-}
-
+import React,{useState} from 'react'
+import {ArrowUpRight,ChevronDown,Globe2,HeartPulse,Laptop,Wallet,Compass} from 'lucide-react'
+import {ordered,places,priorities,themes,type Place} from '../data/shortlist'
+import './shortlist.css'
+const icons=[Wallet,HeartPulse,Laptop,Compass]
+const tags=['Living costs','Healthcare','Connectivity']
+type Entry=typeof places[number]
+const flag=(id:string)=>'/guide-art/'+id+'.png'
+const images=import.meta.glob<string>('../assets/dossier-covers/*.webp',{eager:true,query:'?url',import:'default'})
+const cover=(id:string)=>images['../assets/dossier-covers/'+id+'.webp']
 export function FitMethod(){
- return <section id="fit-method" className="mb-8 scroll-mt-24 rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 text-slate-800 sm:p-7">
-  <p className="text-xs font-bold uppercase tracking-widest text-teal-800">Destination fit · pilot 01</p>
-  <h2 className="mt-2 text-2xl font-bold text-indigo-950">One destination, two decisions</h2>
-  <p className="my-3 text-sm leading-relaxed">Indonesia, Vietnam and the Philippines · {asOf}. A retiree gives more weight to healthcare. A remote worker gives more to connectivity. The model assumes a one-year stay and does not determine eligibility for a particular passport.</p>
-  <div className="overflow-hidden rounded-xl bg-white shadow-sm"><table className="w-full text-left text-xs sm:text-sm"><thead className="bg-indigo-950 text-white"><tr>{['Factor','Retiree','Nomad'].map(t=><th className="p-2" key={t}>{t}</th>)}</tr></thead><tbody>
-  {weights.map(([name,a,b],i)=><tr key={name} className="border-b border-slate-100"><td className="p-2">{name}{[2,5,6,7].includes(i)?' *':''}</td>{[a,b].map((w,j)=><td key={j} className="p-2 font-semibold text-teal-800">{w}%</td>)}</tr>)}</tbody></table></div>
-  <div className="my-4 space-y-2 text-sm leading-relaxed"><p><b>* Context only.</b> Both scores use 65 of 100 possible weight points. Confidence is limited because four factors remain qualitative and physician counts are from 2021.</p><p>{rule}</p>
-  <p>For a retiree, multiply affordability by 25, healthcare by 20, residence evidence by 15 and connectivity by 5. Divide the sum by 65. Calculations use unrounded inputs. The cutoffs below are editorial assumptions.</p></div>
-  {methods.map(([label,body])=><details className="border-t border-slate-200 py-3" key={label}><summary className="cursor-pointer font-semibold text-indigo-900">{label}</summary><p className="pt-2 text-sm leading-relaxed">{body}</p></details>)}
-  <p className="mt-4 text-xs leading-relaxed">World Bank World Development Indicators · 2024 unless stated. Physicians 2021, out-of-pocket spending 2023. Adapted under <a href="https://creativecommons.org/licenses/by/4.0/" className="underline">CC BY 4.0</a>. Each pilot page links to the underlying series, immigration rules and local sources. Recalculate after a source or rule change. Other destination ratings follow the earlier editorial system.</p>
+ return <section id="fit-method" className="rf-method"><h3>How to read these rankings</h3>
+ <p>Each position compares the same 15 destinations. We use national averages. A city, hospital or specific address may give you a different experience. Small differences in position carry little meaning.</p>
+ <p>For each factor, we combine a practical benchmark (60%) and the share of the other destinations it outranks (40%). We use unrounded values and share positions on exact ties. Descriptions group each individual factor into the first five, middle five and final five. A category position combines factors, so it can differ from any single description.</p>
+ <ul><li>Budget first · 65% affordability, 25% healthcare, 10% connectivity.</li><li>Healthcare first · 25% affordability, 65% healthcare, 10% connectivity.</li><li>Remote work · 40% affordability, 60% connectivity.</li><li>Balanced costs · 50% affordability, 40% healthcare, 10% connectivity.</li></ul>
+ <p>Affordability uses the gap between household purchasing power conversion and the official exchange rate relative to US prices. Lower combined indicators may reflect fewer doctors, higher household spending shares or both. Healthcare gives equal importance to physician supply (capped at two per thousand people) and the share of spending households do not pay directly. Connectivity combines internet use (40%), electricity access (30%) and fixed lines (30%, capped at 30 per hundred people).</p>
+ <p>Physician data are from 2020, direct health spending from 2023 and other series from 2024. We used common years across all destinations. Physician definitions vary. These indicators cannot establish quality of care, service reliability or legal eligibility. Local tips are editorial suggestions. We leave safety, relationships, climate, community, residence and mobility unranked because evidence is uneven.</p>
+ <b>World Bank · World Development Indicators</b><p>{['PA.NUS.PRVT.PP','PA.NUS.FCRF','SH.MED.PHYS.ZS','SH.XPD.OOPC.CH.ZS','IT.NET.USER.ZS','EG.ELC.ACCS.ZS','IT.NET.BBND.P2'].map((k,i)=><React.Fragment key={k}><a href={'https://data.worldbank.org/indicator/'+k}>{['Purchasing power','Exchange rates','Doctors','Direct spending','Internet use','Electricity','Broadband'][i]}</a> · </React.Fragment>)}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · Adapted by ReFIREly</p></section>
+}
+function Details({d}:{d:Entry}){
+ return <div className="rf-detail"><p className="rf-summary">{d.ratings.join(" · ")}</p><div className="rf-ranks">{priorities.map(([label],j)=><div key={label}>{label}<strong>#{d.places[j]} <small>of 15</small></strong></div>)}</div>
+ <div className="rf-notes">{themes.map((t,i)=><div key={t}><b>{t}</b><p>{d.guide[i+1]}</p></div>)}</div></div>
+}
+export function DestinationFit({id}:{id:Place}){
+ const d=places.find(x=>x.id===id)!
+ return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
+}
+export function RankingBoard(){
+ const [lens,setLens]=useState(0),[selection,pick]=useState<Place|null>(null)
+ const list=ordered(lens)
+ const open=(id:Place)=>pick(selection===id?null:id)
+ return <section className="rf-list" id="destination-rankings">
+ <header className="rf-top"><div className="rf-eyebrow"><Globe2 size={15}/> ReFIREly  /  15 destinations</div>
+ <h2>Where would you thrive?</h2><p>Choose what matters most. Open a country to see the trade-offs behind its place.</p>
+ <div className="rf-tabs">{priorities.map(([t],i)=>{const Icon=icons[i];return <button key={t} aria-pressed={lens===i} onClick={()=>{setLens(i);pick(null)}}><Icon size={17}/>{t}</button>})}</div></header>
+ <div aria-live="polite" className="rf-intro"><h3>{priorities[lens][1]}</h3><p>{priorities[lens][2]}</p></div>
+ <div className="rf-winners">{list.slice(0,3).map(d=><button className="rf-hero" key={d.id} aria-expanded={selection===d.id} onClick={()=>open(d.id)}>
+ <span className="rf-photo"><img src={cover(d.id)} alt=""/><b>#{d.places[lens]}</b></span>
+ <span className="rf-content"><strong><img src={flag(d.id)} alt=""/>{d.name}<ArrowUpRight size={18}/></strong>
+ <em>{d.ratings[lens===2?2:lens===1?1:0]}</em><span>{d.guide[0]}</span>
+ <small>{lens===2?d.guide[2]:lens===1?'Compare specialist access locally. National averages do not guarantee insurance coverage.':d.guide[1]}</small></span></button>)}</div>
+ {list.slice(0,3).filter(d=>selection===d.id).map(d=><div key={d.id} className="rf-open"><h3>{d.name} · {d.guide[0]}</h3><Details d={d}/></div>)}
+ <div className="rf-table"><div className="rf-line rf-head"><span>Rank</span><span>Destination</span>{tags.map(t=><span key={t}>{t}</span>)}</div>
+ {list.slice(3).map(d=><div key={d.id}><button className="rf-line" onClick={()=>open(d.id)} aria-expanded={selection===d.id}><b>#{d.places[lens]}</b><strong><img src={flag(d.id)} alt=""/>{d.name}</strong>{d.ratings.map((t,i)=><span key={t}><small>{tags[i]} · </small>{t}</span>)}<ChevronDown size={16}/></button>{selection===d.id&&<Details d={d}/>}</div>)}</div>
+ <details className="rf-about"><summary>Methodology, data years & sources</summary><FitMethod/></details>
  </section>
 }

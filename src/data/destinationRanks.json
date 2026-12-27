@@ -1,0 +1,212 @@
+{
+  "portugal": {
+    "name": "Portugal",
+    "places": [
+      8,
+      7,
+      5,
+      7
+    ],
+    "ratings": [
+      "Higher everyday costs",
+      "Mixed health indicators",
+      "Wider digital access"
+    ]
+  },
+  "spain": {
+    "name": "Spain",
+    "places": [
+      11,
+      3,
+      2,
+      6
+    ],
+    "ratings": [
+      "Higher everyday costs",
+      "Stronger health indicators",
+      "Wider digital access"
+    ]
+  },
+  "thailand": {
+    "name": "Thailand",
+    "places": [
+      4,
+      11,
+      4,
+      4
+    ],
+    "ratings": [
+      "Lower everyday costs",
+      "Lower combined indicators",
+      "Moderate digital access"
+    ]
+  },
+  "colombia": {
+    "name": "Colombia",
+    "places": [
+      3,
+      1,
+      8,
+      1
+    ],
+    "ratings": [
+      "Mid-range prices",
+      "Stronger health indicators",
+      "Narrower digital access"
+    ]
+  },
+  "malaysia": {
+    "name": "Malaysia",
+    "places": [
+      1,
+      5,
+      3,
+      2
+    ],
+    "ratings": [
+      "Lower everyday costs",
+      "Mixed health indicators",
+      "Moderate digital access"
+    ]
+  },
+  "greece": {
+    "name": "Greece",
+    "places": [
+      9,
+      9,
+      6,
+      9
+    ],
+    "ratings": [
+      "Mid-range prices",
+      "Mixed health indicators",
+      "Wider digital access"
+    ]
+  },
+  "mexico": {
+    "name": "Mexico",
+    "places": [
+      12,
+      10,
+      10,
+      13
+    ],
+    "ratings": [
+      "Mid-range prices",
+      "Mixed health indicators",
+      "Moderate digital access"
+    ]
+  },
+  "costa-rica": {
+    "name": "Costa Rica",
+    "places": [
+      13,
+      6,
+      11,
+      8
+    ],
+    "ratings": [
+      "Higher everyday costs",
+      "Stronger health indicators",
+      "Moderate digital access"
+    ]
+  },
+  "panama": {
+    "name": "Panama",
+    "places": [
+      10,
+      12,
+      14,
+      14
+    ],
+    "ratings": [
+      "Mid-range prices",
+      "Lower combined indicators",
+      "Narrower digital access"
+    ]
+  },
+  "italy": {
+    "name": "Italy",
+    "places": [
+      14,
+      4,
+      7,
+      11
+    ],
+    "ratings": [
+      "Higher everyday costs",
+      "Stronger health indicators",
+      "Wider digital access"
+    ]
+  },
+  "ecuador": {
+    "name": "Ecuador",
+    "places": [
+      5,
+      8,
+      12,
+      5
+    ],
+    "ratings": [
+      "Mid-range prices",
+      "Mixed health indicators",
+      "Narrower digital access"
+    ]
+  },
+  "france": {
+    "name": "France",
+    "places": [
+      15,
+      2,
+      9,
+      10
+    ],
+    "ratings": [
+      "Higher everyday costs",
+      "Stronger health indicators",
+      "Wider digital access"
+    ]
+  },
+  "indonesia": {
+    "name": "Indonesia",
+    "places": [
+      6,
+      14,
+      13,
+      12
+    ],
+    "ratings": [
+      "Lower everyday costs",
+      "Lower combined indicators",
+      "Narrower digital access"
+    ]
+  },
+  "vietnam": {
+    "name": "Vietnam",
+    "places": [
+      2,
+      13,
+      1,
+      3
+    ],
+    "ratings": [
+      "Lower everyday costs",
+      "Lower combined indicators",
+      "Moderate digital access"
+    ]
+  },
+  "philippines": {
+    "name": "Philippines",
+    "places": [
+      7,
+      15,
+      15,
+      15
+    ],
+    "ratings": [
+      "Lower everyday costs",
+      "Lower combined indicators",
+      "Narrower digital access"
+    ]
+  }
+}

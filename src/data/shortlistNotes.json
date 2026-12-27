@@ -1,0 +1,17 @@
+{
+  "indonesia": {
+    "web": 73,
+    "digital": "In 2024, 72.8% used the internet, 99.9% had electricity and there were 4.9 fixed broadband lines per 100 people. For video calls, favour a wired connection with mobile backup.",
+    "care": "For frequent specialist visits, start near a referral hospital in southern Bali. A cheaper home on another island can add flights and overnight stays."
+  },
+  "vietnam": {
+    "web": 84,
+    "digital": "In 2024, 84.2% used the internet, 100.0% had electricity and there were 23.7 fixed broadband lines per 100 people. For video calls, favour a wired connection with mobile backup.",
+    "care": "A city base reduces dependence on transfers for consultations. Ask for a written breakdown of diagnostics, specialist fees and the deposit for admission."
+  },
+  "philippines": {
+    "web": 67,
+    "digital": "In 2024, 67.3% used the internet, 94.8% had electricity and there were 7.1 fixed broadband lines per 100 people. For video calls, favour a wired connection with mobile backup.",
+    "care": "If you need regular procedures, compare travel time to a Cebu hospital with the extra cost and uncertainty of a ferry transfer. Include the cost of an accompanying person."
+  }
+}

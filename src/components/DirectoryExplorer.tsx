@@ -1,3 +1,4 @@
+import {RankingBoard} from './DestinationFit'
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -1398,6 +1399,10 @@ export const DirectoryExplorer: React.FC = () => {
           </motion.div>
         )}
 
+        <details className="mb-7 rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-4">
+          <summary className="cursor-pointer font-bold text-indigo-950">Rank 15 destinations by budget, healthcare or remote work</summary>
+          <RankingBoard/>
+        </details>
         {/* Directory Grid */}
         <div>
           {filteredCountries.length === 0 ? (

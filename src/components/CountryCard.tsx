@@ -1,3 +1,4 @@
+import {places} from '../data/shortlist'
 import {reviewPlans} from '../data/reviewBudgets';
 import {six} from '../data/sixReviews'
 import React from 'react';
@@ -59,6 +60,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
     dossierDisplayCurrency,
   } = useApp();
 
+  const ranked=places.find(p=>p.id===country.id);
   const saved = isCountrySaved(country.id);
   const compared = isCountryCompared(country.id);
   const travelLeisureScore = getCountryTravelLeisureScore(country);
@@ -162,6 +164,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
 
   // Clean, understated secondary metric line that adapts to active sort without loud boxes
   const renderKeySummaryRow = () => {
+    if (ranked && ['travel-leisure-desc','dating-nightlife-desc'].includes(sortBy)) return <p className="text-xs text-slate-700">{ranked.guide[sortBy==='travel-leisure-desc'?6:4]}</p>
     if (sortBy === 'travel-leisure-desc') {
       return (
         <div className="flex items-center justify-between gap-2 text-[11px] text-slate-600 pt-1.5 border-t border-slate-100">
@@ -365,6 +368,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
               </div>
             )}
 
+            {ranked ? <>{['Costs','Healthcare','Connectivity'].map((t,j)=><div key={t} className="rounded-lg bg-teal-50 px-2 py-1.5 text-[11px] text-teal-900"><b>{t}</b><div>{ranked.ratings[j]}</div></div>)}</> : <>
             {/* Metric 2: Healthcare */}
             <div className="px-2 py-1.5 rounded-lg bg-slate-50/90 border border-slate-200/75">
               <div className="flex items-center justify-between text-[10px] font-medium text-slate-500">
@@ -400,6 +404,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
                 <span className="text-slate-400 font-normal text-[10px]">/100</span></>}
               </div>
             </div>
+            </>}
           </div>
 
           {/* Clean Visa Pathway & Income Row */}
