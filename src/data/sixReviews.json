@@ -273,9 +273,9 @@
     "name": "Italy",
     "landmark": "Rialto Bridge, Venice",
     "currency": "EUR",
-    "residence": "The Los Angeles consulate excludes income from work for elective residence. It asks for evidence of independent resources and tax records. Confirm the applicant’s consulate, housing documents and requirements for a spouse.",
-    "remote": "New York distinguishes independent digital nomads from employees working remotely. Its guidance targets highly specialised work. Check experience, qualifications, employer evidence and insurance separately.",
-    "check": "The New York page dates its EUR 24,789 example to 2024. Verify the current statutory calculation before publishing a number. Never apply that example to elective residence.",
+    "residence": "Elective residence is for people who can support themselves without working. The Los Angeles consulate asks for substantial, stable independent resources, such as pensions or rent, with tax records. It excludes earnings from work. Use the checklist of your own consular district.",
+    "remote": "Italy distinguishes self-employed digital nomads from remote employees. Both routes require highly specialised work. New York describes a legal income test based on three times the healthcare contribution exemption threshold. Check the filing-year calculation, qualifications, experience, lodging and insurance.",
+    "check": "An elective residence visa does not authorise remote work. Choose the route before accepting a contract. Confirm arrival formalities and the residence permit deadline with the local immigration office.",
     "visa": "Independent income",
     "cities": [
       {
@@ -287,7 +287,7 @@
         "text": "Choose a named town before quoting rent. Compare winter heating and access to a railway station, hospital and pharmacy. Check driving needs outside town."
       }
     ],
-    "costCheck": "Collect current local rental ranges from the revenue agency’s OMI zone data and cross-check contract type. Verify health registration by permit and region, plus pension treaty treatment.",
+    "costCheck": "Compare furnished and unfurnished contracts on the same street. Ask for the annual building accounts and winter heating bills before making an offer.",
     "emergency": "118",
     "safety": "Call 118 for an ambulance. Check local health enrolment and private cover separately. Visitor health cards alone cannot establish long-term eligibility. Watch belongings at stations.",
     "refs": [
@@ -306,6 +306,22 @@
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/italy/safety-and-security"
+      },
+      {
+        "label": "WHO health spending · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=ITA"
+      },
+      {
+        "label": "UNODC homicide rate · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=ITA"
+      },
+      {
+        "label": "Population by sex · WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=ITA"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/italy/individual/residence"
       }
     ],
     "limits": [
@@ -317,16 +333,32 @@
       300,
       1300,
       210
+    ],
+    "overview": "In Lecce, test the walk from a possible apartment to the market during a hot afternoon. In Abruzzo, check the winter timetable between the town and the nearest hospital. Compare both with a rail-connected base in Tuscany before choosing a long lease.",
+    "tax": "For most of the tax year, civil residence, domicile or physical presence can independently establish Italian tax residence. Count partial days and review personal and family ties. Check individual and municipality eligibility before relying on a pension concession.",
+    "pros": [
+      "Regional markets and distinct local food traditions",
+      "Rail-linked towns and historic centres",
+      "Choice of inland and coastal climates"
+    ],
+    "healthShare": "23.6%",
+    "homicideRate": "0.57",
+    "ratio": 104.6,
+    "checks": [
+      "Compare a USD 950 long-lease allowance with USD 1300 for furnished accommodation. Test both against like-for-like offers. These are planning limits, not quoted rents.",
+      "Elective residence is for people who can support themselves without working. The Los Angeles consulate asks for substantial, stable independent resources, such as pensions or rent, with tax records. It excludes earnings from work. Use the checklist of your own consular district.",
+      "For most of the tax year, civil residence, domicile or physical presence can independently establish Italian tax residence. Count partial days and review personal and family ties. Check individual and municipality eligibility before relying on a pension concession.",
+      "Call 118 for an ambulance. Check local health enrolment and private cover separately. Visitor health cards alone cannot establish long-term eligibility. Watch belongings at stations. Request a quote for your age, renewal terms, pre-existing conditions and direct billing."
     ]
   },
   "ecuador": {
     "name": "Ecuador",
     "landmark": "Quito and El Panecillo",
     "currency": "USD",
-    "residence": "Hold the inherited USD 1,380 pension figure. Obtain the current Jubilado rule, wage reference, proof of pension and dependant additions directly from the issuing authority before offering an eligibility calculation.",
-    "remote": "Ecuador Travel describes foreign income of three unified basic salaries per month over the prior three months, or 36 per year. Confirm the applicable wage and the evidence of foreign work at filing.",
-    "check": "Keep the remote rentista calculation separate from retirement. A tourist entry allowance depends on the passport and cannot establish long-stay or work eligibility.",
-    "visa": "Check wage rule",
+    "residence": "For retirement planning, the 2026 Expat Ecuador guide uses a lifetime pension of three unified basic salaries (SBU). At USD 482 per SBU that is USD 1,446 monthly. This is a dated example. Confirm the filing-year wage, pension certification and additional dependant amounts directly with the issuing office.",
+    "remote": "The tourism authority describes a separate remote-worker route. Document foreign income of at least three SBU per month for the previous three months or 36 SBU over a year. Confirm the current wage, eligible nationality and insurance before applying.",
+    "check": "A pension and income from working abroad require different documentation. Map your visa expiry, renewal deadline and permitted absences before booking onward travel.",
+    "visa": "Lifetime pension · verify current SBU",
     "cities": [
       {
         "name": "Cuenca",
@@ -337,7 +369,7 @@
         "text": "Price an annual coastal rental separately from holiday lets. Check building charges, air conditioning, water supply and access to specialist care."
       }
     ],
-    "costCheck": "INEC recorded a national basic family basket of USD 838.28 in November 2026. It is a household reference. Do not divide it into a single retiree budget or add rent without inspecting the basket.",
+    "costCheck": "The national household basket is a benchmark for a specified household. Price your own quantities at a market and supermarket. Include medicines, delivery fees and the cost of occasional trips to a larger city.",
     "emergency": "911",
     "safety": "Review current regional security restrictions before travel. Ask the insurer about evacuation and hospital guarantees. SBU means the unified basic salary used by the official guidance.",
     "refs": [
@@ -360,6 +392,30 @@
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/ecuador/safety-and-security"
+      },
+      {
+        "label": "Jubilado · practitioner guidance",
+        "url": "https://expatsecuador.com/visas/ecuador-retirement-visa/"
+      },
+      {
+        "label": "Ecuador Legal · wage history",
+        "url": "https://www.ecuadorlegalonline.com/laboral/salario-basico-unificado/"
+      },
+      {
+        "label": "WHO health spending · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=ECU"
+      },
+      {
+        "label": "UNODC homicide rate · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=ECU"
+      },
+      {
+        "label": "Population by sex · WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=ECU"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/ecuador/individual/residence"
       }
     ],
     "limits": [
@@ -371,15 +427,31 @@
       200,
       820,
       120
+    ],
+    "overview": "Compare Cuenca’s riverside neighbourhoods with the lower altitude of Salinas. Visit at the time of year you expect to stay, test the route to specialist care and ask about power and internet backup before signing a lease.",
+    "tax": "Count presence and sporadic absences under the Ecuadorian rules. Check both the fiscal year and any applicable rolling period, economic interests and family ties. Foreign pension and remote earnings can require different treaty analysis.",
+    "pros": [
+      "US dollar transactions",
+      "Highland and Pacific coast options",
+      "Public markets and a strong artisan tradition"
+    ],
+    "healthShare": "30.9%",
+    "homicideRate": "45.72",
+    "ratio": 100.6,
+    "checks": [
+      "Compare a USD 600 long-lease allowance with USD 820 for furnished accommodation. Test both against like-for-like offers. These are planning limits, not quoted rents.",
+      "For retirement planning, the 2026 Expat Ecuador guide uses a lifetime pension of three unified basic salaries (SBU). At USD 482 per SBU that is USD 1,446 monthly. This is a dated example. Confirm the filing-year wage, pension certification and additional dependant amounts directly with the issuing office.",
+      "Count presence and sporadic absences under the Ecuadorian rules. Check both the fiscal year and any applicable rolling period, economic interests and family ties. Foreign pension and remote earnings can require different treaty analysis.",
+      "Review current regional security restrictions before travel. Ask the insurer about evacuation and hospital guarantees. SBU means the unified basic salary used by the official guidance. Request a quote for your age, renewal terms, pre-existing conditions and direct billing."
     ]
   },
   "france": {
     "name": "France",
     "landmark": "Paris and the Seine",
     "currency": "EUR",
-    "residence": "Service Public lists EUR 18,023.34 net annually for a single visitor residence card applicant. Its page was verified on 1 December 2026. Confirm the amount at filing and distinguish the entry visa from renewal.",
-    "remote": "The visitor route requires a commitment against working in France. A self-employed applicant should investigate the entrepreneur or liberal profession route and demonstrate a viable activity. Employees need a separate review.",
-    "check": "Check acceptable evidence, medical insurance, housing, dependants and any nationality-specific rules. Never substitute the site’s inherited US-dollar conversion for the official euro figure.",
+    "residence": "The French public service lists EUR 18,023.34 in annual net resources for a single visitor, about EUR 1,501.95 per month. This is a dated benchmark for the visitor permit. Check the current threshold and household evidence with the consulate. Provide insurance and undertake not to work.",
+    "remote": "Visitor status does not grant work rights. For an independent activity, check the entrepreneur or profession libérale route, qualifications and economic viability. Employees should verify a route that permits their actual working arrangement.",
+    "check": "Confirm whether a long-stay visa needs online validation or a separate residence application. Keep proof of housing, income and insurance for renewal.",
     "visa": "EUR 18,023.34 net/year",
     "cities": [
       {
@@ -391,7 +463,7 @@
         "text": "Use local transit tariffs. As a separate Paris-region example, 40 full-price metro rides at EUR 2.55 cost EUR 102. Forty bus or tram rides at EUR 2.05 cost EUR 82. Airport exceptions apply."
       }
     ],
-    "costCheck": "Annual amount divided by 12 and rounded to cents. Compare long-term rents by dwelling size. Account for building charges, supplementary healthcare and applicable pension treaties.",
+    "costCheck": "Compare like-sized homes with the same energy rating. Check which service charges are included. Model supplementary health insurance and any car you would need outside the city.",
     "emergency": "112",
     "safety": "Use 112 for emergencies. Verify reimbursement and registration before budgeting out-of-pocket costs. Keep bags secure on public transport and in stations.",
     "refs": [
@@ -418,6 +490,22 @@
       {
         "label": "Safety",
         "url": "https://www.gov.uk/foreign-travel-advice/france/safety-and-security"
+      },
+      {
+        "label": "WHO health spending · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=FRA"
+      },
+      {
+        "label": "UNODC homicide rate · WDI 2023",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=FRA"
+      },
+      {
+        "label": "Population by sex · WDI 2024",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=FRA"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/france/individual/residence"
       }
     ],
     "limits": [
@@ -429,6 +517,22 @@
       350,
       1650,
       230
+    ],
+    "overview": "A village in the Dordogne and a flat near a Montpellier tram stop can have similar rents and very different monthly costs. Compare heating, car use and access to a regular doctor. Try an ordinary week of shopping and appointments without a rental car.",
+    "tax": "A household home or principal stay, professional activity or centre of economic interests can establish French tax domicile. Check treaty rules for public and private pensions separately before estimating net income.",
+    "pros": [
+      "Urban tram and rail networks",
+      "Diverse regional cuisines and climates",
+      "Choice of village and city lifestyles"
+    ],
+    "healthShare": "9.3%",
+    "homicideRate": "1.34",
+    "ratio": 106.3,
+    "checks": [
+      "Compare a USD 1250 long-lease allowance with USD 1650 for furnished accommodation. Test both against like-for-like offers. These are planning limits, not quoted rents.",
+      "The French public service lists EUR 18,023.34 in annual net resources for a single visitor, about EUR 1,501.95 per month. This is a dated benchmark for the visitor permit. Check the current threshold and household evidence with the consulate. Provide insurance and undertake not to work.",
+      "A household home or principal stay, professional activity or centre of economic interests can establish French tax domicile. Check treaty rules for public and private pensions separately before estimating net income.",
+      "Use 112 for emergencies. Verify reimbursement and registration before budgeting out-of-pocket costs. Keep bags secure on public transport and in stations. Request a quote for your age, renewal terms, pre-existing conditions and direct billing."
     ]
   }
 }

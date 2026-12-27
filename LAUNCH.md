@@ -344,3 +344,9 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 - Published Mexico 90 pages, Costa Rica 89 and Panama 83 v1.0. Owner approved. Removed the review marker from each cover and confirmed all other page text was unchanged. No real payment or refund. Approved INR 999, USD 17.49 and EUR 17.49. Public catalogue and six companion PDF downloads matched, checkout health enabled. Guest offer endpoints required authentication. All nine storage objects denied anonymous requests and matched the uploaded bytes.
 - Firebase 01a298bb5356fa38 serves the nine registered covers extracted from the corresponding Master files. Checked the deployed WebP bytes. [Future cover and permissions process](ops/dossier-release-standard.md).
 - Cloud Storage policy read back with a permanent standard PDF viewer condition. Earlier bindings preserved. No personalisation folders newly authorised. No paid end-to-end purchase tested in this release.
+
+### Italy, Ecuador and France • owner review
+- Firebase b94de71d27515ea9 published the three country updates and matching covers. Pricing replaces Scout & Hop in the main menu. The Scout page remains available.
+- Private Masters only, Italy 88 pages, Ecuador 82 and France 83. Checked 14 chapters, 35 bookmarks and 55 form fields per country plus companion pagination. Await owner approval before commercial publication.
+- Model budgets are illustrative. Ecuador's 2026 pension example uses two secondary sources because the ministry page was unavailable. Recheck the filing-year wage before relying on it. Do not infer clearance of all legacy text from the source review.
+- Future batches follow the [demand ranking guidance](ops/dossier-release-standard.md).

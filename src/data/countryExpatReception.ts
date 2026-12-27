@@ -744,7 +744,7 @@ const CURATED_RECEPTION_PROFILES: Record<string, CuratedCountryReceptionSeed> = 
     generalAttitude:
       'In smaller towns, southern villages (*Mezzogiorno*), and local neighborhood trattorias, Italians can show extraordinary, family-like generosity to foreigners who embrace local food, slower rhythms, and Italian language. Conversely, Venice, Florence, and Rome face acute tourist fatigue, and parts of Italy exhibit blunt social bias toward non-European migrants.',
     whereLocalsAreWelcoming: [
-      'Rural regions like Abruzzo, Puglia, Umbria, Calabria, and Sicily actively welcome retirees under the 7% flat-tax regime to revitalize depopulating towns.',
+      'In smaller towns, local associations and markets offer regular opportunities to meet neighbours. Pension concessions have separate eligibility rules.',
       'Showing sincere curiosity about regional recipes, wine, and dialects melts reserve fast.',
     ],
     currentFrictionAndSensitivities: [

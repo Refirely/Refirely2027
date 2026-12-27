@@ -1277,7 +1277,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
           'Born in post-WWII Rome, celebrated worldwide for achieving pure silky decadence without a single drop of heavy cream.',
         flavorProfile: 'Rich, creamy egg yolk emulsion, salty-sharp Pecorino bite, crispy savory pork jowl, spicy pepper warmth.',
         vegetarianFriendly: false,
-        vegetarianAlternative: 'Cacio e Pepe (made purely with Pecorino Romano cheese, black pepper, and pasta water—100% vegetarian).',
+        vegetarianAlternative: 'Ask whether the cheese uses animal rennet. Pasta with tomato, basil and olive oil is another option when prepared without meat stock.',
         typicalCostUSD: 14,
         typicalCostLocalCurrency: '€13.00',
         bestAuthenticPlaces: [
@@ -1396,7 +1396,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
         'Italian supermarket and fresh market produce (tomatoes, cheeses, cold cuts) is remarkably inexpensive and peerless in quality. Many expat retirees cook lunch at home and head out for aperitivo and trattoria dinners.',
       waterSafety: 'Generally Safe from Tap',
       waterDetails:
-        'Italian municipal tap water is 100% safe to drink. Rome is famous for its historic "Nasoni" public drinking fountains running continuous ice-cold spring water throughout the city.',
+        'Use designated drinking fountains and check local water advisories. Avoid outlets marked acqua non potabile.',
       eatingOutHygieneScore: 96,
       hygieneGuidance:
         'Food hygiene standards are strictly enforced under EU regulations and the Italian NAS food inspection bureau.',

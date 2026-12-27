@@ -191,7 +191,7 @@ function SsrShell({ children }: { children: React.ReactNode }) {
             <a href="/fire-calculator" className="hover:text-indigo-600">FIRE Calculator</a>
             <a href="/visa-check" className="hover:text-indigo-600">Visa Check</a>
             <a href="/compare" className="hover:text-indigo-600">Compare</a>
-            <a href="/scout" className="hover:text-indigo-600">Scout &amp; Hop</a>
+            <a href="/pricing" className="hover:text-indigo-600">Pricing</a>
             <a href="/expats" className="hover:text-indigo-600">Expat Mentors</a>
             <a href="/iq-quiz" className="hover:text-indigo-600">Freedom IQ Quiz</a>
           </nav>

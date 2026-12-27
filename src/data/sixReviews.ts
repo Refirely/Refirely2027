@@ -16,14 +16,15 @@ export function applyReview(c:Country):Country {
  const r=six[c.id]
  if(!r)return c
  const b=scenario(c.id)
- return {...c, overview:r.overview??c.overview,pros:r.pros??c.pros,tagline:c.id==="panama"?"From the capital’s waterfront to the highlands of Chiriquí":c.tagline,sources:r.refs, demographics:{...c.demographics,femalesPer100Males:r.ratio??c.demographics.femalesPer100Males},
+ const extra:Partial<Country>=c.id==='italy'?{tagline:'From the limestone streets of Lecce to the hill towns of Tuscany'}:c.id==='ecuador'?{tagline:'Andean cities, Pacific beaches and a dollar-based budget',cons:['Discuss altitude with your clinician before staying in Cuenca','Check current local security alerts and road conditions','Verify backup power before arranging remote work']}:c.id==='france'?{tagline:'Village markets, rail links and southern city life'}:{}
+ return {...c, overview:r.overview??c.overview,pros:r.pros??c.pros,tagline:c.id==="panama"?"From the capital’s waterfront to the highlands of Chiriquí":c.tagline,sources:r.refs,...extra, demographics:{...c.demographics,femalesPer100Males:r.ratio??c.demographics.femalesPer100Males},
  lifestyle:{...c.lifestyle,expatCommunitySize:r.tax?'Check local groups in the chosen city':c.lifestyle.expatCommunitySize,publicHealthcareAccess:c.id==='costa-rica'?r.check:'Verify enrolment, waiting periods and any contribution with the local health authority.',
  healthcareSummary:r.safety}, costOfLiving:{...c.costOfLiving,monthlyBudgetSingleUSD:b.single,monthlyBudgetCoupleUSD:b.couple,
  rent1BedCenterUSD:b.rent,rent1BedOutsideUSD:b.rent-150,utilitiesMonthlyUSD:b.services,healthcareMonthlyUSD:b.health,
  mealInexpensiveUSD:Math.round(b.meals/10),groceriesIndex:0},
  visa:{...c.visa,taxStatus:r.tax??c.visa.taxStatus,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
  keyRequirements:[r.residence,r.remote],pathwayToPR:r.check},
- topCities:c.topCities.map((x,i)=>({...x,monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
+ topCities:c.topCities.map((x,i)=>({...x,...(c.id==='italy'&&i===0?{vibe:'Baroque towns and olive groves',highlight:'Compare local services and year-round transport in each municipality'}:{}),monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
 }
 export const sixPlans=Object.fromEntries(Object.keys(records).map(id=>{
  const r=six[id]!,b=scenario(id)

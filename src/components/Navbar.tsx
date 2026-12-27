@@ -90,7 +90,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     { view: 'dossiers', label: 'Dossiers', isActive: currentView === 'dossiers' || currentView === 'dossier-pdf', badge: 'New' },
     { view: 'compare', label: 'Compare', isActive: currentView === 'compare' },
     { view: 'fire-calculator', label: 'FIRE', isActive: currentView === 'fire-calculator' },
-    { view: 'scout', label: 'Scout & Hop', isActive: currentView === 'scout' },
+    { view: 'pricing', label: 'Pricing', isActive: currentView === 'pricing' },
     { view: 'visa-check', label: 'Visa Check', isActive: currentView === 'visa-check' },
     { view: 'community', label: 'Expats', isActive: currentView === 'community' || currentView === 'public-profile' },
     { view: 'iq-quiz', label: 'Freedom IQ', isActive: currentView === 'iq-quiz' },
@@ -522,12 +522,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
               FIRE &amp; Runway Calculator
             </button>
             <button
-              onClick={() => handleNav('scout')}
+              onClick={() => handleNav('pricing')}
               className={`text-left px-3 py-2 rounded-lg text-sm font-medium ${
-                currentView === 'scout' ? 'bg-indigo-50 text-indigo-950 font-bold' : 'text-slate-700 hover:bg-slate-50'
+                currentView === 'pricing' ? 'bg-indigo-50 text-indigo-950 font-bold' : 'text-slate-700 hover:bg-slate-50'
               }`}
             >
-              Scout &amp; Hop Planner
+              Pricing
             </button>
             <button
               onClick={() => handleNav('visa-check')}

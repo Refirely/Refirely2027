@@ -5,3 +5,7 @@ Register the approved artwork with `python tools/register-dossier-cover.py count
 The private bucket's commerce-standard-dossier-pdfs binding allows commerce-live-api read access to PDFs under editions/ in none, preview and contents paths. There is no expiry. Portugal v2.5 is excluded. Keep drafts and customer material outside these paths. File naming alone does not prove publication approval. Do not grant additional per-file permissions for ordinary releases covered by this rule.
 
 Place only approved files under editions/{country}/{version}/{kind}/{sha256}.pdf. Compare hashes with the release manifest, confirm anonymous access is denied and verify the active Cloud Run identity and storage policy. Confirm the current prices and publish through the revision-checked product catalogue. Verify downloads and pricing from the public website. This permission does not authorize payments or refunds.
+
+## Choosing the next countries
+
+Recommend destinations in descending order of demand among retirees and digital nomads. Keep that order in the proposed research and release queue. Show the evidence for each audience separately, including date, geography and confidence. Prefer recent retirement residence and remote-worker permit statistics, supplemented by search interest and comparable site activity excluding tests. Account for differences in availability and exposure. Do not present sparse activity or editorial judgement as a measured ranking. Exclude already published titles from the next batch.

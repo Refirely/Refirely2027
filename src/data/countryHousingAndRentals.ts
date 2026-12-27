@@ -1154,7 +1154,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     `• Keep a digital PDF copy of your signed lease, landlord’s ID, and registered tax receipt on cloud storage—essential for opening local bank accounts and visa renewals.`,
   ];
 
-  if (['colombia','malaysia','greece','mexico','costa-rica','panama'].includes(country.id)) {
+  if (['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id)) {
     // The default generator invents district names and transport connections.
     // Retain the planning amounts without implying verified local listings.
     const locations = six[country.id] ? country.topCities.map(x=>x.name) : country.id === 'colombia'
