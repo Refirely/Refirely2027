@@ -1552,7 +1552,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
 
   indonesia: {
     countryId: 'indonesia',
-    countryName: 'Indonesia (Bali)',
+    countryName: 'Indonesia',
     cuisineHeadline: 'Aromatic Spice Pastes, Warung Plates & Island Classics',
     culinaryTraditionsOverview: 'Indonesian cuisine varies widely by island, uniting steamed rice with aromatic sambals, coconut milk curries, grilled satay, and neighborhood warung dishes.',
     routines: [

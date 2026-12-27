@@ -1522,11 +1522,11 @@ const baseCountries: Country[] = [
   },
   {
     id: 'indonesia',
-    name: 'Indonesia (Bali)',
+    name: 'Indonesia',
     code: 'ID',
     flag: '🇮🇩',
     region: 'Southeast Asia',
-    capital: 'Jakarta (Bali: Denpasar)',
+    capital: 'Jakarta',
     currency: 'Indonesian Rupiah (IDR)',
     currencySymbol: 'Rp',
     language: 'Indonesian & Balinese (English widely spoken in Bali tourism hubs)',

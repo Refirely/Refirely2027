@@ -45,6 +45,7 @@ const COMMON_COUNTRY_ALIASES: Record<string, string> = {
   'vietnam': 'VN',
   'czechia': 'CZ',
   'czech republic': 'CZ',
+  'indonesia': 'ID',
   'indonesia (bali)': 'ID',
   'tanzania (zanzibar)': 'TZ',
   'french polynesia (tahiti)': 'PF',

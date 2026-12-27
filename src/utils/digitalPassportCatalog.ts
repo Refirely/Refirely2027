@@ -432,6 +432,7 @@ const COUNTRY_NAME_TO_ISO2_ALIASES: Record<string, string> = {
   'czech republic': 'CZ',
   turkey: 'TR',
   'turkey (turkiye)': 'TR',
+  'indonesia': 'ID',
   'indonesia (bali)': 'ID',
   bonaire: 'BQ',
 };
