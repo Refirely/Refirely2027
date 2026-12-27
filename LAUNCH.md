@@ -350,3 +350,8 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 - Private Masters only, Italy 88 pages, Ecuador 82 and France 83. Checked 14 chapters, 35 bookmarks and 55 form fields per country plus companion pagination. Await owner approval before commercial publication.
 - Model budgets are illustrative. Ecuador's 2026 pension example uses two secondary sources because the ministry page was unavailable. Recheck the filing-year wage before relying on it. Do not infer clearance of all legacy text from the source review.
 - Future batches follow the [demand ranking guidance](ops/dossier-release-standard.md).
+
+### 27 December 2026 • Italy, Ecuador and France v1.0 published
+- Owner approved all three. Firestore production publication revision 2 at 03:08:31 UTC on existing Firebase b94de71d27515ea9. Standard read permission reused. No IAM change.
+- Only the review label changed in Master text. All 9 private object downloads matched digests and rejected anonymous downloads. All six public sample endpoints matched release files. Live checkout enabled, catalogue amounts INR 999 / USD 17.49 / EUR 17.49, guest offers 401. No payment or paid entitlement test.
+- Editorial follow-up for future editions. Food chapters run 13 pages in Portugal, 10 in Italy and 5 in France and Ecuador. Review depth of local dishes, markets and allergies. Keep all 14 chapters without enforcing equal page counts.
