@@ -433,3 +433,10 @@ Brazil, Croatia, Cyprus, Mauritius and Uruguay stay private pending owner approv
 ## Billing default live · 27 December 2026
 
 Firebase release 1798361768874000 (d68bdbcbc8a80169). All 18 public checks passed across both hosts including the checkout bundle. Editable device time-zone suggestion from IANA zone.tab with aliases. India fallback, account-specific manual selection in session storage. Tested five zones, UTC fallback and separate users locally. Server quote required on changes. No signed-in purchase test or payment. No changes to the private queue.
+
+## Twenty live dossiers · 27 December 2026
+
+Owner approved Brazil, Croatia, Cyprus, Mauritius and Uruguay. Firebase 070806181809e05f, release 1798362832085000, previous d68bdbcbc8a80169. All five rendered overviews passed the approved planning-entry checks. All 58 public route, artwork and bundle checks passed on apex and www. Related destination text now uses the same budgets.
+
+The five new v1.0 products were committed together at 09:15:35 UTC with create-only conditions. The existing 14 catalogue products plus standalone Portugal stayed in place. INR 499, USD 9.99 and EUR 9.99. All 15 price cases passed locally. The public catalogue matched each offer. Verified ten public sample files by SHA-256 and all 15 stored files by authenticated readback and anonymous denial. Existing service permissions only. All five unsigned offer requests returned HTTP 401. No charge, refund or purchase entitlement created. Paid customer delivery through My Library was not exercised.
+Live browser checks passed for each new dossier at desktop or mobile width, including the 83-page label, enabled sign-in to purchase and both sample controls.
