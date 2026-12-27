@@ -1,3 +1,4 @@
+import {fit} from '../src/data/destinationFit'
 import {reviewPlans} from '../src/data/reviewBudgets'
 import {INITIAL_COUNTRIES} from '../src/data/countries'
 import {SHORT_TERM_VISA_DATABASE} from '../src/data/shortTermVisas'
@@ -28,4 +29,5 @@ data.countryHealthcare=getCountryHealthcareProfile(c)
 import {getCountryNomadProfile} from '../src/data/countryNomadProfiles'
 data.countryNomadProfiles=getCountryNomadProfile(c)
 data.review=reviewPlans[c.id]
+data.fit=fit(c.id)
 console.log(JSON.stringify(data))

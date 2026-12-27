@@ -359,3 +359,7 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 ### 27 December 2026 • store covers and Southeast Asia
 - Published approved teal sale marker on shared store covers and updated Indonesia, Vietnam and Philippines country guides. Firebase e820500c6b80ada5. All 16 site, bundle and artwork checks passed across both domains. No new checkout products.
 - Private Masters Indonesia 84 pages, Vietnam 84 and Philippines 83. Each passed 14 chapter links, 35 bookmarks, 55 reopened worksheet fields and synced companion contents. Final review and rights signoff pending. See [research and limitations](ops/indonesia-vietnam-philippines.md).
+
+### Private review • destination fit pilot
+- [209-country audit and scoring notes](ops/fit-pilot.md). Pilot cards and existing /methodology section only. No live changes. Other countries retain older ratings.
+- Indonesia 91 pages, Vietnam 91 and Philippines 90. Page 7 shows both scores. All three passed chapter navigation, 38 bookmarks, 55 fillable fields, matching contents and source-link checks. Await feedback on scoring, thresholds and coverage before publication.

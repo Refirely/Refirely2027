@@ -1,3 +1,5 @@
+import {fit} from '../data/destinationFit'
+import {DestinationFit} from './DestinationFit'
 import {six} from '../data/sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { SPAIN_USD_PER_EUR } from '../data/spainCosts';
@@ -128,6 +130,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   },[country.id,country.name,trackDossierDownload]);
 
   const nomadProfile = getCountryNomadProfile(country);
+  const report=fit(country.id);
   const indicator=reviewPlans[country.id];
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
@@ -412,7 +415,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               <div className="flex items-center gap-2.5 text-indigo-950 font-semibold">
                 <span className="inline-flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200/70">
                   <Wifi className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>{nomadProfile.verifiedInternetMbps} Mbps</span>
+                  <span>{report?report.web+'% online':nomadProfile.verifiedInternetMbps+' Mbps'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 bg-violet-50 px-2.5 py-1 rounded-lg border border-violet-200/70">
                   <Laptop className="w-3.5 h-3.5 text-violet-600" />
@@ -529,7 +532,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
 
                   <p className="text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs">
                     {currentPersona === 'nomad'
-                      ? `Verified remote work infrastructure, short-term furnished living burn ($${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`
+                      ? `Remote work plan with furnished housing ($${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`
                       : country.tagline}
                   </p>
                 </div>
@@ -563,10 +566,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
                       <div>
                         <span className="text-[11px] text-teal-800 font-bold uppercase tracking-wider block whitespace-nowrap">
-                          Fiber Speed
+                          {report?'Internet use':'Fiber Speed'}
                         </span>
                         <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-teal-950 whitespace-nowrap">
-                          {nomadProfile.verifiedInternetMbps} <span className="text-xs font-sans font-normal text-slate-500">Mbps</span>
+                          {report?report.web+'%':nomadProfile.verifiedInternetMbps+' Mbps'}
                         </span>
                       </div>
                     </>
@@ -592,10 +595,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         title="Click to open full Healthcare, Emergency & Insurance guide"
                       >
                         <span className="text-[11px] text-indigo-800 font-bold uppercase tracking-wider block group-hover:underline whitespace-nowrap">
-                          {indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
+                          {report?'Healthcare fit':indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
                         </span>
                         <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-indigo-950 whitespace-nowrap">
-                          {indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
+                          {report?report.metrics[1][1]+'/100':indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
                         </span>
                       </button>
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
@@ -903,7 +906,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     </div>
                   )}
 
-                  {/* Empirical Core Metrics Grid - 4-Color Luminous Cards */}
+                  {report ? <DestinationFit report={report} lens={currentPersona==='nomad'?'nomad':'retiree'}/> : (
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-indigo-100/80">
                     <motion.div
                       whileHover={{ y: -3 }}
@@ -979,6 +982,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       </span>
                     </motion.div>
                   </div>
+                  )}
                 </div>
 
                 {/* NOMAD LENS EXCLUSIVE: WORK & CREATOR INFRASTRUCTURE */}
@@ -1012,12 +1016,12 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           </span>
                         </div>
                         <h3 className="text-xl sm:text-2xl font-extrabold text-slate-900">
-                          Fiber Speeds, Coworking Hubs &amp; Remote Livability
+                          Connectivity and working conditions
                         </h3>
                       </div>
                       <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-indigo-50 border border-indigo-200/80 rounded-xl text-xs font-bold text-indigo-950 shrink-0">
                         <Zap className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                        <span>{nomadProfile.internetReliability}</span>
+                        <span>{report?'National · 2024':nomadProfile.internetReliability}</span>
                       </div>
                     </div>
 
@@ -1026,13 +1030,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <div className="p-4 rounded-2xl bg-gradient-to-br from-indigo-50/90 to-white border border-indigo-200/80 shadow-2xs">
                         <div className="flex items-center gap-1.5 text-indigo-900 mb-1">
                           <Wifi className="w-4 h-4 text-indigo-600" />
-                          <span className="text-[11px] font-bold uppercase tracking-wider">Fiber Download</span>
+                          <span className="text-[11px] font-bold uppercase tracking-wider">{report?'Internet use':'Fiber Download'}</span>
                         </div>
                         <div className="font-mono text-2xl font-extrabold text-indigo-950">
-                          {nomadProfile.verifiedInternetMbps} <span className="text-xs font-sans font-normal text-slate-500">Mbps</span>
+                          {report?report.web+'%':nomadProfile.verifiedInternetMbps+' Mbps'}
                         </div>
                         <span className="text-[11px] text-indigo-700/80 font-medium mt-0.5 block">
-                          {nomadProfile.internetReliability}
+                          {report?'National · 2024':nomadProfile.internetReliability}
                         </span>
                       </div>
 
@@ -1129,7 +1133,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 )}
 
                 {/* Recharts Radar Comparison: Country vs. Global Benchmark */}
-                {indicator?.healthShare ? <section className="rounded-3xl bg-teal-50 p-6 text-slate-800"><h3 className="text-lg font-bold">National indicators</h3><p className="my-3">In 2023 households paid {indicator.healthShare} of current health spending out of pocket. Individual bills depend on coverage and treatment.</p><p>{country.id==='vietnam'?'No recent homicide observation in this series.':`In ${country.id==='indonesia'?2022:2023} there were ${indicator.homicideRate} intentional homicides per 100,000 residents.`} Check local travel advice for the specific district and route.</p><p className="mt-3 text-sm">World Bank WDI · <a className="underline" href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">WHO</a> and <a className="underline" href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5">UNODC</a> · rounded · <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section> : <CountryRadarComparison country={country} />}
+                {report ? null : indicator?.healthShare ? <section className="rounded-3xl bg-teal-50 p-6 text-slate-800"><h3 className="text-lg font-bold">National indicators</h3><p className="my-3">In 2023 households paid {indicator.healthShare} of current health spending out of pocket. Individual bills depend on coverage and treatment.</p><p>{country.id==='vietnam'?'No recent homicide observation in this series.':`In ${country.id==='indonesia'?2022:2023} there were ${indicator.homicideRate} intentional homicides per 100,000 residents.`} Check local travel advice for the specific district and route.</p><p className="mt-3 text-sm">World Bank WDI · <a className="underline" href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">WHO</a> and <a className="underline" href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5">UNODC</a> · rounded · <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section> : <CountryRadarComparison country={country} />}
 
                 {/* Pros & Cons Balanced Summary */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -1151,7 +1155,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       {(currentPersona === 'nomad'
                         ? [
                             nomadProfile.creatorVibe,
-                            `Verified ${nomadProfile.verifiedInternetMbps} Mbps fiber download speeds (${nomadProfile.internetReliability})`,
+                            report ? report.metrics[2][2] : `Verified ${nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
                             `Coworking hub network: ${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo hotdesk)`,
                             `Remote visa pathway: ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay})`,
                           ]
@@ -1323,13 +1327,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                             : 'Healthcare Access, Emergency Services & Expat Insurance'}
                         </h4>
                         <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-teal-100/80 text-teal-900 border border-teal-200">
-                          {researchChecks ? 'Request an age-specific quote' : currentPersona === 'nomad'
+                          {report?'Healthcare access and costs':researchChecks ? 'Request an age-specific quote' : currentPersona === 'nomad'
                             ? `SafetyWing Nomad Insurance · ~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo`
                             : `Score: ${country.lifestyle.healthcareScore}/100 · ~$${country.costOfLiving.healthcareMonthlyUSD}/mo`}
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 mt-1 max-w-2xl leading-relaxed">
-                        {researchChecks ? researchChecks[3] : currentPersona === 'nomad'
+                        {report?report.metrics[1][2]:researchChecks ? researchChecks[3] : currentPersona === 'nomad'
                           ? `For remote creators and nomads in ${country.name}, lock-in annual expat policies aren’t required. We recommend SafetyWing Nomad Insurance (~$${nomadProfile.travelMedicalInsuranceRecommendation.estimatedMonthlyUSD}/mo) for flexible month-to-month medical, outpatient accidents, and 30-day visits back to your home country.`
                           : `${country.lifestyle.healthcareSummary} ${country.lifestyle.publicHealthcareAccess}`}
                       </p>

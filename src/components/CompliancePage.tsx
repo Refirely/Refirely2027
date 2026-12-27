@@ -1,3 +1,4 @@
+import {FitMethod} from './DestinationFit'
 import React from 'react';
 import {
   COMPLIANCE_BUSINESS_INFO,
@@ -285,6 +286,7 @@ export const CompliancePage: React.FC<CompliancePageProps> = ({
                 </div>
               )}
 
+              {page.id==='methodology' && <FitMethod/>}
               {/* Policy Sections */}
               <div className="space-y-8">
                 {page.sections.map(section => (

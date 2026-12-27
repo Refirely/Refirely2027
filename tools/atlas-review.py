@@ -97,6 +97,9 @@ if cid=='thailand':
    else:row=new
   return rows+[row]
 
+fit=data.get('fit')
+if fit:
+ ignore.update(['expatCommunitySize','verifiedInternetMbps','internetSpeedMbps','internetReliability','difficultyRating'])
 def build(entries):
  global b,toc
  import io
@@ -111,6 +114,26 @@ def build(entries):
  def section(i,title,desc,arr):
   article(i,title,arr,desc,desc)
  section(2,'Getting your bearings','Climate, local life and a shortlist of cities',pairs(overview=c['overview'],capital=c['capital'],language=c['language'],currency=c['currency'],climate=c['climate'],localLife=c['lifestyle'],advantages=c['pros'],tradeOffs=c['cons'],cities=c['topCities']))
+ if fit:
+  start(2,'Destination fit')
+  heading('Destination fit','How the evidence changes the decision for a retiree and a remote worker. Scores cover 65% of the full model. They describe planning conditions, not a personal match.')
+  for k,(persona,label) in enumerate([('retiree','Retiree'),('nomad','Digital nomad')]):
+   x=46+266*k
+   box(x,204,254,104,palette[k][1],12)
+   txt(x+16,230,label,13,navy,'Bold')
+   txt(x+16,272,str(fit[persona]['score'])+' / 100',27,palette[k][0],'Display')
+   txt(x+16,294,'Partial score    /    limited confidence',10,muted,'Body')
+  txt(46,351,'What contributes to the score',17,navy,'Display')
+  for i,(label,value) in enumerate([(a,v) for a,v,_ in fit['metrics'] if v!=None]+[('Retirement route',fit['routes'][0]),('Remote work route',fit['routes'][1])]):
+   y=378+i*38
+   txt(46,y+11,label,11,ink,'Bold')
+   box(213,y,284,12,'#E1E9EB',5)
+   if value:box(213,y,2.84*value,12,palette[i%4][0],5)
+   txt(565,y+11,str(value),12,navy,'Bold','right')
+  steps(598,[('Retiring here',fit['retire']),('Working here',fit['work']),('Why the score is partial','Safety, climate, community and mobility account for the other 35%. Read the local advice before comparing the totals.')],step=75)
+  end()
+  article(2,'Everyday decisions',[(label+('   /   '+str(v)+' points' if v!=None else ''),[text]) for label,v,text in fit['metrics']],'National evidence and neighbourhood choices. Reviewed '+fit['asOf']+'.')
+  article(2,'How we calculate fit',[('Weights by persona',[', '.join(a+' '+str(row[i])+'%' for a,*row in fit['weights']) for i in range(2)]),('Reading the result',[fit['rule']])]+[(a,[t]) for a,t in fit['methods']]+[('Evidence and limitations',['World Bank WDI, CC BY 4.0. Data adapted by ReFIREly. Common year 2024 except physicians (2021) and household health spending (2023). Editorial thresholds are planning assumptions. The route score measures documentation only.'])],'Weights below are shown in order, first retirees and then digital nomads.')
  if clearing:article(2,'National indicators',pairs(healthSpending=review['healthShare']+' of current health expenditure was paid out of pocket by households in 2023. Your bill depends on treatment and cover. This figure does not measure hospital quality.',personalSafety='No recent homicide observation in this series. Check current district and route advice.' if cid=='vietnam' else review['homicideRate']+' intentional homicides per 100,000 residents in '+('2022' if cid=='indonesia' else '2023')+'. This national measure cannot predict safety for a particular neighbourhood or a solo traveller.',sources='WHO and UNODC via World Bank World Development Indicators. SH.XPD.OOPC.CH.ZS and VC.IHR.PSRC.P5. Rounded by ReFIREly. CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'))
  section(3,'Entry and residence','Visas, eligibility and permitted activities',pairs(residence=c['visa'],entryOptions=data['visas'],ageRules=data['countryDossierDetails'].get('ageEligibilityGuide',[])))
  special('Retirement and FIRE','These examples use the country budget for one adult. They exclude tax, portfolio fees and changes in purchasing power.',4,'Monthly expenses, annual spending and savings targets')
@@ -146,6 +169,8 @@ def build(entries):
  section(12,'Questions before you move','Practical questions from the country guide',blocks(data['countryFaqs'],'Questions'))
  for i in range(5):form(i)
  refs=data['countryDossierDetails']['references'] if extra or clearing else data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]
+ if fit:
+  refs=list(refs)+[dict(domain='Destination fit',title=label,url=url) for label,url in fit['sources'] if not any(r['url']==url for r in refs)]
  for j in range(0,len(refs),7):
   start(14,'Source directory','Research links and planning assumptions' if not j else None)
   heading('Source directory','Select a source to open it. Confirm current requirements before acting on an estimate or rule.')
