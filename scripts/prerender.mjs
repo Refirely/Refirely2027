@@ -160,9 +160,21 @@ function main() {
   let visaCorridorCount = 0;
   let profileCount = 0;
 
+  const assets = fs.readdirSync(path.join(distDir, 'assets'));
+  const routeChunks = { '/explore': 'DirectoryExplorer', '/dossiers': 'DossiersStorefrontPage' };
   for (const route of routes) {
     const { html: renderedHtml, head } = render(route.urlPath);
     let pageHtml = injectHeadMetadata(originalTemplateHtml, head);
+    const match = /^\/(country|dossier)\/([a-z0-9-]+)$/.exec(route.urlPath);
+    const chunk = match ? (match[1] === 'country' ? 'CountryDossier' : 'CountryDossierPdfPage') : routeChunks[route.urlPath];
+    const routeJs = chunk && assets.find(file => file.startsWith(chunk + '-') && file.endsWith('.js'));
+    const cover = match && fs.existsSync(path.join(cwd,'src/assets/dossier-covers',match[2]+'.webp'))
+      && assets.find(file => file.startsWith(match[2]+'-') && file.endsWith('.webp'));
+    const hints = [
+      cover && `<link rel="preload" as="image" href="/assets/${cover}" fetchpriority="high">`,
+      routeJs && `<link rel="modulepreload" crossorigin href="/assets/${routeJs}">`
+    ].filter(Boolean).join('\n');
+    if (hints) pageHtml = pageHtml.replace('</head>', hints + '\n</head>');
     pageHtml = injectRootHtml(pageHtml, renderedHtml);
     writeRouteHtml(distDir, route, pageHtml);
 

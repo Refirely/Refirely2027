@@ -467,7 +467,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                   src={activeHeroSrc}
                   alt={`${country.name} — ${photoConfig.landmarkLabel}`}
                   referrerPolicy="no-referrer"
-                  loading="eager"
+                  loading="eager" fetchPriority="high"
                   onError={() => setHeroPhotoAttempt(prev => prev + 1)}
                   className="absolute inset-0 w-full h-full object-cover object-center"
                 />

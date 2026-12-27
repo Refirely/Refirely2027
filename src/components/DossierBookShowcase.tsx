@@ -216,7 +216,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
               src={activeCoverSrc}
               alt={`${country.name} Dossier Cover`}
               referrerPolicy="no-referrer"
-              loading={isStandalone ? 'eager' : 'lazy'}
+              loading={isStandalone ? 'eager' : 'lazy'} fetchPriority={isStandalone ? 'high' : 'auto'} decoding="async"
               onError={() => setPhotoAttempt(prev => prev + 1)}
               className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-700"
               style={{

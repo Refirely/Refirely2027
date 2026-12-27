@@ -35,16 +35,8 @@ export default defineConfig(({mode, isSsrBuild}) => {
               manualChunks(id) {
                 if (!id.includes('node_modules')) return undefined;
                 if (id.includes('firebase')) return 'vendor-firebase';
-                if (id.includes('jspdf') || id.includes('html2canvas')) return 'vendor-pdf';
-                if (
-                  id.includes('recharts') ||
-                  id.includes('d3-') ||
-                  id.includes('react-simple-maps') ||
-                  id.includes('world-atlas') ||
-                  id.includes('topojson')
-                ) {
-                  return 'vendor-charts';
-                }
+                // Let the bundler split charts and PDF tools at their route boundaries.
+                // Forcing them into vendor groups also pulled runtime helpers into startup.
                 if (id.includes('motion') || id.includes('framer-motion')) return 'vendor-motion';
                 if (id.includes('lucide-react')) return 'vendor-icons';
                 if (id.includes('react-dom') || id.includes('/react/') || id.includes('scheduler')) {

@@ -19,7 +19,7 @@ import {
   Plane, Heart, Users, ArrowDownAZ, ArrowUpZA, Laptop, Waves, Mountain, CloudSun, Palmtree, Share2
 } from 'lucide-react';
 import type { SortByType } from '../types';
-import exploreHavensHeroImg from '../assets/images/explore_havens_hero_1797505245337.jpg';
+import exploreHavensHeroImg from '../assets/images/explore-havens.webp';
 
 const REGION_CHIPS: Array<{
   value: string;
@@ -950,11 +950,11 @@ export const DirectoryExplorer: React.FC = () => {
             <div className="lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] lg:min-h-full bg-slate-900">
               {!heroImgFailed ? (
                 <img
-                  src={exploreHavensHeroImg}
+                  src={exploreHavensHeroImg} decoding="async"
                   alt="Expat neighbors strolling along a sunlit Mediterranean coastal promenade past outdoor cafe terraces and palm trees overlooking turquoise sea"
                   referrerPolicy="no-referrer"
                   onError={() => setHeroImgFailed(true)}
-                  className="w-full h-full object-cover object-center lg:absolute lg:inset-0"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
               ) : (
                 <div className="w-full h-full lg:absolute lg:inset-0 bg-gradient-to-br from-teal-900 via-slate-900 to-indigo-900" />

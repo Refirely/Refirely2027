@@ -1,7 +1,7 @@
 import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
 import { AppView } from '../context/AppContext';
-import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
+let schemaRevision = 0;
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
 import {
   PUBLIC_SITE_ORIGIN,
@@ -305,12 +305,13 @@ function updateAlternateLinks(url: string) {
   }
 }
 
-function updateStructuredDataJsonLd(
+async function updateStructuredDataJsonLd(
   origin: string,
   currentView: AppView,
   selectedCountry?: Country | null,
   allCountries?: Country[]
 ) {
+  const revision = ++schemaRevision;
   document.getElementById('schema-jsonld')?.remove();
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
   if (!scriptEl) {
@@ -325,6 +326,9 @@ function updateStructuredDataJsonLd(
     return;
   }
   if (currentView === 'country-detail' && selectedCountry) {
+    scriptEl.textContent = '{}';
+    const {getCountryGastronomyProfile} = await import('../data/countryFoodAndGastronomy');
+    if (revision !== schemaRevision || !scriptEl.isConnected) return;
     const countryUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
     const singleBudget = selectedCountry.costOfLiving.monthlyBudgetSingleUSD;
     const coupleBudget = selectedCountry.costOfLiving.monthlyBudgetCoupleUSD;
@@ -1133,7 +1137,8 @@ export function updatePageSeo(
   updateMultiColoredFavicon(currentView);
 
   // Update Schema.org JSON-LD Structured Data
-  updateStructuredDataJsonLd(origin, currentView, selectedCountry, allCountries);
+  void updateStructuredDataJsonLd(origin, currentView, selectedCountry, allCountries)
+    .catch(() => { /* A failed optional schema chunk must not interrupt navigation. */ });
 }
 
 export function updatePublicProfileSeo(memberAccount: { id: string; username?: string; profile: import('../types').UserProfile }) {
