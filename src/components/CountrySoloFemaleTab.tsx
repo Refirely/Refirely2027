@@ -1,3 +1,4 @@
+import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
 import React from 'react';
 import { motion } from 'motion/react';
@@ -193,10 +194,10 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
               Street-Level Micro-Locations
             </span>
             <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
-              {['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id) ? 'Before you book a stay in' : 'Vetted Safe Neighborhoods for Solo Women in'} {country.name}
+              {['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id) ? 'Before you book a stay in' : 'Vetted Safe Neighborhoods for Solo Women in'} {country.name}
             </h3>
             <p className="text-xs text-slate-500 mt-1">
-              {['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id) ? 'Check the exact address, evening transport and building access before committing.' : 'Specific residential pockets chosen for street lighting, elevator/concierge housing, transit ease, and calm late-night ambiance.'}
+              {['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id) ? 'Check the exact address, evening transport and building access before committing.' : 'Specific residential pockets chosen for street lighting, elevator/concierge housing, transit ease, and calm late-night ambiance.'}
             </p>
           </div>
           {onNavigateTab && (

@@ -1,3 +1,4 @@
+import fiveEditions from './fiveEditions.json'
 import { Country } from '../types';
 
 export interface PartnerExpectationItem {
@@ -165,6 +166,26 @@ function detectCulturalZone(country: Country): CulturalZone {
 export function getCountryDatingAndLifestyleProfile(
   country: Country
 ): CountryDatingAndLifestyleProfile {
+
+  const edition = fiveEditions[country.id as keyof typeof fiveEditions]
+  if (edition) return {
+    countryId:country.id,countryName:country.name,culturalArchetype:'Meeting people through shared interests',
+    courtshipPace:'Agree on a comfortable pace together.',ageGapNorms:'Avoid assumptions about age or intentions.',
+    billSplittingNorm:'Discuss the bill before ordering.',popularAppsAndVenues:edition.social,
+    datingStyleOverview:'A first meeting in a busy public place gives both people room to decide whether to meet again.',
+    partnerExpectations:[
+      {dimension:'Communication',headline:'Agree on a plan',detail:'Confirm the meeting point and return transport. Ask which language feels comfortable.'},
+      {dimension:'Privacy',headline:'Ask before posting',detail:'Agree before sharing photographs, names or location tags.'}
+    ],
+    normalVsNotNormal:[{completelyNormal:'Changing plans with notice',notNormalRedFlag:'Pressure to meet in an isolated place',contextNote:'Decline a last-minute change if you cannot arrange a safe return.'}],
+    dosList:['Share your plans with a trusted contact.','Keep your own way home.','Ask before initiating physical contact.'],
+    dontsList:['Never transfer money to someone you just met.','Keep documents and banking codes private.'],
+    scamPreventionTips:[
+      {scamName:'An urgent bill',riskLevel:'High Vigilance',howItWorks:'A new contact asks for money to cover an emergency and insists on secrecy.',howToProtectYourself:'Stop the transfer, verify independently and contact your bank if you already paid.'},
+      {scamName:'A venue switch',riskLevel:'Standard Precaution',howItWorks:'An introduction leads to a venue with unclear charges.',howToProtectYourself:'Read the price list, keep your card in sight and leave if pressured.'}
+    ],
+    assetAndLegalProtectionNote:'Before sharing a lease, buying property or guaranteeing a loan, get independent advice on your obligations.'
+  }
   const zone = detectCulturalZone(country);
   const name = country.name;
   const city = country.topCities[0]?.name || country.capital;

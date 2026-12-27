@@ -1,3 +1,4 @@
+import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { spainFoodUSD, spainMonthly } from './spainCosts';
 import { Country } from '../types';
@@ -1869,6 +1870,11 @@ export function getCountryGastronomyProfile(country: Country): CountryGastronomy
  if(!r)return value
  const b=scenario(country.id)
 
+ const edition=fiveEditions[country.id as keyof typeof fiveEditions]
+ if(edition){
+   value.cuisineHeadline='A first taste of '+country.name
+   value.culinaryTraditionsOverview=edition.dishes.map((dish,i)=>dish+' · '+edition.kitchen[i]).join(' ')
+ }
  const meal=Math.round(b.meals/10)
  value.expatHurdles=value.expatHurdles.map(h=>({...h,
   workaroundTip:/[$€]\d/.test(h.workaroundTip)?'Confirm the unit price, serving size and service charge before ordering.':h.workaroundTip,

@@ -803,7 +803,7 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
 
 for(const [id,r] of Object.entries(six)){
  if(!r) continue
- if(['indonesia','vietnam','philippines'].includes(id)){
+ if(['indonesia','vietnam','philippines','brazil','cyprus','croatia','uruguay','mauritius'].includes(id)){
   SHORT_TERM_VISA_DATABASE[id]=['visit','residence','remote'].map((kind,i)=>({
     id:id+'-'+kind, name:['Short visit by passport',id==='philippines'?'SRRV Classic':id==='indonesia'?'Senior residence':'Longer stays','Remote work eligibility'][i],
     category:i===0?'Tourist & Scouting Stay':'Temporary Visitor (VLS)',

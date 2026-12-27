@@ -1,3 +1,4 @@
+import fiveEditions from '../data/fiveEditions.json'
 import { Country } from '../types';
 import { getCountryHealthcareProfile } from './countryHealthcare';
 
@@ -864,6 +865,22 @@ const DIALING_CODES_BY_REGION_OR_ID: Record<string, string> = {
 };
 
 export function getCountryEmergencyHelpProfile(country: Country): CountryEmergencyHelpProfile {
+
+  const edition = fiveEditions[country.id as keyof typeof fiveEditions]
+  if (edition) {
+    const notes = 'Give the town, street, nearest landmark and a callback number.'
+    const englishSupport = 'Language availability varies'
+    return {
+      countryId: country.id, countryName: country.name, englishStatus: englishSupport,
+      englishOverview: 'Save your address in the local language. Ask a bystander to translate if necessary.',
+      helplines: [
+        {service:'Ambulance & Medical ER',number:edition.emergency,notes,englishSupport},
+        {service:'Police',number:edition.police,notes,englishSupport},
+        {service:'Fire Brigade',number:edition.fire,notes,englishSupport}
+      ],
+      dialing:{internationalDialCode:edition.code,fromLocalMobile:'Use the short number directly.',fromLocalLandline:'If calling from a hotel, ask reception for an outside line.',fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',voipAndNoSimWarning:'Use the phone dialler. Do not rely on messaging apps for emergency calls.'}
+    }
+  }
   const curated = CURATED_EMERGENCY_NUMBERS[country.id.toLowerCase()];
   const hc = getCountryHealthcareProfile(country);
   const dialCode = DIALING_CODES_BY_REGION_OR_ID[country.id.toLowerCase()] || '+CountryCode';
@@ -918,7 +935,7 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
           const dialStr = p === a ? p : `${p} or ${a}`;
           return `Dial ${dialStr} directly without adding ${curated.code}. On most GSM networks, universal emergency numbers connect even without call balance (keep an active local/roaming eSIM if unlocked).`;
         })(),
-        fromLocalLandline: ['thailand','greece','malaysia','colombia','italy','france','ecuador','indonesia','vietnam','philippines'].includes(country.id)
+        fromLocalLandline: ['thailand','greece','malaysia','colombia','italy','france','ecuador','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id)
           ? 'Ask reception to help place the call. Give the hotel name, street address and room number. Do not assume dispatch can see your location.'
           : `Dial the short emergency code directly with zero trunk or city area prefix. Hotel front-desk landlines automatically transmit your exact street address to municipal dispatch.`,
         fromInternationalRoaming:

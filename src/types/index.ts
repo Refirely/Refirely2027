@@ -72,7 +72,7 @@ export interface TopCity {
 export interface ShortTermVisaOption {
   id: string;
   name: string;
-  category: 'Tourist & Scouting Stay' | 'Digital Nomad & Remote Work' | 'Temporary Visitor (VLS)' | 'Extended Trial Entry';
+  category: 'Tourist & Scouting Stay' | 'Digital Nomad & Remote Work' | 'Temporary Visitor (VLS)' | 'Extended Trial Entry' | 'Visitor (V)';
   duration: string;
   financialRequirement: string;
   incomeThresholdUSD: number;

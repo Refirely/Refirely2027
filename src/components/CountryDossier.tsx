@@ -1,3 +1,4 @@
+import fiveEditions from '../data/fiveEditions.json'
 import {life,sexRatio} from '../data/lifestyle'
 import {listed,places} from '../data/shortlist'
 import insights from '../data/shortlistNotes.json'
@@ -134,6 +135,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const nomadProfile = getCountryNomadProfile(country);
   const report=insights[country.id as keyof typeof insights];
   const destination=places.find(x=>x.id===country.id);
+  const edition = fiveEditions[country.id as keyof typeof fiveEditions]
   const indicator=reviewPlans[country.id];
   const researchChecks=reviewPlans[country.id]?.checks;
   const incomeTest=({malaysia:'Tech USD 36,000/year · Non-tech USD 60,000/year',colombia:'Check 3 current statutory monthly minimum wages',greece:'EUR 3,500 net per month plus family additions'} as Record<string,string>)[country.id];
@@ -418,7 +420,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               <div className="flex items-center gap-2.5 text-indigo-950 font-semibold">
                 <span className="inline-flex items-center gap-1 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-200/70">
                   <Wifi className="w-3.5 h-3.5 text-indigo-600" />
-                  <span>{report?report.web+'% online':nomadProfile.verifiedInternetMbps+' Mbps'}</span>
+                  <span>{report?report.web+'% online':edition?'Test at address':nomadProfile.verifiedInternetMbps+' Mbps'}</span>
                 </span>
                 <span className="inline-flex items-center gap-1 bg-violet-50 px-2.5 py-1 rounded-lg border border-violet-200/70">
                   <Laptop className="w-3.5 h-3.5 text-violet-600" />
@@ -572,7 +574,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {report?'Internet use':'Fiber Speed'}
                         </span>
                         <span className="font-mono tabular-nums text-lg sm:text-xl font-extrabold text-teal-950">
-                          {report?report.web+'%':nomadProfile.verifiedInternetMbps+' Mbps'}
+                          {report?report.web+'%':edition?'Test at address':nomadProfile.verifiedInternetMbps+' Mbps'}
                         </span>
                       </div>
                     </>
@@ -601,7 +603,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {destination?'Healthcare':indicator?.healthShare?'Out of pocket · 2023':'Healthcare →'}
                         </span>
                         <span className="font-semibold text-sm text-indigo-950 leading-tight whitespace-normal">
-                          {destination?destination.ratings[1]:indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
+                          {destination?destination.ratings[1]:edition?'Care guide':indicator?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
                         </span>
                       </button>
                       <div className="hidden sm:block w-px h-9 bg-indigo-100" />
@@ -654,7 +656,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {
                 id: 'soloFemale',
                 label: 'Solo Female Travelers',
-                title: ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
+                title: ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
               },
               {
                 id: 'emergency',
@@ -777,12 +779,12 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <p>{reviewPlans[country.id]!.plan}</p>
  <p>These are ReFIREly planning limits, including illustrative rents, meals and health reserves. Get current quotes before choosing a neighbourhood or insurance plan. Dollar amounts are rounded.</p>
  <p>{reviewPlans[country.id]!.note}</p>
- {researchChecks && <div className="grid gap-3 md:grid-cols-2">{researchChecks.map((text,i)=><section key={i} className="rounded-xl border border-teal-100 bg-white/90 p-4"><h4 className="font-bold text-teal-900 mb-1">{['Testing your rent budget','Choosing a residence route','Local rules','Comparing medical cover'][i]}</h4><p>{text}</p></section>)}</div>}
+ {researchChecks && <div className="grid gap-3 md:grid-cols-2">{researchChecks.map((text,i)=><section key={i} className="rounded-xl border border-teal-100 bg-white/90 p-4"><h4 className="font-bold text-teal-900 mb-1">{(edition ? ['Neighbourhood trial','Transport fares','Budget assumptions','Residence','Tax planning','Medical help','Meeting people'] : ['Testing your rent budget','Choosing a residence route','Local rules','Comparing medical cover'])[i]}</h4><p>{text}</p></section>)}</div>}
  {six[country.id] && <>
  <p><strong>Working remotely · </strong>{six[country.id]!.remote}</p>
  {six[country.id]!.cities.map(city=><p key={city.name}><strong>{city.name} · </strong>{city.text}</p>)}
  <p>{six[country.id]!.costCheck}</p><p><strong>Emergency help · {six[country.id]!.emergency}</strong> {six[country.id]!.safety}</p>
- <p>City and neighbourhood amounts are spending scenarios. Confirm rents, clinic fees and insurance directly. Research reviewed 26 December 2026.</p></>}
+ <p>City and neighbourhood amounts are spending scenarios. Confirm rents, clinic fees and insurance directly. Research reviewed {edition ? 27 : 26} December 2026.</p></>}
  <div className="flex flex-wrap gap-3">{reviewPlans[country.id]!.refs.map(r=><a href={r.url} key={r.url} className="text-indigo-700 underline font-semibold">{r.label}</a>)}</div>
  </aside>}
  {country.id==='spain'&&<aside className="mt-5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 shadow-sm">
@@ -918,13 +920,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
-                        {indicator?.homicideRate?(country.id==='indonesia'?'Homicides / 100k · 2022':country.id==='vietnam'?'Homicides / 100k':'Homicides / 100k · 2023'):'Safety Index'}
+                        {edition?'Police':indicator?.homicideRate?(country.id==='indonesia'?'Homicides / 100k · 2022':country.id==='vietnam'?'Homicides / 100k':'Homicides / 100k · 2023'):'Safety Index'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-emerald-950 mt-1">
-                        {indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
+                        {edition?edition.police:indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
                       </div>
                       <span className="text-[11px] text-emerald-700/80 font-medium mt-0.5 block">
-                        Global Peace metric
+                        {edition?'Local emergency line':'Global Peace metric'}
                       </span>
                     </motion.div>
 
@@ -935,13 +937,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800 block">
-                        {indicator?.healthShare?'Walkability':'Walkability Score'}
+                        {edition?'Ambulance':indicator?.healthShare?'Walkability':'Walkability Score'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-indigo-950 mt-1">
-                        {indicator?.healthShare?'Check locally':country.lifestyle.walkabilityScore+'/100'}
+                        {edition?edition.emergency:indicator?.healthShare?'Check locally':country.lifestyle.walkabilityScore+'/100'}
                       </div>
                       <span className="text-[11px] text-indigo-700/80 font-medium mt-0.5 block">
-                        Town center accessibility
+                        {edition?'Medical emergency':'Town center accessibility'}
                       </span>
                     </motion.div>
 
@@ -1036,7 +1038,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           <span className="text-[11px] font-bold uppercase tracking-wider">{report?'Internet use':'Fiber Download'}</span>
                         </div>
                         <div className="font-mono text-2xl font-extrabold text-indigo-950">
-                          {report?report.web+'%':nomadProfile.verifiedInternetMbps+' Mbps'}
+                          {report?report.web+'%':edition?'Test at address':nomadProfile.verifiedInternetMbps+' Mbps'}
                         </div>
                         <span className="text-[11px] text-indigo-700/80 font-medium mt-0.5 block">
                           {report?'National · 2024':nomadProfile.internetReliability}
@@ -1158,7 +1160,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       {(currentPersona === 'nomad'
                         ? [
                             nomadProfile.creatorVibe,
-                            report ? report.digital : `Verified ${nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
+                            edition ? edition.remote : report ? report.digital : `Verified ${edition?'Test at address':nomadProfile.verifiedInternetMbps+' Mbps'} fiber download speeds (${nomadProfile.internetReliability})`,
                             `Coworking hub network: ${nomadProfile.coworkingDensity} (~$${nomadProfile.coworkingMonthlyUSD}/mo hotdesk)`,
                             `Remote visa pathway: ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay})`,
                           ]
@@ -1457,11 +1459,11 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     <div className="flex items-center gap-4 bg-gradient-to-r from-emerald-50/80 via-indigo-50/50 to-amber-50/70 border border-indigo-200/80 rounded-2xl p-3.5 shrink-0 shadow-2xs">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
-                          {currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
+                          {edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-emerald-950">
                           {currentPersona === 'nomad'
-                            ? incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
+                            ? edition?'Remote work':incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
                              : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString()}`}
                           {!researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
                         </span>
@@ -1472,7 +1474,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {currentPersona === 'nomad' ? 'Stay Duration' : 'Processing Time'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-indigo-950">
-                          {currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
+                          {currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : edition ? "By application" : `~${country.visa.processingMonths} mos`}
                         </span>
                       </div>
                     </div>
@@ -1896,10 +1898,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-rose-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">
-                        {destination?'Social life':indicator?.healthShare?'Dating and social life':'Dating Openness Score'}
+                        {destination?'Social life':(indicator?.healthShare||edition)?'Dating and social life':'Dating Openness Score'}
                       </span>
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-amber-950 mt-1 block">
-                        {destination?life(country.id)?.dating:indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
+                        {destination?life(country.id)?.dating:(indicator?.healthShare||edition)?'Local context':country.demographics.datingRating+' / 5'}
                       </span>
                     </motion.div>
                   </div>
@@ -1963,13 +1965,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           Regulatory Framework
                         </span>
                         <span className="text-xs font-bold text-slate-800 mt-1 block">
-                          {country.adultEntertainment.legalStatus}
+                          {edition?'Check local licensing':country.adultEntertainment.legalStatus}
                         </span>
                       </div>
                     </div>
 
                     <div className="p-5 rounded-2xl bg-slate-50/90 border border-slate-200/80 text-xs sm:text-sm text-slate-700 space-y-3">
-                      <p className="leading-relaxed">{country.adultEntertainment.overview}</p>
+                      <p className="leading-relaxed">{edition?'Check admission policies, service charges and transport home before entering a venue. Respect privacy and consent.':country.adultEntertainment.overview}</p>
                       <div>
                         <strong className="text-slate-900 block mb-1.5">
                           Key Entertainment Zones:

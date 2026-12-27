@@ -1,3 +1,4 @@
+import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { Country, PreRetirementFaqItem } from '../types';
 
@@ -453,6 +454,11 @@ export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
  const b=scenario(country.id)
 
  return value.map(item=>{
+
+  if(country.id in fiveEditions && ['banking','language','housing'].includes(item.category)){
+    const answer=item.category==='housing'?r.checks![0]:item.category==='language'?'Prepare a written address, medicine list and appointment questions in the local language. Ask whether a certified interpreter is required.':'Ask the chosen branch which identification, proof of address and tax records it accepts for your residence status.'
+    return {...item,shortSummary:answer,detailedAnswer:item.category==='housing'?r.costCheck:'Keep a copy of the written response with your appointment confirmation.',actionableChecklist:['Confirm the document list directly.', 'Keep originals secure.'],keyAgenciesOrForms:['Receiving provider'],estimatedResolutionTime:'Depends on the appointment'}
+  }
   if(['italy','france','ecuador'].includes(country.id)&&item.category==='language')return {...item,question:'How can I prepare for local appointments?',shortSummary:'Ask in advance which languages the office can accommodate.',detailedAnswer:'Prepare your address, current medicines and key questions in '+country.language+'. For legal or medical decisions, check whether the provider requires a qualified interpreter or certified translation.',actionableChecklist:['Confirm interpreter availability.','Ask which documents need translation.'],keyAgenciesOrForms:['Receiving office or clinic'],estimatedResolutionTime:'Before booking'}
   if(r.tax && item.category==='taxes')return {...item,question:'What affects my tax residence?',shortSummary:r.tax,detailedAnswer:'Record the dates, source of each payment and location where you work. Check how any treaty applies to private and public pensions separately.',actionableChecklist:['Keep travel dates and tax certificates.','Review both filing calendars with a qualified adviser.'],keyAgenciesOrForms:['Local tax authority','Treaty applicable to your circumstances'],estimatedResolutionTime:'Before the move and at each year end'}
   if(r.tax && item.category==='healthcare')return {...item,question:'How should I arrange medical cover?',shortSummary:r.safety,detailedAnswer:country.lifestyle.publicHealthcareAccess,actionableChecklist:['Check eligibility and waiting periods.', 'Confirm cover directly with a local provider.'],keyAgenciesOrForms:['Insurer and treating clinic'],estimatedResolutionTime:'Before arrival'}

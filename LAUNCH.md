@@ -415,3 +415,6 @@ All five existing editions fail the release review. Do not distribute intermedia
 |Mauritius|620 / 850|Conflicting monthly transfer amounts on official pages|
 
 Do not claim these figures as market rents. No verified local utility and insurance equivalents. Keep operator examples separate from household assumptions. No release or customer access for these five.
+
+## 27 December 2026 · Five revised v1.0 Masters awaiting owner review
+[Private record and final hashes](ops/five-v1-review.md). Brazil, Cyprus, Croatia, Uruguay and Mauritius. Replaced unsupported claims with narrower, sourced statements and explicit household assumptions. The conflicting rent figures above are retired. Private country page rendering passed five overview, fare, tax, budget and community checks per country. Compared the same inputs with final exports and checked the food notes. 316 pages, 70 chapter links, 305 saved field values, 15 files with notices. No production or catalogue update. Keep these five out of public checkout until approval. Purchase-page suggestions pending feedback. No purchase-page changes.

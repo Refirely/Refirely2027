@@ -1,3 +1,4 @@
+import fiveEditions from '../data/fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { spainRent } from './spainCosts';
 import { Country } from '../types';
@@ -1104,7 +1105,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     outlookSummary: `Steady rental market for long-term expat retirees. Excellent inventory is accessible outside the hyper-central tourist core, saving up to 30–45% on monthly rent.`,
   };
 
-  const reviewed=['greece','colombia','malaysia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id);
+  const reviewed=['greece','colombia','malaysia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id);
   if(reviewed)Object.assign(marketTrends,{
    marketVelocity:'Compare similar properties by district',inventoryAvailability:'Check current listings',
    yearOverYearRentChange:'Obtain renewal terms in writing',
@@ -1122,7 +1123,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     utilityRegistrationProcess:
       overlay.brokerAndFees?.utilityRegistrationProcess ||
       `Utilities (electricity, water, high-speed fiber internet) are generally billed in local ${country.currency} (${country.currencySymbol}). In apartments/condos, water and building fees are often handled by building management, while electricity is paid monthly via bank app or convenience stores.`,
-    keyListingPortals: overlay.brokerAndFees?.keyListingPortals || [
+    keyListingPortals: country.id in fiveEditions ? [] : overlay.brokerAndFees?.keyListingPortals || [
       { name: 'Major National Property Portal', domainUrl: 'Local Real Estate Board', description: 'Primary verified residential rental website used by licensed realtors.', expatFriendly: true },
       { name: 'Expat Community Classifieds', domainUrl: 'Expat Forum & Groups', description: 'Direct landlord listings and lease-takeovers from fellow relocating retirees.', expatFriendly: true },
     ],
@@ -1154,7 +1155,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     `• Keep a digital PDF copy of your signed lease, landlord’s ID, and registered tax receipt on cloud storage—essential for opening local bank accounts and visa renewals.`,
   ];
 
-  if (['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id)) {
+  if (['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(country.id)) {
     // The default generator invents district names and transport connections.
     // Retain the planning amounts without implying verified local listings.
     const locations = six[country.id] ? country.topCities.map(x=>x.name) : country.id === 'colombia'

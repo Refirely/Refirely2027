@@ -1,0 +1,539 @@
+{
+  "brazil": {
+    "name": "Brazil",
+    "landmark": "Sugarloaf Mountain, Rio",
+    "currency": "BRL",
+    "residence": "If your pension covers your living costs, start with the retirement route. If you plan to keep working remotely, ask the consulate handling your application about permission to work and the proof of income required for that activity. A pension statement alone does not establish eligibility for remote work.",
+    "remote": "Review the digital nomad route separately. Document foreign employment, payment source and insurance. Confirm whether any Brazilian clients change your required work permission.",
+    "check": "A pension and permission to work are separate questions. For a family application, keep evidence for each dependant and arrange translations before booking travel.",
+    "visa": "Pension or remote work",
+    "cities": [
+      {
+        "name": "Florianópolis",
+        "text": "Check bridge traffic and summer rent exclusions. Compare mainland and island access to clinics, coworking and shopping."
+      },
+      {
+        "name": "João Pessoa",
+        "text": "Visit homes at both midday and sunset to gauge heat and noise. Price air conditioning, condominium charges and coastal maintenance."
+      }
+    ],
+    "costCheck": "Worked example in USD. Of a personal spending limit of $1,600, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+    "emergency": "192",
+    "safety": "Medical emergency · 192. Confirm which clinics accept your plan and whether it covers you outside your home state.",
+    "refs": [
+      {
+        "label": "Pension-based residence · official starting point",
+        "url": "https://www.gov.br/mre/pt-br/consulado-londres/visas"
+      },
+      {
+        "label": "UK travel guidance · medical help",
+        "url": "https://www.gov.uk/foreign-travel-advice/brazil/health"
+      },
+      {
+        "label": "UK travel guidance · security",
+        "url": "https://www.gov.uk/foreign-travel-advice/brazil/safety-and-security"
+      },
+      {
+        "label": "UK passport example · entry",
+        "url": "https://www.gov.uk/foreign-travel-advice/brazil/entry-requirements"
+      },
+      {
+        "label": "Receita Federal",
+        "url": "https://www.gov.br/pt-br/servicos/comunicar-saida-definitiva-do-pais"
+      },
+      {
+        "label": "São Paulo Metrô",
+        "url": "https://www.metro.sp.gov.br/wp-content/uploads/2026/01/Painel_Tarifas_2026_curvas-2.pdf"
+      },
+      {
+        "label": "World Bank · population and inflation",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      },
+      {
+        "label": "FCDO · emergency contacts",
+        "url": "https://www.gov.uk/foreign-travel-advice/brazil/getting-help"
+      }
+    ],
+    "limits": [
+      560,
+      272,
+      128,
+      192,
+      128,
+      320,
+      752,
+      112
+    ],
+    "dishes": [
+      "Moqueca",
+      "Feijoada",
+      "Pão de queijo"
+    ],
+    "overview": "Compare a pension-based stay with working for an overseas employer. Ask the consulate serving your home address how it counts regular pension payments and which records demonstrate transfers. For a trial month in Florianópolis or João Pessoa, budget separately for private cover, transport to appointments and visits home.",
+    "tax": "If you previously left Brazil as a tax nonresident and return intending to settle, your tax residence can resume on arrival. A day count alone could give you the wrong start date. First-time movers should establish their own start date separately.",
+    "ratio": 103.3,
+    "checks": [
+      "In Florianópolis, a bridge crossing can matter more than the distance in kilometres. Compare the same trip by bus and car during a weekday rush.",
+      "Brazil · São Paulo Metrô, single QR ticket. At R$5.40 per ride, 16 rides cost R$86.40 and 40 cost R$216. Single fares before pass discounts. Check the ticket period and zone.",
+      "Worked example in USD. Of a personal spending limit of $1,600, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+      "A pension and permission to work are separate questions. For a family application, keep evidence for each dependant and arrange translations before booking travel.",
+      "If you previously left Brazil as a tax nonresident and return intending to settle, your tax residence can resume on arrival. A day count alone could give you the wrong start date. First-time movers should establish their own start date separately.",
+      "Medical emergency · 192. Confirm which clinics accept your plan and whether it covers you outside your home state.",
+      "A samba school rehearsal or a beach sports group gives you a reason to come back. Ask about visitor sessions before attending."
+    ],
+    "pros": [
+      "Check bridge traffic and summer rent exclusions. Compare mainland and island access to clinics, coworking and shopping.",
+      "Visit homes at both midday and sunset to gauge heat and noise. Price air conditioning, condominium charges and coastal maintenance."
+    ],
+    "social": "A samba school rehearsal or a beach sports group gives you a reason to come back. Ask about visitor sessions before attending.",
+    "population": [
+      103.3,
+      99.2,
+      101.8,
+      105.1,
+      109.6,
+      127.5
+    ],
+    "code": "+55",
+    "police": "190",
+    "fire": "193",
+    "language": "Portuguese",
+    "kitchen": [
+      "A seafood stew with regional variations. Ask about shellfish and whether the kitchen uses palm oil or coconut milk.",
+      "A bean stew often cooked with multiple cuts of pork. Even a bowl with no visible meat may contain meat stock.",
+      "Small cheese breads made with cassava starch. Ask about milk, egg and shared baking trays."
+    ]
+  },
+  "cyprus": {
+    "name": "Cyprus",
+    "landmark": "Petra tou Romiou",
+    "currency": "EUR",
+    "residence": "An EU citizen retiring in another EU country should plan to document sufficient resources and comprehensive health cover for a stay beyond three months. A non-EU citizen taking local employment under Cyprus’s general employed-worker route needs entry clearance and a residence and employment permit. Use separate guidance for retirement without work.",
+    "remote": "Confirm current admissions for the digital nomad scheme and who may pay you. Check work rights for a spouse separately.",
+    "check": "Separate EU free movement from third-country applications. This guide covers areas controlled by the Republic of Cyprus.",
+    "visa": "Republic of Cyprus residence",
+    "cities": [
+      {
+        "name": "Paphos",
+        "text": "Test bus access to the hospital and compare sea-facing homes with inland rentals. Inspect insulation and winter damp."
+      },
+      {
+        "name": "Larnaca",
+        "text": "Check airport noise and parking. Compare a centre apartment with an outer district after adding the cost of a car."
+      }
+    ],
+    "costCheck": "Worked example in USD. Of a personal spending limit of $2,400, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+    "emergency": "112",
+    "safety": "Medical emergency · 112. Confirm access to the relevant healthcare network. This guide focuses on the Republic of Cyprus. Check insurance and border conditions before crossing the Green Line.",
+    "refs": [
+      {
+        "label": "UK travel guidance · medical help",
+        "url": "https://www.gov.uk/foreign-travel-advice/cyprus/health"
+      },
+      {
+        "label": "UK travel guidance · security",
+        "url": "https://www.gov.uk/foreign-travel-advice/cyprus/safety-and-security"
+      },
+      {
+        "label": "UK passport example · entry",
+        "url": "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements"
+      },
+      {
+        "label": "EU pensioner residence",
+        "url": "https://europa.eu/youreurope/citizens/residence/residence-rights/pensioners/index_en.htm"
+      },
+      {
+        "label": "Cyprus employment",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-cyprus_en"
+      },
+      {
+        "label": "cross-border tax",
+        "url": "https://europa.eu/youreurope/citizens/work/taxes/double-taxation/index_en.htm"
+      },
+      {
+        "label": "Cyprus Public Transport",
+        "url": "https://www.publictransport.com.cy/cms/page/cash-tickets"
+      },
+      {
+        "label": "World Bank · population and inflation",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      },
+      {
+        "label": "FCDO · emergency contacts",
+        "url": "https://www.gov.uk/foreign-travel-advice/cyprus/getting-help"
+      }
+    ],
+    "limits": [
+      840,
+      408,
+      192,
+      288,
+      192,
+      480,
+      1128,
+      168
+    ],
+    "dishes": [
+      "Halloumi",
+      "Koupepia",
+      "Sheftalia"
+    ],
+    "overview": "Start with your passport and intended activities. Map the right to reside, permission to work and pension taxation separately. Before committing to a lease in Paphos or Larnaca, compare winter heating costs, summer cooling costs and the journey to your nearest clinic.",
+    "tax": "List each pension and identify whether it comes from government service or private employment. The treaty between the paying country and the country where you live may allocate taxing rights differently for each. Budget using gross pension amounts and a separate tax provision until you know which treatment applies.",
+    "ratio": 98.5,
+    "checks": [
+      "In Paphos, compare a coastal apartment with one near the old town. Try the walk in the afternoon and after the last bus.",
+      "Cyprus · Cyprus Public Transport, urban paper ticket paid in cash. At €2.70 per ride, 16 rides cost €43.20 and 40 cost €108. Single fares before pass discounts. Check the ticket period and zone.",
+      "Worked example in USD. Of a personal spending limit of $2,400, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+      "Separate EU free movement from third-country applications. This guide covers areas controlled by the Republic of Cyprus.",
+      "List each pension and identify whether it comes from government service or private employment. The treaty between the paying country and the country where you live may allocate taxing rights differently for each. Budget using gross pension amounts and a separate tax provision until you know which treatment applies.",
+      "Medical emergency · 112. Confirm access to the relevant healthcare network. This guide focuses on the Republic of Cyprus. Check insurance and border conditions before crossing the Green Line.",
+      "Join a walking group in the cooler months. In summer, a regular evening language exchange can be easier to sustain than outdoor plans."
+    ],
+    "pros": [
+      "Test bus access to the hospital and compare sea-facing homes with inland rentals. Inspect insulation and winter damp.",
+      "Check airport noise and parking. Compare a centre apartment with an outer district after adding the cost of a car."
+    ],
+    "social": "Join a walking group in the cooler months. In summer, a regular evening language exchange can be easier to sustain than outdoor plans.",
+    "population": [
+      98.5,
+      91.6,
+      89.2,
+      104.5,
+      105.1,
+      116.7
+    ],
+    "code": "+357",
+    "police": "112",
+    "fire": "112",
+    "language": "Greek and Turkish",
+    "kitchen": [
+      "Grilled halloumi develops a crisp surface while remaining firm inside. Check the milk blend if you have a dairy allergy.",
+      "Vine leaves wrapped around rice, herbs and often minced meat. Ask about the filling and cooking broth.",
+      "A grilled sausage traditionally wrapped in caul fat. Ask which meat the kitchen uses."
+    ]
+  },
+  "croatia": {
+    "name": "Croatia",
+    "landmark": "Dubrovnik old town",
+    "currency": "EUR",
+    "residence": "Croatia’s digital nomad route is designed for third-country nationals working online for an overseas business, including their own. Local client work falls outside this route. If you intend to stop working, establish a separate basis for residence before committing to a long lease. Keep pension income separate from remote-work income when assessing treaty treatment.",
+    "remote": "Croatia’s digital nomad route is designed for third-country nationals working online for an overseas business, including their own. Local client work falls outside this route. If you intend to stop working, establish a separate basis for residence before committing to a long lease. Keep pension income separate from remote-work income when assessing treaty treatment.",
+    "check": "A stay tied to overseas work needs a separate plan when that work ends. A holiday stay cannot establish a right to work.",
+    "visa": "Residence by purpose",
+    "cities": [
+      {
+        "name": "Split",
+        "text": "Get summer occupancy rights in writing. Test the walk from the ferry to the flat with luggage and check whether the building has a lift."
+      },
+      {
+        "name": "Zagreb",
+        "text": "Check heating charges, tram connections, seismic inspection records and access to outpatient care during winter."
+      }
+    ],
+    "costCheck": "Worked example in USD. Of a personal spending limit of $2,200, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+    "emergency": "112",
+    "safety": "Medical emergency · 112. Check ferry disruption and access to the mainland before choosing a smaller island. Confirm which facilities accept your coverage.",
+    "refs": [
+      {
+        "label": "UK travel guidance · medical help",
+        "url": "https://www.gov.uk/foreign-travel-advice/croatia/health"
+      },
+      {
+        "label": "UK travel guidance · security",
+        "url": "https://www.gov.uk/foreign-travel-advice/croatia/safety-and-security"
+      },
+      {
+        "label": "UK passport example · entry",
+        "url": "https://www.gov.uk/foreign-travel-advice/croatia/entry-requirements"
+      },
+      {
+        "label": "Published Aliens Act, original text",
+        "url": "https://narodne-novine.nn.hr/clanci/sluzbeni/2020_12_133_2520.html"
+      },
+      {
+        "label": "Zagreb ZET",
+        "url": "https://www.zet.hr/tickets-and-fares/fares/605"
+      },
+      {
+        "label": "World Bank · population and inflation",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      },
+      {
+        "label": "FCDO · emergency contacts",
+        "url": "https://www.gov.uk/foreign-travel-advice/croatia/getting-help"
+      }
+    ],
+    "limits": [
+      770,
+      374,
+      176,
+      264,
+      176,
+      440,
+      1034,
+      154
+    ],
+    "dishes": [
+      "Peka",
+      "Štrukli",
+      "Crni rižot"
+    ],
+    "overview": "A temporary stay for remote work has a different purpose from a retirement move. Prepare a fallback plan for the end of your authorised stay. Compare Split during peak summer with Zagreb in winter, including the availability of year-round rentals and transport.",
+    "tax": "Record where you work each day. Compare the treaty rules for pensions and employment separately. A residence permit alone does not determine where tax is due.",
+    "ratio": 107.3,
+    "checks": [
+      "Ask for a lease covering July and August in Split. In Zagreb check winter heating costs and the walk from the tram stop in bad weather.",
+      "Croatia · Zagreb ZET, 30-minute daytime ticket purchased before boarding. At €0.53 per ride, 16 rides cost €8.48 and 40 cost €21.20. Single fares before pass discounts. Check the ticket period and zone.",
+      "Worked example in USD. Of a personal spending limit of $2,200, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+      "A stay tied to overseas work needs a separate plan when that work ends. A holiday stay cannot establish a right to work.",
+      "Record where you work each day. Compare the treaty rules for pensions and employment separately. A residence permit alone does not determine where tax is due.",
+      "Medical emergency · 112. Check ferry disruption and access to the mainland before choosing a smaller island. Confirm which facilities accept your coverage.",
+      "Try a neighbourhood café or a walking club in Zagreb. Along the coast, ask which groups meet through winter after seasonal visitors leave."
+    ],
+    "pros": [
+      "Get summer occupancy rights in writing. Test the walk from the ferry to the flat with luggage and check whether the building has a lift.",
+      "Check heating charges, tram connections, seismic inspection records and access to outpatient care during winter."
+    ],
+    "social": "Try a neighbourhood café or a walking club in Zagreb. Along the coast, ask which groups meet through winter after seasonal visitors leave.",
+    "population": [
+      107.3,
+      94.7,
+      96.8,
+      99.8,
+      108.1,
+      144.1
+    ],
+    "code": "+385",
+    "police": "112",
+    "fire": "112",
+    "language": "Croatian",
+    "kitchen": [
+      "A covered cooking method using a bell-shaped lid and embers. Ask what is under the lid and whether advance ordering is needed.",
+      "A filled pastry associated with northern Croatia. The cheese filling often contains dairy and eggs.",
+      "Cuttlefish ink gives this risotto its dark colour. Ask what seafood is used in the stock."
+    ]
+  },
+  "uruguay": {
+    "name": "Uruguay",
+    "landmark": "Plaza Independencia",
+    "currency": "UYU",
+    "residence": "For permanent residence, prepare documents showing your pension income and how you receive it in Uruguay. Keep pension records separate from interest statements and investment sale records. For your first-year budget, reserve for tax until you establish your tax residence date and the rules for each income type.",
+    "remote": "Ask migration authorities whether your planned length of stay and foreign contract qualify for remote-work residence. Check registration and tax obligations before invoicing.",
+    "check": "Keep proof of recurring income, its source and the payment route into Uruguay. Separate pension payments from investment income.",
+    "visa": "Permanent residence evidence",
+    "cities": [
+      {
+        "name": "Montevideo",
+        "text": "Compare central and beachfront apartments on heating, building expenses and access to a mutualista. Visit in winter before committing to a full year."
+      },
+      {
+        "name": "Punta del Este",
+        "text": "Request a twelve-month lease with explicit summer rights. Check weekday services and winter transport outside the holiday season."
+      }
+    ],
+    "costCheck": "Worked example in USD. Of a personal spending limit of $2,000, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+    "emergency": "911",
+    "safety": "Medical emergency · 911. Identify the emergency service assigned to your care network. Keep a second route to a hospital and confirm whether your insurer covers ambulance transfer.",
+    "refs": [
+      {
+        "label": "Permanent residence procedure",
+        "url": "https://www.gub.uy/tramites/residencia-legal-permanente"
+      },
+      {
+        "label": "UK travel guidance · medical help",
+        "url": "https://www.gov.uk/foreign-travel-advice/uruguay/health"
+      },
+      {
+        "label": "UK travel guidance · security",
+        "url": "https://www.gov.uk/foreign-travel-advice/uruguay/safety-and-security"
+      },
+      {
+        "label": "UK passport example · entry",
+        "url": "https://www.gov.uk/foreign-travel-advice/uruguay/entry-requirements"
+      },
+      {
+        "label": "budget law",
+        "url": "https://www.impo.com.uy/bases/leyes/20446-2025"
+      },
+      {
+        "label": "Montevideo",
+        "url": "https://montevideo.gub.uy/areas-tematicas/sistema-de-transporte-metropolitano/tarifas-del-transporte-colectivo-urbano"
+      },
+      {
+        "label": "World Bank · population and inflation",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      },
+      {
+        "label": "FCDO · emergency contacts",
+        "url": "https://www.gov.uk/foreign-travel-advice/uruguay/getting-help"
+      }
+    ],
+    "limits": [
+      700,
+      340,
+      160,
+      240,
+      160,
+      400,
+      940,
+      140
+    ],
+    "dishes": [
+      "Chivito",
+      "Pascualina",
+      "Asado"
+    ],
+    "overview": "For a pension paid abroad, gather statements showing the amount and how you receive the money in Uruguay. Discuss the required certification with a local notary before paying for translations. Build a separate budget for exchange fees and collection dates.",
+    "tax": "For permanent residence, prepare documents showing your pension income and how you receive it in Uruguay. Keep pension records separate from interest statements and investment sale records. For your first-year budget, reserve for tax until you establish your tax residence date and the rules for each income type.",
+    "ratio": 106.2,
+    "checks": [
+      "In Montevideo, compare a walk along the Rambla with the everyday trip inland to a clinic or grocery shop. Test wind exposure before renting on the waterfront.",
+      "Uruguay · Montevideo, one hour on STM card before rebates. At UYU 52 per ride, 16 rides cost UYU 832 and 40 cost UYU 2,080. Single fares before pass discounts. Check the ticket period and zone.",
+      "Worked example in USD. Of a personal spending limit of $2,000, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+      "Keep proof of recurring income, its source and the payment route into Uruguay. Separate pension payments from investment income.",
+      "For permanent residence, prepare documents showing your pension income and how you receive it in Uruguay. Keep pension records separate from interest statements and investment sale records. For your first-year budget, reserve for tax until you establish your tax residence date and the rules for each income type.",
+      "Medical emergency · 911. Identify the emergency service assigned to your care network. Keep a second route to a hospital and confirm whether your insurer covers ambulance transfer.",
+      "A Spanish conversation circle or a neighbourhood cultural centre offers a regular place to meet people. A candombe event can be a starting point for learning about local history."
+    ],
+    "pros": [
+      "Compare central and beachfront apartments on heating, building expenses and access to a mutualista. Visit in winter before committing to a full year.",
+      "Request a twelve-month lease with explicit summer rights. Check weekday services and winter transport outside the holiday season."
+    ],
+    "social": "A Spanish conversation circle or a neighbourhood cultural centre offers a regular place to meet people. A candombe event can be a starting point for learning about local history.",
+    "population": [
+      106.2,
+      96.8,
+      98.8,
+      102.4,
+      108.5,
+      155.3
+    ],
+    "code": "+598",
+    "police": "911",
+    "fire": "911",
+    "language": "Spanish",
+    "kitchen": [
+      "A steak sandwich with toppings such as egg, cheese or ham. Ask what comes with the house version before adding sides.",
+      "A savoury pie often filled with leafy greens and eggs. Compare a slice from a bakery with a sit-down lunch.",
+      "A meal centred on grilled meats. Ask whether the side dishes and bread are included."
+    ]
+  },
+  "mauritius": {
+    "name": "Mauritius",
+    "landmark": "Le Morne Brabant",
+    "currency": "MUR",
+    "residence": "Before transferring retirement funds, get the applicable minimum and transfer schedule in writing for your application date. Keep statements that show how often you transfer funds and where the money originated.",
+    "remote": "The Premium Visa is a separate long-stay option. Check the foreign income and employment conditions with the Passport and Immigration Office before taking local contracts.",
+    "check": "The programme overview and detailed guidance differ on transfers. Obtain the schedule for your application directly from the Economic Development Board before moving money.",
+    "visa": "Retired non-citizen route",
+    "cities": [
+      {
+        "name": "Grand Baie",
+        "text": "Visit the nearest clinic and check how you would get home after dark. Compare apartment service charges with a detached home’s garden and pool costs."
+      },
+      {
+        "name": "Flic en Flac",
+        "text": "Inspect salt exposure, drainage and the building’s cyclone procedure. Test broadband and the commute to inland services."
+      }
+    ],
+    "costCheck": "Worked example in USD. Of a personal spending limit of $1,800, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+    "emergency": "999 or 114",
+    "safety": "Medical emergency · 999 or 114. Save cyclone warnings and check emergency shelter arrangements. Confirm whether the insurer will fund treatment abroad if specialist care is unavailable locally.",
+    "refs": [
+      {
+        "label": "Retired non-citizen · official starting point",
+        "url": "https://passport.govmu.org/passport/?page_id=595"
+      },
+      {
+        "label": "UK travel guidance · medical help",
+        "url": "https://www.gov.uk/foreign-travel-advice/mauritius/health"
+      },
+      {
+        "label": "UK travel guidance · security",
+        "url": "https://www.gov.uk/foreign-travel-advice/mauritius/safety-and-security"
+      },
+      {
+        "label": "UK passport example · entry",
+        "url": "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements"
+      },
+      {
+        "label": "Mauritius Revenue Authority",
+        "url": "https://www.mra.mu/index.php/individuals/foreign-income"
+      },
+      {
+        "label": "retirement overview",
+        "url": "https://residency.mu/retire/"
+      },
+      {
+        "label": "specific route",
+        "url": "https://residency.mu/retire/retired-non-citizen-50-years/"
+      },
+      {
+        "label": "Metro Express",
+        "url": "https://mauritiusmetroexpress.mu/mon-voyage/#tarifs"
+      },
+      {
+        "label": "single-use fare",
+        "url": "https://mauritiusmetroexpress.mu/wp-content/uploads/2023/01/rates-single-use-1024x350.png"
+      },
+      {
+        "label": "World Bank · population and inflation",
+        "url": "https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+      },
+      {
+        "label": "FCDO · emergency contacts",
+        "url": "https://www.gov.uk/foreign-travel-advice/mauritius/getting-help"
+      }
+    ],
+    "limits": [
+      630,
+      306,
+      144,
+      216,
+      144,
+      360,
+      846,
+      126
+    ],
+    "dishes": [
+      "Dholl puri",
+      "Rougaille",
+      "Farata"
+    ],
+    "overview": "The retirement programme is aimed at applicants aged 50 and above. Before transferring money, obtain the current written requirements for your first deposit, continuing transfers and acceptable proof. A longer visitor stay and a retirement residence permit serve different purposes.\n",
+    "tax": "Mauritius considers domicile and permanent home as well as physical presence. A stay of at least 183 days in the income year can establish residence. A separate test looks at a total of 270 days across the two preceding income years. For residents, foreign income brought into Mauritius can be taxable. Identify the source of each transfer and any applicable exemption before estimating your tax bill.",
+    "ratio": 100.3,
+    "checks": [
+      "Test the last leg between a Metro Express station and your home. Ask how the building maintains water and power during a storm.",
+      "Mauritius · Metro Express, Curepipe Central to Port Louis Victoria, single-use fare. At MUR 55 per ride, 16 rides cost MUR 880 and 40 cost MUR 2,200. Historical operator chart. Recheck the fare before travelling.",
+      "Worked example in USD. Of a personal spending limit of $1,800, allocate 35% to housing, 17% to groceries, 8% to utilities, 12% to a health reserve, 8% to eating out and 20% to other needs. Replace these allowances with quotes. They are neither market averages nor insurance premiums.",
+      "The programme overview and detailed guidance differ on transfers. Obtain the schedule for your application directly from the Economic Development Board before moving money.",
+      "Mauritius considers domicile and permanent home as well as physical presence. A stay of at least 183 days in the income year can establish residence. A separate test looks at a total of 270 days across the two preceding income years. For residents, foreign income brought into Mauritius can be taxable. Identify the source of each transfer and any applicable exemption before estimating your tax bill.",
+      "Medical emergency · 999 or 114. Save cyclone warnings and check emergency shelter arrangements. Confirm whether the insurer will fund treatment abroad if specialist care is unavailable locally.",
+      "Try a local food workshop or a guided walking group. Ask your host about clothing and photography when visiting places of worship."
+    ],
+    "pros": [
+      "Visit the nearest clinic and check how you would get home after dark. Compare apartment service charges with a detached home’s garden and pool costs.",
+      "Inspect salt exposure, drainage and the building’s cyclone procedure. Test broadband and the commute to inland services."
+    ],
+    "social": "Try a local food workshop or a guided walking group. Ask your host about clothing and photography when visiting places of worship.",
+    "population": [
+      100.3,
+      91.4,
+      91.8,
+      98.2,
+      103.6,
+      120.6
+    ],
+    "code": "+230",
+    "police": "999 or 112",
+    "fire": "999 or 115",
+    "language": "Mauritian Creole, French and English",
+    "kitchen": [
+      "A soft flatbread filled with ground split peas. Ask for chilli and pickles on the side.",
+      "A tomato-based Creole preparation. The main ingredient can be fish, meat or vegetables, so ask before ordering.",
+      "A layered flatbread often served with curries. Ask whether the dough contains ghee and what is in the accompanying dishes."
+    ]
+  }
+}
