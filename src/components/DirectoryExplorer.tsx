@@ -1,5 +1,6 @@
-import {LifeExplore} from "./LifeExplore"
-import {RankingBoard} from './DestinationFit'
+import {LifeMethod} from "./LifeExplore"
+import {shortlist,life,labels,nights,profiles,ages,presets,factors} from "../data/lifestyle"
+import {places,priorities} from "../data/shortlist"
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -245,7 +246,7 @@ const SORT_CHOCO_CHIPS: Array<{
 
 export const DirectoryExplorer: React.FC = () => {
   const {
-    filteredCountries,
+    filteredCountries:baseCountries,
     countries,
     navigateToCountry,
     searchQuery,
@@ -262,7 +263,7 @@ export const DirectoryExplorer: React.FC = () => {
     setVisaIncomeMax,
     sortBy,
     setSortBy,
-    resetFilters,
+    resetFilters:resetBase,
     comparedCountryIds,
     setCurrentView,
     currentPersona,
@@ -272,6 +273,37 @@ export const DirectoryExplorer: React.FC = () => {
     openAuthModal,
     loginWithGoogle,
   } = useApp();
+  const [order,orderBy]=useState('')
+  const emptyPrefs={age:0,balance:0,night:0,meet:0,route:0,adult:false,weights:presets[3]}
+  const [pref,update]=useState(emptyPrefs)
+  const lifeFilterCount=[pref.balance,pref.night,pref.meet,pref.route].filter(Boolean).length
+  const selection=order||sortBy
+  const mode=order.startsWith('life')?Number(order.slice(4)):-1
+  const customEmpty=mode===3&&!pref.weights.some(Boolean)
+  const prioritiesById=useMemo(()=>{
+    const ranks=new globalThis.Map<string,number>()
+    if(mode>=0)shortlist(mode,pref.age,pref.weights).forEach(({p,rank})=>{if(rank)ranks.set(p.id,rank)})
+    if(order.startsWith('rank'))places.forEach(p=>{const rank=p.places[Number(order.slice(4))];if(rank)ranks.set(p.id,rank)})
+    return ranks
+  },[order,mode,pref])
+  const filteredCountries=useMemo(()=>{
+    const matches=baseCountries.filter(c=>{
+      if(!lifeFilterCount)return true
+      const a=life(c.id),p=places.find(x=>x.id===c.id)
+      return a&&p&&(!pref.balance||(a.ratios[pref.age]-100)*(pref.balance===1?1:-1)>0)&&
+        nights.indexOf(a.night)+1>=pref.night&&labels.indexOf(a.dating)+1>=pref.meet&&
+        (!pref.route||p.places[pref.route-1]>0)
+    })
+    if(order)matches.sort((a,b)=>(prioritiesById.get(a.id)??999)-(prioritiesById.get(b.id)??999))
+    return matches
+  },[baseCountries,order,prioritiesById,pref,lifeFilterCount])
+  function resetFilters(){orderBy('');update(emptyPrefs);resetBase()}
+  function choose(v:string){
+    const original=SORT_CHOCO_CHIPS.find(c=>c.value===v)
+    orderBy(original?'':v)
+    setSortBy(original?.value??'recommended')
+  }
+  const orderName=order.startsWith('rank')?priorities[Number(order.slice(4))][0]:mode>=0?profiles[mode]:SORT_CHOCO_CHIPS.find(c=>c.value===sortBy)?.label
 
   const [showMap, setShowMap] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
@@ -319,7 +351,7 @@ export const DirectoryExplorer: React.FC = () => {
   useEffect(() => {
     setVisibleCount(PAGE_SIZE);
     setMobileVisibleCount(MOBILE_PAGE_SIZE);
-  }, [searchQuery, selectedRegion, budgetMax, selectedClimate, visaDifficultyMax, visaIncomeMax, sortBy]);
+  }, [searchQuery, selectedRegion, budgetMax, selectedClimate, visaDifficultyMax, visaIncomeMax, sortBy,order,pref]);
 
   const effectiveSliceCount = Math.max(visibleCount, mobileVisibleCount);
   const displayedCountries = filteredCountries.slice(0, effectiveSliceCount);
@@ -493,7 +525,7 @@ export const DirectoryExplorer: React.FC = () => {
     });
   }, [searchQuery, filteredCountries, countries, currentPersona]);
 
-  const hasActiveFilters =
+  const hasActiveFilters = !!order || lifeFilterCount>0 ||
     searchQuery.trim() !== '' ||
     selectedRegion !== 'All' ||
     budgetMax < 3500 ||
@@ -501,7 +533,7 @@ export const DirectoryExplorer: React.FC = () => {
     visaDifficultyMax < 5 ||
     visaIncomeMax < 3500;
 
-  const activeFilterCount =
+  const activeFilterCount = lifeFilterCount+(order?1:0)+
     (selectedRegion !== 'All' ? 1 : 0) +
     (selectedClimate !== 'All' ? 1 : 0) +
     (budgetMax < 3500 ? 1 : 0) +
@@ -987,6 +1019,7 @@ export const DirectoryExplorer: React.FC = () => {
                 <span>
                   Showing <strong className="font-mono font-extrabold text-slate-900">{filteredCountries.length}</strong> of{' '}
                   <strong className="font-mono font-extrabold text-slate-900">{countries.length}</strong> verified havens
+                {order&&<span className="px-2 py-1 text-xs text-teal-900 bg-teal-50 rounded-full">Sort · {orderName}</span>}
                 </span>
                 {selectedRegion !== 'All' && (
                   <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-800 border border-indigo-200 font-bold text-[11px]">
@@ -1032,7 +1065,7 @@ export const DirectoryExplorer: React.FC = () => {
                   className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 text-slate-800 hover:text-indigo-900 font-bold text-[11px] transition-colors cursor-pointer"
                 >
                   <SlidersHorizontal className="w-3 h-3 text-indigo-600" />
-                  <span>Open Region, Climate, Sort &amp; Budget Filters</span>
+                  <span>Filters &amp; Sort</span>
                   <ChevronDown className="w-3 h-3" />
                 </button>
               </div>
@@ -1054,7 +1087,7 @@ export const DirectoryExplorer: React.FC = () => {
                   <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
                     <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-700">
                       <SlidersHorizontal className="w-3.5 h-3.5 text-indigo-600" />
-                      <span>Granular Destination Filters &amp; Sliders</span>
+                      <span>Choose your destination</span>
                     </div>
                     <button
                       type="button"
@@ -1124,56 +1157,27 @@ export const DirectoryExplorer: React.FC = () => {
                       </div>
                     </div>
 
-                    {/* Row C: Multi-Colored Sort By Choco Chips + Reset Action */}
-                    <div className="flex flex-wrap items-center gap-1.5 bg-stone-100/85 border border-stone-200/90 rounded-2xl p-2.5 sm:px-3.5 sm:py-2.5">
-                      <div className="flex items-center justify-between w-full sm:w-auto gap-2 mr-1 shrink-0 px-1">
-                        <span className="text-[11px] font-bold tracking-wide text-stone-600 flex items-center gap-1.5">
-                          <SlidersHorizontal className="w-3.5 h-3.5 text-stone-500 shrink-0" />
-                          <span>Sort By:</span>
-                        </span>
-                        <motion.button
-                          type="button"
-                          whileHover={{ scale: 1.03 }}
-                          whileTap={{ scale: 0.96 }}
-                          onClick={resetFilters}
-                          className="sm:hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 flex items-center gap-1 transition-all cursor-pointer"
-                        >
-                          <RotateCcw className="w-3 h-3" />
-                          <span>Reset</span>
-                        </motion.button>
+                    <div id="rf-order" className="rounded-2xl bg-gradient-to-r from-teal-50 via-sky-50 to-violet-50 border border-indigo-100 p-3">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <label className="flex items-center gap-3 font-bold text-sm text-slate-800 flex-wrap">Sort by
+                          <select className="bg-white px-3 py-2 rounded-xl text-indigo-900 border border-indigo-200 max-w-full" value={selection} onChange={e=>choose(e.target.value)}>
+                            <optgroup label="Explore">{SORT_CHOCO_CHIPS.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}</optgroup>
+                            <optgroup label="Personal profiles">{profiles.slice(0,4).map((t,j)=><option key={t} value={'life'+j}>{t}</option>)}</optgroup>
+                            <optgroup label="Lifestyle">{profiles.slice(4,pref.adult?14:13).map((t,j)=><option key={t} value={'life'+(j+4)}>{t}</option>)}</optgroup>
+                            <optgroup label="Destination rankings">{priorities.map(([t],j)=><option key={t} value={'rank'+j}>{t}</option>)}</optgroup>
+                          </select>
+                        </label>
+                        <span className="text-xs text-slate-700 flex-1 min-w-44" aria-live="polite">{customEmpty?'Choose a weight to rank your matches.':order?'Ranks cover the 15 reviewed guides. Other matches follow.':'Choose a priority or a personal profile.'}</span>
+                        <button type="button" onClick={resetFilters} className="text-sm font-bold rounded-full px-4 py-2 bg-white text-teal-800 border border-teal-200">Reset all</button>
                       </div>
-                      <div className="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
-                        {SORT_CHOCO_CHIPS.map(chip => {
-                          const isSelected = sortBy === chip.value;
-                          const Icon = chip.icon;
-                          return (
-                            <motion.button
-                              key={chip.value}
-                              type="button"
-                              whileHover={{ y: -1, scale: 1.02 }}
-                              whileTap={{ scale: 0.96 }}
-                              onClick={() => setSortBy(chip.value)}
-                              className={`px-2.5 py-1 text-[11px] font-bold rounded-full border transition-all whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
-                                isSelected ? chip.active : chip.idle
-                              }`}
-                            >
-                              <Icon className={`w-3 h-3 shrink-0 ${isSelected ? 'text-white' : ''}`} />
-                              <span>{chip.label}</span>
-                            </motion.button>
-                          );
-                        })}
-                        <motion.button
-                          type="button"
-                          whileHover={{ scale: 1.03 }}
-                          whileTap={{ scale: 0.97 }}
-                          onClick={resetFilters}
-                          className="hidden sm:inline-flex group px-3 py-1 rounded-full text-[11px] font-bold bg-white hover:bg-rose-600 text-rose-700 hover:text-white border border-rose-200 hover:border-rose-600 items-center gap-1.5 transition-all cursor-pointer shrink-0 ml-auto"
-                          title="Reset all filters to default"
-                        >
-                          <RotateCcw className="w-3 h-3 group-hover:-rotate-90 transition-transform duration-300" />
-                          <span>Reset All</span>
-                        </motion.button>
-                      </div>
+                      {mode===3&&<div className="lf-grid">{factors.map((t,j)=><label key={t}>{t} · {pref.weights[j]}<input type="range" min="0" max="50" step="5" value={pref.weights[j]} onChange={e=>update({...pref,weights:pref.weights.map((v,k)=>j===k?+e.target.value:v)})}/></label>)}</div>}
+                      <details className="text-xs text-slate-800 mt-3" open={mode===7||mode===8||mode===13||undefined}>
+                        <summary className="cursor-pointer text-indigo-900 font-bold">Lifestyle preferences · optional {lifeFilterCount>0?'('+lifeFilterCount+')':''}</summary>
+                        <div className="lf-grid">{([['age','Population age',ages],['balance','Population balance',['Any','More women','More men']],['meet','Meeting people',['Any',...labels]],['night','Nightlife',['Any',...nights]],['route','Residence route',['Any','Retirement','Remote work']]] as const).map(([k,t,opts])=><label key={k}>{t}<select className="block bg-white p-2 rounded-lg w-full mt-1" value={pref[k]} onChange={e=>update({...pref,[k]:+e.target.value})}>{opts.map((name,i)=><option value={i} key={i}>{name}</option>)}</select></label>)}</div>
+                        <p>These filters use the 15 reviewed guides. National age ratios describe residents, not dating availability.</p>
+                        <label><input type="checkbox" checked={pref.adult} onChange={e=>{update({...pref,adult:e.target.checked});if(mode===13)choose('recommended')}}/> I’m 18+ and want adult entertainment guidance</label>
+                        <LifeMethod/>
+                      </details>
                     </div>
                   </div>
 
@@ -1190,7 +1194,7 @@ export const DirectoryExplorer: React.FC = () => {
                           <span className="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-700 flex items-center justify-center">
                             <DollarSign className="w-3.5 h-3.5" />
                           </span>
-                          <span>Couple Budget</span>
+                          <span>Monthly budget · one person</span>
                         </span>
                         <span className="px-2 py-0.5 rounded-md bg-white border border-emerald-200/90 font-mono tabular-nums text-[11px] font-extrabold text-emerald-800 shadow-2xs">
                           {budgetMax >= 3500 ? 'Any ($3.5k+)' : `≤ $${budgetMax.toLocaleString()}/mo`}
@@ -1286,16 +1290,6 @@ export const DirectoryExplorer: React.FC = () => {
                         <strong className="font-mono font-extrabold text-slate-900">{countries.length}</strong> verified retirement havens
                       </span>
 
-                      {hasActiveFilters && (
-                        <button
-                          type="button"
-                          onClick={resetFilters}
-                          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-700 font-semibold text-[11px] transition-colors cursor-pointer"
-                        >
-                          <X className="w-3 h-3" />
-                          <span>Clear active filters</span>
-                        </button>
-                      )}
                     </div>
 
                   </div>
@@ -1393,11 +1387,6 @@ export const DirectoryExplorer: React.FC = () => {
           </motion.div>
         )}
 
-        <details className="mb-6 rounded-3xl bg-gradient-to-r from-teal-50 via-indigo-50 to-rose-50 p-4"><summary className="cursor-pointer font-bold text-indigo-950">Explore social life, dating and demographics</summary><LifeExplore allowed={filteredCountries.map(c=>c.id)}/></details>
-        <details className="mb-7 rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-4">
-          <summary className="cursor-pointer font-bold text-indigo-950">Rank 15 destinations by budget, healthcare or remote work</summary>
-          <RankingBoard/>
-        </details>
         {/* Directory Grid */}
         <div>
           {filteredCountries.length === 0 ? (
@@ -1438,6 +1427,8 @@ export const DirectoryExplorer: React.FC = () => {
                         : 'hidden';
                     return (
                       <div key={country.id} className={visibilityClass}>
+                        {(order||lifeFilterCount>0)&&<div className="rounded-xl bg-indigo-50 text-indigo-900 text-xs p-2 mb-2 font-semibold">{orderName} {order&&(prioritiesById.has(country.id)?' · #'+prioritiesById.get(country.id):' · Unranked')}
+                        {life(country.id)&&<div className="font-normal mt-1">{mode===7||mode===8||pref.balance?ages[pref.age]+' · '+(mode===8?(10000/life(country.id)!.ratios[pref.age]).toFixed(1)+' men per 100 women':life(country.id)!.ratios[pref.age].toFixed(1)+' women per 100 men'):mode===13&&pref.adult?life(country.id)?.adult:mode===2?life(country.id)?.evening:mode===0||mode===9?life(country.id)?.mature:mode>=0?life(country.id)?.meet:places.find(x=>x.id===country.id)?.guide[0]}</div>}</div>}
                         <CountryCard country={country} index={idx} />
                       </div>
                     );

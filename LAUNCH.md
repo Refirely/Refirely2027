@@ -377,3 +377,6 @@ Implemented nine-factor profiles for 15 destinations and updated methodology and
 
 ### 2026-12-27 · Master owner review
 15 private illustrated Masters assembled from the current workspace editions. Added a 13-page social chapter for owner inspection with the optional safety sheet included. Six new interactive fields supplement the existing 55. Reopened each file with all 61 fields populated, verified 14 navigation targets and each age value. Hashes in ops/master-review.sha256. Rights and remaining limits in ops/master-review.md. No release change or access grants. Do not use owner review artifacts as a public edition.
+
+### 2026-12-27 · One Explore filter drawer, private
+Combined profiles and existing sorts. Region, climate, monthly budget and visa controls still feed the original grid. Private desktop and phone run with Southeast Asia and Tropical found 12 matches and showed ranked guides first. Tested switching sorting and reset. Corrected the budget label after the capture to match the pre-existing single-person calculation. Public site unchanged.
