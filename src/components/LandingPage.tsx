@@ -1005,80 +1005,26 @@ export const LandingPage: React.FC = () => {
       {/* ============================================================ */}
       {/* 4. FREE MEMBERSHIP VS. GUEST ACCESS CONVERSION SECTION        */}
       {/* ============================================================ */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 md:p-10 lg:p-12 rounded-2xl md:rounded-[2rem] bg-gradient-to-br from-indigo-50/90 via-white to-teal-50/80 text-slate-950 shadow-lg shadow-indigo-950/5 relative overflow-hidden border border-indigo-200/80">
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div className="lg:col-span-6 space-y-5">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-600">
-                <Compass className="w-4 h-4 text-teal-600" />
-                <span>Free Membership</span>
-                <span aria-hidden="true" className="text-slate-300">·</span>
-                <span>Zero Spam</span>
-                <span aria-hidden="true" className="text-slate-300">·</span>
-                <span>No Credit Card</span>
-              </div>
-
-              {isGuestUser ? (
-                <>
-                  <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight text-slate-950 text-balance">
-                    Save Your Progress and{' '}
-                    <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                      Personalize Every View
-                    </span>
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                    Browsing stays open without signing in. Creating a free account syncs your research across devices, unlocks full PDF exports, and tailors visa, embassy, and sentiment notes to your passport.
-                  </p>
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
-                    <motion.button
-                      type="button"
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
-                      onClick={() => openAuthModal('signup')}
-                      className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      <span>Create Free Account</span>
-                    </motion.button>
-                    <button
-                      type="button"
-                      onClick={() => openAuthModal('login')}
-                      className="w-full sm:w-auto min-h-[46px] px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-900 font-bold text-sm border border-slate-200 transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                    >
-                      <LogIn className="w-4 h-4 text-indigo-600" />
-                      <span>Sign In</span>
-                    </button>
-                  </div>
-                </>
-              ) : (
-                <>
-                  <h2 className="text-2xl md:text-4xl font-extrabold tracking-tight leading-tight text-slate-950 text-balance">
-                    Your Relocation Workspace Is{' '}
-                    <span className="bg-gradient-to-r from-indigo-600 via-teal-600 to-amber-600 bg-clip-text text-transparent">
-                      Synced and Ready
-                    </span>
-                  </h2>
-                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
-                    Your account already includes full PDF exports, passport-tailored views, direct messaging, and synced shortlists across all devices.
-                  </p>
-                  <div className="pt-1 flex flex-col sm:flex-row sm:items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={() => handleNavigateView('dashboard')}
-                      className="w-full sm:w-auto min-h-[46px] px-6 py-3 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white font-bold text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
-                    >
-                      <span>Open Member Dashboard</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                </>
-              )}
+      <section aria-label="Your relocation workspace" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid min-w-0 grid-cols-1 items-center gap-5 lg:grid-cols-2 lg:gap-10 rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-teal-50 p-4 sm:p-7 lg:p-10 shadow-sm">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 text-xs font-bold text-indigo-700">
+              <ShieldCheck aria-hidden size={17}/>{isGuestUser?'Free account · No card required':'Member workspace'}
             </div>
-
-            <div className="lg:col-span-6">
-              <MemberAccessComparison countriesCount={countries.length} />
+            <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight text-slate-950">
+              {isGuestUser?'Save your ':'Your relocation '}<span className="bg-gradient-to-r from-indigo-700 to-teal-700 bg-clip-text text-transparent">{isGuestUser?'shortlist':'workspace'}</span>
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{isGuestUser?
+              'Keep your favourite destinations and FIRE plans together across devices. Sign in to return to your saved research.':
+              'Open your saved destinations and FIRE plans, or pick up a guide in My Library.'}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <button type="button" onClick={()=>isGuestUser?openAuthModal('signup'):handleNavigateView('dashboard')} className="inline-flex min-h-12 items-center justify-center gap-2 px-4 py-3 text-sm font-bold text-white rounded-xl bg-gradient-to-r from-indigo-700 to-teal-700 hover:brightness-110">
+                {isGuestUser?'Create free account':'Open dashboard'} <ArrowRight size={16} aria-hidden/>
+              </button>
+              {isGuestUser&&<button type="button" onClick={()=>openAuthModal('login')} className="min-h-12 bg-white rounded-xl border border-indigo-100 font-bold text-sm px-4 text-indigo-700">Sign in</button>}
             </div>
           </div>
+          <MemberAccessComparison guest={isGuestUser} countriesCount={countries.length}/>
         </div>
       </section>
 

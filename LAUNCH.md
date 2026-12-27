@@ -528,3 +528,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Country purchase pages · Hosting 0ca9a0157f6fc7b5
 - Published the collection card above personalisation. The selected country is passed to the store. Card hidden during individual checkout, when owned, and when unavailable.
 - Matched 40 live page responses and 3 checkout assets. Public mobile browser reached the individual sign-in step and ₹999 three-guide sign-in step. Isolated authenticated fixtures tested both checkout paths. No actual order or charge.
+
+### Mobile homepage workspace · Hosting 1fc527e5656dd0f1
+- Replaced the horizontally scrolling guest/member table with account-specific content. Member shortcuts include Explore, Compare, the dossier store and My Library. Free accounts and paid guides are distinguished.
+- Tested both states in isolated rendering at eight widths from 320 to 1280 pixels. Public guest homepage verified at five widths. Matched 18 public probes, all 40 purchase routes and three checkout assets. Browser checks used an isolated public session with third-party scripts blocked and browser certificate errors ignored due to the workspace proxy. Independent curl checks used normal TLS validation.

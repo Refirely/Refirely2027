@@ -909,101 +909,25 @@ export const RelocationEcosystemShowcase: React.FC<RelocationEcosystemShowcasePr
 // 3. GUEST VS. FREE MEMBER ACCESS MATRIX (BOTTOM ACCOUNT CONVERSION SECTION)
 // ============================================================================
 
-export const MemberAccessComparison: React.FC<{ countriesCount?: number }> = ({
-  countriesCount = 209,
-}) => {
-  const rows: {
-    capability: string;
-    guest: string;
-    member: string;
-    guestIncluded: boolean;
-  }[] = [
-    {
-      capability: `${countriesCount} country guides, Visa Check & FIRE calculator`,
-      guest: 'Included',
-      member: 'Included',
-      guestIncluded: true,
-    },
-    {
-      capability: 'PDF Preview & 1-page Contents sheet',
-      guest: 'Free download',
-      member: 'Free download',
-      guestIncluded: true,
-    },
-    {
-      capability: 'Full country & comparison PDF exports',
-      guest: '—',
-      member: 'Included',
-      guestIncluded: false,
-    },
-    {
-      capability: 'Saved shortlists, FIRE plans & Scout trips',
-      guest: '—',
-      member: 'Synced',
-      guestIncluded: false,
-    },
-    {
-      capability: 'Passport-tailored embassy & sentiment notes',
-      guest: 'General',
-      member: 'Tailored',
-      guestIncluded: false,
-    },
-    {
-      capability: 'Direct expat DMs, meetups & profile badges',
-      guest: 'Browse only',
-      member: 'Full access',
-      guestIncluded: false,
-    },
-  ];
+import {Compass as BrowseIcon, LibraryBig as ShelfIcon, Layers as SetIcon, Columns2 as CompareIcon, ChevronRight as NextIcon} from 'lucide-react'
 
-  return (
-    <div className="rounded-3xl bg-white border border-slate-200/90 shadow-sm overflow-hidden">
-      <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
-        <div>
-          <div className="text-[11px] font-bold text-indigo-700">Account Access</div>
-          <h3 className="text-base font-extrabold text-slate-950">Guest vs. Free Member</h3>
-        </div>
-        <span className="text-xs font-bold text-emerald-700">$0 forever</span>
-      </div>
-
-      <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
-          <thead>
-            <tr className="border-b border-slate-100 text-[11px] font-bold text-slate-500 bg-slate-50/70">
-              <th className="py-2.5 pl-5 pr-3">What you get</th>
-              <th className="py-2.5 px-3 text-center whitespace-nowrap">Guest</th>
-              <th className="py-2.5 pl-3 pr-5 text-center whitespace-nowrap text-indigo-700">Free Member</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100 text-xs">
-            {rows.map(row => (
-              <tr key={row.capability}>
-                <td className="py-3 pl-5 pr-3 font-medium text-slate-800 leading-snug">
-                  {row.capability}
-                </td>
-                <td className="py-3 px-3 text-center whitespace-nowrap">
-                  {row.guest === '—' ? (
-                    <span className="inline-flex items-center justify-center text-slate-300" aria-label="Not included">
-                      <Minus className="w-4 h-4" />
-                    </span>
-                  ) : (
-                    <span className={row.guestIncluded ? 'text-slate-700 font-semibold' : 'text-slate-500'}>
-                      {row.guest}
-                    </span>
-                  )}
-                </td>
-                <td className="py-3 pl-3 pr-5 text-center whitespace-nowrap">
-                  <span className="inline-flex items-center justify-center gap-1 font-bold text-emerald-700">
-                    <Check className="w-3.5 h-3.5 shrink-0" />
-                    <span>{row.member}</span>
-                  </span>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
-  );
-};
-
+export function MemberAccessComparison({guest,countriesCount}:{guest:boolean,countriesCount:number}){
+ const actions=[
+  {label:'Explore',detail:'Personalised filters',url:'/explore',Icon:BrowseIcon,tone:'text-indigo-700 bg-indigo-50'},
+  {label:'Compare',detail:'Side by side',url:'/compare',Icon:CompareIcon,tone:'text-teal-800 bg-teal-50'},
+  {label:'Dossier store',detail:'Previews & bundles',url:'/dossiers',Icon:SetIcon,tone:'text-amber-800 bg-amber-50'},
+  {label:'My Library',detail:'Purchased PDFs',url:'/dashboard#library',Icon:ShelfIcon,tone:'text-violet-700 bg-violet-50'}
+ ]
+ if(guest)return <div className="min-w-0 bg-white border border-indigo-100 rounded-2xl p-4 space-y-3 text-sm text-slate-600">
+  <p><b className="block text-teal-800">Browse free</b>Explore {countriesCount} destinations, compare countries and download free previews.</p>
+  <p><b className="block text-indigo-800">With a free account</b>Save shortlists and plans, use passport preferences and message other members.</p>
+  <p><b className="block text-violet-800">Paid Master guides</b>Buy individually or in bundles of 3, 5 or 10. Download purchases in My Library.</p>
+ </div>
+ return <nav aria-label="Workspace shortcuts" className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 min-w-0">
+  {actions.map(({label,detail,url,Icon,tone})=><a key={url} href={url} className="flex min-w-0 items-center gap-2 sm:gap-3 rounded-2xl border border-indigo-100 bg-white p-3 shadow-sm motion-safe:transition hover:border-indigo-300 hover:shadow-md focus-visible:outline-indigo-700">
+   <span className={'shrink-0 rounded-xl p-2 '+tone}><Icon size={19} aria-hidden/></span>
+   <span className="min-w-0 flex-1"><b className="block text-sm text-slate-900">{label}</b><span className="block text-xs text-slate-600">{detail}</span></span>
+   <NextIcon aria-hidden size={15} className="text-indigo-500 shrink-0"/>
+  </a>)}
+ </nav>
+}
