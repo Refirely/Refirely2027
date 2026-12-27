@@ -1,3 +1,5 @@
+import { ResidenceNotes } from './ResidenceNotes';
+import corrections from '../data/dossierCorrections.json';
 import fiveEditions from '../data/fiveEditions.json'
 import {life,sexRatio} from '../data/lifestyle'
 import {listed,places} from '../data/shortlist'
@@ -736,6 +738,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
           >
             {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && ['visa','healthcare','finances'].includes(activeTab) &&
               <MemberNotes key={country.id+activeTab} id={country.id} topic={activeTab}/>}
+            <ResidenceNotes id={country.id} tab={activeTab} />
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
             {activeTab === 'overview' && (
               <div className="space-y-8">
@@ -1516,7 +1519,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {currentPersona === 'nomad' ? 'Stay Duration' : 'Processing Time'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-indigo-950">
-                          {edition ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
+                          {edition || (country.id in corrections && currentPersona !== "nomad") ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
                         </span>
                       </div>
                     </div>

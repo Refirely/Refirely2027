@@ -471,3 +471,8 @@ All 30 private files matched on readback and rejected anonymous access. The live
 
 ## 27 December · Indonesia naming correction
 Firebase Hosting 783b2e6e808c7ad0 replaces a7295bd8686a63ea. Indonesia is the national label. Preserved Bali-specific local guidance and old lookup aliases. Only the Indonesia edition record changed. Read-only browser checks found Indonesia without the parenthetical in Explore, store, country and purchase views. No paid file or billing changes.
+
+## 27 December · Three private batches of ten
+Owner review only. No change to live Masters, checkout, public excerpts or prices. Review SHA-256, page counts and remaining limitations in ops/renew30-review.json. Shared route and planning records in src/data/dossierCorrections.json. Rebuild instructions in tools/review-masters/renew. The revised v1.0 editions add chapter 3 and 4 opening pages. Browser checks of the staged overview cards passed for 30 destinations across alternating desktop and phone widths. Type check and build passed before the final Indonesia healthcare wording change, which was syntax checked separately. Rechecked Indonesia text after removing inherited national Bali labels and generic provider names.
+
+All review files passed 14 chapter destinations, page labels, return links, 61-field save/reopen and new-page content checks. Three archive CRC tests passed. These are technical checks. No independent clearance of every inherited statement, commercial right, local rent or insurance quote. Outstanding route evidence includes Bulgaria, South Africa, Cambodia, Malta, Cyprus, Brazil, Ecuador, Greece, Colombia and Indonesia. Require current route evidence and owner approval before replacement. Refresh samples and verify live delivery only after approval.

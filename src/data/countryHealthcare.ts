@@ -184,6 +184,20 @@ const ISLAND_OR_ARCHIPELAGO_IDS = new Set([
  */
 export function getCountryHealthcareProfile(country: Country): CountryHealthcareIntelligence {
  const value=originalgetCountryHealthcareProfile(country)
+ if(country.id==='indonesia'){
+   value.routineCare.topHospitalNetworks=[
+     'Jakarta · Locate an emergency department in your insurer’s network.',
+     'Sanur · Confirm where the clinic refers urgent cases after hours.',
+     'Denpasar · Ask the referral hospital about deposits and direct billing.',
+     'Ubud · Check the transfer time to a hospital with the required specialty.'
+   ]
+   value.routineCare.prescriptionRulesChecklist=[
+     'List generic medicine names and doses with your prescriber.',
+     'Before packing medicine, check the quantity permitted for each drug.',
+     'Carry the original packaging, prescription and a signed doctor’s letter.',
+     'Confirm import restrictions for controlled substances before flying.'
+   ]
+ }
  const r=six[country.id]
  if(!r)return value
  const b=scenario(country.id)

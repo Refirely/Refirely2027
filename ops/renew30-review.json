@@ -1,0 +1,212 @@
+{
+  "turkey": {
+    "batch": 1,
+    "pages": 85,
+    "before": "be71a14ee46d317a62d48f1ff6f4d36226ba8b9bc96bb43f903604735f53afa5",
+    "review": "1250bbb1dc57f4d526c471bd3f4c34fec3c883103f52f9c577ad364895c0235c",
+    "limitation": ""
+  },
+  "bulgaria": {
+    "batch": 1,
+    "pages": 85,
+    "before": "415f3d5af59e090dc8b2ee11169970f7ba3fbcbac01f570eec41072465466a48",
+    "review": "93895e5db5393de90f0c8237a723e8255c7535e630baa2a925ecb4e465e9700b",
+    "limitation": "The self-employment rules do not establish eligibility for the pensioner D visa."
+  },
+  "poland": {
+    "batch": 1,
+    "pages": 85,
+    "before": "03b9f9e7bdedd7754ac01ae8546353c084a4bbdee2412f8bf5c0fbae2fc4277a",
+    "review": "eebfb37b59d1dd5d8666bd076cbf14fbe91cb46adee0ee0b6440bb5e44d2a3c9",
+    "limitation": ""
+  },
+  "south-africa": {
+    "batch": 1,
+    "pages": 85,
+    "before": "6b1cf340e871512a8f1fdeab1236e5a90d501c5ed6b7adadf7a2651843ddb9cc",
+    "review": "7206f11441a3d3a8af86122f56c81030594a21ab4216caee2c204a8823f9d549",
+    "limitation": "The cited notice is historical. Confirm the current amount before committing funds."
+  },
+  "cambodia": {
+    "batch": 1,
+    "pages": 85,
+    "before": "7e3327a374c91fe3fa2f26e1a1193af0f21552b1d0b61670a2084db692e8e998",
+    "review": "ec419e383d854c5548b71a0e3adef96b5a764800e6aea0fbc042c585adf97033",
+    "limitation": "The embassy entry checklist does not establish ER extension eligibility."
+  },
+  "argentina": {
+    "batch": 1,
+    "pages": 85,
+    "before": "e5d7af02516ddf5d8daa57f8b17d699e9fbde7979ea2ffaf882f1f90e8a65513",
+    "review": "e20f2c08bc3de6c0d9631aeb88206ad0d76609234780ed0f97e94e77377be17a",
+    "limitation": ""
+  },
+  "dominican-republic": {
+    "batch": 1,
+    "pages": 85,
+    "before": "fd18974e025118d6cd2aeef80732747fe36afb67fe3ca3bc67657e4eaa13238f",
+    "review": "40832637087a0447370809379ca34b35f55fb66ba987b3fdfd5370dc5aec5c48",
+    "limitation": ""
+  },
+  "sri-lanka": {
+    "batch": 1,
+    "pages": 85,
+    "before": "4337ffa155ebc0e2ae4b0caa839c9dc47e3424b5227b7489d0295c7aa6ecba8a",
+    "review": "dde3f70a4b782f6313906da04a286d2a5e42da579f02a40dd7174d5f5ebb869c",
+    "limitation": ""
+  },
+  "georgia": {
+    "batch": 1,
+    "pages": 85,
+    "before": "b10b1635201b22eaeebd8e6a197af8d5305ab9b66afa3a97d2c7853947836043",
+    "review": "d8b515ecaaa884d6e63ffca85efe15ca10d39765bde71d143633756be8b2d0b2",
+    "limitation": ""
+  },
+  "malta": {
+    "batch": 1,
+    "pages": 85,
+    "before": "87b90d1e0435b34535c309fdbb05ab55b50cf01c1d9a923cfdfba5e220994ea5",
+    "review": "2fc3b1760dafbfca7db750cf2834728444d5ec73fa3f6537c5a1b78a6a220842",
+    "limitation": "The agency overview confirms the permit term. Its detailed income and renewal schedule was unavailable."
+  },
+  "uruguay": {
+    "batch": 2,
+    "pages": 85,
+    "before": "c50161abbea4bc707e4719f2149305ea05185464cfb340af349e170c3f366289",
+    "review": "5d708fc121624a50b0edd26859015fb8227c4524412638efbf88490c81ee8aef",
+    "limitation": ""
+  },
+  "cyprus": {
+    "batch": 2,
+    "pages": 85,
+    "before": "8eed3cf78965e1db223625b43f154637cb83dfb663cd6d3ee6e2af7a5ccc841e",
+    "review": "ccc1a6146267df4cf057e351ff01eae5be95b2bccb336574949f08faeeec4f0a",
+    "limitation": "The national visitor income schedule was unavailable. EU rights apply only to eligible households."
+  },
+  "brazil": {
+    "batch": 2,
+    "pages": 85,
+    "before": "b75a297dc0da7d63326ab5c5c21ed3dc16ae06374cbd8b3d0bc9b88840706aaa",
+    "review": "dacd3fea71d2e0749eb2832afab424457af39ef69d81223d966c2898cc2f6485",
+    "limitation": "The mission checklist was inaccessible. Income thresholds, filing charges and renewal terms remain unconfirmed."
+  },
+  "croatia": {
+    "batch": 2,
+    "pages": 85,
+    "before": "a8076b8c36cd961e2f9df0c48ccb87852dae8ba74ff0633651c1129be44e6810",
+    "review": "5462b9b29f6bbdf3f1ff42e61c325d57f5350800b3760db247158df0ee71666d",
+    "limitation": ""
+  },
+  "mauritius": {
+    "batch": 2,
+    "pages": 85,
+    "before": "df2ed1dcc062b842de1373ae30974bf5dd70844ad8d4597584b49e46b096b8f5",
+    "review": "530379067b95685189408ea6bb3390947fdb1b2735609134afc901c94a0cd1cd",
+    "limitation": ""
+  },
+  "italy": {
+    "batch": 2,
+    "pages": 96,
+    "before": "88fc52f33948f988bcc2ae8d69283aeafdcce8b44cf89a5b50496965e7f7607a",
+    "review": "3b22730fbbea52fab21fc366df0c685c9cd8ffb2de0ebb3da467868fee6f2a65",
+    "limitation": ""
+  },
+  "ecuador": {
+    "batch": 2,
+    "pages": 90,
+    "before": "cdc4f05967044f57cc589c5439b680dd099d2b35c2d301a6c937404cf323cd46",
+    "review": "926a7b499faf08feda902a4521ff42a2b1409d7497c231ab7f079ecbffed077f",
+    "limitation": "The official nomad guidance does not establish the current Jubilado pension floor."
+  },
+  "france": {
+    "batch": 2,
+    "pages": 91,
+    "before": "bafea3780ec684a93c7822b6735ff7dd9bb8757015e8c83c8d7dc6b9e4b95472",
+    "review": "2fd4aad3d2d96a491675c3510d81dcb84b45055f93a4a0e549ab1bfd69d466be",
+    "limitation": ""
+  },
+  "vietnam": {
+    "batch": 2,
+    "pages": 91,
+    "before": "bfa6f2a2e3a7f34787820c5bdff1d51538c178a23f87ce14faf160e8b0ce69eb",
+    "review": "0fb7758b73105a21636716c128adc0040df0e77e0a7c58c7ac4116200705710a",
+    "limitation": ""
+  },
+  "philippines": {
+    "batch": 2,
+    "pages": 90,
+    "before": "b8ead8c158a4cdbd282ed8f53928cffcf59c09aafb70e67c06fe8efe5d062b24",
+    "review": "58e59b583152cede1a05020b244768540d42fec9cd58fdedb5b8e9c6eb87f318",
+    "limitation": ""
+  },
+  "portugal": {
+    "batch": 3,
+    "pages": 109,
+    "before": "d4444acdd63dab8dcdffcc8e85e4719f25deb6218b7e67205a0f04cf85dc9dc2",
+    "review": "f2b7b81f99c13130d9d35d4bca2f4903f512d5ab0157a65c174ec272de8e2e3f",
+    "limitation": ""
+  },
+  "spain": {
+    "batch": 3,
+    "pages": 99,
+    "before": "4484b0fb0033399b9d6ce8befd32c3b4b4ca600b1778512a1892bc3027be02d2",
+    "review": "10a942f8f56a0d234f9901f5b4618415484a75dd7c3609d11f0b7166cf4a5128",
+    "limitation": ""
+  },
+  "thailand": {
+    "batch": 3,
+    "pages": 104,
+    "before": "df5eaf285d0f1f049c612a95ad27b2f8d5472f3ea16b40e190148e3ebfd3cc79",
+    "review": "a7a0a5709b66a345b8c44ed637f82d63ad5d2795442d2d7cd517e6d3c7b9555a",
+    "limitation": ""
+  },
+  "colombia": {
+    "batch": 3,
+    "pages": 88,
+    "before": "0e9517af5ee802729b5097567a34b82778beb7ba3981b17f5193577a25c897e4",
+    "review": "1a1dbd065119596cd37e2bb4d8e93f589d0a8fa27c74fba7c589f86aab51906f",
+    "limitation": "The current consolidated visa text was unavailable. Reconfirm the pension multiple with Cancillería before filing."
+  },
+  "malaysia": {
+    "batch": 3,
+    "pages": 86,
+    "before": "7813f2719db9b0034aac80386e96c1c9fcf8bb3552eb771cec62b295efca57d1",
+    "review": "03250f8eeddf85b657af21b43591d13f2e9f54c64565723930ac171f5894d68b",
+    "limitation": ""
+  },
+  "greece": {
+    "batch": 3,
+    "pages": 86,
+    "before": "272375e529ed477960a3059d0d448883791d9da8421689383d4f593040efc7f2",
+    "review": "cfe3ed66cafe29d3900dc376501155ed1cfb8212d3564229da6727a4ab7e31a9",
+    "limitation": "The cited nomad calculation does not establish the current retirement threshold."
+  },
+  "mexico": {
+    "batch": 3,
+    "pages": 98,
+    "before": "e01234b13c45576a49e562887d0d3fb2d2b4b791794e26c53b016199e13abf67",
+    "review": "9ac1b7b68a2a8cff18286e4f0fed0d04cf46570f78288a15a829620625cffb22",
+    "limitation": ""
+  },
+  "costa-rica": {
+    "batch": 3,
+    "pages": 97,
+    "before": "6d88101d143f4151a7e13ebb2923471468847990b8ceed333c9ff65a730a17c3",
+    "review": "52e2985e761a5da49f647b238234b6521db2a2a6050bc2fd801952e062f83e86",
+    "limitation": ""
+  },
+  "panama": {
+    "batch": 3,
+    "pages": 91,
+    "before": "9098c1cebd93da21905561fdc7f3d0507cd99629976151ece0f2f6c01b1911f6",
+    "review": "139f5d2137f2491e89789a8700c515b3a2ab920732d456b4218e2847635fb7d8",
+    "limitation": ""
+  },
+  "indonesia": {
+    "batch": 3,
+    "pages": 91,
+    "before": "8b05a2581bae33329d59cead0199cdef4b4d6e4fbb4312f753114897c38c2ef0",
+    "review": "a9e8f6882cabd083d6250f299293a643b11450141a856d12d473f323ca68c239",
+    "limitation": "The immigration selector was accessible, but the category schedule was unavailable. Income, fees and extension terms remain unconfirmed."
+  }
+}
