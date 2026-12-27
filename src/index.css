@@ -179,3 +179,17 @@ input[type="range"]::-moz-range-thumb {
 }
 
 
+
+/* Keep touch actions reachable above the fixed purchase and sign-in bars. */
+@media (max-width: 1023px) {
+  html { scroll-padding-block: 5rem calc(6rem + env(safe-area-inset-bottom)); }
+  .rf-feedback-trigger button { min-width: 44px; min-height: 44px; justify-content: center; }
+  #root :where(p, li, article, section, main) a[href] { overflow-wrap: anywhere; }
+  #root :where(h1,h2,h3) { overflow-wrap: anywhere; text-wrap: balance; }
+  #root :where(input:not([type=range],[type=checkbox],[type=radio]),textarea,select) { font-size: max(16px,1rem); max-width: 100%; }
+  #root :where(button,a[href],summary) { touch-action: manipulation; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #root :is(.animate-bounce,.animate-pulse,.animate-ping) { animation: none; }
+}

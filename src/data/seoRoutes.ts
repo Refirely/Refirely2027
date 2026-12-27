@@ -55,7 +55,7 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
     path: '/explore',
     title: 'Explore Countries to Retire Abroad & Work Remotely | ReFirely',
     description:
-      'Filter and rank 209 countries by monthly retirement budget, nomad cash burn, 4% FIRE nest egg, visa income thresholds, fiber speeds, safety & care.',
+      'Compare 209 destinations by living costs, climate, healthcare and visa options. Filter by region and budget to shortlist places to retire or work remotely.',
     keywords:
       'explore retirement havens, best countries to retire abroad 2026, digital nomad countries ranked, filter countries by monthly budget, cheapest countries to retire early, lowest cost of living countries, fiber internet speeds by country, retirement visa income requirements, digital nomad visa directory, retire in Thailand Portugal Spain Malaysia, ReFirely explore',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`,
@@ -69,8 +69,8 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   pricing: {
     view: 'pricing',
     path: '/pricing',
-    title: 'Pricing & Membership | ReFIREly',
-    description: 'Compare free access, proposed monthly and annual memberships, PDF credits and upcoming one-time country dossiers. Paid checkout is not yet available.',
+    title: 'Retirement Guide Prices & Membership | ReFIREly',
+    description: 'Compare free country research and one-time Master PDF purchases. Check launch prices in INR, USD and EUR, or join the membership waitlist.',
     keywords: 'ReFIREly pricing, retirement membership, relocation dossiers, PDF credits',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/scout-hop.jpg`,
     ogImageType: 'image/jpeg',
@@ -83,16 +83,16 @@ export const STATIC_PAGE_SEO: Record<StaticPageSeoConfig['view'], StaticPageSeoC
   dossiers: {
     view: 'dossiers',
     path: '/dossiers',
-    title: 'Country Relocation & FIRE PDF Dossiers Store | ReFirely',
+    title: 'Retirement & Digital Nomad Guides by Country | ReFIREly',
     description:
-      'Browse illustrated relocation and retirement PDF dossiers for 209 countries and territories. Preview sample chapters free and view multi-currency editions.',
+      'Browse illustrated country guides for retirement and remote work. Preview Master PDFs free and compare visa options, living costs, healthcare and taxes.',
     keywords:
       'retirement country dossiers PDF, relocation ebook store, expat country guide PDF, FIRE relocation dossier, Portugal Spain Thailand retirement PDF, ReFirely dossiers',
     ogImage: `${PUBLIC_SITE_ORIGIN}/assets/og/explore-havens.jpg`,
     ogImageType: 'image/jpeg',
     ogImageWidth: '1200',
     ogImageHeight: '630',
-    ogImageAlt: 'ReFirely Country Relocation & Retirement PDF Dossiers across 209 Countries',
+    ogImageAlt: 'ReFIREly retirement and relocation guide collection',
     schemaType: 'CollectionPage',
     schemaName: 'Country Relocation & FIRE PDF Dossiers Store',
   },
@@ -526,7 +526,7 @@ export function getCountrySeoCopy(params: {
   nomadBurn: string;
   fiberMbps: number;
 }): { title: string; description: string } {
-  const { id, name, singleBudget, coupleBudget, visaName, nomadBurn, fiberMbps } = params;
+  const { id, name } = params;
 
   switch (id.toLowerCase()) {
     case 'portugal':
@@ -545,12 +545,12 @@ export function getCountrySeoCopy(params: {
       return {
         title: 'Retire in Thailand: Costs, Visas & Retirement Guide | ReFirely',
         description:
-          'Explore Thailand retirement budgets, DTV, LTR & Non-O visas, healthcare, taxes, fiber speeds and verified Founding Thailand Insider mentors.',
+          'Compare the cost of retiring in Thailand, healthcare and taxes. Explore Non-O and O-A retirement visas, the DTV for remote work and local living costs.',
       };
     default:
       return {
-        title: `Retire in ${name}: $${singleBudget}/mo, Visas & Costs | ReFirely`,
-        description: `Explore ${name} retirement budgets ($${singleBudget}/mo solo, $${coupleBudget} couple), ${visaName}, healthcare, taxes, $${nomadBurn}/mo nomad burn & ${fiberMbps} Mbps fiber.`,
+        title: `Retire in ${name} | Living Costs, Visas & Healthcare | ReFIREly`,
+        description: `Compare living costs in ${name} for one person or a couple. Explore visa options, healthcare, housing, taxes and daily life before moving abroad.`,
       };
   }
 }

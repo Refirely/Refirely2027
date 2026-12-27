@@ -720,7 +720,7 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
 
             {/* Multi-Colored Interactive Step Breadcrumbs */}
             {phase === 'quiz' && (
-              <div className="mt-3.5 grid grid-cols-4 gap-1.5 sm:gap-2">
+              <div className="mt-3.5 grid grid-cols-2 min-[480px]:grid-cols-4 gap-1.5 sm:gap-2">
                 {([1, 2, 3, 4] as const).map(s => {
                   const isActive = step === s;
                   const isDone = step > s;
@@ -730,7 +730,7 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
                       key={s}
                       type="button"
                       onClick={() => goToStep(s)}
-                      className={`text-left px-2.5 py-2 rounded-xl text-[11px] font-extrabold border transition-all cursor-pointer truncate flex items-center gap-1.5 ${
+                      className={`text-left min-h-11 px-2.5 py-2 rounded-xl text-xs font-extrabold border transition-all cursor-pointer truncate flex items-center gap-1.5 ${
                         isActive
                           ? meta.activePill
                           : isDone

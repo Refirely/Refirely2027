@@ -478,7 +478,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               <div className="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-transparent to-slate-950/20 pointer-events-none" />
 
               {/* Top Overlay Bar: ReFIREly Brand Mark + Landmark Caption | Last Updated */}
-              <div className="relative z-10 flex flex-wrap items-center justify-between gap-2.5 px-5 pt-4 sm:px-7 sm:pt-5">
+              <div className="relative z-10 min-w-0 flex flex-wrap items-center justify-between gap-2.5 px-3 pt-4 sm:px-7 sm:pt-5">
                 <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-md shadow-sm border border-white/80 max-w-full">
                   <img
                     src="/assets/aistudio/refirely-icon.png"
@@ -491,7 +491,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     <span className="text-teal-600">ly</span>
                   </span>
                   <span className="w-px h-3.5 bg-slate-300 shrink-0" aria-hidden="true" />
-                  <span className="text-[11px] font-semibold text-slate-700 truncate">
+                  <span className="min-w-0 text-[11px] font-semibold text-slate-700 whitespace-normal break-words sm:truncate">
                     {activeHeroSrc?.includes(".webp") && photoConfig.landmarkLabel.includes("Dossier illustration") ? photoConfig.landmarkLabel : six[country.id]?photoConfig.landmarkLabel:reviewPlans[country.id]?<><a className="underline" href={reviewPlans[country.id]!.image}>{reviewPlans[country.id]!.credit} (crop)</a> · <a className="underline" href={reviewPlans[country.id]!.license}>{reviewPlans[country.id]!.licenseName}</a></>:country.id==='thailand'?<><a className="underline" href="https://commons.wikimedia.org/wiki/File:Railay_Beach_5.jpg">Railay Beach 5 · kallerna (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></>:country.id==='spain'?<a className="underline" href="https://commons.wikimedia.org/wiki/File:Toit_salle_Abencerrages_Alhambra_Espagne.jpg">Alhambra · Jebulon · CC0</a>:country.id==='portugal'?<><a href="https://commons.wikimedia.org/wiki/File:Lisbon_(36831596786)_(cropped).jpg" className="underline">Lisbon · Deensel (crop)</a> · <a className="underline" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></>:photoConfig.landmarkLabel}
                   </span>
                 </div>

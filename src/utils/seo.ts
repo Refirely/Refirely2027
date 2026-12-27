@@ -1,8 +1,8 @@
+import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
 import { AppView } from '../context/AppContext';
 import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
-import { COUNTRY_LANDMARK_PHOTOS } from '../data/countryLandmarkPhotos';
 import {
   PUBLIC_SITE_ORIGIN,
   STATIC_PAGE_SEO,
@@ -311,6 +311,7 @@ function updateStructuredDataJsonLd(
   selectedCountry?: Country | null,
   allCountries?: Country[]
 ) {
+  document.getElementById('schema-jsonld')?.remove();
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
   if (!scriptEl) {
     scriptEl = document.createElement('script');
@@ -319,6 +320,10 @@ function updateStructuredDataJsonLd(
     document.head.appendChild(scriptEl);
   }
 
+  if (currentView === 'dossier-pdf' && selectedCountry) {
+    scriptEl.textContent=JSON.stringify(guideSearch(selectedCountry.id,selectedCountry.name,origin).jsonLd);
+    return;
+  }
   if (currentView === 'country-detail' && selectedCountry) {
     const countryUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
     const singleBudget = selectedCountry.costOfLiving.monthlyBudgetSingleUSD;
@@ -1007,12 +1012,7 @@ export function updatePageSeo(
     keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}${thailandKeywords}`;
     canonicalUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
     ogUrl = canonicalUrl;
-    const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]);
-    activeImage = hasCuratedCountryOg
-      ? `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`
-      : selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
-        ? selectedCountry.imageUrl
-        : STATIC_PAGE_SEO.explore.ogImage;
+    activeImage = `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`;
     activeImageType = 'image/jpeg';
     activeImageWidth = '1200';
     activeImageHeight = '630';
@@ -1020,21 +1020,17 @@ export function updatePageSeo(
       ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
       : `${selectedCountry.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`;
   } else if (currentView === 'dossier-pdf' && selectedCountry) {
-    title = `${selectedCountry.name} Retirement Dossier PDF Edition | ReFirely`;
-    description = `Preview chapters, table of contents, and download the complete illustrated ${selectedCountry.name} retirement and relocation PDF dossier on ReFirely.`;
+    const guide=guideSearch(selectedCountry.id,selectedCountry.name,origin);
+    title=guide.title;
+    description=guide.description;
     keywords = `${selectedCountry.name} PDF dossier, ${selectedCountry.name} retirement guide download, ${selectedCountry.name} relocation ebook, ReFirely ${selectedCountry.name} dossier`;
     canonicalUrl = `${origin}/dossier/${encodeURIComponent(selectedCountry.id)}`;
     ogUrl = canonicalUrl;
-    const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[selectedCountry.id]);
-    activeImage = hasCuratedCountryOg
-      ? `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`
-      : selectedCountry.imageUrl && selectedCountry.imageUrl.startsWith('https://')
-        ? selectedCountry.imageUrl
-        : STATIC_PAGE_SEO.explore.ogImage;
+    activeImage = `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`;
     activeImageType = 'image/jpeg';
     activeImageWidth = '1200';
     activeImageHeight = '630';
-    activeImageAlt = `${selectedCountry.name} Illustrated PDF Dossier Edition – ReFirely`;
+    activeImageAlt = selectedCountry.name + ' relocation guide | ReFIREly';
   } else if (currentView === 'public-profile') {
     // Public profile SEO is managed directly by updatePublicProfileSeo once the member resolves
     return;
@@ -1241,6 +1237,7 @@ export function updatePublicProfileSeo(memberAccount: { id: string; username?: s
   updateAlternateLinks(shareUrl);
 
   // Inject ProfilePage Schema.org JSON-LD for rich social and search indexing
+  document.getElementById('schema-jsonld')?.remove();
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
   if (!scriptEl) {
     scriptEl = document.createElement('script');
@@ -1376,6 +1373,7 @@ export function updateVisaCheckRouteSeo(params: {
   updateAlternateLinks(routeUrl);
 
   // Inject route-specific BreadcrumbList & FAQPage Schema.org JSON-LD for rich snippets
+  document.getElementById('schema-jsonld')?.remove();
   let scriptEl = document.getElementById('dynamic-seo-jsonld') as HTMLScriptElement | null;
   if (!scriptEl) {
     scriptEl = document.createElement('script');

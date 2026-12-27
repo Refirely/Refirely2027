@@ -1,8 +1,8 @@
+import {guideSearch} from './data/guideSearch';
 import { PricingPage } from './components/PricingPage';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { INITIAL_COUNTRIES } from './data/countries';
-import { COUNTRY_LANDMARK_PHOTOS } from './data/countryLandmarkPhotos';
 import { getCountryGastronomyProfile } from './data/countryFoodAndGastronomy';
 import { getCountryNomadProfile } from './data/countryNomadProfiles';
 import { getCountryHealthcareProfile } from './data/countryHealthcare';
@@ -532,12 +532,7 @@ function renderCountryPage(country: Country): RenderResult {
     fiberMbps: nomad.verifiedInternetMbps,
   });
 
-  const hasCuratedCountryOg = Boolean(COUNTRY_LANDMARK_PHOTOS[country.id]);
-  const ogImage = hasCuratedCountryOg
-    ? `${PUBLIC_SITE_ORIGIN}/assets/og/countries/${encodeURIComponent(country.id)}.jpg`
-    : country.imageUrl && country.imageUrl.startsWith('https://')
-      ? country.imageUrl
-      : `${PUBLIC_SITE_ORIGIN}/assets/og/explore-directory-card.jpg`;
+  const ogImage = `${PUBLIC_SITE_ORIGIN}/assets/og/countries/${encodeURIComponent(country.id)}.jpg`;
 
   const lastVerifiedDate = country.lastVerified || '2026-12-22';
   const visibleFaqs = faqs.slice(0, 8);
@@ -972,8 +967,8 @@ function renderCountryPage(country: Country): RenderResult {
       description,
       ogImage,
       ogImageType: 'image/jpeg',
-      ogImageWidth: hasCuratedCountryOg ? '1200' : '1000',
-      ogImageHeight: hasCuratedCountryOg ? '630' : '667',
+      ogImageWidth: '1200',
+      ogImageHeight: '630',
       ogImageAlt: isThailand
         ? 'Thailand Retirement (FIRE), DTV/LTR Visas & Verified Founding Thailand Insiders – ReFirely'
         : `${country.name} Retirement (FIRE) & Digital Nomad Guide – ReFirely`,
@@ -1378,8 +1373,7 @@ export function render(url: string): RenderResult {
     const country = COUNTRY_BY_ID.get(decodeURIComponent(dossier[1]).toLowerCase());
     if (country) {
       const canonicalUrl = `${PUBLIC_SITE_ORIGIN}/dossier/${encodeURIComponent(country.id)}`;
-      const title = `${country.name} Retirement Dossier PDF Edition | ReFirely`;
-      const description = `Explore living costs, healthcare and residency options in ${country.name}. Preview six pages or download the contents index for free.`;
+      const {title,description,image,jsonLd,live}=guideSearch(country.id,country.name,PUBLIC_SITE_ORIGIN);
       return {
         html: renderToString(
           <SsrShell>
@@ -1387,15 +1381,15 @@ export function render(url: string): RenderResult {
               <h1 className="text-3xl font-black">{country.name} Retirement &amp; Relocation Dossier</h1>
               <p>{country.tagline}</p>
               <p>{description}</p>
-              <p>Open this page with JavaScript enabled to select chapters and download samples.</p>
+              <p>{live ? 'The Master edition includes a six-page preview, a free chapter index and planning worksheets in the full guide.' : 'Explore the country guide for local information and compare your shortlist before choosing a destination.'}</p>
               <a href="/dossiers">Browse dossiers</a> · <a href={'/country/'+encodeURIComponent(country.id)}>{country.name} country guide</a> · <a href="/pricing">Compare membership plans</a>
             </article>
           </SsrShell>
         ),
         head: {
           title, description, canonicalUrl,
-          ogImage: STATIC_PAGE_SEO.dossiers.ogImage, ogImageAlt: STATIC_PAGE_SEO.dossiers.ogImageAlt,
-          jsonLd: { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonicalUrl },
+          ogImage: image, ogImageAlt: country.name + " relocation guide | ReFIREly",
+          jsonLd,
         },
       };
     }
@@ -1573,15 +1567,9 @@ export function generateSitemapXml(todayDate: string): string {
     });
   }
 
-  const urlBlocks = entries
-    .map(
-      entry => `  <url>
-    <loc>${escapeXml(entry.loc)}</loc>
-    <lastmod>${escapeXml(entry.lastmod)}</lastmod>
-    <changefreq>${entry.changefreq}</changefreq>
-    <priority>${entry.priority}</priority>
-  </url>`
-    )
+  // Do not advertise a new modification date on every build.
+  const urlBlocks = [...new Set(entries.map(entry => entry.loc))]
+    .map(loc => `  <url><loc>${escapeXml(loc)}</loc></url>`)
     .join('\n');
 
   return `<?xml version="1.0" encoding="UTF-8"?>

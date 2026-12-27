@@ -188,7 +188,7 @@ function main() {
   }
 
   console.log(
-    `SSG prerender complete: ${routes.length} routes (${countryCount} countries, ${visaCorridorCount} visa corridors, ${profileCount} profile paths), ${totalSitemapUrls} sitemap URLs (lastmod: ${today}), 404.html written, dist-ssr cleaned.`
+    `SSG prerender complete: ${routes.length} routes (${countryCount} countries, ${visaCorridorCount} visa corridors, ${profileCount} profile paths), ${totalSitemapUrls} sitemap URLs, 404.html written, dist-ssr cleaned.`
   );
 }
 
