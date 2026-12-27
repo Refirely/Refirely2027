@@ -444,3 +444,9 @@ Live browser checks passed for each new dossier at desktop or mobile width, incl
 ## Ten more destinations prepared privately · 27 December 2026
 
 Argentina, Türkiye, Dominican Republic, Bulgaria, Poland, South Africa, Sri Lanka, Georgia, Malta and Cambodia have v1.0 Master review files. [Review and QA record](ops/batch30-review.md). Recalculation changed only these ten of 209 research records. All ten passed chapter links, text layout, form round-trip and content matching. The private build corrects earlier currency and work-permission labels and adds local planning notes. Prices in the narrative are scenarios. No checkout, storage or hosting release. Owner approval pending. Prior 20 products remain separate.
+
+## Thirty public Masters · 27 December 2026
+
+Owner approved Argentina, Türkiye, Dominican Republic, Bulgaria, Poland, South Africa, Sri Lanka, Georgia, Malta and Cambodia. [Batch record](ops/batch30-review.md). Release 1798366437037000 / 038256a7e8e09f35 on Firebase, previous 070806181809e05f. All ten private page tests passed. The public checks covered both hosts, 98 routes and assets. The ten create-only offers were published together at 2026-12-27T10:15:19.178844Z. Total 29 products in the common catalogue plus Portugal. No new permissions.
+
+The 30 local price checks passed at INR 499, USD 9.99 and EUR 9.99. Live prices matched, the signed-out purchase buttons worked to the login boundary, and unauthenticated offer requests returned HTTP 401. All 20 live sample downloads matched SHA-256. Verified cloud readback and public access denial for all 30 files, including the ten approved Master hashes. No live order or charge created. Paid fulfilment through a customer account remains untested for this batch.
