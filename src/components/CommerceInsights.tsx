@@ -110,6 +110,18 @@ export function Analytics({rows}:Data){
       <p className="font-extrabold text-teal-900">{cohort.length?(100*captured.length/cohort.length).toFixed(1)+'%':'—'} order capture rate</p>
       <p className={note}>{captured.length} captured, including refunds, from {cohort.length} orders in {currency}. Charts show revenue after refunds by order date.</p>
     </div>
+    <details className="rounded-2xl bg-teal-50 p-4">
+      <summary className="font-bold cursor-pointer">Checkout and delivery by destination</summary>
+      <p className={note}>Selected period and currency. Capture includes later refunds. A missing download count is unknown. Open orders may still settle.</p>
+      <div className="overflow-x-auto"><table className="w-full text-sm text-left">
+        <thead><tr>{['Destination','Orders','Captured','Capture rate','Pending','Failed','Downloaded'].map(h=><th key={h} className="p-2">{h}</th>)}</tr></thead>
+        <tbody>{groups(cohort,r=>r.countryId||r.edition).map(([label,list])=>{
+          const completed=list.filter(paid)
+          const known=completed.filter(r=>r.downloads!=null)
+          return <tr key={label}>{[label,list.length,completed.length,(100*completed.length/list.length).toFixed(1)+'%',list.filter(r=>r.order==='pending').length,list.filter(r=>r.order==='failed').length,known.length?known.filter(r=>Number(r.downloads)>0).length+' of '+known.length:'—'].map((v,i)=><td className="p-2" key={i}>{v}</td>)}</tr>
+        })}</tbody>
+      </table></div>{!cohort.length&&<p>No orders in this selection.</p>}
+    </details>
     {[months,countries].map((items,i)=>{
       const max=items.reduce((m,r)=>Math.max(m,r.amount),1);
       return <section className="space-y-2" key={i}>

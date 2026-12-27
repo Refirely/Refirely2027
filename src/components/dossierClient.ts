@@ -1,3 +1,4 @@
+import {funnel} from '../utils/growth'
 import type { DossierAccountData } from './DossierAccount';
 
 export async function loadDossiers(signal: AbortSignal, session: {uid: string; getIdToken(): Promise<string>}, origin=''): Promise<DossierAccountData> {
@@ -28,6 +29,7 @@ export async function loadDossiers(signal: AbortSignal, session: {uid: string; g
       const country=String(orders.find(o=>o.id===id)?.countryId||'country').replace(/[^a-z0-9-]/gi,'');
       link.download=id.length===64?'ReFIREly-Standard.pdf':'ReFIREly-'+country.replace(/^[a-z]/,c=>c.toUpperCase())+'-Master.pdf';
       link.click();
+      if(id.length!==64)funnel('library_download',country);
       setTimeout(() => URL.revokeObjectURL(link.href), 30000);
     },
   };

@@ -1,3 +1,4 @@
+import {funnel} from '../utils/growth'
 import {RelatedDossiers} from './RelatedDossiers'
 import {six} from '../data/sixReviews'
 import {ReadingFocus} from './ReadingFocus';
@@ -591,6 +592,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreePreview = async () => {
+    if(commercial)funnel('preview_request',country.id);
     trackDossierDownload(country.id,country.name,'Preview request');
     if(country.id==='portugal'){window.location.assign('/dossiers/portugal/v1.0/preview.pdf');return;}
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/preview');return;}

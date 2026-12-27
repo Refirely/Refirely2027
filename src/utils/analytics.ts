@@ -1,3 +1,4 @@
+import {optedIn,funnel} from './growth';
 import { Country, ViewState } from '../types';
 import firebaseConfig from '../../firebase-applet-config.json';
 
@@ -26,7 +27,7 @@ const trackedSignupTransactions = new Set<string>();
  * Ensures Google Analytics 4 & Google Ads (gtag.js) are available on window.
  */
 export function initGoogleAnalytics(): void {
-  if (typeof window === 'undefined' || isGaInitialized) return;
+  if (!optedIn() || isGaInitialized) return;
   if (!GA_MEASUREMENT_ID || !GA_MEASUREMENT_ID.startsWith('G-')) {
     return;
   }
@@ -52,10 +53,20 @@ export function initGoogleAnalytics(): void {
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(
       GA_MEASUREMENT_ID
     )}`;
+    const ads=localStorage.getItem('refirely.measurement.v1')==='all'?'granted':'denied';
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:ads,ad_personalization:'denied',ad_user_data:ads});
     document.head.appendChild(script);
     window.gtag('js', new Date());
+    if(ads==='granted'){
+      window.gtag('config',GOOGLE_ADS_ID);
+      window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+      const tag=document.createElement('script');
+      tag.async=true;
+      tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-N9HJNPS6';
+      document.head.appendChild(tag);
+    }
     window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
-    window.gtag('config', GOOGLE_ADS_ID);
+
   }
 }
 
@@ -69,7 +80,7 @@ export function trackPageView(
   if (typeof window === 'undefined') return;
   initGoogleAnalytics();
 
-  if (!window.gtag || !GA_MEASUREMENT_ID) return;
+  if (!optedIn() || !window.gtag || !GA_MEASUREMENT_ID) return;
 
   const pagePath =
     view === 'country-detail' && selectedCountry
@@ -79,11 +90,11 @@ export function trackPageView(
       : view === 'landing'
       ? '/'
       : view === 'visa-check' && typeof window !== 'undefined' && window.location.pathname.startsWith('/visa-check')
-      ? `${window.location.pathname}${window.location.search}`
+      ? `${window.location.pathname}`
       : view === 'community'
       ? '/expats'
       : view === 'public-profile'
-      ? `${window.location.pathname}${window.location.search || '/expats'}`
+      ? `${window.location.pathname}`
       : `/${encodeURIComponent(view)}`;
 
   // Avoid duplicate page_view hits when state updates (e.g. persona toggle or data hydration) keep the same route
@@ -91,6 +102,9 @@ export function trackPageView(
     return;
   }
   lastTrackedPagePath = pagePath;
+  if (selectedCountry && view==='country-detail') funnel('country_view',selectedCountry.id)
+  if (selectedCountry && view==='dossier-pdf') funnel('view_item',selectedCountry.id)
+  if (pagePath==='/compare') funnel('comparison_view','compare')
 
   const pageTitle = document.title;
 
@@ -98,7 +112,7 @@ export function trackPageView(
   window.dataLayer.push({
     event: 'virtual_pageview',
     page_title: pageTitle,
-    page_location: window.location.href,
+    page_location: window.location.origin+window.location.pathname,
     page_path: pagePath,
     view_name: view,
     country_id: selectedCountry?.id || undefined,
@@ -107,7 +121,7 @@ export function trackPageView(
 
   window.gtag('event', 'page_view', {
     page_title: pageTitle,
-    page_location: window.location.href,
+    page_location: window.location.origin+window.location.pathname,
     page_path: pagePath,
     view_name: view,
     country_id: selectedCountry?.id || undefined,
@@ -128,22 +142,24 @@ export function trackSignupConversion(params: {
   if (typeof window === 'undefined') return;
   initGoogleAnalytics();
 
+  if(!optedIn())return;
   const rawId = (params.userId || `${params.method}-${Date.now()}`).trim();
-  const transactionId = `signup_${rawId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}`;
-  const storageKey = `refirely_ads_signup_conv_${transactionId}`;
+  const dedupeId = `signup_${rawId.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64)}`;
+  const storageKey = `refirely_ads_signup_conv_${dedupeId}`;
 
-  if (trackedSignupTransactions.has(transactionId)) return;
+  if (trackedSignupTransactions.has(dedupeId)) return;
   try {
     if (window.sessionStorage.getItem(storageKey) === '1') {
-      trackedSignupTransactions.add(transactionId);
+      trackedSignupTransactions.add(dedupeId);
       return;
     }
     window.sessionStorage.setItem(storageKey, '1');
   } catch {
     // Ignore restricted storage contexts
   }
-  trackedSignupTransactions.add(transactionId);
+  trackedSignupTransactions.add(dedupeId);
 
+  const transactionId = 'signup_'+crypto.randomUUID();
   const source = params.source || 'web';
 
   if (typeof window.gtag === 'function') {
@@ -152,6 +168,10 @@ export function trackSignupConversion(params: {
       signup_source: source,
       transaction_id: transactionId,
     });
+
+  }
+
+  if(localStorage.getItem('refirely.measurement.v1')!=='all'||!window.gtag)return;
     window.gtag('event', 'conversion', {
       send_to: GOOGLE_ADS_SIGNUP_CONVERSION_SEND_TO,
       transaction_id: transactionId,
@@ -162,8 +182,6 @@ export function trackSignupConversion(params: {
       currency: 'INR',
       transaction_id: transactionId,
     });
-  }
-
   // Push structured event for Google Tag Manager (GTM-N9HJNPS6) triggers
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
@@ -196,7 +214,7 @@ export function trackAnalyticsEvent(
   if (typeof window === 'undefined') return;
   initGoogleAnalytics();
 
-  if (!window.gtag || !GA_MEASUREMENT_ID) return;
+  if (!optedIn() || !window.gtag || !GA_MEASUREMENT_ID) return;
 
   window.gtag('event', eventName, params || {});
 }

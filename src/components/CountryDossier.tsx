@@ -25,7 +25,7 @@ import { CountryFoodAndGastronomyTab } from './CountryFoodAndGastronomyTab';
 import { CountryLifestyleAndDatingSection } from './CountryLifestyleAndDatingSection';
 import { CountryFlag } from './CountryFlag';
 import { getCountryPhotoConfig } from './CountryThumbnail';
-import { DossierBookShowcase } from './DossierBookShowcase';
+import { CountryGuideOffer } from './CountryGuideOffer';
 import { ThailandInsiderBanner } from './ThailandInsiderBanner';
 import { ThailandInsiderDirectory } from './ThailandInsiderDirectory';
 import { CountryExpatReceptionCard } from './CountryExpatReceptionCard';
@@ -628,7 +628,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             </div>
 
             {/* Seamlessly Merged Below Hero Photo: Animated 3D E-Book Dossier Showcase */}
-            <DossierBookShowcase
+            <CountryGuideOffer
               country={country}
               pageCount={country.id==='portugal'?100:38}
               variant="hero"

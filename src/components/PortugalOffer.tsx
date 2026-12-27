@@ -1,3 +1,4 @@
+import {funnel} from '../utils/growth'
 import {billingDefault,rememberBilling} from './billingDefault';
 import {ThailandRates} from './ThailandRates';
 import {BookOpen,CheckCircle2,Clock3,TriangleAlert,LoaderCircle,ShieldCheck,ArrowRight,LibraryBig} from 'lucide-react';
@@ -116,7 +117,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
            const status=test?data.status:data.orders.find((item:{id:string})=>item.id===result.id)?.status;
            if(auth.currentUser?.uid!==buyer)return;
            if(status==='Under review'){setMessage('Payment under review');return}
-           if(status==='Ready'){setMessage('Payment confirmed');return}
+           if(status==='Ready'){if(!test)funnel('purchase',product.countryId,result);setMessage('Payment confirmed');return}
            if(status==='Failed'){setMessage('Payment unsuccessful');return}
            if(status==='Refunded'){setMessage('Payment refunded');return}
          }catch{ /* Never infer payment from browser events. */ }
@@ -130,6 +131,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
        retry:{enabled:false},handler:finish,modal:{ondismiss:()=>finish()}});
      payment.on('payment.failed',()=>{reportedFailure=true;void finish()});
      payment.open();
+     if(!test)funnel('begin_checkout',product.countryId,result);
    }catch{setMessage('Checkout unavailable');setBusy(false)}
  }
  const success=message==='Payment confirmed';
