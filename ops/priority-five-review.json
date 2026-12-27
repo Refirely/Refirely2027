@@ -1,0 +1,340 @@
+{
+  "turkey": {
+    "group": {
+      "chapter": 3,
+      "title": "Short-term residence and renewals",
+      "cards": [
+        {
+          "title": "A home or a business",
+          "text": "Türkiye’s Investment Office describes property ownership and business connections as separate grounds for short-term residence. A purchase does not itself grant status. Confirm that the exact address and property qualify before paying a deposit."
+        },
+        {
+          "title": "Where to apply",
+          "text": "Start through e-İkamet and follow the Provincial Directorate of Migration Management instructions. For ownership, bring the title deed alongside passport evidence, photos, medical insurance and proof of regular means."
+        },
+        {
+          "title": "The ordinary period",
+          "text": "The investment authority describes a general maximum of two years. A shorter grant can be issued. Special investor arrangements have separate qualifying conditions and should not be used to price an ordinary move."
+        },
+        {
+          "title": "Renewal window",
+          "text": "The authority describes applications from 60 days before expiry. File before the end date and retain proof of submission. Follow the provincial instructions on delivery of the supporting file."
+        }
+      ]
+    },
+    "refs": [
+      {
+        "label": "Investment Office · Residence permits",
+        "url": "https://www.invest.gov.tr/en/investmentguide/pages/obtaining-a-residence-permit.aspx"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Household health payments",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      }
+    ],
+    "remaining": "Address eligibility, applicable fees, household basis and current local property rules",
+    "tax": "Türkiye considers a legal home and an intention to settle. More than six months in one calendar year can make a foreign resident taxable as a resident. Check exceptions for temporary assignments before relying on a count alone.",
+    "costs": {
+      "chapter": 4,
+      "title": "Costs, cover and the tax calendar",
+      "cards": [
+        {
+          "title": "Household benchmark",
+          "text": "In 2024, annual national consumption by households and non-profit institutions serving them, divided by population and twelve, averaged USD 721 per person per month. This includes shared and imputed costs. It is not a furnished apartment budget."
+        },
+        {
+          "title": "Health spending",
+          "text": "Direct household payments accounted for 19.0% of current health expenditure in 2023. The World Bank series measures a national funding mix. Your hospital bill depends on eligibility, treatment and insurance."
+        },
+        {
+          "title": "At your destination",
+          "text": "For Antalya, compare ongoing follow-up visits and prescription renewals with any treatment package. Ask the provider to separate laboratory and specialist charges."
+        },
+        {
+          "title": "Before choosing dates",
+          "text": "Türkiye considers a legal home and an intention to settle. More than six months in one calendar year can make a foreign resident taxable as a resident. Check exceptions for temporary assignments before relying on a count alone."
+        }
+      ]
+    }
+  },
+  "poland": {
+    "group": {
+      "chapter": 3,
+      "title": "Business residence in Poland",
+      "cards": [
+        {
+          "title": "Who this covers",
+          "text": "The EU Immigration Portal describes a temporary residence route for genuine business activity in Poland lasting longer than three months. Retiring on a pension is a different situation."
+        },
+        {
+          "title": "Where to file",
+          "text": "Identify the voivode responsible for the place of stay. Follow the Polish Office for Foreigners instructions for the filing channel and identity checks. Company registration alone does not authorise residence."
+        },
+        {
+          "title": "Separate fees",
+          "text": "The portal lists PLN 340 stamp duty and PLN 100 for the residence card. Budget PLN 440 for these two items if both apply, before translations. Verify the amounts and recipient with the issuing office."
+        },
+        {
+          "title": "Resolve a missing file",
+          "text": "Save every notice from the authority. The EU overview describes a response window of at least seven days for missing formal items. The actual notice and service date determine your deadline."
+        }
+      ]
+    },
+    "refs": [
+      {
+        "label": "European Commission · Self-employed worker in Poland",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-poland_en"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Household health payments",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      }
+    ],
+    "remaining": "Polish authority confirmation, current filing channel, pension-only alternatives and family documents",
+    "tax": "Poland can treat someone with the centre of personal or business interests in Poland as resident before the day threshold. Spending more than 183 days in the fiscal year is a separate test. A household moving in July should check both.",
+    "costs": {
+      "chapter": 4,
+      "title": "Costs, cover and the tax calendar",
+      "cards": [
+        {
+          "title": "Household benchmark",
+          "text": "In 2024, annual national consumption by households and non-profit institutions serving them, divided by population and twelve, averaged USD 1,200 per person per month. This includes shared and imputed costs. It is not a furnished apartment budget."
+        },
+        {
+          "title": "Health spending",
+          "text": "Direct household payments accounted for 15.8% of current health expenditure in 2023. The World Bank series measures a national funding mix. Your hospital bill depends on eligibility, treatment and insurance."
+        },
+        {
+          "title": "At your destination",
+          "text": "For a Kraków address, establish whether your provider accepts your NFZ entitlement for that treatment. A private clinic membership can limit consultations or exclude inpatient treatment."
+        },
+        {
+          "title": "Before choosing dates",
+          "text": "Poland can treat someone with the centre of personal or business interests in Poland as resident before the day threshold. Spending more than 183 days in the fiscal year is a separate test. A household moving in July should check both."
+        }
+      ]
+    }
+  },
+  "bulgaria": {
+    "group": {
+      "chapter": 3,
+      "title": "Three steps for self-employment",
+      "cards": [
+        {
+          "title": "First, the activity plan",
+          "text": "The EU Immigration Portal directs a self-employed applicant to the Bulgarian Employment Agency. The proposal should explain the work and its economic and social impact for the requested period."
+        },
+        {
+          "title": "Second, entry",
+          "text": "Once the work authorisation is granted, the portal directs applicants to seek a type D visa through the Bulgarian mission. Do not confuse the right to enter with a residence decision."
+        },
+        {
+          "title": "Third, residence",
+          "text": "Use the Migration Directorate procedure for the residence stage. Keep separate copies of the activity approval, visa, identity papers and local address evidence."
+        },
+        {
+          "title": "Track the right date",
+          "text": "The EU summary describes a self-employment permit for up to one year, renewable up to three years. Treat the activity permit and residence expiry as separate deadlines. A pensioner needs a different basis."
+        }
+      ]
+    },
+    "refs": [
+      {
+        "label": "European Commission · Self-employed worker in Bulgaria",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-bulgaria_en"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Household health payments",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      }
+    ],
+    "remaining": "National pensioner checklist, current fee, dependent eligibility and 2026 renewal conditions",
+    "tax": "The presence test uses more than 183 days in any twelve months. The year in which the threshold is exceeded matters. A permanent address and the centre of vital interests require a separate review.",
+    "costs": {
+      "chapter": 4,
+      "title": "Costs, cover and the tax calendar",
+      "cards": [
+        {
+          "title": "Household benchmark",
+          "text": "In 2024, annual national consumption by households and non-profit institutions serving them, divided by population and twelve, averaged USD 840 per person per month. This includes shared and imputed costs. It is not a furnished apartment budget."
+        },
+        {
+          "title": "Health spending",
+          "text": "Direct household payments accounted for 35.5% of current health expenditure in 2023. The World Bank series measures a national funding mix. Your hospital bill depends on eligibility, treatment and insurance."
+        },
+        {
+          "title": "At your destination",
+          "text": "For Plovdiv, ask which specialist visits require referrals and compare cash prices for consultations without a referral. Keep an itemised estimate of any medical devices charged separately."
+        },
+        {
+          "title": "Before choosing dates",
+          "text": "The presence test uses more than 183 days in any twelve months. The year in which the threshold is exceeded matters. A permanent address and the centre of vital interests require a separate review."
+        }
+      ]
+    }
+  },
+  "south-africa": {
+    "group": {
+      "chapter": 3,
+      "title": "How the retirement test works",
+      "cards": [
+        {
+          "title": "Evidence of good standing",
+          "text": "Immigration Regulation 19 calls for police clearance with the retired person application. Check which countries and time periods the current filing mission requires before ordering certificates."
+        },
+        {
+          "title": "Monthly income",
+          "text": "A pension, irrevocable annuity or retirement account should be documented with a benefit letter and payment records. State the amount available each month separately from your total account value."
+        },
+        {
+          "title": "Historical threshold",
+          "text": "Gazette Notice 451 of 3 June 2014 specified ZAR 37,000 per month. This is a dated legal reference. Obtain the current mission checklist before treating it as a filing threshold."
+        },
+        {
+          "title": "The asset alternative",
+          "text": "Regulation 19 describes assets realising the prescribed amount per month. A bank balance equal to a single monthly payment is not equivalent to evidence of recurring income."
+        }
+      ]
+    },
+    "refs": [
+      {
+        "label": "Government Gazette · Regulation 19",
+        "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37679rg10199gon413.pdf"
+      },
+      {
+        "label": "Government Gazette · Notice 451 of 2014",
+        "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37716gon451.pdf"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Household health payments",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      }
+    ],
+    "remaining": "Latest superseding notices, current filing fees, duration, spousal and work restrictions",
+    "tax": "Ordinary residence is a separate test. Physical presence requires more than 91 days in the current tax year and in each of five prior years, plus more than 915 days across those five prior years. Check applicable treaty residence.",
+    "costs": {
+      "chapter": 4,
+      "title": "Costs, cover and the tax calendar",
+      "cards": [
+        {
+          "title": "Household benchmark",
+          "text": "In 2024, annual national consumption by households and non-profit institutions serving them, divided by population and twelve, averaged USD 364 per person per month. This includes shared and imputed costs. It is not a furnished apartment budget."
+        },
+        {
+          "title": "Health spending",
+          "text": "Direct household payments accounted for 6.7% of current health expenditure in 2023. The World Bank series measures a national funding mix. Your hospital bill depends on eligibility, treatment and insurance."
+        },
+        {
+          "title": "At your destination",
+          "text": "For Cape Town, ask which hospitals are in the plan network, how pre-authorisation works and whether the surgeon and anaesthetist charge more than the plan pays."
+        },
+        {
+          "title": "Before choosing dates",
+          "text": "Ordinary residence is a separate test. Physical presence requires more than 91 days in the current tax year and in each of five prior years, plus more than 915 days across those five prior years. Check applicable treaty residence."
+        }
+      ]
+    }
+  },
+  "cambodia": {
+    "group": {
+      "chapter": 3,
+      "title": "An entry visa and a longer stay",
+      "cards": [
+        {
+          "title": "Two clocks",
+          "text": "The Washington embassy describes single entry for its business Type E visa. Use it to enter within three months of issue. The initial stay after entry is 30 days, not three months."
+        },
+        {
+          "title": "Business file",
+          "text": "The mission requests a passport valid for at least six months from entry, a blank visa page and supporting evidence such as an invitation from a Cambodian company or a sending-company letter."
+        },
+        {
+          "title": "Washington example",
+          "text": "The embassy lists USD 35 by money order or cashier’s cheque and seven to ten working days plus return postage. These are the Washington filing terms. Other channels may charge differently."
+        },
+        {
+          "title": "Retirement distinction",
+          "text": "The business page discusses a further 30 days at immigration. It does not establish eligibility for a long retirement extension. Confirm the required initial category and ER documentation before committing to a long lease."
+        }
+      ]
+    },
+    "refs": [
+      {
+        "label": "Cambodian embassy in Washington · Type E",
+        "url": "https://www.embassyofcambodiadc.org/business_visa_type-e.html"
+      },
+      {
+        "label": "Cambodian embassy in Washington · Tourist visa",
+        "url": "https://www.embassyofcambodiadc.org/tourist_visa_type-t.html"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Household health payments",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      }
+    ],
+    "remaining": "Current ER extension evidence, age rules, work restrictions, fees and family status",
+    "tax": "Cambodia counts more than 182 days within twelve months as one residence test. Domicile or a principal home can also matter. An immigration extension does not determine tax residence.",
+    "costs": {
+      "chapter": 4,
+      "title": "Costs, cover and the tax calendar",
+      "cards": [
+        {
+          "title": "Household benchmark",
+          "text": "In 2024, annual national consumption by households and non-profit institutions serving them, divided by population and twelve, averaged USD 131 per person per month. This includes shared and imputed costs. It is not a furnished apartment budget."
+        },
+        {
+          "title": "Health spending",
+          "text": "Direct household payments accounted for 60.6% of current health expenditure in 2023. The World Bank series measures a national funding mix. Your hospital bill depends on eligibility, treatment and insurance."
+        },
+        {
+          "title": "At your destination",
+          "text": "For Siem Reap, check whether the insurer arranges transfer or only reimburses you. Ask which receiving hospital can accept a transfer and who pays the initial deposit."
+        },
+        {
+          "title": "Before choosing dates",
+          "text": "Cambodia counts more than 182 days within twelve months as one residence test. Domicile or a principal home can also matter. An immigration extension does not determine tax residence."
+        }
+      ]
+    }
+  }
+}

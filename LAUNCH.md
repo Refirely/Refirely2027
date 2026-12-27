@@ -460,3 +460,11 @@ The 30 local price checks passed at INR 499, USD 9.99 and EUR 9.99. Live prices 
 [Review record](ops/batch40-review.md) and [archived release audit](ops/audit30.md). All 30 archived Masters matched the recorded release hashes. This was a content screen. Follow up on mission coverage, household eligibility, treatment costs and local pricing before relying on prior claims. No changes to sales or hosting.
 
 Ten destination-sourced residence chapters now cover pages 11–19 (India 11–20). Private Vite build and ten browser checks passed, including visa cards, 1,996 planning entries, PDF links, companion page ranges and worksheet checks. Guatemala’s pensionado annual fee is disputed within IGM material. Private insurance and current city rents remain individual research items. These files are for review only. Added a commercial research standard and tools/check-research.py as a preliminary check.
+
+## Forty public Masters · 27 December 2026
+
+Owner approved the revised ten in [batch 40](ops/batch40-review.md). This supersedes the review hold. Firebase release 1798372342084000, version a7295bd8686a63ea, previous version 038256a7e8e09f35. Ten conditional product creates committed together. No changes to prior purchases or IAM.
+
+All 30 private files matched on readback and rejected anonymous access. The live catalogue confirmed ten new v1.0 entries at INR 499, USD 9.99 and EUR 9.99. All 20 public preview and contents downloads matched SHA-256. Ten browser checks on alternating mobile and desktop widths found enabled sign-in and sample buttons. Ten anonymous offers returned 401. 98 origin, route and asset checks passed across both hostnames. No paid transaction, refund, email or buyer-session delivery was exercised.
+
+[First correction drafts](ops/priority-five-review.json) cover Türkiye, Poland, Bulgaria, South Africa and Cambodia. Private only. Remaining items include current pension and ER terms, fees and local rental benchmarks. Bulgarian and Polish self-employment summaries use EU guidance pending national cross-checks. South African Gazette figures have historical scope. [Audit of 30](ops/audit30.md) tracks further work.
