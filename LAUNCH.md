@@ -399,3 +399,19 @@ All 45 files verified by byte digest and anonymous access denied in private revi
 Review only. Seven everyday sorts, five optional profiles and 30 further choices by topic preserve 16 catalogue orders, 12 ranking orders and 14 lifestyle orders. Keep the 18+ option gated. Verify with tools/explore-options-check.ts and tools/life-check.ts. Await owner approval before deploying Explore.
 
 Brazil, Cyprus, Croatia, Uruguay and Mauritius are in private preparation. Share final Masters only after commercial review, never intermediate PDFs. Existing 402 pages passed 70 chapter links and contents ranges, 170 bookmarks and 275 worksheet field checks. Thirty WDI demographic calculations prepared. Reconcile entry, work and tax rules, trace price and image rights, replace unsupported ratings, integrate the expanded chapter and retest regenerated Masters and samples against the same country data. No sale clearance.
+
+## 27 December 2026 · Simplified Explore deployed
+Owner approved. Applied only the four approved UI source files at 0218307 to the prior production build tree. Verified 547 routes with no generated HTML differences outside asset tags. Firebase Hosting cb42027fbd5d819f replaced 9e2347f599268955. All staged hashes matched. Sixteen public page and asset checks on apex and www passed. Live Chromium checks at 1360 and 390 px passed for all five profiles, custom controls, combined filters, sorting, age selection, adult opt-in, reset to 209 and dismissal. No PDF, backend, rules, checkout or price change.
+
+### Five-country commercial decision · hold for corrections
+All five existing editions fail the release review. Do not distribute intermediate files. Country and asset review inputs are kept private in the research workspace. All ten cover and chapter artwork files matched original project images by SHA-256. Verified ambulance numbers against FCDO guidance. Reviewed local operator fare examples. 18 of 19 existing web references responded successfully. The Croatian ministry link returned 503. Original legislation establishes purpose only. None of the five files has embedded reuse notices. Apply font and source notices, replace legacy scores, integrate the expanded social chapter and recheck final samples, links and form fields before owner review.
+
+|Destination|Inconsistent inherited city-centre rent and draft USD|Key unresolved claim|
+|---|---|---|
+|Brazil|520 / 650|Pension transfer minimum and eligibility|
+|Cyprus|720 / 1100|Foreign pension election for the applicable tax year|
+|Croatia|780 / 950|Current remote work duration and funds|
+|Uruguay|720 / 850|Foreign income exemptions by year of residence|
+|Mauritius|620 / 850|Conflicting monthly transfer amounts on official pages|
+
+Do not claim these figures as market rents. No verified local utility and insurance equivalents. Keep operator examples separate from household assumptions. No release or customer access for these five.
