@@ -386,3 +386,8 @@ Verified Firebase d133d0e12335b48d on both domains and tested desktop and mobile
 
 ## 27 Dec 2026 · R2 private review
 15 standard Masters, 1,377 pages, 915 fields. [Notes and limitations](ops/master-review-r2.md). Chapter illustrations traced to 15 sheets. Route notes shared by country views and R2. Search and Compare retained, Explore atlas promotion replaced by Personalise my results. Review branch only. Keep payment, production Hosting and delivery versions unchanged. Open items include current consular evidence, historical prices and provider-specific rights.
+
+## 27 Dec 2026 · Explore released, 15 v1.0 editions staged privately
+Firebase Hosting aa684c1ee3853f33, release 1798354169873000, previous d133d0e12335b48d. Isolated DirectoryExplorer on prior production tree. No HTML changes beyond asset references. Verified 16 live page and asset requests across apex and www. No country page or checkout deployment.
+All 45 files verified by byte digest and anonymous access denied in private review storage. Each v1.0 customer candidate preserves the review text except for proof labels and the application link caption. 14 chapter links and 61 fields per guide. The six-page excerpts and contents match Master page text. See ops/master-v1-staged.sha256. Distribute font notices and data credits with final files.
+11 existing catalogue entries plus the separately managed Portugal route. No new publication, rights attestation, charge, refund or IAM change. Do not overwrite historical order objects. Confirm only outstanding provenance for inherited inputs before asserting commercial rights. No further design review requested.
