@@ -1,25 +1,25 @@
-# Growth review
+# ReFIREly discovery and checkout
 
-Generate private, noindex review pages outside the public build with the following commands from the repository root.
+The public build runs the guide generator through scripts/prerender.mjs. The supported build and validation commands are
+
+    npm run build
+    python scripts/check-search.py
+    node_modules/.bin/tsx scripts/growth/events.test.ts
+    node --test services/commerce/bundles.test.mjs services/commerce/bundle-review.test.mjs
+
+The separate, offline review option runs with the following commands
 
     node_modules/.bin/tsx scripts/growth/build.mjs ../Growth
     python scripts/growth/check.py ../Growth
-    node_modules/.bin/tsx scripts/growth/events.test.ts
-    node services/commerce/bundle-review.test.mjs
-    npm run build
-    python scripts/check-search.py
-    python scripts/growth/smoke.py ../Growth
 
-Review.html contains the art and internal navigation. Links marked with an arrow open the public site. The script also writes HTML per route for content checks. The static pages lack the production shell, login and checkout. Do not publish the directory. A release needs route integration, a collision check, approved metadata and content, internal links, updated sitemap and changed-page notification after deployment. Keep preview-only routes and bundle quotes out of search.
+Do not upload Review.html or its standalone pages to Hosting. The production renderer emits 30 planning guides, 30 comparisons, 12 category rankings and the guides hub inside the site shell. All internal links and social metadata must pass the canonical checker. These are editorial topics. Their order does not represent measured search volume. Rankings use only the existing 15 destination study, preserve ties and exclude missing places. Check source dates and scope when changing guidance.
 
-## Data and measurement
+## Commerce
 
-The 30 guide angles and 30 pairs are editorial hypotheses. Demand validation is pending. Guides use planning examples. Category places come from the existing 15-country study, with ties retained and zero ranks excluded. Do not infer global rank or immigration eligibility. Before launch, review route citations, country details and the editorial fit of each comparison with its audience. The 40-country chooser is a design model and must be replaced by an authenticated eligible product list for payments.
+Use Dockerfile.live for the live service. A quote uses verified customer identity and the current published catalogue. /api/bundles accepts 3, 5 or 10 distinct guides. Orders use the same gateway and recovery paths as individual purchases. Both PORTUGAL_OFFER and BUNDLE_OFFER must be public for new bundle orders. Disable BUNDLE_OFFER alone to pause new bundle sales while retaining download and payment reconciliation support. Keep a bundle-aware revision serving any paid orders. Do not roll back to pre-bundle code after purchases.
 
-In GA4 use country_view, comparison_view, view_item, preview_request, begin_checkout, purchase and library_download. The preview event indicates a request only. Purchase requires the live order to be Ready. The gateway order ID is used for deduplication. A browser leaving before confirmation, declining measurement or blocking tags can leave an event missing. The payment ledger remains authoritative. Never send email, user IDs or profile data as event parameters. Audit the tag container, verify signup and purchase events with DebugView and check for duplicate automatic page views before deploying. Consent changes need owner approval. Hosted preview and production builds are different. Use the deployed source as the baseline when merging.
+Payments pin the selected editions. An order appears once in reporting and exposes one library download per country. Partial refunds go to review. A full refund revokes all access to that order. Purchases do not grant personalised exports. Browser purchase events use the provider order ID for deduplication and require every item to be Ready. The server ledger is authoritative if browsers close early or tracking is declined. Never send customer contact information to analytics.
 
-Order reports use one currency and date range at a time. An order capture rate is not a visitor conversion rate. GA4 acquisition and Search Console reports remain separate. No API credentials are included. Do not infer abandonment from a pending payment alone.
+## Measurement
 
-## Approval gates
-
-The owner must approve design and proposed prices. No bundle order, entitlement, refund or customer email can be triggered here. Production bundle work requires atomic per-item entitlement, revision pinning, existing ownership checks, signed webhook reconciliation, library access and a refund policy. Confirm whether bundle refunds must be whole-order only before implementing partial refunds.
+GA4 events include country_view, comparison_view, view_item, preview_request, begin_checkout, purchase and library_download. A preview request is not proof the customer saved the file. Capture rate in Commerce Management uses orders as its denominator. Visitor conversion rates and campaign attribution require matching analytics data. Check GA4 DebugView and the GTM configuration separately before reporting real conversions. Only notify IndexNow of changed public canonical URLs after release verification.

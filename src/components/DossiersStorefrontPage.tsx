@@ -1,3 +1,4 @@
+import {GuideBundles} from './GuideBundles'
 import {useReleases,mergeRelease,money,type Release} from './CommercialCatalog';
 import {PortugalOffer} from './PortugalOffer';
 import {SaveEdition, ReadingList} from './ReadingList';
@@ -403,6 +404,7 @@ export const DossiersStorefrontPage: React.FC = () => {
           </div>
         </div>
       </section>
+      <GuideBundles items={items} paused={paused} ready={state==='ready'}/>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
         <section aria-labelledby="edition-prices" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-sm">

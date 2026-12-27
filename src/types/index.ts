@@ -12,6 +12,7 @@ export type Region =
   | 'Oceania';
 
 export type ViewState =
+  | 'guide-article'
   | 'landing'
   | 'explore'
   | 'pricing' | 'dossiers'

@@ -1,3 +1,4 @@
+import {articlePath} from '../components/GuideArticle';
 import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
 import { AppView } from '../context/AppContext';
@@ -166,6 +167,7 @@ export function parseUrlToRoute(countries: Country[]): {
     return { view: 'landing' };
   }
 
+  if(articlePath&&window.location.pathname===articlePath)return {view:'guide-article'};
   const params = new URLSearchParams(window.location.search);
   const profileParam = params.get('profile')?.trim();
   const countryParam = params.get('country')?.trim().toLowerCase();

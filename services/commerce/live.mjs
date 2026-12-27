@@ -1,9 +1,10 @@
+import {prepareBundle,openBundle,project,claim} from './bundles.mjs'
 import {settings,selectDiscount,manageCampaigns} from "./campaigns.mjs";
 import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
 import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
 import {adminState,change,listing,readFile,country} from './releases.mjs';
-import {eligible,start,blocksSale,portugalOrder,blocked,reservation} from "./launch.mjs";
+import {eligible,start,blocksSale,master,portugalOrder,blocked,reservation} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
 import {edition} from "./live-catalog.mjs";
@@ -107,6 +108,7 @@ async function pdf(row) {
   assert(createHash("sha256").update(data).digest("hex")===item.sha256);
   return data;
 }
+if(env.K_SERVICE && env.K_REVISION) await pdf({editionId:master});
 async function notify(ref, event) {
   const row = (await ref.get()).data();
   const refund = row.state === "Refunded" && ["refund.processed","payment.refunded"].includes(event);
@@ -114,9 +116,9 @@ async function notify(ref, event) {
   const state = refund ? "Refunded" : "Ready";
   if (row.state !== state || (row[field] ?? "waiting") !== "waiting") return;
   assert(/^[\w.+-]+@[\w.-]+$/.test(row.email));
-  if (!refund) await pdf(row);
-  const item=itemFor(row);
-  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,country:row.product?.name,charge:total(row),order:ref.id,version:item.version,pages:item.pages});
+  if (!refund) for(const part of row.bundle??[row])await pdf(part);
+  const item=row.bundle?{version:'v1.0',pages:row.bundle.reduce((n,x)=>n+itemFor(x).pages,0)}:itemFor(row);
+  const {raw}=message({kind:refund?"refund":"purchase",to:row.email,bundle:row.bundle?.map(x=>x.product?.name??'Portugal'),country:row.product?.name,charge:total(row),order:ref.id,version:item.version,pages:item.pages});
   await deliverOnce({db,ref,row,field,state,send:before=>sendRaw(env,fetch,raw,before)});
 }
 async function webhook(req, reply) {
@@ -166,27 +168,22 @@ async function applyPayment(ref,id,payment,event){
       payment,
       event,
     );
-    if(change?.state==="Ready" && (row.product || portugalOrder(row))){
-      // An older browser tab can still complete a superseded provider order.
-      const lock=reservation(db,row.uid,row.product);
-      const previous=(await tx.get(lock)).data()?.paidOrder;
-      if(previous && previous!==id)change.state="Under review";
-      else tx.set(lock,{paidOrder:id},{merge:true});
-    }
+    if(change?.state==='Ready'&&(row.bundle||row.product||portugalOrder(row))&&!await claim(tx,db,row,id))change.state='Under review';
     if(change?.state==="Refunded" && row.refundMail==null)change.refundMail="waiting";
     if (change) tx.update(ref, change);
   });
   await notify(ref,event);
 }
-function view(doc) {
+function view(doc, parent) {
   const row = doc.data();
+  if(row.bundle)return {id:doc.id,countryId:'bundle',edition:row.bundle.length+'-guide bundle',pages:row.bundle.reduce((n,x)=>n+itemFor(x).pages,0),date:new Date(row.created).toISOString().slice(0,10),total:total(row),status:row.state};
   return {
     id: doc.id,
     countryId: row.product?.countryId??"portugal",
     edition: (row.product?.name??"Portugal")+" Master "+itemFor(row).version,
     date: new Date(row.created).toISOString().slice(0, 10),
     pages: itemFor(row).pages,
-    total: total(row),
+    total: total(parent??row),
     status: row.state,
   };
 }
@@ -245,6 +242,7 @@ if(env.CLOUD_RUN_JOB){
       return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision})),
         paused:records.filter(r=>r.published===null).map(r=>r.id)});
     }
+    const bundlePath=path==='/api/bundles';
     const campaigns=path==='/api/operations/campaigns';
     const membership=path==='/api/waitlist';
     const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)$/);
@@ -252,13 +250,26 @@ if(env.CLOUD_RUN_JOB){
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
     res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country, X-Product-Revision, X-Coupon, X-Quote, X-Expected-Amount");
-    res.setHeader("Access-Control-Allow-Methods", (campaigns||membership||edit||offer||manage||offerId)?"GET, POST":"GET");
+    res.setHeader("Access-Control-Allow-Methods", (campaigns||membership||edit||offer||manage||offerId||bundlePath)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET" && !((campaigns||membership||edit||offer||manage||offerId)&&req.method==="POST")) return reply(403);
+    if (req.method !== "GET" && !((campaigns||membership||edit||offer||manage||offerId||bundlePath)&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
+    if(bundlePath){
+      if(req.method!=='POST'||env.BUNDLE_OFFER!=='public'||env.PORTUGAL_OFFER!=='public'||!/^rzp_live_[a-zA-Z0-9]+$/.test(env.KEY_ID))return reply(403)
+      let body='',size=0
+      for await(const chunk of req){size+=chunk.length;if(size>1200)return reply(413);body+=chunk}
+      let draft
+      try{
+        draft=await prepareBundle({ids:JSON.parse(body).ids,billingCountry:req.headers['x-billing-country'],products})
+      }catch(e){if(e.code==='ERR_ASSERTION'||e instanceof SyntaxError||e instanceof TypeError)return reply(422);throw e}
+      if(req.headers['x-quote']==='1')return reply(200,{amount:draft.amount,currency:draft.currency,revision:draft.editionId})
+      if(req.headers['x-expected-amount']!==String(draft.amount)||req.headers['x-product-revision']!==draft.editionId)return reply(409)
+      const result=await openBundle({draft,user,orders,products,db,api,pdf,key:env.KEY_ID})
+      return result?reply(200,result):reply(409)
+    }
     if(campaigns||membership)return await manageCampaigns(db,user,user.uid===env.ADMIN_UID&&user.email.toLowerCase()==='ganesh.indireddy@gmail.com',req,reply,campaigns);
     if(manage){
       if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
@@ -354,20 +365,29 @@ if(env.CLOUD_RUN_JOB){
       const {docs}=await mine.get();
       return reply(200, {
         ownerId: user.uid,
-        orders: docs.map(view).reverse(),
+        orders: docs.flatMap(doc=>{
+          const row=doc.data()
+          if(!row.bundle)return [view(doc)]
+          return row.bundle.map(x=>{
+            const sub=project(row,x.countryId)
+            return {...view({id:doc.id+'~'+x.countryId,data:()=>({...sub,bundle:undefined})},row),bundleId:doc.id,total:'Bundle total '+total(row)}
+          })
+        }).reverse(),
       });
     }
-    const id = path.match(/^\/api\/dossiers\/(order_[a-zA-Z0-9]+)\/(?:pdf|custom-access)$/)?.[1];
-    if (!id) return reply(404);
-    const ref = orders.doc(id),
-      row = (await ref.get()).data();
-    if (row?.uid !== user.uid || row.state !== "Ready") return reply(404);
-    const custom=path.endsWith('/custom-access');
-    const file = custom ? null : await pdf(row);
-    if ((await reconcile(id, row, row.payment, api)) !== "Ready") return reply(403);
-    const fresh=await ref.get();
-    if(fresh.data()?.state!=="Ready" || fresh.data()?.uid!==user.uid) return reply(403);
-    if(custom)return reply(200,{ownerId:user.uid,order:view(fresh)});
+    const [,id,key,action]=path.match(/^\/api\/dossiers\/(order_[a-zA-Z0-9]+)(?:~([a-z0-9-]+))?\/(pdf|custom-access)$/)??[];
+    if(!id)return reply(404)
+    const ref=orders.doc(id),row=(await ref.get()).data()
+    if(row?.uid!==user.uid||row.state!=='Ready')return reply(404)
+    const part=project(row,key)
+    if(!part)return reply(404)
+    if(await reconcile(id,row,row.payment,api)!=='Ready')return reply(403)
+    const custom=action==='custom-access'
+    if(custom&&(row.bundle||env.CUSTOM_ACCESS!=='enabled'))return reply(404)
+    const file=custom?null:await pdf(part)
+    const fresh=(await ref.get()).data()
+    if(fresh?.uid!==user.uid||fresh.state!=='Ready'||fresh.editionId!==row.editionId)return reply(403)
+    if(custom)return reply(200,{ownerId:user.uid,order:view(fresh)})
     // Record authorised PDF requests only after both ownership and payment checks.
     // Monitoring must never prevent a paid customer from receiving their file.
     try {

@@ -14,10 +14,11 @@ export function price(country,product){
  assert(Number.isSafeInteger(amount)&&amount>=100);
  return {currency,amount};
 }
+import {bundlePrice} from './bundles.mjs'
 export function storedPrice(row){
  // Existing orders keep the price schedule of the immutable edition they bought.
  const pinned=row.product ?? (row.editionId ? portugalEditions[row.editionId] : {prices:{INR:99900,USD:1749,EUR:1749}});
- const q=price(row.billingCountry??'IN',pinned);
+ const q=row.bundle?bundlePrice(row.bundle,row.billingCountry):price(row.billingCountry??'IN',pinned);
  if(row.discount){
   const d=row.discount;
   assert(d.original===q.amount && d.currency===q.currency && Number.isInteger(d.percent) && d.percent>=1 && d.percent<=90);
@@ -84,7 +85,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
 export async function reconcile(id, row, paymentId, api) {
   const {amount,currency}=storedPrice(row);
   assert(
-    row.sku === (row.product?row.product.countryId+"-master":sku) &&
+    row.sku === (row.bundle?'bundle-'+row.bundle.length:row.product?row.product.countryId+"-master":sku) &&
       row.amount === amount &&
       /^pay_[a-zA-Z0-9]+$/.test(paymentId),
   );

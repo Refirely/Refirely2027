@@ -83,7 +83,7 @@ export function trackPageView(
   if (!optedIn() || !window.gtag || !GA_MEASUREMENT_ID) return;
 
   const pagePath =
-    view === 'country-detail' && selectedCountry
+    view === 'guide-article' ? window.location.pathname : view === 'country-detail' && selectedCountry
       ? `/country/${encodeURIComponent(selectedCountry.id)}`
       : view === 'dossier-pdf' && selectedCountry
       ? `/dossier/${encodeURIComponent(selectedCountry.id)}`

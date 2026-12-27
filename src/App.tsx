@@ -19,6 +19,7 @@ import { BrandKitModal } from './components/BrandKitModal';
 import { BadgeCodexModal } from './components/BadgeCodexModal';
 import { ShareableFireCardModal } from './components/ShareableFireCardModal';
 import { updatePageSeo, getCountryUrl, getViewUrl } from './utils/seo';
+import {GuideArticle} from './components/GuideArticle'
 import {MeasurementChoice} from './components/MeasurementChoice';
 import { initGoogleAnalytics, trackPageView } from './utils/analytics';
 import { initGlobalRangeSliderFill, syncAllRangeInputs } from './utils/rangeSliderFill';
@@ -181,12 +182,12 @@ const MainContent: React.FC = () => {
   ) : null;
 
   useEffect(() => {
-    updatePageSeo(currentView, selectedCountry, countries, currentPersona);
+    if(currentView!=='guide-article')updatePageSeo(currentView, selectedCountry, countries, currentPersona);
     requestAnimationFrame(() => syncAllRangeInputs());
   }, [currentView, selectedCountry, countries, currentPersona]);
 
   useEffect(() => {
-    updatePageSeo(currentView, selectedCountry, countries, currentPersona);
+    if(currentView!=='guide-article')updatePageSeo(currentView, selectedCountry, countries, currentPersona);
     const measure=()=>trackPageView(currentView,selectedCountry);
     measure();
     window.addEventListener('rf-measurement',measure);
@@ -263,6 +264,7 @@ const MainContent: React.FC = () => {
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               >
+                {currentView==='guide-article'&&<GuideArticle/>}
                 {currentView === 'landing' && <LandingPage />}
                 {currentView === 'explore' && <DirectoryExplorer />}
                 {currentView === 'pricing' && <PricingPage waitlist={<Interest/>} tiers={dossierStoreSettings.pricingTiers} />}
@@ -449,6 +451,7 @@ const MainContent: React.FC = () => {
               <ul className="space-y-1.5">
                 <li><a href={getViewUrl('explore')} onClick={(e) => handleSpaViewClick(e, 'explore')} className="hover:text-orange-600 hover:underline transition-colors">Haven Directory &amp; Filters</a></li>
                 <li><a href={getViewUrl('pricing')} onClick={(e) => handleSpaViewClick(e, 'pricing')} className="hover:text-indigo-600 hover:underline">Pricing &amp; Membership</a></li>
+                <li><a href="/guides" className="hover:text-indigo-700">Planning guides &amp; rankings</a></li>
                 <li><a href={getViewUrl('dossiers')} onClick={(e) => handleSpaViewClick(e, 'dossiers')} className="hover:text-indigo-600 hover:underline transition-colors font-semibold text-indigo-700">Country Dossiers Store</a></li>
                 <li><a href={getViewUrl('compare')} onClick={(e) => handleSpaViewClick(e, 'compare')} className="hover:text-orange-600 hover:underline transition-colors">Side-by-Side Compare Matrix</a></li>
                 <li><a href={getViewUrl('fire-calculator')} onClick={(e) => handleSpaViewClick(e, 'fire-calculator')} className="hover:text-orange-600 hover:underline transition-colors font-semibold text-orange-700">FIRE &amp; Geo-Arbitrage Calculator</a></li>

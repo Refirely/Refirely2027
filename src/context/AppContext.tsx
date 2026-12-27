@@ -78,6 +78,7 @@ import {
 import { doc, getDoc, getDocFromServer, setDoc, updateDoc, getDocs, deleteDoc, deleteField, collection, onSnapshot, query, where, limit } from 'firebase/firestore';
 
 export type AppView = 
+  | 'guide-article'
   | 'landing'
   | 'explore' 
   | 'pricing' | 'dossiers'
@@ -644,6 +645,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isPopStateNavigationRef.current = true;
       setIsAndroidApp(checkIsAndroidApp());
       const parsed = parseUrlToRoute(countries);
+      if(parsed.view==='guide-article'){window.location.reload();return}
       if (parsed.countryId) {
         setActiveCountryId(parsed.countryId);
       }
@@ -668,6 +670,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       isPopStateNavigationRef.current = false;
       return;
     }
+    if(currentView==='guide-article')return;
     const baseTargetUrl = getViewUrl(
       currentView,
       currentView === 'country-detail' || currentView === 'dossier-pdf' ? activeCountryId : undefined
@@ -685,7 +688,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}${extraQuery}`
       : baseTargetUrl;
     const currentFull = window.location.pathname + window.location.search;
-    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && currentParams.get('checkout')==='sandbox')return;
+    if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && (currentParams.get('checkout')==='sandbox'||currentParams.has('bundle')))return;
     // Preserve '?signup=success' while staying on the same path, but allow normal URL updates when navigating elsewhere
     if (window.location.search.includes('signup=success')) {
       const targetPathOnly = targetUrl.split('?')[0];

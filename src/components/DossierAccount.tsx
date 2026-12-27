@@ -11,6 +11,7 @@ import { DossierBookShowcase } from './DossierBookShowcase';
 export type AccountSection = 'library' | 'purchases';
 type Order = {
   id: string;
+  bundleId?:string;
   countryId: string;
   edition: string;
   pages: number;
@@ -67,7 +68,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
   const [busy, setBusy] = useState('');
   const [error, setError] = useState('');
   const library = section === 'library';
-  const orders = data?.orders.filter(o => !library || o.status === 'Ready') ?? [];
+  const orders = data?.orders.filter((o,i,all) => library ? o.status === 'Ready' : !o.bundleId || all.findIndex(a=>a.bundleId===o.bundleId)===i) ?? [];
   async function download(order: Order) {
     if (!data || busy || order.status !== 'Ready') return;
     setBusy(order.id);
@@ -114,24 +115,24 @@ export function DossierAccount({ section, data, countries, browse, select, prela
           {library && country && <DossierBookShowcase variant="shelf" country={country} coverSubtitle={o.edition} pageCount={o.pages}/>}
           <div className="flex-1 min-w-0 space-y-2 text-sm text-slate-600">
             <span className={`inline-block px-2 py-1 rounded-lg font-bold text-xs ${o.status === 'Ready' ? 'text-teal-800 bg-teal-50' : 'bg-slate-100'}`}>{library ? 'PDF ready' : o.status}</span>
-            <h3 className="text-slate-900 text-lg font-bold">{country?.name ?? o.countryId} · {o.edition}</h3>
+            <h3 className="text-slate-900 text-lg font-bold">{o.bundleId&&!library?data?.orders.filter(x=>x.bundleId===o.bundleId).map(x=>x.edition.split(' Master')[0]).join(' · ')+' bundle':(country?.name??o.countryId)+' · '+o.edition}</h3>
             <p>{o.date} · {o.total}</p>
-            <p className="break-all select-all text-xs font-mono">Order {o.id}</p>
+            <p className="break-all select-all text-xs font-mono">Order {o.bundleId||o.id}</p>
             {!library && <details className="rounded-xl bg-slate-50 p-3">
               <summary className="cursor-pointer font-semibold">Order details and support</summary>
-              <p className="mt-2">Digital PDF · {o.pages} pages · {o.status}</p>
+              <p className="mt-2">{o.bundleId?'Individual Master PDFs':'Digital PDF · '+o.pages+' pages'} · {o.status}</p>
               <p>Use this reference when requesting help. Never send card details or sign-in codes.</p>
               <div className="flex flex-wrap gap-3 mt-2 text-indigo-700 underline">
-                <a href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Dossier order '+o.id)}>Contact support</a>
+                <a href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Dossier order '+(o.bundleId||o.id))}>Contact support</a>
                 <a href="/delivery-policy">Delivery</a><a href="/refund-policy">Refunds</a>
               </div>
             </details>}
             <ThailandRates countryId={o.countryId}/>
             <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
-            {!library && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-xs leading-relaxed bg-amber-50 border border-amber-100 text-amber-950 rounded-xl p-3">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
+            {!library && !o.bundleId && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-xs leading-relaxed bg-amber-50 border border-amber-100 text-amber-950 rounded-xl p-3">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
             {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>
               <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
-            </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.id); select('library'); }}>View in My Library</button>}
+            </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.bundleId?'':o.id); select('library'); }}>View in My Library</button>}
             {library && country && supportsPaths(country.id) && data?.verifyPurchase && o.status==='Ready' && o.id.length!==64 &&
               <PersonalCopy country={country} verify={()=>data.verifyPurchase!(o.id,country.id)}/>}
             {library && error === o.id && <p role="alert">Download unavailable. Please try again or contact hola@refirely.com.</p>}

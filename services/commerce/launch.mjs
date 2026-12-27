@@ -57,7 +57,7 @@ export async function start({env,user,db,orders,api,pdf,billingCountry,product,p
 }
 
 export function blocksSale(row){
- return portugalOrder(row) && (!!row.payment || !['Failed','Pending'].includes(row.state));
+ return (portugalOrder(row)||!!row.bundle?.some(x=>x.countryId==='portugal')) && (!!row.payment || !['Failed','Pending'].includes(row.state));
 }
 export async function reusable(id,row,o,api){
  if(o.id!==id||o.receipt!==row.receipt||o.amount!==storedPrice(row).amount||o.currency!==storedPrice(row).currency||o.amount_paid!==0)return false;
@@ -76,7 +76,7 @@ export function belongs(row,product){
  return product?row.product?.countryId===product.countryId:portugalOrder(row);
 }
 export function blocked(row,product){
- return belongs(row,product) && (!!row.payment||!['Failed','Pending'].includes(row.state));
+ return (belongs(row,product)||!!row.bundle?.some(x=>x.countryId===(product?.countryId??'portugal'))) && (!!row.payment||!['Failed','Pending'].includes(row.state));
 }
 async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,product,productRef,revision,discount=null}){
  const ref=reservation(db,user.uid,product);

@@ -5,7 +5,7 @@ const logo=readFileSync(new URL('./receipt-logo.png',import.meta.url));
 const library='https://refirely.com/dashboard#library';
 const pilot='https://commerce-test-api-795180907285.asia-south1.run.app/pilot';
 const lines=b=>b.toString('base64').match(/.{1,76}/g).join('\r\n');
-export function message({kind='purchase',order,to,pdf,version='v2.12',pages=41,country='Portugal',charge='₹999'}){
+export function message({bundle,kind='purchase',order,to,pdf,version='v2.12',pages=41,country='Portugal',charge='₹999'}){
  assert(typeof country==='string' && /^[\p{L}][\p{L} .’'()-]{1,64}$/u.test(country));
  const match=/^(₹|US\$|€)([1-9]\d{0,5}(?:\.\d{2})?)$/.exec(charge);
  assert(match);
@@ -16,10 +16,14 @@ export function message({kind='purchase',order,to,pdf,version='v2.12',pages=41,c
  const review=kind==='review',test=kind==='pilot',sample=kind==='sample',refund=kind==='refund';
  assert(['purchase','refund','sample','pilot','review'].includes(kind)&&review===!!pdf);
  const url=test?pilot:refund?'https://refirely.com/dashboard#purchases':library;
+ if(bundle){
+  assert([3,5,10].includes(bundle.length)&&bundle.every(s=>typeof s==='string'&&/^[\p{L}][\p{L} .’'()-]{1,64}$/u.test(s)))
+  country='Destination bundle'
+ }
  const subject=review?'[TEST] Your Portugal dossier | ReFIREly':test?'[TEST] Portugal dossier ready':sample?'[TEST] Portugal Master delivery preview':refund?'Your '+country+' Master refund':'Your '+country+' Master dossier is ready';
  const label=review?'PRIVATE REVIEW':sample||test?'TEST ONLY':refund?'REFUND PROCESSED':'PAYMENT CONFIRMED';
  const heading=review?'Your review copy is attached':refund?'Your refund has been processed':'Your '+country+' dossier is ready';
- const intro=(review?'Open the attached PDF and check that the last page is readable.':refund?'The refund goes back to your original payment method. Your bank may take time to display the credit. Library access for this purchase has ended.':'Sign in with the email address that received this message. Under Purchased editions, select '+country+' Master and choose Download PDF.')+(country==='Thailand'&&!refund?' The European Central Bank provides the underlying exchange rates free of charge. ReFIREly calculated and rounded the conversions in this guide.':'');
+ const intro=bundle?('Your guides include '+bundle.join(', ')+'. '+(refund?'Your refund goes to your original payment method. Access to this bundle has ended.':'Sign in with this email address and download each guide separately in My Library.')+(bundle.includes('Thailand')?' Currency conversions calculated by ReFIREly using European Central Bank reference rates.':'')):(review?'Open the attached PDF and check that the last page is readable.':refund?'The refund goes back to your original payment method. Your bank may take time to display the credit. Library access for this purchase has ended.':'Sign in with the email address that received this message. Under Purchased editions, select '+country+' Master and choose Download PDF.')+(country==='Thailand'&&!refund?' The European Central Bank provides the underlying exchange rates free of charge. ReFIREly calculated and rounded the conversions in this guide.':'');
  const action=test?'Open test library':refund?'View my purchases':'Open My Library';
  const note=sample||test||review?'Test message only. No payment was collected for this test.':'';
  const edition=test||review?'Review copy':version;

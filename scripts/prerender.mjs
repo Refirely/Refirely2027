@@ -138,7 +138,7 @@ function writeRouteHtml(distDir, route, html) {
   }
 }
 
-function main() {
+async function main() {
   const cwd = process.cwd();
   const distDir = path.resolve(cwd, 'dist');
   const distSsrDir = path.resolve(cwd, 'dist-ssr');
@@ -188,7 +188,14 @@ function main() {
 
   // 5. Generate dist/sitemap.xml (and keep public/sitemap.xml in sync) from the exact same data source
   const today = process.env.SITEMAP_DATE || new Date().toISOString().split('T')[0];
-  const sitemapXml = generateSitemapXml(today);
+  process.env.RF_ARTICLES='1';
+  const {articles}=await import('./growth/build.mjs');
+  const extra=articles();
+  for(const {url,head,content} of extra){
+    if(fs.existsSync(path.join(distDir,url+'.html')))throw Error('Duplicate '+url);
+    writeRouteHtml(distDir,{outputRelativeDir:url,writeFlatHtml:true},injectRootHtml(injectHeadMetadata(originalTemplateHtml,head),content));
+  }
+  const sitemapXml = generateSitemapXml(today).replace('</urlset>',extra.map(({url})=>'<url><loc>https://refirely.com/'+url+'</loc></url>').join('\n')+'\n</urlset>');
   fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
   fs.writeFileSync(path.resolve(cwd, 'public', 'sitemap.xml'), sitemapXml, 'utf8');
   fs.writeFileSync(path.resolve(cwd, 'sitemap.xml'), sitemapXml, 'utf8');
@@ -204,4 +211,4 @@ function main() {
   );
 }
 
-main();
+await main();
