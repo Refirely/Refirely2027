@@ -1,0 +1,6 @@
+set -e
+python assemble.py
+cd ../../tenwork
+printf '%s\n' brazil cyprus croatia uruguay mauritius | xargs -n1 -P3 bash -c 'k=$0; c=${k^}; PYTHONPATH=/tmp/ptshape python ../NextFive/Approval/render.py ../NextFive/Approval/$k.json public/compare-brand.png ../NextFive/Approval/ready/$c/$c-Master.pdf >../NextFive/Approval/$k-end 2>&1 && cd ../NextFive/Approval && python package5.py "$k" >"$k-done" 2>&1'
+cd ../NextFive/Approval
+python verify5.py >checked

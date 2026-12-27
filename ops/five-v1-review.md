@@ -4,11 +4,11 @@ The shared country inputs live in src/data/fiveEditions.json. The private build 
 
 | Master | Pages | Directory links | SHA-256 |
 |---|---:|---:|---|
-| Brazil | 69 | 8 | 1a12a1edba6eeb0d7b5586f703cd6fd2418dff707f0f269504480b48bc6487f4 |
-| Cyprus | 69 | 9 | 94cde932454d5a928e8a79567c5f31022bc57fdd09efb160068a766cf4f8da26 |
-| Croatia | 69 | 7 | a709c1dd3591080089eaf1082caae245f6608e4b6d292d6f933244b2d3c564c3 |
-| Uruguay | 69 | 8 | 4a0bae1c0e049f9f253858ce7b46c54539a76f7c709f45d12a5f0e66573a6799 |
-| Mauritius | 69 | 11 | 5886472edbbc84bf081ce73673d75514f44db6973ec466834cb352e0439a87bf |
+| Brazil | 83 | 8 | b75a297dc0da7d63326ab5c5c21ed3dc16ae06374cbd8b3d0bc9b88840706aaa |
+| Cyprus | 83 | 9 | 8eed3cf78965e1db223625b43f154637cb83dfb663cd6d3ee6e2af7a5ccc841e |
+| Croatia | 83 | 7 | a8076b8c36cd961e2f9df0c48ccb87852dae8ba74ff0633651c1129be44e6810 |
+| Uruguay | 83 | 8 | c50161abbea4bc707e4719f2149305ea05185464cfb340af349e170c3f366289 |
+| Mauritius | 83 | 11 | df2ed1dcc062b842de1373ae30974bf5dd70844ad8d4597584b49e46b096b8f5 |
 
 ## Review decisions
 
@@ -19,3 +19,5 @@ No promised pension floor for Brazil, blanket pension rate for Cyprus, Croatian 
 Project cover and scene sheet SHA-256 matches checked for all ten original image inputs. Illustrations credited. Font notices, Open Government Licence, World Bank adaptations and Flagpedia attribution included in the exports. Source links are references, not permission to copy source text or photos. This is an editorial review, not external legal certification.
 
 Private QA includes the 14 chapter links, companion contents ranges, six-page preview, saved form values for 61 fields per Master and rendered sample pages. The main five public country pages and all five sale entries remain unchanged. This batch is manually staged. Do not assume an automatic release.
+
+Each private page and corresponding Master contains 14 additional planning sections with 56 entries. Checked each entry against the rendered overview DOM and the text in the intended PDF chapter. This check covers shared planning entries and selected core facts. Web controls and account-specific results are separate.

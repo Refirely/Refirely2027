@@ -787,6 +787,14 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
  <p>City and neighbourhood amounts are spending scenarios. Confirm rents, clinic fees and insurance directly. Research reviewed {edition ? 27 : 26} December 2026.</p></>}
  <div className="flex flex-wrap gap-3">{reviewPlans[country.id]!.refs.map(r=><a href={r.url} key={r.url} className="text-indigo-700 underline font-semibold">{r.label}</a>)}</div>
  </aside>}
+ {edition && <section className="my-6 rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 sm:p-7">
+ <h3 className="text-xl font-bold text-slate-900">Planning your move to {country.name}</h3>
+ <p className="my-2 text-sm text-slate-600">Explore local examples by topic. Chapter numbers match the Master dossier.</p>
+ <div className="mt-4 space-y-2">{edition.fieldGuide.map(group=>
+ <details key={group.title} data-guide-chapter={group.chapter} className="rounded-2xl border border-slate-100 bg-white px-4">
+ <summary className="cursor-pointer py-4 font-semibold text-slate-800"><span className="mx-2 text-sm text-teal-700">{String(group.chapter).padStart(2,'0')}</span>{group.title}</summary>
+ <div className="grid gap-4 pb-5 sm:grid-cols-2">{group.cards.map(card=><div key={card.title}><h4 className="font-semibold text-indigo-900">{card.title}</h4><p data-guide-text className="mt-1 text-sm leading-relaxed text-slate-700">{card.text}</p></div>)}</div>
+ </details>)}</div></section>}
  {country.id==='spain'&&<aside className="mt-5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="text-base font-extrabold text-indigo-950">Planning a month in Spain</h3><span className="text-xs font-semibold text-teal-800">Planning allowances · EUR</span></div>
                     <div className="my-3 grid grid-cols-2 gap-3">{[country.costOfLiving.monthlyBudgetSingleUSD,country.costOfLiving.monthlyBudgetCoupleUSD].map((amount,i)=><div key={i} className="rounded-xl border border-indigo-100 bg-white/90 px-3 py-2"><div className="text-xs font-semibold text-slate-600">{i?'Two adults':'One adult'}</div><strong className="text-xl tabular-nums text-indigo-900">{new Intl.NumberFormat('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(amount/SPAIN_USD_PER_EUR)}</strong></div>)}</div>

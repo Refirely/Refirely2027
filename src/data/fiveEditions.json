@@ -102,6 +102,316 @@
       "A seafood stew with regional variations. Ask about shellfish and whether the kitchen uses palm oil or coconut milk.",
       "A bean stew often cooked with multiple cuts of pork. Even a bowl with no visible meat may contain meat stock.",
       "Small cheese breads made with cassava starch. Ask about milk, egg and shared baking trays."
+    ],
+    "fieldGuide": [
+      {
+        "chapter": 2,
+        "title": "Three places to test",
+        "cards": [
+          {
+            "title": "Florianópolis",
+            "text": "In Florianópolis, living on the island and keeping appointments on the mainland makes the bridge part of your medical plan. Choose one ordinary Tuesday and time the door-to-door trip twice, including the return after lunch."
+          },
+          {
+            "title": "João Pessoa",
+            "text": "In João Pessoa, walk from a beachfront apartment to a pharmacy and a produce shop at midday. A route that feels easy at sunrise may require a shaded detour when carrying groceries."
+          },
+          {
+            "title": "Santos",
+            "text": "In Santos, compare a seafront building with one a few blocks inland. Ask for the previous condominium statements and identify extraordinary works separately from the ordinary monthly payment."
+          },
+          {
+            "title": "Choose by routine",
+            "text": "Give each address one point for a step-free grocery trip, one for a reliable route to care and one for a return option after dark. Treat a missing essential as a reason to keep looking even if the total is high."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A file for your first appointment",
+        "cards": [
+          {
+            "title": "Retiring",
+            "text": "If your pension covers your living costs, start with the retirement route. If you plan to keep working remotely, ask the consulate handling your application about permission to work and the proof of income required for that activity. A pension statement alone does not establish eligibility for remote work."
+          },
+          {
+            "title": "Working",
+            "text": "Review the digital nomad route separately. Document foreign employment, payment source and insurance. Confirm whether any Brazilian clients change your required work permission."
+          },
+          {
+            "title": "If your circumstances change",
+            "text": "A pension and permission to work are separate questions. For a family application, keep evidence for each dependant and arrange translations before booking travel."
+          },
+          {
+            "title": "Evidence to take",
+            "text": "Separate evidence of nationality, current residence, tax residence and the source of income. Make a list of documents that need translation or authentication for the authority handling your case. Keep a dated copy of the instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "When the plan changes",
+        "cards": [
+          {
+            "title": "Starting point",
+            "text": "The one-person example in Brazil sets a monthly ceiling of US$1,600. Housing and utilities account for US$688. These are assumptions for a budget exercise."
+          },
+          {
+            "title": "A renewal and a high bill",
+            "text": "Raise rent by 10% and utilities by 25%. Monthly spending rises by US$88 to US$1,688. A full year at that level uses an extra US$1,056."
+          },
+          {
+            "title": "Income in another currency",
+            "text": "If conversion reduces the spending power of a pension worth US$1,600 by 5%, it now covers US$1,520. Combine that with the higher bills and the gap is US$168 each month."
+          },
+          {
+            "title": "A decision before signing",
+            "text": "Decide which expense can genuinely be cut. Keep the medical reserve separate. A plan that depends on cancelling treatment needs a lower fixed housing cost."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "A remote work rehearsal",
+        "cards": [
+          {
+            "title": "Your backup desk",
+            "text": "The model allows US$112 for workspace. At eight visits per month, the break-even day rate is US$14. Include room hire and transport before comparing a pass with occasional use."
+          },
+          {
+            "title": "An address to test",
+            "text": "In João Pessoa, walk from a beachfront apartment to a pharmacy and a produce shop at midday. A route that feels easy at sunrise may require a shaded detour when carrying groceries."
+          },
+          {
+            "title": "A missed payment",
+            "text": "Two months with no invoice receipts would use US$3,808 at the remote plan rate. Keep a deposit, tax provision and a ticket home outside this figure."
+          },
+          {
+            "title": "Before accepting a contract",
+            "text": "Record where the client is based and where you will physically perform the work. Obtain written employer consent and confirm whether payroll, data access or local registration changes."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "What the lease really costs",
+        "cards": [
+          {
+            "title": "Terms to recognise",
+            "text": "Ask for the aluguel, condomínio and IPTU as separate figures. These are rent, shared building charges and municipal property tax. Establish which amounts the contract passes to you, how they change and what evidence the landlord supplies."
+          },
+          {
+            "title": "Before handover",
+            "text": "Request the laudo de vistoria, the property condition report. Photograph air conditioners, window seals and signs of salt damage. Ask the owner to acknowledge corrections before you accept the inventory."
+          },
+          {
+            "title": "Compare two offers",
+            "text": "Example A asks US$560 plus US$128 in bills. Example B includes those bills at US$662.4. If the inclusions really match, B saves US$25.6 each month. Ask about caps and seasonal surcharges."
+          },
+          {
+            "title": "Cash needed to move in",
+            "text": "If the owner requests the first month plus one month as refundable security, allow US$1,120 for those two items. This is a cash-flow example. Confirm the permitted deposit and the return deadline locally."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "Inspect the address twice",
+        "cards": [
+          {
+            "title": "Weekday",
+            "text": "In Florianópolis, living on the island and keeping appointments on the mainland makes the bridge part of your medical plan. Choose one ordinary Tuesday and time the door-to-door trip twice, including the return after lunch."
+          },
+          {
+            "title": "After closing time",
+            "text": "Repeat the walk from the main transport stop. Note the last open business, places without pavement and alternative entrances. If a lift stops, can you reach the flat with groceries?"
+          },
+          {
+            "title": "At the meter",
+            "text": "Compare the serial number on the bill with the meter. Ask who clears outstanding balances. Record readings, keys and damaged items on a dated inventory acknowledged by both parties."
+          },
+          {
+            "title": "Before transferring a deposit",
+            "text": "Match the payee with the signed agreement and verify the owner or agent through an independent contact. If the account changes at the last minute, stop and confirm through a second channel."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "From pension to local account",
+        "cards": [
+          {
+            "title": "Receiving money",
+            "text": "Ask the receiving institution whether your account type supports Pix, the instant payment system. Test a small payment first. Read the payee name in your own app before confirming a QR payment, especially when a merchant displays several codes."
+          },
+          {
+            "title": "Paper trail",
+            "text": "For an overseas pension credited in reais, ask for the gross foreign amount, exchange rate, taxes, transfer fee and final BRL credit on one receipt. Compare receipts from two months before assuming that a smaller deposit means a pension cut."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "Choose one target credit in BRL. Ask each provider for the amount debited abroad to deliver that exact sum. Include receiving fees, the conversion margin and any charge for a same-day transfer."
+          },
+          {
+            "title": "Where tax enters the calculation",
+            "text": "If you previously left Brazil as a tax nonresident and return intending to settle, your tax residence can resume on arrival. A day count alone could give you the wrong start date. First-time movers should establish their own start date separately."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "A transfer that arrives short",
+        "cards": [
+          {
+            "title": "Read the statement",
+            "text": "Match the sending reference to the credit date. Identify the amount sent, the currency arriving at the bank and any conversion performed after receipt."
+          },
+          {
+            "title": "Worked calculation",
+            "text": "If a provider promises 10,000 BRL and the account shows 9,850, the difference is 150, or 1.5%. Over twelve identical transfers that is 1,800 local units. This example is independent of any exchange rate."
+          },
+          {
+            "title": "Escalation",
+            "text": "Ask the sending bank for a payment trace and the recipient for an itemised credit advice. Keep the case reference. Avoid a second transfer until the first is located."
+          },
+          {
+            "title": "If your phone fails",
+            "text": "Test account recovery before travelling. Keep an alternative payment method and a bank contact you obtained independently. Never approve a payment to reverse an earlier one."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "From your door to care",
+        "cards": [
+          {
+            "title": "The first call",
+            "text": "Medical emergency · 192. Confirm which clinics accept your plan and whether it covers you outside your home state."
+          },
+          {
+            "title": "A planned appointment",
+            "text": "In Santos, compare a seafront building with one a few blocks inland. Ask for the previous condominium statements and identify extraordinary works separately from the ordinary monthly payment."
+          },
+          {
+            "title": "One medical budget, three questions",
+            "text": "The US$192 monthly reserve is US$2,304 a year. Ask which consultations are covered, what you pay before reimbursement and the renewal cost at your next age band. A reserve does not establish eligibility."
+          },
+          {
+            "title": "A repeat prescription",
+            "text": "Bring a generic medicine name, dosage, original prescription and medical summary. Confirm import requirements before packing. Identify the pharmacy and doctor who can arrange continuity of care."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "At the table",
+        "cards": [
+          {
+            "title": "Ordering for the first time",
+            "text": "At a comida por quilo buffet, the displayed rate is usually for a kilogram. A 450 g plate at an illustrative R$80 per kg costs R$36 before drinks. At a preço fixo restaurant, ask which items the fixed price covers."
+          },
+          {
+            "title": "Regional variations",
+            "text": "Moqueca varies by region. A Bahia-style preparation may include dendê palm oil and coconut milk. A capixaba version from Espírito Santo often highlights tomato, annatto and fish. Ask separately about shrimp even when fish is listed first."
+          },
+          {
+            "title": "A second meal",
+            "text": "For a meat-free lunch, ask whether beans contain bacon or sausage and whether the farofa contains animal fat. Pão de queijo normally contains dairy. Tapioca can be served with sweet or savoury fillings, so ask about those separately."
+          },
+          {
+            "title": "A useful phrase card",
+            "text": "Portuguese • Quanto custa por quilo? — How much per kilogram? / Tem camarão? — Does it contain shrimp? / A conta, por favor. — The bill, please."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "Shopping for an ordinary week",
+        "cards": [
+          {
+            "title": "At the market",
+            "text": "Try a feira livre for fruit, vegetables and herbs. Price a basket of bananas, tomatoes, greens and beans against the supermarket on the same morning. Record the quantity you can finish before your next shopping day."
+          },
+          {
+            "title": "A weekly target",
+            "text": "The grocery allowance of US$272 per month is about US$62.77 per week using 52 weeks. Divide the monthly amount by four and you risk budgeting for only 48 weeks a year."
+          },
+          {
+            "title": "Dining out",
+            "text": "Ten meals from a monthly allowance of US$128 leave an average of US$12.8 each. If one dinner uses a quarter of the allowance, the other nine average US$10.67. These are limits, not menu prices."
+          },
+          {
+            "title": "Build a local basket",
+            "text": "Record the package size and price of a staple, a protein, vegetables, fruit and a household item. Repeat at a market and a supermarket. Compare usable weight after trimming or draining and add delivery or bus fares."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "A first-week menu",
+        "cards": [
+          {
+            "title": "Moqueca",
+            "text": "A seafood stew with regional variations. Ask about shellfish and whether the kitchen uses palm oil or coconut milk."
+          },
+          {
+            "title": "Feijoada",
+            "text": "A bean stew often cooked with multiple cuts of pork. Even a bowl with no visible meat may contain meat stock."
+          },
+          {
+            "title": "Pão de queijo",
+            "text": "Small cheese breads made with cassava starch. Ask about milk, egg and shared baking trays."
+          },
+          {
+            "title": "Allergy precautions",
+            "text": "Describe the ingredient and the severity of the allergy in writing. Ask whether the kitchen can avoid shared oil, knives and preparation surfaces. A phrase card cannot guarantee safe preparation."
+          }
+        ]
+      },
+      {
+        "chapter": 10,
+        "title": "A route you can rely on",
+        "cards": [
+          {
+            "title": "Local fare example",
+            "text": "Brazil · São Paulo Metrô, single QR ticket. At R$5.40 per ride, 16 rides cost R$86.40 and 40 cost R$216. Single fares before pass discounts. Check the ticket period and zone."
+          },
+          {
+            "title": "Where the example applies",
+            "text": "The São Paulo metro example applies to São Paulo city. A Santos resident planning several trips to the capital must add the intercity journey, the terminal connection and a return option after the last appointment."
+          },
+          {
+            "title": "Off the main route",
+            "text": "Carry a payment method separate from the phone you use for directions. At a busy street event, arrange a meeting point before entering the crowd. For a first date, choose a staffed venue, keep your drink in sight and arrange your own ride."
+          },
+          {
+            "title": "When to change plans",
+            "text": "In a coastal city, ask whether the access road floods during heavy rain. In a hillside neighbourhood, plan an alternative route and follow local civil defence alerts before travelling."
+          }
+        ]
+      },
+      {
+        "chapter": 11,
+        "title": "Making connections safely",
+        "cards": [
+          {
+            "title": "A local starting point",
+            "text": "A roda de capoeira combines movement with live music. Ask the organiser when visitors can observe and whether there is a beginners’ class. A weekly return visit makes it easier to learn names and practise Portuguese."
+          },
+          {
+            "title": "A regular activity",
+            "text": "A samba school rehearsal or a beach sports group gives you a reason to come back. Ask about visitor sessions before attending."
+          },
+          {
+            "title": "First meetings",
+            "text": "Choose a busy public place within your own transport budget. Keep the meeting separate from decisions about housing, loans or money. Agree on a check-in with someone you trust."
+          },
+          {
+            "title": "For an evening out",
+            "text": "Ask about the cover charge, minimum spend, table service and any extra fee for live music before sitting down. Keep your card in sight. If someone pressures you to leave for an unfamiliar private venue, end the evening."
+          }
+        ]
+      }
     ]
   },
   "cyprus": {
@@ -211,6 +521,316 @@
       "Grilled halloumi develops a crisp surface while remaining firm inside. Check the milk blend if you have a dairy allergy.",
       "Vine leaves wrapped around rice, herbs and often minced meat. Ask about the filling and cooking broth.",
       "A grilled sausage traditionally wrapped in caul fat. Ask which meat the kitchen uses."
+    ],
+    "fieldGuide": [
+      {
+        "chapter": 2,
+        "title": "Three places to test",
+        "cards": [
+          {
+            "title": "Paphos",
+            "text": "In Paphos, compare the harbour and upper town on the same weekday. Note which pharmacy, grocery and bus stop are convenient in both directions. Choose a second route for the hottest part of the day."
+          },
+          {
+            "title": "Limassol",
+            "text": "In Limassol, compare two blocks at different distances from the seafront. Add parking and travel time to the rent comparison. Visit again when nearby restaurants close to hear what reaches the bedroom."
+          },
+          {
+            "title": "Larnaca",
+            "text": "In Larnaca, walk from the promenade to the market and then to a clinic. Compare the footpath under evening lighting with its daytime condition, particularly where parked cars narrow the route."
+          },
+          {
+            "title": "Choose by routine",
+            "text": "Give each address one point for a step-free grocery trip, one for a reliable route to care and one for a return option after dark. Treat a missing essential as a reason to keep looking even if the total is high."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A file for your first appointment",
+        "cards": [
+          {
+            "title": "Retiring",
+            "text": "An EU citizen retiring in another EU country should plan to document sufficient resources and comprehensive health cover for a stay beyond three months. A non-EU citizen taking local employment under Cyprus’s general employed-worker route needs entry clearance and a residence and employment permit. Use separate guidance for retirement without work."
+          },
+          {
+            "title": "Working",
+            "text": "Confirm current admissions for the digital nomad scheme and who may pay you. Check work rights for a spouse separately."
+          },
+          {
+            "title": "If your circumstances change",
+            "text": "Separate EU free movement from third-country applications. This guide covers areas controlled by the Republic of Cyprus."
+          },
+          {
+            "title": "Evidence to take",
+            "text": "Separate evidence of nationality, current residence, tax residence and the source of income. Make a list of documents that need translation or authentication for the authority handling your case. Keep a dated copy of the instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "When the plan changes",
+        "cards": [
+          {
+            "title": "Starting point",
+            "text": "The one-person example in Cyprus sets a monthly ceiling of US$2,400. Housing and utilities account for US$1,032. These are assumptions for a budget exercise."
+          },
+          {
+            "title": "A renewal and a high bill",
+            "text": "Raise rent by 10% and utilities by 25%. Monthly spending rises by US$132 to US$2,532. A full year at that level uses an extra US$1,584."
+          },
+          {
+            "title": "Income in another currency",
+            "text": "If conversion reduces the spending power of a pension worth US$2,400 by 5%, it now covers US$2,280. Combine that with the higher bills and the gap is US$252 each month."
+          },
+          {
+            "title": "A decision before signing",
+            "text": "Decide which expense can genuinely be cut. Keep the medical reserve separate. A plan that depends on cancelling treatment needs a lower fixed housing cost."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "A remote work rehearsal",
+        "cards": [
+          {
+            "title": "Your backup desk",
+            "text": "The model allows US$168 for workspace. At eight visits per month, the break-even day rate is US$21. Include room hire and transport before comparing a pass with occasional use."
+          },
+          {
+            "title": "An address to test",
+            "text": "In Limassol, compare two blocks at different distances from the seafront. Add parking and travel time to the rent comparison. Visit again when nearby restaurants close to hear what reaches the bedroom."
+          },
+          {
+            "title": "A missed payment",
+            "text": "Two months with no invoice receipts would use US$5,712 at the remote plan rate. Keep a deposit, tax provision and a ticket home outside this figure."
+          },
+          {
+            "title": "Before accepting a contract",
+            "text": "Record where the client is based and where you will physically perform the work. Obtain written employer consent and confirm whether payroll, data access or local registration changes."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "What the lease really costs",
+        "cards": [
+          {
+            "title": "Terms to recognise",
+            "text": "Price a furnished apartment with and without communal expenses. Ask whether the lift, pool and shared garden are included. Request the meter readings, names on the accounts and the terms for returning utility deposits."
+          },
+          {
+            "title": "Before handover",
+            "text": "Inspect the shaded and sun-facing rooms separately. Ask how hot water is heated on cloudy days. Obtain one winter and one summer electricity bill before budgeting for heating and air conditioning."
+          },
+          {
+            "title": "Compare two offers",
+            "text": "Example A asks US$840 plus US$192 in bills. Example B includes those bills at US$993.6. If the inclusions really match, B saves US$38.4 each month. Ask about caps and seasonal surcharges."
+          },
+          {
+            "title": "Cash needed to move in",
+            "text": "If the owner requests the first month plus one month as refundable security, allow US$1,680 for those two items. This is a cash-flow example. Confirm the permitted deposit and the return deadline locally."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "Inspect the address twice",
+        "cards": [
+          {
+            "title": "Weekday",
+            "text": "In Paphos, compare the harbour and upper town on the same weekday. Note which pharmacy, grocery and bus stop are convenient in both directions. Choose a second route for the hottest part of the day."
+          },
+          {
+            "title": "After closing time",
+            "text": "Repeat the walk from the main transport stop. Note the last open business, places without pavement and alternative entrances. If a lift stops, can you reach the flat with groceries?"
+          },
+          {
+            "title": "At the meter",
+            "text": "Compare the serial number on the bill with the meter. Ask who clears outstanding balances. Record readings, keys and damaged items on a dated inventory acknowledged by both parties."
+          },
+          {
+            "title": "Before transferring a deposit",
+            "text": "Match the payee with the signed agreement and verify the owner or agent through an independent contact. If the account changes at the last minute, stop and confirm through a second channel."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "From pension to local account",
+        "cards": [
+          {
+            "title": "Receiving money",
+            "text": "Use the euro as the comparison currency for the Republic of Cyprus. Ask a bank how it distinguishes a SEPA euro transfer from a payment that also needs foreign exchange. Keep conversion and receiving charges on separate lines."
+          },
+          {
+            "title": "Paper trail",
+            "text": "If a pension is paid in pounds, compare two routes. One converts before sending euros and the other credits a foreign currency account first. Ask which rate applies on weekends and which documents establish the source of the pension."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "Choose one target credit in EUR. Ask each provider for the amount debited abroad to deliver that exact sum. Include receiving fees, the conversion margin and any charge for a same-day transfer."
+          },
+          {
+            "title": "Where tax enters the calculation",
+            "text": "List each pension and identify whether it comes from government service or private employment. The treaty between the paying country and the country where you live may allocate taxing rights differently for each. Budget using gross pension amounts and a separate tax provision until you know which treatment applies."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "A transfer that arrives short",
+        "cards": [
+          {
+            "title": "Read the statement",
+            "text": "Match the sending reference to the credit date. Identify the amount sent, the currency arriving at the bank and any conversion performed after receipt."
+          },
+          {
+            "title": "Worked calculation",
+            "text": "If a provider promises 10,000 EUR and the account shows 9,850, the difference is 150, or 1.5%. Over twelve identical transfers that is 1,800 local units. This example is independent of any exchange rate."
+          },
+          {
+            "title": "Escalation",
+            "text": "Ask the sending bank for a payment trace and the recipient for an itemised credit advice. Keep the case reference. Avoid a second transfer until the first is located."
+          },
+          {
+            "title": "If your phone fails",
+            "text": "Test account recovery before travelling. Keep an alternative payment method and a bank contact you obtained independently. Never approve a payment to reverse an earlier one."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "From your door to care",
+        "cards": [
+          {
+            "title": "The first call",
+            "text": "Medical emergency · 112. Confirm access to the relevant healthcare network. This guide focuses on the Republic of Cyprus. Check insurance and border conditions before crossing the Green Line."
+          },
+          {
+            "title": "A planned appointment",
+            "text": "In Larnaca, walk from the promenade to the market and then to a clinic. Compare the footpath under evening lighting with its daytime condition, particularly where parked cars narrow the route."
+          },
+          {
+            "title": "One medical budget, three questions",
+            "text": "The US$288 monthly reserve is US$3,456 a year. Ask which consultations are covered, what you pay before reimbursement and the renewal cost at your next age band. A reserve does not establish eligibility."
+          },
+          {
+            "title": "A repeat prescription",
+            "text": "Bring a generic medicine name, dosage, original prescription and medical summary. Confirm import requirements before packing. Identify the pharmacy and doctor who can arrange continuity of care."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "At the table",
+        "cards": [
+          {
+            "title": "Ordering for the first time",
+            "text": "For a meze, ask whether the menu price is per person, whether a minimum party size applies and whether drinks are included. A sequence of small plates can be difficult to compare with a single main course."
+          },
+          {
+            "title": "Regional variations",
+            "text": "Koupepia are filled vine leaves. A meatless filling may still be cooked in stock. Halloumi is a dairy product. For a barbecue plate, sheftalia and souvlaki are different preparations, so ask about the meat in each."
+          },
+          {
+            "title": "A second meal",
+            "text": "Try a bakery breakfast and a home breakfast on different days. Compare the cost of olive bread, fruit, yoghurt and coffee. Count the whole loaf only once when spreading the home cost over several mornings."
+          },
+          {
+            "title": "A useful phrase card",
+            "text": "Greek • Póso káni? — How much is it? / Échi gála? — Does it contain milk? / Ton logariasmó, parakaló. — The bill, please."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "Shopping for an ordinary week",
+        "cards": [
+          {
+            "title": "At the market",
+            "text": "Build a shopping basket around tomatoes, cucumber, olives, bread and a local cheese. Compare the drained weight of olives and the price per kilogram of cheese. Confirm ingredients in bakery products if nuts or sesame are a concern."
+          },
+          {
+            "title": "A weekly target",
+            "text": "The grocery allowance of US$408 per month is about US$94.15 per week using 52 weeks. Divide the monthly amount by four and you risk budgeting for only 48 weeks a year."
+          },
+          {
+            "title": "Dining out",
+            "text": "Ten meals from a monthly allowance of US$192 leave an average of US$19.2 each. If one dinner uses a quarter of the allowance, the other nine average US$16. These are limits, not menu prices."
+          },
+          {
+            "title": "Build a local basket",
+            "text": "Record the package size and price of a staple, a protein, vegetables, fruit and a household item. Repeat at a market and a supermarket. Compare usable weight after trimming or draining and add delivery or bus fares."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "A first-week menu",
+        "cards": [
+          {
+            "title": "Halloumi",
+            "text": "Grilled halloumi develops a crisp surface while remaining firm inside. Check the milk blend if you have a dairy allergy."
+          },
+          {
+            "title": "Koupepia",
+            "text": "Vine leaves wrapped around rice, herbs and often minced meat. Ask about the filling and cooking broth."
+          },
+          {
+            "title": "Sheftalia",
+            "text": "A grilled sausage traditionally wrapped in caul fat. Ask which meat the kitchen uses."
+          },
+          {
+            "title": "Allergy precautions",
+            "text": "Describe the ingredient and the severity of the allergy in writing. Ask whether the kitchen can avoid shared oil, knives and preparation surfaces. A phrase card cannot guarantee safe preparation."
+          }
+        ]
+      },
+      {
+        "chapter": 10,
+        "title": "A route you can rely on",
+        "cards": [
+          {
+            "title": "Local fare example",
+            "text": "Cyprus · Cyprus Public Transport, urban paper ticket paid in cash. At €2.70 per ride, 16 rides cost €43.20 and 40 cost €108. Single fares before pass discounts. Check the ticket period and zone."
+          },
+          {
+            "title": "Where the example applies",
+            "text": "At the cited personalised urban card fares, 33 rides at €2 cost €66. The €66.90 pass becomes cheaper on ride 34. At 40 eligible rides it saves €13.10 before any card fee. Check the 30-day window and eligible routes."
+          },
+          {
+            "title": "Off the main route",
+            "text": "This guide covers areas controlled by the Republic of Cyprus. For a trip across the Green Line, check the crossing point, identification and insurance with the relevant authorities and rental company before leaving. Do not assume a car policy follows you across."
+          },
+          {
+            "title": "When to change plans",
+            "text": "For a Troodos outing, check weather and road access before setting out. In hot dry weather follow local fire restrictions. Have a return route that avoids relying on the last connection of the day."
+          }
+        ]
+      },
+      {
+        "chapter": 11,
+        "title": "Making connections safely",
+        "cards": [
+          {
+            "title": "A local starting point",
+            "text": "Ask at a village workshop about a demonstration of Lefkara lace. A recurring crafts group can be useful through winter when the mix of visitors changes. Ask before photographing a maker or their work."
+          },
+          {
+            "title": "A regular activity",
+            "text": "Join a walking group in the cooler months. In summer, a regular evening language exchange can be easier to sustain than outdoor plans."
+          },
+          {
+            "title": "First meetings",
+            "text": "Choose a busy public place within your own transport budget. Keep the meeting separate from decisions about housing, loans or money. Agree on a check-in with someone you trust."
+          },
+          {
+            "title": "For an evening out",
+            "text": "Ask about the cover charge, minimum spend, table service and any extra fee for live music before sitting down. Keep your card in sight. If someone pressures you to leave for an unfamiliar private venue, end the evening."
+          }
+        ]
+      }
     ]
   },
   "croatia": {
@@ -312,6 +932,316 @@
       "A covered cooking method using a bell-shaped lid and embers. Ask what is under the lid and whether advance ordering is needed.",
       "A filled pastry associated with northern Croatia. The cheese filling often contains dairy and eggs.",
       "Cuttlefish ink gives this risotto its dark colour. Ask what seafood is used in the stock."
+    ],
+    "fieldGuide": [
+      {
+        "chapter": 2,
+        "title": "Three places to test",
+        "cards": [
+          {
+            "title": "Split & Dalmatian Coast",
+            "text": "Split’s waterfront is a useful starting point for a trial day. Time the route from the ferry port to a flat with luggage. A short map distance can include steps and stretches a taxi cannot reach."
+          },
+          {
+            "title": "Rovinj & Istria",
+            "text": "In Rovinj, test the walk between the old town and the nearest vehicle pickup. In Istria, compare the same errand in a larger town before deciding whether a car belongs in your budget."
+          },
+          {
+            "title": "Zadar",
+            "text": "In Zadar, compare an apartment on the peninsula with one on the mainland. Test the route to a supermarket on a wet day and identify an alternative crossing or bus connection."
+          },
+          {
+            "title": "Choose by routine",
+            "text": "Give each address one point for a step-free grocery trip, one for a reliable route to care and one for a return option after dark. Treat a missing essential as a reason to keep looking even if the total is high."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A file for your first appointment",
+        "cards": [
+          {
+            "title": "Retiring",
+            "text": "Croatia’s digital nomad route is designed for third-country nationals working online for an overseas business, including their own. Local client work falls outside this route. If you intend to stop working, establish a separate basis for residence before committing to a long lease. Keep pension income separate from remote-work income when assessing treaty treatment."
+          },
+          {
+            "title": "Working",
+            "text": "Croatia’s digital nomad route is designed for third-country nationals working online for an overseas business, including their own. Local client work falls outside this route. If you intend to stop working, establish a separate basis for residence before committing to a long lease. Keep pension income separate from remote-work income when assessing treaty treatment."
+          },
+          {
+            "title": "If your circumstances change",
+            "text": "A stay tied to overseas work needs a separate plan when that work ends. A holiday stay cannot establish a right to work."
+          },
+          {
+            "title": "Evidence to take",
+            "text": "Separate evidence of nationality, current residence, tax residence and the source of income. Make a list of documents that need translation or authentication for the authority handling your case. Keep a dated copy of the instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "When the plan changes",
+        "cards": [
+          {
+            "title": "Starting point",
+            "text": "The one-person example in Croatia sets a monthly ceiling of US$2,200. Housing and utilities account for US$946. These are assumptions for a budget exercise."
+          },
+          {
+            "title": "A renewal and a high bill",
+            "text": "Raise rent by 10% and utilities by 25%. Monthly spending rises by US$121 to US$2,321. A full year at that level uses an extra US$1,452."
+          },
+          {
+            "title": "Income in another currency",
+            "text": "If conversion reduces the spending power of a pension worth US$2,200 by 5%, it now covers US$2,090. Combine that with the higher bills and the gap is US$231 each month."
+          },
+          {
+            "title": "A decision before signing",
+            "text": "Decide which expense can genuinely be cut. Keep the medical reserve separate. A plan that depends on cancelling treatment needs a lower fixed housing cost."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "A remote work rehearsal",
+        "cards": [
+          {
+            "title": "Your backup desk",
+            "text": "The model allows US$154 for workspace. At eight visits per month, the break-even day rate is US$19.25. Include room hire and transport before comparing a pass with occasional use."
+          },
+          {
+            "title": "An address to test",
+            "text": "In Rovinj, test the walk between the old town and the nearest vehicle pickup. In Istria, compare the same errand in a larger town before deciding whether a car belongs in your budget."
+          },
+          {
+            "title": "A missed payment",
+            "text": "Two months with no invoice receipts would use US$5,236 at the remote plan rate. Keep a deposit, tax provision and a ticket home outside this figure."
+          },
+          {
+            "title": "Before accepting a contract",
+            "text": "Record where the client is based and where you will physically perform the work. Obtain written employer consent and confirm whether payroll, data access or local registration changes."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "What the lease really costs",
+        "cards": [
+          {
+            "title": "Terms to recognise",
+            "text": "Ask whether the advertised najam covers twelve uninterrupted months. List every excluded date in writing. For a lease ending before summer, add the cost of temporary accommodation, storage and a second move."
+          },
+          {
+            "title": "Before handover",
+            "text": "Request separate figures for najamnina, the rent, and režije, the running costs. Clarify which items are individually metered. Ask how heating costs change between an inland winter and a coastal property used mainly in summer."
+          },
+          {
+            "title": "Compare two offers",
+            "text": "Example A asks US$770 plus US$176 in bills. Example B includes those bills at US$910.8. If the inclusions really match, B saves US$35.2 each month. Ask about caps and seasonal surcharges."
+          },
+          {
+            "title": "Cash needed to move in",
+            "text": "If the owner requests the first month plus one month as refundable security, allow US$1,540 for those two items. This is a cash-flow example. Confirm the permitted deposit and the return deadline locally."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "Inspect the address twice",
+        "cards": [
+          {
+            "title": "Weekday",
+            "text": "Split’s waterfront is a useful starting point for a trial day. Time the route from the ferry port to a flat with luggage. A short map distance can include steps and stretches a taxi cannot reach."
+          },
+          {
+            "title": "After closing time",
+            "text": "Repeat the walk from the main transport stop. Note the last open business, places without pavement and alternative entrances. If a lift stops, can you reach the flat with groceries?"
+          },
+          {
+            "title": "At the meter",
+            "text": "Compare the serial number on the bill with the meter. Ask who clears outstanding balances. Record readings, keys and damaged items on a dated inventory acknowledged by both parties."
+          },
+          {
+            "title": "Before transferring a deposit",
+            "text": "Match the payee with the signed agreement and verify the owner or agent through an independent contact. If the account changes at the last minute, stop and confirm through a second channel."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "From pension to local account",
+        "cards": [
+          {
+            "title": "Receiving money",
+            "text": "Compare the euro amount delivered to a Croatian IBAN. Where conversion is needed, ask for the rate expiry time and intermediary deductions. Keep the deposit reference identical to the one in the signed lease."
+          },
+          {
+            "title": "Paper trail",
+            "text": "When income comes from overseas clients, keep invoices and bank statements together. Record where you performed the work. A digital nomad permission and the tax treatment of each payment require separate analysis."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "Choose one target credit in EUR. Ask each provider for the amount debited abroad to deliver that exact sum. Include receiving fees, the conversion margin and any charge for a same-day transfer."
+          },
+          {
+            "title": "Where tax enters the calculation",
+            "text": "Record where you work each day. Compare the treaty rules for pensions and employment separately. A residence permit alone does not determine where tax is due."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "A transfer that arrives short",
+        "cards": [
+          {
+            "title": "Read the statement",
+            "text": "Match the sending reference to the credit date. Identify the amount sent, the currency arriving at the bank and any conversion performed after receipt."
+          },
+          {
+            "title": "Worked calculation",
+            "text": "If a provider promises 10,000 EUR and the account shows 9,850, the difference is 150, or 1.5%. Over twelve identical transfers that is 1,800 local units. This example is independent of any exchange rate."
+          },
+          {
+            "title": "Escalation",
+            "text": "Ask the sending bank for a payment trace and the recipient for an itemised credit advice. Keep the case reference. Avoid a second transfer until the first is located."
+          },
+          {
+            "title": "If your phone fails",
+            "text": "Test account recovery before travelling. Keep an alternative payment method and a bank contact you obtained independently. Never approve a payment to reverse an earlier one."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "From your door to care",
+        "cards": [
+          {
+            "title": "The first call",
+            "text": "Medical emergency · 112. Check ferry disruption and access to the mainland before choosing a smaller island. Confirm which facilities accept your coverage."
+          },
+          {
+            "title": "A planned appointment",
+            "text": "In Zadar, compare an apartment on the peninsula with one on the mainland. Test the route to a supermarket on a wet day and identify an alternative crossing or bus connection."
+          },
+          {
+            "title": "One medical budget, three questions",
+            "text": "The US$264 monthly reserve is US$3,168 a year. Ask which consultations are covered, what you pay before reimbursement and the renewal cost at your next age band. A reserve does not establish eligibility."
+          },
+          {
+            "title": "A repeat prescription",
+            "text": "Bring a generic medicine name, dosage, original prescription and medical summary. Confirm import requirements before packing. Identify the pharmacy and doctor who can arrange continuity of care."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "At the table",
+        "cards": [
+          {
+            "title": "Ordering for the first time",
+            "text": "Peka describes cooking under a covered lid, often with embers. Ask whether the kitchen needs an advance order, how many portions it serves and whether the quoted amount covers the whole dish or one person."
+          },
+          {
+            "title": "Regional variations",
+            "text": "On the coast, crni rižot uses cuttlefish ink. Ask about shellfish stock, butter and cheese before ordering. Inland, štrukli often combine pastry and fresh cheese and may be boiled or baked."
+          },
+          {
+            "title": "A second meal",
+            "text": "At a fish counter, confirm whether the price applies to the whole fish before cleaning. An illustrative 600 g fish at €35 per kg costs €21 before sides. Ask whether preparation is priced separately."
+          },
+          {
+            "title": "A useful phrase card",
+            "text": "Croatian • Koliko košta? — How much is it? / Ima li orašastih plodova? — Are there nuts? / Račun, molim. — The bill, please."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "Shopping for an ordinary week",
+        "cards": [
+          {
+            "title": "At the market",
+            "text": "At a tržnica, a market, compare a small purchase of fruit, bread and cheese with the same weight at a shop. A coastal summer visit gives limited evidence of winter availability. Keep dates on the receipts."
+          },
+          {
+            "title": "A weekly target",
+            "text": "The grocery allowance of US$374 per month is about US$86.31 per week using 52 weeks. Divide the monthly amount by four and you risk budgeting for only 48 weeks a year."
+          },
+          {
+            "title": "Dining out",
+            "text": "Ten meals from a monthly allowance of US$176 leave an average of US$17.6 each. If one dinner uses a quarter of the allowance, the other nine average US$14.67. These are limits, not menu prices."
+          },
+          {
+            "title": "Build a local basket",
+            "text": "Record the package size and price of a staple, a protein, vegetables, fruit and a household item. Repeat at a market and a supermarket. Compare usable weight after trimming or draining and add delivery or bus fares."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "A first-week menu",
+        "cards": [
+          {
+            "title": "Peka",
+            "text": "A covered cooking method using a bell-shaped lid and embers. Ask what is under the lid and whether advance ordering is needed."
+          },
+          {
+            "title": "Štrukli",
+            "text": "A filled pastry associated with northern Croatia. The cheese filling often contains dairy and eggs."
+          },
+          {
+            "title": "Crni rižot",
+            "text": "Cuttlefish ink gives this risotto its dark colour. Ask what seafood is used in the stock."
+          },
+          {
+            "title": "Allergy precautions",
+            "text": "Describe the ingredient and the severity of the allergy in writing. Ask whether the kitchen can avoid shared oil, knives and preparation surfaces. A phrase card cannot guarantee safe preparation."
+          }
+        ]
+      },
+      {
+        "chapter": 10,
+        "title": "A route you can rely on",
+        "cards": [
+          {
+            "title": "Local fare example",
+            "text": "Croatia · Zagreb ZET, 30-minute daytime ticket purchased before boarding. At €0.53 per ride, 16 rides cost €8.48 and 40 cost €21.20. Single fares before pass discounts. Check the ticket period and zone."
+          },
+          {
+            "title": "Where the example applies",
+            "text": "Zagreb’s short daytime ticket is a city example. At the cited rates, 40 advance tickets cost €21.20 versus €32 from the driver. The €10.80 difference assumes every trip fits the 30-minute ticket and the same fare rules apply."
+          },
+          {
+            "title": "Off the main route",
+            "text": "For an island trip, distinguish a passenger catamaran from a car ferry. Confirm the port at both ends, luggage rules and the onward bus. For a medical appointment, plan what you would do if high winds cancel the sailing."
+          },
+          {
+            "title": "When to change plans",
+            "text": "For a coastal hike, take water, suitable footwear and an offline route. A bay that looks close from above may have a steep approach. Tell a contact where you expect to finish and when to expect your message."
+          }
+        ]
+      },
+      {
+        "chapter": 11,
+        "title": "Making connections safely",
+        "cards": [
+          {
+            "title": "A local starting point",
+            "text": "Use an off-season visit to ask which walking, music or language groups continue through winter. A klapa performance introduces a tradition of multipart singing associated with Dalmatia. Ask the organiser about local community events."
+          },
+          {
+            "title": "A regular activity",
+            "text": "Try a neighbourhood café or a walking club in Zagreb. Along the coast, ask which groups meet through winter after seasonal visitors leave."
+          },
+          {
+            "title": "First meetings",
+            "text": "Choose a busy public place within your own transport budget. Keep the meeting separate from decisions about housing, loans or money. Agree on a check-in with someone you trust."
+          },
+          {
+            "title": "For an evening out",
+            "text": "Ask about the cover charge, minimum spend, table service and any extra fee for live music before sitting down. Keep your card in sight. If someone pressures you to leave for an unfamiliar private venue, end the evening."
+          }
+        ]
+      }
     ]
   },
   "uruguay": {
@@ -417,6 +1347,316 @@
       "A steak sandwich with toppings such as egg, cheese or ham. Ask what comes with the house version before adding sides.",
       "A savoury pie often filled with leafy greens and eggs. Compare a slice from a bakery with a sit-down lunch.",
       "A meal centred on grilled meats. Ask whether the side dishes and bread are included."
+    ],
+    "fieldGuide": [
+      {
+        "chapter": 2,
+        "title": "Three places to test",
+        "cards": [
+          {
+            "title": "Punta del Este",
+            "text": "In Punta del Este, ask for a written price covering the whole year, including January. Visit the proposed pharmacy, grocery and bus stop outside the busiest weeks before relying on summer opening hours."
+          },
+          {
+            "title": "Montevideo",
+            "text": "In Montevideo compare Pocitos and Carrasco using the same destination, such as a clinic. Time the trip from the front door, including the exposed walk from the bus stop in wind or rain."
+          },
+          {
+            "title": "Piriápolis",
+            "text": "In Piriápolis, take a normal grocery bag from the waterfront towards a hillside address. Try the return journey at dusk and compare it with a flat closer to the centre."
+          },
+          {
+            "title": "Choose by routine",
+            "text": "Give each address one point for a step-free grocery trip, one for a reliable route to care and one for a return option after dark. Treat a missing essential as a reason to keep looking even if the total is high."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A file for your first appointment",
+        "cards": [
+          {
+            "title": "Retiring",
+            "text": "For permanent residence, prepare documents showing your pension income and how you receive it in Uruguay. Keep pension records separate from interest statements and investment sale records. For your first-year budget, reserve for tax until you establish your tax residence date and the rules for each income type."
+          },
+          {
+            "title": "Working",
+            "text": "Ask migration authorities whether your planned length of stay and foreign contract qualify for remote-work residence. Check registration and tax obligations before invoicing."
+          },
+          {
+            "title": "If your circumstances change",
+            "text": "Keep proof of recurring income, its source and the payment route into Uruguay. Separate pension payments from investment income."
+          },
+          {
+            "title": "Evidence to take",
+            "text": "Separate evidence of nationality, current residence, tax residence and the source of income. Make a list of documents that need translation or authentication for the authority handling your case. Keep a dated copy of the instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "When the plan changes",
+        "cards": [
+          {
+            "title": "Starting point",
+            "text": "The one-person example in Uruguay sets a monthly ceiling of US$2,000. Housing and utilities account for US$860. These are assumptions for a budget exercise."
+          },
+          {
+            "title": "A renewal and a high bill",
+            "text": "Raise rent by 10% and utilities by 25%. Monthly spending rises by US$110 to US$2,110. A full year at that level uses an extra US$1,320."
+          },
+          {
+            "title": "Income in another currency",
+            "text": "If conversion reduces the spending power of a pension worth US$2,000 by 5%, it now covers US$1,900. Combine that with the higher bills and the gap is US$210 each month."
+          },
+          {
+            "title": "A decision before signing",
+            "text": "Decide which expense can genuinely be cut. Keep the medical reserve separate. A plan that depends on cancelling treatment needs a lower fixed housing cost."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "A remote work rehearsal",
+        "cards": [
+          {
+            "title": "Your backup desk",
+            "text": "The model allows US$140 for workspace. At eight visits per month, the break-even day rate is US$17.5. Include room hire and transport before comparing a pass with occasional use."
+          },
+          {
+            "title": "An address to test",
+            "text": "In Montevideo compare Pocitos and Carrasco using the same destination, such as a clinic. Time the trip from the front door, including the exposed walk from the bus stop in wind or rain."
+          },
+          {
+            "title": "A missed payment",
+            "text": "Two months with no invoice receipts would use US$4,760 at the remote plan rate. Keep a deposit, tax provision and a ticket home outside this figure."
+          },
+          {
+            "title": "Before accepting a contract",
+            "text": "Record where the client is based and where you will physically perform the work. Obtain written employer consent and confirm whether payroll, data access or local registration changes."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "What the lease really costs",
+        "cards": [
+          {
+            "title": "Terms to recognise",
+            "text": "Distinguish alquiler, the rent, from gastos comunes, the shared building expenses. Ask which currency applies to each, how the rent is adjusted and which guarantee the owner accepts. A peso household budget can change quickly if the lease uses dollars."
+          },
+          {
+            "title": "Before handover",
+            "text": "Ask for a winter statement that includes heating where applicable. Check window seals and damp behind furniture near exterior walls. Record whether the quoted expenses include water, a caretaker or a separate reserve for repairs."
+          },
+          {
+            "title": "Compare two offers",
+            "text": "Example A asks US$700 plus US$160 in bills. Example B includes those bills at US$828. If the inclusions really match, B saves US$32 each month. Ask about caps and seasonal surcharges."
+          },
+          {
+            "title": "Cash needed to move in",
+            "text": "If the owner requests the first month plus one month as refundable security, allow US$1,400 for those two items. This is a cash-flow example. Confirm the permitted deposit and the return deadline locally."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "Inspect the address twice",
+        "cards": [
+          {
+            "title": "Weekday",
+            "text": "In Punta del Este, ask for a written price covering the whole year, including January. Visit the proposed pharmacy, grocery and bus stop outside the busiest weeks before relying on summer opening hours."
+          },
+          {
+            "title": "After closing time",
+            "text": "Repeat the walk from the main transport stop. Note the last open business, places without pavement and alternative entrances. If a lift stops, can you reach the flat with groceries?"
+          },
+          {
+            "title": "At the meter",
+            "text": "Compare the serial number on the bill with the meter. Ask who clears outstanding balances. Record readings, keys and damaged items on a dated inventory acknowledged by both parties."
+          },
+          {
+            "title": "Before transferring a deposit",
+            "text": "Match the payee with the signed agreement and verify the owner or agent through an independent contact. If the account changes at the last minute, stop and confirm through a second channel."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "From pension to local account",
+        "cards": [
+          {
+            "title": "Receiving money",
+            "text": "Keep pension award letters, payment records and evidence of receipt in Uruguay together. If an intermediary converts the pension to pesos, retain the conversion receipt so the two statement entries can be reconciled."
+          },
+          {
+            "title": "Paper trail",
+            "text": "Separate existing savings, interest, dividends and pension receipts before discussing tax residence. A bank statement mixing all four can make it harder to explain a large transfer or establish which year a payment belongs to."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "Choose one target credit in UYU. Ask each provider for the amount debited abroad to deliver that exact sum. Include receiving fees, the conversion margin and any charge for a same-day transfer."
+          },
+          {
+            "title": "Where tax enters the calculation",
+            "text": "For permanent residence, prepare documents showing your pension income and how you receive it in Uruguay. Keep pension records separate from interest statements and investment sale records. For your first-year budget, reserve for tax until you establish your tax residence date and the rules for each income type."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "A transfer that arrives short",
+        "cards": [
+          {
+            "title": "Read the statement",
+            "text": "Match the sending reference to the credit date. Identify the amount sent, the currency arriving at the bank and any conversion performed after receipt."
+          },
+          {
+            "title": "Worked calculation",
+            "text": "If a provider promises 10,000 UYU and the account shows 9,850, the difference is 150, or 1.5%. Over twelve identical transfers that is 1,800 local units. This example is independent of any exchange rate."
+          },
+          {
+            "title": "Escalation",
+            "text": "Ask the sending bank for a payment trace and the recipient for an itemised credit advice. Keep the case reference. Avoid a second transfer until the first is located."
+          },
+          {
+            "title": "If your phone fails",
+            "text": "Test account recovery before travelling. Keep an alternative payment method and a bank contact you obtained independently. Never approve a payment to reverse an earlier one."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "From your door to care",
+        "cards": [
+          {
+            "title": "The first call",
+            "text": "Medical emergency · 911. Identify the emergency service assigned to your care network. Keep a second route to a hospital and confirm whether your insurer covers ambulance transfer."
+          },
+          {
+            "title": "A planned appointment",
+            "text": "In Piriápolis, take a normal grocery bag from the waterfront towards a hillside address. Try the return journey at dusk and compare it with a flat closer to the centre."
+          },
+          {
+            "title": "One medical budget, three questions",
+            "text": "The US$240 monthly reserve is US$2,880 a year. Ask which consultations are covered, what you pay before reimbursement and the renewal cost at your next age band. A reserve does not establish eligibility."
+          },
+          {
+            "title": "A repeat prescription",
+            "text": "Bring a generic medicine name, dosage, original prescription and medical summary. Confirm import requirements before packing. Identify the pharmacy and doctor who can arrange continuity of care."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "At the table",
+        "cards": [
+          {
+            "title": "Ordering for the first time",
+            "text": "Ask what comes with a chivito. The sandwich may include steak, egg, ham and cheese. Al plato usually signals a plated version. Check portion size and sides before ordering a second main course."
+          },
+          {
+            "title": "Regional variations",
+            "text": "At a parrillada, ask whether the listed assortment is for one person or for sharing. If avoiding meat, ask about animal fat in pastry and whether vegetables are grilled alongside meat. A pascualina typically combines leafy greens and eggs."
+          },
+          {
+            "title": "A second meal",
+            "text": "Compare a weekday menú del día with a meal at home. Record bread or table charges, drinks and dessert separately. A bakery slice and fruit can give a useful third option on an appointment day."
+          },
+          {
+            "title": "A useful phrase card",
+            "text": "Spanish • ¿Cuánto sale? — How much does it cost? / ¿Tiene maní? — Does it contain peanuts? / La cuenta, por favor. — The bill, please."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "Shopping for an ordinary week",
+        "cards": [
+          {
+            "title": "At the market",
+            "text": "Try a neighbourhood feria for vegetables, eggs and fruit. Check which day it operates and whether the return trip needs a bus. Compare a week of produce after allowing for waste, rather than the price of one large bag."
+          },
+          {
+            "title": "A weekly target",
+            "text": "The grocery allowance of US$340 per month is about US$78.46 per week using 52 weeks. Divide the monthly amount by four and you risk budgeting for only 48 weeks a year."
+          },
+          {
+            "title": "Dining out",
+            "text": "Ten meals from a monthly allowance of US$160 leave an average of US$16 each. If one dinner uses a quarter of the allowance, the other nine average US$13.33. These are limits, not menu prices."
+          },
+          {
+            "title": "Build a local basket",
+            "text": "Record the package size and price of a staple, a protein, vegetables, fruit and a household item. Repeat at a market and a supermarket. Compare usable weight after trimming or draining and add delivery or bus fares."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "A first-week menu",
+        "cards": [
+          {
+            "title": "Chivito",
+            "text": "A steak sandwich with toppings such as egg, cheese or ham. Ask what comes with the house version before adding sides."
+          },
+          {
+            "title": "Pascualina",
+            "text": "A savoury pie often filled with leafy greens and eggs. Compare a slice from a bakery with a sit-down lunch."
+          },
+          {
+            "title": "Asado",
+            "text": "A meal centred on grilled meats. Ask whether the side dishes and bread are included."
+          },
+          {
+            "title": "Allergy precautions",
+            "text": "Describe the ingredient and the severity of the allergy in writing. Ask whether the kitchen can avoid shared oil, knives and preparation surfaces. A phrase card cannot guarantee safe preparation."
+          }
+        ]
+      },
+      {
+        "chapter": 10,
+        "title": "A route you can rely on",
+        "cards": [
+          {
+            "title": "Local fare example",
+            "text": "Uruguay · Montevideo, one hour on STM card before rebates. At UYU 52 per ride, 16 rides cost UYU 832 and 40 cost UYU 2,080. Single fares before pass discounts. Check the ticket period and zone."
+          },
+          {
+            "title": "Where the example applies",
+            "text": "The STM example uses a Montevideo urban fare. For a trip from Piriápolis or Punta del Este to Montevideo, add both coach journeys, the trip to the terminal and the final connection. Price an overnight option for an early appointment."
+          },
+          {
+            "title": "Off the main route",
+            "text": "The Rambla is useful for orientation, but wind can change walking times. Test an inland route and agree on a meeting point near a staffed business. Keep a taxi or bus option for the return."
+          },
+          {
+            "title": "When to change plans",
+            "text": "At a beach, ask lifeguards about the flags before entering the water. A black flag warns of thunderstorms. Leave the beach when instructed and avoid sheltering under isolated trees."
+          }
+        ]
+      },
+      {
+        "chapter": 11,
+        "title": "Making connections safely",
+        "cards": [
+          {
+            "title": "A local starting point",
+            "text": "A candombe event can introduce the rhythm of the tamboriles and the history of Afro-Uruguayan communities. Follow organisers’ guidance about where to stand. Ask before recording a rehearsal."
+          },
+          {
+            "title": "A regular activity",
+            "text": "A Spanish conversation circle or a neighbourhood cultural centre offers a regular place to meet people. A candombe event can be a starting point for learning about local history."
+          },
+          {
+            "title": "First meetings",
+            "text": "Choose a busy public place within your own transport budget. Keep the meeting separate from decisions about housing, loans or money. Agree on a check-in with someone you trust."
+          },
+          {
+            "title": "For an evening out",
+            "text": "Ask about the cover charge, minimum spend, table service and any extra fee for live music before sitting down. Keep your card in sight. If someone pressures you to leave for an unfamiliar private venue, end the evening."
+          }
+        ]
+      }
     ]
   },
   "mauritius": {
@@ -534,6 +1774,316 @@
       "A soft flatbread filled with ground split peas. Ask for chilli and pickles on the side.",
       "A tomato-based Creole preparation. The main ingredient can be fish, meat or vegetables, so ask before ordering.",
       "A layered flatbread often served with curries. Ask whether the dough contains ghee and what is in the accompanying dishes."
+    ],
+    "fieldGuide": [
+      {
+        "chapter": 2,
+        "title": "Three places to test",
+        "cards": [
+          {
+            "title": "Grand Baie & Pereybère",
+            "text": "In Grand Baie and Pereybère, test the walk from the beach road to an inland apartment after rain. Check whether traffic noise reaches the bedroom and whether a supermarket is reachable without crossing a fast road."
+          },
+          {
+            "title": "Tamarin & Black River",
+            "text": "Compare Tamarin and Black River using a clinic, a food shop and a weekday work call as your three tests. Ask the landlord how long backup water lasts and which sockets remain powered during a cut."
+          },
+          {
+            "title": "Moka",
+            "text": "Visit Moka after a morning on the west coast. Compare the indoor temperature and humidity, inspect the back of cupboards for damp and time the journey towards Port Louis during a weekday peak."
+          },
+          {
+            "title": "Choose by routine",
+            "text": "Give each address one point for a step-free grocery trip, one for a reliable route to care and one for a return option after dark. Treat a missing essential as a reason to keep looking even if the total is high."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A file for your first appointment",
+        "cards": [
+          {
+            "title": "Retiring",
+            "text": "Before transferring retirement funds, get the applicable minimum and transfer schedule in writing for your application date. Keep statements that show how often you transfer funds and where the money originated."
+          },
+          {
+            "title": "Working",
+            "text": "The Premium Visa is a separate long-stay option. Check the foreign income and employment conditions with the Passport and Immigration Office before taking local contracts."
+          },
+          {
+            "title": "If your circumstances change",
+            "text": "The programme overview and detailed guidance differ on transfers. Obtain the schedule for your application directly from the Economic Development Board before moving money."
+          },
+          {
+            "title": "Evidence to take",
+            "text": "Separate evidence of nationality, current residence, tax residence and the source of income. Make a list of documents that need translation or authentication for the authority handling your case. Keep a dated copy of the instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "When the plan changes",
+        "cards": [
+          {
+            "title": "Starting point",
+            "text": "The one-person example in Mauritius sets a monthly ceiling of US$1,800. Housing and utilities account for US$774. These are assumptions for a budget exercise."
+          },
+          {
+            "title": "A renewal and a high bill",
+            "text": "Raise rent by 10% and utilities by 25%. Monthly spending rises by US$99 to US$1,899. A full year at that level uses an extra US$1,188."
+          },
+          {
+            "title": "Income in another currency",
+            "text": "If conversion reduces the spending power of a pension worth US$1,800 by 5%, it now covers US$1,710. Combine that with the higher bills and the gap is US$189 each month."
+          },
+          {
+            "title": "A decision before signing",
+            "text": "Decide which expense can genuinely be cut. Keep the medical reserve separate. A plan that depends on cancelling treatment needs a lower fixed housing cost."
+          }
+        ]
+      },
+      {
+        "chapter": 5,
+        "title": "A remote work rehearsal",
+        "cards": [
+          {
+            "title": "Your backup desk",
+            "text": "The model allows US$126 for workspace. At eight visits per month, the break-even day rate is US$15.75. Include room hire and transport before comparing a pass with occasional use."
+          },
+          {
+            "title": "An address to test",
+            "text": "Compare Tamarin and Black River using a clinic, a food shop and a weekday work call as your three tests. Ask the landlord how long backup water lasts and which sockets remain powered during a cut."
+          },
+          {
+            "title": "A missed payment",
+            "text": "Two months with no invoice receipts would use US$4,284 at the remote plan rate. Keep a deposit, tax provision and a ticket home outside this figure."
+          },
+          {
+            "title": "Before accepting a contract",
+            "text": "Record where the client is based and where you will physically perform the work. Obtain written employer consent and confirm whether payroll, data access or local registration changes."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "What the lease really costs",
+        "cards": [
+          {
+            "title": "Terms to recognise",
+            "text": "Ask for the rent in Mauritian rupees alongside any foreign currency quotation. Record the exchange-rate source, conversion date and responsibility for pool, garden, security and generator charges."
+          },
+          {
+            "title": "Before handover",
+            "text": "Inspect storm shutters, drains and access to the water tank. Ask who secures outdoor equipment during a warning. At handover photograph meter readings and agree in writing who arranges repairs after storm damage."
+          },
+          {
+            "title": "Compare two offers",
+            "text": "Example A asks US$630 plus US$144 in bills. Example B includes those bills at US$745.2. If the inclusions really match, B saves US$28.8 each month. Ask about caps and seasonal surcharges."
+          },
+          {
+            "title": "Cash needed to move in",
+            "text": "If the owner requests the first month plus one month as refundable security, allow US$1,260 for those two items. This is a cash-flow example. Confirm the permitted deposit and the return deadline locally."
+          }
+        ]
+      },
+      {
+        "chapter": 6,
+        "title": "Inspect the address twice",
+        "cards": [
+          {
+            "title": "Weekday",
+            "text": "In Grand Baie and Pereybère, test the walk from the beach road to an inland apartment after rain. Check whether traffic noise reaches the bedroom and whether a supermarket is reachable without crossing a fast road."
+          },
+          {
+            "title": "After closing time",
+            "text": "Repeat the walk from the main transport stop. Note the last open business, places without pavement and alternative entrances. If a lift stops, can you reach the flat with groceries?"
+          },
+          {
+            "title": "At the meter",
+            "text": "Compare the serial number on the bill with the meter. Ask who clears outstanding balances. Record readings, keys and damaged items on a dated inventory acknowledged by both parties."
+          },
+          {
+            "title": "Before transferring a deposit",
+            "text": "Match the payee with the signed agreement and verify the owner or agent through an independent contact. If the account changes at the last minute, stop and confirm through a second channel."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "From pension to local account",
+        "cards": [
+          {
+            "title": "Receiving money",
+            "text": "Before sending funds under the retirement route, obtain the current transfer schedule for your application. Confirm the receiving account and evidence format directly. Retain the instruction, sending receipt and local credit advice as a set."
+          },
+          {
+            "title": "Paper trail",
+            "text": "Keep an opening balance statement for existing capital. Identify new foreign earnings separately from earlier savings and retain the payment dates. Ask how any exemption applies before mixing these amounts in one transfer."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "Choose one target credit in MUR. Ask each provider for the amount debited abroad to deliver that exact sum. Include receiving fees, the conversion margin and any charge for a same-day transfer."
+          },
+          {
+            "title": "Where tax enters the calculation",
+            "text": "Mauritius considers domicile and permanent home as well as physical presence. A stay of at least 183 days in the income year can establish residence. A separate test looks at a total of 270 days across the two preceding income years. For residents, foreign income brought into Mauritius can be taxable. Identify the source of each transfer and any applicable exemption before estimating your tax bill."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
+        "title": "A transfer that arrives short",
+        "cards": [
+          {
+            "title": "Read the statement",
+            "text": "Match the sending reference to the credit date. Identify the amount sent, the currency arriving at the bank and any conversion performed after receipt."
+          },
+          {
+            "title": "Worked calculation",
+            "text": "If a provider promises 10,000 MUR and the account shows 9,850, the difference is 150, or 1.5%. Over twelve identical transfers that is 1,800 local units. This example is independent of any exchange rate."
+          },
+          {
+            "title": "Escalation",
+            "text": "Ask the sending bank for a payment trace and the recipient for an itemised credit advice. Keep the case reference. Avoid a second transfer until the first is located."
+          },
+          {
+            "title": "If your phone fails",
+            "text": "Test account recovery before travelling. Keep an alternative payment method and a bank contact you obtained independently. Never approve a payment to reverse an earlier one."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "From your door to care",
+        "cards": [
+          {
+            "title": "The first call",
+            "text": "Medical emergency · 999 or 114. Save cyclone warnings and check emergency shelter arrangements. Confirm whether the insurer will fund treatment abroad if specialist care is unavailable locally."
+          },
+          {
+            "title": "A planned appointment",
+            "text": "Visit Moka after a morning on the west coast. Compare the indoor temperature and humidity, inspect the back of cupboards for damp and time the journey towards Port Louis during a weekday peak."
+          },
+          {
+            "title": "One medical budget, three questions",
+            "text": "The US$216 monthly reserve is US$2,592 a year. Ask which consultations are covered, what you pay before reimbursement and the renewal cost at your next age band. A reserve does not establish eligibility."
+          },
+          {
+            "title": "A repeat prescription",
+            "text": "Bring a generic medicine name, dosage, original prescription and medical summary. Confirm import requirements before packing. Identify the pharmacy and doctor who can arrange continuity of care."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "At the table",
+        "cards": [
+          {
+            "title": "Ordering for the first time",
+            "text": "Dholl puri is a soft flatbread with ground split peas inside. Ask for the chutney and chilli separately the first time. A vegetable filling alone does not establish that every sauce is meat-free."
+          },
+          {
+            "title": "Regional variations",
+            "text": "Rougaille uses a tomato base and can include fish, meat or vegetables. Farata is a layered flatbread. If avoiding dairy, ask about the fat in the dough and the curries served with it."
+          },
+          {
+            "title": "A second meal",
+            "text": "Compare a market breakfast, a takeaway lunch and a supermarket shop on the same route. Keep the cost of drinking water and transport visible, especially if the nearest shopping centre requires a taxi."
+          },
+          {
+            "title": "A useful phrase card",
+            "text": "French • Combien ça coûte ? — How much is it? / Est-ce que ça contient des arachides ? — Does it contain peanuts? / L’addition, s’il vous plaît. — The bill, please."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "Shopping for an ordinary week",
+        "cards": [
+          {
+            "title": "At the market",
+            "text": "At a bazaar, ask whether the price is per piece, bunch or weight. Try a small quantity of seasonal fruit before buying a large bag. Compare the amount eaten with the total spent, including the return journey."
+          },
+          {
+            "title": "A weekly target",
+            "text": "The grocery allowance of US$306 per month is about US$70.62 per week using 52 weeks. Divide the monthly amount by four and you risk budgeting for only 48 weeks a year."
+          },
+          {
+            "title": "Dining out",
+            "text": "Ten meals from a monthly allowance of US$144 leave an average of US$14.4 each. If one dinner uses a quarter of the allowance, the other nine average US$12. These are limits, not menu prices."
+          },
+          {
+            "title": "Build a local basket",
+            "text": "Record the package size and price of a staple, a protein, vegetables, fruit and a household item. Repeat at a market and a supermarket. Compare usable weight after trimming or draining and add delivery or bus fares."
+          }
+        ]
+      },
+      {
+        "chapter": 9,
+        "title": "A first-week menu",
+        "cards": [
+          {
+            "title": "Dholl puri",
+            "text": "A soft flatbread filled with ground split peas. Ask for chilli and pickles on the side."
+          },
+          {
+            "title": "Rougaille",
+            "text": "A tomato-based Creole preparation. The main ingredient can be fish, meat or vegetables, so ask before ordering."
+          },
+          {
+            "title": "Farata",
+            "text": "A layered flatbread often served with curries. Ask whether the dough contains ghee and what is in the accompanying dishes."
+          },
+          {
+            "title": "Allergy precautions",
+            "text": "Describe the ingredient and the severity of the allergy in writing. Ask whether the kitchen can avoid shared oil, knives and preparation surfaces. A phrase card cannot guarantee safe preparation."
+          }
+        ]
+      },
+      {
+        "chapter": 10,
+        "title": "A route you can rely on",
+        "cards": [
+          {
+            "title": "Local fare example",
+            "text": "Mauritius · Metro Express, Curepipe Central to Port Louis Victoria, single-use fare. At MUR 55 per ride, 16 rides cost MUR 880 and 40 cost MUR 2,200. Historical operator chart. Recheck the fare before travelling."
+          },
+          {
+            "title": "Where the example applies",
+            "text": "The Curepipe to Port Louis illustration is for one rail corridor. It cannot price a daily commute from Grand Baie. Add the connecting bus or taxi, waiting time and a fallback for a late return."
+          },
+          {
+            "title": "Off the main route",
+            "text": "Before a boat trip, ask the operator about registration, life jackets for each passenger and communication with shore. Choose a shore-based alternative if weather changes or equipment does not fit."
+          },
+          {
+            "title": "When to change plans",
+            "text": "Follow Mauritius Meteorological Services warnings. Heavy rain can make a familiar road impassable. Prepare drinking water, regular medicines and charged devices before a cyclone warning escalates. Follow official shelter instructions."
+          }
+        ]
+      },
+      {
+        "chapter": 11,
+        "title": "Making connections safely",
+        "cards": [
+          {
+            "title": "A local starting point",
+            "text": "For an introduction to sega, look for a local music workshop and listen for the ravanne, a frame drum. Ask about participation and photography. Regular classes can connect newcomers with residents beyond a resort setting."
+          },
+          {
+            "title": "A regular activity",
+            "text": "Try a local food workshop or a guided walking group. Ask your host about clothing and photography when visiting places of worship."
+          },
+          {
+            "title": "First meetings",
+            "text": "Choose a busy public place within your own transport budget. Keep the meeting separate from decisions about housing, loans or money. Agree on a check-in with someone you trust."
+          },
+          {
+            "title": "For an evening out",
+            "text": "Ask about the cover charge, minimum spend, table service and any extra fee for live music before sitting down. Keep your card in sight. If someone pressures you to leave for an unfamiliar private venue, end the evening."
+          }
+        ]
+      }
     ]
   }
 }
