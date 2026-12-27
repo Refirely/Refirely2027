@@ -1,0 +1,500 @@
+{
+  "turkey": {
+    "batch": 1,
+    "pages": 85,
+    "before": "be71a14ee46d317a62d48f1ff6f4d36226ba8b9bc96bb43f903604735f53afa5",
+    "review": "1250bbb1dc57f4d526c471bd3f4c34fec3c883103f52f9c577ad364895c0235c",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "1250bbb1dc57f4d526c471bd3f4c34fec3c883103f52f9c577ad364895c0235c",
+      "contents": "734870ba51cd346cc1b126e0987ae53fdd27f479efd64b495ccf23fbe5323850",
+      "preview": "7e50e0a58e1b254ea5cebdd4981010db209800047b259852fe2f1eff29272bf8"
+    }
+  },
+  "bulgaria": {
+    "batch": 1,
+    "pages": 85,
+    "before": "415f3d5af59e090dc8b2ee11169970f7ba3fbcbac01f570eec41072465466a48",
+    "review": "93895e5db5393de90f0c8237a723e8255c7535e630baa2a925ecb4e465e9700b",
+    "limitation": "The self-employment rules do not establish eligibility for the pensioner D visa.",
+    "releaseHashes": {
+      "none": "569dbc320b8cd650e1f601e3a5afc95a8462af620a58cd16528e36bb35999aef",
+      "contents": "c6c81d18198cdebbf480d4c5ca126fb3771d7e5edda13b006180edb7641f5cc1",
+      "preview": "7de1f099d771390b92876ec568eabca9cdd0ed474563f7a25ba1965eb00b2d95"
+    },
+    "followup": "Non-EU retirees typically apply for a D visa with pension evidence, insurance, accommodation and police clearance. Apply locally after arrival for residence, usually renewed annually.",
+    "references": [
+      {
+        "label": "European Commission · Self-employed worker in Bulgaria",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-bulgaria_en"
+      },
+      {
+        "label": "Expat.com · retirement",
+        "url": "https://www.expat.com/en/guide/europe/bulgaria/"
+      }
+    ]
+  },
+  "poland": {
+    "batch": 1,
+    "pages": 85,
+    "before": "03b9f9e7bdedd7754ac01ae8546353c084a4bbdee2412f8bf5c0fbae2fc4277a",
+    "review": "eebfb37b59d1dd5d8666bd076cbf14fbe91cb46adee0ee0b6440bb5e44d2a3c9",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "eebfb37b59d1dd5d8666bd076cbf14fbe91cb46adee0ee0b6440bb5e44d2a3c9",
+      "contents": "4350bda6285c911546617074418cf2b1a704eb9fa4c0ccf9771d5f87a67d1a7d",
+      "preview": "dc64340d0a84309409bfd1ce005c639fb3a5917e8c0d5a89684aeddda85f4779"
+    }
+  },
+  "south-africa": {
+    "batch": 1,
+    "pages": 85,
+    "before": "6b1cf340e871512a8f1fdeab1236e5a90d501c5ed6b7adadf7a2651843ddb9cc",
+    "review": "7206f11441a3d3a8af86122f56c81030594a21ab4216caee2c204a8823f9d549",
+    "limitation": "The cited notice is historical. Confirm the current amount before committing funds.",
+    "releaseHashes": {
+      "none": "68c7ae55702af6b502ce1a6862e22b0b8cbfe4fe2faefd1d60212420f17f29f5",
+      "contents": "9f5daa369ee6cade5071bd4d6138da26db9e9e9b20e25a41e604dc48d9e8962f",
+      "preview": "0a868b2902ace3b3109f25975ff032c9639e8c1c60129041cde15651d737e433"
+    },
+    "followup": "SAvisas also cites ZAR 37,000 monthly. Intergate describes a renewable term of up to four years and no automatic right to work or operate a business.",
+    "references": [
+      {
+        "label": "Intergate",
+        "url": "https://www.intergate-immigration.com/retirement-visa-south-africa.php"
+      },
+      {
+        "label": "Gazette 451",
+        "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37716gon451.pdf"
+      },
+      {
+        "label": "SAvisas",
+        "url": "https://www.savisas.com/retirement-visa-south-africa/"
+      }
+    ]
+  },
+  "cambodia": {
+    "batch": 1,
+    "pages": 85,
+    "before": "7e3327a374c91fe3fa2f26e1a1193af0f21552b1d0b61670a2084db692e8e998",
+    "review": "ec419e383d854c5548b71a0e3adef96b5a764800e6aea0fbc042c585adf97033",
+    "limitation": "The embassy entry checklist does not establish ER extension eligibility.",
+    "releaseHashes": {
+      "none": "ddab302a9ff70b7d084792f48879a008b50065318df601323489d3380f0610cb",
+      "contents": "9a9bda2e9ed334a25a7c2680fcad3cbfcf6a95d827a66a866f94f36ea4edc57c",
+      "preview": "e35adeeef0f45872dfe7a90be4ff65219939314fb84e3eaecf7c4f1fdd97e729"
+    },
+    "followup": "ER is a retirement extension. Applicants typically qualify at 55 or older and may need pension and support evidence. It excludes work. Younger applicants should obtain a decision before making plans.",
+    "references": [
+      {
+        "label": "Embassy · Type E",
+        "url": "https://www.embassyofcambodiadc.org/business_visa_type-e.html"
+      },
+      {
+        "label": "Embassy · tourism",
+        "url": "https://www.embassyofcambodiadc.org/tourist_visa_type-t.html"
+      },
+      {
+        "label": "Move to Cambodia",
+        "url": "https://www.movetocambodia.com/planning-your-move-to-cambodia/cambodia-visas/"
+      }
+    ]
+  },
+  "argentina": {
+    "batch": 1,
+    "pages": 85,
+    "before": "e5d7af02516ddf5d8daa57f8b17d699e9fbde7979ea2ffaf882f1f90e8a65513",
+    "review": "e20f2c08bc3de6c0d9631aeb88206ad0d76609234780ed0f97e94e77377be17a",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "e20f2c08bc3de6c0d9631aeb88206ad0d76609234780ed0f97e94e77377be17a",
+      "contents": "886d680164cdc101bbc42cf37c5bf674c81e8c5091680a4c08ebe168ec05f090",
+      "preview": "533b35b119aa686e670e801a2e4b0844428582de9c65f46e17415bb5a6e60187"
+    }
+  },
+  "dominican-republic": {
+    "batch": 1,
+    "pages": 85,
+    "before": "fd18974e025118d6cd2aeef80732747fe36afb67fe3ca3bc67657e4eaa13238f",
+    "review": "40832637087a0447370809379ca34b35f55fb66ba987b3fdfd5370dc5aec5c48",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "40832637087a0447370809379ca34b35f55fb66ba987b3fdfd5370dc5aec5c48",
+      "contents": "e6e9fb917efbaaa687a478f375497947c328eaee3effcc1dd4d5ed097c0df7d8",
+      "preview": "e0bd7bbb97e9ab96f9f110f322071b5db00e96e3cd4760a4a0d4fe32ecad8cdd"
+    }
+  },
+  "sri-lanka": {
+    "batch": 1,
+    "pages": 85,
+    "before": "4337ffa155ebc0e2ae4b0caa839c9dc47e3424b5227b7489d0295c7aa6ecba8a",
+    "review": "dde3f70a4b782f6313906da04a286d2a5e42da579f02a40dd7174d5f5ebb869c",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "dde3f70a4b782f6313906da04a286d2a5e42da579f02a40dd7174d5f5ebb869c",
+      "contents": "e72de057f6f366a2c17f3f1cae5e145bd79d2188608b8e737b86cb2adfa6afcf",
+      "preview": "2a0796ee602023119c47f7c5a0b3616bb4d6302aec0a31a585112cf7bb697aec"
+    }
+  },
+  "georgia": {
+    "batch": 1,
+    "pages": 85,
+    "before": "b10b1635201b22eaeebd8e6a197af8d5305ab9b66afa3a97d2c7853947836043",
+    "review": "d8b515ecaaa884d6e63ffca85efe15ca10d39765bde71d143633756be8b2d0b2",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "d8b515ecaaa884d6e63ffca85efe15ca10d39765bde71d143633756be8b2d0b2",
+      "contents": "d03bf428920776c6f2419e7979f4566d43f7333627fd162d100e6d597e3a4129",
+      "preview": "454c27b17fa46f201ca3ff87629293c49504e82e0973a8f57631300ada06acd2"
+    }
+  },
+  "malta": {
+    "batch": 1,
+    "pages": 85,
+    "before": "87b90d1e0435b34535c309fdbb05ab55b50cf01c1d9a923cfdfba5e220994ea5",
+    "review": "2fc3b1760dafbfca7db750cf2834728444d5ec73fa3f6537c5a1b78a6a220842",
+    "limitation": "The agency overview confirms the permit term. Its detailed income and renewal schedule was unavailable.",
+    "releaseHashes": {
+      "none": "484ce22088ec754e2b9f13fe2cb5790e8301ad7fa01cafa98b98da5fe08b786d",
+      "contents": "a2a00e48d7702fc3df07a09e2ee08fffa18ca5f1100e749132cce01daab58f68",
+      "preview": "41bfd5b494cc264dddb13f7d2818610ee70867b55f67e7e8eafc9627e84120bd"
+    },
+    "followup": "Wise reports a EUR 42,000 gross annual income test for new applicants, equivalent to EUR 3,500 monthly. Keep evidence of continuing eligibility for the annual renewal.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://nomad.residencymalta.gov.mt/"
+      },
+      {
+        "label": "Related rules",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-malta_en"
+      },
+      {
+        "label": "Wise · income test",
+        "url": "https://wise.com/gb/blog/malta-digital-nomad-visa"
+      }
+    ]
+  },
+  "uruguay": {
+    "batch": 2,
+    "pages": 85,
+    "before": "c50161abbea4bc707e4719f2149305ea05185464cfb340af349e170c3f366289",
+    "review": "5d708fc121624a50b0edd26859015fb8227c4524412638efbf88490c81ee8aef",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "5d708fc121624a50b0edd26859015fb8227c4524412638efbf88490c81ee8aef",
+      "contents": "f0b697c561ec83c30970c88da8355c2e975cb3d6ccf517acaffdde0fcc890f47",
+      "preview": "ef3522bf3f4a4db8684315de1a5f50d9b6e5ae6599b2f459f71f83ba8ff1d3da"
+    }
+  },
+  "cyprus": {
+    "batch": 2,
+    "pages": 85,
+    "before": "8eed3cf78965e1db223625b43f154637cb83dfb663cd6d3ee6e2af7a5ccc841e",
+    "review": "ccc1a6146267df4cf057e351ff01eae5be95b2bccb336574949f08faeeec4f0a",
+    "limitation": "The national visitor income schedule was unavailable. EU rights apply only to eligible households.",
+    "releaseHashes": {
+      "none": "61b07a50df481af0138c81d31570fdef33af118c1a616705b4307bad959ed137",
+      "contents": "79de08617ba7e743d47f32a84dd1ac86dfb9c2898ca2bec6df56c3666a7a8fd1",
+      "preview": "f33d2e9b6c7aae9862e2b2c7a8a5e33bddd69b9afa19c97191917f84e6df4504"
+    },
+    "followup": "For the visitor Pink Slip, Chambers & Co describes a EUR 24,000 bank transfer plus 20% for a spouse and 15% per child. That gives EUR 32,400 for a couple with one child. Confirm bank evidence at filing.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://europa.eu/youreurope/citizens/residence/residence-rights/pensioners/index_en.htm"
+      },
+      {
+        "label": "Related rules",
+        "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-cyprus_en"
+      },
+      {
+        "label": "Chambers & Co",
+        "url": "https://www.chambersandco.com/cyprus-pink-slip-temporary-residence-permit/"
+      }
+    ]
+  },
+  "brazil": {
+    "batch": 2,
+    "pages": 85,
+    "before": "b75a297dc0da7d63326ab5c5c21ed3dc16ae06374cbd8b3d0bc9b88840706aaa",
+    "review": "dacd3fea71d2e0749eb2832afab424457af39ef69d81223d966c2898cc2f6485",
+    "limitation": "The mission checklist was inaccessible. Income thresholds, filing charges and renewal terms remain unconfirmed.",
+    "releaseHashes": {
+      "none": "0319e0685f194b6ee7059212f226683982ea8b391cc849faee362fe6e23b3c81",
+      "contents": "916e0e2ea569a0428809932afbfd67d23942c2c9d84c8d87e6aa9d166f4acb77",
+      "preview": "4bae627eeacd4d3ac647dd386133590e5d723277f0ffaf3bca07b3c0498acaf9"
+    },
+    "followup": "Brazil Counsel describes an initial two years for retirees, extendable if still eligible. The separate remote route uses USD 1,500 monthly foreign earnings or USD 18,000 savings.",
+    "references": [
+      {
+        "label": "Brazil Counsel · retiree",
+        "url": "https://www.brazilcounsel.com/blog/brazils-retiree-visa"
+      },
+      {
+        "label": "Related rules",
+        "url": "https://www.gov.br/pt-br/servicos/comunicar-saida-definitiva-do-pais"
+      },
+      {
+        "label": "Brazil Counsel · nomad",
+        "url": "https://www.brazilcounsel.com/blog/brazils-digital-nomad-visa"
+      }
+    ]
+  },
+  "croatia": {
+    "batch": 2,
+    "pages": 85,
+    "before": "a8076b8c36cd961e2f9df0c48ccb87852dae8ba74ff0633651c1129be44e6810",
+    "review": "5462b9b29f6bbdf3f1ff42e61c325d57f5350800b3760db247158df0ee71666d",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "5462b9b29f6bbdf3f1ff42e61c325d57f5350800b3760db247158df0ee71666d",
+      "contents": "282cc0001ae96e0d054b8235c3f7af2f3c82882d50c21692080ff2204b26aff7",
+      "preview": "4e2c08baead6e9d8dd7891ac6b9f61ff054c4c41ce3dbbfcfd5e1a188fb30713"
+    }
+  },
+  "mauritius": {
+    "batch": 2,
+    "pages": 85,
+    "before": "df2ed1dcc062b842de1373ae30974bf5dd70844ad8d4597584b49e46b096b8f5",
+    "review": "530379067b95685189408ea6bb3390947fdb1b2735609134afc901c94a0cd1cd",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "530379067b95685189408ea6bb3390947fdb1b2735609134afc901c94a0cd1cd",
+      "contents": "9300ced8e21eaea2027cf49348ab2d1674499d9da1605d988b4a4d0e60b56f25",
+      "preview": "aff5feff19633a8f3ba6c63560c57f0f9cfc5cfab1695684115de95686e959ba"
+    }
+  },
+  "italy": {
+    "batch": 2,
+    "pages": 96,
+    "before": "88fc52f33948f988bcc2ae8d69283aeafdcce8b44cf89a5b50496965e7f7607a",
+    "review": "3b22730fbbea52fab21fc366df0c685c9cd8ffb2de0ebb3da467868fee6f2a65",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "3b22730fbbea52fab21fc366df0c685c9cd8ffb2de0ebb3da467868fee6f2a65",
+      "contents": "f9c957634e9972631ded9132e8e93b2a66a92e93022a3d830d05d9301c5fd979",
+      "preview": "1b6d50b480b8db876eb6c486e6d87cdd28f3314a7e14877b2875d6d00b5bc7aa"
+    }
+  },
+  "ecuador": {
+    "batch": 2,
+    "pages": 90,
+    "before": "cdc4f05967044f57cc589c5439b680dd099d2b35c2d301a6c937404cf323cd46",
+    "review": "926a7b499faf08feda902a4521ff42a2b1409d7497c231ab7f079ecbffed077f",
+    "limitation": "The official nomad guidance does not establish the current Jubilado pension floor.",
+    "releaseHashes": {
+      "none": "7550ac69eaafae44244151450c18d2176b4beb2afb61c8a269cba73bc6bb9fef",
+      "contents": "3e71b53c93ce7a683a8c05de383598316ef7dcbfe3cf36ea17ccf5af992d992c",
+      "preview": "39e3312cf032316e81d7af02b3e5e96f2d280fdbea6a236aadf23d391c6cfbc1"
+    },
+    "followup": "For Jubilado, Expats Ecuador reports a two-year term and a pension of three basic salaries. At the 2026 unit of USD 482, that is USD 1,446 monthly. Recalculate when the wage changes.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://ecuador.travel/digital-nomad/"
+      },
+      {
+        "label": "Related rules",
+        "url": "https://ecuador.travel/en/nomad-visa/"
+      },
+      {
+        "label": "Expats Ecuador",
+        "url": "https://expatsecuador.com/visas/ecuador-retirement-visa/"
+      }
+    ]
+  },
+  "france": {
+    "batch": 2,
+    "pages": 91,
+    "before": "bafea3780ec684a93c7822b6735ff7dd9bb8757015e8c83c8d7dc6b9e4b95472",
+    "review": "2fd4aad3d2d96a491675c3510d81dcb84b45055f93a4a0e549ab1bfd69d466be",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "2fd4aad3d2d96a491675c3510d81dcb84b45055f93a4a0e549ab1bfd69d466be",
+      "contents": "262edd8efd8339b66e6d944fc0993bd745271a1b3ad0d4d5825ae89d0b858dd6",
+      "preview": "7151747aff5c789512dc3d6de3eeb3da93bce4faafe530b81a23003ec545b12e"
+    }
+  },
+  "vietnam": {
+    "batch": 2,
+    "pages": 91,
+    "before": "bfa6f2a2e3a7f34787820c5bdff1d51538c178a23f87ce14faf160e8b0ce69eb",
+    "review": "0fb7758b73105a21636716c128adc0040df0e77e0a7c58c7ac4116200705710a",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "0fb7758b73105a21636716c128adc0040df0e77e0a7c58c7ac4116200705710a",
+      "contents": "51f3c03aff7235a84fc804f37f46a265d12f7f124ec565b3a6dff2520329550f",
+      "preview": "4289ff3a83c08b72374af6268be1ca1bee98389167f15f121675cabeb16f5dad"
+    }
+  },
+  "philippines": {
+    "batch": 2,
+    "pages": 90,
+    "before": "b8ead8c158a4cdbd282ed8f53928cffcf59c09aafb70e67c06fe8efe5d062b24",
+    "review": "58e59b583152cede1a05020b244768540d42fec9cd58fdedb5b8e9c6eb87f318",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "58e59b583152cede1a05020b244768540d42fec9cd58fdedb5b8e9c6eb87f318",
+      "contents": "19e0ca30bbfbe848265e1ee0913e91309ec3bc8ede3dd472a13526314920bed4",
+      "preview": "f00d080fbc17e2fde2e84578dcccc343ede06ca2f98728daa112add0341de33f"
+    }
+  },
+  "portugal": {
+    "batch": 3,
+    "pages": 109,
+    "before": "d4444acdd63dab8dcdffcc8e85e4719f25deb6218b7e67205a0f04cf85dc9dc2",
+    "review": "f2b7b81f99c13130d9d35d4bca2f4903f512d5ab0157a65c174ec272de8e2e3f",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "f2b7b81f99c13130d9d35d4bca2f4903f512d5ab0157a65c174ec272de8e2e3f",
+      "contents": "2788145a21f4bb8c69cf7e630aa2e9ffcc7d2b00e693163b0d1160caea71f410",
+      "preview": "299b7309e3e6b4cc097c1dacf4508ba2b729ec342839c0e3eb26ccb010d08bbd"
+    }
+  },
+  "spain": {
+    "batch": 3,
+    "pages": 99,
+    "before": "4484b0fb0033399b9d6ce8befd32c3b4b4ca600b1778512a1892bc3027be02d2",
+    "review": "10a942f8f56a0d234f9901f5b4618415484a75dd7c3609d11f0b7166cf4a5128",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "10a942f8f56a0d234f9901f5b4618415484a75dd7c3609d11f0b7166cf4a5128",
+      "contents": "0965da9c4e44bd539a233a1112c94577b428bc630ab9f5ad6b55554730e7f183",
+      "preview": "cd7d02f89b4382c44d752eee11f1619d3fa3b36be3b6969e6eda0021141b88fd"
+    }
+  },
+  "thailand": {
+    "batch": 3,
+    "pages": 104,
+    "before": "df5eaf285d0f1f049c612a95ad27b2f8d5472f3ea16b40e190148e3ebfd3cc79",
+    "review": "a7a0a5709b66a345b8c44ed637f82d63ad5d2795442d2d7cd517e6d3c7b9555a",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "a7a0a5709b66a345b8c44ed637f82d63ad5d2795442d2d7cd517e6d3c7b9555a",
+      "contents": "7c92408af7638ddccc70bef08c297e8452b07676060ade7e59babeb92544e12a",
+      "preview": "9f76bf598335b4ef933b27f9db5d745ae496a3565ca37d9475872811568c50f4"
+    }
+  },
+  "colombia": {
+    "batch": 3,
+    "pages": 88,
+    "before": "0e9517af5ee802729b5097567a34b82778beb7ba3981b17f5193577a25c897e4",
+    "review": "1a1dbd065119596cd37e2bb4d8e93f589d0a8fa27c74fba7c589f86aab51906f",
+    "limitation": "The current consolidated visa text was unavailable. Reconfirm the pension multiple with Cancillería before filing.",
+    "releaseHashes": {
+      "none": "12d7d54b2fbb96679200eb33d009cf7e00912d0043f1a8f19b9bdabd0a163e33",
+      "contents": "3fdea0d8446f1fc55cecfa217d98c3864bbcecde46293a648e5250b4b30e68e2",
+      "preview": "69d203d25e074bfc016cf75da9d80118feaac1375a347156378cdc7d71ea92f4"
+    },
+    "followup": "Colombian Visa Services also reports the three-wage test and a term of up to three years. Use the current local wage and the dates actually granted, rather than a fixed dollar estimate.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://www.cancilleria.gov.co/v/pensionado"
+      },
+      {
+        "label": "Colombian Visa Services",
+        "url": "https://www.colombianvisaservices.com/retirement-visa"
+      }
+    ]
+  },
+  "malaysia": {
+    "batch": 3,
+    "pages": 86,
+    "before": "7813f2719db9b0034aac80386e96c1c9fcf8bb3552eb771cec62b295efca57d1",
+    "review": "03250f8eeddf85b657af21b43591d13f2e9f54c64565723930ac171f5894d68b",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "03250f8eeddf85b657af21b43591d13f2e9f54c64565723930ac171f5894d68b",
+      "contents": "c66455a121e9d46d1562082508a1d1210d1b81b78df732e5eb040f584f59d209",
+      "preview": "6050c0d59a810ce134d2478ba2c42a40dcf338a2e942ef5b206ead1b2403e6db"
+    }
+  },
+  "greece": {
+    "batch": 3,
+    "pages": 86,
+    "before": "272375e529ed477960a3059d0d448883791d9da8421689383d4f593040efc7f2",
+    "review": "cfe3ed66cafe29d3900dc376501155ed1cfb8212d3564229da6727a4ab7e31a9",
+    "limitation": "The cited nomad calculation does not establish the current retirement threshold.",
+    "releaseHashes": {
+      "none": "08fd6b13c0689865a5ece42dd9baf4930738ad5b513bb08a7c39ed74d55f8be3",
+      "contents": "97cbc24c2b00dd16f263de6ce62b970ca5d7e865d717780514ac356e6d7aa737",
+      "preview": "bcdc64788a79e2d50169c0e99fc87337ebff21bd527c890b420611ed9532d610"
+    },
+    "followup": "For financially independent residence, Lexidy separately reports EUR 3,500 per month in passive income, plus 20% for a spouse and 15% per dependent child. The residence permit is renewable after three years.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://migration.gov.gr/wp-content/uploads/2023/04/%CE%9A%CF%8E%CE%B4%CE%B9%CE%BA%CE%B1%CF%82-%CE%9C%CE%B5%CF%84%CE%B1%CE%BD%CE%AC%CF%83%CF%84%CE%B5%CF%85%CF%83%CE%B7%CF%82.pdf"
+      },
+      {
+        "label": "Related rules",
+        "url": "https://migration.gov.gr/nomothesia-1-2/kodikas-metanasteysis/"
+      },
+      {
+        "label": "Lexidy · retirement",
+        "url": "https://www.lexidy.com/blog/how-to-retire-in-greece-as-a-non-eu-citizen/"
+      }
+    ]
+  },
+  "mexico": {
+    "batch": 3,
+    "pages": 98,
+    "before": "e01234b13c45576a49e562887d0d3fb2d2b4b791794e26c53b016199e13abf67",
+    "review": "9ac1b7b68a2a8cff18286e4f0fed0d04cf46570f78288a15a829620625cffb22",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "9ac1b7b68a2a8cff18286e4f0fed0d04cf46570f78288a15a829620625cffb22",
+      "contents": "30d4f1eae054cf418ed4484386f0d99681aede6938e46c42e3b9f23ee6baa5de",
+      "preview": "f1bbfdc3e8b29faf57e8cb4fb22e8176f41f748dc29a2c9274b797a9485b52d6"
+    }
+  },
+  "costa-rica": {
+    "batch": 3,
+    "pages": 97,
+    "before": "6d88101d143f4151a7e13ebb2923471468847990b8ceed333c9ff65a730a17c3",
+    "review": "52e2985e761a5da49f647b238234b6521db2a2a6050bc2fd801952e062f83e86",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "52e2985e761a5da49f647b238234b6521db2a2a6050bc2fd801952e062f83e86",
+      "contents": "951c160554f671b1e0f9e64d5a17b4bdda3183ec8f699b4932709d75fa005fbe",
+      "preview": "5f5f534a8aff5eccea5466ed73c93276ee2a3ced6fb06c69d3d5ec72cc3c64ef"
+    }
+  },
+  "panama": {
+    "batch": 3,
+    "pages": 91,
+    "before": "9098c1cebd93da21905561fdc7f3d0507cd99629976151ece0f2f6c01b1911f6",
+    "review": "139f5d2137f2491e89789a8700c515b3a2ab920732d456b4218e2847635fb7d8",
+    "limitation": "",
+    "releaseHashes": {
+      "none": "139f5d2137f2491e89789a8700c515b3a2ab920732d456b4218e2847635fb7d8",
+      "contents": "005982d31434c2e7789e3337a58eacf2b1d7819394b4d444bb2a91d3f64f8cf2",
+      "preview": "dee058cd9f3f2a5c5ca10daadd64bfc35c0ae6b248de6a616a9ed5fcc42a22c5"
+    }
+  },
+  "indonesia": {
+    "batch": 3,
+    "pages": 91,
+    "before": "8b05a2581bae33329d59cead0199cdef4b4d6e4fbb4312f753114897c38c2ef0",
+    "review": "a9e8f6882cabd083d6250f299293a643b11450141a856d12d473f323ca68c239",
+    "limitation": "The immigration selector was accessible, but the category schedule was unavailable. Income, fees and extension terms remain unconfirmed.",
+    "releaseHashes": {
+      "none": "9247e932c2a042e606ad749c71d84ab9c2c504a145fb4f12faa67a1eebcf4e68",
+      "contents": "747137d38a25ac48515a820fd0853903f72a4eb901e734b8f7557691dae67892",
+      "preview": "e8ae7c2ab6428b6e7ad5834d5eb2f7d9aa5b1c8cefb6b5d5a782fdb73fdd5a3d"
+    },
+    "followup": "Bali Visas describes a renewable one-year E33G with USD 60,000 annual income. Its bank balance checklist distinguishes offshore filing (USD 2,000) from onshore filing (USD 5,000). Confirm the filing channel.",
+    "references": [
+      {
+        "label": "Route guidance",
+        "url": "https://evisa.imigrasi.go.id/web/visa-selection"
+      },
+      {
+        "label": "Bali Visas · E33G",
+        "url": "https://www.balivisas.com/kitas/e33g-remote-worker-visa-digital-nomad/"
+      }
+    ]
+  }
+}

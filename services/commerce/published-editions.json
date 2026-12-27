@@ -42,9 +42,22 @@
     "version": "v1.0",
     "variant": "none",
     "approved": true,
-    "onSale": true,
+    "onSale": false,
     "pages": 107,
     "sha256": "d4444acdd63dab8dcdffcc8e85e4719f25deb6218b7e67205a0f04cf85dc9dc2",
+    "prices": {
+      "INR": 49900,
+      "USD": 999,
+      "EUR": 999
+    }
+  },
+  "portugal/v1.0/none/f2b7b81f99c13130d9d35d4bca2f4903f512d5ab0157a65c174ec272de8e2e3f": {
+    "version": "v1.0",
+    "variant": "none",
+    "approved": true,
+    "onSale": true,
+    "pages": 109,
+    "sha256": "f2b7b81f99c13130d9d35d4bca2f4903f512d5ab0157a65c174ec272de8e2e3f",
     "prices": {
       "INR": 49900,
       "USD": 999,

@@ -6,7 +6,7 @@ export type Prices = Record<DossierCurrency,number>;
 export interface Release {
  revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
 }
-export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v1.0',pages:107,
+export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v1.0',pages:109,
  prices:{INR:49900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499}};
 export const currencies:DossierCurrency[]=['INR','EUR','USD'];
 export function money(prices:Prices,c:DossierCurrency){

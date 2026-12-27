@@ -125,6 +125,10 @@
       {
         "label": "European Commission · Self-employed worker in Bulgaria",
         "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/self-employed-worker-bulgaria_en"
+      },
+      {
+        "label": "Expat.com · retirement",
+        "url": "https://www.expat.com/en/guide/europe/bulgaria/"
       }
     ],
     "tax": "The presence test uses more than 183 days in any twelve months. The year in which the threshold is exceeded matters. A permanent address and the centre of vital interests require a separate review.",
@@ -150,7 +154,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BG"
       }
     ],
-    "note": "The self-employment rules do not establish eligibility for the pensioner D visa."
+    "note": "Non-EU retirees typically apply for a D visa with pension evidence, insurance, accommodation and police clearance. Apply locally after arrival for residence, usually renewed annually."
   },
   "south-africa": {
     "title": "How the retirement test works",
@@ -174,12 +178,16 @@
     ],
     "refs": [
       {
-        "label": "Government Gazette · Regulation 19",
-        "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37679rg10199gon413.pdf"
+        "label": "Intergate",
+        "url": "https://www.intergate-immigration.com/retirement-visa-south-africa.php"
       },
       {
-        "label": "Government Gazette · Notice 451 of 2014",
+        "label": "Gazette 451",
         "url": "https://www.gov.za/sites/default/files/gcis_document/201409/37716gon451.pdf"
+      },
+      {
+        "label": "SAvisas",
+        "url": "https://www.savisas.com/retirement-visa-south-africa/"
       }
     ],
     "tax": "Ordinary residence is a separate test. Physical presence requires more than 91 days in the current tax year and in each of five prior years, plus more than 915 days across those five prior years. Check applicable treaty residence.",
@@ -205,7 +213,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ZA"
       }
     ],
-    "note": "The cited notice is historical. Confirm the current amount before committing funds."
+    "note": "SAvisas also cites ZAR 37,000 monthly. Intergate describes a renewable term of up to four years and no automatic right to work or operate a business."
   },
   "cambodia": {
     "title": "An entry visa and a longer stay",
@@ -229,12 +237,16 @@
     ],
     "refs": [
       {
-        "label": "Cambodian embassy in Washington · Type E",
+        "label": "Embassy · Type E",
         "url": "https://www.embassyofcambodiadc.org/business_visa_type-e.html"
       },
       {
-        "label": "Cambodian embassy in Washington · Tourist visa",
+        "label": "Embassy · tourism",
         "url": "https://www.embassyofcambodiadc.org/tourist_visa_type-t.html"
+      },
+      {
+        "label": "Move to Cambodia",
+        "url": "https://www.movetocambodia.com/planning-your-move-to-cambodia/cambodia-visas/"
       }
     ],
     "tax": "Cambodia counts more than 182 days within twelve months as one residence test. Domicile or a principal home can also matter. An immigration extension does not determine tax residence.",
@@ -260,7 +272,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KH"
       }
     ],
-    "note": "The embassy entry checklist does not establish ER extension eligibility."
+    "note": "ER is a retirement extension. Applicants typically qualify at 55 or older and may need pension and support evidence. It excludes work. Younger applicants should obtain a decision before making plans."
   },
   "argentina": {
     "title": "Pensionado or rentista?",
@@ -506,6 +518,10 @@
       {
         "label": "Related rules",
         "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-malta_en"
+      },
+      {
+        "label": "Wise · income test",
+        "url": "https://wise.com/gb/blog/malta-digital-nomad-visa"
       }
     ],
     "tax": "Residence, ordinary residence and domicile are distinct. Record where income arises and document the source of each remittance, especially when transferring accumulated savings and current earnings together.",
@@ -531,7 +547,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=MT"
       }
     ],
-    "note": "The agency overview confirms the permit term. Its detailed income and renewal schedule was unavailable."
+    "note": "Wise reports a EUR 42,000 gross annual income test for new applicants, equivalent to EUR 3,500 monthly. Keep evidence of continuing eligibility for the annual renewal."
   },
   "uruguay": {
     "title": "Permanent residence as a pensioner",
@@ -608,6 +624,10 @@
       {
         "label": "Related rules",
         "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/employed-worker-cyprus_en"
+      },
+      {
+        "label": "Chambers & Co",
+        "url": "https://www.chambersandco.com/cyprus-pink-slip-temporary-residence-permit/"
       }
     ],
     "tax": "The 183-day and 60-day rules have different conditions. A short stay alone does not satisfy the latter. Review the permanent home, local activity and time spent in other countries.",
@@ -633,7 +653,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CY"
       }
     ],
-    "note": "The national visitor income schedule was unavailable. EU rights apply only to eligible households."
+    "note": "For the visitor Pink Slip, Chambers & Co describes a EUR 24,000 bank transfer plus 20% for a spouse and 15% per child. That gives EUR 32,400 for a couple with one child. Confirm bank evidence at filing."
   },
   "brazil": {
     "title": "Pension income or remote work?",
@@ -648,7 +668,7 @@
       },
       {
         "title": "Preparing the file",
-        "text": "Ask the Brazilian mission handling your address for its current financial evidence and fee schedule. Keep civil records for accompanying family members separate from proof of household funds."
+        "text": "Brazil Counsel reports that retirees must demonstrate the ability to transfer USD 2,000 monthly to Brazil. Document the pension and any qualifying supplementary sources separately. Obtain the fee and translation rules from the mission handling your application."
       },
       {
         "title": "Planning ahead",
@@ -657,12 +677,16 @@
     ],
     "refs": [
       {
-        "label": "Route guidance",
-        "url": "https://www.gov.br/mre/pt-br/consulado-londres/visas"
+        "label": "Brazil Counsel · retiree",
+        "url": "https://www.brazilcounsel.com/blog/brazils-retiree-visa"
       },
       {
         "label": "Related rules",
         "url": "https://www.gov.br/pt-br/servicos/comunicar-saida-definitiva-do-pais"
+      },
+      {
+        "label": "Brazil Counsel · nomad",
+        "url": "https://www.brazilcounsel.com/blog/brazils-digital-nomad-visa"
       }
     ],
     "tax": "The date a Brazilian employment relationship starts may change the tax result before the physical presence threshold. Track the first 183 days and document definitive departure separately.",
@@ -688,7 +712,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=BR"
       }
     ],
-    "note": "The mission checklist was inaccessible. Income thresholds, filing charges and renewal terms remain unconfirmed."
+    "note": "Brazil Counsel describes an initial two years for retirees, extendable if still eligible. The separate remote route uses USD 1,500 monthly foreign earnings or USD 18,000 savings."
   },
   "croatia": {
     "title": "How the nomad term works",
@@ -872,7 +896,7 @@
       },
       {
         "title": "Planning ahead",
-        "text": "The Jubilado route requires separate pension evidence. Do not apply the nomad calculation to retirement or assume a two-year stay renews automatically. Ask the mission for the pension and dependent schedule in force."
+        "text": "The Jubilado route requires pension evidence. Even where both routes use the same salary multiple, a remote contract cannot prove a qualifying pension. Confirm the current dependant schedule before applying."
       }
     ],
     "refs": [
@@ -883,6 +907,10 @@
       {
         "label": "Related rules",
         "url": "https://ecuador.travel/en/nomad-visa/"
+      },
+      {
+        "label": "Expats Ecuador",
+        "url": "https://expatsecuador.com/visas/ecuador-retirement-visa/"
       }
     ],
     "tax": "Count sporadic absences when assessing the presence test. Keep a rolling twelve-month record as well as a calendar-year record. Economic connections may matter independently.",
@@ -908,7 +936,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=EC"
       }
     ],
-    "note": "The official nomad guidance does not establish the current Jubilado pension floor."
+    "note": "For Jubilado, Expats Ecuador reports a two-year term and a pension of three basic salaries. At the 2026 unit of USD 482, that is USD 1,446 monthly. Recalculate when the wage changes."
   },
   "france": {
     "title": "Living in France as a visitor",
@@ -1266,8 +1294,8 @@
         "url": "https://www.cancilleria.gov.co/v/pensionado"
       },
       {
-        "label": "Related rules",
-        "url": "https://www.cancilleria.gov.co/sites/default/files/Normograma/docs/resolucion_minrelaciones_5477_2022.htm"
+        "label": "Colombian Visa Services",
+        "url": "https://www.colombianvisaservices.com/retirement-visa"
       }
     ],
     "tax": "Track days in a rolling 365-day window. Colombian law uses more than 183 days. A period spanning two tax years needs separate review of the year residence begins.",
@@ -1293,7 +1321,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=CO"
       }
     ],
-    "note": "The current consolidated visa text was unavailable. Reconfirm the pension multiple with Cancillería before filing."
+    "note": "Colombian Visa Services also reports the three-wage test and a term of up to three years. Use the current local wage and the dates actually granted, rather than a fixed dollar estimate."
   },
   "malaysia": {
     "title": "MM2H Silver in cash terms",
@@ -1378,6 +1406,10 @@
       {
         "label": "Related rules",
         "url": "https://migration.gov.gr/nomothesia-1-2/kodikas-metanasteysis/"
+      },
+      {
+        "label": "Lexidy · retirement",
+        "url": "https://www.lexidy.com/blog/how-to-retire-in-greece-as-a-non-eu-citizen/"
       }
     ],
     "tax": "A permanent home and centre of vital interests matter alongside the rolling presence test. The foreign pension tax regime needs a separate application and eligibility decision.",
@@ -1403,7 +1435,7 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=GR"
       }
     ],
-    "note": "The cited nomad calculation does not establish the current retirement threshold."
+    "note": "For financially independent residence, Lexidy separately reports EUR 3,500 per month in passive income, plus 20% for a spouse and 15% per dependent child. The residence permit is renewable after three years."
   },
   "mexico": {
     "title": "Reading consular solvency rules",
@@ -1596,8 +1628,8 @@
         "url": "https://evisa.imigrasi.go.id/web/visa-selection"
       },
       {
-        "label": "Related rules",
-        "url": "https://www.imigrasi.go.id/wna/daftar-visa-indonesia/E33G"
+        "label": "Bali Visas · E33G",
+        "url": "https://www.balivisas.com/kitas/e33g-remote-worker-visa-digital-nomad/"
       }
     ],
     "tax": "Residence, presence for more than 183 days in any twelve months or presence with an intention to reside can each matter. A move from Bali to Java continues the same Indonesian day count.",
@@ -1623,6 +1655,6 @@
         "url": "https://data.worldbank.org/indicator/SP.POP.TOTL?locations=ID"
       }
     ],
-    "note": "The immigration selector was accessible, but the category schedule was unavailable. Income, fees and extension terms remain unconfirmed."
+    "note": "Bali Visas describes a renewable one-year E33G with USD 60,000 annual income. Its bank balance checklist distinguishes offshore filing (USD 2,000) from onshore filing (USD 5,000). Confirm the filing channel."
   }
 }
