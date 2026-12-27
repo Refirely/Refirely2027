@@ -339,3 +339,8 @@ Private design review only for the other 19 countries. Six original illustrated 
 
 ### 26 December 2026 · Mexico, Costa Rica and Panama
 Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked. Private v1.0 owner review only. Mexico 90 pages, Costa Rica 89, Panama 83. All nine exports passed navigation, contents, glyph and form checks. No commerce, bucket or account changes. [Evidence and review scope](ops/mexico-costa-rica-panama.md). Await owner approval before any public sale.
+
+### 27 December 2026 · Nine live destinations
+- Published Mexico 90 pages, Costa Rica 89 and Panama 83 v1.0. Owner approved. Removed the review marker from each cover and confirmed all other page text was unchanged. No real payment or refund. Approved INR 999, USD 17.49 and EUR 17.49. Public catalogue and six companion PDF downloads matched, checkout health enabled. Guest offer endpoints required authentication. All nine storage objects denied anonymous requests and matched the uploaded bytes.
+- Firebase 01a298bb5356fa38 serves the nine registered covers extracted from the corresponding Master files. Checked the deployed WebP bytes. [Future cover and permissions process](ops/dossier-release-standard.md).
+- Cloud Storage policy read back with a permanent standard PDF viewer condition. Earlier bindings preserved. No personalisation folders newly authorised. No paid end-to-end purchase tested in this release.

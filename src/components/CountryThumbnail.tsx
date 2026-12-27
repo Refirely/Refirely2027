@@ -29,6 +29,10 @@ function isAdminUploadedCustomImage(url?: string): boolean {
   );
 }
 
+// Approved PDF artwork is the first choice on every country and dossier surface.
+const covers = import.meta.glob<string>('../assets/dossier-covers/*.webp', {
+  eager: true, query: '?url', import: 'default'
+});
 export function getCountryPhotoConfig(countryId: string, customImageUrl?: string): {
   photoUrl: string;
   fallbackPhotoUrl: string;
@@ -37,13 +41,20 @@ export function getCountryPhotoConfig(countryId: string, customImageUrl?: string
   candidateUrls: string[];
 } {
   const guide=six[countryId]
-  if(guide && !isAdminUploadedCustomImage(customImageUrl)){
+  if(guide && !covers['../assets/dossier-covers/'+countryId+'.webp'] && !isAdminUploadedCustomImage(customImageUrl)){
     const photoUrl='/guide-art/'+countryId+'-cover.png'
     return {...DEFAULT_PHOTO,photoUrl, fallbackPhotoUrl:photoUrl,landmarkLabel:guide.landmark+' · AI illustration',candidateUrls:[photoUrl]}
   }
   const curated = COUNTRY_LANDMARK_PHOTOS[countryId];
   const config = curated || DEFAULT_PHOTO;
 
+  const cover = covers['../assets/dossier-covers/'+countryId+'.webp'];
+  if (cover) return {
+    photoUrl: cover, fallbackPhotoUrl: config.photoUrl,
+    landmarkLabel: 'ReFIREly · Dossier illustration',
+    gradientFallback: config.gradientFallback,
+    candidateUrls: Array.from(new Set([cover,config.photoUrl,config.fallbackPhotoUrl]))
+  };
   // Prefer verified iconic landmark photography over legacy generic stock URLs,
   // while still honoring explicit admin-uploaded custom images.
   const ordered = isAdminUploadedCustomImage(customImageUrl)
