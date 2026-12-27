@@ -1,3 +1,4 @@
+import {CollectionOffer} from './CollectionOffer'
 import React,{useEffect,useState} from 'react'
 import {ArrowRight,NotebookPen,Globe2,Sparkles} from 'lucide-react'
 import {auth} from '../firebase'
@@ -10,7 +11,7 @@ import {accountOrigin,accountEnabled} from './AccountLibrary'
 import {loadDossiers} from './dossierClient'
 import {money,type Release} from './CommercialCatalog'
 
-export function RelatedDossiers({country,items,paused,ready}:{country:Country,items:Map<string,Release>,paused:string[],ready:boolean}){
+export function RelatedDossiers({country,items,paused,ready,eligible}:{eligible?:boolean,country:Country,items:Map<string,Release>,paused:string[],ready:boolean}){
  const {countries,currentPersona,selectedRegion,selectedClimate,dossierDisplayCurrency,currentUserId}=useApp()
  const [library,setLibrary]=useState<{id:string,ids:Set<string>}>()
  useEffect(()=>{
@@ -44,6 +45,7 @@ export function RelatedDossiers({country,items,paused,ready}:{country:Country,it
    return [{c,product,score,reason}]
  }).sort((a,b)=>b.score-a.score||a.c.name.localeCompare(b.c.name)).slice(0,4):[]
  return <section id="chapters" className="space-y-8 scroll-mt-24">
+   {eligible&&ready&&items.has(country.id)&&!owned?.has(country.id)&&!paused.includes(country.id)&&<CollectionOffer product={items.get(country.id)!}/>}
    <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-violet-50 via-white to-teal-50 p-5 sm:p-7">
      <div className="flex flex-wrap items-center gap-3">
        <Sparkles className="text-violet-600" aria-hidden/>

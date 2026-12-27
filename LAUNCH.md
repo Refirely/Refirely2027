@@ -524,3 +524,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Published shared failed, closed-window and pending states for individual and bundle purchases. A closed window does not establish cancellation of a bank payment. Status checks only read the authenticated order.
 - Simulated callbacks tested in INR on desktop and mobile for all three states, including delayed success. Regressed successful INR, USD and EUR checkouts. Verified public routes and the deployed receipt asset. No real charges.
 - Preview only, pending approval: collection entry beside personalisation. Tested seeded selection, three-guide price, owned-guide exclusion and zero order submissions with fixtures.
+
+### Country purchase pages · Hosting 0ca9a0157f6fc7b5
+- Published the collection card above personalisation. The selected country is passed to the store. Card hidden during individual checkout, when owned, and when unavailable.
+- Matched 40 live page responses and 3 checkout assets. Public mobile browser reached the individual sign-in step and ₹999 three-guide sign-in step. Isolated authenticated fixtures tested both checkout paths. No actual order or charge.

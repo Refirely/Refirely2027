@@ -13,7 +13,7 @@ import {auth} from '../firebase';
 import {accountOrigin} from './AccountLibrary';
 import {useApp} from '../context/AppContext';
 
-export function PortugalOffer({product=portugal}:{product?:Release}){
+export function PortugalOffer({product=portugal,onEligible}:{product?:Release,onEligible?:(id:string)=>void}){
  const legacy=product.countryId==='portugal';
  const title=product.name+' Master';
  const {loginWithGoogle}=useApp();
@@ -69,6 +69,10 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    });
    return ()=>{current=false;stop()};
  },[endpoint,attempt]);
+ useEffect(()=>{
+   onEligible?.(!test&&!busy&&!issue&&!receipt&&!message&&buyer&&!['owned','unavailable'].includes(buyer)?product.countryId:'')
+   return ()=>onEligible?.('')
+ },[product.countryId,buyer,busy,test,message,receipt,issue,onEligible])
  if(issue&&issue.receipt.guides[0].id===product.countryId)return <PaymentIssue issue={issue} back={()=>{setIssue(null);setMessage('');setOrder('');refreshPrice(n=>n+1)}}/>
  if(receipt&&receipt.guides[0].id===product.countryId)return <PurchaseReceipt receipt={receipt}/>;
  if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-amber-50 flex flex-wrap items-center gap-3 text-sm'}>

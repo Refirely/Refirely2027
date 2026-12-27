@@ -116,6 +116,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   );
 
   const activeCurrencyPrice = resolvedProduct.prices[dossierDisplayCurrency];
+  const [eligible,setEligible]=useState('');
   const catalog=useReleases();
   const commercial=catalog.items.get(country.id);
   const offerId=country.id+'-offer';
@@ -720,7 +721,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               <div className="rounded-3xl bg-white/95 border border-indigo-100 shadow-lg shadow-indigo-900/5 p-4 space-y-3 @container">
                 {unavailable ? <p role="status">{catalog.state==='loading'?'Checking edition availability…':'Edition unavailable.'} <button className="underline" onClick={catalog.refresh}>Refresh availability</button></p> : commercial ? (
                   <div id={offerId} className="scroll-mt-24">
-                    <PortugalOffer key={country.id} product={commercial} />
+                    <PortugalOffer onEligible={setEligible} key={country.id} product={commercial} />
                   </div>
                 ) : <>
                 {/* Commercial Edition & Pricing Strip */}
@@ -1108,7 +1109,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
         )}
 
         {/* Interactive Chapter Selector / Table of Contents */}
-        {commercial ? <RelatedDossiers country={country} items={catalog.items} paused={catalog.paused} ready={catalog.state==="ready"}/> : (<section id="chapters" className="space-y-4 scroll-mt-24">
+        {commercial ? <RelatedDossiers eligible={eligible===country.id} country={country} items={catalog.items} paused={catalog.paused} ready={catalog.state==="ready"}/> : (<section id="chapters" className="space-y-4 scroll-mt-24">
           {!commercial&&supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
