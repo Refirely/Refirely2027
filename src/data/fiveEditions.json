@@ -12511,10 +12511,10 @@
     "emergency": "112",
     "police": "112",
     "fire": "112",
-    "visa": "Residence beyond a visit",
-    "residence": "For a pension-funded stay outside EU free movement, identify a qualifying residence purpose before signing a lease. Owning a flat alone does not establish one.",
-    "remote": "Ask immigration about White Card eligibility for work carried out online for a business abroad. Check restrictions on Hungarian clients.",
-    "check": "Separate EU registration from third-country permission. Count previous Schengen visits across borders.",
+    "visa": "White Card for overseas remote work",
+    "residence": "For qualifying third-country remote workers, OIF requires at least EUR 3,000 net per month for the six months before entry and throughout the stay. A pension alone does not meet the work requirement.",
+    "remote": "Employment or business must qualify outside Hungary. Local employment or ownership in a Hungarian company can disqualify the applicant.",
+    "check": "Up to one year, renewable once for up to another year. A spouse generally needs an independent route.",
     "cities": [
       {
         "name": "Budapest",
@@ -12562,7 +12562,7 @@
       "Walk from a District V pharmacy to the river tram. Compare the crossing time with a hillside bus ride in Buda.",
       "A Budapest time ticket covers a local use case for the Danube tram corridor. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,600 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Budapest in HUF and replace the rent allowance before committing.",
-      "For a pension-funded stay outside EU free movement, identify a qualifying residence purpose before signing a lease. Owning a flat alone does not establish one.",
+      "For qualifying third-country remote workers, OIF requires at least EUR 3,000 net per month for the six months before entry and throughout the stay. A pension alone does not meet the work requirement.",
       "Citizenship, settlement status and the location of a permanent home can affect residence. Keep a calendar and identify where your family and economic ties remain.",
       "Ambulance 112. Confirm European health card eligibility and the provider’s public contract. Budget separately for private treatment.",
       "Join a guided neighbourhood walk in Pest and return for a Hungarian conversation circle."
@@ -12578,6 +12578,38 @@
       "Lecsó"
     ],
     "refs": [
+      {
+        "label": "White Card eligibility and renewal",
+        "url": "https://oif.gov.hu/feher-kartya-digitalis-nomad-tartozkodas"
+      },
+      {
+        "label": "Residence charges section III",
+        "url": "https://oif.gov.hu/eljarasi-dijak"
+      },
+      {
+        "label": "KSH monthly consumer price table",
+        "url": "https://www.ksh.hu/stadat_files/ara/en/ara0044.html"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements"
@@ -12706,6 +12738,94 @@
       },
       {
         "chapter": 3,
+        "title": "The White Card income test",
+        "cards": [
+          {
+            "title": "The employer letter",
+            "text": "Have the foreign employer identify its activities, your duties and why the work can be performed electronically from Hungary. Match the employer name to the salary credits."
+          },
+          {
+            "title": "An overseas owner",
+            "text": "Document the company registration abroad, genuine business activity, ownership and how you manage it remotely. A passive holding alone does not document work."
+          },
+          {
+            "title": "Six months of net income",
+            "text": "Arrange tax certificates, payslips and account statements by month. A gross salary of EUR 3,500 with EUR 700 deductions leaves EUR 2,800 and falls short."
+          },
+          {
+            "title": "A fluctuating contract",
+            "text": "Five months at EUR 3,200 and one at EUR 2,600 average EUR 3,100. The low month is a problem because OIF specifies a monthly floor. Do not rely on the average."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Filing with Hungarian immigration",
+        "cards": [
+          {
+            "title": "From abroad",
+            "text": "Use the mission responsible for your nationality or habitual residence. A visa-required applicant normally submits the residence request abroad. The entry visa for collection is part of that procedure."
+          },
+          {
+            "title": "Applying in Hungary",
+            "text": "A qualifying visa-exempt national lawfully present may have a domestic filing option. Enter Hungary is the online platform. Receipt of payment is only one step."
+          },
+          {
+            "title": "Proof in Budapest",
+            "text": "Pair the signed lease or host accommodation document with evidence of comprehensive healthcare or capacity to meet medical costs. Keep proof of funds to leave."
+          },
+          {
+            "title": "Cost and processing",
+            "text": "OIF section III lists EUR 110 for the combined residence and collection-visa procedure. The White Card page lists 21 days for processing and a 30-day decision period. Document requests can extend the calendar."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Renewal and family constraints",
+        "cards": [
+          {
+            "title": "Count presence",
+            "text": "OIF requires at least 90 days in Hungary in a 180-day period for extension. Keep a travel ledger even when crossing internal Schengen borders without passport stamps."
+          },
+          {
+            "title": "File online",
+            "text": "Use Enter Hungary between 90 and 30 days before expiry. An August expiry means starting the evidence review in spring. Keep your income proof current through the extension."
+          },
+          {
+            "title": "Two earners",
+            "text": "The card generally cannot sponsor family reunification. A narrow exception applies to a child born in Hungary during validity. Two remote earners should assess their own routes separately."
+          },
+          {
+            "title": "After the second year",
+            "text": "A White Card is a temporary arrangement. OIF restricts switching purpose in Hungary. Budget for departure and a fresh consular process before the maximum period ends."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "When work becomes retirement",
+        "cards": [
+          {
+            "title": "Pension-only household",
+            "text": "The White Card requires active overseas work. An annuity plus a Budapest apartment does not meet that condition. Secure a separate residence basis before selling a home elsewhere."
+          },
+          {
+            "title": "EU household",
+            "text": "Separate the EU citizen’s free movement rights from a non-EU partner’s family documentation. Keep proof of relationship, resources and medical cover together."
+          },
+          {
+            "title": "Last payroll date",
+            "text": "If your job ends six months into the card, income alone will not replace the employment condition. Contact OIF before the final payroll and ask how the change affects status."
+          },
+          {
+            "title": "Two budgets",
+            "text": "At EUR 3,000 net a EUR 1,200 household outlay leaves EUR 1,800. That margin says nothing about eligibility once work stops. Keep exit costs liquid."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -12789,6 +12909,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "KSH series 11101 reports HUF 350 per litre of pasteurised 2.8% ESL milk in November 2026. Eight litres at that national average cost HUF 2,800. Location and pack size matter."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 1,000 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 52 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -13102,6 +13244,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "A registration card and at least 183 days in the calendar year matter for an EEA national under the cited summary. Third-country White Card holders should examine their home and personal ties separately."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -13207,6 +13371,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "For a move to Hungary, obtain a statement of when your public entitlement starts. The White Card evidence of healthcare resources is not itself a Hungarian insurance card."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 23.1% of current health expenditure in Hungary. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -13552,9 +13738,9 @@
     "police": "105",
     "fire": "116",
     "visa": "Rentista residente",
-    "residence": "Migraciones describes a residence application for people with a pension or permanent income. Ask what evidence of regular payments it accepts.",
-    "remote": "Do not assume rentista status permits paid services. Describe the location of each client and where you will perform the work.",
-    "check": "Confirm how income documents issued overseas must be authenticated and translated.",
+    "residence": "Migraciones sets a minimum permanent net income of US$1,000 per month. A pension or qualifying permanent income may come from Peru or abroad.",
+    "remote": "A rentista application establishes an income basis. Do not include earnings from a planned local job as permanent pension evidence.",
+    "check": "The online procedure lists S/58.80 and 30 working days. The authority page carries a June 2024 revision date. Recheck the payment screen before paying.",
     "cities": [
       {
         "name": "Lima",
@@ -13602,7 +13788,7 @@
       "Walk the clifftop in Miraflores and try the inland route to a clinic. Coastal mist can change the feel of a flat.",
       "A Metropolitano fare card covers a local use case for a Lima bus corridor. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,300 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Lima in PEN and replace the rent allowance before committing.",
-      "Migraciones describes a residence application for people with a pension or permanent income. Ask what evidence of regular payments it accepts.",
+      "Migraciones sets a minimum permanent net income of US$1,000 per month. A pension or qualifying permanent income may come from Peru or abroad.",
       "For foreign individuals, more than 183 days in a twelve-month period matters for domicile. Establish the effective tax year separately before scheduling distributions.",
       "Ambulance 106. Discuss altitude illness before Arequipa or the Sacred Valley. Arrange an emergency descent plan with a clinician.",
       "Try a Spanish exchange in Barranco and a weekday cooking class in Surquillo."
@@ -13618,6 +13804,30 @@
       "Causa"
     ],
     "refs": [
+      {
+        "label": "National immigration authority · Peru",
+        "url": "https://www.gob.pe/12875-solicitar-calidad-migratoria-de-rentista-residente"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements"
@@ -13637,10 +13847,6 @@
       {
         "label": "FCDO · Living in Peru",
         "url": "https://www.gov.uk/guidance/living-in-peru"
-      },
-      {
-        "label": "National immigration authority · Peru",
-        "url": "https://www.gob.pe/12875-solicitar-calidad-migratoria-de-rentista-residente"
       },
       {
         "label": "PwC · Individual tax residence",
@@ -13750,6 +13956,94 @@
       },
       {
         "chapter": 3,
+        "title": "Pension or accumulated savings?",
+        "cards": [
+          {
+            "title": "The source",
+            "text": "A lifetime pension award identifies the payer and payment period. A large brokerage balance shows assets but does not document permanent monthly income."
+          },
+          {
+            "title": "Net means after deductions",
+            "text": "A US$1,100 gross benefit with US$125 deducted leaves US$975. The shortfall against the stated minimum is US$25 per month even if your Lima rent is low."
+          },
+          {
+            "title": "Non-dollar pensions",
+            "text": "Retain the original currency statement. If a pension buys US$1,050 today, a 6% fall leaves US$987. Ask Migraciones which exchange date applies before relying on a narrow margin."
+          },
+          {
+            "title": "The transfer declaration",
+            "text": "The authority asks for a sworn statement that the money enters Peru through a financial institution supervised by the SBS. Match the receiving account to that statement."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Building the Migraciones file",
+        "cards": [
+          {
+            "title": "Identity",
+            "text": "Complete and sign the immigration status request and include a simple copy of a valid passport. Use the same name order on the pension letter and bank evidence."
+          },
+          {
+            "title": "Five years of history",
+            "text": "Map the country of origin and places of residence during the five years before arrival. Obtain the required judicial, criminal and police records from the relevant authorities."
+          },
+          {
+            "title": "Income evidence",
+            "text": "Ask the institution paying the benefit to certify its permanent character and net monthly amount. Check authentication and translation before sending original documents overseas."
+          },
+          {
+            "title": "Using a representative",
+            "text": "Migraciones describes alternatives including a simple mandate, registered authority with recent proof of validity or a legalised consular power. The representative also needs valid identification."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Using the Agencia Digital",
+        "cards": [
+          {
+            "title": "Start online",
+            "text": "The cited procedure is the rentista residente application. Select the correct procedure and office in the Agencia Digital. Distinguish this from changing a status already held inside Peru."
+          },
+          {
+            "title": "Pay once",
+            "text": "The procedure lists S/58.80 under code 07567. Match the payment reference and passport to the applicant. Save the receipt before navigating away."
+          },
+          {
+            "title": "Monitor the inbox",
+            "text": "Keep the credentials for the Buzón Electrónico. Requests to correct an incomplete file and the outcome arrive there. Check the notice itself for its response deadline."
+          },
+          {
+            "title": "Arrange the next step",
+            "text": "The published service period is 30 working days. Leave room for notices and separate foreigner-card formalities before relying on a local ID for banking."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Retiring as a couple in Peru",
+        "cards": [
+          {
+            "title": "Two different applications",
+            "text": "A qualifying pension for one person does not establish permission for a partner. Request the family route and its income increment before deciding on the household budget."
+          },
+          {
+            "title": "Civil status",
+            "text": "Use the name on the marriage or partnership record to check for discrepancies with passports and old pension nominations. Resolve translation issues before filing."
+          },
+          {
+            "title": "Continuing consulting",
+            "text": "Describe contracts, where work occurs and who pays. Seek a decision on permission to work before accepting assignments from a home in Peru."
+          },
+          {
+            "title": "After approval",
+            "text": "Record status validity and the separate expiry on the foreigner card. Review permitted absences before spending a season abroad. Keep the bank trail for each incoming pension."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -13833,6 +14127,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "The official rentista procedure lists PEN 58.80. Set this apart from the payment for a foreigner card, criminal checks, legalisation and translation. Do not treat this as a monthly living cost."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 432 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 52 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -14146,6 +14462,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "Peru normally determines domicile at the start of the tax year. A midyear change generally takes effect the next January. Review the dates of asset sales against that change."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -14251,6 +14589,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "For a stay in the Sacred Valley, price ground transfer to Cusco and medical evacuation separately. Check maximum altitude exclusions even for a stay in a town rather than a trek."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 27.0% of current health expenditure in Peru. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -14595,10 +14955,10 @@
     "emergency": "112",
     "police": "112",
     "fire": "112",
-    "visa": "Long stays in Czechia",
-    "residence": "EU free movement and a long stay for a third-country passport follow different procedures. Ask which purpose your pension-funded stay can meet.",
-    "remote": "A trade authorisation and permission to reside answer different questions. Confirm both for freelance work.",
-    "check": "Document accommodation in the format required by the mission before paying a deposit.",
+    "visa": "Long-term business visa",
+    "residence": "The Czech mission requires a real business purpose. Its standard entrepreneurship fee is CZK 5,000. A pension alone is not business evidence.",
+    "remote": "A trade licence extract can support a genuine independent activity. Overseas employment and local self-employment require separate assessments.",
+    "check": "The ministry gives 90 days for processing, extendable to 120. A long-term visa can run for up to one year.",
     "cities": [
       {
         "name": "Prague",
@@ -14646,7 +15006,7 @@
       "Compare a Vinohrady tram stop with a Dejvice metro entrance. Include the distance to a working lift.",
       "A Prague PID ticket covers a local use case for a city tram and metro connection. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,900 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Prague in CZK and replace the rent allowance before committing.",
-      "EU free movement and a long stay for a third-country passport follow different procedures. Ask which purpose your pension-funded stay can meet.",
+      "The Czech mission requires a real business purpose. Its standard entrepreneurship fee is CZK 5,000. A pension alone is not business evidence.",
       "A permanent home with intent to stay or at least 183 days in a calendar year can establish residence. Include arrival and departure days.",
       "Ambulance 112. Confirm registration with a participating primary care practice before relying on public insurance.",
       "Try a library language exchange in Prague or a guided architecture walk in Brno."
@@ -14662,6 +15022,46 @@
       "Kulajda"
     ],
     "refs": [
+      {
+        "label": "Entrepreneurship checklist",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/entrepreneurship.html"
+      },
+      {
+        "label": "Long-term visa procedure",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/long_stay_visa/long_stay_visa.html"
+      },
+      {
+        "label": "Consular fee schedule",
+        "url": "https://mzv.gov.cz/jnp/en/information_for_aliens/visa_fee_schedule/index.html"
+      },
+      {
+        "label": "Prague public transport fares",
+        "url": "https://pid.cz/en/tickets-and-fare/"
+      },
+      {
+        "label": "Health care and insurance",
+        "url": "https://studyin.gov.cz/get-ready-for-czechia/health-care-and-insurance"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/czech-republic/entry-requirements"
@@ -14786,6 +15186,94 @@
       },
       {
         "chapter": 3,
+        "title": "The right Czech application",
+        "cards": [
+          {
+            "title": "A Prague freelancer",
+            "text": "Identify what you actually sell and whether it is a licensed trade. The consular checklist recognises a trade licence extract or company register extract as evidence of purpose."
+          },
+          {
+            "title": "A salaried employee",
+            "text": "A foreign payslip does not turn employment into a Czech trade. Have the employer review payroll and the work authorisation route before choosing a home office in Brno."
+          },
+          {
+            "title": "A retired couple",
+            "text": "For non-EU applicants the entrepreneurship route needs an authentic business. Separate the family, EU and other qualifying grounds before buying a spa-town apartment."
+          },
+          {
+            "title": "A second country",
+            "text": "The Czech long-stay visa permits limited non-gainful visits elsewhere in Schengen under the 90 in 180 rule. It does not transfer a business licence to another state."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Preparing documents in Czech",
+        "cards": [
+          {
+            "title": "Consular bundle",
+            "text": "Take the application, passport, photograph, business evidence, accommodation, financial means, criminal record and fee. Use the responsible consulate’s appointment channel."
+          },
+          {
+            "title": "The 180-day rule",
+            "text": "Most supporting documents must be no older than 180 days. The ministry identifies exceptions such as passports, civil registry documents and a photograph reflecting current appearance."
+          },
+          {
+            "title": "Translation order",
+            "text": "Establish the required authentication for each foreign public document first. Arrange official Czech translations including attached certifications. Keep a separate copy for your records."
+          },
+          {
+            "title": "Insurance timing",
+            "text": "The entrepreneurship checklist calls for travel medical insurance after approval. Keep the premium receipt because the mission can request it before issuing the visa."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Costs and decisions in Prague",
+        "cards": [
+          {
+            "title": "Choose the fee row",
+            "text": "The ministry lists a general CZK 2,500 long-term visa and a separate CZK 5,000 entrepreneurship fee. Using the first figure would leave a CZK 2,500 shortfall."
+          },
+          {
+            "title": "Country exceptions",
+            "text": "Bilateral arrangements can reduce fees. Ask the mission where you apply about payment currency and any exception for your passport. Translation and insurance remain separate."
+          },
+          {
+            "title": "Decision calendar",
+            "text": "Allow 90 days and test your lease against 120. A one-month cancellation charge may cost more than the visa itself. Prefer a flexible start date."
+          },
+          {
+            "title": "Collecting the passport",
+            "text": "The ministry permits collection by an authorised person with a certified power of attorney. Read the refusal form promptly if the application is declined."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "The first Czech year",
+        "cards": [
+          {
+            "title": "Address registration",
+            "text": "Confirm whether the accommodation provider will make the required foreign police report. Keep a copy of the report or obtain instructions for personal registration immediately on arrival."
+          },
+          {
+            "title": "Before invoicing",
+            "text": "Confirm that the trade authorisation is effective and decide how social and health obligations apply. Keep tax registration and invoices separate from the consular papers."
+          },
+          {
+            "title": "Halfway review",
+            "text": "Compare the authorised business purpose with your actual clients and work. Document changes of address and retain current accommodation evidence."
+          },
+          {
+            "title": "Beyond one year",
+            "text": "Review the appropriate long-term residence procedure with the Interior Ministry before the visa ends. An application for continued business should show the activity has actually operated."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -14869,6 +15357,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "Prague PID lists full fares of CZK 36 by app or 39 on paper for 30 minutes and 46 or 50 for 90 minutes. Four short app trips cost CZK 144 versus CZK 140 for an app day ticket. Compare concession eligibility separately."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 1,259 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 62 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -15182,6 +15692,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "For a Czech home, the intention to reside can matter even for a rented property. Count arrival and departure when applying the separate calendar-year presence test."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -15287,6 +15819,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "An EHIC covers medically necessary care with participating public providers during a qualifying temporary stay. Private clinics and repatriation are separate exposures. Confirm long-stay coverage at the visa stage."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2024 put direct household payments at 14.1% of current health expenditure in Czechia. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -15631,10 +16185,10 @@
     "emergency": "112",
     "police": "112",
     "fire": "112",
-    "visa": "Long-stay visa",
-    "residence": "For a non-EU move, match your activity to a category listed by the immigration inspectorate. Check the residence permit stage separately.",
-    "remote": "Ask whether your overseas employment or business fits the digital nomad provisions and how to document income.",
-    "check": "For short visits include time spent elsewhere in Schengen when computing the allowance.",
+    "visa": "Digital work under D/AS",
+    "residence": "Romania’s eVisa portal requires earnings of at least three times the national average gross monthly salary in each of the preceding six months and throughout the visa period.",
+    "remote": "The evidence must establish remote work for a company abroad or qualifying remote management of an overseas company. Pension income alone does not meet this route.",
+    "check": "The portal lists EUR 300 for a type D visa with a transition for filings before 27 April 2026.",
     "cities": [
       {
         "name": "Brașov",
@@ -15682,7 +16236,7 @@
       "Compare the old centre with a level route in the Civic Centre. Test a winter pavement before committing.",
       "A Metrorex ticket covers a local use case for a Bucharest metro journey. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,400 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Brașov in RON and replace the rent allowance before committing.",
-      "For a non-EU move, match your activity to a category listed by the immigration inspectorate. Check the residence permit stage separately.",
+      "Romania’s eVisa portal requires earnings of at least three times the national average gross monthly salary in each of the preceding six months and throughout the visa period.",
       "Domicile, the centre of vital interests and physical presence can each be relevant. Ask the tax office about the arrival questionnaire.",
       "Ambulance 112. Check the nearest emergency department and ask whether a referral is needed for a routine specialist visit.",
       "Join a public walking group in Brașov or look for a craft workshop in Sibiu."
@@ -15698,6 +16252,38 @@
       "Ciorbă"
     ],
     "refs": [
+      {
+        "label": "Foreign ministry D/AS documentation",
+        "url": "https://eviza.mae.ro/SupportingDocuments"
+      },
+      {
+        "label": "Romanian visa tariff",
+        "url": "https://eviza.mae.ro/VisaFees"
+      },
+      {
+        "label": "Bucharest STB fare table",
+        "url": "https://www.stb.ro/tarife"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements"
@@ -15830,6 +16416,94 @@
       },
       {
         "chapter": 3,
+        "title": "Romania’s moving income threshold",
+        "cards": [
+          {
+            "title": "Find the right series",
+            "text": "The formula uses the average gross monthly salary in Romania. Using the minimum wage, an average net salary or a Bucharest salary survey produces a different result."
+          },
+          {
+            "title": "An illustrative calculation",
+            "text": "If the relevant gross average were RON 9,000, the floor would be RON 27,000 a month. This is an arithmetic example. Use the official reference accepted by the mission."
+          },
+          {
+            "title": "Test all six months",
+            "text": "Show six individual monthly credits and reconcile them to contracts. A high bonus in month six cannot fix a lower qualifying month under a month-by-month test."
+          },
+          {
+            "title": "Forward coverage",
+            "text": "The portal also requires resources for the entire visa period. Flag a contract expiring soon after arrival. Seek an extension letter before filing."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Employment or company management",
+        "cards": [
+          {
+            "title": "Employee",
+            "text": "Submit an employment agreement with a company registered outside Romania showing that your services can be provided remotely through information technology."
+          },
+          {
+            "title": "Owner",
+            "text": "For the management route, the portal describes overseas company registration for at least three years at application. Prepare registry documents and your participation history."
+          },
+          {
+            "title": "Company evidence",
+            "text": "Obtain a current document identifying the enterprise, its representatives, contact details and activities. The portal calls for the original and an authenticated Romanian translation."
+          },
+          {
+            "title": "Statement of intent",
+            "text": "Explain your work, planned locations and purpose in Romania in a signed letter. Include the authenticated Romanian translation. Match the dates to your accommodation."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "The D visa application",
+        "cards": [
+          {
+            "title": "Tax certificates",
+            "text": "The eVisa checklist includes tax and fiscal residence documentation. Establish whether apostille or further legalisation applies before arranging the authenticated translation."
+          },
+          {
+            "title": "Accommodation and record",
+            "text": "Provide acceptable accommodation evidence and the required criminal record. Check the insurance wording for the full stay with the responsible Romanian mission."
+          },
+          {
+            "title": "Pay the current rate",
+            "text": "The eVisa tariff gives EUR 300 for category D. The older EUR 120 tariff applies to submissions for validation before 27 April 2026 under the published transition."
+          },
+          {
+            "title": "Who receives it",
+            "text": "Use the mission responsible for your domicile or residence. Uploading a file is a preliminary step. Keep the appointment and consular decision separate in the calendar."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "From visa to local residence",
+        "cards": [
+          {
+            "title": "Use the dates on the visa",
+            "text": "Check the entry window, number of entries and authorised duration separately. A long-stay D visa leads to a separate residence process with the immigration inspectorate."
+          },
+          {
+            "title": "A move to Brașov",
+            "text": "Identify the territorial immigration office for the address on the lease. Ask the landlord for the evidence needed to use the address before paying a deposit."
+          },
+          {
+            "title": "A spouse joining later",
+            "text": "Romania’s IGI family guidance requires its own evidence, including the relevant immigration communication and medical cover. The worker’s visa alone is insufficient."
+          },
+          {
+            "title": "Stopping work",
+            "text": "A retired applicant without qualifying overseas work needs a different legal basis. Model a return journey if the employment contract ends before residence is renewed."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -15913,6 +16587,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "Bucharest STB lists RON 3 for 90 minutes on surface transport or RON 25 for ten such journeys. An integrated 120-minute trip with metro costs RON 7. The two tickets cover different networks."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 1,021 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 45 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -16226,6 +16922,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "Romania can look at more than 183 days across 12 consecutive months ending in the calendar year. A stay starting in autumn may therefore matter the following summer."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -16331,6 +17049,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "Ask the territorial health insurance house about entitlement and a participating family doctor. Obtain written admission terms for private cover in Bucharest and compare hospital access outside the capital."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 23.0% of current health expenditure in Romania. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -16675,10 +17415,10 @@
     "emergency": "119",
     "police": "110",
     "fire": "119",
-    "visa": "Designated activities",
-    "residence": "An extended leisure stay and residence for work are different categories. Ask the consulate whether your passport and savings qualify for a leisure stay.",
-    "remote": "Japan lists six months for its digital nomad status with no extension. Check eligible nationalities, insurance and income evidence.",
-    "check": "Confirm the separate requirements for a spouse or child before buying family tickets.",
+    "visa": "Two designated activities routes",
+    "residence": "For qualifying visa-waiver nationals aged 18 or older, long sightseeing requires savings above JPY 30 million. Remote work has a separate route.",
+    "remote": "The digital nomad route requires annual income of at least JPY 10 million and qualifying private medical coverage of at least JPY 10 million for injury or illness.",
+    "check": "Nomad status lasts six months without extension. The sightseeing route can reach one year with an approved extension.",
     "cities": [
       {
         "name": "Fukuoka",
@@ -16726,7 +17466,7 @@
       "Try the subway from a residential stop to Hakata, then walk to a grocery shop during rain.",
       "A compatible IC card covers a local use case for a Fukuoka subway ride. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 2,200 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Fukuoka in JPY and replace the rent allowance before committing.",
-      "An extended leisure stay and residence for work are different categories. Ask the consulate whether your passport and savings qualify for a leisure stay.",
+      "For qualifying visa-waiver nationals aged 18 or older, long sightseeing requires savings above JPY 30 million. Remote work has a separate route.",
       "A Japanese domicile can establish residence immediately. A continuous year with an abode is another test. Review overseas income and remittances separately.",
       "Ambulance 119. Check restricted medicines before packing. Some prescriptions require advance import approval.",
       "Try a municipal Japanese class in Fukuoka or a public craft workshop in Kyoto."
@@ -16742,6 +17482,50 @@
       "Miso soup"
     ],
     "refs": [
+      {
+        "label": "National immigration authority · Japan",
+        "url": "https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html"
+      },
+      {
+        "label": "Long sightseeing rules",
+        "url": "https://www.mofa.go.jp/ca/fna/page22e_000738.html"
+      },
+      {
+        "label": "Ministry visa fees",
+        "url": "https://www.mofa.go.jp/j_info/visit/visa/procedure/fee.html"
+      },
+      {
+        "label": "Study in Japan retail prices",
+        "url": "https://www.studyinjapan.go.jp/en/life/cost-of-living/"
+      },
+      {
+        "label": "National insurance cost sharing",
+        "url": "https://www.studyinjapan.go.jp/en/life/insurance/"
+      },
+      {
+        "label": "Fukuoka subway fares",
+        "url": "https://subway.city.fukuoka.lg.jp/eng/fare/"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements"
@@ -16761,10 +17545,6 @@
       {
         "label": "FCDO · Living in Japan",
         "url": "https://www.gov.uk/guidance/living-in-japan"
-      },
-      {
-        "label": "National immigration authority · Japan",
-        "url": "https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html"
       },
       {
         "label": "PwC · Individual tax residence",
@@ -16874,6 +17654,94 @@
       },
       {
         "chapter": 3,
+        "title": "Extended leisure in Japan",
+        "cards": [
+          {
+            "title": "Nationality gate",
+            "text": "Japan’s foreign ministry limits the extended leisure route to specified visa-waiver countries and regions. Check the actual passport used for entry. A residence card from an eligible country is a different document."
+          },
+          {
+            "title": "Whose funds count?",
+            "text": "The principal applicant must be at least 18. Savings owned by the applicant and spouse together must exceed JPY 30 million. The wording excludes an exact JPY 30 million balance."
+          },
+          {
+            "title": "The evidence window",
+            "text": "Prepare statements showing the balance and movements during the previous six months. Record the conversion date for overseas deposits. Explain transfers between your own accounts."
+          },
+          {
+            "title": "What this buys",
+            "text": "An initial six months for sightseeing and recreation, with a possible extension up to one year in total. Apply at the regional immigration office before the initial period expires."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Travelling together or separately",
+        "cards": [
+          {
+            "title": "An accompanying spouse",
+            "text": "The leisure route expects spouses to share a residence and travel together. Carry a marriage record and the principal applicant’s itinerary. They need not arrive on the same flight."
+          },
+          {
+            "title": "Separate plans",
+            "text": "If spouses intend independent stays under this scheme, the ministry describes a combined savings test above JPY 60 million. Recheck the evidence for each application."
+          },
+          {
+            "title": "Children",
+            "text": "Dependent children cannot accompany under this extended leisure scheme. A child joining a qualifying digital nomad falls under different rules."
+          },
+          {
+            "title": "Before renting",
+            "text": "Do not book a twelve-month non-refundable tenancy against a six-month decision. Compare early termination terms with two shorter stays and the cost of moving."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Digital nomad evidence",
+        "cards": [
+          {
+            "title": "Eligibility list",
+            "text": "Use the Immigration Services Agency list linked by the ministry for the digital worker and the separate family provisions. Do not reuse the long sightseeing passport list."
+          },
+          {
+            "title": "Income test",
+            "text": "Provide tax or income certificates showing annual income of at least JPY 10 million. A savings balance above the leisure threshold does not establish earnings."
+          },
+          {
+            "title": "Insurance test",
+            "text": "Obtain the policy certificate and schedule showing injury and illness cover of at least JPY 10 million. The cover figure and salary test are independent even though the numbers match."
+          },
+          {
+            "title": "Accompanying family",
+            "text": "A spouse or child needs evidence of relationship and applicable medical cover. If relying on a family policy, obtain a schedule identifying each covered person."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Preparing the Japan application",
+        "cards": [
+          {
+            "title": "What to file",
+            "text": "The mission will need a passport, form and photograph. Include the planned activities and stay period. A Certificate of Eligibility can change which supporting documents are needed."
+          },
+          {
+            "title": "Choose the right activity",
+            "text": "The digital route covers qualifying work performed remotely in Japan. Do not take a position at a Japanese workplace on a leisure itinerary. Reassess the status before changing clients."
+          },
+          {
+            "title": "Fee guide",
+            "text": "The ministry gives approximate charges of JPY 3,000 for single entry and JPY 6,000 for double or multiple entry. Nationality, mission and service arrangements can change the amount."
+          },
+          {
+            "title": "The departure decision",
+            "text": "Nomad approval has a six-month ceiling without extension. Price flights before the end date. The leisure extension process is not a way to extend a digital work authorisation."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -16957,6 +17825,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "Japan’s official study portal cites the December 2025 retail survey. Five kilos of rice at JPY 4,979, a litre of milk at 267 and ten eggs at 313 total JPY 5,559. This dated basket excludes other food and housing."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 1,495 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 66 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -17270,6 +18160,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "A non-Japanese resident with no more than five years of residence in the preceding ten may fall into a special tax category. Trace foreign-source amounts and remittances before transferring a lump sum."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -17375,6 +18287,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "The study portal illustrates 70% insurance payment for covered services under standard NHI treatment. For an eligible patient on that split, JPY 10,000 leaves JPY 3,000. Age and income can change the share. A visitor must check eligibility first."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 12.2% of current health expenditure in Japan. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -17719,10 +18653,10 @@
     "emergency": "119",
     "police": "112",
     "fire": "119",
-    "visa": "Status of stay",
-    "residence": "Use the Korea Visa Portal to identify a residence category tied to your circumstances. Do not budget for a permanent move on repeat tourist entries.",
-    "remote": "Ask the mission about workation eligibility for your overseas role and whether any Korean work is allowed.",
-    "check": "Check the permitted activities of dependants separately from those of the primary applicant.",
+    "visa": "F-1-D workation",
+    "residence": "Korea’s Singapore mission gives a 2026 income grid by age, location and family. Its benchmark is KRW 52,416,000 per year. This example applies to that filing office.",
+    "remote": "Its applicants need a year with the Singapore employer and approval to work remotely in Korea for more than 90 days. A pension alone does not qualify.",
+    "check": "The mission describes one year initially and annual extensions up to three years total. Check the Korean mission for your residence before applying.",
     "cities": [
       {
         "name": "Busan",
@@ -17770,7 +18704,7 @@
       "Compare a level walk near Suyeong station with a hillside address above the beach. Walk home with groceries.",
       "A T-money card covers a local use case for a Seoul metro journey. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 2,000 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Busan in KRW and replace the rent allowance before committing.",
-      "Use the Korea Visa Portal to identify a residence category tied to your circumstances. Do not budget for a permanent move on repeat tourist entries.",
+      "Korea’s Singapore mission gives a 2026 income grid by age, location and family. Its benchmark is KRW 52,416,000 per year. This example applies to that filing office.",
       "Domicile and the 183-day residence rules can matter, including a continuous stay spanning tax years. Keep evidence of the family home and length of assignment.",
       "Ambulance 119. Ask the hospital international desk about interpreter fees and payment before treatment.",
       "Meet a walking group along the river in Seoul or attend a Busan community centre class."
@@ -17786,6 +18720,42 @@
       "Gimbap"
     ],
     "refs": [
+      {
+        "label": "Singapore mission F-1-D criteria",
+        "url": "https://www.mofa.go.kr/sg-en/brd/m_2444/view.do?seq=761493"
+      },
+      {
+        "label": "Los Angeles mission fees",
+        "url": "https://www.mofa.go.kr/us-losangeles-en/wpge/m_4397/contents.do"
+      },
+      {
+        "label": "Seoul public transport fares",
+        "url": "https://english.seoul.go.kr/policy/transportation/modes-of-transport/"
+      },
+      {
+        "label": "NHIS foreign enrolment",
+        "url": "https://www.nhis.or.kr/english/wbheaa02900m01.do"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements"
@@ -17805,10 +18775,6 @@
       {
         "label": "FCDO · Living in South Korea",
         "url": "https://www.gov.uk/guidance/living-in-south-korea"
-      },
-      {
-        "label": "National immigration authority · South Korea",
-        "url": "https://www.visa.go.kr/"
       },
       {
         "label": "PwC · Individual tax residence",
@@ -17918,6 +18884,94 @@
       },
       {
         "chapter": 3,
+        "title": "F-1-D income by location",
+        "cards": [
+          {
+            "title": "Which guidance applies?",
+            "text": "This worked case follows Korea’s embassy in Singapore. It excludes short-term visitors filing there. Treat the local employer, insurance and appointment rules as mission-specific."
+          },
+          {
+            "title": "The annual base",
+            "text": "The 2026 notice uses KRW 52,416,000 per person as the income benchmark. It calls for consistent qualifying income over the past year through application."
+          },
+          {
+            "title": "Seoul metropolitan area",
+            "text": "For an unaccompanied applicant aged 18 to 34 the multiplier is 1.5, or KRW 78,624,000. From 35 it is 2, or KRW 104,832,000. Seoul, Incheon and Gyeonggi are grouped together."
+          },
+          {
+            "title": "Outside that area",
+            "text": "For a qualifying address outside the Seoul region, the same age groups use 1 and 1.5 times the base. That means KRW 52,416,000 or KRW 78,624,000. Document the address."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "A family choosing Busan or Seoul",
+        "cards": [
+          {
+            "title": "Accompanied applicants",
+            "text": "With a spouse or minor child, the Singapore notice uses twice the benchmark in the Seoul area and 1.5 times outside it regardless of age."
+          },
+          {
+            "title": "A worked comparison",
+            "text": "A 32-year-old with a spouse on KRW 85 million passes the outside-Seoul income illustration by KRW 6,376,000. The same pay falls short in Seoul by KRW 19,832,000."
+          },
+          {
+            "title": "Address evidence",
+            "text": "The lower regional threshold requires accommodation proof. A lease of at least one month is one option in the notice. Flight tickets alone cannot establish the region."
+          },
+          {
+            "title": "Before a move",
+            "text": "If the household later relocates from Busan to Seoul, contact immigration before changing the address. Keep proof of the original qualifying stay and updated income."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Preparing the workation file",
+        "cards": [
+          {
+            "title": "Employment letter",
+            "text": "For the Singapore case, obtain evidence of at least one year with the current Singapore company, salary history and express permission for more than 90 days of remote work in Korea."
+          },
+          {
+            "title": "Medical evacuation",
+            "text": "The mission specifies SGD 150,000 for medical treatment and evacuation or repatriation. Ask for the actual coverage schedule. Ordinary domestic health membership is a separate question."
+          },
+          {
+            "title": "Filing channel",
+            "text": "Book the Korea Visa Application Center appointment for in-person submission in Singapore. Include the application, passport photograph and the current mission checklist for background documents."
+          },
+          {
+            "title": "Another mission",
+            "text": "Los Angeles quotes 14 business days for most visas excluding mail and USD 45 for US citizens. These are local general examples. Do not combine them with the Singapore workation procedure."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "After arriving in Korea",
+        "cards": [
+          {
+            "title": "Registration card",
+            "text": "Apply at a local immigration office within 90 days of arrival under the workation guidance. Keep the grant notice and proof of the address used for the application."
+          },
+          {
+            "title": "Already visiting",
+            "text": "The embassy states that qualifying K-ETA or B-1, B-2 or C-3 visitors may apply locally. Obtain immigration approval before relying on a change of status for work."
+          },
+          {
+            "title": "Extension",
+            "text": "The Korean immigration office handles extensions. Use the current grant end date as the binding deadline. A three-year potential stay does not confer three years on arrival."
+          },
+          {
+            "title": "After employment",
+            "text": "Separate a retirement move from this active-work permission. A retired household should establish its own basis through the Korea Visa Portal before committing to a jeonse deposit."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -18001,6 +19055,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "Seoul’s revised adult subway base fare is KRW 1,550 by transit card versus KRW 1,650 for a single ticket. Forty base rides cost KRW 62,000 by card before distance charges. These figures describe Seoul only."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 1,471 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 64 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -18314,6 +19390,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "Korea’s tax summary covers domicile, 183 days in the tax year and consecutive presence across tax years. Map any long winter assignment across December and January."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -18419,6 +19517,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "NHIS distinguishes insured workplaces and eligible registered foreigners staying over six months. An overseas employer letter alone does not show workplace enrolment. Keep workation medical cover in place while status is assessed."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2024 put direct household payments at 33.7% of current health expenditure in South Korea. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -18764,9 +19884,9 @@
     "police": "110",
     "fire": "119",
     "visa": "Employment Gold Card",
-    "residence": "The Gold Card is for qualifying professionals. Pension income alone does not establish professional eligibility. Ask about a family or other residence basis separately.",
-    "remote": "An approved Gold Card includes open work permission. Confirm that your professional field and documents meet the current criteria.",
-    "check": "Match the date of permission to your first day doing paid work in Taiwan.",
+    "residence": "The Gold Card combines residence and open work permission for qualifying professionals. One economic-field criterion uses recent monthly pay of at least TWD 160,000.",
+    "remote": "A general pension or savings account does not demonstrate professional qualification. Match the actual field and supporting records to a published criterion.",
+    "check": "Choose one, two or three years. The portal warns that an application can take over 60 business days.",
     "cities": [
       {
         "name": "Taipei",
@@ -18807,7 +19927,7 @@
       "Compare a shaded route near Daan Forest Park with a Tianmu bus connection. Time both in rain.",
       "An EasyCard covers a local use case for a Taipei MRT trip. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,800 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Taipei in TWD and replace the rent allowance before committing.",
-      "The Gold Card is for qualifying professionals. Pension income alone does not establish professional eligibility. Ask about a family or other residence basis separately.",
+      "The Gold Card combines residence and open work permission for qualifying professionals. One economic-field criterion uses recent monthly pay of at least TWD 160,000.",
       "For people without a Taiwan domicile, at least 183 days in a calendar year is a key residence test. Domicile and habitual residence can change the analysis.",
       "Ambulance 119. Confirm when National Health Insurance begins for your status. Plan private cover for any waiting period.",
       "Try a riverside cycling group or a district library language exchange in Taipei."
@@ -18823,6 +19943,26 @@
       "Douhua"
     ],
     "refs": [
+      {
+        "label": "Gold Card economic criteria",
+        "url": "https://goldcard.nat.gov.tw/en/qualification/field-of-economy/"
+      },
+      {
+        "label": "Application fees and timeline",
+        "url": "https://goldcard.nat.gov.tw/en/application/"
+      },
+      {
+        "label": "National Health Insurance guidance",
+        "url": "https://goldcard.nat.gov.tw/en/tags/national-health-insurance/"
+      },
+      {
+        "label": "Taipei travel passes",
+        "url": "https://english.metro.taipei/cp.aspx?n=BECC2E7AC426F659&s=01872DBE36650923"
+      },
+      {
+        "label": "Taipei single fares",
+        "url": "https://english.metro.taipei/cp.aspx?n=BECC2E7AC426F659&s=0EE224E8BA770C16"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
@@ -18943,6 +20083,94 @@
       },
       {
         "chapter": 3,
+        "title": "Taiwan’s professional qualification",
+        "cards": [
+          {
+            "title": "Start with the field",
+            "text": "The economic field includes an employment-based criterion. It asks about a past or current economic role and most recent monthly pay. Other fields have their own tests."
+          },
+          {
+            "title": "The salary figure",
+            "text": "TWD 160,000 per month meets the stated numerical threshold for that criterion. This is not a universal minimum for every Gold Card applicant. Role evidence still matters."
+          },
+          {
+            "title": "What to upload",
+            "text": "The portal requests evidence of salary or tax payments tied to qualifying employment. Reconcile the employer name on the certificate with the employment record. Explain currency and date."
+          },
+          {
+            "title": "A semi-retired applicant",
+            "text": "Use qualifying career evidence where the criterion accepts previous employment. A portfolio distributing TWD 160,000 every month does not become a salary merely because the numbers match."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Gold Card fees in Taiwan dollars",
+        "cards": [
+          {
+            "title": "Most foreign passports",
+            "text": "The standard table for foreign passports other than US passports lists TWD 3,700 for one year, 4,700 for two and 5,700 for three. Check special cases before paying."
+          },
+          {
+            "title": "US citizens",
+            "text": "For domestic applications the same three rates apply. For an application abroad the portal lists TWD 7,790, 8,790 and 9,790 respectively."
+          },
+          {
+            "title": "Compare like with like",
+            "text": "On the standard non-US schedule, three years cost TWD 1,900 per year on average. Do not base the duration decision on this saving alone. Consider your work horizon."
+          },
+          {
+            "title": "Exceptions",
+            "text": "The portal has separate entries for Hong Kong and Macau residents and some existing residence holders. Match the exact current document and location to the fee row."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "From online filing to collection",
+        "cards": [
+          {
+            "title": "Before uploading",
+            "text": "Use the official application portal. Select the professional criterion first, then add its supporting evidence. Keep a scan of the passport page clear enough to verify every digit."
+          },
+          {
+            "title": "Review time",
+            "text": "The portal warns of more than 60 business days even for complete files. A 60-calendar-day visit can run out well before the review. Filing alone does not extend lawful stay."
+          },
+          {
+            "title": "Passport verification",
+            "text": "Follow the email instructions on where to present the passport. Keep the original and any verification notice available. Avoid a non-refundable journey around a pending appointment."
+          },
+          {
+            "title": "Collect after entry",
+            "text": "For overseas approval, follow the entry documentation instructions and collect the card at the designated National Immigration Agency service centre within 30 days of entering Taiwan."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Building a life after approval",
+        "cards": [
+          {
+            "title": "Address",
+            "text": "The portal calls for a residential address within 30 days of moving in Taiwan. Keep the lease and the address in Chinese as well as your travel spelling."
+          },
+          {
+            "title": "Employment flexibility",
+            "text": "Open work permission makes changing jobs easier than an employer-specific permit. Regulated occupations can still require a professional licence before providing services."
+          },
+          {
+            "title": "Partners and children",
+            "text": "The professional card belongs to its holder. Establish the family residence route and each adult’s work status separately. Carry authenticated relationship records where requested."
+          },
+          {
+            "title": "End of the term",
+            "text": "Review renewal evidence against your field while employment records are accessible. Confirm any onward residence pathway separately before leaving paid work."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -19026,6 +20254,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "Taipei Metro quotes TWD 20 to 65 for a single journey and TWD 150 for a one-day pass. Three TWD 65 trips cost TWD 195. Four short TWD 20 trips cost TWD 80. Use the routes you will actually take."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "At 40 short trips a month, a TWD 20 fare would take TWD 800. At the upper end of the published range the same number of journeys would take TWD 2,600. Count each direction separately."
+          },
+          {
+            "title": "How to compare",
+            "text": "The one-day ticket runs until the end of service on the day of activation. A late-evening activation does not buy the following morning. Save the pass for a day of repeated viewings."
+          },
+          {
+            "title": "How these were derived",
+            "text": "The Taipei Metro travel pass and single-journey tables are linked in the source directory. Use the official fare enquiry for the precise station pair. These rates are not a national cost-of-living measure."
           }
         ]
       },
@@ -19339,6 +20589,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "For a person without local domicile, test presence by calendar year. A December arrival and a January arrival can have distinct outcomes despite an identical number of months in Taiwan."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -19444,6 +20716,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "The Gold Card portal distinguishes enrolment through an employer, a qualifying relative or a district office. Take residence evidence and a photo. Confirm each family member’s effective date independently."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "National Health Insurance is separate from Gold Card fees. Check the status and family category in the NHI guidance. For a gap, obtain interim cover through the confirmed enrolment date."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -19788,10 +21082,10 @@
     "emergency": "112",
     "police": "112",
     "fire": "112",
-    "visa": "NRI and OCI returns",
-    "residence": "An Indian citizen returning on an Indian passport and a foreign citizen with an OCI card have different documentation. OCI does not confer Indian citizenship.",
-    "remote": "Review the proposed role with the employer. OCI holders should check whether a restricted activity needs prior permission. Foreign payroll can create Indian obligations.",
-    "check": "Check passport changes against OCI update requirements. Record the actual date and purpose of return for each person.",
+    "visa": "Returning citizen or OCI cardholder",
+    "residence": "An Indian citizen returns on an Indian passport. Eligible foreign citizens may apply for OCI, which provides a lifelong multiple-entry visa. It does not grant citizenship.",
+    "remote": "OCI rules require advance permission for certain activities. A foreign salary also needs a payroll and tax review before you work from India.",
+    "check": "Immigration status, FEMA residence and tax residence are separate decisions. Keep a timeline for every family member.",
     "cities": [
       {
         "name": "Kochi",
@@ -19839,7 +21133,7 @@
       "Compare a metro-connected flat with a quieter inland address. Walk to the pharmacy after heavy rain.",
       "A Kochi Metro ticket covers a local use case for an Aluva to Edappally journey. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,000 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Kochi in INR and replace the rent allowance before committing.",
-      "An Indian citizen returning on an Indian passport and a foreign citizen with an OCI card have different documentation. OCI does not confer Indian citizenship.",
+      "An Indian citizen returns on an Indian passport. Eligible foreign citizens may apply for OCI, which provides a lifelong multiple-entry visa. It does not grant citizenship.",
       "Test tax residence for each April to March year. Days in earlier years, citizenship, income and whether you are visiting or returning can change the outcome. Check RNOR separately.",
       "Ambulance 112. Check the exact hospital branch on the insurer network and ask about cashless admission outside office hours.",
       "Try a neighbourhood walking group and a Malayalam class in Kochi. Bring a family member on a second visit."
@@ -19855,6 +21149,42 @@
       "Idli"
     ],
     "refs": [
+      {
+        "label": "Ministry of External Affairs · OCI",
+        "url": "https://www.mea.gov.in/overseas-citizenship-of-india-scheme.htm"
+      },
+      {
+        "label": "OCI services",
+        "url": "https://ociservices.gov.in/onlineOCI/"
+      },
+      {
+        "label": "IRDAI · Health insurance",
+        "url": "https://policyholder.gov.in/health-insurance"
+      },
+      {
+        "label": "Indian government e-Visa terms",
+        "url": "https://indianvisaonline.gov.in/evisa/tvoa.html"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/india/entry-requirements"
@@ -19880,20 +21210,8 @@
         "url": "https://taxsummaries.pwc.com/india/individual/residence"
       },
       {
-        "label": "Ministry of External Affairs · OCI",
-        "url": "https://www.mea.gov.in/overseas-citizenship-of-india-scheme.htm"
-      },
-      {
-        "label": "OCI services",
-        "url": "https://ociservices.gov.in/onlineOCI/"
-      },
-      {
         "label": "Reserve Bank of India · Deposits",
         "url": "https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=3"
-      },
-      {
-        "label": "IRDAI · Health insurance",
-        "url": "https://policyholder.gov.in/health-insurance"
       },
       {
         "label": "World Bank · World Development Indicators",
@@ -19994,6 +21312,94 @@
           {
             "title": "Before a long commitment",
             "text": "If you have only seen Kochi in favourable conditions, arrange a flexible first term. Compare the cost of that flexibility with a second scouting trip."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Three routes home",
+        "cards": [
+          {
+            "title": "Indian citizen",
+            "text": "Your return after years abroad is not an application for a retirement visa. Use a valid Indian passport. Record the day employment abroad ended and the date you moved your household."
+          },
+          {
+            "title": "Foreign national with OCI",
+            "text": "Travel with the current foreign passport and OCI documentation. Check whether passport changes require an update or reissue before booking. A previous Indian passport is not a current travel document."
+          },
+          {
+            "title": "Foreign national without OCI",
+            "text": "A family connection alone does not establish entry permission. Use the visa or OCI route appropriate to the actual passport and purpose. Avoid making a permanent move on a tourist itinerary."
+          },
+          {
+            "title": "Short family visits",
+            "text": "The Indian e-Visa portal gives a 180-day calendar-year maximum on its one- and five-year e-tourist products. The individual grant can be more restrictive. Validity is not continuous residence."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Tracing an OCI claim",
+        "cards": [
+          {
+            "title": "Document the chain",
+            "text": "For a descent claim, connect your birth record to the qualifying parent, grandparent or great-grandparent. The Indian citizenship or territorial history of the ancestor matters."
+          },
+          {
+            "title": "Marriage route",
+            "text": "The official scheme describes a registered marriage to an Indian citizen or OCI holder subsisting continuously for at least two years immediately before application. Prior security clearance applies."
+          },
+          {
+            "title": "Ancestry restrictions",
+            "text": "The scheme excludes certain histories of citizenship including Pakistan and Bangladesh for the applicant or specified ancestors. Review the official wording before paying for document legalisation."
+          },
+          {
+            "title": "A child with another passport",
+            "text": "Test eligibility separately for each minor. Bring the birth certificate and both parents’ current passports. Resolve custody or name differences before filing with the competent mission."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Life after OCI registration",
+        "cards": [
+          {
+            "title": "Address and occupation",
+            "text": "The ordinary FRRO registration exemption applies for any length of stay. An OCI holder normally resident in India must email the jurisdictional FRRO or FRO about changes in permanent address and occupation."
+          },
+          {
+            "title": "Special permissions",
+            "text": "Research, journalism, missionary activities and mountaineering are among the activities listed for advance permission. Check whether the proposed role or trip falls in a restricted category."
+          },
+          {
+            "title": "Property boundary",
+            "text": "The official parity provision for property excludes agricultural land, farmhouses and plantation property. Before buying a rural retirement home, establish its legal land classification with an independent lawyer."
+          },
+          {
+            "title": "A practical distinction",
+            "text": "An OCI card can remove repeat visa applications. It does not settle inheritance, voting, regulated practice, pensions or income tax. Obtain the applicable decision for each separately."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Return calendar for an NRI household",
+        "cards": [
+          {
+            "title": "Before resignation",
+            "text": "Download final pay records, employer pension statements and an overseas address history. Write down prior Indian visits across the past ten tax years. Check exit tax in the country you leave."
+          },
+          {
+            "title": "When booking travel",
+            "text": "Put passport and OCI details beside each itinerary. A spouse who remains abroad until the school year ends may have a different arrival date and tax outcome."
+          },
+          {
+            "title": "On settling",
+            "text": "Contact the bank about NRE, NRO and FCNR accounts. Keep its written advice and update the mobile number used for payments. Do this independently of the tax calculation."
+          },
+          {
+            "title": "At the March close",
+            "text": "Count actual presence by person and determine residence and RNOR for that year. The banking and tax examples in Chapter 7 explain why an April arrival can differ from a January arrival."
           }
         ]
       },
@@ -20104,6 +21510,28 @@
           {
             "title": "Mixed-status household",
             "text": "A spouse or child may have a different passport or no OCI registration. Establish an independent entry and stay basis for each traveller."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "A Kochi household choosing between renting and managed care should request a deposit schedule, room tariff and nights of assistance separately. The rupee comparison in Chapter 6 uses hypothetical quotes and includes no property purchase."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 123 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 24 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -20505,6 +21933,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "Your first April to March test should include earlier scouting visits. A permanent return and a visit by an overseas citizen can produce different results under the presence rules. Chapter 7 works through the prior-year tests."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -20676,6 +22126,28 @@
           {
             "title": "One decision at a time",
             "text": "Compare net proceeds of a sale before and after the move in both jurisdictions. Check local filing dates and obtain advice before triggering an irreversible withdrawal."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "At admission, confirm that the particular hospital branch participates in cashless settlement. Obtain estimates for procedures and exclusions. The regulator’s policyholder page and the senior cover exercise are separate starting points."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 43.9% of current health expenditure in India. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -21042,10 +22514,10 @@
     "emergency": "122 or 123",
     "police": "110",
     "fire": "122 or 123",
-    "visa": "Pensionado enquiries",
-    "residence": "Ask the migration institute for its pensionado and rentista requirements. Distinguish a pension for life from a variable investment withdrawal.",
-    "remote": "Ask for written confirmation before performing services from Guatemala. A visitor stamp is insufficient evidence of work rights.",
-    "check": "Travel within the CA-4 area can use a shared visitor allowance. Confirm your remaining time at the border.",
+    "visa": "Permanent pensionado or rentista",
+    "residence": "Guatemala’s permanent residence form asks for at least USD 1,250 monthly for the principal plus USD 300 per dependent. The source must meet the chosen category.",
+    "remote": "Pensionado and rentista are income-based routes. Establish separate work rights before planning local employment or foreign client work from Guatemala.",
+    "check": "The migration institute lists USD 25 to lodge and USD 400 for the principal status. The annual charge needs confirmation because the published page conflicts.",
     "cities": [
       {
         "name": "Antigua Guatemala",
@@ -21093,7 +22565,7 @@
       "Walk the cobbles from a potential home to the central park. Try the route again with a wheeled bag.",
       "A prebooked shuttle seat covers a local use case for the Antigua to Guatemala City road. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,200 monthly limit for one adult. This is a planning exercise. Price three comparable homes in Antigua Guatemala in GTQ and replace the rent allowance before committing.",
-      "Ask the migration institute for its pensionado and rentista requirements. Distinguish a pension for life from a variable investment withdrawal.",
+      "Guatemala’s permanent residence form asks for at least USD 1,250 monthly for the principal plus USD 300 per dependent. The source must meet the chosen category.",
       "Keep a calendar-year record and document any fixed business location. Obtain advice on the residence test and local source of work income even if your client pays abroad.",
       "Ambulance 122 or 123. Arrange evacuation cover for lake stays. Ask how a transfer to the capital would be paid.",
       "Join a Spanish conversation table or a local textile workshop with a named artisan in Antigua."
@@ -21109,6 +22581,42 @@
       "Tamales"
     ],
     "refs": [
+      {
+        "label": "IGM permanent residence directory",
+        "url": "https://extranjeria.igm.gob.gt/index.php/component/content/article/residencias-permanentes?catid=8"
+      },
+      {
+        "label": "IGM principal form 17",
+        "url": "https://extranjeria.igm.gob.gt/files/residencias/residencias-permanentes/17.Residencia-Permanente-para-rentistas-o-pensionados.pdf"
+      },
+      {
+        "label": "IGM dependant form 16",
+        "url": "https://extranjeria.igm.gob.gt/files/residencias/residencias-permanentes/16.Residencia-Permanente-para-rentistas-o-pensionados-Dependientes.pdf"
+      },
+      {
+        "label": "Immigration fee schedule",
+        "url": "https://extranjeria.igm.gob.gt/index.php/tarifario"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
@@ -21237,6 +22745,94 @@
       },
       {
         "chapter": 3,
+        "title": "Choosing a Guatemalan category",
+        "cards": [
+          {
+            "title": "Pensionado",
+            "text": "IGM identifies regular overseas payments for retirement, widowhood, disability or social security. Ask the paying institution to identify the benefit type, amount and frequency in a certificate."
+          },
+          {
+            "title": "Rentista",
+            "text": "The migration institute describes stable overseas income from investments, deposits, real estate or securities. A statement showing only the market value of a portfolio will not show recurring income."
+          },
+          {
+            "title": "Principal applicant",
+            "text": "The permanent residence form asks for at least USD 1,250 each month. A one-off sale of USD 15,000 has the same annual arithmetic but no evidence of continued payments."
+          },
+          {
+            "title": "Household choice",
+            "text": "Choose the principal with the most clearly documented qualifying source. Keep recurring rent separate from employment income. Use the form for the actual role in the application."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "How dependants change the test",
+        "cards": [
+          {
+            "title": "A couple",
+            "text": "The principal plus one dependant needs USD 1,550 per month on the published calculation. A USD 1,500 benefit clears the single-person figure but falls USD 50 short for this example."
+          },
+          {
+            "title": "Two dependants",
+            "text": "Add USD 600 to the principal threshold for USD 1,850 a month. Check each person’s eligibility before treating them as a dependant in the calculation."
+          },
+          {
+            "title": "Separate paperwork",
+            "text": "IGM provides a distinct dependent application. Bring relationship evidence and a file for each passport. A principal’s financial certificate does not replace the other applicant’s identity checks."
+          },
+          {
+            "title": "Exchange-rate margin",
+            "text": "A pension buying USD 1,600 today would buy USD 1,520 after a 5% fall. A couple relying on that pension would then miss the stated combined amount by USD 30."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Filing with Extranjería",
+        "cards": [
+          {
+            "title": "Choose the form by title",
+            "text": "Use the permanent residence directory and read the downloaded heading. Form 17 covers the principal pensionado or rentista and form 16 identifies dependants. Some link captions are ambiguous."
+          },
+          {
+            "title": "Criminal history",
+            "text": "The form calls for original criminal or police clearance. It describes options involving the country of origin, diplomatic offices and recent residence abroad. Match the certificate to your history."
+          },
+          {
+            "title": "Foreign documents",
+            "text": "Use the required apostille or legalisation. The form normally requires foreign documents issued within six months unless they carry a different validity. Schedule translation after authentication."
+          },
+          {
+            "title": "Evidence of entry",
+            "text": "If the passport lacks an entry stamp, the form describes a migration-control certificate to establish the entry. Preserve travel evidence while arranging that certificate."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Fees and the annual discrepancy",
+        "cards": [
+          {
+            "title": "Two initial items",
+            "text": "IGM’s category page lists USD 25 to lodge and USD 400 for permanent pensionado or rentista status. The resulting USD 425 is a principal-only illustration before translation or certification."
+          },
+          {
+            "title": "Avoid the general rate",
+            "text": "The separate tariff lists USD 700 for general permanent residence. It also lists the specific USD 400 pensionado or rentista category. Match your payment to the specific classification."
+          },
+          {
+            "title": "Annual fee warning",
+            "text": "The pensionado page mentions USD 40 in the explanation and USD 400 in another annual label. Ask IGM to issue a written payment order. Do not assume either annual figure in a long-term budget."
+          },
+          {
+            "title": "After approval",
+            "text": "Keep the status decision, fee receipts and registration details together. Ask the foreigner service about annual updates and travel absences before leaving for an extended period."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -21320,6 +22916,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "The specific IGM status fee is USD 400, compared with USD 700 under general permanent residence. The USD 300 difference is a filing classification issue. Neither figure should be included in rent or groceries."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 452 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 45 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -21633,6 +23251,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "Keep the dates of entry, the place where services are performed and any fixed business address together. Obtain a local ruling on residence rather than relying on a day count from a secondary summary alone."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -21738,6 +23378,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "For Panajachel, compare ambulance transfer by road with a plan starting from a boat-dependent village. Check whether the policy pays for a transfer to a private hospital in Guatemala City."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 57.2% of current health expenditure in Guatemala. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },
@@ -22082,10 +23744,10 @@
     "emergency": "911",
     "police": "911",
     "fire": "911",
-    "visa": "Pension and income evidence",
-    "residence": "Ask the migration directorate which residence application accepts your type of pension or regular income. Confirm dependent evidence before applying.",
-    "remote": "Request advice on work permission for overseas consulting. Keep any application for local employment separate.",
-    "check": "Track the shared CA-4 travel period across neighbouring member countries and obtain proof of entry.",
+    "visa": "Temporary pensionado or rentista",
+    "residence": "El Salvador uses different multiples of the current commerce and services minimum wage. Form F7 requires three for pensions. Form F8 requires four for rental or other qualifying income.",
+    "remote": "Both forms require a declaration about not undertaking paid work. Limited statutory exceptions do not amount to general permission to take remote contracts.",
+    "check": "The forms quote 45 working days for a complete request. The fee depends on the category, origin and duration.",
     "cities": [
       {
         "name": "San Salvador",
@@ -22133,7 +23795,7 @@
       "Compare a San Benito apartment with a quieter street in Santa Tecla. Time the journey to the same hospital.",
       "A booked shuttle seat covers a local use case for a coastal transfer to San Salvador. Compare two single rides a day with a pass for your travel dates. Include any card issue charge and zones outside the basic fare.",
       "Try a US$ 1,400 monthly limit for one adult. This is a planning exercise. Price three comparable homes in San Salvador in USD and replace the rent allowance before committing.",
-      "Ask the migration directorate which residence application accepts your type of pension or regular income. Confirm dependent evidence before applying.",
+      "El Salvador uses different multiples of the current commerce and services minimum wage. Form F7 requires three for pensions. Form F8 requires four for rental or other qualifying income.",
       "More than 200 consecutive days within a calendar year or having your main income source in El Salvador can matter for tax residence. Map contracts and actual work locations.",
       "Ambulance 911. Ask whether a private facility needs a deposit and how your insurer handles emergencies on the coast.",
       "Take a pupusa workshop in a group or attend an arts event in Suchitoto with a planned return ride."
@@ -22149,6 +23811,42 @@
       "Sopa de gallina"
     ],
     "refs": [
+      {
+        "label": "DGME F7 F8 F22 and F23 directory",
+        "url": "https://www.migracion.gob.sv/servicios/residencias-temporales/"
+      },
+      {
+        "label": "DGME permanent applications F33",
+        "url": "https://www.migracion.gob.sv/servicios/residencias-definitivas/"
+      },
+      {
+        "label": "Pensionado renewal form",
+        "url": "https://www.migracion.gob.sv/wp-content/uploads/2022/01/F.22-PRORROGA-RESIDENCIA-TEMPORAL-PARA-PENSIONADOS-V6.pdf"
+      },
+      {
+        "label": "Rentista renewal form",
+        "url": "https://www.migracion.gob.sv/wp-content/uploads/2022/01/F.23-PRORROGA-RESIDENCIA-TEMPORAL-PARA-RENTISTA-V6.pdf"
+      },
+      {
+        "label": "World Bank · Household consumption",
+        "url": "https://data.worldbank.org/indicator/NE.CON.PRVT.CD"
+      },
+      {
+        "label": "World Bank · Population",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL"
+      },
+      {
+        "label": "World Bank · Consumption purchasing power",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.PRVT.PP"
+      },
+      {
+        "label": "World Bank · Exchange rate",
+        "url": "https://data.worldbank.org/indicator/PA.NUS.FCRF"
+      },
+      {
+        "label": "World Bank · Out-of-pocket share",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS"
+      },
       {
         "label": "FCDO · Entry requirements",
         "url": "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements"
@@ -22281,6 +23979,94 @@
       },
       {
         "chapter": 3,
+        "title": "The two income formulas",
+        "cards": [
+          {
+            "title": "Pensionado under F7",
+            "text": "Document a permanent and stable monthly pension from abroad. Multiply the current monthly minimum wage for commerce and services by three. A wage from another industry gives the wrong threshold."
+          },
+          {
+            "title": "Rentista under F8",
+            "text": "Income from abroad must meet the permanent and stable test. Use four times the same sector wage. Ask the institution responsible for the income to confirm the source and amount."
+          },
+          {
+            "title": "A worked comparison",
+            "text": "At an illustrative wage of USD 400, the two floors would be USD 1,200 and USD 1,600. This is a formula illustration, not a statement of the wage in force. Recalculate on the filing date."
+          },
+          {
+            "title": "Which rule matters?",
+            "text": "A pension and a rental payment are different sources. If neither meets its own floor alone, obtain a classification decision before relying on a combined figure."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Documenting an application",
+        "cards": [
+          {
+            "title": "Overseas clearance",
+            "text": "The forms ask for original police or criminal clearance from the country of origin or where you lived during the previous two years before arriving in El Salvador."
+          },
+          {
+            "title": "Local clearance",
+            "text": "The checklist also requires Salvadoran police clearance after more than three months in the country or more than two entries during the last year. Count prior scouting trips."
+          },
+          {
+            "title": "Income and undertaking",
+            "text": "Obtain the original pension or income certificate and a sworn declaration before a Salvadoran notary covering source, amount and the undertaking on paid work."
+          },
+          {
+            "title": "Foreign-language evidence",
+            "text": "Authenticate or apostille overseas documents as appropriate and arrange Spanish translation. Match the passport spelling. Retain copies because the authority keeps submitted documents."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Filing fees and timing",
+        "cards": [
+          {
+            "title": "Pensionado fees",
+            "text": "F7 lists USD 70 for Central Americans and USD 140 for others for up to one year. The respective amounts for up to two years are USD 130 and USD 260."
+          },
+          {
+            "title": "Rentista fees",
+            "text": "F8 lists USD 70 and USD 140 respectively for up to one year. Do not assume the pensionado two-year option is available under F8. Verify the term on the payment order."
+          },
+          {
+            "title": "Calendar",
+            "text": "The two instructions state up to 45 working days for a complete file. Count working days separately from the visitor permission remaining on the passport."
+          },
+          {
+            "title": "Payment channel",
+            "text": "The foreigner office provides the payment order. Keep the receipt and a copy of your submission together. Consular authentication, police documents and notarial services add separate costs."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
+        "title": "Renewing or changing status",
+        "cards": [
+          {
+            "title": "Pension renewal",
+            "text": "The migration directory links F22 for renewal of temporary pensionado residence. Start with the current linked instructions and an updated certificate from the pension payer."
+          },
+          {
+            "title": "Rentista renewal",
+            "text": "F23 is the rentista extension. Keep records showing the overseas source remains stable. A sale of the asset paying the income can change the case."
+          },
+          {
+            "title": "Definitive residence",
+            "text": "The definitive directory links F33 for pensionado and rentista applicants. The form addresses temporary residents and continues to test income. A temporary approval is not automatic conversion."
+          },
+          {
+            "title": "Paid work",
+            "text": "F7 and F8 mention narrowly defined exceptions such as specialised public service or teaching. Secure a written decision on the specific role before counting wages in the family plan."
+          }
+        ]
+      },
+      {
+        "chapter": 3,
         "title": "A file for your first appointment",
         "cards": [
           {
@@ -22364,6 +24150,28 @@
           {
             "title": "Privacy",
             "text": "Watermark copies only when the recipient allows it. Keep original identity documents out of shared property chats. Use the authority’s published contact channel."
+          }
+        ]
+      },
+      {
+        "chapter": 4,
+        "title": "Local costs and national context",
+        "cards": [
+          {
+            "title": "A published price",
+            "text": "The F7 rate for a non-Central American is USD 140 for up to one year or USD 260 for up to two. The two-year amount averages USD 130 a year if granted for the full term. This excludes notary and police fees."
+          },
+          {
+            "title": "A second benchmark",
+            "text": "In 2024, consumption by households and non-profit institutions serving households worked out to about USD 378 per person per month. This includes imputed spending and people sharing homes. It is not a local rent quote."
+          },
+          {
+            "title": "How to compare",
+            "text": "For a broad household basket in 2024, the implied national price level was about 48 on a US base of 100. Imported medicines, furnished rentals and foreigner insurance can behave very differently."
+          },
+          {
+            "title": "How these were derived",
+            "text": "ReFIREly calculations from World Bank WDI. Divide annual household consumption in current dollars by population and twelve. Divide private consumption purchasing power parity by the annual exchange rate and multiply by 100."
           }
         ]
       },
@@ -22677,6 +24485,28 @@
       },
       {
         "chapter": 7,
+        "title": "Two countries, one tax year",
+        "cards": [
+          {
+            "title": "Residence test",
+            "text": "For the consecutive-day test use a continuous stay during a single calendar year. The main source of income can matter separately. Locate where the earning activity actually occurs."
+          },
+          {
+            "title": "Pension classification",
+            "text": "Separate public service, state social security, private annuity and investment withdrawals. Mark where each originates and where you first receive it. A move does not give every payment the same treatment."
+          },
+          {
+            "title": "Treaty review",
+            "text": "Find the agreement for the actual two jurisdictions and the year. Check the pension and government service articles separately. Keep evidence of tax paid before claiming a credit."
+          },
+          {
+            "title": "An illustration",
+            "text": "If the same income incurs 800 at source and 1,000 in the residence state, a fully available 800 credit would leave 200 there. Currency, filing deadlines and credit limits matter. This example assumes relief is available."
+          }
+        ]
+      },
+      {
+        "chapter": 7,
         "title": "From pension to local account",
         "cards": [
           {
@@ -22782,6 +24612,28 @@
           {
             "title": "One month later",
             "text": "Compare the bank statements with the amounts recorded on receipts. Separate refunds, exchange adjustments and fees before judging the monthly cost."
+          }
+        ]
+      },
+      {
+        "chapter": 8,
+        "title": "What patients pay",
+        "cards": [
+          {
+            "title": "Your local starting point",
+            "text": "Foreign travel guidance warns of limited public hospital capacity and possible advance payment. For a coastal address, price the transfer to a private hospital and check which deposit can be paid by card."
+          },
+          {
+            "title": "Interpreting coverage",
+            "text": "World Bank data for 2023 put direct household payments at 32.5% of current health expenditure in El Salvador. This system-wide figure is not the share you owe on a hospital invoice."
+          },
+          {
+            "title": "Two policy quotes",
+            "text": "Compare the annual premium plus the amount you would pay on one admission. A plan costing 900 with a 600 deductible can cost 1,500 before any co-payment. Use your own currency and policy terms."
+          },
+          {
+            "title": "Check the exclusions",
+            "text": "Request the benefit schedule for your age and conditions. Confirm whether rehabilitation, chronic prescriptions, dental work and transport are covered. Do not use a national average as an insurance quotation."
           }
         ]
       },

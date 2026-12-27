@@ -12,15 +12,32 @@ Taiwan uses a route accessibility exercise instead of comparable national ratios
 
 | Edition | Pages | Source links | Master SHA-256 |
 |---|---:|---:|---|
-| Hungary | 83 | 9 | 096e6e187231d8e2dd4cd2a3c8d253e123b52eba205ac7b5cb20c3bec07d55d0 |
-| Peru | 83 | 10 | cb9c5a9aa4cbbdb8f85f68971a48e88f27fc1eb3627ef4b09ac8574d3842f5db |
-| Czechia | 83 | 8 | a9456729f2bf882246f381af8bfb08436313fd888a6098298980345acb1bd07b |
-| Romania | 83 | 10 | a41a27ed5a13bc136ba6afbad42cc496183c2dcdbfd62058e2a7fd87eb9878bf |
-| Japan | 83 | 10 | c29cfaf2240b49e1beb8dc2f69f17e5aa26f9910ab89c8d6234306a56ae7bcca |
-| South Korea | 83 | 10 | eea28c23de48695d1af226edbcc62af77d2d66e880be2939862a5134e9547f7f |
-| Taiwan | 82 | 7 | d7e321b8ebf563f3eb7b735690281be4eab3182aa01d686d82d6e0df5098e276 |
-| India | 92 | 13 | 7a79e9137ecbce87d993afdb93babc82daf889e9e50eb3c89a0f129f13cfce4b |
-| Guatemala | 83 | 9 | 6833f563f6581cbbf4be260810e975959998465baf4d73c40a4d628a3ab2594a |
-| El Salvador | 83 | 10 | 9d609b0b9ac6a0fae2ae200234e9db8d37bdfa989dc5eff35dc5ed02af91b784 |
+| Hungary | 91 | 17 | 608d08bfa1a3f908e2f1ab8085384fc556776508b5e28d5c29ad7ca229575d05 |
+| Peru | 91 | 15 | 0107418facf2e297f4a949a7e4b404dbcbb16148a82dd39256da971bdca33d74 |
+| Czechia | 91 | 18 | b3f4ece5d0605b1ac9db91be51a86d7d30770ca9f890a4b620f7991616da6872 |
+| Romania | 91 | 18 | a267a847513b737a97d6a4c7a9f15645582cef480ba11397c7dfcaa02472bd84 |
+| Japan | 91 | 20 | b936a202318e4928013748842a2fb4e5d0b1f12bfc00ca6d62352776d15ccd51 |
+| South Korea | 91 | 18 | dffdfdc98c0cfb5886d2359344304953818666fdebcb91de7c67a1fb72d5bb70 |
+| Taiwan | 90 | 12 | 00a54ab15025e5b65ec18058ffa678eca3df33e14cf39c84f1711f7fd37700d8 |
+| India | 100 | 19 | 68c30dae333cd4378b8c75839494300b5c5da2492ed83df097c91482ae270fc7 |
+| Guatemala | 91 | 18 | 5fa769deb85cf71132ecd21934064cc7ec481ea5fe9e4409560cbde51f32e1d2 |
+| El Salvador | 91 | 19 | e35f104b1e70f24e1e42102b8c616d3fa226de3526199e509ebc78ccd5cfcb71 |
 
-Private page comparison covered 1,716 planning entries across ten countries and selected overview facts. Each Master passed chapter-destination, worksheet round-trip, text bounds, source notice and companion page-range checks.
+Private page comparison covered 1,996 planning entries across ten countries and selected overview facts. Each Master passed chapter-destination, worksheet round-trip, text bounds, source notice and companion page-range checks.
+
+## Research revision · 27 December 2026
+
+The new chapters use immigration authority documents or the responsible consular post in each of the ten destinations. Chapter 3 spans nine pages in nine guides, ten in India. The opening route summary and four local sections precede existing planning exercises. The new Visas tab renders these records for both personas. The guides use published tariffs where available. Their spending plans are still examples. Neither national household consumption nor relative price levels are market rents or private insurance prices.
+
+- Hungary · OIF Fehér Kártya and its fee schedule. KSH 11101 is a national milk benchmark.
+- Peru · Migraciones procedure updated June 2024. Refresh fee in the payment portal before a financial commitment.
+- Czechia · Entrepreneurship type D fee differs from the general rate. Excluded secondary cost tables from the Czech study site.
+- Romania · The D fee transition depends on submission for validation. The income formula requires the then-applicable national gross wage.
+- Japan · Separate digital and leisure tests. Do not conflate the two insurance and earnings requirements.
+- South Korea · The F-1-D case is for the Singapore mission. Do not extend its treatment to other filing jurisdictions.
+- Taiwan · Gold Card salary route and pricing use separate criteria. No World Bank country proxy.
+- India · Citizenship, OCI, FEMA and tax residence require separate assessment.
+- Guatemala · The IGM pensionado page contradicts itself on annual fees. Obtain a written tariff before entering an annual amount. Check domestic tax rules independently before using a day count.
+- El Salvador · Applications F7 and F8 and directory links. Index income to the commerce and services wage in force, not the hypothetical example.
+
+This revision does not certify every nationality, bilateral pension treatment, provider premium, local housing quote or inherited calculator. The [30-edition audit](audit30.md) is a risk screen, not authority-by-authority recertification. Hold sales of editions 31–40 pending review. Retain the existing public catalogue.

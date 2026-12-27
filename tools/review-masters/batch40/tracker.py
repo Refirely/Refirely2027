@@ -17,13 +17,13 @@ Taiwan uses a route accessibility exercise instead of comparable national ratios
 |---|---:|---:|---|
 """
 for k,r in d.items():
- f=P('Final')/(r['name']+'-Master-v1.0.pdf')
+ f=P('Revised')/(r['name']+'-Master-v1.0.pdf')
  h=hashlib.sha256(f.read_bytes()).hexdigest()
  log=P(k+'.run').read_text()
  assert '61 fields passed' in log and h in log
  pages=len(fitz.open(f))
- assert f"{k} {pages} {len(r['fieldGuide'])*4} []" in P('matched').read_text()
- assert k+' PASS' in P('verifiedlog').read_text()
+ assert f"{k} {pages} {len(r['fieldGuide'])*4} []" in P('newmatch').read_text()
+ assert k+' PASS' in P('reslog').read_text()
  s+=f"| {r['name']} | {pages} | {len(r['refs'])} | {h} |\n"
-s+='\nPrivate page comparison covered 1,716 planning entries across ten countries and selected overview facts. Each Master passed chapter-destination, worksheet round-trip, text bounds, source notice and companion page-range checks.\n'
+s+='\nPrivate page comparison covered 1,996 planning entries across ten countries and selected overview facts. Each Master passed chapter-destination, worksheet round-trip, text bounds, source notice and companion page-range checks.\n'
 P('../ref/ops/batch40-review.md').write_text(s)

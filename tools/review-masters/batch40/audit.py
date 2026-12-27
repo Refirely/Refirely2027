@@ -4,7 +4,7 @@ import fitz,json,re
 d=json.load(open('records.json'))
 out=Image.new('RGB',(1080,1540),'white')
 for i,(k,r) in enumerate(d.items()):
- p=P('Final')/(r['name']+'-Master-v1.0.pdf')
+ p=P('Revised')/(r['name']+'-Master-v1.0.pdf')
  if not p.exists():continue
  doc=fitz.open(p)
  ts=[page.get_text() for page in doc]

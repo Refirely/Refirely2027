@@ -454,3 +454,9 @@ The 30 local price checks passed at INR 499, USD 9.99 and EUR 9.99. Live prices 
 ## Private review for editions 31–40 · 27 December 2026
 
 [Ten v1.0 Masters and provenance](ops/batch40-review.md) prepared for approval. India has the NRI & FIRE edition. The private build passed ten page checks, 1,716 planning entries matched the PDF chapters, and the ten Masters passed link and form checks. Taiwan uses a local accessibility exercise where comparable population data was missing. Existing public catalogue unchanged. Await the owner's approval before deployment or sales.
+
+## Private research revision and 30-edition audit · 27 December 2026
+
+[Review record](ops/batch40-review.md) and [archived release audit](ops/audit30.md). All 30 archived Masters matched the recorded release hashes. This was a content screen. Follow up on mission coverage, household eligibility, treatment costs and local pricing before relying on prior claims. No changes to sales or hosting.
+
+Ten destination-sourced residence chapters now cover pages 11–19 (India 11–20). Private Vite build and ten browser checks passed, including visa cards, 1,996 planning entries, PDF links, companion page ranges and worksheet checks. Guatemala’s pensionado annual fee is disputed within IGM material. Private insurance and current city rents remain individual research items. These files are for review only. Added a commercial research standard and tools/check-research.py as a preliminary check.

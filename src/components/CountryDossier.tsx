@@ -1448,6 +1448,32 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             {/* TAB 2: VISA & RESIDENCY RULES */}
             {activeTab === 'visa' && (
               <div className="space-y-6">
+                {reviewedMaster && edition ? (
+                  <section data-residence-review className="space-y-5">
+                    <header className="rounded-3xl bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-6 sm:p-8 border border-indigo-100 shadow-sm">
+                      <span className="text-xs font-bold tracking-widest uppercase text-teal-800">{country.name} · {currentPersona === 'nomad' ? 'Remote work' : 'Retirement'} · 27 Dec 2026</span>
+                      <h2 className="my-3 text-2xl font-extrabold text-indigo-950">{edition.visa}</h2>
+                      <p className="text-sm leading-relaxed text-slate-700">{currentPersona === 'nomad' ? edition.remote : edition.residence}</p>
+                      <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+                        {[[currentPersona === 'nomad' ? 'Residence' : 'Working abroad',currentPersona === 'nomad' ? edition.residence : edition.remote],['Timing and conditions',edition.check],['Tax residence',edition.tax],['Short stays','Your passport and purpose determine visitor admission. Check the destination mission before booking a trial stay. A visitor stamp alone does not establish a right to work.']].map(([label,body]) =>
+                          <div key={label} className="rounded-2xl bg-white p-4 ring-1 ring-teal-100">
+                            <dt className="font-bold text-teal-800">{label}</dt><dd className="mt-1 text-sm leading-relaxed text-slate-700">{body}</dd>
+                          </div>)}
+                      </dl>
+                    </header>
+                    {edition.fieldGuide.filter(g => g.chapter === 3).map((group,i) =>
+                      <details key={group.title} open={i===0} className="border border-indigo-100 bg-white shadow-sm rounded-2xl p-5">
+                        <summary className="font-bold text-indigo-950 cursor-pointer">{group.title}</summary>
+                        <div className="mt-4 grid gap-5 sm:grid-cols-2">{group.cards.map(card =>
+                          <div key={card.title}><h3 className="font-semibold text-teal-800">{card.title}</h3><p data-residence-card className="mt-1 text-sm leading-relaxed text-slate-700">{card.text}</p></div>)}</div>
+                      </details>)}
+                    <div className="rounded-2xl bg-amber-50 p-5">
+                      <h3 className="font-bold text-amber-950">Official application resources</h3>
+                      <ul className="mt-2 flex flex-col gap-2">{edition.refs.filter(ref => /gov|gob|mzv|mae[.]ro|mofa|oif[.]|igi[.]|ociservices/.test(ref.url) && !ref.url.includes('gov.uk')).map(ref =>
+                        <li key={ref.url}><a href={ref.url} target="_blank" rel="noopener noreferrer" className="text-sm text-indigo-800 underline underline-offset-4">{ref.label} ↗</a></li>)}</ul>
+                    </div>
+                  </section>
+                ) : <>
                 {/* Primary Visa Card */}
                 <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 p-6 sm:p-8 shadow-sm">
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />
@@ -1707,6 +1733,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 {/* Short-Stay, Trial & Alternative Visa Pathways */}
                 <ShortTermVisaOptions country={country} />
 
+                </>}
                 {/* Cross-link to Healthcare Insurance & Relocation Hurdles FAQ */}
                 <div className="relative overflow-hidden bg-gradient-to-r from-teal-50/90 via-indigo-50/70 to-amber-50/80 border border-indigo-200/80 rounded-3xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />

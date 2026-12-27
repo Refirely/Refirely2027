@@ -1,6 +1,6 @@
 import fitz,re,json,subprocess,hashlib,sys
 from pathlib import Path as P
-out=P('Final');out.mkdir(exist_ok=True)
+out=P('Revised');out.mkdir(exist_ok=True)
 info=json.load(open('records.json'))
 notice='''ReFIREly Master v1.0 | Sources and reuse
 Illustrations generated for the ReFIREly project. Flag artwork via Flagpedia https://flagpedia.net/download
@@ -8,7 +8,7 @@ Foreign, Commonwealth & Development Office, travel advice and living abroad guid
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 World Bank, World Development Indicators. Population ages by sex (2024), indicators SP.POP.*.5Y and female share. Adapted into ratios by ReFIREly under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators
-World Bank WDI 2024. Urban population SP.URB.TOTL.IN.ZS, population aged 65+ SP.POP.65UP.TO.ZS, consumer price inflation FP.CPI.TOTL.ZG and internet use IT.NET.USER.ZS. Figures rounded by ReFIREly under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+World Bank WDI, CC BY 4.0. ReFIREly also derived monthly household consumption, price levels and direct healthcare shares from the series and years identified in chapters 4, 8 and 14. World Bank WDI 2024. Urban population SP.URB.TOTL.IN.ZS, population aged 65+ SP.POP.65UP.TO.ZS, consumer price inflation FP.CPI.TOTL.ZG and internet use IT.NET.USER.ZS. Figures rounded by ReFIREly under CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
 Planning amounts are illustrative assumptions, not market data.
 Linked sources remain with their respective publishers. No endorsement is implied.
 '''
