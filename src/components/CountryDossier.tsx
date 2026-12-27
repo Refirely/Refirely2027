@@ -1,3 +1,4 @@
+import {life,sexRatio} from '../data/lifestyle'
 import {listed,places} from '../data/shortlist'
 import insights from '../data/shortlistNotes.json'
 import {DestinationFit} from './DestinationFit'
@@ -1869,10 +1870,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         Females per 100 Males
                       </span>
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-violet-950 mt-1 block">
-                        {country.demographics.femalesPer100Males.toFixed(1)} : 100
+                        {sexRatio(country).toFixed(1)} : 100
                       </span>
                       <span className="text-[11px] text-violet-700 mt-0.5 block">
-                        Ratio {(country.demographics.femalesPer100Males / 100).toFixed(2)} F : 1 M
+                        Ratio {(sexRatio(country) / 100).toFixed(2)} F : 1 M
                       </span>
                     </motion.div>
 
@@ -1898,7 +1899,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         {destination?'Social life':indicator?.healthShare?'Dating and social life':'Dating Openness Score'}
                       </span>
                       <span className="font-mono tabular-nums text-2xl font-extrabold text-amber-950 mt-1 block">
-                        {destination?destination.guide[0]:indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
+                        {destination?life(country.id)?.dating:indicator?.healthShare?'Local context':country.demographics.datingRating+' / 5'}
                       </span>
                     </motion.div>
                   </div>
@@ -1925,6 +1926,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 <CountryLifestyleAndDatingSection country={country} />
 
                 {/* Nightlife & Adult Entertainment Section (with discreet toggle) */}
+                <details key={country.id}><summary className="font-bold cursor-pointer">I’m 18+ · Show local adult entertainment guidance</summary>
                 <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 p-6 sm:p-8 shadow-sm">
                   <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-400 via-rose-500 to-violet-600" />
                   <div className="flex items-center justify-between gap-4 mb-4">
@@ -1933,14 +1935,14 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         Nightlife, Venues &amp; Adult Entertainment
                       </h3>
                       <span className="text-xs text-slate-500">
-                        Empirical regulatory status and entertainment density
+                        Editorial guidance. Confirm current local rules.
                       </span>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-pulse" />
-                        Full Details Always Visible
+                        18+ guidance
                       </span>
                     </div>
                   </div>
@@ -1990,6 +1992,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     </div>
                   </div>
                 </div>
+                </details>
               </div>
             )}
 

@@ -371,3 +371,6 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 
 ### 2026-12-27 · Private comparison A–E
 Implemented nine-factor profiles for 15 destinations and updated methodology and PDF templates on review branch only. Retirement 14 ranked, remote work 11. Reviewed browser ordering, mobile layout, TypeScript and private build. Three Master samples passed links, fields and contents checks. See ops/ranking-review.md for source and publication limitations. Owner approval pending. Live revision unchanged.
+
+### 2026-12-27 · Lifestyle private review
+15 countries, 14 preference views, six demographic bands. Core model untouched. Local checks passed for ties, missing retirement route, zero weights, age independence and PDF navigation and fields across three samples. Source and editorial limitations in ops/ranking-review.md. Owner review pending. No deployment, checkout, permissions or live PDF changes.

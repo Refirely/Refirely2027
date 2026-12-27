@@ -1,3 +1,4 @@
+import {life,sexRatio} from '../data/lifestyle'
 import {places} from '../data/shortlist'
 import {reviewPlans} from '../data/reviewBudgets';
 import {six} from '../data/sixReviews'
@@ -164,6 +165,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
 
   // Clean, understated secondary metric line that adapts to active sort without loud boxes
   const renderKeySummaryRow = () => {
+    if(ranked && sortBy==='dating-nightlife-desc') return <p className="text-xs text-slate-700">Meeting people · {life(country.id)?.dating} / Nightlife · {life(country.id)?.night}</p>
     if (ranked && ['travel-leisure-desc','dating-nightlife-desc'].includes(sortBy)) return <p className="text-xs text-slate-700">{ranked.guide[sortBy==='travel-leisure-desc'?6:4]}</p>
     if (sortBy === 'travel-leisure-desc') {
       return (
@@ -204,7 +206,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
             <span>Female Ratio</span>
           </span>
           <span className="font-mono tabular-nums font-semibold text-slate-800 shrink-0">
-            {country.demographics.femalesPer100Males.toFixed(1)}♀ : 100♂
+            {sexRatio(country)?sexRatio(country).toFixed(1)+' per 100 men':'Unavailable'}
           </span>
         </div>
       );

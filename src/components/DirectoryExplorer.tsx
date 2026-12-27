@@ -1,3 +1,4 @@
+import {LifeExplore} from "./LifeExplore"
 import {RankingBoard} from './DestinationFit'
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
@@ -1297,13 +1298,6 @@ export const DirectoryExplorer: React.FC = () => {
                       )}
                     </div>
 
-                    <div className="flex items-center gap-2">
-                      <HeartHandshake className="w-3.5 h-3.5 text-violet-600" />
-                      <span className="text-[11px] text-slate-600 font-semibold">Dating &amp; Lifestyle Dynamics:</span>
-                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-violet-100 text-violet-900 border border-violet-200 shadow-2xs">
-                        Active &amp; Visible Everywhere
-                      </span>
-                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -1399,6 +1393,7 @@ export const DirectoryExplorer: React.FC = () => {
           </motion.div>
         )}
 
+        <details className="mb-6 rounded-3xl bg-gradient-to-r from-teal-50 via-indigo-50 to-rose-50 p-4"><summary className="cursor-pointer font-bold text-indigo-950">Explore social life, dating and demographics</summary><LifeExplore allowed={filteredCountries.map(c=>c.id)}/></details>
         <details className="mb-7 rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-4">
           <summary className="cursor-pointer font-bold text-indigo-950">Rank 15 destinations by budget, healthcare or remote work</summary>
           <RankingBoard/>

@@ -1,3 +1,4 @@
+import {social,sexRatio} from '../data/lifestyle'
 import { ClimateCategory, Country, Persona, UserProfile, UserFinancialPortfolio } from '../types';
 import { getCountryNomadProfile } from '../data/countryNomadProfiles';
 import { getCountryTravelLeisureScore } from '../data/countryTravelMobility';
@@ -354,15 +355,9 @@ function scorePriorityForCountry(country: Country, priority: FreedomPriorityId, 
     case 'sunny-desc':
       return Math.max(0, Math.min(100, (country.climate.annualSunnyDays / 320) * 100));
     case 'dating-nightlife-desc':
-      return Math.max(
-        0,
-        Math.min(
-          100,
-          ((country.demographics.datingRating + country.adultEntertainment.nightlifeScore) / 10) * 100
-        )
-      );
+      return social(country)
     case 'female-ratio-desc':
-      return Math.max(0, Math.min(100, ((country.demographics.femalesPer100Males - 85) / 35) * 100));
+      return Math.max(0, Math.min(100, ((sexRatio(country) - 85) / 35) * 100));
     case 'zero-tax':
       return isTerritorialOrZeroTax(country) ? 98 : 42;
     case 'climate-mediterranean':

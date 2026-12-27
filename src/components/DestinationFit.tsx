@@ -1,3 +1,4 @@
+import {LifeMethod,LifeDetails} from "./LifeExplore"
 import React,{useState} from 'react'
 import {ArrowUpRight,ChevronDown,Globe2,HeartPulse,Laptop,Wallet,Compass} from 'lucide-react'
 import {ordered,places,priorities,themes,type Place} from '../data/shortlist'
@@ -9,7 +10,7 @@ const images=import.meta.glob<string>('../assets/dossier-covers/*.webp',{eager:t
 const cover=(id:string)=>images['../assets/dossier-covers/'+id+'.webp']
 const count=(i:number)=>places.filter(x=>x.places[i]).length
 export function FitMethod(){
- return <section className="rf-method"><h3>How the comparison works</h3>
+ return <section className="rf-method"><h3>How the comparison works</h3><LifeMethod/>
  <p>Compare 15 destinations. Each profile uses nine factors and one of the two residence routes. A missing route leaves that profile unranked. It does not imply ineligibility. Rankings can change when the comparison set changes.</p>
  <div className="rf-notes">{priorities.slice(2).map(([title,,desc],i)=><div key={title}><b>{title}</b><p>{desc}</p><small>Retiree {[20,20,15,15,0,5,10,5,5,5][i]}% · Nomad {[20,10,15,0,15,20,8,4,4,4][i]}%</small></div>)}</div>
  <p>For each factor, 60% comes from a fixed benchmark and 40% from the share of other rated destinations it outranks, counting peers tied with it halfway. Ties share a position. Only the fixed benchmark determines the description, from Exceptional through Excellent, Very good, Good with considerations and Requires careful planning.</p>
@@ -30,7 +31,7 @@ function Details({d}:{d:Entry}){
 }
 export function DestinationFit({id}:{id:Place}){
  const d=places.find(x=>x.id===id)!
- return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
+ return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><LifeDetails id={id}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
 }
 export function RankingBoard(){
  const [lens,setLens]=useState(0),[selection,pick]=useState<Place|null>(null)

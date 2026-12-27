@@ -1,3 +1,4 @@
+import {life,sexRatio} from '../data/lifestyle'
 import {six} from '../data/sixReviews'
 import React, { useState, useMemo, useEffect } from 'react';
 import { CommerceContext } from './CommerceContext';
@@ -1396,7 +1397,7 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Females per 100 Males (F:M Ratio)</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
-                        {m.country.demographics.femalesPer100Males.toFixed(1)} / 100 ({(m.country.demographics.femalesPer100Males / 100).toFixed(2)}:1)
+                        {sexRatio(m.country).toFixed(1)} / 100 ({(sexRatio(m.country) / 100).toFixed(2)}:1)
                       </td>
                     ))}
                   </tr>
@@ -1411,10 +1412,10 @@ export const CompareStudio: React.FC = () => {
                   </tr>
 
                   <tr>
-                    <td className="py-3 px-4 font-medium text-slate-900">Dating Openness Rating</td>
+                    <td className="py-3 px-4 font-medium text-slate-900">Meeting people</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
-                        {m.country.demographics.datingRating} / 5
+                        {life(m.country.id)?.dating??'See country guide'}
                       </td>
                     ))}
                   </tr>
@@ -1442,25 +1443,16 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Nightlife Vibrancy</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-medium text-slate-800">
-                        {m.country.adultEntertainment.nightlifeVibrancy} ({m.country.adultEntertainment.nightlifeScore}/5)
+                        {life(m.country.id)?.night??m.country.adultEntertainment.nightlifeVibrancy}
                       </td>
                     ))}
                   </tr>
 
                   <tr>
-                    <td className="py-3 px-4 font-medium text-slate-900">Adult Entertainment Score</td>
+                    <td className="py-3 px-4 font-medium text-slate-900">Adult entertainment</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-800">
-                        {m.country.adultEntertainment.adultEntertainmentScore} / 5
-                      </td>
-                    ))}
-                  </tr>
-
-                  <tr>
-                    <td className="py-3 px-4 font-medium text-slate-900">Regulatory Framework</td>
-                    {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600">
-                        {m.country.adultEntertainment.legalStatus}
+                        <details><summary>I’m 18+ · Show guidance</summary>{life(m.country.id)?.adult} · {m.country.adultEntertainment.legalStatus}</details>
                       </td>
                     ))}
                   </tr>

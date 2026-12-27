@@ -1,3 +1,4 @@
+import {social,sexRatio} from '../data/lifestyle'
 import React, { useState, useEffect, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -1321,13 +1322,9 @@ export const ScoutHopPlanner: React.FC = () => {
             return diff !== 0 ? diff : a.nomadProfile.remoteWorkVisaIncomeUSD - b.nomadProfile.remoteWorkVisaIncomeUSD;
           }
           case 'dating-nightlife-desc':
-            return (
-              b.country.adultEntertainment.nightlifeScore +
-              b.country.demographics.datingRating -
-              (a.country.adultEntertainment.nightlifeScore + a.country.demographics.datingRating)
-            );
+            return social(b.country)-social(a.country)
           case 'female-ratio-desc':
-            return b.country.demographics.femalesPer100Males - a.country.demographics.femalesPer100Males;
+            return sexRatio(b.country)-sexRatio(a.country)
           case 'healthcare-desc':
             return b.country.lifestyle.healthcareScore - a.country.lifestyle.healthcareScore;
           case 'travel-leisure-desc':

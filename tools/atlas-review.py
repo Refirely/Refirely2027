@@ -161,8 +161,27 @@ def build(entries):
   if i==8:article(i,'Getting urgent help',blocks(data['countryEmergencyHelp'],'Emergency help'))
   if i==10:article(i,'Solo travel',blocks(data['countrySoloFemaleTravel'],'Solo travel'))
   if i==11:
+   life=data.get('life')
+   if life:
+    ignore.update(['datingRating','nightlifeScore','adultEntertainmentScore','femalesPer100Males','youngPopulationPercent'])
+    start(11,'Social life')
+    heading('Finding your circle','A first week in '+fit['city']+'. These are suggested outings. National demographics do not tell you who is single or interested in dating.')
+    steps(198,[('Meeting people',life['meet']),('A relaxed pace for later life',life['mature']),('After dark  /  '+life['night'],life['evening']+'. '+fit['guide'][5])],step=80)
+    txt(46,460,'Women per 100 men',18,navy,'Display')
+    for j,(age,r) in enumerate(zip(['All ages','25–34','35–44','45–54','55–64','65+'],life['ratios'])):
+     y=482+j*32
+     txt(46,y+11,age,11,ink,'Bold')
+     box(146,y,340,12,'#E9EFF2',5)
+     box(146,y,2*r,12,palette[j%4][0],5)
+     box(345,y-2,2,16,navy,0)
+     txt(558,y+11,'%.1f'%r,12,navy,'Bold','right')
+    txt(46,691,'Vertical line = equal numbers. National figures for 2024, rounded.',11,ink,'Body')
+    txt(46,718,'World Bank WDI  /  SP.POP.TOTL.FE.ZS and five-year age shares by sex.',10,muted,'Body')
+    txt(46,738,'Adapted by ReFIREly under CC BY 4.0. Evening labels are editorial estimates.',10,muted,'Body')
+    txt(46,772,'Meet in public, arrange your own transport and decline requests for money.',11,navy,'Bold')
+    end()
    article(i,'Dating and relationships',pairs(population=c['demographics'],dating=data['countryDatingAndLifestyle']))
-   article(i,'Nightlife and adult entertainment',blocks(c['adultEntertainment'],'Evening plans'))
+   article(i,'Nightlife and adult entertainment',blocks(c['adultEntertainment'],'Evening plans') if data.get('adultOptIn') else pairs(evening=life['evening'] if life else c['adultEntertainment']['nightlifeVibrancy'],safety='Confirm opening hours and a safe ride home. Adults can opt into the separate 18+ local guidance.'))
  section(12,'Questions before you move','Practical questions from the country guide',blocks(data['countryFaqs'],'Questions'))
  for i in range(5):form(i)
  refs=data['countryDossierDetails']['references'] if extra or clearing else data['countryDossierDetails']['references']+[dict(domain='Further reading',title=r['label'],url=r['url']) for r in review.get('refs',[])]

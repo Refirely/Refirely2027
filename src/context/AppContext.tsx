@@ -1,3 +1,4 @@
+import {social,sexRatio} from '../data/lifestyle'
 import {mergeResearch,researchOrigin} from '../utils/countryResearch';
 import editionHistory from '../data/editionHistory.json';
 import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
@@ -6357,15 +6358,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return a.visa.minimumIncomeUSD - b.visa.minimumIncomeUSD;
     }
     if (sortBy === 'female-ratio-desc') {
-      return (b.demographics.femalesPer100Males || 100) - (a.demographics.femalesPer100Males || 100);
+      return sexRatio(b)-sexRatio(a)
     }
     if (sortBy === 'dating-nightlife-desc') {
-      const scoreA = (a.demographics.datingRating || 0) + (a.adultEntertainment.nightlifeScore || 0);
-      const scoreB = (b.demographics.datingRating || 0) + (b.adultEntertainment.nightlifeScore || 0);
-      if (scoreB !== scoreA) return scoreB - scoreA;
-      const adultDiff = (b.adultEntertainment.adultEntertainmentScore || 0) - (a.adultEntertainment.adultEntertainmentScore || 0);
-      if (adultDiff !== 0) return adultDiff;
-      return (b.demographics.youngPopulationPercent || 0) - (a.demographics.youngPopulationPercent || 0);
+      return social(b)-social(a)||a.name.localeCompare(b.name)
     }
     if (sortBy === 'dnv-friendly') {
       const pA = getCountryNomadProfile(a);

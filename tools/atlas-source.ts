@@ -1,3 +1,4 @@
+import life from '../src/data/life.json'
 import {places} from '../src/data/shortlist'
 import {reviewPlans} from '../src/data/reviewBudgets'
 import {INITIAL_COUNTRIES} from '../src/data/countries'
@@ -30,4 +31,6 @@ import {getCountryNomadProfile} from '../src/data/countryNomadProfiles'
 data.countryNomadProfiles=getCountryNomadProfile(c)
 data.review=reviewPlans[c.id]
 data.fit=places.find(x=>x.id===c.id)
+data.life=life[c.id as keyof typeof life]
+data.adultOptIn=process.argv.includes("--adult-guidance")
 console.log(JSON.stringify(data))
