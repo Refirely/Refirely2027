@@ -686,7 +686,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     },
   ];
 
-  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(id);
+  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(id);
   if(review){
     taxRulesMatrix.splice(0,taxRulesMatrix.length,...[
       ['Pensions','Identify the payer','Separate public service pensions from private plans. Compare source taxation, local rules and any treaty relief.'],
@@ -788,16 +788,16 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     inboundRemittanceTaxedVerdict: review||pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
     inboundRemittanceExplanation: review||pt?transferNote:inboundRemittanceExplanation,
     localTaxIdName,
-    depositInsuranceLimit:['mexico','costa-rica','panama','italy','ecuador','france'].includes(id)?'Verify the institution, covered account type, currency and current protection limit before transferring savings.':depositInsuranceLimit,
-    centralBankReportingThreshold:['mexico','costa-rica','panama','italy','ecuador','france'].includes(id)?'Ask both banks for source-of-funds documentation and reporting rules for this payment.':centralBankReportingThreshold,
+    depositInsuranceLimit:['mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(id)?'Verify the institution, covered account type, currency and current protection limit before transferring savings.':depositInsuranceLimit,
+    centralBankReportingThreshold:['mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(id)?'Ask both banks for source-of-funds documentation and reporting rules for this payment.':centralBankReportingThreshold,
     averageMonthlyFxCostOn3000USD: 148,
     fintechCostOn3000USD: 16,
-    banks:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(id)?banks.map(b=>({...b,
+    banks:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(id)?banks.map(b=>({...b,
       atmAndWireHighlights:'Confirm current transfer fees, cash withdrawal limits and third-party ATM fees in the account terms.',
       bestForRetirees:'Check eligibility by residence and available currencies before moving a pension payment.'
     })):banks,
     accountOpeningChecklist:review?['Request the bank’s current eligibility checklist.', 'Bring valid identification and accepted proof of address.', 'Ask which local tax ID and residence documents apply.', 'Prepare source-of-funds and tax residence evidence.', 'Confirm fees and remote access before funding the account.']:accountOpeningChecklist,
-    remittanceChannels:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(id)?remittanceChannels.map(c=>({
+    remittanceChannels:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(id)?remittanceChannels.map(c=>({
       ...c,transferFeeStructure:'Request an itemised fee quote for this route.',fxSpreadPercent:'Compare the quoted rate to a same-time mid-market rate.',
       typicalCostOn3000USD:'Quote required',settlementSpeed:'Check cut-off times, weekends and any compliance review.',
       idealUseCase:'Compare the final amount received after all fees.',proTip:'Check account eligibility and transfer limits before sending funds.'

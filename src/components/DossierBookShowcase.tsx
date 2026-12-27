@@ -275,7 +275,7 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
 
           {/* Cover Center/Bottom Editorial Typography */}
           <div className="relative z-10 px-4 pb-4 pt-6 flex flex-col justify-end space-y-2 mt-auto">
-            {badgeText && (
+            {badgeText && badgeText !== 'On sale' && (
               <div className="mb-0.5">
                 <span className="inline-block px-2 py-0.5 rounded bg-amber-300 text-slate-950 text-[9px] font-black uppercase tracking-[0.12em] shadow-sm">
                   {badgeText}
@@ -297,14 +297,16 @@ export const DossierBookShowcase: React.FC<DossierBookShowcaseProps> = ({
             >
               {country.name}
             </h3>
-            <p
-              className={`text-slate-100/90 leading-snug line-clamp-2 ${
-                isStandalone ? 'text-[11px]' : 'text-[10px]'
-              }`}
-            >
-              {coverSubtitle ||
-                `Complete Retirement, Visa, Tax, Healthcare & Cost Guide`}
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className={`min-w-0 text-slate-100/90 leading-snug line-clamp-2 ${
+                coverSubtitle === 'Master Edition' ? 'text-[9px] font-medium' : isStandalone ? 'text-[11px]' : 'text-[10px]'
+              }`}>
+                {coverSubtitle || 'Complete Retirement, Visa, Tax, Healthcare & Cost Guide'}
+              </p>
+              {badgeText === 'On sale' && (
+                <span className="shrink-0 rounded-full bg-teal-100/90 px-1.5 py-0.5 text-[8px] font-semibold leading-none text-teal-950">On sale</span>
+              )}
+            </div>
 
             {/* Quiet footer stripe inside the cover */}
             <div className="pt-2.5 mt-1 border-t border-white/20 flex items-center justify-between gap-2 text-[9px] font-semibold text-slate-200/95">

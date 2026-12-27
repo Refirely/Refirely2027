@@ -4,6 +4,7 @@ import json,sys
 src=Path('tools/portugal-atlas.py').read_text()
 cid=json.load(open(sys.argv[1]))['country']['id']
 if cid=='costa-rica':src=src.replace('data=json.load(open(sys.argv[1]))',"data=json.loads(open(sys.argv[1]).read().replace('₡','CRC'))")
+if cid in ('philippines','vietnam'):src=src.replace("'malaysia':2","'philippines':2,'malaysia':2").replace("data=json.load(open(sys.argv[1]))","data=json.loads(open(sys.argv[1]).read().replace('₱','PHP ').replace('₫','VND '))")
 extra=json.load(open('src/data/sixReviews.json')).get(cid)
 name=cid.replace('-',' ').title()
 currency=extra['currency'] if extra else {'spain':'EUR','colombia':'COP','malaysia':'MYR','greece':'EUR','thailand':'THB'}[cid]
@@ -51,7 +52,7 @@ if extra:
  ignore.update(['groceriesIndex','minimumIncomeUSD','remoteWorkVisaIncomeUSD','allowedToWork','processingMonths'])
 ignore.difference_update(['typicalCostUSD','incomeThresholdUSD','rating','type','severity','category'])
 if extra:ignore.add('incomeThresholdUSD')
-clearing=cid in ('colombia','greece','malaysia','mexico','costa-rica','panama','italy','ecuador','france')
+clearing=cid in ('colombia','greece','malaysia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines')
 if clearing:
  ignore.update(['travelMedicalInsuranceRecommendation','powerAndBackupStability','minimumIncomeUSD','incomeThresholdUSD','remoteWorkVisaIncomeUSD','averageMonthlyFxCostOn3000USD','fintechCostOn3000USD','refNum','verifiedInternetMbps','safetyRating','walkabilityScore','youngPopulationPercent','medianAge'])
 if clearing:
@@ -110,7 +111,7 @@ def build(entries):
  def section(i,title,desc,arr):
   article(i,title,arr,desc,desc)
  section(2,'Getting your bearings','Climate, local life and a shortlist of cities',pairs(overview=c['overview'],capital=c['capital'],language=c['language'],currency=c['currency'],climate=c['climate'],localLife=c['lifestyle'],advantages=c['pros'],tradeOffs=c['cons'],cities=c['topCities']))
- if clearing:article(2,'National indicators',pairs(healthSpending=review['healthShare']+' of current health expenditure was paid out of pocket by households in 2023. Your bill depends on treatment and cover. This figure does not measure hospital quality.',personalSafety=review['homicideRate']+' intentional homicides per 100,000 residents in 2023. This national measure cannot predict safety for a particular neighbourhood or a solo traveller.',sources='WHO and UNODC via World Bank World Development Indicators. SH.XPD.OOPC.CH.ZS and VC.IHR.PSRC.P5. Rounded by ReFIREly. CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'))
+ if clearing:article(2,'National indicators',pairs(healthSpending=review['healthShare']+' of current health expenditure was paid out of pocket by households in 2023. Your bill depends on treatment and cover. This figure does not measure hospital quality.',personalSafety='No recent homicide observation in this series. Check current district and route advice.' if cid=='vietnam' else review['homicideRate']+' intentional homicides per 100,000 residents in '+('2022' if cid=='indonesia' else '2023')+'. This national measure cannot predict safety for a particular neighbourhood or a solo traveller.',sources='WHO and UNODC via World Bank World Development Indicators. SH.XPD.OOPC.CH.ZS and VC.IHR.PSRC.P5. Rounded by ReFIREly. CC BY 4.0 · https://creativecommons.org/licenses/by/4.0/'))
  section(3,'Entry and residence','Visas, eligibility and permitted activities',pairs(residence=c['visa'],entryOptions=data['visas'],ageRules=data['countryDossierDetails'].get('ageEligibilityGuide',[])))
  special('Retirement and FIRE','These examples use the country budget for one adult. They exclude tax, portfolio fees and changes in purchasing power.',4,'Monthly expenses, annual spending and savings targets')
  stats(204,[('Month',money(single),'Single adult'),('Year',money(single*12),'Twelve months'),('Stress test',money(single*13.2),'Annual cost plus 10%')])

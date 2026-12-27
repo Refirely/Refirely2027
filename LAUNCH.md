@@ -355,3 +355,7 @@ Public country pages updated on Firebase a6cf623ad9fb36a1. Both domains checked.
 - Owner approved all three. Firestore production publication revision 2 at 03:08:31 UTC on existing Firebase b94de71d27515ea9. Standard read permission reused. No IAM change.
 - Only the review label changed in Master text. All 9 private object downloads matched digests and rejected anonymous downloads. All six public sample endpoints matched release files. Live checkout enabled, catalogue amounts INR 999 / USD 17.49 / EUR 17.49, guest offers 401. No payment or paid entitlement test.
 - Editorial follow-up for future editions. Food chapters run 13 pages in Portugal, 10 in Italy and 5 in France and Ecuador. Review depth of local dishes, markets and allergies. Keep all 14 chapters without enforcing equal page counts.
+
+### 27 December 2026 • store covers and Southeast Asia
+- Published approved teal sale marker on shared store covers and updated Indonesia, Vietnam and Philippines country guides. Firebase e820500c6b80ada5. All 16 site, bundle and artwork checks passed across both domains. No new checkout products.
+- Private Masters Indonesia 84 pages, Vietnam 84 and Philippines 83. Each passed 14 chapter links, 35 bookmarks, 55 reopened worksheet fields and synced companion contents. Final review and rights signoff pending. See [research and limitations](ops/indonesia-vietnam-philippines.md).

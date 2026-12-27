@@ -584,7 +584,7 @@ const CURATED_SOLO_FEMALE_PROFILES: Record<string, CuratedSoloFemaleSeed> = {
     nightWalkabilityDetail:
       'Da Nang’s An Thuong / My An beach district, Hoi An Old Town, and Hanoi’s West Lake / Hoan Kiem stay friendly and bright at night. Sidewalks can be blocked by parked motorbikes, forcing walkers onto lit street edges.',
     rideshareDetail:
-      'Grab and Xanh SM (VinFast electric taxis) are super affordable ($1–$3 trips), clean, and widely preferred over unknown street cabs.',
+      'Check the fare in the ride app and compare the vehicle plate and driver name with the booking before boarding.',
     rideshareApps: [
       {
         appName: 'Grab (GrabCar)',
@@ -732,7 +732,7 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
   const primaryApp = transit.rideHailingAndTaxis[0] || 'Uber / Official App';
   const secondaryApp = transit.rideHailingAndTaxis[1] || 'Official Radio Taxi';
 
-  const addressCheck = ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id);
+  const addressCheck = ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id);
   const nightScore = Math.min(96, Math.max(48, Math.round((sf.femaleSafetyScore + country.lifestyle.walkabilityScore) / 2)));
   let nightVerdict: SoloFemaleCountryProfile['nightWalkabilityVerdict'] = 'Safe in Illuminated Central Zones';
   if (nightScore >= 88) nightVerdict = 'High Comfort After Dark';

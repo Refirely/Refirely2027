@@ -106,5 +106,32 @@
     "diamond",
     "Paris and the Seine",
     "From the Dordogne to the Mediterranean"
+  ],
+  "indonesia": [
+    "#164E45",
+    "#227763",
+    "#E0F4EE",
+    "#FFD07C",
+    "leaf",
+    "Lake Bratan, Bali",
+    "From temple lakes to university towns"
+  ],
+  "vietnam": [
+    "#663325",
+    "#994F26",
+    "#FFEBDD",
+    "#FFD07C",
+    "fan",
+    "Hội An riverside",
+    "Lantern streets and coastal cities"
+  ],
+  "philippines": [
+    "#163D60",
+    "#027682",
+    "#E3F6F6",
+    "#FFD07C",
+    "sun",
+    "El Nido, Palawan",
+    "Island living and city connections"
   ]
 }

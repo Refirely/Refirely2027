@@ -45,6 +45,11 @@ function estimateQuickPageCount(countryId: string): number {
   return 36;
 }
 
+function hasSalePrice(product: ResolvedDossierProduct, currency: DossierCurrency) {
+  const {base, effective} = product.prices[currency];
+  return product.accessMode === 'paid_premium' && effective > 0 && effective < base;
+}
+
 const StorefrontBookCard: React.FC<{
   product: ResolvedDossierProduct;
   release?: Release;
@@ -55,7 +60,6 @@ const StorefrontBookCard: React.FC<{
   const { country } = product;
 
   const priceInfo = product.prices[currency];
-  const freeAccess = product.accessMode === 'public_free' || product.accessMode === 'registered_free';
   const isPaidHolding =
     product.accessMode === 'paid_premium' && !priceInfo.isFree && !product.isCheckoutReady;
 
@@ -72,13 +76,7 @@ const StorefrontBookCard: React.FC<{
       ? 'View edition'
       : 'Preview edition';
 
-  const badgeText = release ? 'Master edition' :
-    product.badge ||
-    (!freeAccess && priceInfo.hasPromoDiscount && priceInfo.promoLabel
-      ? priceInfo.promoLabel
-      : product.featured
-      ? 'Featured'
-      : undefined);
+  const onSale = hasSalePrice(product, currency);
 
   const floatDelay = (index % 6) * 0.28;
 
@@ -92,8 +90,8 @@ const StorefrontBookCard: React.FC<{
           variant="shelf"
           onOpenEdition={onOpen}
           releaseVersion={release?.version}
-          coverSubtitle={release ? 'Master' : product.editionLabel}
-          badgeText={badgeText}
+          coverSubtitle={product.tierId === 'master' ? 'Master Edition' : product.editionLabel}
+          badgeText={onSale ? 'On sale' : product.tierId === 'master' ? undefined : product.badge || (product.featured ? 'Featured' : undefined)}
           floatDelay={floatDelay}
         />
 
@@ -107,7 +105,7 @@ const StorefrontBookCard: React.FC<{
       {/* Minimal Bookshop Caption Underneath: Price & Action Only */}
       <div className="mt-3.5 w-full max-w-[232px] space-y-2">
         <div className="flex flex-wrap items-baseline justify-center gap-2 tabular-nums">
-          {!freeAccess && priceInfo.hasPromoDiscount && priceInfo.base > priceInfo.effective && (
+          {onSale && (
             <s className="text-sm font-semibold text-slate-500">
               <span className="sr-only">Regular price </span>
               {release ? money(release.regular,currency) : formatDossierPrice(priceInfo.base, currency)}
@@ -118,7 +116,7 @@ const StorefrontBookCard: React.FC<{
           </strong>
         </div>
 
-        <p className="text-xs text-slate-600 font-medium">{release?'Master · '+release.pages+' pages':product.editionLabel} · Digital PDF</p>
+        <p className="text-xs text-slate-600 font-medium">{release?release.pages+' pages':product.editionLabel} · Digital PDF</p>
         {!release && isPaidHolding && (
           <p className="text-[10px] font-semibold text-amber-700 flex items-center justify-center gap-1">
             <Lock className="w-2.5 h-2.5" />
@@ -377,7 +375,8 @@ export const DossiersStorefrontPage: React.FC = () => {
                   variant="cover"
                   onOpenEdition={() => navigateToDossierPdf(featuredProducts[0].countryId)}
                   releaseVersion={items.get(featuredProducts[0].countryId)?.version}
-                  coverSubtitle={featuredProducts[0].editionLabel}
+                  coverSubtitle={featuredProducts[0].tierId === 'master' ? 'Master Edition' : featuredProducts[0].editionLabel}
+                  badgeText={hasSalePrice(featuredProducts[0], dossierDisplayCurrency) ? 'On sale' : undefined}
                 />
                 <button
                   type="button"

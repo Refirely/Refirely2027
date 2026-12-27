@@ -803,6 +803,19 @@ export const SHORT_TERM_VISA_DATABASE: Record<string, ShortTermVisaOption[]> = {
 
 for(const [id,r] of Object.entries(six)){
  if(!r) continue
+ if(['indonesia','vietnam','philippines'].includes(id)){
+  SHORT_TERM_VISA_DATABASE[id]=['visit','residence','remote'].map((kind,i)=>({
+    id:id+'-'+kind, name:['Short visit by passport',id==='philippines'?'SRRV Classic':id==='indonesia'?'Senior residence':'Longer stays','Remote work eligibility'][i],
+    category:i===0?'Tourist & Scouting Stay':'Temporary Visitor (VLS)',
+    duration:id==='vietnam' && !i?'E-visa up to 90 days as issued':'Check dates with the issuing authority',
+    financialRequirement:i===1?r.visa:'Verify funds for the specific route',incomeThresholdUSD:0,
+    allowedActivities:[id==='vietnam'?r.residence:'Confirm visitor conditions and permitted activities for your passport.',r.residence,r.remote][i],
+    processingMethod:'Confirm the route with immigration or your consulate.',processingTime:'Check appointment dates before booking',
+    estimatedCost:'Request the official fee schedule',idealFor:['Exploratory visits','Longer stays','Remote work planning'][i],
+    keyConditions:[i===1?r.check:i===2?r.remote:'Verify passport validity and entry point.']
+  }))
+  continue
+ }
  SHORT_TERM_VISA_DATABASE[id]=SHORT_TERM_VISA_DATABASE[id].map(v=>{
   const remote=/nomad|remote|libérale/i.test(v.name)
   const visit=/tourist|scout|schengen|fmm/i.test(v.name)

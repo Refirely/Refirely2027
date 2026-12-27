@@ -223,7 +223,7 @@ export function getCountryDatingAndLifestyleProfile(
           `Dress neatly (collared shirt, clean shoes) when meeting a date in ${city}; locals judge sincerity by personal grooming.`,
           `Suggest daytime dates—cafés, botanical gardens, art galleries, or brunch—to build genuine connection outside nightlife zones.`,
           `Learn polite local greetings and basic phrases in ${country.language}; it immediately earns warmth from her/his friends.`,
-          country.id === "malaysia" ? "When misunderstandings arise, ask for clarification in private." : `Keep your calm ("cool heart") in traffic, restaurants, and misunderstandings—humor solves 90% of cultural friction.`,
+          ["malaysia","indonesia","vietnam","philippines"].includes(country.id) ? "When misunderstandings arise, ask for clarification in private." : `Keep your calm ("cool heart") in traffic, restaurants, and misunderstandings—humor solves 90% of cultural friction.`,
           `Be transparent about your retirement lifestyle and long-term plans in ${name} from the start.`,
         ],
         dontsList: [

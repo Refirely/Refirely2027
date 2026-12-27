@@ -648,7 +648,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               {
                 id: 'soloFemale',
                 label: 'Solo Female Travelers',
-                title: ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
+                title: ['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id) ? 'Night travel, transport and accommodation checks for solo women' : 'Night Walkability, Rideshare Safety, Vetted Neighborhoods & Female-Specific Guidance',
               },
               {
                 id: 'emergency',
@@ -912,7 +912,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
-                        {indicator?.homicideRate?'Homicides / 100k · 2023':'Safety Index'}
+                        {indicator?.homicideRate?(country.id==='indonesia'?'Homicides / 100k · 2022':country.id==='vietnam'?'Homicides / 100k':'Homicides / 100k · 2023'):'Safety Index'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-emerald-950 mt-1">
                         {indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
@@ -1129,7 +1129,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                 )}
 
                 {/* Recharts Radar Comparison: Country vs. Global Benchmark */}
-                {indicator?.healthShare ? <section className="rounded-3xl bg-teal-50 p-6 text-slate-800"><h3 className="text-lg font-bold">National indicators · 2023</h3><p className="my-3">Households paid {indicator.healthShare} of current health spending out of pocket. Individual bills depend on coverage and treatment.</p><p>There were {indicator.homicideRate} intentional homicides per 100,000 residents. Check local travel advice for the specific district and route.</p><p className="mt-3 text-sm">World Bank WDI · <a className="underline" href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">WHO</a> and <a className="underline" href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5">UNODC</a> · rounded · <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section> : <CountryRadarComparison country={country} />}
+                {indicator?.healthShare ? <section className="rounded-3xl bg-teal-50 p-6 text-slate-800"><h3 className="text-lg font-bold">National indicators</h3><p className="my-3">In 2023 households paid {indicator.healthShare} of current health spending out of pocket. Individual bills depend on coverage and treatment.</p><p>{country.id==='vietnam'?'No recent homicide observation in this series.':`In ${country.id==='indonesia'?2022:2023} there were ${indicator.homicideRate} intentional homicides per 100,000 residents.`} Check local travel advice for the specific district and route.</p><p className="mt-3 text-sm">World Bank WDI · <a className="underline" href="https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS">WHO</a> and <a className="underline" href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5">UNODC</a> · rounded · <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p></section> : <CountryRadarComparison country={country} />}
 
                 {/* Pros & Cons Balanced Summary */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -22,9 +22,9 @@ export function applyReview(c:Country):Country {
  healthcareSummary:r.safety}, costOfLiving:{...c.costOfLiving,monthlyBudgetSingleUSD:b.single,monthlyBudgetCoupleUSD:b.couple,
  rent1BedCenterUSD:b.rent,rent1BedOutsideUSD:b.rent-150,utilitiesMonthlyUSD:b.services,healthcareMonthlyUSD:b.health,
  mealInexpensiveUSD:Math.round(b.meals/10),groceriesIndex:0},
- visa:{...c.visa,taxStatus:r.tax??c.visa.taxStatus,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
+ visa:{...c.visa,...(c.id==='indonesia'?{retirementVisaName:'Silver Hair and Retirement · confirm category'}:c.id==='vietnam'?{retirementVisaName:'No dedicated pension route verified'}:{}),taxStatus:r.tax??c.visa.taxStatus,minimumIncomeUSD:({panama:1000,'costa-rica':1000} as Record<string,number>)[c.id]??0,
  keyRequirements:[r.residence,r.remote],pathwayToPR:r.check},
- topCities:c.topCities.map((x,i)=>({...x,...(c.id==='italy'&&i===0?{vibe:'Baroque towns and olive groves',highlight:'Compare local services and year-round transport in each municipality'}:{}),monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
+ topCities:c.topCities.map((x,i)=>({...x,...(c.id==='indonesia' && i===0?{highlight:'Check drainage after rain and the walking route to a pharmacy.'}:{}),...(c.id==='italy'&&i===0?{vibe:'Baroque towns and olive groves',highlight:'Compare local services and year-round transport in each municipality'}:{}),monthlyCostUSD:b.single+[0,150,-100][i%3]}))}
 }
 export const sixPlans=Object.fromEntries(Object.keys(records).map(id=>{
  const r=six[id]!,b=scenario(id)

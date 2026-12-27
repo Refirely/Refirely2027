@@ -326,7 +326,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
 
   const publicVsPrivateEr = `Use Private Hospital ERs in ${country.topCities[0]?.name || country.capital} for fractures, severe infections, dehydration, urgent diagnostic CT/MRI scans, and English-fluent bedside care. For major multi-system highway trauma, acute stroke, or complex neurovascular emergencies, the flagship public university trauma center in ${country.capital} often holds the deepest 24/7 surgical team bench.`;
 
-  const medevacAndTraumaReadiness = isIsland
+  const medevacAndTraumaReadiness = ['indonesia','vietnam','philippines'].includes(country.id) ? 'Check the nearest facility for your condition. Confirm ambulance, inter-hospital transfer and medical evacuation limits in writing.' : isIsland
     ? `ISLAND / ARCHIPELAGO ADVISORY: Because ${country.name} is an island destination, local hospitals handle routine surgeries, orthopedic injuries, and general emergencies well, but complex tertiary procedures (open-heart bypass, advanced neurosurgery, or specialized oncology) may require air ambulance medical evacuation to a mainland tertiary hub. Carrying an annual Medical Evacuation membership (e.g., Medjet, Global Rescue, or an international insurance medevac rider of $100,000+) is strongly recommended.`
     : `Mainland tertiary hospitals in ${country.capital} and ${country.topCities[0]?.name || country.capital} are equipped with modern ICUs, cardiac catheterization labs, and 3T MRI/CT suites. If you choose to live in a smaller coastal village or mountain town more than 90 minutes from ${country.capital}, ensure your health plan includes domestic ground/air ambulance transfer to the capital.`;
 
@@ -496,7 +496,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
   const th=country.id==='thailand';
   const es=country.id==='spain';
   const pt=country.id==='portugal'||es;
-  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id);
+  const review=['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id);
   if(es||th||review){
     for(const [i,t] of insuranceTiers.entries()){
       const amount=i?'Request a quote':'Check eligibility';

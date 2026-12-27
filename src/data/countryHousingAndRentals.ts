@@ -1104,7 +1104,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     outlookSummary: `Steady rental market for long-term expat retirees. Excellent inventory is accessible outside the hyper-central tourist core, saving up to 30–45% on monthly rent.`,
   };
 
-  const reviewed=['greece','colombia','malaysia','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id);
+  const reviewed=['greece','colombia','malaysia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id);
   if(reviewed)Object.assign(marketTrends,{
    marketVelocity:'Compare similar properties by district',inventoryAvailability:'Check current listings',
    yearOverYearRentChange:'Obtain renewal terms in writing',
@@ -1154,7 +1154,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     `• Keep a digital PDF copy of your signed lease, landlord’s ID, and registered tax receipt on cloud storage—essential for opening local bank accounts and visa renewals.`,
   ];
 
-  if (['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france'].includes(country.id)) {
+  if (['colombia','malaysia','greece','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines'].includes(country.id)) {
     // The default generator invents district names and transport connections.
     // Retain the planning amounts without implying verified local listings.
     const locations = six[country.id] ? country.topCities.map(x=>x.name) : country.id === 'colombia'

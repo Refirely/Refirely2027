@@ -534,5 +534,271 @@
       "A household home or principal stay, professional activity or centre of economic interests can establish French tax domicile. Check treaty rules for public and private pensions separately before estimating net income.",
       "Use 112 for emergencies. Verify reimbursement and registration before budgeting out-of-pocket costs. Keep bags secure on public transport and in stations. Request a quote for your age, renewal terms, pre-existing conditions and direct billing."
     ]
+  },
+  "indonesia": {
+    "name": "Indonesia",
+    "landmark": "Lake Bratan, Bali",
+    "currency": "IDR",
+    "residence": "Select a senior residence category in the Indonesian immigration portal. Confirm age, sponsor, recurring income and deposit requirements for the specific permission before transferring funds.",
+    "remote": "Ask Immigration about E33G for work under an overseas employment contract. Verify current earnings evidence and permitted activities. Freelancers and local hires should obtain separate advice.",
+    "check": "Ask which Indonesian bank can hold any required funds and what happens on early departure. Check re-entry and renewal dates in writing.",
+    "visa": "Check senior route with Immigration",
+    "cities": [
+      {
+        "name": "Sanur",
+        "text": "Walk from the proposed home to the beach and pharmacy. Inspect drainage after rain and ask about annual rent paid in advance."
+      },
+      {
+        "name": "Yogyakarta",
+        "text": "Check proximity to a hospital and railway station. Compare air conditioning costs, internet uptime and noise around student districts."
+      }
+    ],
+    "costCheck": "Use comparable leases for the same dates. Include maintenance, power, deposits and any upfront rent. These are self-set spending limits.",
+    "emergency": "118",
+    "safety": "Call 118 for an ambulance. Confirm evacuation cover between islands and locate the nearest hospital able to handle your condition. Follow local volcano and tsunami alerts.",
+    "refs": [
+      {
+        "label": "Indonesian Immigration · visa selection",
+        "url": "https://evisa.imigrasi.go.id/web/visa-selection"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/indonesia/individual/residence"
+      },
+      {
+        "label": "FCDO · health",
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/health"
+      },
+      {
+        "label": "FCDO · safety-and-security",
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/safety-and-security"
+      },
+      {
+        "label": "FCDO · entry-requirements",
+        "url": "https://www.gov.uk/foreign-travel-advice/indonesia/entry-requirements"
+      },
+      {
+        "label": "WDI · SH.XPD.OOPC.CH.ZS",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=IDN"
+      },
+      {
+        "label": "WDI · VC.IHR.PSRC.P5",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=IDN"
+      },
+      {
+        "label": "WDI · SP.POP.TOTL.FE.ZS",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=IDN"
+      }
+    ],
+    "limits": [
+      600,
+      200,
+      120,
+      180,
+      120,
+      180,
+      850,
+      100
+    ],
+    "dishes": [
+      "Nasi campur",
+      "Gado-gado",
+      "Soto ayam"
+    ],
+    "overview": "Compare beach access in Sanur with the rail connections of Yogyakarta. Walk to a clinic in afternoon traffic and test the route home after rain.",
+    "tax": "A home in Indonesia, more than 183 days in a rolling twelve months, or presence with intent to settle can trigger residence. Keep arrival records and check treaty relief.",
+    "pros": [
+      "Rail links across Java",
+      "Coastal neighbourhoods in Bali"
+    ],
+    "healthShare": "31.1%",
+    "homicideRate": "0.30",
+    "ratio": 99.1,
+    "checks": [
+      "Compare a USD 600 lease target with USD 850 furnished. Replace these example amounts with three written local offers.",
+      "Select a senior residence category in the Indonesian immigration portal. Confirm age, sponsor, recurring income and deposit requirements for the specific permission before transferring funds.",
+      "A home in Indonesia, more than 183 days in a rolling twelve months, or presence with intent to settle can trigger residence. Keep arrival records and check treaty relief.",
+      "Call 118 for an ambulance. Confirm evacuation cover between islands and locate the nearest hospital able to handle your condition. Follow local volcano and tsunami alerts. Request a premium for your age and check exclusions."
+    ]
+  },
+  "vietnam": {
+    "name": "Vietnam",
+    "landmark": "Hội An riverside",
+    "currency": "VND",
+    "residence": "An e-visa permits up to 90 days with single or multiple entry as issued. No dedicated pension route was verified. Identify an independent lawful residence basis before committing to a long lease.",
+    "remote": "An e-visa alone does not establish work rights. Ask the competent authority about your exact work arrangement, including overseas clients, before accepting assignments.",
+    "check": "Check the authorised entry point, permitted dates and passport number. Leaving and returning does not extend the printed expiry date.",
+    "visa": "No verified pension threshold",
+    "cities": [
+      {
+        "name": "Da Nang",
+        "text": "Inspect a coastal apartment during wet weather. Test internet upload speed and travel time to a hospital when roads flood."
+      },
+      {
+        "name": "Nha Trang",
+        "text": "Compare a beachfront tower and a residential district. Check generator coverage, lift reliability and nearby construction."
+      }
+    ],
+    "costCheck": "Use comparable leases for the same dates. Include maintenance, power, deposits and any upfront rent. These are self-set spending limits.",
+    "emergency": "115",
+    "safety": "Dial 115 for an ambulance. Confirm direct billing and medical evacuation arrangements. Check seasonal storm warnings and check insurance exclusions for riding a scooter.",
+    "refs": [
+      {
+        "label": "Vietnam Immigration · e-visa",
+        "url": "https://evisa.xuatnhapcanh.gov.vn/trang-chu-ttdt"
+      },
+      {
+        "label": "Current application portal",
+        "url": "https://evisa.gov.vn/"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/vietnam/individual/residence"
+      },
+      {
+        "label": "FCDO · health",
+        "url": "https://www.gov.uk/foreign-travel-advice/vietnam/health"
+      },
+      {
+        "label": "FCDO · safety-and-security",
+        "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
+      },
+      {
+        "label": "FCDO · entry-requirements",
+        "url": "https://www.gov.uk/foreign-travel-advice/vietnam/entry-requirements"
+      },
+      {
+        "label": "WDI · SH.XPD.OOPC.CH.ZS",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=VNM"
+      },
+      {
+        "label": "WDI · VC.IHR.PSRC.P5",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=VNM"
+      },
+      {
+        "label": "WDI · SP.POP.TOTL.FE.ZS",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=VNM"
+      }
+    ],
+    "limits": [
+      450,
+      210,
+      90,
+      160,
+      100,
+      190,
+      650,
+      100
+    ],
+    "dishes": [
+      "Phở",
+      "Bánh mì",
+      "Cao lầu"
+    ],
+    "overview": "In Da Nang, walk from a possible rental to the nearest market before rush hour. Compare access to hospitals and flood-free routes with a residential district of Nha Trang.",
+    "tax": "183 days or more in a calendar year or twelve months from first arrival can trigger tax residence. A qualifying home or rental can also matter. Check proof of residence abroad.",
+    "pros": [
+      "Coastal cities with local markets",
+      "Intercity rail connections"
+    ],
+    "healthShare": "39.2%",
+    "homicideRate": "No recent data",
+    "ratio": 104.2,
+    "checks": [
+      "Compare a USD 450 lease target with USD 650 furnished. Replace these example amounts with three written local offers.",
+      "An e-visa permits up to 90 days with single or multiple entry as issued. No dedicated pension route was verified. Identify an independent lawful residence basis before committing to a long lease.",
+      "183 days or more in a calendar year or twelve months from first arrival can trigger tax residence. A qualifying home or rental can also matter. Check proof of residence abroad.",
+      "Dial 115 for an ambulance. Confirm direct billing and medical evacuation arrangements. Check seasonal storm warnings and check insurance exclusions for riding a scooter. Request a premium for your age and check exclusions."
+    ]
+  },
+  "philippines": {
+    "name": "Philippines",
+    "landmark": "El Nido, Palawan",
+    "currency": "PHP",
+    "residence": "SRRV Classic pensioners aged 50 or over need a USD 15,000 deposit. Ages 40 to 49 need USD 25,000. Without pension the deposits are USD 30,000 and USD 50,000 respectively.",
+    "remote": "Executive Order 86 authorises a digital nomad visa for qualifying adults with overseas income, insurance and remote work evidence. Reciprocity and a Philippine foreign post are required. No local employment. Confirm intake with your consulate.",
+    "check": "For the pensioner option verify lifetime pension evidence, medical and police clearance, dependent rules and approved deposit instructions directly with PRA.",
+    "visa": "Lifetime pension USD 800/month solo or USD 1,000 with dependants",
+    "cities": [
+      {
+        "name": "Cebu",
+        "text": "Time the trip from the apartment to a hospital at rush hour. Check whether the building generator powers lifts and sockets inside the unit."
+      },
+      {
+        "name": "Dumaguete",
+        "text": "Compare city and coastal leases. Test ferry connections, the last return trip and the cost of reaching a specialist in Cebu."
+      }
+    ],
+    "costCheck": "Use comparable leases for the same dates. Include maintenance, power, deposits and any upfront rent. These are self-set spending limits.",
+    "emergency": "911",
+    "safety": "Dial 911 for emergencies. Confirm referral and evacuation cover for island transfers. Check typhoon bulletins and current regional travel warnings before booking.",
+    "refs": [
+      {
+        "label": "PRA · SRRV Classic",
+        "url": "https://pra.gov.ph/srrvisa"
+      },
+      {
+        "label": "Executive Order 86",
+        "url": "https://lawphil.net/executive/execord/eo2025/eo_86_2025.html"
+      },
+      {
+        "label": "PwC · tax residence",
+        "url": "https://taxsummaries.pwc.com/philippines/individual/residence"
+      },
+      {
+        "label": "FCDO · health",
+        "url": "https://www.gov.uk/foreign-travel-advice/philippines/health"
+      },
+      {
+        "label": "FCDO · safety-and-security",
+        "url": "https://www.gov.uk/foreign-travel-advice/philippines/safety-and-security"
+      },
+      {
+        "label": "FCDO · entry-requirements",
+        "url": "https://www.gov.uk/foreign-travel-advice/philippines/entry-requirements"
+      },
+      {
+        "label": "WDI · SH.XPD.OOPC.CH.ZS",
+        "url": "https://data.worldbank.org/indicator/SH.XPD.OOPC.CH.ZS?locations=PHL"
+      },
+      {
+        "label": "WDI · VC.IHR.PSRC.P5",
+        "url": "https://data.worldbank.org/indicator/VC.IHR.PSRC.P5?locations=PHL"
+      },
+      {
+        "label": "WDI · SP.POP.TOTL.FE.ZS",
+        "url": "https://data.worldbank.org/indicator/SP.POP.TOTL.FE.ZS?locations=PHL"
+      }
+    ],
+    "limits": [
+      550,
+      230,
+      150,
+      200,
+      120,
+      200,
+      780,
+      120
+    ],
+    "dishes": [
+      "Adobo",
+      "Pancit",
+      "Sinigang"
+    ],
+    "overview": "Compare Cebu hospital access at rush hour with the daily walk from a Dumaguete rental to shops and the waterfront. Check ferry cancellations and backup power before choosing an island.",
+    "tax": "An indefinite stay and the nature of your home and work can affect classification as a resident alien. Review income source and treaty treatment before changing payroll.",
+    "pros": [
+      "English widely used in services",
+      "Choice of urban and smaller island communities"
+    ],
+    "healthShare": "44.4%",
+    "homicideRate": "4.35",
+    "ratio": 100.5,
+    "checks": [
+      "Compare a USD 550 lease target with USD 780 furnished. Replace these example amounts with three written local offers.",
+      "SRRV Classic pensioners aged 50 or over need a USD 15,000 deposit. Ages 40 to 49 need USD 25,000. Without pension the deposits are USD 30,000 and USD 50,000 respectively.",
+      "An indefinite stay and the nature of your home and work can affect classification as a resident alien. Review income source and treaty treatment before changing payroll.",
+      "Dial 911 for emergencies. Confirm referral and evacuation cover for island transfers. Check typhoon bulletins and current regional travel warnings before booking. Request a premium for your age and check exclusions."
+    ]
   }
 }

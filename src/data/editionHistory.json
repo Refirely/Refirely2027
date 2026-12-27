@@ -50,14 +50,14 @@
     "updated": "2026-12-26"
   },
   "philippines": {
-    "hash": "0d269f2a49c16a05a366fc1e64c51bf3115b7b94dc41ad5a03b9a7bca396ce76",
-    "revision": 2,
-    "updated": "2026-12-25"
+    "hash": "e5ac54b06b58192ef5b680df4629ab967153381fb84a521d28c832b0b9d0ed49",
+    "revision": 3,
+    "updated": "2026-12-27"
   },
   "vietnam": {
-    "hash": "49da75ea1c51ab107d6fb807a940620196689f3b8c8cbdd798d00370f1b2a907",
-    "revision": 2,
-    "updated": "2026-12-25"
+    "hash": "b05774329a41fad4c8a82c9938f42603b06270bb4e1402eef920400a5cc36eff",
+    "revision": 3,
+    "updated": "2026-12-27"
   },
   "france": {
     "hash": "c57f0aebf372d26969f3d8a29f1a494c26b132547eb8206b6d63d6de80bb664d",
@@ -95,9 +95,9 @@
     "updated": "2026-12-25"
   },
   "indonesia": {
-    "hash": "87e4eaf09ad5bfe9ccb545b97255543f0541f6953a974ed30e555fdfaee8a5de",
-    "revision": 2,
-    "updated": "2026-12-25"
+    "hash": "bf0769f838e28238fbdd1e53b08ad8585e3fdf4374eff07b461fd3866a7b6464",
+    "revision": 3,
+    "updated": "2026-12-27"
   },
   "dominican-republic": {
     "hash": "cacd75959880b0ef8a78936c9e81b2ec48477dd73e572e9e006bb62e8c065a91",

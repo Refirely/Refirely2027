@@ -9,3 +9,9 @@ Place only approved files under editions/{country}/{version}/{kind}/{sha256}.pdf
 ## Choosing the next countries
 
 Recommend destinations in descending order of demand among retirees and digital nomads. Keep that order in the proposed research and release queue. Show the evidence for each audience separately, including date, geography and confidence. Prefer recent retirement residence and remote-worker permit statistics, supplemented by search interest and comparable site activity excluding tests. Account for differences in availability and exposure. Do not present sparse activity or editorial judgement as a measured ranking. Exclude already published titles from the next batch.
+
+### Approved selection weights
+For the next research queue use affordability 30%, retirement and remote-work demand 20%, visa and long-stay feasibility 20%, healthcare cost and access 15%, safety and quality of life 10%, and ReFIREly interest 5%. Explain missing data and keep any resulting ranking provisional. Distinguish countries people leave from affordable places they move to.
+
+### Store cover convention
+Use the shared cover. Display Master Edition once under the country name. Place the small pale teal On sale label on the same line at the right only when the selected currency has a positive paid price below regular. Show the corresponding struck-through amount below the cover. Apply this rule to future catalogue entries as well.
