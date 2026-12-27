@@ -35,13 +35,13 @@ function useSaved(){
   return {ids,toggle,error};
 }
 
-export function SaveEdition({id,name}:{id:string;name:string}){
+export function SaveEdition({id,name,compact}:{id:string;name:string;compact?:boolean}){
   const {ids,toggle,error}=useSaved();
   const saved=ids.includes(id);
   const Icon=saved?Check:Bookmark;
   return <button type="button" aria-pressed={saved} aria-label={'Save '+name+' to My Library'} onClick={()=>toggle(id)}
     className="mx-auto flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold text-teal-800 hover:bg-teal-50 aria-pressed:bg-teal-50 transition-colors">
-    <Icon size={15}/>{error?'Browser storage unavailable':saved?'Saved to My Library':'Save to My Library'}
+    <Icon size={16}/>{compact&&!error?null:error?'Browser storage unavailable':saved?'Saved to My Library':'Save to My Library'}
   </button>;
 }
 

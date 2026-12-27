@@ -112,8 +112,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             className="flex items-center gap-2 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-xl group shrink-0 py-1"
             aria-label="ReFIREly Home"
           >
-              <span className="min-[380px]:hidden"><BrandLogo variant="icon" size="md" /></span>
-              <span className="hidden min-[380px]:block"><BrandLogo variant="full" size="md" /></span>
+              <span className="min-[520px]:hidden"><BrandLogo variant="icon" size="md" /></span>
+              <span className="hidden min-[520px]:block"><BrandLogo variant="full" size="md" /></span>
           </a>
         </div>
 
@@ -160,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             <button
               type="button"
               onClick={enterAndroidAppPreview}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-extrabold rounded-xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-900 border border-indigo-200/90 transition-all cursor-pointer shrink-0 shadow-2xs"
+              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-extrabold rounded-xl bg-indigo-50/90 hover:bg-indigo-100 text-indigo-900 border border-indigo-200/90 transition-all cursor-pointer shrink-0 shadow-2xs"
               title="Switch Preview to Android App Mode"
             >
               <span>📱</span>
@@ -425,22 +425,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             </div>
           ) : (
             <>
-              {/* Mobile-only prominent Log In & Sign Up buttons (< sm) */}
-              <div className="flex sm:hidden items-center gap-1.5">
-                <button
-                  onClick={() => openAuthModal('login')}
-                  className="px-2.5 py-2 min-h-[36px] text-[11px] font-bold rounded-lg text-slate-800 bg-slate-50 hover:bg-slate-100 border border-slate-200 transition-colors flex items-center gap-1 shadow-2xs cursor-pointer whitespace-nowrap"
-                >
-                  <span>Log In</span>
-                </button>
-                <button
-                  onClick={() => openAuthModal('signup')}
-                  className="px-2.5 py-2 min-h-[36px] text-[11px] font-extrabold rounded-lg bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white hover:from-orange-600 hover:to-orange-700 transition-all flex items-center gap-1 shadow-xs cursor-pointer whitespace-nowrap"
-                >
-                  <span>Sign Up</span>
-                </button>
-              </div>
-
+              <button className="sm:hidden min-h-11 px-2 font-bold text-xs" onClick={()=>openAuthModal('login')}>Log In</button>
               {/* Desktop / Tablet Log In & Sign Up buttons (>= sm) */}
               <div className="hidden sm:flex items-center gap-2">
                 <button
@@ -461,6 +446,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             </>
           )}
 
+          <a className="xl:hidden inline-flex items-center justify-center gap-1 text-xs font-bold text-indigo-800 bg-indigo-50 rounded-xl min-h-11 px-2" href="/dossiers"><BookOpen size={15} aria-hidden/>Dossiers</a>
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

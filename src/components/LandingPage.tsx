@@ -1,3 +1,4 @@
+import {StartHere} from './GuideShelf'
 import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -58,7 +59,13 @@ export const LandingPage: React.FC = () => {
   // -------------------------------------------------------------
   const [matchSearchQuery, setMatchSearchQuery] = useState<string>('');
   const [mobileShowMoreMatches, setMobileShowMoreMatches] = useState<boolean>(false);
-  const [mobileStickyDismissed, setMobileStickyDismissed] = useState<boolean>(false);
+  const [quiz,showQuiz]=useState(()=>typeof location!=='undefined'&&location.hash==='#freedom-map-calculator')
+  const startQuiz=()=>{showQuiz(true);requestAnimationFrame(()=>document.getElementById('freedom-map-calculator')?.scrollIntoView({block:'start'}))}
+  useEffect(()=>{
+    const openHash=()=>{if(location.hash==='#freedom-map-calculator')startQuiz()}
+    window.addEventListener('hashchange',openHash)
+    return ()=>window.removeEventListener('hashchange',openHash)
+  },[])
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(max-width: 767px)').matches
@@ -282,6 +289,7 @@ export const LandingPage: React.FC = () => {
   };
 
   const scrollToSection = (id: string) => {
+    if(id==='freedom-map-calculator'){startQuiz();return}
     if (id === 'fire-calculator') {
       handleNavigateView('fire-calculator');
       return;
@@ -300,16 +308,20 @@ export const LandingPage: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="space-y-8 md:space-y-20 pb-28 md:pb-20 overflow-x-clip bg-gradient-to-b from-sky-50/40 via-white to-teal-50/35">
+    <div className="space-y-6 md:space-y-10 pb-10 md:pb-20 overflow-x-clip bg-gradient-to-b from-sky-50/40 via-white to-teal-50/35">
 
       {/* ============================================================ */}
       {/* 1. ABOVE-THE-FOLD FREEDOM MAP HERO & 4-STEP GATED QUIZ       */}
       {/* ============================================================ */}
+      {!quiz&&<StartHere start={startQuiz}/>}
+      <div hidden={!quiz}>
       <FreedomMapHeroQuiz
         onScrollTo={scrollToSection}
         onNavigateView={handleNavigateView}
         onOpenExplorer={handleOpenAdvancedExplorer}
       />
+      <div className="flex flex-wrap gap-5 justify-center text-indigo-800 font-bold"><button onClick={()=>showQuiz(false)}>Back to overview</button><a href="/dossiers">Browse dossiers →</a></div>
+      </div>
 
       {/* ============================================================ */}
       {/* 2. UNIFIED INTERACTIVE MATCH ENGINE & VERIFIED HAVEN DIRECTORY */}
@@ -933,64 +945,7 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* ============================================================ */}
-      {/* 3. MOBILE QUICK SIGN-UP CARD (< md) + ECOSYSTEM SHOWCASE      */}
-      {/* ============================================================ */}
-      {isGuestUser && (
-        <section className="md:hidden max-w-7xl mx-auto px-4">
-          <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-white via-indigo-50/60 to-amber-50/50 border border-indigo-200/90 shadow-md space-y-3">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 via-indigo-500 to-teal-500" />
-            <div className="flex items-start justify-between gap-2">
-              <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider text-indigo-700">
-                  Free Member Access
-                </span>
-                <h2 className="text-base font-extrabold text-slate-900 leading-snug">
-                  Save Shortlists &amp; Get Your Custom Haven Match
-                </h2>
-              </div>
-              <span className="text-xs font-extrabold text-emerald-700 shrink-0">
-                100% Free
-              </span>
-            </div>
-            <div className="grid grid-cols-1 gap-1.5 text-xs text-slate-700 font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-teal-600 shrink-0" />
-                <span>Personalized visa &amp; budget matches by passport</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-                <span>Save FIRE plans, scout trips &amp; join expat meetups</span>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 gap-2 pt-0.5">
-              <button
-                type="button"
-                onClick={() => openAuthModal('signup')}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                <span>Create Free Account</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => openAuthModal('login')}
-                className="min-h-[44px] px-3 py-2.5 rounded-xl bg-white text-slate-800 font-bold text-xs border border-slate-200 shadow-2xs flex items-center justify-center gap-1.5 cursor-pointer"
-              >
-                <LogIn className="w-3.5 h-3.5 text-indigo-600" />
-                <span>Member Log In</span>
-              </button>
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Founding Thailand Insider Corridor Banner (Home Page Theme) */}
-      {thailandMentorsEnabled && (
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <ThailandInsiderBanner theme="landing" compact />
-        </div>
-      )}
-
+      <details className="max-w-7xl mx-auto px-4"><summary className="font-bold cursor-pointer text-indigo-800 py-3">More planning tools and community features</summary>
       {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
       <RelocationEcosystemShowcase
         countriesCount={countries.length}
@@ -1001,6 +956,8 @@ export const LandingPage: React.FC = () => {
         onOpenBadges={() => openBadgeModal('all')}
         onOpenAuth={openAuthModal}
       />
+      </details>
+
 
       {/* ============================================================ */}
       {/* 4. FREE MEMBERSHIP VS. GUEST ACCESS CONVERSION SECTION        */}
@@ -1028,35 +985,9 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Mobile-Only Sleek Thumb-Zone Sticky Sign-Up / Log-In Bar for Guests (< md) */}
-      {isGuestUser && !mobileStickyDismissed && (
-        <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur-xl border-t border-indigo-200/90 shadow-[0_-8px_24px_rgba(15,23,42,0.12)] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openAuthModal('signup')}
-              className="flex-1 min-h-[42px] px-3 py-2 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-slate-950 font-black text-xs shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <UserPlus className="w-4 h-4 shrink-0" />
-              <span>Sign Up Free</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => openAuthModal('login')}
-              className="min-h-[42px] px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 font-extrabold text-xs border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
-            >
-              <LogIn className="w-3.5 h-3.5 text-indigo-600 shrink-0" />
-              <span>Log In</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileStickyDismissed(true)}
-              aria-label="Dismiss sign-up bar"
-              className="p-2 rounded-lg text-slate-400 hover:text-slate-600 cursor-pointer shrink-0"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
+      {thailandMentorsEnabled && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ThailandInsiderBanner theme="landing" compact />
         </div>
       )}
 

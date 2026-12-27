@@ -1,3 +1,5 @@
+import {GuideCard,rank} from './GuideShelf'
+import {SlidersHorizontal} from 'lucide-react'
 import {GuideBundles} from './GuideBundles'
 import {useReleases,mergeRelease,money,type Release} from './CommercialCatalog';
 import {PortugalOffer} from './PortugalOffer';
@@ -206,21 +208,13 @@ export const DossiersStorefrontPage: React.FC = () => {
     return ['All', ...Array.from(set).sort()];
   }, [publishedProducts]);
 
-  // Featured showcase books (falls back to popular flagship havens if none explicitly starred)
-  const featuredProducts = useMemo(() => {
-    const starred = publishedProducts
-      .filter(p => p.featured)
-      .sort((a, b) => a.sortOrder - b.sortOrder || a.country.name.localeCompare(b.country.name));
-    if (starred.length > 0) return starred.slice(0, 3);
-    const defaultSpotlightIds = ['thailand', 'portugal', 'malaysia'];
-    return defaultSpotlightIds
-      .map(id => publishedProducts.find(p => p.countryId === id))
-      .filter((p): p is ResolvedDossierProduct => Boolean(p));
-  }, [publishedProducts]);
-
+  const [masters,setMasters]=useState(true)
+  const [filters,toggleFilters]=useState(false)
+  const count=publishedProducts.filter(p=>items.has(p.countryId)).length
   const filteredProducts = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     const list = publishedProducts.filter(p => {
+      if(masters&&!items.has(p.countryId))return false;
       if (q) {
         const hit =
           p.country.name.toLowerCase().includes(q) ||
@@ -237,6 +231,7 @@ export const DossiersStorefrontPage: React.FC = () => {
 
     list.sort((a, b) => {
       if (sortBy === 'featured') {
+        if(masters&&rank(a.countryId)!==rank(b.countryId))return rank(a.countryId)-rank(b.countryId);
         if (a.featured !== b.featured) return a.featured ? -1 : 1;
         if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
         return a.country.name.localeCompare(b.country.name);
@@ -262,7 +257,7 @@ export const DossiersStorefrontPage: React.FC = () => {
 
     return list;
   }, [
-    publishedProducts,
+    publishedProducts,masters,items,
     searchTerm,
     continentFilter,
     accessFilter,
@@ -307,106 +302,172 @@ export const DossiersStorefrontPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-amber-50 text-slate-900 pb-20">
-      {/* Hero Header */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-teal-50/95 via-white to-amber-50/90 text-slate-900 border-b border-indigo-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-indigo-200 text-[11px] font-bold uppercase tracking-[0.14em] text-teal-800">
-                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
-                <span>Digital PDF Dossier Catalogue</span>
-              </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl bg-gradient-to-r from-teal-700 via-indigo-700 to-orange-700 bg-clip-text text-transparent font-black tracking-tight leading-[1.08]">
-                Country Retirement &amp; Relocation Dossiers
-              </h1>
-
-              <p className="text-sm sm:text-base text-slate-700/90 max-w-2xl leading-relaxed">
-                Compare living costs, visas, healthcare and taxes across {publishedProducts.length} countries
-                and territories. Open any edition for a free six-page preview and one-page contents index.
-                No sign-in needed for either sample.
-              </p>
-
-              <a className="inline-flex text-sm font-bold text-indigo-800 hover:underline" href="/dossier/portugal">Explore the Portugal dossier →</a>
-              <div id="portugal-offer"><PortugalOffer /></div>
-              {/* Currency Switcher + Quick Notes */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <div
-                  className="inline-flex items-center gap-1 p-1 rounded-xl bg-white/90 border border-indigo-200"
-                  role="group"
-                  aria-label="Display currency"
-                >
-                  {DOSSIER_CURRENCIES.map(curr => (
-                    <button
-                      key={curr}
-                      aria-pressed={dossierDisplayCurrency === curr}
-                      type="button"
-                      onClick={() => setDossierDisplayCurrency(curr)}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
-                        dossierDisplayCurrency === curr
-                          ? 'bg-indigo-700 text-white shadow-xs'
-                          : 'text-slate-700 hover:text-orange-700'
-                      }`}
-                    >
-                      {DOSSIER_CURRENCY_META[curr].label}
-                    </button>
-                  ))}
-                </div>
-
-                {!dossierStoreSettings.checkoutEnabled && (
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo-800 bg-amber-500/15 border border-amber-300/25 px-3 py-1.5 rounded-xl">
-                    <Lock className="w-3.5 h-3.5 shrink-0" />
-                    <span>Portugal Master · 109 pages · India ₹499 · Euro area €9.99 · Elsewhere US$9.99</span>
-                  </span>
-                )}
-              </div>
+      <div className="store31">
+        <div className="bar31"><div><div className="kicker31"><BookOpen size={16}/> Dossier store</div><h1>Country <span>dossiers</span></h1></div>
+        <select aria-label="Display currency" value={dossierDisplayCurrency} onChange={e=>setDossierDisplayCurrency(e.target.value as DossierCurrency)}>
+        {DOSSIER_CURRENCIES.map(c=><option key={c}>{c}</option>)}</select></div>
+        <p>Compare costs, visas and healthcare. Preview any Master guide for free.</p>
+        <div className="tools31">
+            <div className="relative min-w-0 flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="search" aria-label="Search country, capital or continent"
+                value={searchTerm}
+                onChange={e => {
+                  setSearchTerm(e.target.value);
+                  setVisibleCount(INITIAL_GRID_COUNT);
+                }}
+                placeholder="Country or capital"
+                className="w-full pl-9 pr-3 py-2.5 text-base bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
+              />
             </div>
 
-            {/* Animated 3D Featured Book Spotlight */}
-            {featuredProducts[0] && (
-              <motion.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45 }}
-                className="lg:col-span-5 flex flex-col items-center [&_p.text-slate-500]:text-slate-600"
+        <button type="button" aria-expanded={filters} aria-controls="filters31" onClick={()=>toggleFilters(!filters)}><SlidersHorizontal size={17}/> Filters{sortBy!=='featured'||continentFilter!=='All'||accessFilter!=='all'||tierFilter!=='all'?' •':''}</button></div>
+        <div id="filters31" hidden={!filters}>
+            <div className="flex flex-wrap items-center gap-2">
+              <select
+                aria-label="Region" value={continentFilter}
+                onChange={e => {
+                  setContinentFilter(e.target.value);
+                  setVisibleCount(INITIAL_GRID_COUNT);
+                }}
+                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
               >
-                <DossierBookShowcase
-                  country={featuredProducts[0].country}
-                  pageCount={items.get(featuredProducts[0].countryId)?.pages??estimateQuickPageCount(featuredProducts[0].countryId)}
-                  variant="cover"
-                  onOpenEdition={() => navigateToDossierPdf(featuredProducts[0].countryId)}
-                  releaseVersion={items.get(featuredProducts[0].countryId)?.version}
-                  coverSubtitle={featuredProducts[0].tierId === 'master' ? 'Master Edition' : featuredProducts[0].editionLabel}
-                  badgeText={hasSalePrice(featuredProducts[0], dossierDisplayCurrency) ? 'On sale' : undefined}
-                />
-                <button
-                  type="button"
-                  onClick={() => navigateToDossierPdf(featuredProducts[0].countryId)}
-                  className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 hover:text-orange-700 cursor-pointer"
-                >
-                  <Star className="w-3.5 h-3.5 text-amber-600 fill-amber-400" />
-                  <span>
-                    Preview {featuredProducts[0].country.name} Edition (
-                    {featuredProducts[0].prices[dossierDisplayCurrency].hasPromoDiscount &&
-                      featuredProducts[0].prices[dossierDisplayCurrency].base > featuredProducts[0].prices[dossierDisplayCurrency].effective &&
-                      !featuredProducts[0].prices[dossierDisplayCurrency].isFree &&
-                      <s className="mr-1 text-slate-500">{formatDossierPrice(featuredProducts[0].prices[dossierDisplayCurrency].base,dossierDisplayCurrency)}</s>}
-                    {formatDossierPrice(
-                      featuredProducts[0].prices[dossierDisplayCurrency].effective,
-                      dossierDisplayCurrency
-                    )}
-                    )
-                  </span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              </motion.div>
+                {continents.map(c => (
+                  <option key={c} value={c}>
+                    {c === 'All' ? 'All Continents' : c}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Access" value={accessFilter}
+                onChange={e => {
+                  setAccessFilter(e.target.value as 'all' | DossierAccessMode);
+                  setVisibleCount(INITIAL_GRID_COUNT);
+                }}
+                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
+              >
+                <option value="all">All Access Types</option>
+                {DOSSIER_ACCESS_MODES.map(m => (
+                  <option key={m} value={m}>
+                    {DOSSIER_ACCESS_MODE_META[m].label}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Edition" value={tierFilter}
+                onChange={e => {
+                  setTierFilter(e.target.value as 'all' | DossierTierSelection);
+                  setVisibleCount(INITIAL_GRID_COUNT);
+                }}
+                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
+              >
+                <option value="all">All Editions</option>
+                {DOSSIER_PRICING_TIER_IDS.map(t => (
+                  <option key={t} value={t}>
+                    {dossierStoreSettings.pricingTiers[t].label}
+                  </option>
+                ))}
+                <option value="custom">Custom</option>
+              </select>
+
+              <select
+                aria-label="Sort guides" value={sortBy}
+                onChange={e => setSortBy(e.target.value as StorefrontSort)}
+                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
+              >
+                <option value="featured">Featured First</option>
+                <option value="name-asc">Name A–Z</option>
+                <option value="downloads-desc">Most Downloaded</option>
+                <option value="price-asc">Price Low–High</option>
+                <option value="price-desc">Price High–Low</option>
+              </select>
+            </div>
+
+        </div>
+        <GuideBundles items={items} paused={paused} ready={state==='ready'} displayCurrency={dossierDisplayCurrency}/>
+        <div className="tabs31">{[true,false].map(v=><button key={String(v)} aria-pressed={masters===v} onClick={()=>{setMasters(v);setVisibleCount(INITIAL_GRID_COUNT)}}>{v?'Master PDFs':'All countries'}{state==='ready'?' · '+(v?count:publishedProducts.length):''}</button>)}</div>
+        {(searchTerm||continentFilter!=='All'||accessFilter!=='all'||tierFilter!=='all')&&<>
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
+            <span>
+              Showing <strong className="text-slate-900">{displayedProducts.length}</strong> of{' '}
+              <strong className="text-slate-900">{filteredProducts.length}</strong> published
+              dossiers ({DOSSIER_CURRENCY_META[dossierDisplayCurrency].label})
+            </span>
+            {(searchTerm ||
+              continentFilter !== 'All' ||
+              accessFilter !== 'all' ||
+              tierFilter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchTerm('');
+                  setContinentFilter('All');
+                  setAccessFilter('all');
+                  setTierFilter('all');
+                  setVisibleCount(INITIAL_GRID_COUNT);
+                }}
+                className="text-indigo-700 hover:underline font-bold cursor-pointer"
+              >
+                Clear filters
+              </button>
             )}
           </div>
-        </div>
-      </section>
-      <GuideBundles items={items} paused={paused} ready={state==='ready'}/>
+        </>}
+        {/* Animated 3D Bookshelf Grid */}
+        {state!=='ready' ? (
+          <section role="status" className="rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-8 text-center text-indigo-950">
+            {state==='loading' ? <span className="motion-safe:animate-pulse">Checking editions and prices…</span> :
+              <>We couldn’t load current editions and prices. <button type="button" onClick={refresh} className="font-bold underline text-indigo-700">Retry catalogue</button></>}
+          </section>
+        ) : displayedProducts.length > 0 ? (
+          <section className="shelf31">
+            {displayedProducts.map((product, index) => (
+              items.has(product.countryId)?<GuideCard key={product.countryId} store release={items.get(product.countryId)!} country={product.country} currency={dossierDisplayCurrency}/>:<StorefrontBookCard
+                key={product.countryId}
+                product={product}
+                currency={dossierDisplayCurrency}
+                index={index}
+                onOpen={() => navigateToDossierPdf(product.countryId)}
+              />
+            ))}
+          </section>
+        ) : (
+          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
+            <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
+            <p className="text-sm font-bold text-slate-700">No dossiers match your filters.</p>
+            <p className="text-xs text-slate-500">
+              Try All countries or clear your filters.
+            </p>
+          </div>
+        )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
+        {/* Load More / Show All */}
+        {hasMore && (
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button
+              type="button"
+              onClick={() => setVisibleCount(prev => prev + 24)}
+              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer"
+            >
+              Load 24 More ({filteredProducts.length - visibleCount} remaining)
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibleCount(filteredProducts.length)}
+              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
+            >
+              Show All {filteredProducts.length}
+            </button>
+          </div>
+        )}
+
+        <ReadingList/>
+        <details className="my-6 rounded-2xl border border-indigo-100 bg-white p-4" open={typeof location!=='undefined'&&location.hash==='#portugal-offer'||undefined}>
+          <summary className="cursor-pointer font-bold py-2">Pricing, downloads and delivery</summary>
         <section aria-labelledby="edition-prices" className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 space-y-4 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="edition-prices" className="text-xl font-black tracking-tight text-slate-900">
@@ -450,168 +511,14 @@ export const DossiersStorefrontPage: React.FC = () => {
             <a href="#dossier-faq" className="hover:underline">Common questions</a>
           </div>
         </section>
-
-        <ReadingList/>
-        {/* Filter & Search Bar */}
-        <section className="bg-white border border-slate-200 rounded-2xl p-4 shadow-2xs space-y-3">
-          <div className="flex flex-col lg:flex-row lg:items-center gap-3">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={e => {
-                  setSearchTerm(e.target.value);
-                  setVisibleCount(INITIAL_GRID_COUNT);
-                }}
-                placeholder="Search any country, capital, or continent…"
-                className="w-full pl-9 pr-3 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-400"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <select
-                value={continentFilter}
-                onChange={e => {
-                  setContinentFilter(e.target.value);
-                  setVisibleCount(INITIAL_GRID_COUNT);
-                }}
-                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
-              >
-                {continents.map(c => (
-                  <option key={c} value={c}>
-                    {c === 'All' ? 'All Continents' : c}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={accessFilter}
-                onChange={e => {
-                  setAccessFilter(e.target.value as 'all' | DossierAccessMode);
-                  setVisibleCount(INITIAL_GRID_COUNT);
-                }}
-                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
-              >
-                <option value="all">All Access Types</option>
-                {DOSSIER_ACCESS_MODES.map(m => (
-                  <option key={m} value={m}>
-                    {DOSSIER_ACCESS_MODE_META[m].label}
-                  </option>
-                ))}
-              </select>
-
-              <select
-                value={tierFilter}
-                onChange={e => {
-                  setTierFilter(e.target.value as 'all' | DossierTierSelection);
-                  setVisibleCount(INITIAL_GRID_COUNT);
-                }}
-                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
-              >
-                <option value="all">All Editions</option>
-                {DOSSIER_PRICING_TIER_IDS.map(t => (
-                  <option key={t} value={t}>
-                    {dossierStoreSettings.pricingTiers[t].label}
-                  </option>
-                ))}
-                <option value="custom">Custom</option>
-              </select>
-
-              <select
-                value={sortBy}
-                onChange={e => setSortBy(e.target.value as StorefrontSort)}
-                className="px-3 py-2.5 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl text-slate-700"
-              >
-                <option value="featured">Featured First</option>
-                <option value="name-asc">Name A–Z</option>
-                <option value="downloads-desc">Most Downloaded</option>
-                <option value="price-asc">Price Low–High</option>
-                <option value="price-desc">Price High–Low</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">
-            <span>
-              Showing <strong className="text-slate-900">{displayedProducts.length}</strong> of{' '}
-              <strong className="text-slate-900">{filteredProducts.length}</strong> published
-              dossiers ({DOSSIER_CURRENCY_META[dossierDisplayCurrency].label})
-            </span>
-            {(searchTerm ||
-              continentFilter !== 'All' ||
-              accessFilter !== 'all' ||
-              tierFilter !== 'all') && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearchTerm('');
-                  setContinentFilter('All');
-                  setAccessFilter('all');
-                  setTierFilter('all');
-                  setVisibleCount(INITIAL_GRID_COUNT);
-                }}
-                className="text-indigo-700 hover:underline font-bold cursor-pointer"
-              >
-                Clear filters
-              </button>
-            )}
-          </div>
-        </section>
-
-        {/* Animated 3D Bookshelf Grid */}
-        {state!=='ready' ? (
-          <section role="status" className="rounded-3xl bg-gradient-to-r from-teal-50 via-sky-50 to-indigo-50 p-8 text-center text-indigo-950">
-            {state==='loading' ? <span className="motion-safe:animate-pulse">Checking editions and prices…</span> :
-              <>We couldn’t load current editions and prices. <button type="button" onClick={refresh} className="font-bold underline text-indigo-700">Retry catalogue</button></>}
-          </section>
-        ) : displayedProducts.length > 0 ? (
-          <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-x-8 gap-y-12 pt-2">
-            {displayedProducts.map((product, index) => (
-              <StorefrontBookCard release={items.get(product.countryId)}
-                key={product.countryId}
-                product={product}
-                currency={dossierDisplayCurrency}
-                index={index}
-                onOpen={() => navigateToDossierPdf(product.countryId)}
-              />
-            ))}
-          </section>
-        ) : (
-          <div className="bg-white border border-slate-200 rounded-2xl p-12 text-center space-y-2">
-            <BookOpen className="w-8 h-8 text-slate-300 mx-auto" />
-            <p className="text-sm font-bold text-slate-700">No dossiers match your filters.</p>
-            <p className="text-xs text-slate-500">
-              Try clearing search terms or switching continent/access filters.
-            </p>
-          </div>
-        )}
-
-        {/* Load More / Show All */}
-        {hasMore && (
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              type="button"
-              onClick={() => setVisibleCount(prev => prev + 24)}
-              className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold cursor-pointer"
-            >
-              Load 24 More ({filteredProducts.length - visibleCount} remaining)
-            </button>
-            <button
-              type="button"
-              onClick={() => setVisibleCount(filteredProducts.length)}
-              className="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold cursor-pointer"
-            >
-              Show All {filteredProducts.length}
-            </button>
-          </div>
-        )}
-
+          {state==='ready'&&!paused.includes('portugal')&&<div id="portugal-offer"><PortugalOffer/></div>}
+          <a className="text-indigo-700 font-bold" href="/guides">Planning guides and comparisons →</a>
+        </details>
         <section id="dossier-faq" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="text-xl font-black mb-3">Before you download</h2>
           {[
             ['What can I preview?', 'Open a country edition and choose the six-page preview or one-page contents index. Both are free without signing in.'],
-            ['Why do I see prices and free editions?', 'Portugal Master is a one-time purchase priced by billing country. A free member edition costs nothing when you sign in. No payment details are needed for a free download.'],
+            ['Why do I see prices and free editions?', 'A Master guide is a one-time purchase priced by billing country. A free member edition costs nothing when you sign in. No payment details are needed for a free download.'],
             ['How do I receive my dossier?', 'Download purchased PDFs from My Library using your checkout account. Save a copy for offline reading or printing. No physical book is shipped.'],
             ['What if my download fails?', 'Try the download again with the same account. If you still need help, contact hola@refirely.com with the country and edition.'],
           ].map(([question, answer]) => (

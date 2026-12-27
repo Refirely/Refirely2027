@@ -532,3 +532,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Mobile homepage workspace · Hosting 1fc527e5656dd0f1
 - Replaced the horizontally scrolling guest/member table with account-specific content. Member shortcuts include Explore, Compare, the dossier store and My Library. Free accounts and paid guides are distinguished.
 - Tested both states in isolated rendering at eight widths from 320 to 1280 pixels. Public guest homepage verified at five widths. Matched 18 public probes, all 40 purchase routes and three checkout assets. Browser checks used an isolated public session with third-party scripts blocked and browser certificate errors ignored due to the workspace proxy. Independent curl checks used normal TLS validation.
+
+### Responsive store and homepage · Hosting cd065c092dcde094
+- Published compact cards, Master and all-country views, currency, search and expandable filters, bundle entry, and collapsible pricing. Homepage features the quiz, Dossiers, Explore and Compare with one workspace signup area. No PDF, price or payment API changes.
+- Live guest Chromium checks passed at nine widths from 320 to 1366 pixels. Checked quiz, catalogue counts, capital search, save controls, currency, region, sort and bundle selection without ordering. Verified 599 canonical pages at build, 18 public probes, 40 purchase routes and 11 supporting assets. Isolated browser used proxy certificate exception and blocked unrelated scripts. Public byte comparisons used normal TLS.

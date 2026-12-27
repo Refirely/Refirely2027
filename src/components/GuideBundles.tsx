@@ -1,4 +1,5 @@
 import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
+import {CoverFan} from './GuideShelf'
 import React,{useState,useEffect,useRef} from 'react'
 import {CheckCircle2,LibraryBig,ArrowRight,FileCheck2} from 'lucide-react'
 import {auth} from '../firebase'
@@ -15,8 +16,8 @@ const names=new Intl.DisplayNames(['en'],{type:'region'})
 const countries=Object.keys(regions).sort((a,b)=>names.of(a)!.localeCompare(names.of(b)!))
 const art=import.meta.glob('../assets/dossier-covers/*.webp',{eager:true,import:'default'}) as Record<string,string>
 const initialSelection=()=>typeof location==='undefined'?[]:(new URLSearchParams(location.search).get('bundle')||'').split(',').filter(Boolean)
-type Props={items:Map<string,Release>,paused:string[],ready:boolean}
-export function GuideBundles({items,paused,ready}:Props){
+type Props={items:Map<string,Release>,paused:string[],ready:boolean,displayCurrency?:"INR"|"USD"|"EUR"}
+export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
  const [seed]=useState(initialSelection)
  const {loginWithGoogle}=useApp()
  const [expanded,expand]=useState(seed.length>0)
@@ -127,7 +128,8 @@ export function GuideBundles({items,paused,ready}:Props){
    <p className="mt-2 text-slate-700">Please keep this page open while we check your order. You don’t need to pay again.</p>
   </div>
  </section>
- return <section ref={section} className="scroll-mt-24 max-w-6xl mx-auto px-4 my-6">
+ if(!expanded)return <section ref={section} className="bundle31"><CoverFan/><div><strong>Build your collection</strong><p>3 guides for {money(prices[0],displayCurrency)} · Save {money({INR:49800,USD:998,EUR:998},displayCurrency)}</p></div><button type="button" onClick={()=>expand(true)}>Bundle →</button></section>
+ return <section ref={section} className="scroll-mt-24 max-w-6xl mx-auto my-4">
   <div className="p-5 sm:p-8 rounded-[2rem] border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-amber-50 shadow-sm">
    <a href="/guides" className="text-indigo-700 font-bold text-sm">Browse planning guides and comparisons ↗</a>
    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 my-3">Build your own collection</h2>
