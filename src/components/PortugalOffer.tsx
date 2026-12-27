@@ -1,3 +1,4 @@
+import {billingDefault,rememberBilling} from './billingDefault';
 import {ThailandRates} from './ThailandRates';
 import {BookOpen,CheckCircle2,Clock3,TriangleAlert,LoaderCircle,ShieldCheck,ArrowRight,LibraryBig} from 'lucide-react';
 import {PanelHeading,panel,primary,secondary,control} from './CommerceUi';
@@ -49,7 +50,7 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    if(!accountOrigin||location.origin!=='https://refirely.com')return;
    let current=true;
    const stop=auth.onAuthStateChanged(async user=>{
-     setBuyer('');setOrder(''); setBusy(false);setMessage('');
+     setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
@@ -149,9 +150,9 @@ export function PortugalOffer({product=portugal}:{product?:Release}){
    </div>
  </div>)}</div>}
  {!test&&buyer!=='login'&&<label className="block text-sm font-bold text-slate-800">Billing country
- <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>{setBilling(e.target.value);apply('');typeCode('');refreshPrice(n=>n+1)}}>
- <option value="">Select your billing country</option>
- {countries.map(c=><option key={c.code} value={c.code}>{String.fromCodePoint(...Array.from(c.code, ch=>127397+ch.charCodeAt(0)))} {c.label}</option>)}</select></label>}
+ <select autoComplete="billing country" className={control} disabled={busy||!!order} value={billing} onChange={e=>{rememberBilling(buyer,e.target.value);setBilling(e.target.value);apply('');typeCode('');refreshPrice(n=>n+1)}}>
+ <option value="" disabled>Select your billing country</option>
+ {countries.map(c=><option key={c.code} value={c.code}>{String.fromCodePoint(...Array.from(c.code, ch=>127397+ch.charCodeAt(0)))} {c.label}</option>)}</select><span className="block mt-1 text-xs font-normal text-slate-600">Check that this matches your billing address. Change it to update the price.</span></label>}
  {!test&&billing&&buyer!=='login'&&!order&&<div className="space-y-2 text-sm">
    <details><summary className="cursor-pointer font-bold text-indigo-800">Have a coupon?</summary>
    <div className="flex flex-wrap gap-2 pt-2">

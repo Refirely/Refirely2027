@@ -429,3 +429,7 @@ Private purchase UI replaces the paid chapter grid with four catalogue-based sug
 Firebase Hosting release 1798360843754000 (100e63668c9cc85a) replaces cb42027fbd5d819f. Verified 16 route and bundle checks on the apex and www. Signed-out Portugal desktop and Spain mobile showed both free downloads and four distinct related destinations. Personalisation remains informational. The live check used no order, payment or account. Existing pricing and fulfilment unchanged.
 
 Brazil, Croatia, Cyprus, Mauritius and Uruguay stay private pending owner approval. See [review records](ops/five-v1-review.md) and [chapter counts](ops/master-chapter-audit.md). The private overview and Master use the same fieldGuide records for chapters 2 through 11.
+
+## Billing default live · 27 December 2026
+
+Firebase release 1798361768874000 (d68bdbcbc8a80169). All 18 public checks passed across both hosts including the checkout bundle. Editable device time-zone suggestion from IANA zone.tab with aliases. India fallback, account-specific manual selection in session storage. Tested five zones, UTC fallback and separate users locally. Server quote required on changes. No signed-in purchase test or payment. No changes to the private queue.
