@@ -186,7 +186,7 @@ export const FeedbackWidget: React.FC = () => {
     <>
       {/* Persistent Multi-Colored Floating Widget Trigger Button */}
       <div
-        className={`fixed z-40 flex items-center gap-2 ${
+        className={`rf-feedback-trigger fixed z-40 flex items-center gap-2 ${
           currentView === 'dossier-pdf'
             ? 'bottom-[calc(5rem_+_env(safe-area-inset-bottom))] right-3 lg:bottom-6 lg:right-6'
             : hasMobileStickyAuthBar

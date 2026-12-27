@@ -394,3 +394,8 @@ All 45 files verified by byte digest and anonymous access denied in private revi
 
 ## 27 December 2026 · All 15 v1.0 Masters on sale
 [Launch record](ops/v1-launch.md) and [customer file hashes](ops/v1-live.sha256). Firebase 9e2347f599268955. Cloud Run commerce-live-api-00023-bps at 100% after legacy order compatibility fix. Launch INR 499 / USD 9.99 / EUR 9.99. Verified all 30 live sample hashes, 45 private storage hashes and anonymous denials, 16 Hosting checks, catalogue and signed-out purchase entry. 47 commerce tests passed, two optional tests skipped. No live charge. Next research suggestions are editorial because the activity sample is insufficient for ranking. Keep Explore redesign suggestions private pending feedback.
+
+## Private Explore simplification and next five Masters
+Review only. Seven everyday sorts, five optional profiles and 30 further choices by topic preserve 16 catalogue orders, 12 ranking orders and 14 lifestyle orders. Keep the 18+ option gated. Verify with tools/explore-options-check.ts and tools/life-check.ts. Await owner approval before deploying Explore.
+
+Brazil, Cyprus, Croatia, Uruguay and Mauritius are in private preparation. Share final Masters only after commercial review, never intermediate PDFs. Existing 402 pages passed 70 chapter links and contents ranges, 170 bookmarks and 275 worksheet field checks. Thirty WDI demographic calculations prepared. Reconcile entry, work and tax rules, trace price and image rights, replace unsupported ratings, integrate the expanded chapter and retest regenerated Masters and samples against the same country data. No sale clearance.

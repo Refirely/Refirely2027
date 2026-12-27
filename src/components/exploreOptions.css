@@ -1,0 +1,27 @@
+.rf-filter{color:#173452;font-size:14px}
+.rf-filter .rf-block{display:flex;align-items:center;gap:9px;font-weight:750;font-size:15px;letter-spacing:-.015em}
+.rf-filter .rf-block b{display:grid;place-items:center;border-radius:10px;background:#d3f6ee;color:#066657;width:30px;height:30px;font-size:13px}
+.rf-filter .rf-block.sky b{background:#dff1ff;color:#075985}
+.rf-filter .rf-block.plum b{background:#eeeaff;color:#5136b1}
+.rf-filter .rf-plan{display:flex;gap:8px;flex-wrap:wrap}
+.rf-filter .rf-plan button,.rf-filter .rf-chips button{cursor:pointer;border:1px solid #d9e3ec;border-radius:13px;padding:10px 13px;display:flex;align-items:center;justify-content:center;gap:7px;background:white;font-size:13px;font-weight:650;transition:background .2s,border-color .2s;color:#294564}
+.rf-filter .rf-plan button{flex:1 0 auto}
+.rf-filter .rf-plan button:hover,.rf-filter .rf-chips button:hover{border-color:#3b9d99;background:#edfffc}
+.rf-filter .rf-plan button[aria-pressed=true],.rf-filter .rf-chips button[aria-pressed=true]{background:linear-gradient(110deg,#08796e,#3857ba);color:white;border-color:transparent}
+.rf-filter summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-weight:700}
+.rf-filter summary::-webkit-details-marker{display:none}
+.rf-filter details.rf-fold>summary:after{content:'+';margin-left:auto;font-size:21px;color:#5552ac}
+.rf-filter details.rf-fold[open]>summary:after{content:'−'}
+.rf-filter .rf-chips{display:flex;gap:7px;flex-wrap:wrap}
+.rf-filter .rf-chips button{padding:8px 12px;font-size:12px}
+.rf-filter .rf-chips small{font-weight:500;opacity:.9}
+.rf-filter :is(button,select,summary,input):focus-visible{outline:3px solid #635bee;outline-offset:3px}
+.rf-filter select{max-width:100%;min-height:40px;background:#fff;border:1px solid #cfdbea;border-radius:12px;padding:6px 10px;font-size:14px;color:#203753}
+.rf-filter .rf-fold{padding:12px 16px;border:1px solid #dddff6;border-radius:17px;background:linear-gradient(112deg,#f6f6ff,#f2faff)}
+.rf-filter .lf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(185px,100%),1fr));gap:14px;margin:14px 0}
+.rf-filter .lf-grid label{display:flex;flex-direction:column;font-size:13px;font-weight:600;gap:5px}
+.rf-filter .lf-grid input{width:100%}
+@media(max-width:620px){.rf-filter .rf-plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.rf-filter .rf-plan button{padding:10px 4px;font-size:12px}.rf-filter .rf-plan button:last-child{grid-column:1/-1}.rf-filter select{width:100%}}
+@media(max-width:639px){
+ body:has(#explore-filters) .rf-feedback-trigger{position:static;justify-content:center;padding:16px}
+}
