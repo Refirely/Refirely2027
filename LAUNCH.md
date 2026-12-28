@@ -580,3 +580,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Compare layout released · 28 December 2026
 - Owner approved responsive design. Published Firebase index-Ds15p_1n.js and CompareStudio-Djr_Rjvp.js / CompareStudio-CvckrPB8.css. Production assets matched reviewed files. Live browser rendered the table. Replayed live HTML with verified local build at 320/360/390/768/1024/1440 pixels, 68 rows with no horizontal table or document overflow.
 - Five-way comparisons and paid bundle reports are under discussion only. Current limit and pricing unchanged. Thailand Search pending with zero spend at review.
+
+### App branding update
+- Published versioned flame-and-wing mobile emblem for browser, iOS and Android including separate maskable icons. Live manifest, 10 icon paths and 3 page heads verified. Preserve public/app-icons and site.webmanifest in future releases. Existing devices may cache old launcher icons.
+- Thailand Ads review updated for conditional ₹300–₹500 daily range subject to prior ₹2,100 total cap. No spend change made while campaign pending.
