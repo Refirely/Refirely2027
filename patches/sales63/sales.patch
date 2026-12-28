@@ -1,0 +1,186 @@
+--- a/src/components/CommerceManagement.tsx
++++ b/src/components/CommerceManagement.tsx
+@@ -1,3 +1,4 @@
++import {SalesPath} from './SalesPath'
+ import {Insights} from '../launch50/Insights'
+ import {Engagement} from './Engagement';
+ import {Campaigns} from './Campaigns';
+@@ -128,7 +129,7 @@
+           <RevenueCards rows={(range?all.report:report)?.records}/>
+         </Sales>:<p role="status" className={box}>Sales totals unavailable. Open Orders to review individual records.</p>
+       :section==='Purchase history'?<Customers key={range} rows={report.records}/>
+-      :section==='Analytics'?<><Insights key={range} rows={report.records}/><Analytics rows={report.records}/></>
++      :section==='Analytics'?<><SalesPath/><Insights key={range} rows={report.records}/><Analytics rows={report.records}/></>
+       :section==='Reports'?<Reports key={range} rows={report.records}/>
+       :section==='Downloads'?<Engagement rows={report.records} from={from} to={to}/>
+       :section==='Email delivery'?<Monitoring key={section+range} rows={report.records} email={section==='Email delivery'}/>
+--- a/src/components/PortugalOffer.tsx
++++ b/src/components/PortugalOffer.tsx
+@@ -1,3 +1,4 @@
++import {checkoutLogin} from '../utils/growth'
+ import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
+ import {funnel} from '../utils/growth'
+ import {billingDefault,rememberBilling} from './billingDefault';
+@@ -57,6 +58,7 @@
+      setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setIssue(null);setReceipt(null);setBuyer('');setOrder(''); setBusy(false);setMessage('');
+      try {
+        if(user?.emailVerified){
++         if(!test&&current)checkoutLogin(product.countryId,true);
+          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
+          const offer=r.ok?await r.json():null;
+          if(current&&auth.currentUser?.uid===user.uid)setBuyer(offer?.owned?'owned':offer?.available?user.uid:'unavailable');
+@@ -89,7 +91,7 @@
+  </div>;
+  if(!buyer)return <p role="status" className={panel+' from-teal-50 to-amber-50 flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
+  async function checkout(){
+-   if(buyer==='login'){if(!test)funnel('checkout_sign_in',product.countryId);await loginWithGoogle();return}
++   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);await loginWithGoogle();return}
+    const user=auth.currentUser;
+    if(!display||!user||user.uid!==buyer||busy)return;
+    if(!test)funnel('checkout_intent',product.countryId);setBusy(true);
+@@ -204,6 +206,10 @@
+  </div>:<>
+  <p className="text-xs leading-relaxed text-slate-600">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
+  {!test&&buyer!=='login'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">Close any earlier checkout before switching billing country.</p>}
++ {!test&&<div className="rounded-xl bg-white/80 p-3 text-xs text-slate-700 leading-relaxed">
++ <strong className="text-teal-800">One payment via Razorpay</strong> · No subscription<br/>
++ {buyer==='login'?'Sign in with the email you’ll use for My Library. You can check the price before paying.':'After payment confirmation, open My Library for your PDF.'}
++ <div className="flex flex-wrap gap-3 mt-1 font-semibold text-indigo-800"><a target="_blank" rel="noopener" href="/refund-policy">Refund policy ↗</a><a target="_blank" rel="noopener" href="/methodology">Sources ↗</a><a href="mailto:hola@refirely.com">Get help</a></div></div>}
+  <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 text-white text-sm font-bold px-3 py-2 shadow-sm motion-safe:transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Proceed to Pay · '+display:billing?'Check price above':'Choose a billing country'}</button></>}
+  <a className={success?primary:"flex w-fit mx-auto gap-1 items-center text-sm text-indigo-800 font-bold hover:underline"} href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'} <ArrowRight size={15} aria-hidden/></a>
+  </section>;
+--- a/src/components/GuideBundles.tsx
++++ b/src/components/GuideBundles.tsx
+@@ -1,3 +1,4 @@
++import {checkoutLogin} from '../utils/growth'
+ import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
+ import {CoverFan} from './GuideShelf'
+ import React,{useState,useEffect,useRef} from 'react'
+@@ -61,6 +62,7 @@
+    setUid(id);setOwned([]);verify(false);setIssue(null);done(null);checkOrder(false);say('')
+    if(!user)return
+    if(!user.emailVerified){say('Verify your email before buying.');return}
++   checkoutLogin('guide-bundle',true)
+    setBilling(billingDefault(id))
+    try{
+     const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},cache:'no-store',redirect:'error'})
+@@ -75,7 +77,7 @@
+   return ()=>{active=false;stop()}
+  },[expanded])
+  async function pay(){
+-  if(!uid){await loginWithGoogle();return}
++  if(!uid){checkoutLogin('guide-bundle');await loginWithGoogle();return}
+   const user=auth.currentUser
+   if(processing.current||!verified||!user||user.uid!==uid||!amount||!accountOrigin)return
+   processing.current=true;setBusy(true);say('Checking your selection…')
+--- a/src/components/commerceReports.ts
++++ b/src/components/commerceReports.ts
+@@ -56,7 +56,7 @@
+ }
+ 
+ // Payment exports can contain commas, escaped quotes and line breaks in notes.
+-function parseCsv(text:string){
++export function parseCsv(text:string){
+   const rows:string[][]=[];
+   let line:string[]=[], field='', quoted=false, closed=false;
+   const source=text.replace(/^\uFEFF/,'')+'\n';
+--- a/src/utils/growth.ts
++++ b/src/utils/growth.ts
+@@ -13,7 +13,7 @@
+   if(ref?.id===id && Date.now()-ref.time>=0 && Date.now()-ref.time<1800000)return 'freedom_iq'
+  }catch{}
+ }
+-type Step='checkout_sign_in'|'checkout_intent'|'checkout_unavailable'|'preview_to_offer'|'quiz_step'|'quiz_start'|'quiz_complete'|'quiz_auth'|'quiz_unlock'|'quiz_profile'|'quiz_guide'|'quiz_preview'|'quiz_bundle'|'guide_click'|'sample_open'|'sample_zoom'|'contents_request'|'bundle_open'|'bundle_select'|'checkout_closed'|'checkout_pending'|'checkout_failed'|'store_view'|'view_item'|'preview_request'|'begin_checkout'|'purchase'|'library_download'|'country_view'|'comparison_view'
++type Step='checkout_return'|'checkout_sign_in'|'checkout_intent'|'checkout_unavailable'|'preview_to_offer'|'quiz_step'|'quiz_start'|'quiz_complete'|'quiz_auth'|'quiz_unlock'|'quiz_profile'|'quiz_guide'|'quiz_preview'|'quiz_bundle'|'guide_click'|'sample_open'|'sample_zoom'|'contents_request'|'bundle_open'|'bundle_select'|'checkout_closed'|'checkout_pending'|'checkout_failed'|'store_view'|'view_item'|'preview_request'|'begin_checkout'|'purchase'|'library_download'|'country_view'|'comparison_view'
+ export function funnel(step:Step,id:string,order?:{id:string,amount:number,currency:string}){
+   if(step==='purchase'&&order)void metaPurchase(order,import.meta.env?.VITE_REFIRELY_META_PIXEL_ID||'')
+   try{
+@@ -24,10 +24,22 @@
+     if(step==='purchase'){try{if(sessionStorage.getItem(key))return}catch{}}
+     const value=order?order.amount/100:undefined
+     window.gtag('event',step,{
+-      discovery_source:iqSourceFor(id),send_to:'G-BF5ZNE0F65',page_location:location.origin+location.pathname,
++      product_type:id.endsWith('-bundle')?'bundle':'single',discovery_source:iqSourceFor(id),send_to:'G-BF5ZNE0F65',page_location:location.origin+location.pathname,
+       country_id:id.endsWith('-bundle')?undefined:id,transaction_id:step==='purchase'?order?.id:undefined,currency:order?.currency,value,
+       items:!['view_item','purchase','begin_checkout'].includes(step)?undefined:[{item_id:id+'-master',item_name:id+' Master',quantity:1,price:value}]
+     })
+     if(step==='purchase')sessionStorage.setItem(key,'1')
+   }catch{/* Optional measurement must not interrupt payment or download. */}
+ }
++
++// Only record a return for a verified account following an explicit checkout sign-in.
++export function checkoutLogin(id:string,verified=false){
++ try{
++  if(!optedIn()||location.origin!=='https://refirely.com')return
++  const key='rf.checkout.login.'+id
++  if(!verified){sessionStorage.setItem(key,String(Date.now()));funnel('checkout_sign_in',id);return}
++  const at=Number(sessionStorage.getItem(key))
++  sessionStorage.removeItem(key)
++  if(at>0&&Date.now()>=at&&Date.now()-at<1800000)funnel('checkout_return',id)
++ }catch{}
++}
+--- /dev/null
++++ b/src/components/SalesPath.tsx
+@@ -0,0 +1,45 @@
++import React,{useState} from 'react'
++import {parseCsv} from './commerceReports'
++import './sales63.css'
++
++const stages=[['plan_view','Planning page'],['sample_zoom','Sample enlarged'],['guide_click','Guide link'],['view_item','Dossier viewed'],['checkout_sign_in','Sign-in started'],['checkout_return','Signed in'],['begin_checkout','Checkout opened'],['purchase','Purchase recorded'],['library_download','Library download']]
++const dims=['Country ID','Session source','Session campaign','Device category','Country','Product type','New / returning']
++type Item={name:string,count:number,fields:string[]}
++const example=stages.map(([name],i)=>({name,count:[240,121,86,80,36,30,18,4,3][i],fields:['thailand','google','Thailand Search','mobile','India','single','new']}))
++export function readEvents(text:string){
++ const data=parseCsv(text), key=(x:string)=>x.toLowerCase().replace(/[^a-z0-9]/g,'')
++ const start=data.findIndex(r=>r.map(key).includes('eventname'))
++ if(start<0)throw Error('Include Event name and Event count in the export.')
++ const h=data[start].map(key), event=h.indexOf('eventname'), count=h.indexOf('eventcount')
++ if(count<0)throw Error('Use Event count, not total users.')
++ const items:Item[]=[]
++ for(const r of data.slice(start+1)){
++  if(!stages.some(s=>s[0]===r[event]))continue
++  const n=r[count]||''
++  if(!/^([0-9]+|[0-9]{1,3}(,[0-9]{3})+)$/.test(n)||!Number.isSafeInteger(Number(n.replaceAll(',',''))))throw Error('Invalid event count. Check your CSV.')
++  items.push({name:r[event],count:Number(n.replaceAll(',','')),fields:dims.map(k=>r[h.indexOf(key(k))]||'')})
++ }
++ if(!items.length)throw Error('No matching journey events found.')
++ return items
++}
++export function SalesPath({demo=false}:{demo?:boolean}){
++ const [rows,set]=useState<Item[]>(demo?example:[]),[filters,pick]=useState<string[]>([]),[message,note]=useState('')
++ const selected=rows.filter(r=>filters.every((f,i)=>!f||f===r.fields[i]))
++ const counts=stages.map(([k])=>selected.filter(r=>r.name===k).reduce((v,r)=>v+r.count,0))
++ const max=Math.max(1,...counts),options=dims.map((_,i)=>[...new Set(rows.map(r=>r.fields[i]).filter(Boolean))].sort())
++ return <section className="path63">
++ <div className="cap63">{demo?'Illustrative data · Not live sales':'Commerce · Consented GA4 events'}</div>
++ <h2>From first visit to download</h2>
++ <p>Event counts for the imported period. Visitors can repeat or skip steps. Use the order report below to verify revenue and refunds.</p>
++ <div className="filters63"><label className="load63">Import GA4 CSV<input type="file" accept=".csv" onChange={async e=>{
++ const f=e.target.files?.[0];e.target.value='';if(!f)return
++ try{if(f.size>3000000)throw Error('Choose a CSV smaller than 3 MB.');const result=readEvents(await f.text());set(result);pick([]);note('Loaded '+f.name+' · '+result.length+' rows')}
++ catch(err){set([]);pick([]);note((err as Error).message)}
++ }}/></label>
++ {dims.map((d,i)=>options[i].length>0&&<label key={d}>{d}<select value={filters[i]||''} onChange={e=>{const next=filters.slice();next[i]=e.target.value;pick(next)}}><option value="">All</option>{options[i].map(o=><option key={o}>{o}</option>)}</select></label>)}</div>
++ <div role="status">{message}</div>
++ {rows.length>0?<>{stages.map(([k,label],i)=><div className="step63" key={k}><span>{label}</span><div><i style={{width:counts[i]*100/max+'%'}}/></div><strong>{counts[i].toLocaleString()}</strong></div>)}
++ <button onClick={()=>{pick([]);set([]);note('')}}>Clear import</button></>:<p>No events imported yet. Missing data does not mean zero sales.</p>}
++ <details><summary>How to prepare your report</summary>Export one GA4 exploration as CSV with Event name and Event count. Optional columns are {dims.join(', ')}. Register country_id and product_type as event dimensions first. Use the same dates as Orders and exclude test traffic in GA4. Include one table without subtotals. Filter options come from the file. Missing event rows show 0. Files stay in this browser tab.</details>
++ </section>
++}
+--- /dev/null
++++ b/src/components/sales63.css
+@@ -0,0 +1,14 @@
++.path63{background:linear-gradient(125deg,#e1faf7,#f2f4ff 65%,#fff7e7);border:1px solid #cee5ed;color:#18264a;padding:clamp(16px,3vw,32px);border-radius:24px;overflow-wrap:anywhere;font-size:14px}
++.path63 h2{font-weight:850;font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.04em;margin:8px 0}
++.path63 p,.path63 details{color:#455575;max-width:78ch;line-height:1.6;margin:12px 0}
++.cap63{color:#086e69;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
++.filters63{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(158px,100%),1fr));gap:10px;margin:18px 0}
++.filters63 label{font-weight:700;font-size:12px;min-width:0}
++.filters63 select,.load63,.path63 button{border:1px solid #d7dff1;background:white;border-radius:12px;padding:10px;color:#3730a3;display:block;width:100%;font-weight:700;cursor:pointer}
++.filters63 .load63,.path63 button{align-self:end;text-align:center;position:relative;background:linear-gradient(110deg,#4f46cd,#12669b);color:white;font-size:14px}
++.load63 input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
++.load63:focus-within{outline:3px solid #0c7069}
++.step63{display:grid;grid-template-columns:min(38%,160px) 1fr minmax(34px,auto);align-items:center;gap:10px;padding:10px 0;font-weight:650}
++.step63 div{background:#dce6f4;border-radius:20px}.step63 i{display:block;border-radius:20px;height:13px;background:linear-gradient(100deg,#5142cb,#128eb2)}
++.step63:nth-last-of-type(-n+2) i{background:#077f73}.step63 strong{text-align:right;font-variant-numeric:tabular-nums}
++.path63 button{width:auto;margin-top:12px;font-size:12px}.path63 summary{cursor:pointer;font-weight:700}

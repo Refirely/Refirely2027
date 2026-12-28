@@ -1,5 +1,10 @@
 # ReFIREly commercial launch
 
+## Sales 63 · staged for approval
+
+GA4 aggregate CSV journey review, consent-aware checkout return, three planner previews and sample readers, checkout help, Thailand keyword draft and ten guide examples. Guest and simulated checks only. No deploy, Ads edits or price changes. Pending campaign screenshot shows zero spend and low funds. Review search terms after 72 hours of delivery.
+
+
 ## Homepage performance · release 62 live
 
 Firebase Hosting index-CcodrmRE.js. Memoized home render, first-open dialogs, separate pricing chunk, current module preload references, removed redundant Firestore getDoc alongside onSnapshot. Auth path intact. Guest tests only. Desktop timed out twice. Scores provisional and 80 mobile and 90 desktop targets still open. Lighthouse laboratory runs below.
