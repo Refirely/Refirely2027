@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Editorial quality review · Batch 50
+
+Hold all ten. Previous Drive review drafts superseded for editorial purposes. Private Audit57 candidates remove forced India sections, add route comparisons and correct the obsolete Albanian pension threshold. 30 exports checked, 1880 cards matched, 889 repeated occurrences across five or more destinations flagged. Full source, licensing and editorial review remains open. Earlier catalogue screen flags Portugal, Thailand, Georgia and Sri Lanka for follow-up. No customer changes.
+
 ## Private Google Drive archive
 
 Private Drive archive verified for 40 approved v1.0 destinations. Matched 120 source hashes and page counts against Renew and Launch40 manifests and checked 40 Masters, 40 previews and 40 contents filenames and byte counts in Drive. Portugal uses hosting release 22, the other 39 use catalogue revisions. Ten Batch50 review editions remain separate. See AGENTS.md for the copy step on every new release. No live deployment or public sharing changes.
