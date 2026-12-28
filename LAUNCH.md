@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## FIRE responsive layout · staging only
+
+Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Signed-in testing and publication pending. No pricing or formula changes.
+
 ## Editorial quality review · Batch 50
 
 Hold all ten. Previous Drive review drafts superseded for editorial purposes. Private Audit57 candidates remove forced India sections, add route comparisons and correct the obsolete Albanian pension threshold. 30 exports checked, 1880 cards matched, 889 repeated occurrences across five or more destinations flagged. Full source, licensing and editorial review remains open. Earlier catalogue screen flags Portugal, Thailand, Georgia and Sri Lanka for follow-up. No customer changes.
