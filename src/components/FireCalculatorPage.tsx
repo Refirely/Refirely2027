@@ -1,3 +1,4 @@
+import {GuideLink} from './GuideLink'
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -4818,6 +4819,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                       </span>
                     </div>
 
+          <GuideLink ids={fireMatchedCountries.map(m=>m.country.id)} />
                     {/* 4 Matching Countries Grid (2 on Mobile, 4 on Desktop) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       {fireMatchedCountries.map(
@@ -5299,6 +5301,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                       </span>
                     </div>
 
+                    <GuideLink ids={nomadMatchedCountries.map(m=>m.country.id)} />
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                       {nomadMatchedCountries.map(({ country, nomadProfile }, idx) => {
                         const topBarColors = [

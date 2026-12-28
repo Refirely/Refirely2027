@@ -541,3 +541,9 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Audited acquisition, indexing and order states. Live sitemap has 599 URLs. International settlement remains unverified.
 - Staged public sample viewer, Free vs Master table, contextual guide links, private feedback, consent-based measurement and updates to 20 existing guides. No price or production change.
 - Checked 40 previews and 40 contents PDFs, build, canonical pages, event guards and responsive Thailand sample-to-offer navigation. Next gate is design approval, then production checks.
+
+### First sales | published
+- Firebase Hosting ce865dbc04c9b7ab released after design approval. Checked 61 production routes and 240 public sample images. IndexNow accepted the 61 URLs with HTTP 200.
+- Anonymous checkout checks reached sign-in for single and three-guide selections. No payment attempted. Live international capture and authenticated purchase attribution remain unverified.
+- GA4 collection returned 204 for view_item, page_view, sample_zoom and sample_open. Decline emitted no events in the guest check. Analytics-only included denied-ad-storage pings with no observed ads cookies. Reporting UI reconciliation remains open.
+- Prepared organic budget, sample and shortlist campaign drafts. No social posts or paid acquisition started.

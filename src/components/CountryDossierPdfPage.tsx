@@ -1,3 +1,4 @@
+import {InsideGuide} from './InsideGuide'
 import {funnel} from '../utils/growth'
 import {RelatedDossiers} from './RelatedDossiers'
 import {six} from '../data/sixReviews'
@@ -612,6 +613,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   const handleDownloadFreeIndex = async () => {
+    if(commercial)funnel('contents_request',country.id);
     trackDossierDownload(country.id,country.name,'Contents request');
     if(country.id==='portugal'){window.location.assign('/dossiers/portugal/v1.0/contents.pdf');return;}
     if(commercial&&country.id!=='portugal'){window.location.assign(accountOrigin+'/api/samples/'+country.id+'/contents');return;}
@@ -1108,6 +1110,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           </section>
         )}
 
+        {commercial&&catalog.state==='ready'&&!catalog.paused.includes(country.id)&&<InsideGuide key={country.id} guide={commercial} offer={offerId} download={handleDownloadFreePreview}/>}
         {/* Interactive Chapter Selector / Table of Contents */}
         {commercial ? <RelatedDossiers eligible={eligible===country.id} country={country} items={catalog.items} paused={catalog.paused} ready={catalog.state==="ready"}/> : (<section id="chapters" className="space-y-4 scroll-mt-24">
           {!commercial&&supportsPaths(country.id)&&<ReadingFocus focus={focus} setFocus={setFocus} budget={!!options.includeCostAndBudget}/>}

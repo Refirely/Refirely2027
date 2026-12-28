@@ -117,6 +117,7 @@ export function DossierAccount({ section, data, countries, browse, select, prela
             <span className={`inline-block px-2 py-1 rounded-lg font-bold text-xs ${o.status === 'Ready' ? 'text-teal-800 bg-teal-50' : 'bg-slate-100'}`}>{library ? 'PDF ready' : o.status}</span>
             <h3 className="text-slate-900 text-lg font-bold">{o.bundleId&&!library?data?.orders.filter(x=>x.bundleId===o.bundleId).map(x=>x.edition.split(' Master')[0]).join(' · ')+' bundle':(country?.name??o.countryId)+' · '+o.edition}</h3>
             <p>{o.date} · {o.total}</p>
+            {library&&o.status==='Ready'&&o.id.length!==64&&country&&<a className="inline-block text-sm font-bold text-indigo-800 underline py-2" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Private feedback · '+country.name+' · '+(o.bundleId||o.id))+'&body='+encodeURIComponent('What helped you decide?\n\nWhat was missing?\n\nPlease keep my feedback private unless I give separate permission.')}>Send private guide feedback</a>}
             <p className="break-all select-all text-xs font-mono">Order {o.bundleId||o.id}</p>
             {!library && <details className="rounded-xl bg-slate-50 p-3">
               <summary className="cursor-pointer font-semibold">Order details and support</summary>

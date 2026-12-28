@@ -1,3 +1,4 @@
+import {GuideLink} from './GuideLink'
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -1336,6 +1337,7 @@ export const VisaCheckPage: React.FC = () => {
           ref={verdictRef}
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10 scroll-mt-20"
         >
+          <GuideLink code={verdict.destination.code} />
           <motion.article
             key={`${verdict.origin.code}-${verdict.destination.code}-${verdict.passportType.id}-${verdict.status}-${verdict.heldVisas.join(',')}`}
             initial={{ opacity: 0, y: 10 }}

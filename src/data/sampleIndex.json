@@ -1,0 +1,242 @@
+{
+  "argentina": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "brazil": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "bulgaria": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "cambodia": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "colombia": {
+    "version": "v1.0",
+    "pages": 88,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "costa-rica": {
+    "version": "v1.0",
+    "pages": 97,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "croatia": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "cyprus": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "czech-republic": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "dominican-republic": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "ecuador": {
+    "version": "v1.0",
+    "pages": 90,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "el-salvador": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "france": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "georgia": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "greece": {
+    "version": "v1.0",
+    "pages": 86,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "guatemala": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "hungary": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "india": {
+    "version": "v1.0",
+    "pages": 100,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "indonesia": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "italy": {
+    "version": "v1.0",
+    "pages": 96,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "japan": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "malaysia": {
+    "version": "v1.0",
+    "pages": 86,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "malta": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "mauritius": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "mexico": {
+    "version": "v1.0",
+    "pages": 98,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "panama": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "peru": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "philippines": {
+    "version": "v1.0",
+    "pages": 90,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "poland": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "romania": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "south-africa": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "south-korea": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "spain": {
+    "version": "v1.0",
+    "pages": 99,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "sri-lanka": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "taiwan": {
+    "version": "v1.0",
+    "pages": 90,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "thailand": {
+    "version": "v1.0",
+    "pages": 104,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "turkey": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "uruguay": {
+    "version": "v1.0",
+    "pages": 85,
+    "edition": "December 2026",
+    "worksheets": false
+  },
+  "vietnam": {
+    "version": "v1.0",
+    "pages": 91,
+    "edition": "December 2026",
+    "worksheets": true
+  },
+  "portugal": {
+    "version": "v1.0",
+    "pages": 109,
+    "edition": "December 2026",
+    "worksheets": true
+  }
+}

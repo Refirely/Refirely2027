@@ -1,3 +1,4 @@
+import {GuideLink} from './GuideLink'
 import {DashboardResidence} from './ResidenceFields';
 import {AccountLibrary} from './AccountLibrary';
 import { CommerceContext } from './CommerceContext';
@@ -852,6 +853,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
         </div>
       </motion.div>
 
+          <GuideLink saved/>
       <section aria-label="Dossier shortcuts" className="bg-teal-950 text-white rounded-2xl flex flex-wrap gap-3 items-center p-4 sm:p-5">
         <div className="mr-auto"><h2 className="font-bold text-lg">My dossiers</h2><p className="text-sm text-teal-100">Keep your shortlist and purchases together.</p></div>
         {(['library','purchases'] as const).map(tab=><button key={tab} aria-pressed={activeTab===tab}

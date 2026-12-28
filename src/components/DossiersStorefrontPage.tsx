@@ -1,3 +1,4 @@
+import {funnel} from '../utils/growth'
 import {GuideCard,rank} from './GuideShelf'
 import {SlidersHorizontal} from 'lucide-react'
 import {GuideBundles} from './GuideBundles'
@@ -165,6 +166,7 @@ export const DossiersStorefrontPage: React.FC = () => {
     setCurrentView,
   } = useApp();
 
+  React.useEffect(()=>{funnel('store_view','catalogue')},[])
   const [searchTerm, setSearchTerm] = useState('');
   const [continentFilter, setContinentFilter] = useState('All');
   const [accessFilter, setAccessFilter] = useState<'all' | DossierAccessMode>('all');

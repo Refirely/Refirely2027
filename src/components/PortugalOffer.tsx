@@ -109,13 +109,14 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
        document.head.append(script);
      });
      if(!win.Razorpay||auth.currentUser?.uid!==buyer)throw Error();
-     const monitor=monitorPurchase({order:result.id,total:display,guides:[{id:product.countryId,name:product.name,pages:product.pages}]},
+     let lastIssue=""
+    const monitor=monitorPurchase({order:result.id,total:display,guides:[{id:product.countryId,name:product.name,pages:product.pages}]},
     async()=>{
      const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
      const data=await res.json()
      if(!res.ok||data.ownerId!==buyer||!Array.isArray(data.orders))throw Error()
      return data.orders
-    },()=>auth.currentUser?.uid===buyer,setIssue,receipt=>{setReceipt(receipt);funnel('purchase',product.countryId,result)},()=>setBusy(false),()=>setMessage('Payment refunded'))
+    },()=>auth.currentUser?.uid===buyer,next=>{setIssue(next);if(next && lastIssue!==next.state){lastIssue=next.state;funnel(next.state==='failed'?'checkout_failed':next.state==='closed'?'checkout_closed':'checkout_pending',product.countryId)}},receipt=>{setReceipt(receipt);funnel('purchase',product.countryId,result)},()=>setBusy(false),()=>setMessage('Payment refunded'))
      let settled=false, reportedFailure=false;
      const finish=async(callback?:unknown,event:'success'|'failure'|'dismiss'='success')=>{
        if(!test){

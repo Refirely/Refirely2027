@@ -1,5 +1,6 @@
 import {life,sexRatio} from '../data/lifestyle'
 import {six} from '../data/sixReviews'
+import {GuideLink} from './GuideLink'
 import React, { useState, useMemo, useEffect } from 'react';
 import { CommerceContext } from './CommerceContext';
 import { useApp } from '../context/AppContext';
@@ -307,6 +308,7 @@ export const CompareStudio: React.FC = () => {
               <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl">
                 Evaluate up to 4 retirement &amp; nomad havens head-to-head across 55+ empirical parameters — from monthly couple budgets and passive-income visas to climate stability and synchronized D3 radar telemetry.
               </p>
+              <GuideLink ids={comparedMetrics.map(m=>m.country.id)} />
             </div>
 
             {/* 3 Numbered Comparison Highlights */}

@@ -102,13 +102,14 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
    })
    if(!win.Razorpay||auth.currentUser?.uid!==uid)throw Error()
    const sku=['three','five','ten'][index]+'-guide-bundle'
-   const monitor=monitorPurchase({order:order.id,total:money(prices[index],currency),guides:ids.map(id=>({id,name:items.get(id)!.name,pages:items.get(id)!.pages}))},
+   let lastIssue=""
+    const monitor=monitorPurchase({order:order.id,total:money(prices[index],currency),guides:ids.map(id=>({id,name:items.get(id)!.name,pages:items.get(id)!.pages}))},
     async()=>{
      const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)})
      const data=await res.json()
      if(!res.ok||data.ownerId!==uid||!Array.isArray(data.orders))throw Error()
      return data.orders
-    },()=>auth.currentUser?.uid===uid,setIssue,receipt=>{done(receipt);say('');funnel('purchase',sku,order)},finish)
+    },()=>auth.currentUser?.uid===uid,next=>{setIssue(next);if(next && lastIssue!==next.state){lastIssue=next.state;funnel(next.state==='failed'?'checkout_failed':next.state==='closed'?'checkout_closed':'checkout_pending',sku)}},receipt=>{done(receipt);say('');funnel('purchase',sku,order)},finish)
    let started=false
    const confirm=(event:'dismiss'|'failure'|'success')=>{
     if(!started){started=true;checkOrder(true)}
@@ -128,13 +129,13 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
    <p className="mt-2 text-slate-700">Please keep this page open while we check your order. You don’t need to pay again.</p>
   </div>
  </section>
- if(!expanded)return <section ref={section} className="bundle31"><CoverFan/><div><strong>Build your collection</strong><p>3 guides for {money(prices[0],displayCurrency)} · Save {money({INR:49800,USD:998,EUR:998},displayCurrency)}</p></div><button type="button" onClick={()=>expand(true)}>Bundle →</button></section>
+ if(!expanded)return <section ref={section} className="bundle31"><CoverFan/><div><strong>Build your collection</strong><p>3 guides for {money(prices[0],displayCurrency)} · Save {money({INR:49800,USD:998,EUR:998},displayCurrency)}</p></div><button type="button" onClick={()=>{funnel('bundle_open','collection');expand(true)}}>Bundle →</button></section>
  return <section ref={section} className="scroll-mt-24 max-w-6xl mx-auto my-4">
   <div className="p-5 sm:p-8 rounded-[2rem] border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-amber-50 shadow-sm">
    <a href="/guides" className="text-indigo-700 font-bold text-sm">Browse planning guides and comparisons ↗</a>
    <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 my-3">Build your own collection</h2>
    <p className="mb-4">Choose 3, 5 or 10 Master guides. One payment, individual PDFs in My Library.</p>
-   {!expanded?<button className={primary} onClick={()=>expand(true)}>Explore bundles →</button>:!ready?<p role="status">Waiting for the current catalogue…</p>:<>
+   {!expanded?<button className={primary} onClick={()=>{funnel('bundle_open','collection');expand(true)}}>Explore bundles →</button>:!ready?<p role="status">Waiting for the current catalogue…</p>:<>
    <fieldset disabled={busy}>
     <label className="block text-sm font-bold">Billing country
      <select className={control+' block max-w-full mt-1'} value={billing} onChange={e=>{setBilling(e.target.value);if(uid)rememberBilling(uid,e.target.value)}}>
@@ -145,7 +146,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
      <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*49900-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-auto p-1">
      {list.map(({countryId:k,name})=><label key={k} className={'flex items-center gap-3 rounded-xl p-3 border '+(ids.includes(k)?'bg-teal-50 border-teal-400':'bg-white border-slate-100')}>
-     <input type="checkbox" checked={ids.includes(k)} disabled={owned.includes(k)||(!ids.includes(k)&&ids.length>=10)} onChange={()=>choose(ids.includes(k)?ids.filter(x=>x!==k):[...ids,k])}/>
+     <input type="checkbox" checked={ids.includes(k)} disabled={owned.includes(k)||(!ids.includes(k)&&ids.length>=10)} onChange={()=>{if(!ids.includes(k))funnel('bundle_select',k);choose(ids.includes(k)?ids.filter(x=>x!==k):[...ids,k])}}/>
      <img className="rounded-lg object-cover w-14 h-12" loading="lazy" alt="" src={art['../assets/dossier-covers/'+k+'.webp']}/>{name}{owned.includes(k)?' · Unavailable':''}
      </label>)}
     </div>

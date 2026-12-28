@@ -1,3 +1,4 @@
+import {GuideLink} from './GuideLink'
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import {
@@ -1474,6 +1475,7 @@ export const FreedomMapHeroQuiz: React.FC<FreedomMapHeroQuizProps> = ({
                       </span>
                     </div>
 
+          <GuideLink ids={results.freeTopThreeMatches.map(m=>m.country.id)} />
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                       {results.freeTopThreeMatches.map((match, idx) => (
                         <motion.div

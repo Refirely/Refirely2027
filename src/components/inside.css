@@ -1,0 +1,29 @@
+.inside32{scroll-margin-top:90px;border-radius:28px;display:grid;grid-template-columns:1.3fr 1fr;gap:20px 34px;align-items:center;background:linear-gradient(120deg,#eafaf7,white 47%,#eef1ff);border:1px solid #d6e6f2;color:#101c34;padding:clamp(16px,3vw,36px);text-align:left}
+.inside32 h2{font-size:clamp(27px,3vw,38px);font-weight:850;line-height:1.08;letter-spacing:-.04em;margin:10px 0}
+.inside32 h2 span{background:linear-gradient(110deg,#4735c7,#007974);background-clip:text;color:transparent}
+.inside32 p{font-size:15px;color:#475569;line-height:1.5;margin:6px 0}
+.inside32 small,.trust32 b,.buy32,.controls32,.inside32 header,.inside32 button{display:flex;align-items:center;gap:8px;justify-content:center}
+.inside32 small,.trust32 b{color:#086f68;font-weight:750;justify-content:start;font-size:14px}
+.inside32 small{letter-spacing:1px;text-transform:uppercase;font-size:11px}
+.inside32 table{font-size:14px;width:100%;margin:16px 0 0;background:#ffffffad;border-radius:14px;overflow:hidden}
+.inside32 td,.inside32 th{padding:10px 7px;text-align:center;border-bottom:1px solid #e3eaf4}
+.inside32 th:first-child{text-align:left}
+.inside32 tr>:last-child{background:#e9f8f5;color:#09665e;font-weight:700}
+.inside32 button{min-width:44px;min-height:44px;cursor:pointer}
+.sample32{grid-area:1/2/3/3;text-align:center;min-width:0}
+.sheet32{position:relative;margin:auto;width:min(100%,320px);background:white;padding:3px;border-radius:10px;box-shadow:0 10px 30px #25396b20;overflow:hidden}
+.sheet32 img{width:100%;height:auto;aspect-ratio:210/297;object-fit:contain}
+.sheet32 svg{position:absolute;right:10px;bottom:10px;background:#4036ad;color:white;border-radius:10px;height:36px;width:36px;padding:9px}
+.controls32{margin:10px auto 0;font-weight:700;color:#384478;font-size:14px;gap:16px}
+.controls32 button,.inside32 header>button{background:white;border:1px solid #dce2f3;border-radius:13px}
+.free32{margin:auto;font-weight:700;color:#4037ae;font-size:14px}
+.trust32{align-self:start}
+.trust32 div{display:flex;gap:4px 13px;flex-wrap:wrap}
+.trust32 div a{color:#4037ae;font-size:13px;text-decoration:underline;padding:8px 0}
+.buy32{margin:14px 0 6px;font-weight:700;border-radius:14px;color:white;padding:13px 10px;background:linear-gradient(110deg,#4936d1,#056ea8)}
+.inside32 dialog{margin:auto;max-height:94dvh;width:min(95vw,840px);border-radius:18px;padding:0;border:0}
+.inside32 header{position:sticky;top:0;background:white;padding:6px 12px}
+.inside32 header .controls32{margin:0 auto}
+.inside32 dialog img{width:100%}
+.inside32 dialog::backdrop{background:#131c38aa}
+@media(max-width:760px){.inside32{grid-template-columns:1fr;gap:15px}.sample32{grid-area:auto}.inside32 table{font-size:13px}.inside32 td,.inside32 th{padding:8px 4px}.copy32,.trust32{min-width:0}.sheet32{width:min(88%,285px)}}
