@@ -563,3 +563,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Prepared three campaign pages for Thailand, Portugal and Malaysia with calculators and published sample pages. Five two-page fillable resources, optional email delivery, confirmation and four follow-ups. Proposed founder note and manual purchase review process. Ten existing Insights routes expanded.
 - First10 private workspace. Build and 599 canonical checks passed. Review tested at 360/768/1440 px and mail flow simulated. No publication, sending, scheduling or ad changes.
 - Await owner approval of pages, founder copy, resources and messages. Before launch verify privacy, abuse controls, service and mail delivery, scheduled dispatch, attribution and production checkout handoff.
+
+### First sales A–D · released 28 December 2026
+- Launched /plan/thailand, /plan/malaysia and /plan/portugal, five fillable planning downloads, ten expanded Insights routes and privacy disclosure on Firebase. 599 canonical checks, 9 consent and attribution cases and 16 live file comparisons passed. Public checkout enabled and three sample PDFs returned PDF headers. No payment attempted.
+- Cloud Run commerce-live-api-00040-tud built on the immutable prior image using the planning overlay in First10/scripts/first/deploy/api. Preserve this overlay on future releases. Hourly rf-planning-hourly scheduler in Mumbai returned 200 twice. One requested link, separate confirmation before four messages, unsubscribe and 30-day cleanup. Welcome draft pending approval.
+- ReFIREly Thailand Master India 7 days ad now points to /plan/thailand with utm_source=google&utm_medium=cpc&utm_campaign=guide_thailand. Verified after reload. Status pending, budget and dates unchanged. No new ad spend authorized.
