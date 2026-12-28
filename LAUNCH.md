@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 50 · Staged for review
+
+Reproduced two sign-up conversion calls and tested a single destination under all consent modes. Google Ads goals and GA4 imports await account verification. Prepared sales reconciliation, buyer ratings, opt-in reminders, ten rent calculators and a personalised planning companion. No production, budget or price changes. Awaiting design review and authenticated tests.
+
 ## Restricted live order verified • 25 December 2026
 
 Cloud Run commerce-live-api-00008-2n8 owner-only. Admin to customer and back passed under one login. One ₹999 capture matched one inbox receipt with protected access link, My Purchases Ready, My Library Portugal Master v2.12 (41 pages), download event and authenticated HTTP 200 response after service SHA-256 verification. Admin order showed Payment ready and Delivery sent. Earlier failed payment separate. Owner requested refund hold. Razorpay confirmed no refund issued. Do not refund or open public checkout pending further direction. Public health checkout false.
