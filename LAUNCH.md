@@ -553,3 +553,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Published direct sample links and edition summaries on Firebase version 5ba65600ca83c3eb. All 80 canonical production pages verified. Search-engine inclusion remains pending recrawl.
 - Confirmed Search and Performance Max paused. Imported the active GA4 purchase action using transaction-specific revenue and every conversion. Status awaits real attribution. Sign-up goal preserved. No ads launched.
 - Policy Manager lists limited approval for government documents and financial services verification. Keep paused until policy eligibility is established. New independent guide campaign previews await review.
+
+### Thailand launch
+- Google Search published with India presence, Search only, purchase goal, four exact/phrase keywords and four campaign-specific exclusions. Scheduled Dec 29 2026–Jan 4 2027 IST, delivery pending at review. Verify actual ad approval separately. Legacy Performance Max remains paused.
+- Released consent-gated purchase reporting on Firebase 98141fe8e7e141e7. Configure VITE_REFIRELY_META_PIXEL_ID using the ReFIREly dataset for subsequent releases. Pixel ID verified in production bundle. No live Meta purchase verified.
+- Instagram campaign held as requested. Do not publish with another brand identity.

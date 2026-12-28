@@ -242,6 +242,7 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         bullets: [
           'Firebase Authentication (Google): Handles email/password and Google Sign-In authentication.',
           'Cloud Firestore & Firebase Hosting (Google): Hosts the web application and stores account, preference, journal, community, messaging, feedback, mentor, and download records.',
+          'Meta Pixel (optional ads consent) processes browser and page information, a pseudonymous order event ID, currency and purchase value to measure advertising results. Withdraw consent through Analytics preferences.',
           'Google Tag Manager (GTM-N9HJNPS6), Google Analytics 4 (G-BF5ZNE0F65) & Google Ads (AW-18574633773): Measure site traffic, virtual page views, feature events, and signup conversions.',
           'Google Maps Platform: Powers interactive mapping features such as the Scout & Hop route map.',
           'Google Fonts: Serves website typography.',
@@ -638,9 +639,10 @@ export const COMPLIANCE_PAGES: CompliancePageContent[] = [
         id: 'analytics-ads',
         heading: '3. Analytics & Advertising Tags Currently Active',
         paragraphs: [
-          'ReFIREly currently loads the following Google measurement and advertising technologies:',
+          'Optional measurement tools are controlled through Analytics preferences in the footer.',
         ],
         bullets: [
+          'Meta Pixel may use _fbp and _fbc cookies for advertising attribution after Analytics + ads consent. ReFIREly stores the choice and a duplicate event marker locally. Clear site data to remove them.',
           'Google Tag Manager (Container ID: GTM-N9HJNPS6) — manages tag delivery on the site.',
           'Google Analytics 4 (Measurement ID: G-BF5ZNE0F65) — measures page views, navigation events, and feature usage.',
           'Google Ads (Conversion ID: AW-18574633773) — measures signup conversion performance from advertising campaigns.',
