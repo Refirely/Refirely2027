@@ -1,8 +1,8 @@
 # ReFIREly commercial launch
 
-## Sales 63 · staged for approval
+## Sales 63 · Firebase Hosting live, Ads changes pending
 
-GA4 aggregate CSV journey review, consent-aware checkout return, three planner previews and sample readers, checkout help, Thailand keyword draft and ten guide examples. Guest and simulated checks only. No deploy, Ads edits or price changes. Pending campaign screenshot shows zero spend and low funds. Review search terms after 72 hours of delivery.
+GA4 aggregate CSV journey review, consent-aware checkout return, three planner previews and sample readers, checkout help, Thailand keyword draft and ten guide examples. Verified 14 public pages and index-CgjIZ5UD.js against release. Guest planner layouts and reader passed. No authenticated purchase, Ads edits or price changes. Pending campaign screenshot shows zero spend and low funds. Review search terms after 72 hours of delivery.
 
 
 ## Homepage performance · release 62 live
