@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 52 · Search discovery and Ads verification
+
+Firebase Hosting index-tLBrf2Tc.js live. Contextual links between countries, visas, planning tools and dossiers. All 25 live files matched. Search Console processed 609 sitemap entries. Older coverage report showed 299 discovered, five redirects and two canonical alternates. Both enhanced conversion warnings concern removed sign-up tags. No new customer data sharing or campaign changes. Thailand Search pending. Check actual delivery and Google recrawl before judging results.
+
 ## Release 50 follow-up · Production verification
 
 Changed Ads Sign-up to One and confirmed GA4 Purchase remains Every. Sign-up Enhanced Conversions warning remains. Verified admin sales filters across three currencies, owner customer view, existing paid PDF download and rating consent. All 19 production files matched. All ten rent calculators were unknown to Google. Search Console accepted the refreshed sitemap. Await real attribution, crawl, consented rating submission and reminder delivery.
