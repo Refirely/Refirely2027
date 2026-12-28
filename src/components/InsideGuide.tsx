@@ -9,6 +9,11 @@ export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,d
  const id=guide.countryId
  const sample=index[id as keyof typeof index]
  const [failed,fail]=useState(false)
+ React.useEffect(()=>{
+  if(window.location.hash!=='#inside-guide')return
+  const timer=setTimeout(()=>document.getElementById('inside-guide')?.scrollIntoView({block:'start'}),250)
+  return ()=>clearTimeout(timer)
+ },[id])
  if(!sample||guide.pages!==sample.pages||guide.version!==sample.version)return null
  const src='/sample-pages/'+id+'/'+page+'.webp'
  const alt=guide.name+' Master, public preview page '+page+' of 6'

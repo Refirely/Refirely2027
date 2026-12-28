@@ -65,7 +65,15 @@ export function initGoogleAnalytics(): void {
       tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-N9HJNPS6';
       document.head.appendChild(tag);
     }
-    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false });
+    const tags=new URLSearchParams(window.location.search)
+    const campaign:Record<string,string>={}
+    for(const key of ['source','medium','campaign','content','term']){
+      const value=tags.get('utm_'+key)
+      if(value && /^[a-zA-Z0-9_-]{1,64}$/.test(value)){
+        campaign['campaign_'+(key==='campaign'?'name':key)]=value
+      }
+    }
+    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false, ...campaign });
 
   }
 }
