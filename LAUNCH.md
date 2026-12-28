@@ -548,3 +548,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - GA4 collection returned 204 for view_item, page_view, sample_zoom and sample_open. Decline emitted no events in the guest check. Analytics-only included denied-ad-storage pings with no observed ads cookies. Reporting UI reconciliation remains open.
 - Prepared organic budget, sample and shortlist campaign drafts. No social posts or paid acquisition started.
 - Follow-up Firebase release 5312aa864ccaac9b preserves sample anchors and campaign links during route hydration. Verified campaign metadata in GA4 collection responses (204) for product, page, zoom and sample navigation. Rechecked all 301 production URLs. Exclude first_guides QA visits before assessing marketing.
+
+### Country discovery and measurement
+- Published direct sample links and edition summaries on Firebase version 5ba65600ca83c3eb. All 80 canonical production pages verified. Search-engine inclusion remains pending recrawl.
+- Confirmed Search and Performance Max paused. Imported the active GA4 purchase action using transaction-specific revenue and every conversion. Status awaits real attribution. Sign-up goal preserved. No ads launched.
+- Policy Manager lists limited approval for government documents and financial services verification. Keep paused until policy eligibility is established. New independent guide campaign previews await review.

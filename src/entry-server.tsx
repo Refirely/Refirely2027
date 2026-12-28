@@ -1,3 +1,4 @@
+import samples from './data/sampleIndex.json';
 import {guideSearch} from './data/guideSearch';
 import { PricingPage } from './components/PricingPage';
 import React from 'react';
@@ -642,6 +643,7 @@ function renderCountryPage(country: Country): RenderResult {
         <span className="font-medium text-slate-900">{country.name}</span>
       </nav>
 
+      {Object.hasOwn(samples,country.id)&&<p className="mt-4"><a className="text-indigo-700 underline" href={'/dossier/'+country.id+'#inside-guide'}>Read six free pages of the {country.name} Master guide</a></p>}
       <article className="mt-4 space-y-8">
         {country.safetyAdvisory && (
           <div role="alert" className="rounded-2xl border-2 border-amber-500 bg-amber-50 p-5 text-amber-950">
@@ -1381,7 +1383,7 @@ export function render(url: string): RenderResult {
               <h1 className="text-3xl font-black">{country.name} Retirement &amp; Relocation Dossier</h1>
               <p>{country.tagline}</p>
               <p>{description}</p>
-              <p>{live ? 'The Master edition includes a six-page preview, a free chapter index and planning worksheets in the full guide.' : 'Explore the country guide for local information and compare your shortlist before choosing a destination.'}</p>
+              {live && samples[country.id as keyof typeof samples] ? <p>Preview six pages and download the chapter index for free. The {samples[country.id as keyof typeof samples].pages}-page {country.name} Master PDF covers retirement and remote work.{samples[country.id as keyof typeof samples].worksheets?' Includes five fillable worksheets.':''}</p> : <p>Explore the country guide for local information and compare your shortlist.</p>}
               <a href="/dossiers">Browse dossiers</a> · <a href={'/country/'+encodeURIComponent(country.id)}>{country.name} country guide</a> · <a href="/pricing">Compare membership plans</a>
             </article>
           </SsrShell>
