@@ -1,5 +1,17 @@
 # ReFIREly commercial launch
 
+## Homepage performance · release 60 live
+
+Firebase Hosting index-C9NQovsV.js. Smaller ranking cards, reserved catalogue layout, pre-rendered headline and quiz link, deferred quiz and extra tools, development-only Firestore probe. Login dialog, quiz, direct hash, catalogue and expandable tools checked as guest at production. No account, ad, checkout or price changes. Public PSI quota exhausted. Lighthouse lab values from this environment below. CPU varies and mobile blocking needs further investigation.
+
+~~~
+lh-repeat.json [31, 96, 100, 100] ['5.3\xa0s', '5.3\xa0s', '13,970\xa0ms', '0.001', 'Total size was 1,278\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+lh-desktop.json [53, 92, 100, 100] ['1.3\xa0s', '1.3\xa0s', '2,430\xa0ms', '0.004', 'Total size was 1,475\xa0KiB'] []
+lh-mobile.json [54, 96, 100, 100] ['2.6\xa0s', '2.6\xa0s', '27,900\xa0ms', '0.003', 'Total size was 1,408\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+../Check59/lh-desktop.json [34, 92, 100, 100] ['2.6\xa0s', '2.6\xa0s', '9,230\xa0ms', '0.094', 'Total size was 2,456\xa0KiB'] []
+../Check59/lh-mobile.json [20, 96, 100, 100] ['2.0\xa0s', '8.8\xa0s', '13,300\xa0ms', '0.288', 'Total size was 2,596\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+~~~
+
 ## FIRE responsive layout · live on Firebase
 
 Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Packaged release 58 includes approved release 55. All 2716 file checksums verified. Packaged guest tests passed at 17 widths and table values matched preview. Release 58 includes release 55 and is live at index-CN-EP2AY.js. Production guest tests passed 11 FIRE and 6 Nomad widths. Projection and destination table values matched the prior release and preview. Signed-in flow not retested. No pricing or formula changes.

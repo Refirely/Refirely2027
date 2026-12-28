@@ -1,0 +1,179 @@
+--- a/src/components/CountryThumbnail.tsx
++++ b/src/components/CountryThumbnail.tsx
+@@ -6,6 +6,7 @@
+   country: Country;
+   className?: string;
+   children?: React.ReactNode;
++  compactCover?: boolean;
+   hideLandmarkLabel?: boolean;
+ }
+ 
+@@ -79,6 +80,7 @@
+   country,
+   className = 'h-48',
+   children,
++  compactCover = false,
+   hideLandmarkLabel = false,
+ }) => {
+   const photoConfig = getCountryPhotoConfig(country.id, country.imageUrl);
+@@ -97,9 +99,9 @@
+     >
+       {activeSrc && (
+         <img
+-          src={activeSrc}
++          src={compactCover && activeSrc===covers['../assets/dossier-covers/'+country.id+'.webp'] ? small['../assets/card-small/'+country.id+'.webp'] || activeSrc : activeSrc}
+           decoding="async"
+-          srcSet={activeSrc===covers['../assets/dossier-covers/'+country.id+'.webp'] && small['../assets/card-small/'+country.id+'.webp'] ? small['../assets/card-small/'+country.id+'.webp']+' 384w, '+activeSrc+' 1024w':undefined}
++          srcSet={!compactCover && activeSrc===covers['../assets/dossier-covers/'+country.id+'.webp'] && small['../assets/card-small/'+country.id+'.webp'] ? small['../assets/card-small/'+country.id+'.webp']+' 384w, '+activeSrc+' 1024w':undefined}
+           sizes="(max-width: 420px) 90vw, (max-width: 768px) 48vw, 360px" 
+           alt={`${country.name} — ${photoConfig.landmarkLabel}`}
+           referrerPolicy="no-referrer"
+--- a/src/components/GuideShelf.tsx
++++ b/src/components/GuideShelf.tsx
+@@ -7,14 +7,15 @@
+ import type {DossierCurrency} from '../types/dossierCatalog'
+ import './shelf.css'
+ const art=import.meta.glob('../assets/dossier-covers/*.webp',{eager:true,import:'default'}) as Record<string,string>
+-const artwork=(id:string)=>art['../assets/dossier-covers/'+id+'.webp']
++const small=import.meta.glob('../assets/card-small/*.webp',{eager:true,import:'default'}) as Record<string,string>
++const artwork=(id:string)=>small['../assets/card-small/'+id+'.webp'] || art['../assets/dossier-covers/'+id+'.webp']
+ export const featured=['portugal','thailand','spain','colombia']
+ export function GuideCard({country,release,currency,store=false}:{country:Country,release:Release,currency:DossierCurrency,store?:boolean}){
+  const {countryId:id,pages,prices,regular,name}=release
+  const sale=regular[currency]>prices[currency]
+  return <article className="guide31">
+   <a className="open31" href={'/dossier/'+encodeURIComponent(id)}>
+-   <div className="art31"><img loading="lazy" width="1024" height="496" alt="" src={artwork(id)}/>
++   <div className="art31"><img loading="lazy" width="1024" height="496" alt="" src={artwork(id)} decoding="async"/>
+     <div><b>Master edition</b>{sale&&<b>On sale</b>}</div></div>
+    <div className="info31"><h3><span aria-hidden>{country.flag}</span> {name}</h3>
+     <small>{pages} pages · PDF</small>
+@@ -25,7 +26,7 @@
+  </article>
+ }
+ export function CoverFan(){
+- return <div className="fan31" aria-hidden>{['thailand','spain','portugal'].map(k=><img key={k} src={artwork(k)} alt=""/>)}</div>
++ return <div className="fan31" aria-hidden>{['thailand','spain','portugal'].map(k=><img key={k} decoding="async" src={artwork(k)} alt=""/>)}</div>
+ }
+ export function StartHere({start}:{start:()=>void}){
+  const {countries,dossierDisplayCurrency,dossierStoreSettings}=useApp()
+@@ -44,6 +45,11 @@
+    <CoverFan/>
+   </div>
+   {show&&<><div className="bar31"><h2>Country <span>dossiers</span></h2><a href="/dossiers">View all{ready?' '+available.length:''} <ArrowRight size={16}/></a></div>
++  {state==='loading'&&<div className="shelf31 home31 pending60" aria-hidden="true">
++    {featured.map(id=><div key={id} className="guide31"><div className="open31">
++      <div className="art31"/><div className="info31"><h3>…</h3><small>…</small><div className="price31">…</div></div>
++    </div></div>)}
++  </div>}
+   {ready&&<div className="shelf31 home31">{[...available].sort((a,b)=>rank(a.countryId)-rank(b.countryId)).slice(0,4).map(release=>{
+    const country=countries.find(c=>c.id===release.countryId)
+    return country?<GuideCard key={country.id} {...{country,release}} currency={dossierDisplayCurrency}/>:null
+--- a/src/components/LandingPage.tsx
++++ b/src/components/LandingPage.tsx
+@@ -61,7 +61,9 @@
+   const [matchSearchQuery, setMatchSearchQuery] = useState<string>('');
+   const [mobileShowMoreMatches, setMobileShowMoreMatches] = useState<boolean>(false);
+   const [quiz,showQuiz]=useState(()=>typeof location!=='undefined'&&location.hash==='#freedom-map-calculator')
+-  const startQuiz=()=>{quizEvent('quiz_start','homepage');if(!location.hash)history.replaceState(history.state,'','#freedom-map-calculator');showQuiz(true);requestAnimationFrame(()=>document.getElementById('freedom-map-calculator')?.scrollIntoView({block:'start'}))}
++  const [quizMounted,mountQuiz]=useState(quiz)
++  const [toolsMounted,mountTools]=useState(false)
++  const startQuiz=()=>{mountQuiz(true);quizEvent('quiz_start','homepage');if(!location.hash)history.replaceState(history.state,'','#freedom-map-calculator');showQuiz(true);requestAnimationFrame(()=>document.getElementById('freedom-map-calculator')?.scrollIntoView({block:'start'}))}
+   useEffect(()=>{
+     const openHash=()=>{if(location.hash==='#freedom-map-calculator')startQuiz()}
+     window.addEventListener('hashchange',openHash)
+@@ -316,11 +318,11 @@
+       {/* ============================================================ */}
+       {!quiz&&<StartHere start={startQuiz}/>}
+       <div hidden={!quiz}>
+-      <FreedomMapHeroQuiz
++      {quizMounted&&<FreedomMapHeroQuiz
+         onScrollTo={scrollToSection}
+         onNavigateView={handleNavigateView}
+         onOpenExplorer={handleOpenAdvancedExplorer}
+-      />
++      />} 
+       <div className="flex flex-wrap gap-5 justify-center text-indigo-800 font-bold"><button onClick={()=>{showQuiz(false);if(location.hash==='#freedom-map-calculator')history.replaceState(history.state,'',location.pathname+location.search)}}>Back to overview</button><a href="/dossiers">Browse dossiers →</a></div>
+       </div>
+ 
+@@ -480,7 +482,7 @@
+             ) : (
+               /* Buttery-Smooth Animated 12-Card Top Curated Grid */
+               <motion.div
+-                layout
++
+                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+               >
+                 <AnimatePresence mode="popLayout">
+@@ -501,9 +503,9 @@
+ 
+                     return (
+                       <motion.div
+-                        layout
++        
+                         key={country.id}
+-                        initial={{ opacity: 0, y: 20, scale: 0.96 }}
++                        initial={false}
+                         animate={{ opacity: 1, y: 0, scale: 1 }}
+                         exit={{ opacity: 0, scale: 0.92 }}
+                         transition={{
+@@ -522,7 +524,7 @@
+                         <div>
+                           {/* Photo Header */}
+                           <div className="h-32 md:h-44 relative overflow-hidden">
+-                            <CountryThumbnail
++                            <CountryThumbnail compactCover
+                               country={country}
+                               hideLandmarkLabel
+                               className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-105"
+@@ -946,9 +948,9 @@
+       </section>
+ 
+       {/* ============================================================ */}
+-      <details className="max-w-7xl mx-auto px-4"><summary className="font-bold cursor-pointer text-indigo-800 py-3">More planning tools and community features</summary>
++      <details onToggle={e=>{if(e.currentTarget.open)mountTools(true)}} className="max-w-7xl mx-auto px-4"><summary className="font-bold cursor-pointer text-indigo-800 py-3">More planning tools and community features</summary>
+       {/* Built For Real Planners: Everything You Need to Relocate Abroad with Clarity (incl. Visa Check, Scout & Hop, Expats, Meetups, Profile Badges) */}
+-      <RelocationEcosystemShowcase
++      {toolsMounted&&<RelocationEcosystemShowcase
+         countriesCount={countries.length}
+         isGuestUser={isGuestUser}
+         onScrollTo={scrollToSection}
+@@ -956,14 +958,14 @@
+         onOpenExplorer={handleOpenAdvancedExplorer}
+         onOpenBadges={() => openBadgeModal('all')}
+         onOpenAuth={openAuthModal}
+-      />
++      />}
+       </details>
+ 
+ 
+       {/* ============================================================ */}
+       {/* 4. FREE MEMBERSHIP VS. GUEST ACCESS CONVERSION SECTION        */}
+       {/* ============================================================ */}
+-      <section aria-label="Your relocation workspace" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
++      <section aria-label="Your relocation workspace" className="later60 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+         <div className="grid min-w-0 grid-cols-1 items-center gap-5 lg:grid-cols-2 lg:gap-10 rounded-3xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-teal-50 p-4 sm:p-7 lg:p-10 shadow-sm">
+           <div className="min-w-0">
+             <div className="flex items-center gap-2 text-xs font-bold text-indigo-700">
+--- a/src/firebase.ts
++++ b/src/firebase.ts
+@@ -78,4 +78,4 @@
+   }
+ }
+ 
+-testConnection();
++if (import.meta.env.DEV) void testConnection();
+--- a/src/components/shelf.css
++++ b/src/components/shelf.css
+@@ -66,3 +66,11 @@
+ .tabs31{margin:6px 0 10px}.tabs31 button{padding:0 9px;font-size:13px}.links31{padding:0 5px}.links31>div{padding-left:6px}
+ }
+ @media(max-width:359px){.shelf31{grid-template-columns:1fr}.open31{flex-direction:row}.art31{width:42%}.art31 img{height:100%;aspect-ratio:auto}.art31 b:first-child{display:none}.art31>div{justify-content:end}.tabs31 button{padding:0 6px}.bundle31 button{font-size:13px}}
++
++.pending60 .art31{aspect-ratio:1.66;background:linear-gradient(110deg,#e0faf4,#f1f2ff)}
++.pending60 .info31{color:transparent}
++.pending60 .info31>*{color:transparent;background:#f1f5fa;border-radius:6px;width:75%}
++.pending60 .info31 small{width:60%}
++#haven-matcher,.later60{content-visibility:auto;contain-intrinsic-size:auto 1100px}
++@media(min-width:360px) and (max-width:700px){.pending60 .art31{aspect-ratio:1.38}}
++@media(max-width:359px){.pending60 .art31{aspect-ratio:auto}}
