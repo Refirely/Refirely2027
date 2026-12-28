@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Batch 50 and dashboard review · Private
+
+Release 54 remains live. Staged Paraguay, Albania, Montenegro, Chile, Singapore, Slovenia, Austria, Ireland, Suriname and Switzerland. Ten 89-page v1.0 Masters ready for owner review. Verified 188 guide cards per destination against staged pages and PDFs, chapter links, worksheet persistence and reuse notices. Confirm legal thresholds and any dated fares before publication. No catalogue or checkout changes. Dashboard prototypes use sample data. Homepage image test reduced six original JPGs from 4,774,941 bytes to 179,962 or 493,716 bytes, awaiting live measurement. Recheck signed-in dashboard, quiz, consent and payments before rollout.
+
 ## Release 54 · Live
 
 Firebase Hosting index-B_TaFItV.js deployed. 55 file comparisons plus 4 route checks matched. Mobile and dashboard navigation, shorter footer, preview links, landing copy, Meetups links and consent-gated single purchase events published. 13 routes checked locally across 4 widths. Signed-in production QA, GA4 receipt and real funnel analysis pending. Thailand campaign scheduled 29 Dec to 4 Jan with INR 1050 lifetime, no ad changes. Batch 50 research started across 10 destinations, 60 inherited fields queued. No new paid editions released.
