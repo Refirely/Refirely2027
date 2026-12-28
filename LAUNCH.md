@@ -1,5 +1,18 @@
 # ReFIREly commercial launch
 
+## Homepage performance · release 61 live
+
+Firebase Hosting index-BWtXSdET.js. Inline first screen styles and parallel CSS delivery, mobile visible cards only, memoized scores and safe search with missing visa text. Production guest checks only. Lighthouse lab runs below, Mobile slow CPU warning and desktop timeouts. Scores provisional. Targets outstanding.
+
+~~~
+lh-desktop.json [61, 92, 100, 100] ['0.7\xa0s', '0.7\xa0s', '2,300\xa0ms', '0.004', 'Total size was 1,479\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+lh-mobile.json [61, 96, 100, 100] ['1.5\xa0s', '1.5\xa0s', '14,340\xa0ms', '0.011', 'Total size was 1,273\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+lh-desktop-repeat.json [66, 92, 100, 100] ['0.6\xa0s', '0.6\xa0s', '940\xa0ms', '0.004', 'Total size was 1,479\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+../Perf60/lh-repeat.json [31, 96, 100, 100] ['5.3\xa0s', '5.3\xa0s', '13,970\xa0ms', '0.001', 'Total size was 1,278\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+../Perf60/lh-desktop.json [53, 92, 100, 100] ['1.3\xa0s', '1.3\xa0s', '2,430\xa0ms', '0.004', 'Total size was 1,475\xa0KiB'] []
+../Perf60/lh-mobile.json [54, 96, 100, 100] ['2.6\xa0s', '2.6\xa0s', '27,900\xa0ms', '0.003', 'Total size was 1,408\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+~~~
+
 ## Homepage performance · release 60 live
 
 Firebase Hosting index-C9NQovsV.js. Smaller ranking cards, reserved catalogue layout, pre-rendered headline and quiz link, deferred quiz and extra tools, development-only Firestore probe. Login dialog, quiz, direct hash, catalogue and expandable tools checked as guest at production. No account, ad, checkout or price changes. Public PSI quota exhausted. Lighthouse lab values from this environment below. CPU varies and mobile blocking needs further investigation.

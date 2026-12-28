@@ -1,0 +1,148 @@
+--- a/src/components/LandingPage.tsx
++++ b/src/components/LandingPage.tsx
+@@ -124,7 +124,7 @@
+   );
+ 
+   // Compute quality-of-life & infrastructure scores (independent of budget)
+-  const sortedMatchedCountries = useMemo(() => {
++  const scoredCountries = useMemo(() => {
+     const scored = countries.map(country => {
+       const travelScore = getCountryTravelLeisureScore(country);
+       const nomadProfile = getCountryNomadProfile(country);
+@@ -194,50 +194,35 @@
+       };
+     });
+ 
++    return scored;
++  }, [countries, currentPersona, CURATED_TOP_RETIREE_HAVEN_IDS, CURATED_TOP_NOMAD_HAVEN_IDS]);
++
++  const sortedMatchedCountries = useMemo(() => {
++    const scored = scoredCountries.slice();
+     const normalizedQuery = matchSearchQuery.trim().toLowerCase();
+ 
+-    const getSearchMatchRank = (
+-      country: typeof countries[number],
+-      nomadProfile: ReturnType<typeof getCountryNomadProfile>
+-    ): number => {
+-      if (!normalizedQuery) return 1;
+-      const nameLower = country.name.toLowerCase();
+-      if (nameLower === normalizedQuery) return 5;
+-      if (nameLower.startsWith(normalizedQuery)) return 4;
+-      if (nameLower.includes(normalizedQuery)) return 3;
+-
+-      const capitalMatch = country.capital.toLowerCase().includes(normalizedQuery);
+-      const codeMatch = country.code.toLowerCase() === normalizedQuery;
+-      const topCityMatch = (country.topCities || []).some(c =>
+-        c.name.toLowerCase().includes(normalizedQuery)
+-      );
+-      const nomadCityMatch = nomadProfile.topNomadCities.some(c =>
+-        c.toLowerCase().includes(normalizedQuery)
+-      );
+-      if (capitalMatch || codeMatch || topCityMatch || nomadCityMatch) return 2;
+-
+-      const regionMatch = country.region.toLowerCase().includes(normalizedQuery);
+-      const continentMatch = getCountryContinentLabel(country)
+-        .toLowerCase()
+-        .includes(normalizedQuery);
+-      const taglineMatch = country.tagline.toLowerCase().includes(normalizedQuery);
+-      const visaMatch =
+-        country.visa.retirementVisaName.toLowerCase().includes(normalizedQuery) ||
+-        nomadProfile.remoteWorkVisaName.toLowerCase().includes(normalizedQuery);
+-      if (regionMatch || continentMatch || taglineMatch || visaMatch) return 1;
+-
+-      return 0;
++    // Some destinations lack a visa label, tagline or city list. Rank once per query.
++    const lower = (value: unknown) => typeof value === 'string' ? value.toLowerCase() : '';
++    const matches = (value: unknown) => lower(value).includes(normalizedQuery);
++    const rank = ({country: c, nomadProfile: n}: typeof scored[number]) => {
++      if (lower(c.name) === normalizedQuery) return 5;
++      if (lower(c.name).startsWith(normalizedQuery)) return 4;
++      if (matches(c.name)) return 3;
++      if (matches(c.capital) || lower(c.code) === normalizedQuery ||
++          c.topCities?.some(city => matches(city?.name)) || n.topNomadCities?.some(matches)) return 2;
++      return [c.region, getCountryContinentLabel(c), c.tagline,
++        c.visa?.retirementVisaName, n.remoteWorkVisaName].some(matches) ? 1 : 0;
+     };
+-
+-    const filtered = normalizedQuery
+-      ? scored.filter(({ country, nomadProfile }) => getSearchMatchRank(country, nomadProfile) > 0)
+-      : scored;
+-
++    const ranks = new Map<typeof scored[number],number>();
++    const filtered = normalizedQuery ? scored.filter(item => {
++      const value = rank(item);
++      ranks.set(item, value);
++      return value > 0;
++    }) : scored;
+     filtered.sort((a, b) => {
+       if (normalizedQuery) {
+-        const rankA = getSearchMatchRank(a.country, a.nomadProfile);
+-        const rankB = getSearchMatchRank(b.country, b.nomadProfile);
+-        if (rankB !== rankA) return rankB - rankA;
++        const difference = ranks.get(b)! - ranks.get(a)!;
++        if (difference) return difference;
+       }
+ 
+       // Keep exact curated Top 12 flagship order when not searching
+@@ -253,7 +238,7 @@
+ 
+     return filtered;
+   }, [
+-    countries,
++    scoredCountries,
+     currentPersona,
+     matchSearchQuery,
+     CURATED_TOP_RETIREE_HAVEN_IDS,
+@@ -272,6 +257,10 @@
+     }
+     return sortedMatchedCountries.slice(0, 12);
+   }, [sortedMatchedCountries, isMobileViewport, matchSearchQuery]);
++  // Keep the complete ranked list for counts and search. Only mount visible mobile cards.
++  const visibleCountries = isMobileViewport
++    ? displayedCountries.slice(0, mobileShowMoreMatches ? 8 : 4)
++    : displayedCountries;
+   const remainingCountriesCount = Math.max(0, sortedMatchedCountries.length - displayedCountries.length);
+ 
+   const handleResetMatchEngine = () => {
+@@ -486,7 +475,7 @@
+                 className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"
+               >
+                 <AnimatePresence mode="popLayout">
+-                  {displayedCountries.map(({ country, matchScore, travelScore, nomadProfile }, idx) => {
++                  {visibleCountries.map(({ country, matchScore, travelScore, nomadProfile }, idx) => {
+                     const saved = isCountrySaved(country.id);
+                     const compared = isCountryCompared(country.id);
+                     const continentLabel = getCountryContinentLabel(country);
+--- a/src/main.tsx
++++ b/src/main.tsx
+@@ -16,6 +16,7 @@
+   }
+ };
+ 
++function mountApp() {
+ const rootEl = document.getElementById('root');
+ if (rootEl) {
+   try {
+@@ -37,3 +38,22 @@
+     (window as any).__REFIRELY_SHOW_BOOT_ERROR__?.(err?.message || String(err));
+   }
+ }
++
++}
++// Only the homepage serves a styled first screen before the main stylesheet arrives.
++const styles = document.querySelector<HTMLLinkElement>('link[data-home-styles]');
++if (styles && styles.media !== 'all' && !styles.sheet) {
++  let started = false;
++  const start = () => {
++    if (started) return;
++    started = true;
++    styles.media = 'all';
++    mountApp();
++  };
++  styles.addEventListener('load', start, {once:true});
++  styles.addEventListener('error', start, {once:true});
++  setTimeout(start, 3000);
++} else {
++  if (styles) styles.media = 'all';
++  mountApp();
++}
