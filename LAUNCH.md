@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 55 · Staged
+
+Release 54 still live. Release 55 index-DjOGc1rG.js passed Cloud Shell checksum verification. Awaiting SDK login. Six responsive homepage images, 40 smaller card variants, dashboard shortcuts, compact consent and bundle filtering. Local 13-route layout checks and dashboard navigation fixtures. Ten review editions remain private. All 1,880 shared research cards matched PDF text. This does not establish full visa coverage, live prices or independent verification of every legacy field.
+
 ## Batch 50 and dashboard review · Private
 
 Release 54 remains live. Staged Paraguay, Albania, Montenegro, Chile, Singapore, Slovenia, Austria, Ireland, Suriname and Switzerland. Ten 89-page v1.0 Masters ready for owner review. Verified 188 guide cards per destination against staged pages and PDFs, chapter links, worksheet persistence and reuse notices. Confirm legal thresholds and any dated fares before publication. No catalogue or checkout changes. Dashboard prototypes use sample data. Homepage image test reduced six original JPGs from 4,774,941 bytes to 179,962 or 493,716 bytes, awaiting live measurement. Recheck signed-in dashboard, quiz, consent and payments before rollout.
