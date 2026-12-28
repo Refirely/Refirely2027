@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 50 follow-up · Production verification
+
+Changed Ads Sign-up to One and confirmed GA4 Purchase remains Every. Sign-up Enhanced Conversions warning remains. Verified admin sales filters across three currencies, owner customer view, existing paid PDF download and rating consent. All 19 production files matched. All ten rent calculators were unknown to Google. Search Console accepted the refreshed sitemap. Await real attribution, crawl, consented rating submission and reminder delivery.
+
 ## Release 50 · Published and checked
 
 Firebase Hosting and commerce-live-api revision 00044-noh released. Added Guides to desktop and mobile navigation, ten rent calculators, 609 sitemap URLs, admin sales reconciliation, verified ratings, one optional unpaid single-order reminder and a printable personal planning companion. Prices and campaigns unchanged.
