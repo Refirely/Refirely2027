@@ -1,8 +1,8 @@
 # ReFIREly commercial launch
 
-## FIRE responsive layout · approved, awaiting Firebase deployment
+## FIRE responsive layout · live on Firebase
 
-Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Packaged release 58 includes approved release 55. All 2716 file checksums verified. Packaged guest tests passed at 17 widths and table values matched preview. Live remains release 54. Signed-in testing and publication pending. No pricing or formula changes.
+Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Packaged release 58 includes approved release 55. All 2716 file checksums verified. Packaged guest tests passed at 17 widths and table values matched preview. Release 58 includes release 55 and is live at index-CN-EP2AY.js. Production guest tests passed 11 FIRE and 6 Nomad widths. Projection and destination table values matched the prior release and preview. Signed-in flow not retested. No pricing or formula changes.
 
 ## Editorial quality review · Batch 50
 
@@ -12,9 +12,9 @@ Hold all ten. Previous Drive review drafts superseded for editorial purposes. Pr
 
 Private Drive archive verified for 40 approved v1.0 destinations. Matched 120 source hashes and page counts against Renew and Launch40 manifests and checked 40 Masters, 40 previews and 40 contents filenames and byte counts in Drive. Portugal uses hosting release 22, the other 39 use catalogue revisions. Ten Batch50 review editions remain separate. See AGENTS.md for the copy step on every new release. No live deployment or public sharing changes.
 
-## Release 55 · Staged
+## Release 55 · included in live release 58
 
-Release 54 still live. Release 55 index-DjOGc1rG.js passed Cloud Shell checksum verification. Awaiting SDK login. Six responsive homepage images, 40 smaller card variants, dashboard shortcuts, compact consent and bundle filtering. Local 13-route layout checks and dashboard navigation fixtures. Ten review editions remain private. All 1,880 shared research cards matched PDF text. This does not establish full visa coverage, live prices or independent verification of every legacy field.
+At staging, release 54 was live. Release 55 index-DjOGc1rG.js passed Cloud Shell checksum verification. SDK access restored in release 58. Six responsive homepage images, 40 smaller card variants, dashboard shortcuts, compact consent and bundle filtering. Local 13-route layout checks and dashboard navigation fixtures. Ten review editions remain private. All 1,880 shared research cards matched PDF text. This does not establish full visa coverage, live prices or independent verification of every legacy field.
 
 ## Batch 50 and dashboard review · Private
 
