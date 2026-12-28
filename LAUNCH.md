@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Private Google Drive archive
+
+Private Drive archive verified for 40 approved v1.0 destinations. Matched 120 source hashes and page counts against Renew and Launch40 manifests and checked 40 Masters, 40 previews and 40 contents filenames and byte counts in Drive. Portugal uses hosting release 22, the other 39 use catalogue revisions. Ten Batch50 review editions remain separate. See AGENTS.md for the copy step on every new release. No live deployment or public sharing changes.
+
 ## Release 55 · Staged
 
 Release 54 still live. Release 55 index-DjOGc1rG.js passed Cloud Shell checksum verification. Awaiting SDK login. Six responsive homepage images, 40 smaller card variants, dashboard shortcuts, compact consent and bundle filtering. Local 13-route layout checks and dashboard navigation fixtures. Ten review editions remain private. All 1,880 shared research cards matched PDF text. This does not establish full visa coverage, live prices or independent verification of every legacy field.
