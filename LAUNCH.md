@@ -1,8 +1,12 @@
 # ReFIREly commercial launch
 
-## Release 50 · Staged for review
+## Release 50 · Published and checked
 
-Reproduced two sign-up conversion calls and tested a single destination under all consent modes. Google Ads goals and GA4 imports await account verification. Prepared sales reconciliation, buyer ratings, opt-in reminders, ten rent calculators and a personalised planning companion. No production, budget or price changes. Awaiting design review and authenticated tests.
+Firebase Hosting and commerce-live-api revision 00044-noh released. Added Guides to desktop and mobile navigation, ten rent calculators, 609 sitemap URLs, admin sales reconciliation, verified ratings, one optional unpaid single-order reminder and a printable personal planning companion. Prices and campaigns unchanged.
+
+Google Ads showed one primary GA4 purchase action across three campaigns and one primary website signup action across two. Both awaited conversions. The signup action uses a success URL and counts every conversion. The new client sends one consented Ads page view for that URL after a confirmed registration. No evidence of duplicate purchase actions. Verify actual receipt against the next genuine signup and paid order. Consider counting one signup per click. No Ads settings changed.
+
+All 30 local service tests passed. Verified production HTML, assets, sitemap, Thailand free PDF, calculator break-even, public ratings and unauthorized request rejection. Signed-in customer and admin flows, real reminder delivery, backup health and Google indexing remain unconfirmed. Dashboard analytics fields require manual inputs. No live payments or reviews created.
 
 ## Restricted live order verified • 25 December 2026
 
