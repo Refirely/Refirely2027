@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 54 · Live
+
+Firebase Hosting index-B_TaFItV.js deployed. 55 file comparisons plus 4 route checks matched. Mobile and dashboard navigation, shorter footer, preview links, landing copy, Meetups links and consent-gated single purchase events published. 13 routes checked locally across 4 widths. Signed-in production QA, GA4 receipt and real funnel analysis pending. Thailand campaign scheduled 29 Dec to 4 Jan with INR 1050 lifetime, no ad changes. Batch 50 research started across 10 destinations, 60 inherited fields queued. No new paid editions released.
+
 ## Release 54 · Dashboard and mobile review
 
 Staged for design approval. Release 53 remains live. Customer Home, My Library, My Plan, Account and searchable More preserve access to community features. Admin Today, Commerce, Catalogue, Customers, Growth and More retain existing modules. Explore replaces the long footer directory. Production build passed. Local dashboard preview navigation and mobile layout checks passed. Signed-in production checks pending. Full type check still reports existing errors including PortugalOffer. No price or billing changes.
