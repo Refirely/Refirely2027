@@ -576,3 +576,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Compare responsive review · 28 December 2026
 - Staged layout-only patch in First10. Existing mobile table was 552px wide within 326px of available space. Compact matrix and radar details now wrap by available width. Desktop retains columns. No access, export, country data or scoring changes.
 - Local Chromium fixture checks for one to four countries matched all 68 table rows and found no horizontal overflow in the viewport, matrix, cells, buttons or radar rows at 10 widths from 320 to 1440. Production build and 599 canonical checks passed. Await design approval before publishing.
+
+### Compare layout released · 28 December 2026
+- Owner approved responsive design. Published Firebase index-Ds15p_1n.js and CompareStudio-Djr_Rjvp.js / CompareStudio-CvckrPB8.css. Production assets matched reviewed files. Live browser rendered the table. Replayed live HTML with verified local build at 320/360/390/768/1024/1440 pixels, 68 rows with no horizontal table or document overflow.
+- Five-way comparisons and paid bundle reports are under discussion only. Current limit and pricing unchanged. Thailand Search pending with zero spend at review.
