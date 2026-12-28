@@ -572,3 +572,7 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Verified welcome and external guidance · 28 December 2026
 - Released Firebase index-DqujZhh_ and commerce-live-api-00042-len. Preserve First10/src/utils/welcome.ts, the AppContext listener, planning template and scripts/welcome/api overlay on future builds. New Firebase accounts from 04:15 UTC receive a single welcome after verification, with hourly checks for queued users via rf-planning-hourly and firebaseauth.users.get. Investigate uncertain Gmail sends before replay.
 - Verified one protected test arrived in the inbox with both embedded images and expected links. Simulated eligibility, concurrency and failure paths. Live authorization, Scheduler HTTP 200, 599 canonical checks and three planner tab tests passed. No new customer account created.
+
+### Compare responsive review · 28 December 2026
+- Staged layout-only patch in First10. Existing mobile table was 552px wide within 326px of available space. Compact matrix and radar details now wrap by available width. Desktop retains columns. No access, export, country data or scoring changes.
+- Local Chromium fixture checks for one to four countries matched all 68 table rows and found no horizontal overflow in the viewport, matrix, cells, buttons or radar rows at 10 widths from 320 to 1440. Production build and 599 canonical checks passed. Await design approval before publishing.
