@@ -558,3 +558,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 - Google Search published with India presence, Search only, purchase goal, four exact/phrase keywords and four campaign-specific exclusions. Scheduled Dec 29 2026–Jan 4 2027 IST, delivery pending at review. Verify actual ad approval separately. Legacy Performance Max remains paused.
 - Released consent-gated purchase reporting on Firebase 98141fe8e7e141e7. Configure VITE_REFIRELY_META_PIXEL_ID using the ReFIREly dataset for subsequent releases. Pixel ID verified in production bundle. No live Meta purchase verified.
 - Instagram campaign held as requested. Do not publish with another brand identity.
+
+### First sales A–D · private review
+- Prepared three campaign pages for Thailand, Portugal and Malaysia with calculators and published sample pages. Five two-page fillable resources, optional email delivery, confirmation and four follow-ups. Proposed founder note and manual purchase review process. Ten existing Insights routes expanded.
+- First10 private workspace. Build and 599 canonical checks passed. Review tested at 360/768/1440 px and mail flow simulated. No publication, sending, scheduling or ad changes.
+- Await owner approval of pages, founder copy, resources and messages. Before launch verify privacy, abuse controls, service and mail delivery, scheduled dispatch, attribution and production checkout handoff.
