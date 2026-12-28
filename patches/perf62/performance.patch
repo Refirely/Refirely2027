@@ -1,0 +1,247 @@
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -1,26 +1,19 @@
+ import {PlanningLinks} from './components/PlanningLinks'
+ import {Interest} from './components/Campaigns';
+ import { CommerceContext } from './components/CommerceContext';
+-import { PricingPage } from './components/PricingPage';
+ import React, { Suspense, lazy, useEffect, useState } from 'react';
+ import { motion, AnimatePresence } from 'motion/react';
+ import { AppProvider, useApp } from './context/AppContext';
+ import { Navbar } from './components/Navbar';
+ import { LandingPage } from './components/LandingPage';
+ import { AuthModal } from './components/AuthModal';
+-import { EditProfileModal } from './components/EditProfileModal';
+-import { FirebaseConnectionModal } from './components/FirebaseConnectionModal';
+ import { PublicProfileModal } from './components/PublicProfileModal';
+ import { ThailandInsiderBanner, getThailandBannerThemeForView } from './components/ThailandInsiderBanner';
+ import { MessageNotificationToast } from './components/MessageNotificationToast';
+ import { FeedbackWidget } from './components/FeedbackWidget';
+ import { FontThemeStudio } from './components/FontThemeStudio';
+ import { BrandLogo } from './components/BrandLogo';
+-import { BrandKitModal } from './components/BrandKitModal';
+-import { BadgeCodexModal } from './components/BadgeCodexModal';
+-import { ShareableFireCardModal } from './components/ShareableFireCardModal';
+ import { updatePageSeo, getCountryUrl, getViewUrl } from './utils/seo';
+-import {GuideArticle} from './components/GuideArticle'
+ import {MeasurementChoice} from './components/MeasurementChoice';
+ import { initGoogleAnalytics, trackPageView } from './utils/analytics';
+ import { initGlobalRangeSliderFill, syncAllRangeInputs } from './utils/rangeSliderFill';
+@@ -54,6 +47,22 @@
+   });
+ }
+ 
++
++// Preserve each dialog's local state after its first opening.
++function OnFirstOpen({open, children}: {open:boolean; children:React.ReactNode}) {
++  const [opened, remember] = useState(open);
++  useEffect(() => { if (open) remember(true); }, [open]);
++  if (!open && !opened) return null;
++  return <Suspense fallback={<div role="status" className="fixed bottom-4 left-4 z-50 rounded-xl bg-white p-3 shadow">Loading…</div>}>{children}</Suspense>;
++}
++const BrandKitModal = lazyWithRetry(() => import('./components/BrandKitModal').then(m => ({default:m.BrandKitModal})));
++const BadgeCodexModal = lazyWithRetry(() => import('./components/BadgeCodexModal').then(m => ({default:m.BadgeCodexModal})));
++const ShareableFireCardModal = lazyWithRetry(() => import('./components/ShareableFireCardModal').then(m => ({default:m.ShareableFireCardModal})));
++const EditProfileModal = lazyWithRetry(() => import('./components/EditProfileModal').then(m => ({default:m.EditProfileModal})));
++const FirebaseConnectionModal = lazyWithRetry(() => import('./components/FirebaseConnectionModal').then(m => ({default:m.FirebaseConnectionModal})));
++const GuideArticle = lazyWithRetry(() => import('./components/GuideArticle').then(m => ({default:m.GuideArticle})));
++const PricingPage = lazyWithRetry(() => import('./components/PricingPage').then(m => ({default:m.PricingPage})));
++
+ const DirectoryExplorer = lazyWithRetry(() =>
+   import('./components/DirectoryExplorer').then(m => ({ default: m.DirectoryExplorer }))
+ );
+@@ -137,6 +146,8 @@
+     isAuthenticated,
+     currentUserId,
+     currentPersona,
++    isEditProfileOpen,
++    isFirebaseModalOpen,
+     isBadgeModalOpen,
+     setIsBadgeModalOpen,
+     openBadgeModal,
+@@ -221,19 +232,19 @@
+         {/* Global Shared Modals & Notifications */}
+         <MessageNotificationToast />
+         <AuthModal />
+-        <EditProfileModal />
+-        <FirebaseConnectionModal />
++        <OnFirstOpen open={isEditProfileOpen}><EditProfileModal /></OnFirstOpen>
++        <OnFirstOpen open={isFirebaseModalOpen && isOwnerAdmin}><FirebaseConnectionModal /></OnFirstOpen>
+         <PublicProfileModal />
+-        <BadgeCodexModal
++        <OnFirstOpen open={isBadgeModalOpen}><BadgeCodexModal
+           isOpen={isBadgeModalOpen}
+           onClose={() => setIsBadgeModalOpen(false)}
+           initialCategory={badgeModalCategory}
+-        />
+-        <ShareableFireCardModal
++        /></OnFirstOpen>
++        <OnFirstOpen open={isShareFireCardModalOpen}><ShareableFireCardModal
+           isOpen={isShareFireCardModalOpen}
+           onClose={closeShareFireCardModal}
+           initialData={shareFireCardData}
+-        />
++        /></OnFirstOpen>
+       </div>
+     );
+   }
+@@ -372,21 +383,21 @@
+ 
+       {/* Global Auth, Profile & Brand Kit Modals */}
+       <AuthModal />
+-      <EditProfileModal />
+-      <FirebaseConnectionModal />
+-      <BrandKitModal isOpen={brandKitOpen} onClose={() => setBrandKitOpen(false)} />
++      <OnFirstOpen open={isEditProfileOpen}><EditProfileModal /></OnFirstOpen>
++      <OnFirstOpen open={isFirebaseModalOpen && isOwnerAdmin}><FirebaseConnectionModal /></OnFirstOpen>
++      <OnFirstOpen open={brandKitOpen}><BrandKitModal isOpen={brandKitOpen} onClose={() => setBrandKitOpen(false)} /></OnFirstOpen>
+       <FeedbackWidget />
+       <FontThemeStudio />
+-      <BadgeCodexModal
++      <OnFirstOpen open={isBadgeModalOpen}><BadgeCodexModal
+         isOpen={isBadgeModalOpen}
+         onClose={() => setIsBadgeModalOpen(false)}
+         initialCategory={badgeModalCategory}
+-      />
+-      <ShareableFireCardModal
++      /></OnFirstOpen>
++      <OnFirstOpen open={isShareFireCardModalOpen}><ShareableFireCardModal
+         isOpen={isShareFireCardModalOpen}
+         onClose={closeShareFireCardModal}
+         initialData={shareFireCardData}
+-      />
++      /></OnFirstOpen>
+ 
+       <PlanningLinks path={typeof window==='undefined'?'':window.location.pathname}/>
+       {/* Multi-Colored Elegant Footer */}
+--- a/src/context/AppContext.tsx
++++ b/src/context/AppContext.tsx
+@@ -1379,18 +1379,7 @@
+     let unsubscribe: (() => void) | undefined;
+     try {
+       const docRef = doc(db, 'platformSettings', 'badges');
+-      getDoc(docRef).then(snap => {
+-        if (snap.exists()) {
+-          const data = snap.data();
+-          if (typeof data.earlyPioneerThreshold === 'number' && data.earlyPioneerThreshold > 0) {
+-            setEarlyPioneerThreshold(data.earlyPioneerThreshold);
+-            try {
+-              localStorage.setItem(`${LOCAL_STORAGE_KEY}_pioneer_threshold`, String(data.earlyPioneerThreshold));
+-            } catch {}
+-          }
+-        }
+-      }).catch(() => {});
+-
++      // onSnapshot supplies the initial document and subsequent updates.
+       unsubscribe = onSnapshot(docRef, (snap) => {
+         if (snap.exists()) {
+           const data = snap.data();
+@@ -1420,17 +1409,7 @@
+         } catch {}
+       };
+ 
+-      getDoc(featuresRef)
+-        .then(snap => {
+-          if (snap.exists()) {
+-            const data = snap.data();
+-            applyFeatureFlag(data?.thailandMentorsEnabled === true);
+-          } else {
+-            applyFeatureFlag(false);
+-          }
+-        })
+-        .catch(() => {});
+-
++      // onSnapshot supplies the initial document and subsequent updates.
+       unsubscribeFeatures = onSnapshot(
+         featuresRef,
+         snap => {
+@@ -1481,14 +1460,7 @@
+     };
+     try {
+       const delRef = doc(db, 'platformSettings', 'deletedAccounts');
+-      getDoc(delRef)
+-        .then(snap => {
+-          if (snap.exists()) {
+-            syncRemoteDeletedAccounts((snap.data() as any)?.deletedUserIds);
+-          }
+-        })
+-        .catch(() => {});
+-
++      // onSnapshot supplies the initial document and subsequent updates.
+       unsubscribeDel = onSnapshot(
+         delRef,
+         snap => {
+--- a/src/components/LandingPage.tsx
++++ b/src/components/LandingPage.tsx
+@@ -33,28 +33,44 @@
+   | 'community_vibe'
+   | 'safety_walkability';
+ 
++type Context = ReturnType<typeof useApp>;
++type Actions = Pick<Context, 'navigateToCountry' | 'setCurrentView' | 'openAuthModal' |
++  'toggleSaveCountry' | 'toggleCompareCountry' | 'setSelectedRegion' | 'setSelectedClimate' |
++  'setSearchQuery' | 'setSortBy' | 'setCurrentPersona' | 'openBadgeModal'>;
++
++// Session and settings updates should not rebuild every country card.
++// Forward events to the current context so sign-in and save actions never use stale state.
+ export const LandingPage: React.FC = () => {
+-  const {
+-    countries,
+-    navigateToCountry,
+-    setCurrentView,
+-    openAuthModal,
+-    isAuthenticated,
+-    currentUserId,
+-    isCountrySaved,
+-    toggleSaveCountry,
+-    isCountryCompared,
+-    toggleCompareCountry,
+-    setSelectedRegion,
+-    setSelectedClimate,
+-    setSearchQuery,
+-    setSortBy,
+-    currentPersona,
+-    setCurrentPersona,
+-    openBadgeModal,
+-    thailandMentorsEnabled,
+-  } = useApp();
+-
++  const ctx = useApp();
++  const current = React.useRef(ctx);
++  React.useLayoutEffect(() => { current.current = ctx; }, [ctx]);
++  const actions = useMemo<Actions>(() => ({
++    navigateToCountry: (...args) => current.current.navigateToCountry(...args),
++    setCurrentView: (...args) => current.current.setCurrentView(...args),
++    openAuthModal: (...args) => current.current.openAuthModal(...args),
++    toggleSaveCountry: (...args) => current.current.toggleSaveCountry(...args),
++    toggleCompareCountry: (...args) => current.current.toggleCompareCountry(...args),
++    setSelectedRegion: (...args) => current.current.setSelectedRegion(...args),
++    setSelectedClimate: (...args) => current.current.setSelectedClimate(...args),
++    setSearchQuery: (...args) => current.current.setSearchQuery(...args),
++    setSortBy: (...args) => current.current.setSortBy(...args),
++    setCurrentPersona: (...args) => current.current.setCurrentPersona(...args),
++    openBadgeModal: (...args) => current.current.openBadgeModal(...args),
++  }), []);
++  return <LandingContent actions={actions} countries={ctx.countries} currentPersona={ctx.currentPersona}
++    isAuthenticated={ctx.isAuthenticated} currentUserId={ctx.currentUserId}
++    savedIds={ctx.userProfile.savedCountryIds} comparedIds={ctx.comparedCountryIds}
++    thailandMentorsEnabled={ctx.thailandMentorsEnabled}/>;
++};
++
++const LandingContent = React.memo(function LandingContent({
++  actions, countries, currentPersona, isAuthenticated, currentUserId, savedIds, comparedIds, thailandMentorsEnabled
++}: Pick<Context, 'countries' | 'currentPersona' | 'isAuthenticated' | 'currentUserId' | 'thailandMentorsEnabled'> &
++  {actions:Actions; savedIds:string[]; comparedIds:string[]}) {
++  const {navigateToCountry, setCurrentView, openAuthModal, toggleSaveCountry, toggleCompareCountry,
++    setSelectedRegion, setSelectedClimate, setSearchQuery, setSortBy, setCurrentPersona, openBadgeModal} = actions;
++  const isCountrySaved = (id:string) => savedIds.includes(id);
++  const isCountryCompared = (id:string) => comparedIds.includes(id);
+   // -------------------------------------------------------------
+   // 1. Flagship Top 12 Retirement Havens & Top 12 Digital Nomad Countries (Independent of Budget)
+   // -------------------------------------------------------------
+@@ -986,4 +1002,4 @@
+     </div>
+     </MotionConfig>
+   );
+-};
++});

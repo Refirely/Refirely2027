@@ -1,5 +1,18 @@
 # ReFIREly commercial launch
 
+## Homepage performance · release 62 live
+
+Firebase Hosting index-CcodrmRE.js. Memoized home render, first-open dialogs, separate pricing chunk, current module preload references, removed redundant Firestore getDoc alongside onSnapshot. Auth path intact. Guest tests only. Desktop timed out twice. Scores provisional and 80 mobile and 90 desktop targets still open. Lighthouse laboratory runs below.
+
+~~~
+lh-desktop.json [63, 92, 100, 100] ['0.8\xa0s', '0.8\xa0s', '1,380\xa0ms', '0.004', 'Total size was 1,380\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+lh-confirm.json [66, 92, 100, 100] ['0.7\xa0s', '0.7\xa0s', '1,240\xa0ms', '0.004', 'Total size was 1,380\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+lh-mobile.json [64, 96, 100, 100] ['2.1\xa0s', '2.1\xa0s', '4,240\xa0ms', '0.011', 'Total size was 1,311\xa0KiB'] []
+../Perf61/lh-desktop.json [61, 92, 100, 100] ['0.7\xa0s', '0.7\xa0s', '2,300\xa0ms', '0.004', 'Total size was 1,479\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+../Perf61/lh-mobile.json [61, 96, 100, 100] ['1.5\xa0s', '1.5\xa0s', '14,340\xa0ms', '0.011', 'Total size was 1,273\xa0KiB'] ['The tested device appears to have a slower CPU than  Lighthouse expects. This can negatively affect your per
+../Perf61/lh-desktop-repeat.json [66, 92, 100, 100] ['0.6\xa0s', '0.6\xa0s', '940\xa0ms', '0.004', 'Total size was 1,479\xa0KiB'] ['The page loaded too slowly to finish within the time limit. Results may be incomplete.']
+~~~
+
 ## Homepage performance · release 61 live
 
 Firebase Hosting index-BWtXSdET.js. Inline first screen styles and parallel CSS delivery, mobile visible cards only, memoized scores and safe search with missing visa text. Production guest checks only. Lighthouse lab runs below, Mobile slow CPU warning and desktop timeouts. Scores provisional. Targets outstanding.
