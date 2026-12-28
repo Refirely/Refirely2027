@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Release 53 · Guides and dashboard corrections
+
+Firebase Hosting index-eD15WWSI.js confirmed. Expanded 30 planning guides and 10 rent calculators. Verified both static HTML forms, 120 currency comparisons and 11 commerce tests. Dossiers Manager now uses storefront releases and shows effective prices, distinguishes editorial checks and export activity. Restored Digital Passport tab persistence. Signed-in mutation checks pending. Footer and larger dashboard redesign are proposals. Thailand keywords and exclusions updated. Verify delivery and qualifying spend before scaling.
+
 ## Release 52 · Search discovery and Ads verification
 
 Firebase Hosting index-tLBrf2Tc.js live. Contextual links between countries, visas, planning tools and dossiers. All 25 live files matched. Search Console processed 609 sitemap entries. Older coverage report showed 299 discovered, five redirects and two canonical alternates. Both enhanced conversion warnings concern removed sign-up tags. No new customer data sharing or campaign changes. Thailand Search pending. Check actual delivery and Google recrawl before judging results.
