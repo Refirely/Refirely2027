@@ -1,8 +1,8 @@
 # ReFIREly commercial launch
 
-## FIRE responsive layout · staging only
+## FIRE responsive layout · approved, awaiting Firebase deployment
 
-Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Signed-in testing and publication pending. No pricing or formula changes.
+Mobile benchmark and projection cards, portfolio controls, calculator header, target amounts and charts. See patches/fire58.patch against Release55. Production build compiled. Guest layout checks across 11 FIRE and 6 Nomad widths, same 12 projected rows and 10 destination rows with Fat FIRE scenario. Packaged release 58 includes approved release 55. All 2716 file checksums verified. Packaged guest tests passed at 17 widths and table values matched preview. Live remains release 54. Signed-in testing and publication pending. No pricing or formula changes.
 
 ## Editorial quality review · Batch 50
 
