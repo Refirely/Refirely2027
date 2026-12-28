@@ -536,3 +536,8 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### Responsive store and homepage · Hosting cd065c092dcde094
 - Published compact cards, Master and all-country views, currency, search and expandable filters, bundle entry, and collapsible pricing. Homepage features the quiz, Dossiers, Explore and Compare with one workspace signup area. No PDF, price or payment API changes.
 - Live guest Chromium checks passed at nine widths from 320 to 1366 pixels. Checked quiz, catalogue counts, capital search, save controls, currency, region, sort and bundle selection without ordering. Verified 599 canonical pages at build, 18 public probes, 40 purchase routes and 11 supporting assets. Isolated browser used proxy certificate exception and blocked unrelated scripts. Public byte comparisons used normal TLS.
+
+### First sales | staged for approval
+- Audited acquisition, indexing and order states. Live sitemap has 599 URLs. International settlement remains unverified.
+- Staged public sample viewer, Free vs Master table, contextual guide links, private feedback, consent-based measurement and updates to 20 existing guides. No price or production change.
+- Checked 40 previews and 40 contents PDFs, build, canonical pages, event guards and responsive Thailand sample-to-offer navigation. Next gate is design approval, then production checks.
