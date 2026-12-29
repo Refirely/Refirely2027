@@ -14,5 +14,5 @@ grep -qi 'bundle' services/commerce/live.mjs
 test -s services/commerce/receipt-logo.png
 test -s src/launch50/Insights.tsx
 test -s src/components/SalesPath.tsx
-test -s package-lock.json
+test -s bun.lock
 test -s services/commerce/package-lock.json

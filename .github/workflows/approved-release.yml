@@ -24,12 +24,12 @@ jobs:
       - run: bash ops/check-release-source.sh
       - run: |
           set -euo pipefail
-          npm ci --prefix services/commerce --ignore-scripts
-          (cd services/commerce && npm test)
-          npm ci
-          node --test tools/order-auth.test.mjs
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          npm ci --prefix services/commerce --ignore-scripts
+          (cd services/commerce && npm test)
+          npm exec --yes --package=bun@1.3.5 -- bun install --frozen-lockfile --ignore-scripts
+          node --test tools/order-auth.test.mjs
           python3 tools/bootstrap-albania.py
           npm run build
           for path in index.html sitemap.xml plan/thailand/index.html; do test -s "dist/$path"; done
