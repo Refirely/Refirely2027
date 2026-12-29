@@ -1,5 +1,11 @@
 # ReFIREly commercial launch
 
+## Retained Hosting releases checked · Paraguay remains private
+
+[Approved inventory](https://github.com/Refirely/Refirely2027/actions/runs/52485982837) read 30 releases. No detected editable sources, source maps or archives. Active 0a868e2c41dd55b9 has 2976 files and 41 static galleries. Do not overwrite with a legacy build. Next recovery target is original developer storage or build archives outside Hosting. A trusted workspace and separate Cloud Run authorization are needed for backend promotion.
+
+[Private check rehearsal](https://github.com/Refirely/Refirely2027/actions/runs/52487560768) passed 10 service tests with synthetic PDFs and simulated storage, compiled ReleaseManager and tested gallery and bundle views. Preflight processes 14 images without changing sales or media. [WDI checks](https://github.com/Refirely/Refirely2027/actions/runs/52487732442) matched eight source indicators and all six demographic ratios. Tax, market pricing, health cover, rights, neutral text and visual sign-off still needed. No commercial artifact approved or published.
+
 ## Paraguay integration rehearsal · staging only
 
 [Run 52486159847](https://github.com/Refirely/Refirely2027/actions/runs/52486159847) at b3ff663 passed 10 service tests including synthetic Paraguay PDF uploads, actual text extraction and media rendering, revision conflicts, replacement and pause. Chrome at 360/768/1366 passed. All three inputs are disposable fixtures, storage is simulated and no production product was created. Live flag check 24 images, 0 emoji. Protected workflow at 97fda94 is now metadata inventory only. Legacy Albania delta refused the newer flag build as intended. Do not retry that obsolete patch. Await [Hosting inventory](https://github.com/Refirely/Refirely2027/actions/runs/52485982837), editable source and private production build environment.
