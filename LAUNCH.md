@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Albania · owner reports catalogue addition, visual parity pending
+
+[Review branch](https://github.com/Refirely/Refirely2027/tree/review/guide-media) includes first-page art, reusable sample gallery and image generation. Fallback resolution tested in isolation. Live source for GuideBundles and GuideShelf missing from tracked snapshot. Merge on current storefront only. Browser tests, generation and hosting release pending.
+
 ## Albania v1.0 · owner reports Revision 3 approved · deployment pending
 
 Private Drive Final copies located in the expected Master, Preview and Contents folders (11644045, 1472018 and 54845 bytes). Master text ends at 114, samples show 6 and 1 page objects. No ZIP located via connected search. Confirm original bytes, SHA-256, PDF page counts, sample parity and saved revision before promotion. Cloud executor startup failed. No uploads, grants, checkout change or delivery test confirmed.
