@@ -24,7 +24,7 @@ def patch(path,data):
             continue
         require(not existing,'Unexpected Albania artwork')
         if folder=='card-small':continue
-        addition=prefix+b'albania.webp":"/assets/albania-faf2f04a-'+filename.encode()+b'.webp",'
+        addition=prefix+b'albania.webp":"/assets/albania-berat-de88b0f0a578.jpg",'
         data=data.replace(marker,addition+marker)
         pairs.append(addition)
     if path.startswith('/assets/index-'):
@@ -52,6 +52,6 @@ if __name__=='__main__':
         name=Path('sample-pages/albania')/f'{i}.webp'
         (out/name).parent.mkdir(exist_ok=True,parents=True)
         shutil.copyfile(Path('public')/name,out/name)
-    for src,kind in [('card-small','card'),('dossier-covers','cover')]:
-        shutil.copyfile('src/assets/'+src+'/albania.webp',out/'assets'/f'albania-faf2f04a-{kind}.webp')
-    print('Only album metadata and eight public WebP assets in delta')
+    with urllib.request.urlopen('https://refirely.com/assets/albania-berat-de88b0f0a578.jpg',timeout=30) as r:
+        require(r.read(2)==b'\xff\xd8','Expected current Albania illustration')
+    print('Only gallery metadata, artwork references and six public sample images in delta')

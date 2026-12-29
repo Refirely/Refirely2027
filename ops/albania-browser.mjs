@@ -23,7 +23,7 @@ try{
     const panel=p.locator('#inside-guide')
     await panel.locator('h2').waitFor()
     assert.equal(await panel.count(),1)
-    assert.match(await panel.innerText(),/December 2026 edition\s*·\s*v1.0/)
+    assert.match(await panel.innerText(),/December 2026 edition\s*·\s*v1\.0/i)
     assert.match(await panel.innerText(),country==='albania'?/114 pages/:/85 pages/)
     await fits()
     const seen=new Set()
@@ -49,7 +49,7 @@ try{
     console.log(width,name,'thumbnail loaded')
   }
   await fits()
-  console.log('Browser errors',errors)
+  assert.deepEqual(errors,[])
   await p.close()
  }
 }finally{await browser.close()}

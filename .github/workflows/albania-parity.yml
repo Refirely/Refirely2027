@@ -15,13 +15,6 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          python3 - <<'PY'
-          import runpy,re,urllib.request
-          for path in runpy.run_path('ops/albania-delta.py')['sources']:
-              s=urllib.request.urlopen('https://refirely.com'+path).read()
-              for m in re.finditer(rb'(?:brazil|albania)\.webp',s):
-                  print(path,s[m.start()-32:m.end()+70])
-          PY
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
           /usr/bin/python3 ops/albania-delta.py "$RUNNER_TEMP/delta"
