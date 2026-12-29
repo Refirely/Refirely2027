@@ -1,5 +1,11 @@
 # ReFIREly commercial launch
 
+## Albania v1.0 · owner reports Revision 3 approved · deployment pending
+
+Private Drive Final copies located in the expected Master, Preview and Contents folders (11644045, 1472018 and 54845 bytes). Master text ends at 114, samples show 6 and 1 page objects. No ZIP located via connected search. Confirm original bytes, SHA-256, PDF page counts, sample parity and saved revision before promotion. Cloud executor startup failed. No uploads, grants, checkout change or delivery test confirmed.
+
+Admin staging on review/albania-r3-private-staging adds server-side draft checks, create-only writes and verified readback. Simulated handler tests only. Run Node tests and UI checks including denied users, stale drafts and repeat submissions before deployment. Verify least-privilege storage IAM and production source parity first. Keep live release separate.
+
 ## Sales 63 · Firebase Hosting live, Ads changes pending
 
 GA4 aggregate CSV journey review, consent-aware checkout return, three planner previews and sample readers, checkout help, Thailand keyword draft and ten guide examples. Verified 14 public pages and index-CgjIZ5UD.js against release. Guest planner layouts and reader passed. No authenticated purchase, Ads edits or price changes. Pending campaign screenshot shows zero spend and low funds. Review search terms after 72 hours of delivery.
