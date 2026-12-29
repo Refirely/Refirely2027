@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Runtime sample media · review only
+
+3bf1a9a on review/guide-media prepares automatic publication rendering and admin image refresh. V8 simulation with mocked storage, hashing and image data passed 14 image routes, stale input and pause guards. Workspace startup failed. Actual PDF rendering, deployment, current bundle picker integration and live checks outstanding. See ops/runtime-guide-media.md on review branch.
+
 ## Albania · owner reports catalogue addition, visual parity pending
 
 [Review branch](https://github.com/Refirely/Refirely2027/tree/review/guide-media) includes first-page art, reusable sample gallery and image generation. Fallback resolution tested in isolation. Live source for GuideBundles and GuideShelf missing from tracked snapshot. Merge on current storefront only. Browser tests, generation and hosting release pending.
