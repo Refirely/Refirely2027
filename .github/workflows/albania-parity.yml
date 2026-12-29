@@ -1,0 +1,24 @@
+name: Albania Hosting parity
+on:
+  push:
+    branches: [review/recovered-storefront]
+    paths: ['.github/workflows/albania-parity.yml','ops/albania-delta.py','ops/albania-browser.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          /usr/bin/python3 ops/albania-delta.py "$RUNNER_TEMP/delta"
+          cp ops/albania-browser.mjs "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          OVERLAY="$RUNNER_TEMP/delta" node albania-browser.mjs
