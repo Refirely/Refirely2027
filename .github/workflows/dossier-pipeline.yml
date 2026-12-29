@@ -15,11 +15,6 @@ jobs:
       - name: Public catalogue and source inventory
         run: |
           find src -iname '*launch50*' -o -iname '*Sales63*' -o -iname '*Insights.tsx'
-          python3 - <<'PY'
-          import urllib.request,json
-          c=json.load(urllib.request.urlopen('https://commerce-live-api-795180907285.asia-south1.run.app/api/catalog',timeout=20))
-          print("Public records",len(c['products']),"with media",sum(bool(p.get('media')) for p in c['products']))
-          PY
       - run: |
           sudo timeout 65 apt-get -o Acquire::Retries=0 update -qq || true
           sudo timeout 80 apt-get install -y poppler-utils python3-pil
@@ -31,7 +26,6 @@ jobs:
           npm ci --omit=dev --ignore-scripts --no-audit --no-fund
           DEMO="$RUNNER_TEMP/demo" node --test releases.test.mjs stage-pdf.test.mjs
       - name: Stage recovered gallery and bundle picker in isolated Chrome
-        if: always()
         run: |
           set -euo pipefail
           export DEMO="$RUNNER_TEMP/demo"
