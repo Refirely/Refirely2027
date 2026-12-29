@@ -1,0 +1,53 @@
+{
+  "status": "review-only; not provisioned",
+  "project": "refirely2026",
+  "region": "asia-south1",
+  "service": "commerce-live-api",
+  "existingReleaseBranch": "release3/portugal-pilot",
+  "repository": "Refirely/Refirely2027",
+  "repositoryId": "1493963818",
+  "repositoryOwnerId": "345673068",
+  "repositoryVisibilityObserved": "public",
+  "proposed": {
+    "pool": "refirely-prod",
+    "provider": "github",
+    "issuer": "https://token.actions.githubusercontent.com",
+    "serviceAccount": "commerce-prod-deployer@refirely2026.iam.gserviceaccount.com",
+    "environment": "commerce-production",
+    "workflowPath": ".github/workflows/commerce-production.yml",
+    "attributeMapping": {
+      "google.subject": "assertion.sub",
+      "attribute.repository_id": "assertion.repository_id",
+      "attribute.repository_owner_id": "assertion.repository_owner_id"
+    },
+    "requiredClaims": {
+      "repository_id": "1493963818",
+      "repository_owner_id": "345673068",
+      "ref": "refs/heads/release3/portugal-pilot",
+      "workflow_ref": "Refirely/Refirely2027/.github/workflows/commerce-production.yml@refs/heads/release3/portugal-pilot",
+      "environment": "commerce-production",
+      "event_name": "workflow_dispatch",
+      "runner_environment": "github-hosted"
+    },
+    "workloadIdentityUserMember": "principalSet://iam.googleapis.com/projects/VERIFIED_PROJECT_NUMBER/locations/global/workloadIdentityPools/refirely-prod/attribute.repository_id/1493963818",
+    "initialRole": {
+      "role": "roles/run.viewer",
+      "resourceType": "existing Cloud Run service",
+      "resource": "projects/refirely2026/locations/asia-south1/services/commerce-live-api"
+    }
+  },
+  "pendingVerifiedValues": [
+    "Google Cloud project number",
+    "Existing workload identity pools/providers and service account state",
+    "Current Cloud Run revision, traffic split, service runtime identity and exact artifact registry repository",
+    "Firebase Hosting site and live release source",
+    "GitHub environment protection and authorized release commit"
+  ],
+  "futurePermissionsRequireSeparateApproval": [
+    "roles/run.developer scoped to commerce-live-api",
+    "roles/iam.serviceAccountUser scoped to the verified existing runtime identity",
+    "roles/artifactregistry.writer scoped to the verified existing live image repository",
+    "Separate Firebase Hosting-only deployment identity and narrowly scoped permissions",
+    "Runtime service create-only/read permission for immutable approved dossier objects"
+  ]
+}

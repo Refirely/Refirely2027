@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Production federation proposal · 29 December 2026 · inactive review only
+
+Owner authorized the production WIF approach. IAM management in the shared Cloud Browser still returned HTTP 403 before login; no authenticated Cloud SDK exists. Existing pilot WIF is scoped to the test branch and must remain separate. Prepared a proposed dedicated production identity with numeric repository/owner claims, exact release branch, protected environment, manual event and exact initial workflow SHA, a guarded service-level read-only bootstrap helper, and an inactive Actions preflight template under ops/wif. Offline configuration and command-plan tests passed. No cloud roles, identities, keys, active workflow, traffic, uploads, payment changes or deploys were created. The repository is public; never send the paid PDFs through GitHub Actions, artifacts or Git. Initial Google Cloud owner access and exact resource-scoped IAM approval remain mandatory. Preserve the paid file staging and release gates.
+
 ## Deployment access follow-up · 29 December 2026
 
 The existing Google Cloud Console and official Cloud Shell entry point both returned HTTP 403 before login. Local executor has Node but no installed or authenticated gcloud/Firebase CLI; offline Firebase CLI package unavailable and online initialization stalled. Existing GitHub workflows target only the pilot or legacy Pages, not live Firebase/Cloud Run; no alternate production deployment authorization confirmed. No login, IAM, storage, publication, customer or billing changes. Retain the approved review branch and resume when the authorized deployment connection is available.
