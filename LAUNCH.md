@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Storefront recovery · staging only
+
+[Recovered integration branch](https://github.com/Refirely/Refirely2027/tree/review/recovered-storefront) at b2be2b0 uses the original gallery, bundle picker, receipts and commerce bundle server recovered from 59ddc4a. Static catalogue had 40 entries, no Albania. Admin orders message traced to missing user input; prepared Google reconnect, canonical dashboard link and one token renewal on 401. Five simulated status sequences passed. Production cause unconfirmed. GitHub checks and approved release workflow authored; no runs observed or cloud access established. Later source parity including launch50, live admin order visibility, publication renderer and visual checks still required. Do not promote this snapshot. See ops/recovery-status.md.
+
 ## Runtime sample media · review only
 
 3bf1a9a on review/guide-media prepares automatic publication rendering and admin image refresh. V8 simulation with mocked storage, hashing and image data passed 14 image routes, stale input and pause guards. Workspace startup failed. Actual PDF rendering, deployment, current bundle picker integration and live checks outstanding. See ops/runtime-guide-media.md on review branch.
