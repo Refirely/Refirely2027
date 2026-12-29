@@ -14,7 +14,8 @@ jobs:
         with:
           persist-credentials: false
       - run: |
+          python3 ops/store-flag.py "$RUNNER_TEMP/delta"
           cp ops/store-flags.mjs "$RUNNER_TEMP"
           cd "$RUNNER_TEMP"
           npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
-          node store-flags.mjs
+          OVERLAY="$RUNNER_TEMP/delta" node store-flags.mjs
