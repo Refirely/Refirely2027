@@ -61,14 +61,15 @@ export function adminState(r={}){
 export async function change(db,bucket,id,input,uid,render=renderPreview,review=reviewMaster){
  const ref=db.collection('commerceProducts').doc(country(id));
  const {action,revision,draft}=input;
- assert(['save','publish','pause','refreshMedia'].includes(action)&&Number.isSafeInteger(revision));
+ assert(['save','preflight','publish','pause','refreshMedia'].includes(action)&&Number.isSafeInteger(revision));
  const before=(await ref.get()).data()??{};
  if((before.revision??0)!==revision)return null;
  let images,verifiedSample;
  const next={...before,revision:revision+1,updated:Date.now(),operator:uid};
  if(action==='save')next.draft=validate(draft,id);
  if(action==='pause')next.published=null;
- if(action==='publish'){
+ const checkOnly=action==='preflight';
+ if(checkOnly||action==='publish'){
   assert(before.draft && (!draft||isDeepStrictEqual(draft,before.draft)));
   validate(before.draft,id,true);
   release(before.draft);
@@ -81,10 +82,10 @@ export async function change(db,bucket,id,input,uid,render=renderPreview,review=
   }
   next.published=before.draft;
  }
- if(action==='publish'||action==='refreshMedia'){
+ if(checkOnly||action==='publish'||action==='refreshMedia'){
   const d=next.published;
   assert(d && d.countryId===id && d.rightsApproved);
-  const month=action==='publish'?d.editionMonth:input.editionMonth;
+  const month=action==='refreshMedia'?input.editionMonth:d.editionMonth;
   const sample=verifiedSample??await readFile(bucket,d,'preview');
   images=await render(sample);
   next.media=pack(images,d.previewSha256,month);
@@ -92,6 +93,8 @@ export async function change(db,bucket,id,input,uid,render=renderPreview,review=
  return db.runTransaction(async tx=>{
   const current=(await tx.get(ref)).data()??{};
   if((current.revision??0)!==revision||!isDeepStrictEqual(current.media,before.media)||!isDeepStrictEqual(current.published,before.published)||!isDeepStrictEqual(current.draft,before.draft))return null;
+  // No public media, sale state, draft or history changes during private review.
+  if(checkOnly)return {revision,preflight:'passed',live:!!current.published,images:Object.keys(images).length};
   if(images)writeImages(tx,ref,next.media.key,images);
   if(action==='refreshMedia'){
    tx.update(ref,{media:next.media});

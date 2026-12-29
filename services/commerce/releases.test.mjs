@@ -127,6 +127,10 @@ test('Paraguay private uploads, unmodified PDF validators, rendering, replacemen
  for(const role of ['none','preview','contents','preview'])assert.equal(await upload(role),200);
  assert.equal(objects.size,3);
  assert(!ref.row.published);
+ const snapshot=structuredClone(ref.row);
+ assert.deepEqual(await act('preflight',1),{revision:1,preflight:'passed',live:false,images:14});
+ assert.deepEqual(ref.row,snapshot);
+ assert.equal(await serveMedia(ref,'current','card',{},s=>s),404);
  await act('publish',1);
  assert.equal(await upload('preview'),409);
  const data=publicRelease(ref.row);
@@ -140,6 +144,11 @@ test('Paraguay private uploads, unmodified PDF validators, rendering, replacemen
  assert.equal(await read('current','master'),404);
  const next={...d,editionMonth:'2027-01'};
  await act('save',2,next);
+ assert.equal(await act('preflight',2,next),null);
+ const liveCopy=structuredClone(ref.row);
+ assert.deepEqual(await act('preflight',3,next),{revision:3,preflight:'passed',live:true,images:14});
+ assert.deepEqual(ref.row,liveCopy);
+ await assert.rejects(act('preflight',3,{...next,pages:50}));
  await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({})));
  assert.deepEqual(ref.row.published,d);
  assert.equal((await read('current','card')).length,readFileSync(dir+'/card.webp').length);
