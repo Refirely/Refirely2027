@@ -3981,6 +3981,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       account.email.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
       account.profile.role === 'admin';
 
+    // A local profile alone cannot establish the Firebase session required for orders.
+    if (isAccountOwnerAdmin && (
+      !auth.currentUser?.emailVerified ||
+      auth.currentUser.email?.toLowerCase() !== account.email.toLowerCase()
+    )) {
+      return {
+        success: false,
+        error: 'For administrator access, choose Continue with Google and select your verified administrator account.',
+      };
+    }
+
     // If logging in as Admin or a Google-linked account, prefer any saved Google photo or live auth.currentUser.photoURL over sample Unsplash photos
     let effectiveAvatar = account.profile.avatarUrl || '';
     if (isSampleStockAvatar(effectiveAvatar)) {
