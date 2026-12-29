@@ -1,0 +1,22 @@
+name: India single dossier pricing
+on:
+  push:
+    branches: [review/dossier-pipeline]
+    paths: ['.github/workflows/india-price.yml','services/commerce/*','src/components/*']
+permissions:
+  contents: read
+jobs:
+  pricing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Locate single price references
+        run: |
+          git grep -nE '₹499|INR.?[ :]+499(00)?([^0-9]|$)|\b49900\b' -- 'src/*.ts*' 'services/commerce/*.mjs' 'scripts/*.ts' | cut -c1-115 | head -70 || true
+      - working-directory: services/commerce
+        run: |
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          node --test live-orders.test.mjs launch.test.mjs bundles.test.mjs releases.test.mjs
