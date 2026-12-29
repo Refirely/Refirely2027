@@ -86,7 +86,7 @@ jobs:
                 if(store){
                   await p.locator('.bundle31 button').first().click()
                   for(const name of ['Albania','Brazil']){
-                    let row=p.locator('label').filter({hasText:name}).first()
+                    let row=p.locator('label:has(input[type=checkbox])').filter({hasText:name}).first()
                     await row.waitFor()
                     await row.scrollIntoViewIfNeeded()
                     console.log(name,'bundle thumbnail',await row.evaluate(async e=>{let im=e.querySelector('img');if(!im?.getAttribute('src'))return 'missing';await im.decode().catch(()=>{});return im.naturalWidth}))
@@ -96,3 +96,39 @@ jobs:
             }
           }finally{await b.close()}
           JS
+      - name: Stage recovered gallery and bundle picker in isolated Chrome
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 tools/bootstrap-albania.py
+          demo=$(mktemp -d)
+          mkdir -p "$demo/src/"{components,data,utils,context,assets/card-small}
+          cp src/components/{InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,GuideBundles.tsx} "$demo/src/components/"
+          cp src/data/{sampleIndex,portugalRegions}.json "$demo/src/data/"
+          cp src/assets/card-small/albania.webp "$demo/src/assets/card-small/"
+          cp -R public/sample-pages/albania "$demo/pages"
+          cp tools/verify-gallery.mjs "$demo/"
+          cd "$demo"
+          mkdir -p public/sample-pages
+          mv pages public/sample-pages/albania
+          npm install --no-audit --no-fund --ignore-scripts vite@6.4.1 react@19.2.4 react-dom@19.2.4 lucide-react@0.545.0 playwright-core@1.57.0
+          echo 'export const auth={}' > src/firebase.ts
+          echo 'export const funnel=()=>{},checkoutLogin=()=>{}' > src/utils/growth.ts
+          echo 'export const useApp=()=>({})' > src/context/AppContext.ts
+          echo "export const accountOrigin=''" > src/components/AccountLibrary.ts
+          echo "export const money=()=>''" > src/components/CommercialCatalog.ts
+          echo 'export const PurchaseReceipt=()=>null, PaymentIssue=()=>null, monitorPurchase=()=>{}' > src/components/PurchaseReceipt.ts
+          echo 'export const CoverFan=()=>null' > src/components/GuideShelf.ts
+          echo "export const primary='',control=''" > src/components/CommerceUi.ts
+          echo "export const billingDefault=()=>'IN',rememberBilling=()=>{}" > src/components/billingDefault.ts
+          echo '<!doctype html><meta name="viewport" content="width=device-width"><div id="app"></div><script type="module" src="/demo.tsx"></script>' > index.html
+          cat > demo.tsx <<'JS'
+          import React from 'react'
+          import {createRoot} from 'react-dom/client'
+          import {InsideGuide} from './src/components/InsideGuide'
+          import {GuideBundles} from './src/components/GuideBundles'
+          const guide={countryId:'albania',name:'Albania',pages:114,version:'v1.0'}
+          history.replaceState({},'', '?bundle=albania')
+          createRoot(document.getElementById('app')).render(<><InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['albania',guide]])} paused={[]}/></>)
+          JS
+          node verify-gallery.mjs

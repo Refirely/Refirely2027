@@ -1,0 +1,29 @@
+import {chromium} from 'playwright-core'
+import {createServer} from 'vite'
+import assert from 'node:assert/strict'
+const server=await createServer({configFile:false,server:{host:'127.0.0.1',port:4178,strictPort:true}})
+await server.listen()
+const browser=await chromium.launch({channel:'chrome'})
+try{
+ for(const width of [360,768,1366]){
+  const p=await browser.newPage({viewport:{width,height:880}})
+  p.on('pageerror',err=>console.error(err.message))
+  p.setDefaultTimeout(6000)
+  await p.goto('http://127.0.0.1:4178/')
+  const gallery=p.locator('#inside-guide')
+  await gallery.getByText('December 2026 edition · v1.0').waitFor()
+  await gallery.getByText('Inside the Albania guide').waitFor()
+  for(let i=0;i<6;i++){
+   await gallery.locator('.sheet32 img').evaluate(img=>img.decode())
+   await gallery.locator('button.sheet32').click()
+   await gallery.locator('dialog img').evaluate(img=>img.decode())
+   await p.keyboard.press('Escape')
+   await gallery.locator('.sample32 button[aria-label="Next page"]').click()
+  }
+  const img=p.locator('label:has(input[type=checkbox])').filter({hasText:'Albania'}).locator('img')
+  await img.evaluate(el=>el.decode())
+  assert.equal(await img.evaluate(el=>el.naturalWidth),384)
+  console.log('Gallery, zoom, page controls and bundle thumbnail passed',width)
+  await p.close()
+ }
+}finally{await browser.close();await server.close()}

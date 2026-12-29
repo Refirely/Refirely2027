@@ -28,6 +28,9 @@ jobs:
           (cd services/commerce && npm test)
           npm ci
           node --test tools/order-auth.test.mjs
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          python3 tools/bootstrap-albania.py
           npm run build
           for path in index.html sitemap.xml plan/thailand/index.html; do test -s "dist/$path"; done
           test -z "$(find dist -type l -print -quit)"
