@@ -1,0 +1,90 @@
+name: Approved ReFIREly release
+on:
+  workflow_dispatch:
+    inputs:
+      component:
+        type: choice
+        required: true
+        options: [verify, hosting, commerce]
+        default: verify
+permissions:
+  contents: read
+concurrency:
+  group: commerce-production
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository_id == '1493963818' && github.repository_owner_id == '345673068' && github.ref == 'refs/heads/release3/portugal-pilot'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: bash ops/check-release-source.sh
+      - run: |
+          set -euo pipefail
+          npm ci --prefix services/commerce --ignore-scripts
+          (cd services/commerce && npm test)
+          npm ci
+          node --test tools/order-auth.test.mjs
+          npm run build
+          for path in index.html sitemap.xml plan/thailand/index.html; do test -s "dist/$path"; done
+          test -z "$(find dist -type l -print -quit)"
+          test -z "$(find dist -iname '*.map' -o -iname '*.zip' -o -iname '*master*.pdf' -o -iname '.env*')"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: inputs.component == 'hosting'
+        with:
+          name: tested-hosting
+          path: dist/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 2
+  release:
+    needs: verify
+    if: inputs.component != 'verify'
+    environment: commerce-production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Check protected production settings
+        env:
+          ALLOWED: ${{ vars.PRODUCTION_RELEASE_SHA }}
+          TARGET: ${{ vars.PRODUCTION_RELEASE_TARGET }}
+          PROVIDER: ${{ vars.PRODUCTION_WIF_PROVIDER }}
+          COMPONENT: ${{ inputs.component }}
+        run: |
+          set -euo pipefail
+          [[ "$ALLOWED" == "$GITHUB_SHA" && "$TARGET" == "$COMPONENT" ]]
+          [[ "$PROVIDER" =~ ^projects/[0-9]+/locations/global/workloadIdentityPools/refirely-prod/providers/github$ ]]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: inputs.component == 'hosting'
+        with:
+          name: tested-hosting
+          path: dist
+      - name: Prepare approved hosting build
+        if: inputs.component == 'hosting'
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/firebase" --ignore-scripts --no-fund --no-audit firebase-tools@14.12.0
+          for path in index.html sitemap.xml plan/thailand/index.html; do test -s "dist/$path"; done
+          test -z "$(find dist -type l -o -iname '*.map' -o -iname '*.zip' -o -iname '*master*.pdf' -o -iname '.env*')"
+          test -x "$RUNNER_TEMP/firebase/node_modules/.bin/firebase"
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.PRODUCTION_WIF_PROVIDER }}
+          service_account: commerce-prod-deployer@refirely2026.iam.gserviceaccount.com
+          project_id: refirely2026
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - name: Deploy only the approved component
+        env:
+          COMPONENT: ${{ inputs.component }}
+          EXPECTED_REVISION: ${{ vars.CURRENT_COMMERCE_REVISION }}
+          EXPECTED_INDEX: ${{ vars.CURRENT_HOSTING_INDEX_SHA256 }}
+        run: bash ops/promote-release.sh

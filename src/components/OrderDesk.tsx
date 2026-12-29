@@ -13,26 +13,47 @@ type Report={records:Row[];summary?:Summary};
 type Access={user?:User|null;origin:string};
 export const paymentName=(key:string)=>key==='ready'?'Paid':key[0]?.toUpperCase()+key.slice(1);
 
+export async function fetchOrders(user:User,origin:string,range:string,signal:AbortSignal):Promise<Report>{
+  for(const renew of [false,true]){
+    const token=await user.getIdToken(renew)
+    if(signal.aborted)throw Error('cancelled')
+    const response=await fetch(origin+'/api/operations/orders'+range,{signal,
+      headers:{Authorization:'Bearer '+token},redirect:'error',credentials:'omit',cache:'no-store'})
+    if(response.status===401&&!renew)continue
+    if(!response.ok)throw Error(String(response.status))
+    const report=await response.json()
+    if(!Array.isArray(report?.records))throw Error('format')
+    return report
+  }
+  throw Error('401')
+}
 export function useOrders({user,origin}:Access,range:string){
-  const [result,set]=useState<{range:string;report?:Report;error?:string}>();
-  const [version,retry]=useState(0);
+  const [result,set]=useState<{range:string;uid:string;origin:string;report?:Report;error?:string;reauth?:boolean}>()
+  const [version,retry]=useState(0)
   useEffect(()=>{
-    if(!user)return;
-    const controller=new AbortController();
-    set(undefined);
-    (async()=>{
-      const token=await user.getIdToken();
-      const response=await fetch(origin+'/api/operations/orders'+range,{signal:controller.signal,
-        headers:{Authorization:'Bearer '+token},redirect:'error',credentials:'omit',cache:'no-store'});
-      if(!response.ok)throw Error();
-      const report=await response.json();
-      if(!Array.isArray(report.records))throw Error();
-      if(!controller.signal.aborted)set({range,report});
-    })().catch(()=>{if(!controller.signal.aborted)set({range,error:'Order service unavailable. Check admin access and retry.'});});
-    return ()=>controller.abort();
-  },[user,origin,version,range]);
-  const current=user&&result?.range===range?result:undefined;
-  return {report:current?.report,message:!user?'Verified admin access required.':current?.error||(current?.report?'':'Loading orders…'),refresh:()=>retry(x=>x+1)};
+    set(undefined)
+    if(!user)return
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort('timeout'),25000)
+    let active=true
+    const key={uid:user.uid,range,origin}
+    fetchOrders(user,origin,range,controller.signal).then(report=>{
+      if(active)set({...key,report})
+    }).catch(e=>{
+      if(!active)return
+      const status=e instanceof Error?e.message:''
+      const reauth=status==='401'||status==='403'||['auth/user-token-expired','auth/invalid-user-token','auth/user-disabled'].includes(e?.code)
+      const error=status==='403'?'This Google account does not have order access. Choose the authorised administrator account.':
+        reauth?'Sign in again to verify your administrator session.':
+        status==='400'?'The selected date range could not be processed. Choose another range.':
+        controller.signal.aborted?'The order request timed out. Refresh orders to retry.':
+        'Orders could not be loaded. Check your connection and retry.'
+      set({...key,reauth,error})
+    }).finally(()=>clearTimeout(timer))
+    return ()=>{active=false;clearTimeout(timer);controller.abort()}
+  },[user,origin,version,range])
+  const current=user&&result?.uid===user.uid&&result?.origin===origin&&result?.range===range?result:undefined
+  return {report:current?.report,reauth:current?.reauth,message:!user?'Sign in with the verified administrator account to view orders.':current?.error||(current?.report?'':'Loading orders…'),refresh:()=>retry(x=>x+1)}
 }
 
 // The private pilot also uses this standalone list without sales reporting.

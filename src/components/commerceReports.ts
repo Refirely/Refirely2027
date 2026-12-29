@@ -56,7 +56,7 @@ export function saveCsv(name:string,data:Cell[][]){
 }
 
 // Payment exports can contain commas, escaped quotes and line breaks in notes.
-function parseCsv(text:string){
+export function parseCsv(text:string){
   const rows:string[][]=[];
   let line:string[]=[], field='', quoted=false, closed=false;
   const source=text.replace(/^\uFEFF/,'')+'\n';

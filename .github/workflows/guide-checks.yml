@@ -1,0 +1,56 @@
+name: Guide release checks
+on:
+  push:
+    branches: [review/guide-media, review/release-automation, review/recovered-storefront]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check public source availability
+        run: |
+          python3 - <<'PY'
+          import re, urllib.request, json
+          def public(path):
+              with urllib.request.urlopen("https://refirely.com"+path,timeout=20) as r:
+                  return r.read(12000000)
+          index=public("/").decode()
+          asset=re.search(r'/assets/index-[\w-]+\.js',index)[0]
+          print("Production entry",asset)
+          js=public(asset)
+          print("Entry references map",b'sourceMappingURL' in js)
+          try:
+              m=json.loads(public(asset+".map"))
+              print("Recoverable source entries",len(m.get("sourcesContent",[])))
+          except Exception:
+              print("No usable public entry map")
+          PY
+      - name: Orders authentication scenarios
+        if: always()
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test tools/order-auth.test.mjs
+      - name: Run release tests
+        if: always()
+        working-directory: services/commerce
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y poppler-utils
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          node --test releases.test.mjs
+      - name: Render only free Albania and Brazil previews
+        if: always()
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          for id in albania brazil; do
+            dir=$(mktemp -d)
+            curl --fail --max-time 30 --max-filesize 16777216 "https://commerce-live-api-795180907285.asia-south1.run.app/api/samples/$id/preview" -o "$dir/preview.pdf"
+            (cd "$dir" && /usr/bin/python3 -I "$GITHUB_WORKSPACE/services/commerce/render-preview.py" && test "$(ls *.webp | wc -l)" -eq 14 && du -ch *.webp | tail -1)
+          done

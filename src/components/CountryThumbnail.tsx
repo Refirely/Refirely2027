@@ -1,3 +1,4 @@
+import {guideCover} from './guideCover'
 import {six} from '../data/sixReviews'
 import React, { useState, useEffect } from 'react';
 import { Country } from '../types';
@@ -48,7 +49,7 @@ export function getCountryPhotoConfig(countryId: string, customImageUrl?: string
   const curated = COUNTRY_LANDMARK_PHOTOS[countryId];
   const config = curated || DEFAULT_PHOTO;
 
-  const cover = covers['../assets/dossier-covers/'+countryId+'.webp'];
+  const cover = guideCover(countryId,false);
   if (cover) return {
     photoUrl: cover, fallbackPhotoUrl: config.photoUrl,
     landmarkLabel: 'ReFIREly · Dossier illustration',

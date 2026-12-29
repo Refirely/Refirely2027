@@ -4,7 +4,7 @@ import type {DossierCurrency,ResolvedDossierProduct} from '../types/dossierCatal
 
 export type Prices = Record<DossierCurrency,number>;
 export interface Release {
- revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
+ media?:{key:string;month:string};revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
 }
 export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v1.0',pages:109,
  prices:{INR:49900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499}};
@@ -34,6 +34,7 @@ export function useReleases(){
        if(p.countryId==='portugal')continue;
        if(!Number.isSafeInteger(p.revision)||!/^[a-z0-9-]+$/.test(p.countryId)||!p.name||!p.version||!Number.isSafeInteger(p.pages)||p.pages<1||
          !currencies.every(k=>Number.isSafeInteger(p.prices[k])&&p.prices[k]>0&&Number.isSafeInteger(p.regular[k])&&p.regular[k]>=p.prices[k]))throw Error();
+       if(p.media&&(!/^[0-9a-f]{20}$/.test(p.media.key)||!/^20\d{2}-(0[1-9]|1[012])$/.test(p.media.month)))delete p.media;
        releases.set(p.countryId,p);
      }
      if(active){put(releases);pause(paused);set('ready')}

@@ -1,3 +1,4 @@
+import {ReleaseArtwork} from './ReleaseArtwork'
 import React from 'react'
 import {ArrowUpRight,ArrowRight,BookOpen,Compass} from 'lucide-react'
 import {useApp} from '../context/AppContext'
@@ -14,7 +15,7 @@ export function GuideCard({country,release,currency,store=false}:{country:Countr
  const sale=regular[currency]>prices[currency]
  return <article className="guide31">
   <a className="open31" href={'/dossier/'+encodeURIComponent(id)}>
-   <div className="art31"><img loading="lazy" width="1024" height="496" alt="" src={artwork(id)}/>
+   <div className="art31"><ReleaseArtwork release={release}/>
     <div><b>Master edition</b>{sale&&<b>On sale</b>}</div></div>
    <div className="info31"><h3><span aria-hidden>{country.flag}</span> {name}</h3>
     <small>{pages} pages · PDF</small>

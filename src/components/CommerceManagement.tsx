@@ -1,3 +1,4 @@
+import {SalesPath} from './SalesPath'
 import {Engagement} from './Engagement';
 import {Campaigns} from './Campaigns';
 import React,{useState} from 'react';
@@ -79,8 +80,8 @@ function Sales({summary,open,children}:{summary:Summary;open:(key:string)=>void;
   </>;
 }
 
-type Props={initialDownloads?:boolean;user?:User|null;origin:string;manage:()=>void;publishing:React.ReactNode};
-export function CommerceManagement({initialDownloads,manage,user,origin,publishing}:Props){
+type Props={connectAdmin?:()=>Promise<{success:boolean;error?:string}>;initialDownloads?:boolean;user?:User|null;origin:string;manage:()=>void;publishing:React.ReactNode};
+export function CommerceManagement({connectAdmin,initialDownloads,manage,user,origin,publishing}:Props){
   const [section,select]=useState<Section>(initialDownloads?'Downloads':'Overview');
   const [visitor,choose]=useState('Signed in');
   const current=visitor!=='Guest', proposed=visitor==='Monthly'||visitor==='Annual';
@@ -90,7 +91,9 @@ export function CommerceManagement({initialDownloads,manage,user,origin,publishi
   const invalid=period==='Custom'&&(!from||!to||from>to);
   const [status,filter]=useState('');
   const range=from&&to?'?'+new URLSearchParams({from,to}).toString():'';
-  const {report,message,refresh}=useOrders({user:invalid?null:user,origin},range);
+  const [connecting,connectingNow]=useState(false);
+  const [loginError,showError]=useState(false);
+  const {report,message,refresh,reauth}=useOrders({user:invalid?null:user,origin},range);
   const catalog=useReleases();
   const data=!['Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
   const summary=section==='Overview'||section==='Sales';
@@ -114,6 +117,16 @@ export function CommerceManagement({initialDownloads,manage,user,origin,publishi
           className="flex items-center gap-2 text-xs font-bold rounded-xl px-3 py-2.5 text-slate-700 hover:bg-slate-100 aria-pressed:bg-slate-900 aria-pressed:text-white transition-colors"><Icon size={15}/>{name}</button>
       })}
     </nav>
+    {data&&!invalid&&(!user||reauth)&&<div className={box}>
+      {typeof window!=='undefined'&&window.location.hostname==='www.refirely.com'?
+       <a className={secondary} href="https://refirely.com/dashboard">Open secure dashboard on refirely.com</a>:
+       connectAdmin&&<button className={secondary} type="button" disabled={connecting} onClick={async()=>{
+         connectingNow(true);showError(false);
+         try{const result=await connectAdmin();if(result.success){refresh();all.refresh()}else showError(true)}
+         catch{showError(true)}finally{connectingNow(false)}
+       }}>{connecting?'Connecting…':'Sign in with Google for order access'}</button>}
+      {loginError&&<p role="alert">Sign-in did not complete. Allow the Google popup and retry.</p>}
+    </div>}
     {data&&<>
       <div className="flex flex-wrap items-end gap-3 text-xs font-bold text-slate-600">
         <label>Order date · IST<select className={control} value={period} onChange={e=>change(e.target.value)}>{periods.map(p=><option key={p}>{p}</option>)}</select></label>
@@ -127,7 +140,7 @@ export function CommerceManagement({initialDownloads,manage,user,origin,publishi
           <RevenueCards rows={(range?all.report:report)?.records}/>
         </Sales>:<p role="status" className={box}>Sales totals unavailable. Open Orders to review individual records.</p>
       :section==='Purchase history'?<Customers key={range} rows={report.records}/>
-      :section==='Analytics'?<Analytics rows={report.records}/>
+      :section==='Analytics'?<><SalesPath/><Analytics rows={report.records}/></>
       :section==='Reports'?<Reports key={range} rows={report.records}/>
       :section==='Downloads'?<Engagement rows={report.records} from={from} to={to}/>
       :section==='Email delivery'?<Monitoring key={section+range} rows={report.records} email={section==='Email delivery'}/>

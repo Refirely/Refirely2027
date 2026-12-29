@@ -1,3 +1,4 @@
+import {checkoutLogin} from '../utils/growth'
 import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
 import {funnel} from '../utils/growth'
 import {billingDefault,rememberBilling} from './billingDefault';
@@ -57,6 +58,7 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
      setBilling(user?.emailVerified&&!test?billingDefault(user.uid):'');setIssue(null);setReceipt(null);setBuyer('');setOrder(''); setBusy(false);setMessage('');
      try {
        if(user?.emailVerified){
+         if(!test&&current)checkoutLogin(product.countryId,true);
          const r=await fetch(endpoint,{headers:{Authorization:'Bearer '+await user.getIdToken()},redirect:'error',signal:AbortSignal.timeout(15000)});
          const offer=r.ok?await r.json():null;
          if(current&&auth.currentUser?.uid===user.uid)setBuyer(offer?.owned?'owned':offer?.available?user.uid:'unavailable');
@@ -89,7 +91,7 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
  </div>;
  if(!buyer)return <p role="status" className={panel+' from-teal-50 to-amber-50 flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
  async function checkout(){
-   if(buyer==='login'){await loginWithGoogle();return}
+   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);await loginWithGoogle();return}
    const user=auth.currentUser;
    if(!display||!user||user.uid!==buyer||busy)return;
    setBusy(true);
@@ -204,6 +206,10 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
  </div>:<>
  <p className="text-xs leading-relaxed text-slate-600">Master edition without nationality supplements. Payment methods vary by country. {test?'Use Razorpay’s simulated bank.':'Download from My Library after payment. We’ll email your access link.'}</p>
  {!test&&buyer!=='login'&&<p className="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl">Close any earlier checkout before switching billing country.</p>}
+ {!test&&<div className="rounded-xl bg-white/80 p-3 text-xs text-slate-700 leading-relaxed">
+ <strong className="text-teal-800">One payment via Razorpay</strong> · No subscription<br/>
+ {buyer==='login'?'Sign in with the email you’ll use for My Library. You can check the price before paying.':'After payment confirmation, open My Library for your PDF.'}
+ <div className="flex flex-wrap gap-3 mt-1 font-semibold text-indigo-800"><a target="_blank" rel="noopener" href="/refund-policy">Refund policy ↗</a><a target="_blank" rel="noopener" href="/methodology">Sources ↗</a><a href="mailto:hola@refirely.com">Get help</a></div></div>}
  <button type="button" disabled={busy||(buyer!=='login'&&!display)} onClick={checkout} className="w-full min-h-11 inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-700 via-indigo-700 to-fuchsia-700 text-white text-sm font-bold px-3 py-2 shadow-sm motion-safe:transition hover:brightness-110 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">{busy?<LoaderCircle aria-hidden size={16} className="motion-safe:animate-spin"/>:<ShieldCheck aria-hidden size={16} className="shrink-0"/>}{buyer==='login'?'Sign in to buy '+title:busy?'Opening checkout…':test?'Start simulated payment':display?'Proceed to Pay · '+display:billing?'Check price above':'Choose a billing country'}</button></>}
  <a className={success?primary:"flex w-fit mx-auto gap-1 items-center text-sm text-indigo-800 font-bold hover:underline"} href={success?'/dashboard#library':'/dashboard#purchases'}>{success?'Open My Library':'My Purchases'} <ArrowRight size={15} aria-hidden/></a>
  </section>;

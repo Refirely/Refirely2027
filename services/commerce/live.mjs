@@ -1,3 +1,5 @@
+import {stagePdf} from './stage-pdf.mjs';
+import {serveMedia} from './sample-media.mjs';
 import {prepareBundle,openBundle,project,claim} from './bundles.mjs'
 import {settings,selectDiscount,manageCampaigns} from "./campaigns.mjs";
 import {report,bounds} from "./reporting.mjs";
@@ -221,6 +223,8 @@ if(env.CLOUD_RUN_JOB){
       }
     const products=db.collection('commerceProducts');
     const bucket=getStorage(app).bucket('refirely2026-private-dossiers');
+    const image=path.match(/^\/api\/samples\/([a-z][a-z0-9-]{1,63})\/media\/(current|[a-f0-9]{20})\/(cover|card|(?:thumb-)?[1-6])\.webp$/);
+    if(image && req.method==='GET')return await serveMedia(products.doc(image[1]),image[2],image[3],res,reply);
     const sample=path.match(/^\/api\/samples\/([a-z0-9-]+)\/(preview|contents)$/);
     if(sample && req.method==='GET'){
       const d=(await products.doc(country(sample[1])).get()).data()?.published;
@@ -239,13 +243,13 @@ if(env.CLOUD_RUN_JOB){
     if(path==="/launch/pay"&&req.method==="POST")return reply(410);
     if(path==='/api/catalog'&&req.method==='GET'){
       const records=(await products.get()).docs.map(doc=>({id:doc.id,...doc.data()}));
-      return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision})),
+      return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision,...(r.media?.previewHash===r.published.previewSha256&&r.media?{media:{key:r.media.key,month:r.media.month}}:{})})),
         paused:records.filter(r=>r.published===null).map(r=>r.id)});
     }
     const bundlePath=path==='/api/bundles';
     const campaigns=path==='/api/operations/campaigns';
     const membership=path==='/api/waitlist';
-    const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)$/);
+    const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)(?:\/files\/(none|preview|contents)\/([1-9][0-9]{0,9}))?$/);
     const offerId=path.match(/^\/api\/offers\/([a-z0-9-]+)$/)?.[1];
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
@@ -274,6 +278,10 @@ if(env.CLOUD_RUN_JOB){
     if(manage){
       if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
       const id=country(manage[1]);
+      if(manage[2]){
+        if(env.ADMIN_PDF_UPLOAD_ENABLED!=='true')return reply(503);
+        return await stagePdf(req,products.doc(id),bucket,id,manage[2],Number(manage[3]),user.uid,reply);
+      }
       if(req.method==='GET')return reply(200,adminState((await products.doc(id).get()).data()));
       let size=0;
       const chunks=[];

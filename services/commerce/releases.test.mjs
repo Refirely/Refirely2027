@@ -7,7 +7,7 @@ import {total,reconcile} from './live-orders.mjs';
 import {message} from './transactional.mjs';
 const bytes=k=>Buffer.from('%PDF-'+k);
 const hash=k=>createHash('sha256').update(bytes(k)).digest('hex');
-const draft={name:'Spain',countryId:'spain',pages:44,version:'v1.0',prices:{INR:99000,EUR:1675,USD:1899},
+const draft={name:'Spain',countryId:'spain',editionMonth:"2026-12",pages:44,version:'v1.0',prices:{INR:99000,EUR:1675,USD:1899},
  regular:{INR:249900,EUR:3499,USD:3499},sha256:hash('none'),previewSha256:hash('preview'),
  contentsSha256:hash('contents'),reviewed:'2025-01-01',rightsApproved:true};
 const bucket={file:key=>({download:async()=>[bytes(key.split('/')[3])]})};
@@ -23,7 +23,10 @@ function fixture(){
    set:(d,r,o)=>d.row=o?.merge?{...d.row,...r}:r,update:(d,r)=>Object.assign(d.row,r)})};
  const orders={...collection('orders'),where:()=>({get:()=>({docs:[...refs.values()].filter(d=>d.id.startsWith('order_')).map(d=>({id:d.id,data:()=>d.row}))})})};
  const productRef=doc('commerceProducts/spain');
- const call=(action,revision,d=draft,b=bucket)=>change(db,b,'spain',{action,revision,draft:d},'operator');
+ const call=(action,revision,d=draft,b=bucket)=>change(db,b,'spain',{action,revision,draft:d},'operator',async data=>{
+   assert.deepEqual(data,bytes('preview'));
+   return fakeImages();
+ });
  return {call,db,orders,productRef};
 }
 test('publish checks review, roles, immutable samples, pinned files and stale admin updates',async()=>{
@@ -67,4 +70,27 @@ test('independent country, immutable quote, captured amount, personalised receip
  assert.equal(blocked(row,draft),true);
  assert.equal(blocked(row,undefined),false);
  assert.equal(blocked(row,{countryId:'thailand'}),false);
+});
+
+function fakeImages(){
+ const image=Buffer.from('RIFF0000WEBP'+'.'.repeat(40));
+ return Object.fromEntries(['card','cover',...Array.from({length:6},(_,i)=>[String(i+1),'thumb-'+(i+1)]).flat()].map(k=>[k,image]));
+}
+
+test('media refresh writes only sample images and cannot change checkout',async()=>{
+ const {call,db,productRef}=fixture();
+ await call('save',0);await call('publish',1);
+ const before=structuredClone(productRef.row);
+ const refresh=async(revision,images)=>change(db,bucket,'spain',{action:'refreshMedia',revision,editionMonth:'2026-11'},'operator',async data=>{
+   assert.deepEqual(data,bytes('preview'));return images;
+ });
+ assert.equal(await refresh(1,{}),null);
+ await assert.rejects(refresh(2,{}));
+ assert.deepEqual(productRef.row,before);
+ const updated=await refresh(2,fakeImages());
+ assert.equal(updated.revision,2);
+ assert.equal(updated.mediaMonth,'2026-11');
+ assert.deepEqual(productRef.row.published,before.published);
+ await call('pause',2);
+ await assert.rejects(refresh(3,fakeImages()));
 });

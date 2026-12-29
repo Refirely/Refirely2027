@@ -1,3 +1,4 @@
+import {checkoutLogin} from '../utils/growth'
 import {PurchaseReceipt,type Receipt,PaymentIssue,monitorPurchase,type Issue} from './PurchaseReceipt'
 import {CoverFan} from './GuideShelf'
 import React,{useState,useEffect,useRef} from 'react'
@@ -14,7 +15,7 @@ const tiers=[3,5,10]
 const prices=[{INR:99900,USD:1999,EUR:1999},{INR:149900,USD:2999,EUR:2999},{INR:249900,USD:4999,EUR:4999}]
 const names=new Intl.DisplayNames(['en'],{type:'region'})
 const countries=Object.keys(regions).sort((a,b)=>names.of(a)!.localeCompare(names.of(b)!))
-const art=import.meta.glob('../assets/dossier-covers/*.webp',{eager:true,import:'default'}) as Record<string,string>
+import {ReleaseArtwork} from './ReleaseArtwork'
 const initialSelection=()=>typeof location==='undefined'?[]:(new URLSearchParams(location.search).get('bundle')||'').split(',').filter(Boolean)
 type Props={items:Map<string,Release>,paused:string[],ready:boolean,displayCurrency?:"INR"|"USD"|"EUR"}
 export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
@@ -61,6 +62,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
    setUid(id);setOwned([]);verify(false);setIssue(null);done(null);checkOrder(false);say('')
    if(!user)return
    if(!user.emailVerified){say('Verify your email before buying.');return}
+   checkoutLogin('guide-bundle',true)
    setBilling(billingDefault(id))
    try{
     const res=await fetch(accountOrigin+'/api/dossiers',{headers:{Authorization:'Bearer '+await user.getIdToken()},cache:'no-store',redirect:'error'})
@@ -75,7 +77,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
   return ()=>{active=false;stop()}
  },[expanded])
  async function pay(){
-  if(!uid){await loginWithGoogle();return}
+  if(!uid){checkoutLogin('guide-bundle');await loginWithGoogle();return}
   const user=auth.currentUser
   if(processing.current||!verified||!user||user.uid!==uid||!amount||!accountOrigin)return
   processing.current=true;setBusy(true);say('Checking your selection…')
@@ -145,9 +147,9 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
     <div className="grid sm:grid-cols-3 gap-3 my-5">{tiers.map((n,i)=><div key={n} className={'rounded-2xl border p-4 '+(index===i?'bg-teal-100 border-teal-400':'bg-white border-slate-200')}>
      <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*49900-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-auto p-1">
-     {list.map(({countryId:k,name})=><label key={k} className={'flex items-center gap-3 rounded-xl p-3 border '+(ids.includes(k)?'bg-teal-50 border-teal-400':'bg-white border-slate-100')}>
+     {list.map(({countryId:k,name,media})=><label key={k} className={'flex items-center gap-3 rounded-xl p-3 border '+(ids.includes(k)?'bg-teal-50 border-teal-400':'bg-white border-slate-100')}>
      <input type="checkbox" checked={ids.includes(k)} disabled={owned.includes(k)||(!ids.includes(k)&&ids.length>=10)} onChange={()=>{if(!ids.includes(k))funnel('bundle_select',k);choose(ids.includes(k)?ids.filter(x=>x!==k):[...ids,k])}}/>
-     <img className="rounded-lg object-cover w-14 h-12" loading="lazy" alt="" src={art['../assets/dossier-covers/'+k+'.webp']}/>{name}{owned.includes(k)?' · Unavailable':''}
+     <ReleaseArtwork className="rounded-lg object-cover w-14 h-12" release={{countryId:k,name,media}}/>{name}{owned.includes(k)?' · Unavailable':''}
      </label>)}
     </div>
     <p className="my-3 text-sm" aria-live="polite">{ids.length} selected · {ids.map(k=>items.get(k)?.name).join(', ')}</p>

@@ -2,20 +2,24 @@ import React,{useState,useRef} from 'react'
 import {ArrowRight,BookOpen,ChevronLeft,ChevronRight,Maximize2,ShieldCheck,X} from 'lucide-react'
 import type {Release} from './CommercialCatalog'
 import {funnel} from '../utils/growth'
+import {mediaURL} from './guideCover'
 import index from '../data/sampleIndex.json'
 import './inside.css'
 export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,download:()=>void}){
  const [page,select]=useState(3),dialog=useRef<HTMLDialogElement>(null)
  const id=guide.countryId
- const sample=index[id as keyof typeof index]
+ const legacy=index[id as keyof typeof index]
+ const media=guide.media
+ const sample=media?{pages:guide.pages,version:guide.version,edition:new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(media.month+'-01T00:00:00Z')),worksheets:legacy?.version===guide.version&&legacy?.pages===guide.pages&&legacy.worksheets}:legacy
  const [failed,fail]=useState(false)
+ React.useEffect(()=>{fail(false);select(3)},[id,media?.key])
  React.useEffect(()=>{
   if(window.location.hash!=='#inside-guide')return
   const timer=setTimeout(()=>document.getElementById('inside-guide')?.scrollIntoView({block:'start'}),250)
   return ()=>clearTimeout(timer)
  },[id])
  if(!sample||guide.pages!==sample.pages||guide.version!==sample.version)return null
- const src='/sample-pages/'+id+'/'+page+'.webp'
+ const src=(media?mediaURL(id,media.key):'/sample-pages/'+id+'/')+page+'.webp'
  const alt=guide.name+' Master, public preview page '+page+' of 6'
  function step(n:number){select((page-1+n+6)%6+1);funnel('sample_open',id)}
  const controls=<div className="controls32"><button aria-label="Previous page" onClick={()=>step(-1)}><ChevronLeft/></button><span aria-live="polite">Page {page} of 6</span><button aria-label="Next page" onClick={()=>step(1)}><ChevronRight/></button></div>

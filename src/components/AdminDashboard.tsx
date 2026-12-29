@@ -73,6 +73,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     purgeCloudOrphanRecords,
     syncAllAccountsToCloud,
     signup,
+    loginWithGoogle,
     firebaseUser,
     isFirebaseSyncing,
     lastCloudSyncTime,
@@ -3522,7 +3523,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
             {/* =========================================================
                 TAB 5.8: COUNTRY DOSSIER DOWNLOADS & AUDIT LOG
             ========================================================= */}
-            {(activeTab === 'commerce'||activeTab==='downloads') && <CommerceManagement initialDownloads={activeTab==='downloads'} key={activeTab+firebaseUser?.uid}
+            {(activeTab === 'commerce'||activeTab==='downloads') && <CommerceManagement connectAdmin={loginWithGoogle} initialDownloads={activeTab==='downloads'} key={activeTab+firebaseUser?.uid}
               user={accountEnabled ? firebaseUser : null} origin={accountOrigin}
               manage={() => setActiveTab('dossiers')}
               publishing={firebaseUser && <ReleaseManager user={firebaseUser} countries={countries}/>} />}
