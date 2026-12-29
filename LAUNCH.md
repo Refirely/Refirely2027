@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Albania browser checks and order access · Dec 29
+
+Owner confirmed live orders visible after Google sign-in. Local admin session safeguards are staged only. [Manual checks](https://github.com/Refirely/Refirely2027/actions/runs/52463571954) and [Chrome staging](https://github.com/Refirely/Refirely2027/actions/runs/52464373974) passed. Live mobile Brazil gallery and bundle image present, Albania missing both. Isolated recovered Albania components passed six pages, zoom, navigation and bundle image on 360/768/1366 with other services stubbed. Five order scenarios and six service tests passed. Public sample hash pinned to bootstrap gallery during build. Review head 1fcb1d6 switches frontend checks to matching bun.lock; full build unverified. Production entry index-CgjIZ5UD.js has no usable public source map. Launch50 Insights source absent. Production preflight 52442887806 demonstrates service read only. Do not deploy the older snapshot. No production writes.
+
 ## Admin login and release diagnostics · no production deployment
 
 Local account success could bypass Firebase sign-in and leave orders disconnected. Branch review/recovered-storefront at 93d44e3 adds matching verified account checks to local administrator login. Five isolated guard scenarios passed. Real sign-in still unverified. Default branch now registers read-only refirely-diagnostics.yml against pinned b2be2b0 for the order request, public samples and public service checks. No run reported. Missing src/launch50/Insights.tsx and root package-lock.json across 16 branches. Preserve the deployment gate until production source parity and approved Cloud access are restored.
