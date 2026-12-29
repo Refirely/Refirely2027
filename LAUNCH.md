@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Recovery audit and Paraguay pilot · 29 Dec · no production change
+
+[Expanded search](https://github.com/Refirely/Refirely2027/actions/runs/52475150619) found no detached run commits, PR heads, release assets or caches. [Ten tests + staging browser](https://github.com/Refirely/Refirely2027/actions/runs/52475516662) passed for the three-file publication guard at 772a2b3. [Eight official route and fee sources](https://github.com/Refirely/Refirely2027/actions/runs/52476094607) accessible. Differentiate renewable general temporary residence from nonextendable MERCOSUR temporary status and its permanent application window. Government dengue advice is not evidence of insurance terms. Verify health insurance, tax and current costs, licensing and rendered design before owner review. No approved new Master. Production source, private build access and permanent protected integration still outstanding.
+
 ## Paraguay pilot · private review hold · 29 December 2026
 
 No release or checkout change. Private review edition needs nationality-neutral edits, a host-country residence route review and a recognisable Asunción riverfront cover. Verify facts and licences before approval. The older GitHub exporter does not establish current production parity. [Rehearsal](https://github.com/Refirely/Refirely2027/actions/runs/52474549165) at f280ff3 on review/dossier-pipeline passed nine service tests and isolated Chrome at 360, 768 and 1366. Text checks cannot replace factual verification. Storage simulated, no paid files in CI. Await original build workspace and protected deployment integration.
