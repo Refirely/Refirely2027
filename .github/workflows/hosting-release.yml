@@ -1,8 +1,8 @@
-name: Firebase Hosting recovery inventory (read only)
+name: Protected Firebase public update
 on:
   push:
-    branches: [review/recovered-storefront, review/dossier-pipeline]
-    paths: ['.github/workflows/hosting-release.yml','ops/hosting-recovery.py']
+    branches: [review/recovered-storefront]
+    paths: ['.github/workflows/hosting-release.yml','ops/public-update/request.json']
 permissions: {}
 concurrency:
   group: commerce-production
@@ -18,7 +18,13 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: python3 -m py_compile ops/hosting-recovery.py
+      - run: python3 ops/test_public_release.py
+      - name: Test requested files against the live storefront
+        run: |
+          python3 ops/public_release.py preview "$RUNNER_TEMP/overlay"
+          cp ops/public_probe.mjs "$RUNNER_TEMP/"
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          OVERLAY="$RUNNER_TEMP/overlay" node "$RUNNER_TEMP/public_probe.mjs"
   hosting:
     if: github.ref == 'refs/heads/review/recovered-storefront' && github.event_name == 'push'
     needs: parity
@@ -40,6 +46,10 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Prepare isolated browser probe
+        run: |
+          cp ops/public_probe.mjs "$RUNNER_TEMP/"
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         id: auth
         with:
@@ -50,7 +60,9 @@ jobs:
           token_format: access_token
           access_token_lifetime: 900s
           access_token_scopes: https://www.googleapis.com/auth/firebase
-      - name: Read only Firebase Hosting release file metadata
+      - name: Verify baseline and enforce reviewed request mode
         env:
+          PROBE: ${{ runner.temp }}/public_probe.mjs
+          PUSH_PARENT: ${{ github.event.before }}
           HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
-        run: python3 ops/hosting-recovery.py
+        run: python3 ops/public_release.py protected

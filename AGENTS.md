@@ -12,3 +12,7 @@ Use softly rounded national flags beside country names on country cards, selecto
 Use neutral white #FCFCFC for PDF paper across Masters, samples, contents, worksheets and illustrated comparisons. Preserve country accent colours and white cards.
 
 After a verified production publication of new or substantially changed public pages, follow scripts/INDEXNOW.md to submit only their canonical paths and record the response in LAUNCH.md.
+
+## Public Hosting changes on review/recovered-storefront
+
+Read ops/PUBLIC-UPDATES.md before touching Hosting. The app tree is an incomplete historical snapshot. Do not replace production with a full build from this branch or main. Use the reviewed request workflow for supported public changes. Keep commerce, pricing and customer access out of this path.

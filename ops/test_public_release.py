@@ -1,0 +1,74 @@
+import unittest
+from unittest.mock import patch, Mock
+import public_release as p
+
+old = 'sites/refirely2026/versions/old'
+new = old.replace('old', 'new')
+path = '/index.html'
+original = {path:'a','/sitemap.xml':'b','/assets/legacy.js':'c'}
+delta = {path:b'updated'}
+entry = dict(path=path, before=p.sha(b'first'), after=p.sha(b'updated'), replace=[['first','updated']])
+spec = dict(mode='publish', baseline=old, parent='abc', changes=[entry])
+
+
+class Release(unittest.TestCase):
+    def setUp(self):
+        self.api = Mock(site='sites/refirely2026')
+        self.active = old
+        self.api.current.side_effect = lambda: self.active
+        self.api.inventory.side_effect = [original, p.plan(original, delta)[0]]
+        def request(url, *args):
+            if '/releases?' in url:
+                self.active = url.split('=')[1]
+            return dict(config={'rewrites':['legacy']}, name=new, status='FINALIZED')
+        self.api.request.side_effect = request
+        for ctx in [patch.object(p,'api',self.api), patch.object(p,'check_live'),
+                    patch.object(p.time,'sleep'), patch.dict(p.os.environ, PUSH_PARENT='abc', GITHUB_SHA='reviewed')]:
+            ctx.start()
+            self.addCleanup(ctx.stop)
+
+    def test_success(self):
+        p.deploy(spec,delta)
+        self.assertEqual(self.active,new)
+        self.assertEqual(p.plan(original,delta)[0]['/assets/legacy.js'],'c')
+
+    def test_verify_read_only(self):
+        p.deploy(dict(spec,mode='verify'),delta)
+        self.api.request.assert_called_once_with(old)
+
+    def test_rollback(self):
+        p.check_live.side_effect = RuntimeError('failed')
+        with self.assertRaises(RuntimeError): p.deploy(spec,delta)
+        self.assertEqual(p.check_live.call_count,3)
+        self.assertEqual(self.active,old)
+
+    def test_concurrent(self):
+        self.api.current.side_effect = [old, 'other']
+        with self.assertRaises(RuntimeError): p.deploy(spec,delta)
+        self.assertEqual(self.active,old)
+
+    def test_drift(self):
+        self.api.inventory.side_effect = [original, {}]
+        with self.assertRaises(RuntimeError): p.deploy(spec,delta)
+        self.assertEqual(self.active,old)
+
+    def test_stale(self):
+        self.active = new
+        with self.assertRaises(RuntimeError): p.deploy(spec,delta)
+        self.api.request.assert_not_called()
+
+    def test_replay(self):
+        with self.assertRaises(RuntimeError): p.deploy(dict(spec,parent='past'),delta)
+        self.api.request.assert_called_once_with(old)
+
+    def test_no_new_paths(self):
+        with self.assertRaises(RuntimeError): p.plan(original,{'/missing.js':b'new'})
+
+    @patch.object(p,'fetch',return_value=b'first')
+    def test_edits(self,fetch):
+        self.assertEqual(p.prepare(spec),delta)
+        for bad in [dict(path='/../private.js'),dict(before='stale'),dict(after='wrong'),dict(replace=[['missing','x']])]:
+            with self.assertRaises(RuntimeError): p.prepare(dict(spec,changes=[dict(entry,**bad)]))
+
+if __name__ == '__main__':
+    unittest.main()
