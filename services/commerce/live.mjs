@@ -264,7 +264,10 @@ if(env.CLOUD_RUN_JOB){
     if(manage){
       if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
       const id=country(manage[1]);
-      if(manage[2])return await stagePdf(req,products.doc(id),bucket,id,manage[2],Number(manage[3]),user.uid,reply);
+      if(manage[2]){
+        if(env.ADMIN_PDF_UPLOAD_ENABLED!=='true')return reply(503);
+        return await stagePdf(req,products.doc(id),bucket,id,manage[2],Number(manage[3]),user.uid,reply);
+      }
       if(req.method==='GET')return reply(200,adminState((await products.doc(id).get()).data()));
       let size=0;
       const chunks=[];

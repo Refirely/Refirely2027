@@ -34,6 +34,7 @@ function Editor({country,user}:{country:Country;user:User}){
  const [busy,wait]=useState(false);
  const [attempt,retry]=useState(0);
  const [dirty,mark]=useState(false);
+ const [fileStates,setFileStates]=useState<Record<string,string>>({});
  const path=accountOrigin+'/api/operations/catalog/'+encodeURIComponent(country.id);
  const request=async(signal?:AbortSignal,body?:object):Promise<RecordState>=>{
    const response=await fetch(path,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+await user.getIdToken(),...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined,credentials:'omit',cache:'no-store',redirect:'error',signal:signal??AbortSignal.timeout(30000)});
@@ -44,7 +45,7 @@ function Editor({country,user}:{country:Country;user:User}){
  };
  useEffect(()=>{
    const controller=new AbortController();
-   set(undefined);note('Checking publication status…');
+   set(undefined);setFileStates({});note('Checking publication status…');
    request(controller.signal).then(r=>{if(!controller.signal.aborted){set(r);mark(false);note('')}})
      .catch(()=>{if(!controller.signal.aborted)note('Cannot load publication details. Check administrator access and retry.')});
    return ()=>controller.abort();
@@ -55,21 +56,28 @@ function Editor({country,user}:{country:Country;user:User}){
  const stage=async(file:File,role:string,label:string,expected?:string)=>{
    if(!record||!complete||busy||dirty||!expected)return;
    if(!file.size||file.size>24*1024*1024){note('Choose a non-empty PDF up to 24 MiB.');return}
-   wait(true);note('Checking '+label+'…');
+   const fileState=(value:string)=>setFileStates(old=>({...old,[role]:value}));
+   wait(true);fileState('Checking hash…');note('Checking '+label+'…');
    try{
      const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
      const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
-     if(hash!==expected){note(label+' does not match this saved revision. No file sent.');return}
-     note('Staging '+label+' privately…');
+     if(hash!==expected){fileState('Hash mismatch');note(label+' does not match this saved revision. No file sent.');return}
+     fileState('Uploading and verifying…');note('Staging '+label+' privately…');
      const res=await fetch(path+'/files/'+role+'/'+record.revision,{
        method:'POST',body:file,headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/pdf'},
        credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(120000)});
-     if(res.status===409){note('Revision changed. Reload before uploading.');return}
-     if(!res.ok)throw Error();
+     if(res.status===409){fileState('Revision changed');note('Revision changed. Reload before uploading.');return}
+     if(!res.ok)throw Error(String(res.status));
      const result=await res.json();
-     if(result.sha256!==expected||result.role!==role||result.revision!==record.revision)throw Error();
+     if(result.sha256!==expected||result.role!==role||result.revision!==record.revision||
+       result.version!==d?.version||result.bytes!==file.size||result.pages!==(role==='none'?d?.pages:role==='preview'?6:1))throw Error('verification');
+     fileState('Verified · '+result.pages+' page'+(result.pages===1?'':'s'));
      note(label+' verified in private storage. Sales status unchanged.');
-   }catch{note('Could not verify '+label+'. Check storage access and retry with the same file.')}
+   }catch(e){
+     fileState('Not verified');
+     const code=e instanceof Error?e.message:'';
+     note(code==='503'?'Private upload is not enabled on the server.':code==='422'?'PDF structure, role, page count or hash verification failed.':code==='403'||code==='401'?'Administrator upload access was denied.':'Could not verify '+label+'. Check storage access and retry with the same file.');
+   }
    finally{wait(false)}
  };
  const submit=async(action:Action,form?:HTMLFormElement)=>{
@@ -84,7 +92,7 @@ function Editor({country,user}:{country:Country;user:User}){
        note('Checkout prices cannot exceed regular prices.');return;
      }
      const saved=await request(undefined,{revision:record.revision,action,draft});
-     set(saved);mark(false);note(action==='save'?'Draft saved. Public sales settings are unchanged.':action==='publish'?'Published. Verify the storefront and both sample files.':'New sales paused.');
+     set(saved);setFileStates({});mark(false);note(action==='save'?'Draft saved. Public sales settings are unchanged.':action==='publish'?'Published. Verify the storefront and both sample files.':'New sales paused.');
    }catch(e){
      note(e instanceof Error&&e.message==='409'?'This release changed. Reload before editing again.':'Could not confirm the update. Check file access, prices, review and permissions. Reload to verify the current state.');
    }finally{wait(false)}
@@ -101,7 +109,8 @@ function Editor({country,user}:{country:Country;user:User}){
  <label key={role} className="min-w-0 font-semibold">{label}
  <input type="file" accept=".pdf,application/pdf" className={input+' max-w-full text-xs'} onChange={e=>{
  const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void stage(file,role,label,hash);
- }}/></label>)}</div>
+ }}/><span className="block mt-1 text-xs font-medium text-slate-600" role="status">{fileStates[role]??'Not verified in this session'}</span>
+ {fileStates[role]?.endsWith('…')&&<progress className="w-full mt-1" aria-label={label+' upload progress'}/>}</label>)}</div>
  </fieldset>}
  {record&&<form key={record.revision} onChange={()=>mark(true)} onSubmit={e=>{e.preventDefault();void submit('save',e.currentTarget)}}>
  <fieldset disabled={busy} className="space-y-4 min-w-0 [&_label]:text-xs [&_label]:font-bold [&_label]:text-slate-700">
