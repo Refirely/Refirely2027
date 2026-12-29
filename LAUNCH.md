@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Store flags live · protected Hosting authorization verified
+
+[Production release](https://github.com/Refirely/Refirely2027/actions/runs/52480924609) 7823d845 authenticated via the protected push workflow. Firebase 368d668bdf4eb0e9 → 0a868e2c41dd55b9. Live browser verified 24 initial card images and names without horizontal overflow at 360, 768 and 1366 pixels. Retain reviewer gate. Future updates need a fresh baseline and appropriate payload and checks. Full source recovery and automated dossier publishing remain open.
+
 ## Store flags and recurring Hosting authorization · staged only
 
 [Rehearsal 52479332844](https://github.com/Refirely/Refirely2027/actions/runs/52479332844) tested trust constraints and 24 image flags at 360, 768 and 1366 in an overlay. Exact files staged on review/recovered-storefront f45c52d561294b95ba5670b375a10ba14f1aae43 with CI skipped. No Google IAM or Hosting update. Existing provider still pinned to Albania. On a working owner-authorized desktop, verify provider and required reviewers, inspect ops/hosting-trust.py and apply its restricted workflow condition. Trigger hosting-release.yml via a reviewed ops/hosting-request.json push only after checking current version 368d668bdf4eb0e9. Verify production and record new version. Future patches need their own tested payload and baseline, same protected workflow.
