@@ -149,9 +149,10 @@ function Editor({country,user}:{country:Country;user:User}){
  <label>Research reviewed<input type="date" max={new Date().toISOString().slice(0,10)} name="reviewed" className={input} defaultValue={d?.reviewed}/></label>
  </div>
  <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Regional prices</h3>
+ <p className="text-sm text-slate-600">All individual guides use the same India checkout price.</p>
  <div className="grid grid-cols-2 gap-3">
  {currencies.map(c=>(['regular','prices'] as const).map(k=><label key={k+c}>{k==='regular'?'Regular':'Checkout'} · {c}
- <input required className={input} type="number" min="1" max="100000" step="0.01" name={k+c} defaultValue={(d??portugal)[k][c]/100}/></label>))}
+ <input required className={input} type="number" min="1" max="100000" step="0.01" name={k+c} readOnly={k==='prices'&&c==='INR'} defaultValue={(k==='prices'&&c==='INR'?portugal.prices.INR:(d??portugal)[k][c])/100}/></label>))}
  </div>
  <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">File verification</h3>
  <p className="text-sm text-slate-600">Stage all three PDFs privately before publishing.
@@ -159,7 +160,7 @@ function Editor({country,user}:{country:Country;user:User}){
  {(['sha256','previewSha256','contentsSha256'] as const).map((k,i)=><label className="block" key={k}>{['Master (none)','Preview (preview)','Contents (contents)'][i]} · SHA-256
  <input className={input+' font-mono text-xs'} name={k} pattern="[a-f0-9]{64}" defaultValue={d?.[k]}/></label>)}
  <label className="flex gap-2 items-center bg-white border border-slate-200 p-3 rounded-xl"><input className="size-4 shrink-0 accent-indigo-700" name="rightsApproved" type="checkbox" defaultChecked={d?.rightsApproved}/>I confirm commercial rights for this edition and both samples.</label>
- {d&&<p className="bg-indigo-50 text-indigo-900 font-bold p-3 rounded-xl break-words">Saved draft · {d.version} · {d.pages} pages · {currencies.map(c=>money(d.prices,c)).join(' / ')}</p>}
+ {d&&<p className="bg-indigo-50 text-indigo-900 font-bold p-3 rounded-xl break-words">Saved draft · {d.version} · {d.pages} pages · {currencies.map(c=>money({...d.prices,INR:portugal.prices.INR},c)).join(' / ')}</p>}
  {(!complete||dirty)&&<p className="text-slate-600">Save the research date, three distinct PDF hashes and commercial rights confirmation before publishing.</p>}
  <div className="flex gap-3 flex-wrap">
  <button type="submit" className={secondary}>Save draft</button>
