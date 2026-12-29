@@ -13,6 +13,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - run: |
-          git grep -nE 'ReleaseManager|/api/operations/campaigns|Commerce Management|<GuideBundles|import .*portugal.*CommercialCatalog|₹999|49800' -- 'src/*.tsx' | cut -c1-148 | head -65 || true
-          git ls-files 'src/assets/*' | grep -Ei '(logo|falcon|card-small/portugal)' | head -12
+      - working-directory: services/commerce
+        run: |
+          npm ci --ignore-scripts --omit=dev --no-audit --no-fund
+          node --check live.mjs
+          node --test price-desk.test.mjs launch.test.mjs live-orders.test.mjs bundles.test.mjs releases.test.mjs

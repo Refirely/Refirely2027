@@ -1,3 +1,4 @@
+import {pin} from './price-desk.mjs'
 import assert from 'node:assert/strict'
 import {randomUUID,createHash} from 'node:crypto'
 import {master,blocked,reservation,reusable} from './launch.mjs'
@@ -34,7 +35,7 @@ export async function claim(tx,db,row,id){
  for(const ref of locks)tx.set(ref,{paidOrder:id},{merge:true})
  return true
 }
-export async function prepareBundle({ids,billingCountry,products}){
+export async function prepareBundle({ids,billingCountry,products,book}){
  assert(Array.isArray(ids)&&[3,5,10].includes(ids.length)&&ids.every(k=>typeof k==='string'&&/^[a-z][a-z0-9-]{1,55}$/.test(k))&&new Set(ids).size===ids.length)
  const bundle=await Promise.all([...ids].sort().map(async countryId=>{
   if(countryId==='portugal')return {countryId,editionId:master}
@@ -43,8 +44,9 @@ export async function prepareBundle({ids,billingCountry,products}){
   const {id,item}=release(record.published)
   return {countryId,editionId:id,product:item,revision:record.revision}
  }))
- const q=bundlePrice(bundle,billingCountry)
- const editionId='bundle/'+createHash('sha256').update(JSON.stringify(bundle.map(i=>[i.editionId,i.revision]))).digest('hex')
+ const snapshot=book?pin(book,price(billingCountry).currency,ids):null
+ const q=snapshot?{amount:snapshot.amount,currency:snapshot.currency,snapshot}:bundlePrice(bundle,billingCountry)
+ const editionId='bundle/'+createHash('sha256').update(JSON.stringify([bundle.map(i=>[i.editionId,i.revision]),snapshot])).digest('hex')
  return {bundle,editionId,billingCountry,...q,sku:'bundle-'+bundle.length}
 }
 export async function openBundle({draft,user,orders,products,db,api,pdf,key}){

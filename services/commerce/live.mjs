@@ -1,3 +1,4 @@
+import {pricing,loadBook,applyBook,pin} from './price-desk.mjs';
 import {stagePdf} from './stage-pdf.mjs';
 import {serveMedia} from './sample-media.mjs';
 import {prepareBundle,openBundle,project,claim} from './bundles.mjs'
@@ -243,9 +244,11 @@ if(env.CLOUD_RUN_JOB){
     if(path==="/launch/pay"&&req.method==="POST")return reply(410);
     if(path==='/api/catalog'&&req.method==='GET'){
       const records=(await products.get()).docs.map(doc=>({id:doc.id,...doc.data()}));
-      return reply(200,{products:records.filter(r=>r.published).map(publicRelease),
+      const book=await loadBook(db);
+      return reply(200,{book,products:records.filter(r=>r.published).map(r=>applyBook(publicRelease(r),book)),
         paused:records.filter(r=>r.published===null).map(r=>r.id)});
     }
+    const pricePath=path==='/api/operations/pricing';
     const bundlePath=path==='/api/bundles';
     const campaigns=path==='/api/operations/campaigns';
     const membership=path==='/api/waitlist';
@@ -254,20 +257,21 @@ if(env.CLOUD_RUN_JOB){
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
     res.setHeader("Access-Control-Allow-Headers", "Authorization, Content-Type, X-Billing-Country, X-Product-Revision, X-Coupon, X-Quote, X-Expected-Amount");
-    res.setHeader("Access-Control-Allow-Methods", (campaigns||membership||edit||offer||manage||offerId||bundlePath)?"GET, POST":"GET");
+    res.setHeader("Access-Control-Allow-Methods", (campaigns||membership||edit||offer||manage||offerId||bundlePath||pricePath)?"GET, POST":"GET");
     if (req.method === "OPTIONS") return reply(204);
-    if (req.method !== "GET" && !((campaigns||membership||edit||offer||manage||offerId||bundlePath)&&req.method==="POST")) return reply(403);
+    if (req.method !== "GET" && !((campaigns||membership||edit||offer||manage||offerId||bundlePath||pricePath)&&req.method==="POST")) return reply(403);
     const user = await session(
       (req.headers.authorization || "").replace(/^Bearer /, ""),
     ).catch(() => null);
     if (!user) return reply(401);
+    if(pricePath)return await pricing(db,user,user.uid===env.ADMIN_UID&&user.email.toLowerCase()==='ganesh.indireddy@gmail.com',req,reply);
     if(bundlePath){
       if(req.method!=='POST'||env.BUNDLE_OFFER!=='public'||env.PORTUGAL_OFFER!=='public'||!/^rzp_live_[a-zA-Z0-9]+$/.test(env.KEY_ID))return reply(403)
       let body='',size=0
       for await(const chunk of req){size+=chunk.length;if(size>1200)return reply(413);body+=chunk}
       let draft
       try{
-        draft=await prepareBundle({ids:JSON.parse(body).ids,billingCountry:req.headers['x-billing-country'],products})
+        draft=await prepareBundle({book:await loadBook(db),ids:JSON.parse(body).ids,billingCountry:req.headers['x-billing-country'],products})
       }catch(e){if(e.code==='ERR_ASSERTION'||e instanceof SyntaxError||e instanceof TypeError)return reply(422);throw e}
       if(req.headers['x-quote']==='1')return reply(200,{amount:draft.amount,currency:draft.currency,revision:draft.editionId})
       if(req.headers['x-expected-amount']!==String(draft.amount)||req.headers['x-product-revision']!==draft.editionId)return reply(409)
@@ -305,13 +309,15 @@ if(env.CLOUD_RUN_JOB){
       let original;
       try{original=price(billingCountry,product)}catch{return reply(400)}
       const code=req.headers['x-coupon']??'';
+      const snapshot=pin(await loadBook(db),original.currency,[product?.countryId??'portugal']);
+      original.amount=snapshot.amount;
       const discount=selectDiscount((await settings(db)).rules,product?.countryId??'portugal',original,code);
       if(discount===false)return reply(422);
       const amount=discount?.amount??original.amount;
       if(req.headers['x-quote']==='1')return reply(200,{amount,currency:original.currency,discount});
       const expected=req.headers['x-expected-amount'];
-      if((expected||discount||code)&&expected!==String(amount))return reply(409);
-      const result=await start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,discount});
+      if(expected!==String(amount))return reply(409);
+      const result=await start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,discount,snapshot});
       return result?reply(200,result):reply(409);
     };
     if(offerId){
@@ -323,7 +329,7 @@ if(env.CLOUD_RUN_JOB){
       const revision=record.revision;
       if(req.method==='GET'){
         const owned=(await orders.where('uid','==',user.uid).get()).docs.some(d=>blocked(d.data(),product));
-        return reply(200,{...publicRelease(record),revision,owned,available:!owned});
+        return reply(200,{...applyBook(publicRelease(record),await loadBook(db)),revision,owned,available:!owned});
       }
       if(req.headers['x-product-revision']!==String(revision))return reply(409);
       return await checkout(product,productRef,revision);

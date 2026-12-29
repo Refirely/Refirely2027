@@ -12,14 +12,14 @@ export function eligible(mode,user,adminUid){
  if(mode==="owner-once")return !!adminUid && user?.uid===adminUid && user.email_verified===true && user.email?.toLowerCase()==="ganesh.indireddy@gmail.com";
  return !!user?.email_verified && (mode==='public'||(mode==='single'&&user.email?.toLowerCase()==='ganesh.photolife@gmail.com'));
 }
-export async function start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,discount=null}){
+export async function start({env,user,db,orders,api,pdf,billingCountry,product,productRef,revision,snapshot,discount=null}){
  const mode=env.PORTUGAL_OFFER;
  if(!eligible(mode,user,env.ADMIN_UID))return null;
  if(mode!=='public')billingCountry='IN';
- const quote=discount?{amount:discount.amount,currency:discount.currency}:price(billingCountry,product);
+ const quote=discount?{amount:discount.amount,currency:discount.currency}:snapshot??price(billingCountry,product);
  if(mode==='public'){
    if(!/^rzp_live_[A-Za-z0-9]+$/.test(env.KEY_ID))throw Error('Missing live publishable key');
-   return publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key:env.KEY_ID,product,productRef,revision,discount});
+   return publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key:env.KEY_ID,product,productRef,revision,snapshot,discount});
  }
  if(mode==='owner-once'){
    const previous=(await db.collection('launchReservations').doc('single-v212').get()).data();
@@ -78,7 +78,7 @@ export function belongs(row,product){
 export function blocked(row,product){
  return (belongs(row,product)||!!row.bundle?.some(x=>x.countryId===(product?.countryId??'portugal'))) && (!!row.payment||!['Failed','Pending'].includes(row.state));
 }
-async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,product,productRef,revision,discount=null}){
+async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,product,productRef,revision,snapshot,discount=null}){
  const ref=reservation(db,user.uid,product);
  const {id:target,item}=product?release(product):{id:master};
  const entries=product?{[target]:item}:undefined;
@@ -115,7 +115,7 @@ async function publicCheckout({user,db,orders,api,pdf,billingCountry,quote,key,p
    if(!selected){
      // Bound outstanding gateway orders and verification calls per buyer.
      if(ids.size>=6)return null;
-     selected=(await reserve(user,orders,api,target,entries,billingCountry,discount)).id;
+     selected=(await reserve(user,orders,api,target,entries,billingCountry,discount,snapshot)).id;
      ids.add(selected);
    }
    const ok=await db.runTransaction(async tx=>{

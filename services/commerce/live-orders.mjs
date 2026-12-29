@@ -24,7 +24,11 @@ import {bundlePrice} from './bundles.mjs'
 export function storedPrice(row){
  // Existing orders keep the price schedule of the immutable edition they bought.
  const pinned=row.product ?? (row.editionId ? portugalEditions[row.editionId] : {prices:{INR:99900,USD:1749,EUR:1749}});
- const q=row.bundle?bundlePrice(row.bundle,row.billingCountry):editionPrice(row.billingCountry??'IN',pinned);
+ const q=row.snapshot?{...row.snapshot}:row.bundle?bundlePrice(row.bundle,row.billingCountry):editionPrice(row.billingCountry??'IN',pinned);
+ if(row.snapshot){
+  assert(Object.hasOwn(regions,row.billingCountry)&&q.currency===regions[row.billingCountry]);
+  assert(q.count===(row.bundle?.length??1)&&Number.isSafeInteger(q.amount)&&q.amount>=100&&Number.isSafeInteger(q.revision)&&!row.priceSchedule);
+ }
  if(row.priceSchedule!==undefined){
    assert(!row.bundle && row.priceSchedule===indiaSchedule && q.currency==='INR');
    q.amount=99900; // Immutable settlement amount for this schedule
@@ -36,7 +40,7 @@ export function storedPrice(row){
   assert(q.amount===d.amount && q.amount>=100);
  }
  assert(q.amount===row.amount && q.currency===(row.currency??'INR'));
- return q;
+ return {amount:q.amount,currency:q.currency};
 }
 export function total(row){
  const q=storedPrice(row);
@@ -54,10 +58,10 @@ export function signed(raw, signature, key) {
   );
 }
 // No public route invokes this until checkout is separately enabled.
-export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN', discount=null) {
+export async function reserve(user, orders, api, editionId, catalog, billingCountry='IN', discount=null,snapshot) {
   const item=edition(editionId,true,catalog);
   const product=item.countryId?item:undefined;
-  const {amount,currency}=discount??price(billingCountry,product);
+  const {amount,currency}=discount??snapshot??price(billingCountry,product);
   const code=product?product.countryId+'-master':sku;
   assert(
     user.email_verified && user.uid && /^[\w.+-]+@[\w.-]+$/.test(user.email),
@@ -82,7 +86,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
       uid: user.uid,
       email: user.email,
       receipt,
-      amount, currency, billingCountry,...(currency==="INR"?{priceSchedule:indiaSchedule}:{}),...(discount?{discount}:{}),
+      amount, currency, billingCountry,...(snapshot?{snapshot}:currency==="INR"?{priceSchedule:indiaSchedule}:{}),...(discount?{discount}:{}),
       sku:code,...(product?{product}:{}),
       editionId,
       created: Date.now(),
