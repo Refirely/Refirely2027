@@ -34,7 +34,11 @@ jobs:
       - name: Orders authentication scenarios
         if: always()
         run: |
-          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p "$RUNNER_TEMP/orders/tools" "$RUNNER_TEMP/orders/src/components"
+          cp tools/order-auth.test.mjs "$RUNNER_TEMP/orders/tools/"
+          cp src/components/OrderDesk.tsx "$RUNNER_TEMP/orders/src/components/"
+          cd "$RUNNER_TEMP/orders"
+          npm install --ignore-scripts --no-audit --no-fund --no-save typescript@5.8.3
           node --test tools/order-auth.test.mjs
       - name: Run release tests
         if: always()
@@ -43,7 +47,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y poppler-utils
           npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-          node --test releases.test.mjs
+          node --test releases.test.mjs stage-pdf.test.mjs
       - name: Render only free Albania and Brazil previews
         if: always()
         run: |
@@ -52,5 +56,43 @@ jobs:
           for id in albania brazil; do
             dir=$(mktemp -d)
             curl --fail --max-time 30 --max-filesize 16777216 "https://commerce-live-api-795180907285.asia-south1.run.app/api/samples/$id/preview" -o "$dir/preview.pdf"
+            sha256sum "$dir/preview.pdf"
             (cd "$dir" && /usr/bin/python3 -I "$GITHUB_WORKSPACE/services/commerce/render-preview.py" && test "$(ls *.webp | wc -l)" -eq 14 && du -ch *.webp | tail -1)
           done
+
+      - name: Check live public page parity without accounts or payments
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          node --input-type=module <<'JS'
+          import {chromium} from 'playwright-core'
+          const b=await chromium.launch({channel:'chrome'})
+          try{
+            const p=await b.newPage({viewport:{width:390,height:844},serviceWorkers:'block'})
+            p.setDefaultTimeout(12000)
+            await p.route('**/*',r=>{
+              const u=new URL(r.request().url())
+              if(!['GET','OPTIONS','HEAD'].includes(r.request().method())||!['refirely.com','commerce-live-api-795180907285.asia-south1.run.app'].includes(u.hostname))return r.abort()
+              return r.continue()
+            })
+            for(const id of ['brazil','albania','store']){
+              try{
+                const store=id==='store'
+                await p.goto('https://refirely.com/'+(store?'dossiers':'dossier/'+id),{waitUntil:'domcontentloaded'})
+                await p.locator(store?'.bundle31 button':'#inside-guide, a[href="#chapters"], .sheet32').first().waitFor({timeout:8000}).catch(()=>{})
+                await p.waitForTimeout(2000)
+                console.log(id,await p.evaluate(()=>({hasGallery:!!document.querySelector('#inside-guide'),galleryLoaded:!!document.querySelector('.sheet32 img')?.naturalWidth,overflow:document.documentElement.scrollWidth-innerWidth})))
+                if(store){
+                  await p.locator('.bundle31 button').first().click()
+                  for(const name of ['Albania','Brazil']){
+                    let row=p.locator('label').filter({hasText:name}).first()
+                    await row.waitFor()
+                    await row.scrollIntoViewIfNeeded()
+                    console.log(name,'bundle thumbnail',await row.evaluate(async e=>{let im=e.querySelector('img');if(!im?.getAttribute('src'))return 'missing';await im.decode().catch(()=>{});return im.naturalWidth}))
+                  }
+                }
+              }catch(e){console.log(id,'browser check incomplete',e.name);process.exitCode=1}
+            }
+          }finally{await b.close()}
+          JS
