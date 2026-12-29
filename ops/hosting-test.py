@@ -4,7 +4,7 @@ s=runpy.run_path(str(folder/'hosting-owner.py'))
 sha='b'*40
 cmd=s['plan'](sha)
 assert len(cmd)==6
-assert cmd[0][4]=='--permissions=firebasehosting.sites.get,firebasehosting.sites.update'
+assert cmd[0][5]=='--permissions=firebasehosting.sites.get,firebasehosting.sites.update'
 for guard in ['assertion.environment == "commerce-production"','assertion.workflow_sha == "'+sha+'"','assertion.sha == "'+sha+'"','assertion.ref == "refs/heads/review/recovered-storefront"','assertion.event_name == "workflow_dispatch"']:
     assert guard in cmd[3][-1]
 assert cmd[-1][-2]=='--role=roles/iam.workloadIdentityUser'
