@@ -2,6 +2,10 @@ import {chromium} from 'playwright-core'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({channel:'chrome'})
+const decode=async locator=>{
+ await locator.scrollIntoViewIfNeeded()
+ await locator.evaluate(i=>Promise.race([i.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('Image timeout '+i.pathname+' '+i.getAttribute('src')?.slice(0,90))),10000))]))
+}
 try{
  for(const width of [360,768,1366]){
   const p=await browser.newPage({viewport:{width,height:900},serviceWorkers:'block'})
@@ -29,11 +33,11 @@ try{
     const seen=new Set()
     for(let i=0;i<6;i++){
       const img=panel.locator('.sheet32 img')
-      await img.evaluate(i=>i.decode())
+      console.log(width,country,i); await decode(img)
       const src=await img.getAttribute('src')
       assert(src.includes('/sample-pages/'+country+'/'));seen.add(src)
       await panel.locator('button.sheet32').click()
-      await panel.locator('dialog img').evaluate(i=>i.decode())
+      await decode(panel.locator('dialog img'))
       await p.keyboard.press('Escape')
       await panel.locator('.sample32 button[aria-label="Next page"]').click()
     }
@@ -45,7 +49,7 @@ try{
   for(const name of ['Albania','Brazil']){
     const row=p.locator('label:has(input[type=checkbox])').filter({hasText:name}).first()
     await row.scrollIntoViewIfNeeded()
-    await row.locator('img').evaluate(i=>i.decode())
+    await decode(row.locator('img'))
     console.log(width,name,'thumbnail loaded')
   }
   await fits()
