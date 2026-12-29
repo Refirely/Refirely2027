@@ -17,14 +17,14 @@ jobs:
         run: |
           npm ci --ignore-scripts --omit=dev --no-audit --no-fund
           node --check live.mjs
-          node --input-type=module -e "const r=await fetch('https://commerce-live-api-795180907285.asia-south1.run.app/api/catalog',{redirect:'error'}); console.log('Public catalogue HTTP',r.status);if(r.ok){const {products,book}=await r.json(); console.log('Public prices',products.length,Array.from(new Set(products.map(p=>p.prices.INR))),book?.rates?.INR)}"
           node --test price-desk.test.mjs launch.test.mjs live-orders.test.mjs bundles.test.mjs releases.test.mjs
       - run: |
           mkdir "$RUNNER_TEMP/preview"
-          cp src/components/PriceDesk* tools/price-preview.mjs services/commerce/price-desk.mjs "$RUNNER_TEMP/preview/"
+          cp src/components/PriceDesk* tools/price-preview.mjs tools/price-preview-inventory.mjs services/commerce/price-desk.mjs "$RUNNER_TEMP/preview/"
           cd "$RUNNER_TEMP/preview"
           npm install --ignore-scripts --no-audit --no-fund vite@6.4.1 react@19.2.4 react-dom@19.2.4 lucide-react@0.545.0 playwright-core@1.57.0
           node price-preview.mjs
+          node price-preview-inventory.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: Pricing-previews
