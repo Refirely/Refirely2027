@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Paraguay pilot · private review hold · 29 December 2026
+
+No release or checkout change. Private review edition needs nationality-neutral edits, a host-country residence route review and a recognisable Asunción riverfront cover. Verify facts and licences before approval. The older GitHub exporter does not establish current production parity. [Rehearsal](https://github.com/Refirely/Refirely2027/actions/runs/52474549165) at f280ff3 on review/dossier-pipeline passed nine service tests and isolated Chrome at 360, 768 and 1366. Text checks cannot replace factual verification. Storage simulated, no paid files in CI. Await original build workspace and protected deployment integration.
+
 ## Dossier publication rehearsal · Dec 29 · staged only
 
 [Run 52473604373](https://github.com/Refirely/Refirely2027/actions/runs/52473604373) at review/dossier-pipeline 816857f passed eight backend tests and isolated Chrome at 360/768/1366. Public Albania sample rendered for a synthetic country using simulated storage. Verified gallery, zoom, bundle thumbnail, flag images. Live store check observed emoji in 24 of 24 initially rendered headings. Source changes unify media metadata, guard concurrent updates and reject duplicate pages. Live remains 368d668bdf4eb0e9. No full current source found in connected GitHub or Drive search. Need original build workspace, Cloud Run source parity, permissions and protected staging before deployment. Do not deploy the earlier snapshot.
