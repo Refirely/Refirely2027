@@ -1,5 +1,8 @@
 # ReFIREly commercial launch
 
+## Pricing approved · deployment blocked
+6648823 on review/dossier-pipeline. Owner approved manager and INR 999 / 1999 / 2999 / 4999. [24 tests passed](https://github.com/Refirely/Refirely2027/actions/runs/52493290494) including 12 mock gateway scenarios and isolated UI checks. Direct no-origin probe denied as expected. No release. Need verified production source and authorized backend deployment alongside Hosting. Do not deploy a partial price change.
+
 ## Pricing manager · review only
 Staged 5e74f25 on review/dossier-pipeline. INR 999 / 1999 / 2999 / 4999. [22 service tests and isolated mobile/desktop previews](https://github.com/Refirely/Refirely2027/actions/runs/52492332658) passed. Await approval and production integration checks before release. No live pricing changes.
 
