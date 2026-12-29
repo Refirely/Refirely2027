@@ -1,0 +1,40 @@
+name: Recovery and source links
+on:
+  push:
+    branches: [review/dossier-pipeline]
+    paths: ['.github/workflows/recovery-links.yml','tools/check-py-links.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Inventory unreferenced workflow commits and pull requests without executing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?per_page=100" --jq '.workflow_runs[].head_sha' | sort -u > "$RUNNER_TEMP/history"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[] | .assets[]] | length' | sed 's/^/release assets: /'
+          gh api "repos/$GITHUB_REPOSITORY/actions/caches" --jq '.total_count' | sed 's/^/cache count: /'
+          git clone -q --bare --filter=blob:none https://github.com/Refirely/Refirely2027.git "$RUNNER_TEMP/history.git"
+          cd "$RUNNER_TEMP/history.git"
+          git fetch -q origin '+refs/pull/*/head:refs/audit/pr/*'
+          echo "PR heads $(git for-each-ref refs/audit/pr | wc -l)"
+          git rev-list --all | sort > "$RUNNER_TEMP/known"
+          comm -23 "$RUNNER_TEMP/history" "$RUNNER_TEMP/known" > "$RUNNER_TEMP/unlinked"
+          echo "unlinked SHAs $(wc -l < "$RUNNER_TEMP/unlinked")"
+          while read -r sha; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            git fetch -q origin "$sha:refs/audit/build/$sha" || echo "Unavailable $sha"
+          done < "$RUNNER_TEMP/unlinked"
+          git log --all --pretty=format:'candidate %H' --name-only -- '*/launch50/*' '*/Insights.tsx' '*/Sales63*' '*[Rr]elocation*[Ss]eries*' | sort -u | head -40
+          echo "history inventory finished"
+      - name: Validate public host-country references
+        if: always()
+        run: python3 tools/check-py-links.py
