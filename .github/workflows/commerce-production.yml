@@ -1,0 +1,46 @@
+# Manual, read-only connection check; exact source SHA and owner-approved environment required.
+name: Production commerce connection preflight
+on:
+ workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: commerce-production
+  cancel-in-progress: false
+jobs:
+  preflight:
+    if: github.repository_id == '1493963818' && github.repository_owner_id == '345673068' && github.ref == 'refs/heads/release3/portugal-pilot' && github.event_name == 'workflow_dispatch'
+    environment: commerce-production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Require the explicitly approved source and configured production provider
+        shell: bash
+        env:
+          APPROVED_SHA: ${{ vars.PRODUCTION_RELEASE_SHA }}
+          EXPECTED_PROVIDER: ${{ vars.PRODUCTION_WIF_PROVIDER }}
+        run: |
+          set -euo pipefail
+          [[ "$APPROVED_SHA" =~ ^[0-9a-f]{40}$ && "$APPROVED_SHA" == "$GITHUB_SHA" ]]
+          [[ "$EXPECTED_PROVIDER" =~ ^projects/[0-9]+/locations/global/workloadIdentityPools/refirely-prod/providers/github$ ]]
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.PRODUCTION_WIF_PROVIDER }}
+          service_account: commerce-prod-deployer@refirely2026.iam.gserviceaccount.com
+          project_id: refirely2026
+      - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db
+      - name: Verify read-only access to the existing service
+        shell: bash
+        run: |
+          set -euo pipefail
+          active="$(gcloud auth list --filter=status:ACTIVE --format='value(account)')"
+          [[ "$active" == 'commerce-prod-deployer@refirely2026.iam.gserviceaccount.com' ]]
+          observed="$(gcloud run services describe commerce-live-api --project=refirely2026 --region=asia-south1 --format='value(metadata.name)' --quiet)"
+          [[ "$observed" == 'commerce-live-api' ]]
+          echo 'Scoped production read-only connection confirmed.'
