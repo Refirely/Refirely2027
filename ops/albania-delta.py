@@ -12,12 +12,17 @@ def require(ok,reason):
 def patch(path,data):
     require(hashlib.sha256(data).hexdigest()==sources[path],'Site has changed: '+path)
     before=data
+    for term in [b'brazil.webp',b'albania.webp']:
+        for match in re.finditer(term,data):
+            print(path,data[match.start()-32:match.end()+12])
     pairs=[]
     for folder,filename in [('dossier-covers','cover'),('card-small','card')]:
         prefix=b'"../assets/'+folder.encode()+b'/'
         marker=prefix+b'brazil.webp":'
         n=(3 if folder=='dossier-covers' else 2) if path.startswith('/assets/index-') else int(folder=='dossier-covers')
-        require(data.count(marker)==n and prefix+b'albania.webp"' not in data,'Unexpected artwork index')
+        if data.count(marker)!=n or prefix+b'albania.webp"' in data:
+            print('Artwork keys',path,folder,data.count(marker),n)
+            raise ValueError('Unexpected artwork index')
         addition=prefix+b'albania.webp":"/assets/albania-faf2f04a-'+filename.encode()+b'.webp",'
         data=data.replace(marker,addition+marker)
         pairs.append(addition)
