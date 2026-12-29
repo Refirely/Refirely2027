@@ -1,0 +1,22 @@
+name: Albania protected Hosting release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify baseline first
+        type: choice
+        required: true
+        default: verify
+        options: [verify,publish]
+      baseline:
+        description: Exact verified sites/refirely2026/versions/... required for publish
+        required: false
+        type: string
+permissions: {}
+jobs:
+  select-approved-branch:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo "::error::Choose review/recovered-storefront under Use workflow from. Main cannot deploy."
+          exit 1
