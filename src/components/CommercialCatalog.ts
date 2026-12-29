@@ -4,7 +4,7 @@ import type {DossierCurrency,ResolvedDossierProduct} from '../types/dossierCatal
 
 export type Prices = Record<DossierCurrency,number>;
 export interface Release {
- revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
+ media?:{key:string;month:string}; revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
 }
 export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v2.12',pages:41,
  prices:{INR:99900,USD:1749,EUR:1749},regular:{INR:249900,USD:3499,EUR:3499}};

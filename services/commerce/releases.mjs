@@ -1,3 +1,4 @@
+import {pack,renderPreview,writeImages} from './sample-media.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
@@ -47,14 +48,15 @@ export async function readFile(bucket,d,kind){
  return data;
 }
 export function adminState(r={}){
- return {revision:r.revision??0,draft:r.draft??null,live:!!r.published};
+ return {revision:r.revision??0,draft:r.draft??null,mediaMonth:r.media?.month??null,live:!!r.published};
 }
-export async function change(db,bucket,id,input,uid){
+export async function change(db,bucket,id,input,uid,render=renderPreview){
  const ref=db.collection('commerceProducts').doc(country(id));
  const {action,revision,draft}=input;
- assert(['save','publish','pause'].includes(action)&&Number.isSafeInteger(revision));
+ assert(['save','publish','pause','refreshMedia'].includes(action)&&Number.isSafeInteger(revision));
  const before=(await ref.get()).data()??{};
  if((before.revision??0)!==revision)return null;
+ let images;
  const next={...before,revision:revision+1,updated:Date.now(),operator:uid};
  if(action==='save')next.draft=validate(draft,id);
  if(action==='pause')next.published=null;
@@ -62,11 +64,25 @@ export async function change(db,bucket,id,input,uid){
   assert(before.draft && (!draft||isDeepStrictEqual(draft,before.draft)));
   validate(before.draft,id,true);
   release(before.draft);
-  for(const kind of ['none','preview','contents'])await readFile(bucket,before.draft,kind);
+  for(const kind of ['none','contents'])await readFile(bucket,before.draft,kind);
   next.published=before.draft;
  }
+ if(action==='publish'||action==='refreshMedia'){
+  const d=next.published;
+  assert(d && d.countryId===id && d.rightsApproved);
+  const month=action==='publish'?d.editionMonth:input.editionMonth;
+  const sample=await readFile(bucket,d,'preview');
+  images=await render(sample);
+  next.media=pack(images,d.previewSha256,month);
+ }
  return db.runTransaction(async tx=>{
-  if(((await tx.get(ref)).data()?.revision??0)!==revision)return null;
+  const current=(await tx.get(ref)).data()??{};
+  if((current.revision??0)!==revision||!isDeepStrictEqual(current.media,before.media))return null;
+  if(images)writeImages(tx,ref,next.media.key,images);
+  if(action==='refreshMedia'){
+   tx.update(ref,{media:next.media});
+   return adminState({...before,media:next.media});
+  }
   tx.set(ref,next);
   tx.create(ref.collection('history').doc(String(next.revision)),{...next,action});
   return adminState(next);

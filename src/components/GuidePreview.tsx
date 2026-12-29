@@ -2,7 +2,7 @@ import React,{useState,useEffect,useRef} from 'react'
 import {accountOrigin} from './AccountLibrary'
 import type {Release} from './CommercialCatalog'
 
-import {guideCover} from './guideCover'
+import {guideCover,mediaURL} from './guideCover'
 type Edition={country:string,version:string,key:string,month:string}
 export function GuidePreview({release}:{release:Release}){
  const {countryId:id,name,version}=release
@@ -14,15 +14,19 @@ export function GuidePreview({release}:{release:Release}){
  useEffect(()=>{
    const c=new AbortController()
    set(undefined)
+   if(release.media){
+     set({...release.media,country:id,version})
+     return ()=>c.abort()
+   }
    fetch(base+'edition.json',{signal:c.signal,cache:'no-cache'}).then(r=>r.json()).then(d=>{
      if(!c.signal.aborted&&d.country===id&&d.version===version&&/^[a-f0-9]{20}$/.test(d.key)&&/^20\d\d-(0[1-9]|1[012])$/.test(d.month))set(d)
    }).catch(()=>{})
    return ()=>c.abort()
- },[base,id,version,release.revision])
+ },[base,id,version,release.revision,release.media?.key,release.media?.month])
  const current=edition?.country===id&&edition?.version===version?edition:undefined
- const month=current?.month??({'albania/v1.0':'2026-12'} as Record<string,string>)[id+'/'+version]
+ const month=current?.month??release.media?.month
  const label=month?new Date(month+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})+' edition · ':''
- const image=base+current?.key+'/'
+ const image=release.media?mediaURL(id,release.media.key):base+current?.key+'/'
  return <section className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 sm:p-7 space-y-4">
   <p className="text-sm font-bold text-teal-800">{label}{version}</p>
   <h2 className="text-2xl font-extrabold text-slate-900">Inside the {name} guide</h2>
