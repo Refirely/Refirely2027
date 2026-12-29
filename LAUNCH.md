@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Paraguay integration rehearsal · staging only
+
+[Run 52486159847](https://github.com/Refirely/Refirely2027/actions/runs/52486159847) at b3ff663 passed 10 service tests including synthetic Paraguay PDF uploads, actual text extraction and media rendering, revision conflicts, replacement and pause. Chrome at 360/768/1366 passed. All three inputs are disposable fixtures, storage is simulated and no production product was created. Live flag check 24 images, 0 emoji. Protected workflow at 97fda94 is now metadata inventory only. Legacy Albania delta refused the newer flag build as intended. Do not retry that obsolete patch. Await [Hosting inventory](https://github.com/Refirely/Refirely2027/actions/runs/52485982837), editable source and private production build environment.
+
 ## Store flags live · protected Hosting authorization verified
 
 [Production release](https://github.com/Refirely/Refirely2027/actions/runs/52480924609) 7823d845 authenticated via the protected push workflow. Firebase 368d668bdf4eb0e9 → 0a868e2c41dd55b9. Live browser verified 24 initial card images and names without horizontal overflow at 360, 768 and 1366 pixels. Retain reviewer gate. Future updates need a fresh baseline and appropriate payload and checks. Full source recovery and automated dossier publishing remain open.
