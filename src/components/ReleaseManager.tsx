@@ -148,7 +148,7 @@ function Editor({country,user}:{country:Country;user:User}){
  <label>Edition month<input type="month" required name="editionMonth" className={input} defaultValue={d?.editionMonth}/></label>
  <label>Research reviewed<input type="date" max={new Date().toISOString().slice(0,10)} name="reviewed" className={input} defaultValue={d?.reviewed}/></label>
  </div>
- <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Regional prices</h3>
+ <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Draft reference prices · Pricing &amp; offers controls checkout</h3>
  <p className="text-sm text-slate-600">All individual guides use the same India checkout price.</p>
  <div className="grid grid-cols-2 gap-3">
  {currencies.map(c=>(['regular','prices'] as const).map(k=><label key={k+c}>{k==='regular'?'Regular':'Checkout'} · {c}

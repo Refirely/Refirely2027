@@ -513,7 +513,7 @@ export const DossiersStorefrontPage: React.FC = () => {
             <a href="#dossier-faq" className="hover:underline">Common questions</a>
           </div>
         </section>
-          {state==='ready'&&!paused.includes('portugal')&&<div id="portugal-offer"><PortugalOffer/></div>}
+          {state==='ready'&&!paused.includes('portugal')&&<div id="portugal-offer"><PortugalOffer product={items.get('portugal')}/></div>}
           <a className="text-indigo-700 font-bold" href="/guides">Planning guides and comparisons →</a>
         </details>
         <section id="dossier-faq" className="scroll-mt-28 rounded-2xl border border-slate-200 bg-white p-6">

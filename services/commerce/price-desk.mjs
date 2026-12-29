@@ -15,7 +15,7 @@ export function checked({rates,overrides={}}){
  for(const [id,values] of Object.entries(overrides)){
   assert(/^[a-z][a-z0-9-]{1,63}$/.test(id)&&!Object.hasOwn(Object.prototype,id))
   assert(values&&Object.keys(values).length>0)
-  for(const [c,n] of Object.entries(values))assert(currencies.includes(c)&&money(n)&&n<=rates[c][0]&&3*n>rates[c][2])
+  for(const [c,n] of Object.entries(values))assert(currencies.includes(c)&&money(n)&&n<rates[c][2]&&n<=rates[c][0]&&3*n>rates[c][2])
  }
  return {rates,overrides}
 }

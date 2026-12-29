@@ -3,7 +3,7 @@ import {accountOrigin} from './AccountLibrary';
 import type {DossierCurrency,ResolvedDossierProduct} from '../types/dossierCatalog';
 
 export type Prices = Record<DossierCurrency,number>;
-export interface Release {
+export interface Release {bundleRates?:Prices[];standardPrices?:Prices;
  media?:{key:string;month:string};revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
 }
 export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v1.0',pages:109,
@@ -27,9 +27,13 @@ export function useReleases(){
    async function load(){
      const r=await fetch(accountOrigin+'/api/catalog',{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(12000)])});
      if(!r.ok)throw Error();
-     const {products,paused=[]}=await r.json();
+     const {products,paused=[],book}=await r.json();
      if(!Array.isArray(products)||!Array.isArray(paused)||!paused.every(id=>typeof id==='string'))throw Error();
      const releases=new Map([['portugal',portugal]]);
+     if(book){
+       const at=(i:number)=>Object.fromEntries(currencies.map(c=>[c,book.rates[c][i]])) as Prices;
+       releases.set('portugal',{...portugal,prices:{...at(1),...book.overrides?.portugal},regular:at(0),bundleRates:[2,3,4].map(at),standardPrices:at(1)});
+     }
      for(const p of products){
        if(p.countryId==='portugal')continue;
        if(!Number.isSafeInteger(p.revision)||!/^[a-z0-9-]+$/.test(p.countryId)||!p.name||!p.version||!Number.isSafeInteger(p.pages)||p.pages<1||

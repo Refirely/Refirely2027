@@ -1,3 +1,4 @@
+import {PriceDesk} from './PriceDesk';
 import {SalesPath} from './SalesPath'
 import {Engagement} from './Engagement';
 import {Campaigns} from './Campaigns';
@@ -13,7 +14,7 @@ import {OrderList,paymentName,useOrders,type Summary} from './OrderDesk';
 
 const sections={
   Overview:LayoutDashboard, Orders:ListChecks, Sales:ChartColumn, 'Email delivery':Mail,
-  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, Promotions:ShoppingBag, 'Comparison access':Layers,
+  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, 'Pricing & offers':Wallet, Promotions:ShoppingBag, 'Comparison access':Layers,
 };
 type Section=keyof typeof sections;
 const periods=['All time','Today','Yesterday','Last 7 days','This month','Last month','Financial year','Custom'];
@@ -95,7 +96,7 @@ export function CommerceManagement({connectAdmin,initialDownloads,manage,user,or
   const [loginError,showError]=useState(false);
   const {report,message,refresh,reauth}=useOrders({user:invalid?null:user,origin},range);
   const catalog=useReleases();
-  const data=!['Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
+  const data=!['Pricing & offers','Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
   const summary=section==='Overview'||section==='Sales';
   const all=useOrders({user:summary&&range&&!invalid?user:null,origin},'');
   const jump=(name:Section,key='')=>{filter(key);select(name)};
@@ -155,8 +156,9 @@ export function CommerceManagement({connectAdmin,initialDownloads,manage,user,or
       <a href="/delivery-policy" target="_blank" rel="noopener">Delivery guidance ↗</a>
     </div>}
     <div hidden={section!=='Publishing'}>{publishing||<p>Admin access required.</p>}</div>
+    {section==='Pricing & offers'&&user&&origin&&<PriceDesk key={user.uid} origin={origin} user={user} refresh={catalog.refresh} destinations={active} promotions={()=>jump('Promotions')}/>}
     {(section==='Promotions'||section==='Subscriptions')&&<Campaigns key={section+user?.uid} user={user} promos={section==='Promotions'}/>}
-    {!data&&section!=='Publishing'&&section!=='Promotions'&&<article className={box}>
+    {!data&&section!=='Pricing & offers'&&section!=='Publishing'&&section!=='Promotions'&&<article className={box}>
       <h3 className="font-extrabold">{section} preview</h3>
       <p className="text-sm text-slate-600">{section==='Subscriptions'?'Planned benefits and prices. Joining the list does not start billing.':'Choose a visitor type to review the rules. This preview leaves public access unchanged.'}</p>
       {section==='Subscriptions' && <div className="grid lg:grid-cols-3 gap-3">{plans.map(plan=>
