@@ -95,6 +95,7 @@ test('media refresh writes only sample images and cannot change checkout',async(
  await assert.rejects(refresh(3,fakeImages()));
 });
 
+import {stagePdf} from './stage-pdf.mjs';
 import {publicRelease} from './releases.mjs';
 import {serveMedia,pack} from './sample-media.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -103,14 +104,31 @@ test('duplicate pages and extra uploads cannot ship',()=>{
  assert.throws(()=>pack(i,draft.previewSha256,'2026-12'));
  assert.throws(()=>pack({...fakeImages(),extra:Buffer.alloc(50)},draft.previewSha256,'2026-12'));
 });
-test('new country with no static files, replace, stale URL and pause',{skip:!process.env.DEMO},async()=>{
+test('Paraguay private uploads, unmodified PDF validators, rendering, replacement and pause',{skip:!process.env.DEMO},async()=>{
  const {db}=fixture(),dir=process.env.DEMO;
- const id='demo-country',ref=db.collection('commerceProducts').doc(id);
- const blob=readFileSync(dir+'/preview.pdf');
- const d={...draft,countryId:id,name:'Demo Country',previewSha256:createHash('sha256').update(blob).digest('hex')};
- const storage={file:key=>({download:async()=>[key.includes('/preview/')?blob:bytes(key.split('/')[3])]})};
- const act=(action,revision,doc=d)=>change(db,storage,id,{action,revision,draft:doc},'test',undefined,async()=>[]);
- await act('save',0);await act('publish',1);
+ const id='paraguay',ref=db.collection('commerceProducts').doc(id);
+ const inputs=Object.fromEntries(['none','preview','contents'].map(role=>[role,readFileSync(dir+'/'+role+'.pdf')]));
+ const digest=role=>createHash('sha256').update(inputs[role]).digest('hex');
+ const d={...draft,countryId:id,name:'Paraguay',pages:89,sha256:digest('none'),previewSha256:digest('preview'),contentsSha256:digest('contents')};
+ const objects=new Map();
+ const storage={file:key=>({
+   save:async(data,opts)=>{
+    assert.equal(opts.preconditionOpts.ifGenerationMatch,0);
+    assert.equal(opts.metadata.cacheControl,'private, no-store');
+    if(objects.has(key))throw Object.assign(Error(),{code:412});
+    objects.set(key,data)
+   },
+   download:async()=>[objects.get(key)]
+ })};
+ const act=(action,revision,doc=d)=>change(db,storage,id,{action,revision,draft:doc},'test');
+ await act('save',0);
+ const upload=(role,data=inputs[role])=>stagePdf(Object.assign([data],{method:'POST',headers:{'content-type':'application/pdf'}}),ref,storage,id,role,1,'test',s=>s);
+ assert.equal(await upload('preview',inputs.none),422);
+ for(const role of ['none','preview','contents','preview'])assert.equal(await upload(role),200);
+ assert.equal(objects.size,3);
+ assert(!ref.row.published);
+ await act('publish',1);
+ assert.equal(await upload('preview'),409);
  const data=publicRelease(ref.row);
  assert(data.media);assert(!JSON.stringify(data).includes(d.previewSha256));
  writeFileSync(dir+'/product.json',JSON.stringify(data));
@@ -120,9 +138,9 @@ test('new country with no static files, replace, stale URL and pause',{skip:!pro
    writeFileSync(dir+'/'+name+'.webp',b);
  }
  assert.equal(await read('current','master'),404);
- const next={...d,version:'v1.1',editionMonth:'2027-01'};
+ const next={...d,editionMonth:'2027-01'};
  await act('save',2,next);
- await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({}),async()=>[]));
+ await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({})));
  assert.deepEqual(ref.row.published,d);
  assert.equal((await read('current','card')).length,readFileSync(dir+'/card.webp').length);
  await act('publish',3,next);

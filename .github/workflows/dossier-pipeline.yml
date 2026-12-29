@@ -17,9 +17,9 @@ jobs:
           find src -iname '*launch50*' -o -iname '*Sales63*' -o -iname '*Insights.tsx'
       - run: |
           sudo timeout 65 apt-get -o Acquire::Retries=0 update -qq || true
-          sudo timeout 80 apt-get install -y poppler-utils python3-pil
+          sudo timeout 80 apt-get install -y poppler-utils python3-pil python3-reportlab
           mkdir "$RUNNER_TEMP/demo"
-          curl --fail --max-time 35 --max-filesize 16777216 'https://commerce-live-api-795180907285.asia-south1.run.app/api/samples/albania/preview' -o "$RUNNER_TEMP/demo/preview.pdf"
+          /usr/bin/python3 tools/paraguay-fixture.py "$RUNNER_TEMP/demo"
       - working-directory: services/commerce
         run: |
           node --check live.mjs
@@ -56,7 +56,7 @@ jobs:
           import {GuideBundles} from './src/components/GuideBundles'
           import {GuideCard} from './src/components/GuideShelf'
           import guide from './product.json'
-          history.replaceState({},'', '?bundle=demo-country')
-          createRoot(document.getElementById('app')).render(<>{['🇦🇱','BR'].map(flag=><GuideCard key={flag} country={{flag}} release={guide} currency="INR"/>)}<InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['demo-country',guide]])} paused={[]}/></>)
+          history.replaceState({},'', '?bundle=paraguay')
+          createRoot(document.getElementById('app')).render(<>{['🇵🇾','PY'].map(flag=><GuideCard key={flag} country={{flag}} release={guide} currency="INR"/>)}<InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['paraguay',guide]])} paused={[]}/></>)
           JS
           node verify-dynamic.mjs

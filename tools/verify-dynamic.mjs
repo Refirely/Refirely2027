@@ -19,7 +19,7 @@ try{
   p.setDefaultTimeout(6000)
   await p.route('https://commerce-live-api-795180907285.asia-south1.run.app/**',r=>{
     const path=new URL(r.request().url()).pathname
-    if(!path.startsWith('/api/samples/demo-country/media/'+product.media.key+'/'))return r.abort()
+    if(!path.startsWith('/api/samples/paraguay/media/'+product.media.key+'/'))return r.abort()
     const file=path.split('/').pop()
     if(!/^(card|cover|[1-6])\.webp$/.test(file))return r.abort()
     return r.fulfill({path:process.env.DEMO+'/'+file,contentType:'image/webp'})
@@ -29,12 +29,12 @@ try{
   await flag.first().scrollIntoViewIfNeeded()
   await flag.first().evaluate(img=>img.decode())
   assert.equal(await flag.count(),2)
-  assert((await flag.first().getAttribute('src')).endsWith('/al.png'))
-  assert((await flag.last().getAttribute('src')).endsWith('/br.png'))
+  assert((await flag.first().getAttribute('src')).endsWith('/py.png'))
+  assert((await flag.last().getAttribute('src')).endsWith('/py.png'))
   console.log('Image flags passed',width)
   const gallery=p.locator('#inside-guide')
   await gallery.getByText('December 2026 edition · v1.0').waitFor()
-  await gallery.getByText('Inside the Demo Country guide').waitFor()
+  await gallery.getByText('Inside the Paraguay guide').waitFor()
   for(let i=0;i<6;i++){
    await gallery.locator('.sheet32 img').scrollIntoViewIfNeeded()
    await gallery.locator('.sheet32 img').evaluate(img=>img.decode())
@@ -43,7 +43,7 @@ try{
    await p.keyboard.press('Escape')
    await gallery.locator('.sample32 button[aria-label="Next page"]').click()
   }
-  const img=p.locator('label:has(input[type=checkbox])').filter({hasText:'Demo Country'}).locator('img')
+  const img=p.locator('label:has(input[type=checkbox])').filter({hasText:'Paraguay'}).locator('img')
   await img.scrollIntoViewIfNeeded()
   await img.evaluate(el=>el.decode())
   assert.equal(await img.evaluate(el=>el.naturalWidth),384)
