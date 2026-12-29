@@ -1,3 +1,4 @@
+import {stagePdf} from './stage-pdf.mjs';
 import {settings,selectDiscount,manageCampaigns} from "./campaigns.mjs";
 import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
@@ -247,7 +248,7 @@ if(env.CLOUD_RUN_JOB){
     }
     const campaigns=path==='/api/operations/campaigns';
     const membership=path==='/api/waitlist';
-    const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)$/);
+    const manage=path.match(/^\/api\/operations\/catalog\/([a-z0-9-]+)(?:\/files\/(none|preview|contents)\/([1-9][0-9]{0,9}))?$/);
     const offerId=path.match(/^\/api\/offers\/([a-z0-9-]+)$/)?.[1];
     const offer=path==="/api/portugal-offer";
     const edit=/^\/api\/research\/[a-z0-9-]+$/.test(path);
@@ -263,6 +264,7 @@ if(env.CLOUD_RUN_JOB){
     if(manage){
       if(user.uid!==env.ADMIN_UID||user.email.toLowerCase()!=='ganesh.indireddy@gmail.com')return reply(403);
       const id=country(manage[1]);
+      if(manage[2])return await stagePdf(req,products.doc(id),bucket,id,manage[2],Number(manage[3]),user.uid,reply);
       if(req.method==='GET')return reply(200,adminState((await products.doc(id).get()).data()));
       let size=0;
       const chunks=[];

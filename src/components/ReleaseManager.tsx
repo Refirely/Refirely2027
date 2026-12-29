@@ -51,6 +51,27 @@ function Editor({country,user}:{country:Country;user:User}){
  },[attempt]);
  const d=record?.draft;
  const complete=d&&d.rightsApproved&&!!d.reviewed&&[d.sha256,d.previewSha256,d.contentsSha256].every(h=>/^[a-f0-9]{64}$/.test(h))&&new Set([d.sha256,d.previewSha256,d.contentsSha256]).size===3;
+ const files=[['none','Master',d?.sha256],['preview','Preview',d?.previewSha256],['contents','Contents',d?.contentsSha256]] as const;
+ const stage=async(file:File,role:string,label:string,expected?:string)=>{
+   if(!record||!complete||busy||dirty||!expected)return;
+   if(!file.size||file.size>24*1024*1024){note('Choose a non-empty PDF up to 24 MiB.');return}
+   wait(true);note('Checking '+label+'…');
+   try{
+     const digest=await crypto.subtle.digest('SHA-256',await file.arrayBuffer());
+     const hash=Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('');
+     if(hash!==expected){note(label+' does not match this saved revision. No file sent.');return}
+     note('Staging '+label+' privately…');
+     const res=await fetch(path+'/files/'+role+'/'+record.revision,{
+       method:'POST',body:file,headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/pdf'},
+       credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(120000)});
+     if(res.status===409){note('Revision changed. Reload before uploading.');return}
+     if(!res.ok)throw Error();
+     const result=await res.json();
+     if(result.sha256!==expected||result.role!==role||result.revision!==record.revision)throw Error();
+     note(label+' verified in private storage. Sales status unchanged.');
+   }catch{note('Could not verify '+label+'. Check storage access and retry with the same file.')}
+   finally{wait(false)}
+ };
  const submit=async(action:Action,form?:HTMLFormElement)=>{
    if(!record||busy)return;
    if(action!=='save'&&!window.confirm((action==='publish'?'Enable live sales for ':'Pause new sales for ')+country.name+' Master?'))return;
@@ -73,6 +94,15 @@ function Editor({country,user}:{country:Country;user:User}){
  {record&&<strong className={'text-xs px-3 py-1 rounded-full '+(record.live?'bg-teal-100 text-teal-900':'bg-slate-100 text-slate-700')}>{record.live?'Live sales':'Sales off'} · Revision {record.revision}</strong>}
  <button type="button" className="inline-flex items-center gap-1.5 text-indigo-700 text-xs font-bold hover:underline" disabled={busy} onClick={()=>{if(!dirty||confirm('Discard unsaved changes?'))retry(n=>n+1)}}><RefreshCw size={14} aria-hidden/>Reload</button>
  <span role="status">{status}</span></div>
+ {record&&<fieldset disabled={busy||dirty||!complete} className="min-w-0 space-y-3 rounded-2xl border border-indigo-100 bg-white p-4">
+ <legend className="px-2 font-bold text-indigo-900">Private PDF staging</legend>
+ <p>Save the approved draft first. Select each matching PDF individually, up to 24 MiB each. Publishing remains a separate step.</p>
+ <div className="grid gap-3 lg:grid-cols-3">{files.map(([role,label,hash])=>
+ <label key={role} className="min-w-0 font-semibold">{label}
+ <input type="file" accept=".pdf,application/pdf" className={input+' max-w-full text-xs'} onChange={e=>{
+ const file=e.currentTarget.files?.[0];e.currentTarget.value='';if(file)void stage(file,role,label,hash);
+ }}/></label>)}</div>
+ </fieldset>}
  {record&&<form key={record.revision} onChange={()=>mark(true)} onSubmit={e=>{e.preventDefault();void submit('save',e.currentTarget)}}>
  <fieldset disabled={busy} className="space-y-4 min-w-0 [&_label]:text-xs [&_label]:font-bold [&_label]:text-slate-700">
  <h3 className="text-base font-extrabold border-t border-indigo-100 pt-4">Edition details</h3>
