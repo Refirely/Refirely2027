@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Store flags and recurring Hosting authorization · staged only
+
+[Rehearsal 52479332844](https://github.com/Refirely/Refirely2027/actions/runs/52479332844) tested trust constraints and 24 image flags at 360, 768 and 1366 in an overlay. Exact files staged on review/recovered-storefront f45c52d561294b95ba5670b375a10ba14f1aae43 with CI skipped. No Google IAM or Hosting update. Existing provider still pinned to Albania. On a working owner-authorized desktop, verify provider and required reviewers, inspect ops/hosting-trust.py and apply its restricted workflow condition. Trigger hosting-release.yml via a reviewed ops/hosting-request.json push only after checking current version 368d668bdf4eb0e9. Verify production and record new version. Future patches need their own tested payload and baseline, same protected workflow.
+
 ## Recovery audit and Paraguay pilot · 29 Dec · no production change
 
 [Expanded search](https://github.com/Refirely/Refirely2027/actions/runs/52475150619) found no detached run commits, PR heads, release assets or caches. [Ten tests + staging browser](https://github.com/Refirely/Refirely2027/actions/runs/52475516662) passed for the three-file publication guard at 772a2b3. [Eight official route and fee sources](https://github.com/Refirely/Refirely2027/actions/runs/52476094607) accessible. Differentiate renewable general temporary residence from nonextendable MERCOSUR temporary status and its permanent application window. Government dengue advice is not evidence of insurance terms. Verify health insurance, tax and current costs, licensing and rendered design before owner review. No approved new Master. Production source, private build access and permanent protected integration still outstanding.
