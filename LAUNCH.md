@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Albania Hosting readiness · 29 December 2026
+
+Review branch review/recovered-storefront at 666212f177489eec219860b75a56fc82c57995ca passed [overlay checks](https://github.com/Refirely/Refirely2027/actions/runs/52467096299) for Albania and Brazil at 360, 768 and 1366 pixels. Six sample images, zoom and bundle thumbnails passed. Production is unchanged. Full production source still missing. Do not rebuild from stale source. Pending owner setup of the Hosting-only identity, protected baseline verification and approved release with live retest.
+
 ## Albania browser checks and order access · Dec 29
 
 Owner confirmed live orders visible after Google sign-in. Local admin session safeguards are staged only. [Manual checks](https://github.com/Refirely/Refirely2027/actions/runs/52463571954) and [Chrome staging](https://github.com/Refirely/Refirely2027/actions/runs/52464373974) passed. Live mobile Brazil gallery and bundle image present, Albania missing both. Isolated recovered Albania components passed six pages, zoom, navigation and bundle image on 360/768/1366 with other services stubbed. Five order scenarios and six service tests passed. Public sample hash pinned to bootstrap gallery during build. Review head 1fcb1d6 switches frontend checks to matching bun.lock; full build unverified. Production entry index-CgjIZ5UD.js has no usable public source map. Launch50 Insights source absent. Production preflight 52442887806 demonstrates service read only. Do not deploy the older snapshot. No production writes.
