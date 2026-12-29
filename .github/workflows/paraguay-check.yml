@@ -1,0 +1,19 @@
+name: Paraguay source rehearsal
+on:
+  push:
+    branches: [review/dossier-pipeline]
+    paths: ['.github/workflows/paraguay-check.yml','tools/paraguay*']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Identify editable sources and generator entry points
+        run: |
+          git ls-files | grep -Ei 'paraguay|launch50|sales63|insights.tsx|((guide|dossier|pdf|master).*(generate|export|render)|(generate|export|render).*(guide|dossier|pdf|master))' | head -100 || true
+          git grep -il 'paraguay' -- 'src/*.ts' 'src/*.tsx' 'src/*.json' | head -45 || true
+          git ls-files 'scripts/*' | grep -Ei 'pdf|master|guide|edition|publish' | head -50 || true
