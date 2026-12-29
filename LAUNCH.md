@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Admin login and release diagnostics · no production deployment
+
+Local account success could bypass Firebase sign-in and leave orders disconnected. Branch review/recovered-storefront at 93d44e3 adds matching verified account checks to local administrator login. Five isolated guard scenarios passed. Real sign-in still unverified. Default branch now registers read-only refirely-diagnostics.yml against pinned b2be2b0 for the order request, public samples and public service checks. No run reported. Missing src/launch50/Insights.tsx and root package-lock.json across 16 branches. Preserve the deployment gate until production source parity and approved Cloud access are restored.
+
 ## Storefront recovery · staging only
 
 [Recovered integration branch](https://github.com/Refirely/Refirely2027/tree/review/recovered-storefront) at b2be2b0 uses the original gallery, bundle picker, receipts and commerce bundle server recovered from 59ddc4a. Static catalogue had 40 entries, no Albania. Admin orders message traced to missing user input; prepared Google reconnect, canonical dashboard link and one token renewal on 401. Five simulated status sequences passed. Production cause unconfirmed. GitHub checks and approved release workflow authored; no runs observed or cloud access established. Later source parity including launch50, live admin order visibility, publication renderer and visual checks still required. Do not promote this snapshot. See ops/recovery-status.md.
