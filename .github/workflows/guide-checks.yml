@@ -8,7 +8,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -34,7 +34,9 @@ jobs:
       - name: Run release tests
         if: always()
         working-directory: services/commerce
-        run: node --test releases.test.mjs
+        run: |
+          npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+          node --test releases.test.mjs
       - name: Render only free Albania and Brazil previews
         if: always()
         run: |
