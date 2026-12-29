@@ -1,7 +1,8 @@
+import {indiaSingle} from './single-price.mjs'
 // Pure review quotes only. No production route, gateway, grants or order writes.
 import assert from 'node:assert/strict'
 import {price} from './live-orders.mjs'
-export const proposal={INR:[49900,99900,149900,249900],USD:[999,1999,2999,4999],EUR:[999,1999,2999,4999]}
+export const proposal={INR:[indiaSingle,99900,149900,249900],USD:[999,1999,2999,4999],EUR:[999,1999,2999,4999]}
 export function reviewQuote(country,ids,catalog,owned=new Set()){
  assert(Array.isArray(ids))
  const tier=[1,3,5,10].indexOf(ids.length)

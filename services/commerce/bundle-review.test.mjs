@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {reviewQuote,proposal} from './bundle-review.mjs'
 const ids='portugal spain thailand colombia malaysia greece mexico panama italy france'.split(' ')
-const catalog=new Map(ids.map(countryId=>[countryId,{countryId,version:'review',onSale:true,prices:{INR:49900,USD:999,EUR:999}}]))
+const catalog=new Map(ids.map(countryId=>[countryId,{countryId,version:'review',onSale:true,prices:{INR:99900,USD:999,EUR:999}}]))
 for(const [country,currency] of Object.entries({IN:'INR',US:'USD',PT:'EUR'})){
  for(const [ix,n] of [1,3,5,10].entries()){
   const q=reviewQuote(country,ids.slice(0,n),catalog)

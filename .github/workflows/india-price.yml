@@ -19,4 +19,4 @@ jobs:
       - working-directory: services/commerce
         run: |
           npm ci --omit=dev --ignore-scripts --no-audit --no-fund
-          node --test live-orders.test.mjs launch.test.mjs bundles.test.mjs releases.test.mjs
+          node --test live-orders.test.mjs launch.test.mjs bundles.test.mjs bundle-review.test.mjs releases.test.mjs

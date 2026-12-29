@@ -145,7 +145,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
      </select>
     </label>
     <div className="grid sm:grid-cols-3 gap-3 my-5">{tiers.map((n,i)=><div key={n} className={'rounded-2xl border p-4 '+(index===i?'bg-teal-100 border-teal-400':'bg-white border-slate-200')}>
-     <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*49900-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
+     <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*99900-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-auto p-1">
      {list.map(({countryId:k,name,media})=><label key={k} className={'flex items-center gap-3 rounded-xl p-3 border '+(ids.includes(k)?'bg-teal-50 border-teal-400':'bg-white border-slate-100')}>
      <input type="checkbox" checked={ids.includes(k)} disabled={owned.includes(k)||(!ids.includes(k)&&ids.length>=10)} onChange={()=>{if(!ids.includes(k))funnel('bundle_select',k);choose(ids.includes(k)?ids.filter(x=>x!==k):[...ids,k])}}/>

@@ -1,3 +1,4 @@
+import {offerPrices} from './single-price.mjs';
 import {reviewMaster} from './master-check.mjs';
 import {pack,renderPreview,writeImages} from './sample-media.mjs';
 import assert from 'node:assert/strict';
@@ -38,7 +39,7 @@ export function release(d){
 export function listing(d){
  const {name,version,pages,prices,regular,countryId}=d;
  const base='/api/samples/'+countryId;
- return {name,version,pages,prices,regular,countryId,preview:base+'/preview',contents:base+'/contents'};
+ return {name,version,pages,prices:offerPrices(prices),regular,countryId,preview:base+'/preview',contents:base+'/contents'};
 }
 export async function readFile(bucket,d,kind){
  assert(['none','preview','contents'].includes(kind));

@@ -7,7 +7,7 @@ export interface Release {
  media?:{key:string;month:string};revision?:number; countryId:string; name:string; version:string; pages:number; prices:Prices; regular:Prices;
 }
 export const portugal:Release={countryId:'portugal',name:'Portugal',version:'v1.0',pages:109,
- prices:{INR:49900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499}};
+ prices:{INR:99900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499}};
 export const currencies:DossierCurrency[]=['INR','EUR','USD'];
 export function money(prices:Prices,c:DossierCurrency){
  const n=prices[c];

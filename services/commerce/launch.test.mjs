@@ -14,7 +14,7 @@ test('Portugal single order gate and price',async()=>{
  const orders={doc:()=>({create:d=>{row=d},get:()=>({data:()=>row})})};
  const api=async(path,data)=>{
  if(!data)return {status:'created',amount_paid:0,attempts:0};
- count++;assert.equal(data.amount,49900);return {...data,id:'order_one',status:'created'}};
+ count++;assert.equal(data.amount,99900);return {...data,id:'order_one',status:'created'}};
  const args={env:{PORTUGAL_OFFER:'single',KEY_ID:'rzp_live_fixture'},user,db,orders,api,pdf:async()=>{}};
  assert.equal((await start(args)).id,'order_one');
  assert.equal((await start(args)).id,'order_one');
@@ -73,7 +73,7 @@ test('public unpaid checkout changes country safely and preserves each quote',as
  assert.equal(de.currency,'EUR');assert.equal(de.amount,999);
  assert.deepEqual(await buy('US'),us);
  assert.deepEqual(await buy('IN'),india);
- assert.equal(rows.get(india.id).row.amount,49900);
+ assert.equal(rows.get(india.id).row.amount,99900);
  remote.get(us.id).amount_paid=999;
  assert.equal(await buy('DE'),null);
  remote.get(us.id).amount_paid=0;

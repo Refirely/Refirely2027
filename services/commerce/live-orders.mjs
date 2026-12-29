@@ -1,13 +1,19 @@
+import {indiaSingle,indiaSchedule} from './single-price.mjs';
 import {edition} from "./live-catalog.mjs";
 import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 import assert from "node:assert/strict";
 
 const portugalEditions=JSON.parse(readFileSync(new URL('./published-editions.json',import.meta.url)));
 const launchPrices=Object.values(portugalEditions).find(item=>item.onSale).prices;
-export const amount = launchPrices.INR;
+export const amount = indiaSingle;
 import {readFileSync} from 'node:fs';
 const regions=JSON.parse(readFileSync(new URL('./regions.json',import.meta.url)));
 export function price(country,product){
+ const q=editionPrice(country,product);
+ if(q.currency==='INR')q.amount=indiaSingle;
+ return q;
+}
+function editionPrice(country,product){
  assert(typeof country==='string' && Object.hasOwn(regions,country));
  const currency=regions[country];
  const amount=(product?.prices ?? launchPrices)[currency];
@@ -18,7 +24,11 @@ import {bundlePrice} from './bundles.mjs'
 export function storedPrice(row){
  // Existing orders keep the price schedule of the immutable edition they bought.
  const pinned=row.product ?? (row.editionId ? portugalEditions[row.editionId] : {prices:{INR:99900,USD:1749,EUR:1749}});
- const q=row.bundle?bundlePrice(row.bundle,row.billingCountry):price(row.billingCountry??'IN',pinned);
+ const q=row.bundle?bundlePrice(row.bundle,row.billingCountry):editionPrice(row.billingCountry??'IN',pinned);
+ if(row.priceSchedule!==undefined){
+   assert(!row.bundle && row.priceSchedule===indiaSchedule && q.currency==='INR');
+   q.amount=99900; // Immutable settlement amount for this schedule
+ }
  if(row.discount){
   const d=row.discount;
   assert(d.original===q.amount && d.currency===q.currency && Number.isInteger(d.percent) && d.percent>=1 && d.percent<=90);
@@ -72,7 +82,7 @@ export async function reserve(user, orders, api, editionId, catalog, billingCoun
       uid: user.uid,
       email: user.email,
       receipt,
-      amount, currency, billingCountry,...(discount?{discount}:{}),
+      amount, currency, billingCountry,...(currency==="INR"?{priceSchedule:indiaSchedule}:{}),...(discount?{discount}:{}),
       sku:code,...(product?{product}:{}),
       editionId,
       created: Date.now(),

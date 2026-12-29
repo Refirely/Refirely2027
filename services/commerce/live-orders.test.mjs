@@ -47,7 +47,7 @@ test('billing country validation and legacy INR orders',()=>{
  assert.equal(total({amount:99900}),'₹999');
  assert.throws(()=>total({amount:1749}));
 });
-for(const [country,currency,value,display] of [['IN','INR',49900,'₹499'],['PT','EUR',999,'€9.99'],['BR','USD',999,'US$9.99'],['US','USD',999,'US$9.99']]){
+for(const [country,currency,value,display] of [['IN','INR',99900,'₹999'],['PT','EUR',999,'€9.99'],['BR','USD',999,'US$9.99'],['US','USD',999,'US$9.99']]){
  test(country+' order, currency mismatch, delivery, refund and receipt',async()=>{
  let row,order;
  const user={uid:'unit',email_verified:true,email:'reader@example.invalid'};
@@ -67,7 +67,23 @@ for(const [country,currency,value,display] of [['IN','INR',49900,'₹499'],['PT'
  payment.amount=value;payment.amount_refunded=value;assert.equal(await verify(),'Refunded');
  for(const kind of ['purchase','refund']){
  const {html}=message({kind,charge:total(row),order:result.id,to:user.email});
- assert.ok(html.includes(display));if(currency!=='INR')assert.ok(!html.includes('₹499'));
+ assert.ok(html.includes(display));if(currency!=='INR')assert.ok(!html.includes('₹999'));
  }
  });
 }
+
+import {indiaSchedule} from './single-price.mjs';
+import {listing} from './releases.mjs';
+test('existing price pins survive the INR launch change; foreign currencies stay unchanged',()=>{
+ const product={countryId:'paraguay',prices:{INR:49900,USD:999,EUR:999}};
+ const old={product,billingCountry:'IN',amount:49900,currency:'INR'};
+ assert.equal(total(old),'₹499');
+ assert.equal(listing(product).prices.INR,99900);
+ assert.equal(price('IN',product).amount,99900);
+ assert.equal(price('US',product).amount,999);
+ assert.equal(price('FR',product).amount,999);
+ assert.equal(total({...old,priceSchedule:indiaSchedule,amount:99900}),'₹999');
+ assert.throws(()=>total({...old,priceSchedule:indiaSchedule}));
+ assert.throws(()=>total({...old,amount:99900}));
+ assert.equal(total(old),'₹499');
+});
