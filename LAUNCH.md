@@ -1,5 +1,13 @@
 # ReFIREly commercial launch
 
+## Albania R3 · 29 December 2026 · review-branch checkpoint; deployment blocked
+
+- Connected Drive and live authenticated Admin editor checked: Albania v1.0 Revision 3, sales off, commercial rights checked, 114 pages. All three saved digests agree with the owner-only archived final PDF metadata and exact recovered original bytes (114/6/1 pages). No regenerated or older PDFs used. Archive unchanged.
+- All pages rendered for layout review. Contents matches 14 section starts and the corresponding Master chapter links. Six preview pages match Master pages 1, 2, 5, 24, 57, 86; standalone contents matches Master page 2. The Master has 75 form fields across five worksheets; one test value persisted on each worksheet in memory. Public samples retain Master navigation wording but omit internal chapter links. Approved originals unchanged. This is file/structure review, not a new legal or editorial audit.
+- Live store Portugal, Thailand and Spain list INR 499 / USD 9.99 / EUR 9.99; Albania draft matches. Existing Admin reports 40 published editions. No orders, refunds, price changes or customer mutations.
+- Review commit bc30c6e9d93a fixes missing staging module in Dockerfile, adds exact page-count validation using pdfinfo, default-off upload flag, revision/readback checks and per-role upload feedback. 13 focused Node tests passed, including immutable retries, corrupt readback, stale revision and existing purchase/receipt fixtures. All three approved byte streams passed mock staging. Full frontend and Docker builds, emulator, live IAM and production QA remain pending.
+- Google Cloud Console HTTP 403 twice, before login; new executor has no authenticated Cloud CLI. No uploads, IAM grants, checkout changes or deployment performed. Restore authorized deployment access, confirm production source and service identity, stage create-only files and verify service read access before publication. Keep public sales of existing editions unchanged. Review tracker updated only; production branch remains untouched.
+
 ## Albania v1.0 · owner reports Revision 3 approved · deployment pending
 
 Private Drive Final copies located in the expected Master, Preview and Contents folders (11644045, 1472018 and 54845 bytes). Master text ends at 114, samples show 6 and 1 page objects. No ZIP located via connected search. Confirm original bytes, SHA-256, PDF page counts, sample parity and saved revision before promotion. Cloud executor startup failed. No uploads, grants, checkout change or delivery test confirmed.
