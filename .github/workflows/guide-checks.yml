@@ -31,6 +31,11 @@ jobs:
           except Exception:
               print("No usable public entry map")
           PY
+      - name: Orders authentication scenarios
+        if: always()
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          node --test tools/order-auth.test.mjs
       - name: Run release tests
         if: always()
         working-directory: services/commerce
