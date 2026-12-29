@@ -37,4 +37,4 @@ jobs:
           echo "history inventory finished"
       - name: Validate public host-country references
         if: always()
-        run: python3 tools/check-py-links.py
+        run: timeout 180 python3 -u tools/check-py-links.py --routes
