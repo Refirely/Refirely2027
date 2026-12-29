@@ -31,9 +31,9 @@ jobs:
           export DEMO="$RUNNER_TEMP/demo"
           demo=$(mktemp -d)
           mkdir -p "$demo/src/"{components,data,utils,context,assets/card-small}
-          cp src/components/{InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,GuideBundles.tsx} "$demo/src/components/"
+          cp src/components/{GuideShelf.tsx,shelf.css,CountryFlag.tsx,InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,GuideBundles.tsx} "$demo/src/components/"
           cp src/data/{sampleIndex,portugalRegions}.json "$demo/src/data/"
-          cp tools/verify-gallery.mjs "$demo/"
+          cp tools/verify-dynamic.mjs "$demo/"
           cd "$demo"
           mkdir -p public/sample-pages
           cp "$DEMO/product.json" .
@@ -42,9 +42,10 @@ jobs:
           echo 'export const funnel=()=>{},checkoutLogin=()=>{}' > src/utils/growth.ts
           echo 'export const useApp=()=>({})' > src/context/AppContext.ts
           echo "export const accountOrigin=''" > src/components/AccountLibrary.ts
-          echo "export const money=()=>''" > src/components/CommercialCatalog.ts
+          echo "export const money=()=>'',useReleases=()=>{}" > src/components/CommercialCatalog.ts
           echo 'export const PurchaseReceipt=()=>null, PaymentIssue=()=>null, monitorPurchase=()=>{}' > src/components/PurchaseReceipt.ts
-          echo 'export const CoverFan=()=>null' > src/components/GuideShelf.ts
+          echo 'export const SaveEdition=()=>null' > src/components/ReadingList.ts
+          echo 'export const WORLD_COUNTRIES=[]' > src/data/userAccounts.ts
           echo "export const primary='',control=''" > src/components/CommerceUi.ts
           echo "export const billingDefault=()=>'IN',rememberBilling=()=>{}" > src/components/billingDefault.ts
           echo '<!doctype html><meta name="viewport" content="width=device-width"><div id="app"></div><script type="module" src="/demo.tsx"></script>' > index.html
@@ -53,8 +54,9 @@ jobs:
           import {createRoot} from 'react-dom/client'
           import {InsideGuide} from './src/components/InsideGuide'
           import {GuideBundles} from './src/components/GuideBundles'
+          import {GuideCard} from './src/components/GuideShelf'
           import guide from './product.json'
           history.replaceState({},'', '?bundle=demo-country')
-          createRoot(document.getElementById('app')).render(<><InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['demo-country',guide]])} paused={[]}/></>)
+          createRoot(document.getElementById('app')).render(<>{['🇦🇱','BR'].map(flag=><GuideCard key={flag} country={{flag}} release={guide} currency="INR"/>)}<InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['demo-country',guide]])} paused={[]}/></>)
           JS
-          node verify-gallery.mjs
+          node verify-dynamic.mjs

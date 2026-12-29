@@ -8,6 +8,7 @@ interface CountryFlagProps {
   className?: string;
   size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
   alt?: string;
+  besideName?: boolean;
 }
 
 /**
@@ -113,6 +114,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
   className = '',
   size = 'md',
   alt,
+  besideName=false,
 }) => {
   const [hasError, setHasError] = useState(false);
 
@@ -143,6 +145,7 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
   const sizeConfig = SIZE_CLASSES[size];
 
   // If no valid ISO code can be deduced or if image failed to load, render fallback emoji
+  if (besideName && (hasError || !/^[A-Z]{2}$/.test(iso))) return null;
   if (!iso || hasError) {
     return (
       <span
@@ -159,6 +162,10 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({
   const cdnUrl = `https://flagcdn.com/w80/${lowerIso}.png`;
   const cdnUrl2x = `https://flagcdn.com/w160/${lowerIso}.png`;
 
+  if(besideName)return <img src={cdnUrl} srcSet={cdnUrl2x+' 2x'} alt="" aria-hidden="true"
+    loading="lazy" decoding="async" referrerPolicy="no-referrer"
+    style={{display:'inline-block',height:'0.88em',width:'auto',verticalAlign:'-0.06em',borderRadius:'0.106em',boxShadow:'0 0 0 1px #162c4814'}}
+    onError={()=>setHasError(true)}/>;
   return (
     <span
       className={`inline-flex items-center justify-center overflow-hidden shrink-0 select-none ${sizeConfig.container} ${className}`}

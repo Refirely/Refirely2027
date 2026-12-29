@@ -1,3 +1,4 @@
+import {CountryFlag,getCountryCodeFromEmoji} from './CountryFlag'
 import {ReleaseArtwork} from './ReleaseArtwork'
 import React from 'react'
 import {ArrowUpRight,ArrowRight,BookOpen,Compass} from 'lucide-react'
@@ -17,7 +18,7 @@ export function GuideCard({country,release,currency,store=false}:{country:Countr
   <a className="open31" href={'/dossier/'+encodeURIComponent(id)}>
    <div className="art31"><ReleaseArtwork release={release}/>
     <div><b>Master edition</b>{sale&&<b>On sale</b>}</div></div>
-   <div className="info31"><h3><span aria-hidden>{country.flag}</span> {name}</h3>
+   <div className="info31"><h3><CountryFlag key={id} besideName countryName={name} countryCode={getCountryCodeFromEmoji(country.flag) || (/^[a-z]{2}$/i.test(country.flag)?country.flag:undefined)}/> {name}</h3>
     <small>{pages} pages · PDF</small>
     <div className="price31">{money(prices,currency)}{sale&&<s>{money(regular,currency)}</s>}<ArrowUpRight size={17} aria-hidden/></div>
    </div>
