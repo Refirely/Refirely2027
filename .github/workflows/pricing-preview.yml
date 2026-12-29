@@ -13,6 +13,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - run: python3 -I ops/private-recovery.py --test
       - working-directory: services/commerce
         run: |
           npm ci --ignore-scripts --omit=dev --no-audit --no-fund
