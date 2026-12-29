@@ -294,6 +294,7 @@ if(env.CLOUD_RUN_JOB){
         const result=await change(db,bucket,id,JSON.parse(Buffer.concat(chunks).toString()),user.uid);
         return result?reply(200,result):reply(409);
       }catch(e){
+        if(Array.isArray(e.findings))return reply(422,{review:e.findings});
         if(e instanceof SyntaxError || e instanceof TypeError || e.code==='ERR_ASSERTION')return reply(400);
         if([403,404].includes(e.code))return reply(422);
         throw e;

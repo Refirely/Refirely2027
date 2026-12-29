@@ -12,3 +12,7 @@ Use softly rounded national flags beside country names on country cards, selecto
 Use neutral white #FCFCFC for PDF paper across Masters, samples, contents, worksheets and illustrated comparisons. Preserve country accent colours and white cards.
 
 After a verified production publication of new or substantially changed public pages, follow scripts/INDEXNOW.md to submit only their canonical paths and record the response in LAUNCH.md.
+
+## Destination cover art
+
+Use a realistic, recognizable view of an actual place, with an identifiable monument, street, skyline or landscape in its local setting. Avoid isolated objects, symbolic still lifes and generic scenery. Confirm the location, architecture and usage rights. Keep the landmark recognisable in portrait, store, Explore and bundle crops. For Paraguay use Asunción's Palacio de López in its riverfront setting. Reuse the approved composition across all surfaces.

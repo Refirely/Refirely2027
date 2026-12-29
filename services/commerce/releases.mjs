@@ -1,3 +1,4 @@
+import {reviewMaster} from './master-check.mjs';
 import {pack,renderPreview,writeImages} from './sample-media.mjs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -57,7 +58,7 @@ export function publicRelease({published,revision,media}){
 export function adminState(r={}){
  return {revision:r.revision??0,draft:r.draft??null,mediaMonth:r.media?.month??null,live:!!r.published};
 }
-export async function change(db,bucket,id,input,uid,render=renderPreview){
+export async function change(db,bucket,id,input,uid,render=renderPreview,review=reviewMaster){
  const ref=db.collection('commerceProducts').doc(country(id));
  const {action,revision,draft}=input;
  assert(['save','publish','pause','refreshMedia'].includes(action)&&Number.isSafeInteger(revision));
@@ -71,7 +72,12 @@ export async function change(db,bucket,id,input,uid,render=renderPreview){
   assert(before.draft && (!draft||isDeepStrictEqual(draft,before.draft)));
   validate(before.draft,id,true);
   release(before.draft);
-  for(const kind of ['none','contents'])await readFile(bucket,before.draft,kind);
+  const master=await readFile(bucket,before.draft,'none');
+  {
+   const flags=await review(master,before.draft);
+   if(flags.length)throw Object.assign(new TypeError('Editorial review required'),{findings:flags});
+  }
+  await readFile(bucket,before.draft,'contents');
   next.published=before.draft;
  }
  if(action==='publish'||action==='refreshMedia'){

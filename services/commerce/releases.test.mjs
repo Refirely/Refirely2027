@@ -26,7 +26,7 @@ function fixture(){
  const call=(action,revision,d=draft,b=bucket)=>change(db,b,'spain',{action,revision,draft:d},'operator',async data=>{
    assert.deepEqual(data,bytes('preview'));
    return fakeImages();
- });
+ },async()=>[]);
  return {call,db,orders,productRef};
 }
 test('publish checks review, roles, immutable samples, pinned files and stale admin updates',async()=>{
@@ -109,7 +109,7 @@ test('new country with no static files, replace, stale URL and pause',{skip:!pro
  const blob=readFileSync(dir+'/preview.pdf');
  const d={...draft,countryId:id,name:'Demo Country',previewSha256:createHash('sha256').update(blob).digest('hex')};
  const storage={file:key=>({download:async()=>[key.includes('/preview/')?blob:bytes(key.split('/')[3])]})};
- const act=(action,revision,doc=d)=>change(db,storage,id,{action,revision,draft:doc},'test');
+ const act=(action,revision,doc=d)=>change(db,storage,id,{action,revision,draft:doc},'test',undefined,async()=>[]);
  await act('save',0);await act('publish',1);
  const data=publicRelease(ref.row);
  assert(data.media);assert(!JSON.stringify(data).includes(d.previewSha256));
@@ -122,7 +122,7 @@ test('new country with no static files, replace, stale URL and pause',{skip:!pro
  assert.equal(await read('current','master'),404);
  const next={...d,version:'v1.1',editionMonth:'2027-01'};
  await act('save',2,next);
- await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({})));
+ await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({}),async()=>[]));
  assert.deepEqual(ref.row.published,d);
  assert.equal((await read('current','card')).length,readFileSync(dir+'/card.webp').length);
  await act('publish',3,next);
@@ -130,4 +130,18 @@ test('new country with no static files, replace, stale URL and pause',{skip:!pro
  assert.equal(await read('a'.repeat(20),'card'),404);
  await act('pause',4);
  assert.equal(await read('current','card'),404);
+});
+
+import {issues,reviewMaster} from './master-check.mjs';
+test('origin-specific, missing routes and unreadable PDF block publication',async()=>{
+ const body='Paraguay tourist temporary residence permanent residence Mercosur remote work migraciones.gov.py';
+ assert.deepEqual(issues(body,'paraguay'),[]);
+ assert.deepEqual(issues(body.replace('Mercosur','').replace('permanent residence','')+' FROM INDIA TO PARAGUAY','paraguay'),['origin-specific','permanent','regional']);
+ assert.deepEqual(issues('from India to another city','india'),[]);
+ assert.deepEqual(issues('Numbeo','spain'),['restricted-source']);
+ const {db,call,productRef}=fixture();
+ await call('save',0);
+ await assert.rejects(change(db,bucket,'spain',{action:'publish',revision:1},'test',undefined,reviewMaster),e=>e.findings?.[0]==='unreadable-or-page-count');
+ assert.equal(productRef.row.revision,1);
+ assert.equal(productRef.row.published,undefined);
 });
