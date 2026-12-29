@@ -63,3 +63,22 @@ test('reserve, resume, capture, download selection, receipt and refund',async()=
  refund=99900
  assert.equal(await reconcile(q.id,row,'pay_mock',api),'Refunded')
 })
+
+import {active} from './price-desk.mjs'
+test('approved bundle amounts reach the mock gateway and library order unchanged',async()=>{
+ for(const [billingCountry,currency,amounts] of [['IN','INR',[199900,299900,499900]],['US','USD',[1999,2999,4999]],['FR','EUR',[1999,2999,4999]]]){
+  for(const [i,n] of [3,5,10].entries()){
+   const {orders,db,products}=fixture()
+   const ids=['portugal','spain','thailand','greece','france','italy','malaysia','colombia','mexico','panama'].slice(0,n)
+   for(const countryId of ids.slice(1))products.doc(countryId).create({revision:1,published:{...draft,countryId,name:countryId,prices:{INR:49900,USD:999,EUR:999}}})
+   const basket=await prepareBundle({ids,billingCountry,products,book:active()})
+   const api=async(_,body)=>{
+    assert.equal(body.amount,amounts[i]);assert.equal(body.currency,currency)
+    return {...body,id:'order_fixture',status:'created',amount_paid:0,attempts:0}
+   }
+   const q=await openBundle({db,products,orders,api,draft:basket,user:{uid:'fixture',email_verified:true,email:'buyer@example.org'},pdf:async x=>assert(x.editionId),key:'rzp_test_fixture'})
+   assert.equal(q.amount,amounts[i]);assert.equal(orders.doc(q.id).row.amount,q.amount)
+   assert.equal(orders.doc(q.id).row.bundle.length,n)
+  }
+ }
+})

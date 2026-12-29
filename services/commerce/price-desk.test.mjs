@@ -42,3 +42,13 @@ test('new gateway order, coupon, bundle and prior receipts use pinned totals',as
  assert.throws(()=>storedPrice({...row,amount:99900}))
  assert.equal(total({editionId:master,billingCountry:'IN',amount:49900,currency:'INR'}),'₹499')
 })
+test('approved single checkout matches mock gateway for every billing region',async()=>{
+ for(const [country,currency,amount] of [['IN','INR',99900],['US','USD',999],['FR','EUR',999]]){
+  let saved
+  await reserve({uid:'fixture',email:'test@example.org',email_verified:true},{doc:()=>({create:x=>saved=x})},async(_,d)=>{
+   assert.equal(d.currency,currency);assert.equal(d.amount,amount)
+   return {...d,id:'order_test',status:'created'}
+  },master,undefined,country,null,pin(book,currency,['portugal']))
+  assert.equal(saved.amount,amount)
+ }
+})
