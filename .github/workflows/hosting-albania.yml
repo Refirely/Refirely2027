@@ -1,0 +1,88 @@
+name: Albania protected Hosting release
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Verify baseline first
+        type: choice
+        required: true
+        default: verify
+        options: [verify,publish]
+      baseline:
+        description: Exact verified sites/refirely2026/versions/... required for publish
+        required: false
+        type: string
+permissions: {}
+concurrency:
+  group: commerce-production
+  cancel-in-progress: false
+jobs:
+  parity:
+    if: github.repository_id == '1493963818' && github.repository_owner_id == '345673068' && github.ref == 'refs/heads/review/recovered-storefront'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          /usr/bin/python3 ops/albania-delta.py "$RUNNER_TEMP/delta"
+          cp ops/albania-browser.mjs "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          OVERLAY="$RUNNER_TEMP/delta" node albania-browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: public-albania-assets
+          path: ${{ runner.temp }}/delta/
+          retention-days: 1
+          if-no-files-found: error
+  hosting:
+    needs: parity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: commerce-production
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+    steps:
+      - name: Confirm required environment approval for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" | jq -e 'any(.[]; .state=="approved" and any(.environments[]; .name=="commerce-production"))' >/dev/null
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: public-albania-assets
+          path: ${{ runner.temp }}/delta
+      - run: |
+          cp ops/albania-browser.mjs "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-fund --no-audit playwright-core@1.57.0
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        id: auth
+        with:
+          workload_identity_provider: projects/795180907285/locations/global/workloadIdentityPools/refirely-hosting/providers/github
+          service_account: hosting-publisher@refirely2026.iam.gserviceaccount.com
+          project_id: refirely2026
+          create_credentials_file: false
+          token_format: access_token
+          access_token_lifetime: 900s
+          access_token_scopes: https://www.googleapis.com/auth/firebase
+      - name: Check manifest and apply approved public assets only
+        env:
+          HOSTING_TOKEN: ${{ steps.auth.outputs.access_token }}
+          MODE: ${{ inputs.mode }}
+          BASELINE: ${{ inputs.baseline }}
+          PROBE: ${{ runner.temp }}/albania-browser.mjs
+        run: python3 ops/hosting-publish.py "$RUNNER_TEMP/delta"
