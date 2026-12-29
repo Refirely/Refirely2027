@@ -1,0 +1,20 @@
+name: Store flag rehearsal
+on:
+  push:
+    branches: [review/dossier-pipeline]
+    paths: ['ops/store-flag*','.github/workflows/store-flags.yml']
+permissions:
+  contents: read
+jobs:
+  flags:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: |
+          cp ops/store-flags.mjs "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP"
+          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          node store-flags.mjs
