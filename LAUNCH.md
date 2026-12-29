@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Dossier publication rehearsal · Dec 29 · staged only
+
+[Run 52473604373](https://github.com/Refirely/Refirely2027/actions/runs/52473604373) at review/dossier-pipeline 816857f passed eight backend tests and isolated Chrome at 360/768/1366. Public Albania sample rendered for a synthetic country using simulated storage. Verified gallery, zoom, bundle thumbnail, flag images. Live store check observed emoji in 24 of 24 initially rendered headings. Source changes unify media metadata, guard concurrent updates and reject duplicate pages. Live remains 368d668bdf4eb0e9. No full current source found in connected GitHub or Drive search. Need original build workspace, Cloud Run source parity, permissions and protected staging before deployment. Do not deploy the earlier snapshot.
+
 ## Albania live · 29 December 2026
 
 [Protected release #2](https://github.com/Refirely/Refirely2027/actions/runs/52471930223) published Firebase version 368d668bdf4eb0e9 from 61c6b31fafb755a9. Production browser tests confirmed Albania and Brazil gallery, zoom and bundle images at 360, 768 and 1366 px. Hosting trust is pinned to commit 666212f177489eec219860b75a56fc82c57995ca. Full source recovery and integration of future releases remain open. Do not rebuild from stale source.
