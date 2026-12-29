@@ -15,11 +15,15 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          sudo apt-get -o Acquire::Retries=1 -o Acquire::http::Timeout=15 update -qq
-          sudo apt-get install -y --no-install-recommends poppler-utils python3-pil
+          sudo timeout 65 apt-get -o Acquire::Retries=0 -o Acquire::http::Timeout=12 update -qq || echo "Using available package lists"
+          sudo timeout 80 apt-get install -y --no-install-recommends poppler-utils python3-pil
+      - run: |
           /usr/bin/python3 ops/albania-delta.py "$RUNNER_TEMP/delta"
           python3 ops/hosting-test.py
+      - run: |
           cp ops/albania-browser.mjs "$RUNNER_TEMP"
           cd "$RUNNER_TEMP"
-          npm install --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          npm install --fetch-retries=1 --fetch-timeout=20000 --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - run: |
+          cd "$RUNNER_TEMP"
           OVERLAY="$RUNNER_TEMP/delta" node albania-browser.mjs
