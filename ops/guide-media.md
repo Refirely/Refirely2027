@@ -1,0 +1,5 @@
+## Guide media · staging only
+
+Albania public sample contains six page objects. First page references a 1774×887 JPEG, extracted byte-for-byte as the fallback asset. Isolated cover selection tests passed for Albania, Brazil and an arbitrary future ID. No browser, Python rendering or deployment check completed due to the workspace connection failure.
+
+The tracked frontend predates the live bundle picker. Do not deploy this branch wholesale. On the current storefront source run tools/guide-media.py albania v1.0 2026-12 before the Vite build. This generates both WebP asset paths used by the existing storefront and six public sample images. In GuideShelf and GuideBundles use guideCover from src/components/guideCover.ts for the destination artwork. Mount GuidePreview once in the existing gallery slot, avoiding duplicate legacy previews and retaining analytics. Test with tools/check-guide-media.py and confirm image selectors against the current bundle UI before release. For subsequent published countries run the generator with actual edition month, version and ID. No paid PDF or credentials in this change.

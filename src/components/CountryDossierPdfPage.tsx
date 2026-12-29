@@ -1,3 +1,4 @@
+import {GuidePreview} from './GuidePreview';
 import {getWorldCountryFlag} from '../data/userAccounts';
 import {useReleases,money} from './CommercialCatalog';
 import {accountOrigin} from './AccountLibrary';
@@ -1093,6 +1094,8 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
             
           </section>
         )}
+
+        {commercial && country.id!=='portugal' && <GuidePreview key={country.id} release={commercial}/>}
 
         {/* Interactive Chapter Selector / Table of Contents */}
         <section id="chapters" className="space-y-4 scroll-mt-24">

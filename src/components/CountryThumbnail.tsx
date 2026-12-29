@@ -1,3 +1,4 @@
+import {guideCover} from './guideCover';
 import React, { useState, useEffect } from 'react';
 import { Country } from '../types';
 import { COUNTRY_LANDMARK_PHOTOS, CountryPhotoConfig } from '../data/countryLandmarkPhotos';
@@ -76,7 +77,8 @@ export const CountryThumbnail: React.FC<CountryThumbnailProps> = ({
     setAttempt(0);
   }, [country.id, country.imageUrl]);
 
-  const sources = photoConfig.candidateUrls;
+  const cover = guideCover(country.id,false);
+  const sources = cover ? [cover,...photoConfig.candidateUrls] : photoConfig.candidateUrls;
   const activeSrc = attempt < sources.length ? sources[attempt] : null;
 
   return (
@@ -86,7 +88,7 @@ export const CountryThumbnail: React.FC<CountryThumbnailProps> = ({
       {activeSrc && (
         <img
           src={activeSrc}
-          alt={`${country.name} — ${photoConfig.landmarkLabel}`}
+          alt={activeSrc===cover ? country.name : `${country.name} — ${photoConfig.landmarkLabel}`}
           referrerPolicy="no-referrer"
           loading="lazy"
           onError={() => setAttempt(prev => prev + 1)}
@@ -98,7 +100,7 @@ export const CountryThumbnail: React.FC<CountryThumbnailProps> = ({
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent pointer-events-none" />
 
       {/* Subtle Landmark Kicker Top-Left (hidden when card renders custom top badges) */}
-      {!hideLandmarkLabel && (
+      {!hideLandmarkLabel && activeSrc!==cover && (
         <div className="absolute top-3 left-3.5 text-[11px] font-medium text-white/95 tracking-wide drop-shadow-xs pointer-events-none">
           {photoConfig.landmarkLabel}
         </div>
