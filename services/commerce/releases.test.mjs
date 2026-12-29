@@ -74,7 +74,7 @@ test('independent country, immutable quote, captured amount, personalised receip
 
 function fakeImages(){
  const image=Buffer.from('RIFF0000WEBP'+'.'.repeat(40));
- return Object.fromEntries(['card','cover',...Array.from({length:6},(_,i)=>[String(i+1),'thumb-'+(i+1)]).flat()].map(k=>[k,image]));
+ return Object.fromEntries(['card','cover',...Array.from({length:6},(_,i)=>[String(i+1),'thumb-'+(i+1)]).flat()].map(k=>[k,Buffer.concat([image,Buffer.from(k)])]));
 }
 
 test('media refresh writes only sample images and cannot change checkout',async()=>{
@@ -93,4 +93,41 @@ test('media refresh writes only sample images and cannot change checkout',async(
  assert.deepEqual(productRef.row.published,before.published);
  await call('pause',2);
  await assert.rejects(refresh(3,fakeImages()));
+});
+
+import {publicRelease} from './releases.mjs';
+import {serveMedia,pack} from './sample-media.mjs';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+test('duplicate pages and extra uploads cannot ship',()=>{
+ const i=fakeImages();i['2']=i['1'];
+ assert.throws(()=>pack(i,draft.previewSha256,'2026-12'));
+ assert.throws(()=>pack({...fakeImages(),extra:Buffer.alloc(50)},draft.previewSha256,'2026-12'));
+});
+test('new country with no static files, replace, stale URL and pause',{skip:!process.env.DEMO},async()=>{
+ const {db}=fixture(),dir=process.env.DEMO;
+ const id='demo-country',ref=db.collection('commerceProducts').doc(id);
+ const blob=readFileSync(dir+'/preview.pdf');
+ const d={...draft,countryId:id,name:'Demo Country',previewSha256:createHash('sha256').update(blob).digest('hex')};
+ const storage={file:key=>({download:async()=>[key.includes('/preview/')?blob:bytes(key.split('/')[3])]})};
+ const act=(action,revision,doc=d)=>change(db,storage,id,{action,revision,draft:doc},'test');
+ await act('save',0);await act('publish',1);
+ const data=publicRelease(ref.row);
+ assert(data.media);assert(!JSON.stringify(data).includes(d.previewSha256));
+ writeFileSync(dir+'/product.json',JSON.stringify(data));
+ const read=(key,name)=>serveMedia(ref,key,name,{writeHead(status){assert.equal(status,200)},end:b=>b},code=>code);
+ for(const name of Object.keys(fakeImages())){
+   const b=await read(data.media.key,name);assert(Buffer.isBuffer(b));
+   writeFileSync(dir+'/'+name+'.webp',b);
+ }
+ assert.equal(await read('current','master'),404);
+ const next={...d,version:'v1.1',editionMonth:'2027-01'};
+ await act('save',2,next);
+ await assert.rejects(change(db,storage,id,{action:'publish',revision:3,draft:next},'test',async()=>({})));
+ assert.deepEqual(ref.row.published,d);
+ assert.equal((await read('current','card')).length,readFileSync(dir+'/card.webp').length);
+ await act('publish',3,next);
+ assert.equal(publicRelease(ref.row).media.month,'2027-01');
+ assert.equal(await read('a'.repeat(20),'card'),404);
+ await act('pause',4);
+ assert.equal(await read('current','card'),404);
 });

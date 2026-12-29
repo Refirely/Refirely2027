@@ -47,6 +47,13 @@ export async function readFile(bucket,d,kind){
  assert(data.subarray(0,5).toString()==='%PDF-' && createHash('sha256').update(data).digest('hex')===hash);
  return data;
 }
+export function publicRelease({published,revision,media}){
+ const view={...listing(published),revision};
+ if(media && media.previewHash===published.previewSha256 &&
+    /^[a-f0-9]{20}$/.test(media.key) && /^20\d\d-(0[1-9]|1[012])$/.test(media.month))
+   view.media={key:media.key,month:media.month};
+ return view;
+}
 export function adminState(r={}){
  return {revision:r.revision??0,draft:r.draft??null,mediaMonth:r.media?.month??null,live:!!r.published};
 }
@@ -77,7 +84,7 @@ export async function change(db,bucket,id,input,uid,render=renderPreview){
  }
  return db.runTransaction(async tx=>{
   const current=(await tx.get(ref)).data()??{};
-  if((current.revision??0)!==revision||!isDeepStrictEqual(current.media,before.media))return null;
+  if((current.revision??0)!==revision||!isDeepStrictEqual(current.media,before.media)||!isDeepStrictEqual(current.published,before.published)||!isDeepStrictEqual(current.draft,before.draft))return null;
   if(images)writeImages(tx,ref,next.media.key,images);
   if(action==='refreshMedia'){
    tx.update(ref,{media:next.media});

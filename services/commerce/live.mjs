@@ -5,7 +5,7 @@ import {settings,selectDiscount,manageCampaigns} from "./campaigns.mjs";
 import {report,bounds} from "./reporting.mjs";
 import {message} from './transactional.mjs';
 import {runRecovery,deliverOnce,recoveryNeeded} from './recovery.mjs';
-import {adminState,change,listing,readFile,country} from './releases.mjs';
+import {adminState,change,publicRelease,readFile,country} from './releases.mjs';
 import {eligible,start,blocksSale,master,portugalOrder,blocked,reservation} from "./launch.mjs";
 import {store,countryApi} from "./countries.mjs";
 let publishedCache;
@@ -243,7 +243,7 @@ if(env.CLOUD_RUN_JOB){
     if(path==="/launch/pay"&&req.method==="POST")return reply(410);
     if(path==='/api/catalog'&&req.method==='GET'){
       const records=(await products.get()).docs.map(doc=>({id:doc.id,...doc.data()}));
-      return reply(200,{products:records.filter(r=>r.published).map(r=>({...listing(r.published),revision:r.revision,...(r.media?.previewHash===r.published.previewSha256&&r.media?{media:{key:r.media.key,month:r.media.month}}:{})})),
+      return reply(200,{products:records.filter(r=>r.published).map(publicRelease),
         paused:records.filter(r=>r.published===null).map(r=>r.id)});
     }
     const bundlePath=path==='/api/bundles';
@@ -322,7 +322,7 @@ if(env.CLOUD_RUN_JOB){
       const revision=record.revision;
       if(req.method==='GET'){
         const owned=(await orders.where('uid','==',user.uid).get()).docs.some(d=>blocked(d.data(),product));
-        return reply(200,{...listing(product),revision,owned,available:!owned});
+        return reply(200,{...publicRelease(record),revision,owned,available:!owned});
       }
       if(req.headers['x-product-revision']!==String(revision))return reply(409);
       return await checkout(product,productRef,revision);

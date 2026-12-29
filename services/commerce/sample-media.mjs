@@ -24,12 +24,19 @@ export async function renderPreview(bytes){
  finally{busy=false;if(cwd)await rm(cwd,{force:true,recursive:true})}
 }
 export function pack(images,previewHash,month){
+ if(Object.keys(images).length!==names.length)throw new TypeError('Unexpected image count');
  if(!/^20\d{2}-(0[1-9]|1[012])$/.test(month))throw new TypeError('Missing edition month');
  let total=0;
  const hash=createHash('sha256').update(previewHash);
+ const seen=new Set();
  for(const name of names){
    const b=images[name];
    if(!Buffer.isBuffer(b)||b.length<32||b.length>850000||b.toString('ascii',0,4)!=='RIFF'||b.toString('ascii',8,12)!=='WEBP')throw new TypeError('Invalid media');
+   if(/^[1-6]$/.test(name)){
+     const digest=createHash('sha256').update(b).digest('hex');
+     if(seen.has(digest))throw new TypeError('Duplicate preview page');
+     seen.add(digest);
+   }
    total+=b.length;hash.update(b);
  }
  if(total>4500000)throw new TypeError('Media too large');
