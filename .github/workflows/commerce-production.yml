@@ -44,3 +44,36 @@ jobs:
           observed="$(gcloud run services describe commerce-live-api --project=refirely2026 --region=asia-south1 --format='value(metadata.name)' --quiet)"
           [[ "$observed" == 'commerce-live-api' ]]
           echo 'Scoped production read-only connection confirmed.'
+          python3 -I - <<'PY'
+          import json,subprocess,urllib.request,urllib.error,re
+          project='refirely2026'
+          region='asia-south1'
+          def cli(*args):
+              return subprocess.check_output(['gcloud',*args],text=True,stderr=subprocess.DEVNULL).strip()
+          token=cli('auth','print-access-token')
+          def check(url,permissions):
+              req=urllib.request.Request(url+':testIamPermissions',data=json.dumps({'permissions':permissions}).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+              try:
+                  with urllib.request.urlopen(req,timeout=20) as response:
+                      allowed=json.load(response).get('permissions',[])
+                  for p in permissions:print(p,'available' if p in allowed else 'not confirmed')
+              except urllib.error.HTTPError as err:print('Permission check inconclusive',permissions[0],err.code)
+          root='projects/'+project+'/locations/'+region
+          check('https://run.googleapis.com/v2/'+root+'/services/commerce-live-api',['run.services.get','run.services.update'])
+          check('https://cloudresourcemanager.googleapis.com/v1/projects/'+project,['cloudbuild.builds.get','cloudbuild.builds.list'])
+          check('https://artifactregistry.googleapis.com/v1/'+root+'/repositories/cloud-run-source-deploy',['artifactregistry.repositories.downloadArtifacts','artifactregistry.repositories.uploadArtifacts'])
+          try:
+              rev=cli('run','services','describe','commerce-live-api','--project='+project,'--region='+region,'--format=value(status.latestReadyRevisionName)')
+              assert re.fullmatch(r'commerce-live-api-[a-z0-9-]+',rev)
+              info=json.loads(cli('run','revisions','describe',rev,'--project='+project,'--region='+region,'--format=json(status.imageDigest)'))
+              print('Latest ready revision',rev,'digest available',bool(info.get('status',{}).get('imageDigest')))
+          except Exception:print('Revision metadata unavailable')
+          try:
+              build=json.loads(cli('builds','describe','b934c768-c202-4bf9-9a3e-9d79726d32a2','--project='+project,'--region='+region,'--format=json(source.storageSource)'))
+              source=build['source']['storageSource']
+              assert source['bucket']=='refirely2026_cloudbuild' and re.fullmatch(r'source/[a-z0-9.-]+\.tgz',source['object'])
+              print('December 29 archive metadata available')
+              size=cli('storage','objects','describe','gs://'+source['bucket']+'/'+source['object'],'--format=value(size)')
+              print('Archive bytes',int(size))
+          except Exception:print('Build or archive metadata unavailable')
+          PY
