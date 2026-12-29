@@ -10,7 +10,7 @@ interface Draft extends Release {
  sha256:string; previewSha256:string; contentsSha256:string;
  editionMonth?:string; rightsApproved:boolean; reviewed:string;
 }
-type RecordState={revision:number;mediaMonth?:string|null;draft?:Draft|null;live:boolean};
+type RecordState={preflight?:string;images?:number;revision:number;mediaMonth?:string|null;draft?:Draft|null;live:boolean};
 type Action='save'|'publish'|'pause';
 export function ReleaseManager({user,countries}:{user:User;countries:Country[]}){
  const [selected,setSelected]=useState('');
@@ -79,6 +79,18 @@ function Editor({country,user}:{country:Country;user:User}){
      note(code==='503'?'Private upload is not enabled on the server.':code==='422'?'PDF structure, role, page count or hash verification failed.':code==='403'||code==='401'?'Administrator upload access was denied.':'Could not verify '+label+'. Check storage access and retry with the same file.');
    }
    finally{wait(false)}
+ };
+ const preflight=async()=>{
+   if(!record||busy||dirty||!complete||!d?.editionMonth)return;
+   wait(true);note('Checking the three private PDFs and generating sample images…');
+   try{
+     const result=await request(undefined,{revision:record.revision,action:'preflight'});
+     if(result.preflight!=='passed'||result.revision!==record.revision||result.images!==14)throw Error();
+     note('Private check passed. All three PDFs and 14 images were processed. Sales settings are unchanged.');
+   }catch(e){
+     const code=e instanceof Error?e.message:'';
+     note(code==='409'?'The saved draft changed. Reload and check it again.':code==='422'?'Check the uploads, destination, edition, page count and editorial review.':'Private check did not complete. Check the files and retry.');
+   }finally{wait(false)}
  };
  const submit=async(action:Action,form?:HTMLFormElement)=>{
    if(!record||busy)return;
@@ -151,6 +163,7 @@ function Editor({country,user}:{country:Country;user:User}){
  {(!complete||dirty)&&<p className="text-slate-600">Save the research date, three distinct PDF hashes and commercial rights confirmation before publishing.</p>}
  <div className="flex gap-3 flex-wrap">
  <button type="submit" className={secondary}>Save draft</button>
+ <button type="button" className={secondary} disabled={busy||dirty||!complete||!d?.editionMonth} onClick={preflight}>Check privately</button>
  <button type="button" className={primary} disabled={dirty||!complete||!d?.editionMonth} onClick={()=>submit('publish')}>Publish saved draft</button>
  {record.live&&<button type="button" disabled={dirty} className="min-h-11 border border-rose-200 bg-white rounded-xl font-bold px-4 text-rose-800 disabled:opacity-50" onClick={()=>submit('pause')}>Pause sales</button>}
  </div>

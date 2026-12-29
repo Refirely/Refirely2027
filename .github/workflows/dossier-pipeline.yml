@@ -33,6 +33,7 @@ jobs:
           mkdir -p "$demo/src/"{components,data,utils,context,assets/card-small}
           cp src/components/{GuideShelf.tsx,shelf.css,CountryFlag.tsx,InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,GuideBundles.tsx} "$demo/src/components/"
           cp src/data/{sampleIndex,portugalRegions}.json "$demo/src/data/"
+          cp src/components/ReleaseManager.tsx "$demo/"
           cp tools/verify-dynamic.mjs "$demo/"
           cd "$demo"
           mkdir -p public/sample-pages
@@ -59,4 +60,5 @@ jobs:
           history.replaceState({},'', '?bundle=paraguay')
           createRoot(document.getElementById('app')).render(<>{['🇵🇾','PY'].map(flag=><GuideCard key={flag} country={{flag}} release={guide} currency="INR"/>)}<InsideGuide guide={guide} offer="offer" download={()=>{}}/><GuideBundles ready items={new Map([['paraguay',guide]])} paused={[]}/></>)
           JS
+          ./node_modules/.bin/esbuild ReleaseManager.tsx --outfile=checked.js
           node verify-dynamic.mjs
