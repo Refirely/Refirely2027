@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Albania live · 29 December 2026
+
+[Protected release #2](https://github.com/Refirely/Refirely2027/actions/runs/52471930223) published Firebase version 368d668bdf4eb0e9 from 61c6b31fafb755a9. Production browser tests confirmed Albania and Brazil gallery, zoom and bundle images at 360, 768 and 1366 px. Hosting trust is pinned to commit 666212f177489eec219860b75a56fc82c57995ca. Full source recovery and integration of future releases remain open. Do not rebuild from stale source.
+
 ## Albania Hosting readiness · 29 December 2026
 
 Review branch review/recovered-storefront at 666212f177489eec219860b75a56fc82c57995ca passed [overlay checks](https://github.com/Refirely/Refirely2027/actions/runs/52467096299) for Albania and Brazil at 360, 768 and 1366 pixels. Six sample images, zoom and bundle thumbnails passed. Production is unchanged. Full production source still missing. Do not rebuild from stale source. Pending owner setup of the Hosting-only identity, protected baseline verification and approved release with live retest.
