@@ -1,8 +1,8 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-const pending=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
-const paths=new Set(pending)
+const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
+const pending=new Set(paths)
 const b=await chromium.launch({channel:'chrome'})
 try{
  for(const width of [360,768,1366]){
@@ -13,12 +13,32 @@ try{
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
   if(!['refirely.com','commerce-live-api-795180907285.asia-south1.run.app','flagcdn.com'].includes(u.hostname)||r.request().method()!=='GET')return r.abort()
-  if(process.env.OVERLAY&&u.hostname==='refirely.com'&&paths.has(u.pathname)){
-   pending.delete(u.pathname)
-   return r.fulfill({path:process.env.OVERLAY+u.pathname})
+  const file=u.pathname==='/'?'/index.html':u.pathname
+  if(process.env.OVERLAY&&u.hostname==='refirely.com'&&paths.has(file)){
+   pending.delete(file)
+   return r.fulfill({path:process.env.OVERLAY+file})
   }
   return r.continue()
  })
+ const home=await p.goto('https://refirely.com/',{waitUntil:'domcontentloaded'})
+ assert(home.ok())
+ await p.locator('h1:visible').first().waitFor()
+ assert((await p.locator('h1:visible').first().innerText()).trim().length>5)
+ for(const country of ['albania','brazil']){
+  const response=await p.goto('https://refirely.com/dossier/'+country,{waitUntil:'domcontentloaded'})
+  assert(response.ok())
+  const panel=p.locator('#inside-guide')
+  await panel.locator('h2').waitFor()
+  const sample=panel.locator('.sheet32 img')
+  await sample.scrollIntoViewIfNeeded()
+  await sample.evaluate(image=>image.decode())
+  assert((await sample.getAttribute('src')).includes('/sample-pages/'+country+'/'))
+  await panel.locator('button.sheet32').click()
+  await panel.locator('dialog img').evaluate(image=>image.decode())
+  await p.keyboard.press('Escape')
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+ }
+ console.log('Verified home, Albania and Brazil previews and zoom at',width)
  await p.goto('https://refirely.com/dossiers',{waitUntil:'domcontentloaded'})
  const title=p.locator('.info31 h3')
  await title.locator('img').first().waitFor()

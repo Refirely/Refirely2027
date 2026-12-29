@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch, Mock
 import public_release as p
+import verify_parent as gate
 
 old = 'sites/refirely2026/versions/old'
 new = old.replace('old', 'new')
@@ -26,6 +27,20 @@ class Release(unittest.TestCase):
                     patch.object(p.time,'sleep'), patch.dict(p.os.environ, PUSH_PARENT='abc', GITHUB_SHA='reviewed')]:
             ctx.start()
             self.addCleanup(ctx.stop)
+
+    def test_prior_approval(self):
+        parent = '1'*40
+        prior = dict(mode='verify', baseline=old, changes=[entry])
+        request = dict(prior, mode='publish', parent=parent)
+        run = dict(head_sha=parent, head_branch=gate.BRANCH, path=gate.WORKFLOW,
+                   event='push', conclusion='success', protected=True)
+        gate.validate(request, prior, parent, [run])
+        for bad in [dict(protected=False),dict(conclusion='skipped'),dict(head_sha='2'*40),dict(path='other'),
+                    dict(event='pull_request'),dict(head_branch='main')]:
+            with self.assertRaises(ValueError):
+                gate.validate(request, prior, parent, [dict(run, **bad)])
+        with self.assertRaises(ValueError):
+            gate.validate(dict(request,baseline=new), prior, parent, [run])
 
     def test_success(self):
         p.deploy(spec,delta)
