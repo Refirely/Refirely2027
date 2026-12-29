@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## Deployment access follow-up · 29 December 2026
+
+The existing Google Cloud Console and official Cloud Shell entry point both returned HTTP 403 before login. Local executor has Node but no installed or authenticated gcloud/Firebase CLI; offline Firebase CLI package unavailable and online initialization stalled. Existing GitHub workflows target only the pilot or legacy Pages, not live Firebase/Cloud Run; no alternate production deployment authorization confirmed. No login, IAM, storage, publication, customer or billing changes. Retain the approved review branch and resume when the authorized deployment connection is available.
+
 ## Albania R3 · 29 December 2026 · review-branch checkpoint; deployment blocked
 
 - Connected Drive and live authenticated Admin editor checked: Albania v1.0 Revision 3, sales off, commercial rights checked, 114 pages. All three saved digests agree with the owner-only archived final PDF metadata and exact recovered original bytes (114/6/1 pages). No regenerated or older PDFs used. Archive unchanged.
