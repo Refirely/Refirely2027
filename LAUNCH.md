@@ -1,5 +1,9 @@
 # ReFIREly commercial launch
 
+## India single price · staged only
+
+9e2ea79 on review/dossier-pipeline stages INR 999 for individual purchases, unchanged foreign and bundle prices, historical price protection. [20 pricing tests](https://github.com/Refirely/Refirely2027/actions/runs/52490724349) passed. [Store check](https://github.com/Refirely/Refirely2027/actions/runs/52490724370) observed 40 live INR 499 API entries plus Portugal at INR 499. An isolated INR 999 catalogue overlay left Portugal at INR 499. Requires coordinated storefront, bundle savings and backend update. Build b934c768 uses an incremental commerce-live-api context. No verified full source recovered or production change. Paraguay on hold.
+
 ## Retained Hosting releases checked · Paraguay remains private
 
 [Approved inventory](https://github.com/Refirely/Refirely2027/actions/runs/52485982837) read 30 releases. No detected editable sources, source maps or archives. Active 0a868e2c41dd55b9 has 2976 files and 41 static galleries. Do not overwrite with a legacy build. Next recovery target is original developer storage or build archives outside Hosting. A trusted workspace and separate Cloud Run authorization are needed for backend promotion.
