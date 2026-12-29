@@ -24,16 +24,36 @@ export function issues(text,id){
  return flags;
 }
 
-export async function reviewMaster(bytes,draft){
+function normal(s){
+ return s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+}
+export function checkSet(master,contents,preview,draft){
+ const parts=[master,contents,preview].map(s=>s.split('\f').slice(0,-1));
+ const flags=[];
+ const version=new RegExp('(?:^|[^a-z0-9])'+draft.version.replace('.','\\.')+'(?![0-9.])','i');
+ for(const [i,pages] of parts.entries()){
+  const role=['master','contents','preview'][i];
+  if(pages.length!==[draft.pages,1,6][i]||pages.some(s=>!normal(s)))flags.push(role+'-empty-or-count');
+  if(!(' '+normal(pages[0]||'')+' ').includes(' '+normal(draft.name)+' '))flags.push(role+'-destination');
+  if(!version.test(pages.join(' ')))flags.push(role+'-edition');
+  if(i && issues(pages.join(' '),draft.countryId).some(x=>['origin-specific','restricted-source'].includes(x)))flags.push(role+'-editorial');
+ }
+ return flags;
+}
+export async function reviewMaster(bytes,draft,contents,preview){
  const dir=await mkdtemp(join(tmpdir(),'rf-private-review-'));
  try{
-   const file=join(dir,'master.pdf');
-   await writeFile(file,bytes,{mode:0o600,flag:'wx'});
-   const {stdout,stderr}=await promisify(execFile)('pdftotext',['-enc','UTF-8',file,'-'],{timeout:20000,maxBuffer:4000000,env:{PATH:'/usr/bin:/bin',LC_ALL:'C'}});
-   if(stderr.trim()||stdout.split('\f').length-1!==draft.pages)throw Error();
-   const findings=issues(stdout,draft.countryId);
-   if(findings.length)return findings;
-   return [];
+   const extract=async(data,role)=>{
+     const file=join(dir,role+'.pdf');
+     await writeFile(file,data,{mode:0o600,flag:'wx'});
+     const {stdout,stderr}=await promisify(execFile)('pdftotext',['-enc','UTF-8',file,'-'],{timeout:20000,maxBuffer:4000000,env:{PATH:'/usr/bin:/bin',LC_ALL:'C'}});
+     if(stderr.trim())throw Error();
+     return stdout;
+   };
+   const master=await extract(bytes,'master');
+   const toc=await extract(contents,'contents');
+   const sample=await extract(preview,'preview');
+   return [...issues(master,draft.countryId),...checkSet(master,toc,sample,draft)];
  }catch{return ['unreadable-or-page-count']}
  finally{await rm(dir,{recursive:true,force:true})}
 }

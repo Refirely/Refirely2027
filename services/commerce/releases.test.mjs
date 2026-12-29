@@ -145,3 +145,15 @@ test('origin-specific, missing routes and unreadable PDF block publication',asyn
  assert.equal(productRef.row.revision,1);
  assert.equal(productRef.row.published,undefined);
 });
+
+import {checkSet} from './master-check.mjs';
+test('reject mismatched editions, wrong cover, missing or blank preview pages',()=>{
+ const page='Spain MASTER v1.0\f';
+ const verify=(contents,preview)=>checkSet(page.repeat(draft.pages),contents,preview,draft);
+ assert.deepEqual(verify(page,page.repeat(6)),[]);
+ assert.deepEqual(verify('Spain v1.01\f',page.repeat(6)),['contents-edition']);
+ assert.deepEqual(verify(page,'Italy v1.0\f'+page.repeat(5)),['preview-destination']);
+ assert.deepEqual(verify(page,page.repeat(5)+'\f'),['preview-empty-or-count']);
+ assert.deepEqual(verify(page,page.repeat(5)),['preview-empty-or-count']);
+ assert.deepEqual(verify('Spain v1.0 From India to Spain\f',page.repeat(6)),['contents-editorial']);
+});

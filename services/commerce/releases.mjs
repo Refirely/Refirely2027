@@ -64,7 +64,7 @@ export async function change(db,bucket,id,input,uid,render=renderPreview,review=
  assert(['save','publish','pause','refreshMedia'].includes(action)&&Number.isSafeInteger(revision));
  const before=(await ref.get()).data()??{};
  if((before.revision??0)!==revision)return null;
- let images;
+ let images,verifiedSample;
  const next={...before,revision:revision+1,updated:Date.now(),operator:uid};
  if(action==='save')next.draft=validate(draft,id);
  if(action==='pause')next.published=null;
@@ -74,17 +74,18 @@ export async function change(db,bucket,id,input,uid,render=renderPreview,review=
   release(before.draft);
   const master=await readFile(bucket,before.draft,'none');
   {
-   const flags=await review(master,before.draft);
+   const toc=await readFile(bucket,before.draft,'contents');
+   verifiedSample=await readFile(bucket,before.draft,'preview');
+   const flags=await review(master,before.draft,toc,verifiedSample);
    if(flags.length)throw Object.assign(new TypeError('Editorial review required'),{findings:flags});
   }
-  await readFile(bucket,before.draft,'contents');
   next.published=before.draft;
  }
  if(action==='publish'||action==='refreshMedia'){
   const d=next.published;
   assert(d && d.countryId===id && d.rightsApproved);
   const month=action==='publish'?d.editionMonth:input.editionMonth;
-  const sample=await readFile(bucket,d,'preview');
+  const sample=verifiedSample??await readFile(bucket,d,'preview');
   images=await render(sample);
   next.media=pack(images,d.previewSha256,month);
  }
