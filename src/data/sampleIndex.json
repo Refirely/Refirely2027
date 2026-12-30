@@ -238,5 +238,11 @@
     "pages": 109,
     "edition": "December 2026",
     "worksheets": true
+  },
+  "paraguay": {
+    "version": "v1.0",
+    "pages": 119,
+    "edition": "December 2026",
+    "worksheets": false
   }
 }

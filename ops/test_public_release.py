@@ -12,6 +12,17 @@ entry = dict(path=path, before=p.sha(b'first'), after=p.sha(b'updated'), replace
 spec = dict(mode='publish', baseline=old, parent='abc', changes=[entry])
 
 
+class Artwork(unittest.TestCase):
+    def test_create_only(self):
+        image = '/sample-pages/paraguay/1.webp'
+        files, _ = p.plan(original, {image:b'test'}, {image})
+        self.assertEqual(set(files)-set(original), {image})
+        with self.assertRaises(RuntimeError):
+            p.plan(files, {image:b'overwrite'}, {image})
+        with self.assertRaises(RuntimeError):
+            p.plan(original, {'/master.pdf':b'no'}, {'/master.pdf'})
+
+
 class CleanUrls(unittest.TestCase):
     def test_thailand_clean_urls_only(self):
         with patch.object(p.api.opener, 'open') as op:

@@ -28,6 +28,15 @@ def fetch(path, fresh=False):
         return response.read()
 
 
+# Only public artwork and rasterised sample pages, never a delivery PDF.
+PUBLIC_ART = {
+    '/assets/paraguay-card-v1.webp': 'src/assets/card-small/paraguay.webp',
+    '/assets/paraguay-hero-v1.webp': 'src/assets/dossier-covers/paraguay.webp',
+    **{f'/sample-pages/paraguay/{i}.webp': f'public/sample-pages/paraguay/{i}.webp'
+       for i in range(1, 7)}
+}
+
+
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
@@ -36,6 +45,15 @@ def prepare(spec):
         path = entry['path']
         require(re.fullmatch(r'/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(?:html|js|css|webp|png|jpg|avif)', path)
                 and path not in changes, 'Invalid or duplicate public path')
+        if entry['before'] is None:
+            require(path in PUBLIC_ART, 'Unapproved addition')
+            src = root.parents[1] / PUBLIC_ART[path]
+            require(src.resolve() == src, 'No symlinks')
+            data = src.read_bytes()
+            require(data[:4] == b'RIFF' and data[8:12] == b'WEBP' and sha(data) == entry['after'],
+                    'Wrong public art')
+            changes[path] = data
+            continue
         before = fetch(path)
         require(sha(before) == entry['before'], 'Rebase on live bytes for ' + path)
         if path.endswith(('.js', '.html', '.css')):
@@ -60,8 +78,10 @@ def prepare(spec):
     return changes
 
 
-def plan(original, changes):
-    require({'/index.html', '/sitemap.xml', *changes} <= original.keys(), 'Missing baseline file')
+def plan(original, changes, additions=frozenset()):
+    require(additions <= PUBLIC_ART.keys() and additions <= changes.keys()
+            and not additions.intersection(original), 'Unexpected new file or collision')
+    require({'/index.html', '/sitemap.xml', *(changes.keys() - additions)} <= original.keys(), 'Missing baseline file')
     files = original.copy()
     uploads = {}
     for path, data in changes.items():
@@ -101,7 +121,7 @@ def deploy(spec, changes):
     print('Current Hosting version', current, flush=True)
     require(current == old, 'Stale baseline, review current Hosting version')
     config = api.request(old)['config']
-    files, uploads = plan(api.inventory(old), changes)
+    files, uploads = plan(api.inventory(old), changes, {e['path'] for e in spec['changes'] if e['before'] is None})
     print('Baseline', old, len(files), 'files', flush=True)
     if spec['mode'] == 'verify':
         print('Verified only. No deployment.')

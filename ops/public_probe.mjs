@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto'
 // exact byte hashes before and after publication; this checks rendered use.
 async function verifyCoverRollout(browser,pendingPaths){
  const spec=JSON.parse(readFileSync('ops/public-update/request.json','utf8'));
- const imageChanges=spec.changes.filter(c=>/\.(?:webp|jpg|png|avif)$/.test(c.path));
+ const imageChanges=spec.changes.filter(c=>c.before!==null&&/\.(?:webp|jpg|png|avif)$/.test(c.path));
  if(!imageChanges.length)return;
  const manifest=JSON.parse(readFileSync('ops/public-update/cover-render-manifest.json','utf8'));
  const expected=new Map(imageChanges.map(x=>[x.path,x.after]));
@@ -112,6 +112,7 @@ async function verifyCoverRollout(browser,pendingPaths){
  }
 }
 
+const withParaguay=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
 const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
 const pending=new Set(paths)
 const b=await chromium.launch({channel:'chrome'})
@@ -168,7 +169,7 @@ try{
  await ptLink.click()
  assert.equal(new URL(p.url()).hash,'#portugal-offer')
  console.log('Verified Portugal price link, sample controls and anchor at',width)
- for(const country of ['albania','brazil']){
+ for(const country of ['albania','brazil',...(withParaguay?['paraguay']:[])]){
   const response=await p.goto('https://refirely.com/dossier/'+country,{waitUntil:'domcontentloaded'})
   assert(response.ok())
   const panel=p.locator('#inside-guide')
@@ -177,6 +178,19 @@ try{
   await sample.scrollIntoViewIfNeeded()
   await sample.evaluate(image=>image.decode())
   assert((await sample.getAttribute('src')).includes('/sample-pages/'+country+'/'))
+  if(country==='paraguay'){
+   assert((await panel.innerText()).includes('119 pages'))
+   const collection=p.locator('aside').filter({hasText:/Build your own collection/i}).locator('img').first()
+   await collection.scrollIntoViewIfNeeded()
+   await collection.evaluate(img=>img.decode())
+   assert((await collection.getAttribute('src')).includes('/assets/paraguay-hero-v1.webp'))
+   for(const n of [3,4,5,6,1,2]){
+    await p.waitForFunction(n=>document.querySelector('#inside-guide .sheet32 img')?.src.endsWith('/paraguay/'+n+'.webp'),n)
+    await sample.evaluate(img=>img.decode())
+    await panel.getByRole('button',{name:'Next page'}).first().click()
+   }
+   assert(await p.getByRole('button',{name:/Proceed to Pay/i}).count() || await p.getByRole('button',{name:/sign in|log in|buy|purchase/i}).count())
+  }
   await panel.locator('button.sheet32').click()
   await panel.locator('dialog img').evaluate(image=>image.decode())
   await p.keyboard.press('Escape')
@@ -186,6 +200,15 @@ try{
  await p.goto('https://refirely.com/dossiers',{waitUntil:'domcontentloaded'})
  const title=p.locator('.info31 h3')
  await title.locator('img').first().waitFor()
+ if(withParaguay){
+  const search=p.getByRole('searchbox').first()
+  await search.fill('Paraguay')
+  const cover=p.locator('img[src*="paraguay-card-v1"]').first()
+  await cover.scrollIntoViewIfNeeded()
+  await cover.evaluate(img=>img.decode())
+  await search.fill('')
+  await p.waitForFunction(()=>document.querySelectorAll('.info31 h3').length>=24)
+ }
  const count=await title.count()
  assert(count>=24)
  assert.equal(await title.locator('img').count(),count)
