@@ -112,7 +112,8 @@ async function verifyCoverRollout(browser,pendingPaths){
  }
 }
 
-const withParaguay=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
+const chileGallery=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/chile/1.webp')
+const withParaguay=chileGallery||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
 const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
 const pending=new Set(paths)
 const b=await chromium.launch({channel:'chrome'})
@@ -125,6 +126,18 @@ try{
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
   if(!['refirely.com','commerce-live-api-795180907285.asia-south1.run.app','flagcdn.com'].includes(u.hostname)||r.request().method()!=='GET')return r.abort()
+  if(chileGallery && u.hostname==='commerce-live-api-795180907285.asia-south1.run.app' && u.pathname==='/api/catalog'){
+    return (async()=>{
+      const res=await r.fetch()
+      assert(res.ok())
+      const body=await res.json()
+      if(!body.products.some(x=>x.countryId==='chile')){
+        console.log('Pre-activation UI test only: Chile catalogue fixture')
+        body.products.push({countryId:'chile',name:'Chile',version:'v1.0',pages:111,prices:{INR:99900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499},preview:'/api/samples/chile/preview',contents:'/api/samples/chile/contents',revision:3})
+      }
+      return r.fulfill({response:res,json:body})
+    })()
+  }
   const file=u.pathname==='/'?'/index.html':u.pathname
   if(process.env.OVERLAY&&u.hostname==='refirely.com'&&paths.has(file)){
    pending.delete(file)
@@ -169,7 +182,7 @@ try{
  await ptLink.click()
  assert.equal(new URL(p.url()).hash,'#portugal-offer')
  console.log('Verified Portugal price link, sample controls and anchor at',width)
- for(const country of ['albania','brazil',...(withParaguay?['paraguay']:[])]){
+ for(const country of ['albania','brazil',...(withParaguay?['paraguay']:[]),...(chileGallery?['chile']:[])]){
   const response=await p.goto('https://refirely.com/dossier/'+country,{waitUntil:'domcontentloaded'})
   assert(response.ok())
   const panel=p.locator('#inside-guide')
@@ -178,14 +191,14 @@ try{
   await sample.scrollIntoViewIfNeeded()
   await sample.evaluate(image=>image.decode())
   assert((await sample.getAttribute('src')).includes('/sample-pages/'+country+'/'))
-  if(country==='paraguay'){
-   assert((await panel.innerText()).includes('119 pages'))
+  if(country==='paraguay'||country==='chile'){
+   assert((await panel.innerText()).includes(country==='chile'?'111 pages':'119 pages'))
    const collection=p.locator('aside').filter({hasText:/Build your own collection/i}).locator('img').first()
    await collection.scrollIntoViewIfNeeded()
    await collection.evaluate(img=>img.decode())
-   assert((await collection.getAttribute('src')).includes('/assets/paraguay-hero-v1.webp'))
+   assert((await collection.getAttribute('src')).includes('/assets/'+country+'-hero-v1.webp'))
    for(const n of [3,4,5,6,1,2]){
-    await p.waitForFunction(n=>document.querySelector('#inside-guide .sheet32 img')?.src.endsWith('/paraguay/'+n+'.webp'),n)
+    await p.waitForFunction(([id,n])=>document.querySelector('#inside-guide .sheet32 img')?.src.endsWith('/'+id+'/'+n+'.webp'),[country,n])
     await sample.evaluate(img=>img.decode())
     await panel.getByRole('button',{name:'Next page'}).first().click()
    }
@@ -204,6 +217,15 @@ try{
   const search=p.getByRole('searchbox').first()
   await search.fill('Paraguay')
   const cover=p.locator('img[src*="paraguay-card-v1"]').first()
+  await cover.scrollIntoViewIfNeeded()
+  await cover.evaluate(img=>img.decode())
+  await search.fill('')
+  await p.waitForFunction(()=>document.querySelectorAll('.info31 h3').length>=24)
+ }
+ if(chileGallery){
+  const search=p.getByRole('searchbox').first()
+  await search.fill('Chile')
+  const cover=p.locator('img[src*="chile-card-v1"]').first()
   await cover.scrollIntoViewIfNeeded()
   await cover.evaluate(img=>img.decode())
   await search.fill('')

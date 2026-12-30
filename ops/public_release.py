@@ -33,6 +33,10 @@ PUBLIC_ART = {
     '/assets/paraguay-card-v1.webp': 'src/assets/card-small/paraguay.webp',
     '/assets/paraguay-hero-v1.webp': 'src/assets/dossier-covers/paraguay.webp',
     **{f'/sample-pages/paraguay/{i}.webp': f'public/sample-pages/paraguay/{i}.webp'
+       for i in range(1, 7)},
+    '/assets/chile-card-v1.webp': 'src/assets/card-small/chile.webp',
+    '/assets/chile-hero-v1.webp': 'src/assets/dossier-covers/chile.webp',
+    **{f'/sample-pages/chile/{i}.webp': f'public/sample-pages/chile/{i}.webp'
        for i in range(1, 7)}
 }
 

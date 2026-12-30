@@ -244,5 +244,11 @@
     "pages": 119,
     "edition": "December 2026",
     "worksheets": false
+  },
+  "chile": {
+    "version": "v1.0",
+    "pages": 111,
+    "edition": "December 2026",
+    "worksheets": true
   }
 }
