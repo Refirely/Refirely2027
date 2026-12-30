@@ -24,5 +24,6 @@
       ]
     }
   ],
-  "mode": "verify"
+  "mode": "publish",
+  "parent": "2df97a5dd9b87968ed35a9fb4bedc90c0a4967f9"
 }
