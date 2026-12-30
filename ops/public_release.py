@@ -17,10 +17,12 @@ origin = 'https://refirely.com'
 sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
-def fetch(path):
+def fetch(path, fresh=False):
     # Firebase serves these two stored HTML files at clean URLs. Keep redirects disabled.
     if path in ("/plan/thailand.html", "/dossier/thailand.html"):
         path = path[:-5]
+    if fresh:
+        path += '?rf_verify=' + str(time.time_ns())
     with api.opener.open(origin + path, timeout=30) as response:
         require(response.status == 200, 'Missing public file')
         return response.read()
@@ -73,9 +75,22 @@ def promote(version, message):
     api.request(api.site + '/releases?versionName=' + version, 'POST', {'message': message})
 
 
-def check_live(changes):
+def check_live(changes, previous, deadline):
     for path, expected in changes.items():
-        require(fetch(path) == expected, 'Live mismatch ' + path)
+        actual = fetch(path)
+        if actual == expected:
+            continue
+        fresh = fetch(path, fresh=True)
+        print('Live mismatch', path, 'canonical', sha(actual), 'fresh', sha(fresh),
+              'previous', previous[path], 'expected', sha(expected), flush=True)
+        # Wait only for a known previous copy. A fresh URL never proves publication.
+        while (fresh == expected and sha(actual) == previous[path]
+               and time.monotonic() < deadline):
+            time.sleep(8)
+            actual = fetch(path)
+            if actual == expected:
+                break
+        require(actual == expected, 'Live mismatch ' + path)
     subprocess.run(['node', os.environ['PROBE']], check=True, timeout=240,
                    env={k: os.environ[k] for k in ('HOME', 'PATH')})
 
@@ -108,10 +123,12 @@ def deploy(spec, changes):
     print('Candidate', new, 'rollback target', old, flush=True)
     try:
         promote(new, 'Reviewed public update ' + os.environ['GITHUB_SHA'])
+        previous = {entry['path']: entry['before'] for entry in spec['changes']}
+        deadline = time.monotonic() + 100
         for attempt in range(3):
             require(api.current() == new, 'Unexpected release')
             try:
-                check_live(changes)
+                check_live(changes, previous, deadline)
                 require(api.current() == new, 'Concurrent update')
                 print('Published and verified', new)
                 return

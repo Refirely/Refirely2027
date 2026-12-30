@@ -26,6 +26,26 @@ class CleanUrls(unittest.TestCase):
                 op.assert_called_with(p.origin + target, timeout=30)
 
 
+class LiveChecks(unittest.TestCase):
+    @patch.dict(p.os.environ, PROBE='test')
+    @patch.object(p.subprocess, 'run')
+    @patch.object(p.time, 'sleep')
+    @patch.object(p, 'fetch')
+    def test_canonical_must_converge(self, fetch, sleep, run):
+        previous = {path:p.sha(b'old')}
+        fetch.side_effect = [b'old', b'updated', b'updated']
+        p.check_live(delta, previous, p.time.monotonic()+30)
+        sleep.assert_called_once()
+        run.assert_called_once()
+        for actual, fresh, deadline in [(b'other', b'updated', 30),
+                                       (b'old', b'updated', -1), (b'old', b'old', 30)]:
+            fetch.side_effect = [actual, fresh]
+            with self.assertRaises(RuntimeError):
+                p.check_live(delta, previous, p.time.monotonic()+deadline)
+        run.assert_called_once()
+        sleep.assert_called_once()
+
+
 class Release(unittest.TestCase):
     def setUp(self):
         self.api = Mock(site='sites/refirely2026')

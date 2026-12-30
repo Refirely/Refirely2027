@@ -587,3 +587,5 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 
 ## Phase 10 • 30 December 2026
 Protected verification request against 31ff2dc061111a6e. Limit edits to the Thailand guide title, planning-page navigation and CTA, and four persona event labels. The global source field was appearing as an acquisition channel. Local clean URL overlay passed 360/390/768/1366 with outbound analytics and writes blocked. Allow 240 seconds for the expanded browser suite. Eleven release tests passed. No commerce edits. Payment reconciliation still needs merchant confirmation. Publication pending protected checks.
+
+Phase 10 retry • Run 52668841435 restored 31ff2dc061111a6e after /plan/thailand failed byte comparison. Independent checks confirmed all three previous hashes, checkout health, all 43 prices and both Thailand PDFs. Cause unconfirmed. Added diagnostics and bounded polling only for known stale bytes when a separate fresh request matches. Canonical equality, protected review, browser tests and rollback remain mandatory. Same three-file candidate as be53d86. Twelve unit tests and preview passed.
