@@ -92,7 +92,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
     { view: 'fire-calculator', label: 'FIRE', isActive: currentView === 'fire-calculator' },
     { view: 'pricing', label: 'Pricing', isActive: currentView === 'pricing' },
     { view: 'visa-check', label: 'Visa Check', isActive: currentView === 'visa-check' },
-    { view: 'community', label: 'Expats', isActive: currentView === 'community' || currentView === 'public-profile' },
     { view: 'iq-quiz', label: 'Freedom IQ', isActive: currentView === 'iq-quiz' },
   ];
 
@@ -151,6 +150,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
               )}
             </a>
           ))}
+          <a href="/guides" className="px-2 py-2 rounded-xl hover:bg-white hover:text-indigo-700">Guides</a>
         </nav>
 
         {/* Zone 3: Compact Right Utility & Account Controls */}
@@ -505,6 +505,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
             >
               FIRE &amp; Runway Calculator
             </button>
+            <a href="/guides" className="px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50">Guides</a>
             <button
               onClick={() => handleNav('pricing')}
               className={`text-left px-3 py-2 rounded-lg text-sm font-medium ${
@@ -520,14 +521,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenBrandKit }) => {
               }`}
             >
               Visa Check &amp; Mobility
-            </button>
-            <button
-              onClick={() => handleNav('community')}
-              className={`text-left px-3 py-2 rounded-lg text-sm font-medium ${
-                currentView === 'community' ? 'bg-orange-50 text-orange-950 font-bold' : 'text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              Expats
             </button>
             <button
               onClick={() => handleNav('iq-quiz')}
