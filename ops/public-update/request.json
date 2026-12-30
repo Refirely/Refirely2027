@@ -1,56 +1,206 @@
 {
-  "mode": "publish",
+  "mode": "verify",
   "baseline": "sites/refirely2026/versions/31ff2dc061111a6e",
   "changes": [
     {
-      "path": "/assets/CountryDossier-DYQrAJKz.js",
-      "before": "30df37765a3673e1520c8c1755779c10e2e293f1e746b3129f8f585436a5f219",
-      "after": "269b5ddcf945815c0b44a2f4061fe7c7d9e9711f42dba7b44808fdd1cb730f70",
-      "replace": [
-        [
-          "g(`retiree`),ll(`persona_switched`,{persona:`retiree`,source:`dossier_sticky`",
-          "g(`retiree`),ll(`persona_switched`,{persona:`retiree`,interaction_location:`dossier_sticky`"
-        ],
-        [
-          "g(`nomad`),ll(`persona_switched`,{persona:`nomad`,source:`dossier_sticky`",
-          "g(`nomad`),ll(`persona_switched`,{persona:`nomad`,interaction_location:`dossier_sticky`"
-        ],
-        [
-          "o(`retiree`),ll(`persona_switched`,{persona:`retiree`,source:`dossier_sticky`",
-          "o(`retiree`),ll(`persona_switched`,{persona:`retiree`,interaction_location:`dossier_sticky`"
-        ],
-        [
-          "o(`nomad`),ll(`persona_switched`,{persona:`nomad`,source:`dossier_sticky`",
-          "o(`nomad`),ll(`persona_switched`,{persona:`nomad`,interaction_location:`dossier_sticky`"
-        ]
-      ]
+      "path": "/assets/argentina-B-x8WHFX.webp",
+      "before": "97a68107de758e4cc8de6389afce43acb875506c5519bf1e2003fec9b83848f8",
+      "after": "96f58305f04d152abe10b5129c2eb9bb2182ca4273343f51b5bd76584935200e"
     },
     {
-      "path": "/plan/thailand.html",
-      "before": "1cc2bcc6fee1efe69abb59822bbe39e9cdd61b2493a073480cb20512d9eab550",
-      "after": "af493fdc36df65c07560a2bb26183b80b68f60cc15ee78c335559d9724593297",
-      "replace": [
-        [
-          "Get the Thailand PDF \u2192</a><a class=\"btn soft\" href=\"#inside\">See 6 free pages \u2193",
-          "Review price &amp; buy \u2192</a><a class=\"btn soft\" href=\"#inside\">Preview 6 free pages \u2193"
-        ],
-        [
-          "<footer>ReFIREly \u00b7",
-          "<footer><a href=\"/country/thailand\">Thailand living costs, visas and healthcare</a> \u00b7"
-        ]
-      ]
+      "path": "/assets/argentina-1d3DQVTC.webp",
+      "before": "1bf1f514fbf7ec0a913662321696a65a458a9d856f428328082ada8a50ee7435",
+      "after": "6ca24cb95ae130a552c9265df9a65f11008e2611d45c8b6edf7071000c8cf29c"
     },
     {
-      "path": "/dossier/thailand.html",
-      "before": "a1558af05994f3641c13b1d15cdb5d5022fc38d7d756487712a1df30284cbfae",
-      "after": "d9d1e88b93b0ca11de5ae0a3da24d41331213ad375bc00ff19befdc97a899689",
-      "replace": [
-        [
-          "<title>Thailand Relocation Guide PDF: Retirement &amp; Remote Work | ReFIREly</title>",
-          "<title>Thailand Retirement &amp; Relocation Guide PDF | ReFIREly</title>"
-        ]
-      ]
+      "path": "/assets/bulgaria-DMLGMiqN.webp",
+      "before": "d712a18e0fe6a5f1d9fb2c8005dc0f3514c6d1b7615048f868157f6758287dd9",
+      "after": "36b294d5c94584c979060742bb1282cac73d62434b7635f247e321685428d435"
+    },
+    {
+      "path": "/assets/bulgaria-C75WocNI.webp",
+      "before": "3a2974a2a6f6659a81e85b669f10a33ce5c4a2eb1652957f8acaf0604d9300d3",
+      "after": "cfbd7d129942f6be365cd3a83ffa3fe706ae1e9a4a2fc3a6718bc222364e1da0"
+    },
+    {
+      "path": "/assets/cambodia-dRBW_h3q.webp",
+      "before": "7e070d0c40d6323e24e54121c81905015c89f1977184e34c9a4442f3d472f612",
+      "after": "b95ca88dfd5863d24f0d2841d5342882bf0723a77ebf102c6e6fae635e654835"
+    },
+    {
+      "path": "/assets/cambodia-BN9jCbOR.webp",
+      "before": "9fdc4275c88a8aa23e53f33ea1f97a568ebf60449fb60511f7cda3427cfd3320",
+      "after": "46ad91544a6c5d97d68142f2f6da0206ed176afdab5310af4a1e64e889b221c9"
+    },
+    {
+      "path": "/assets/czech-republic-Du_uXcmi.webp",
+      "before": "64fa1fb3564a4d2097830bd2000261d4e709a55e1a0dab9ae59661ed92b66be0",
+      "after": "b433427605a3850fbfe56bde8175b7e4c9039690fc91410a203d7809919d55f0"
+    },
+    {
+      "path": "/assets/czech-republic-wC-hEnfP.webp",
+      "before": "e6864653b474e9979f17707bebc30941252807e73bc84ba9162077d2a937c395",
+      "after": "d3dc83e093608109eb4458dca2e87999e917cd25d14bf4172dbb38f0842da2ba"
+    },
+    {
+      "path": "/assets/dominican-republic-wq5E4u9E.webp",
+      "before": "839c542992ac25a82ef3f9fe34567b9fcdd9f7ba673fe604c137eb2b5012fa26",
+      "after": "5e2167b4cfb59c21350eedb4a6ff9a5fa8e71966f8eadaba96bd988ad2d01244"
+    },
+    {
+      "path": "/assets/dominican-republic-gE48P3xG.webp",
+      "before": "a7ecd8fa628c33b241a8ae536cea29de1ba071e25d6f37b86bdaaf9f3a0dd25f",
+      "after": "3f65999fe2b766b47f2436ab9751f5728edca8d11a5eb15c29a60961e2d73d7b"
+    },
+    {
+      "path": "/assets/el-salvador-QjWC78Mh.webp",
+      "before": "c54d92f7d99cde5d51ed0e05e2b9ea7037cdcbfd5aedc4fd15c33fc089b23072",
+      "after": "2918e315191b798ca1cdeb3bbab18061e4258dc429eb6eaaa2ba85a811b54d7b"
+    },
+    {
+      "path": "/assets/el-salvador-CMCUVfXW.webp",
+      "before": "f61b880c1d9b9abaaefbd4714faa0672a2790800b41fb85dcec3afe8e95f452d",
+      "after": "e3ab85670358a2cbc6687b682120b4b37cfa8698c7f3c9351c09332f85826e66"
+    },
+    {
+      "path": "/assets/georgia-SeqJPs7S.webp",
+      "before": "6ea51a8adb3885048e7e9984691a2111d1c3303a2e4592b13173c0b1db56b2c5",
+      "after": "a64de0bdb94444a21a37ac3bb3a75d18094a740486ac57e9741a3986881a28f1"
+    },
+    {
+      "path": "/assets/georgia-HXQsv6jv.webp",
+      "before": "e760733b8194008a64d5f977425c4c7259b240768aca7b7de139d3278500b469",
+      "after": "b7840509254716ad43ea8d3a8d8e4abfd61005f945e3fa850d03530710e02320"
+    },
+    {
+      "path": "/assets/guatemala-CjrWv0gC.webp",
+      "before": "9ecabd4550bf648273be756156ae2891cc6c9526df8a2f6c2acb66d1d36888a7",
+      "after": "abed095ac107695bbf5ae04b4cd6d3e7a4f77bf29e638e62c29280ea02fa2f80"
+    },
+    {
+      "path": "/assets/guatemala-DkxoFCzb.webp",
+      "before": "771e12f50320be4bdab42600951eedd6677469fb44a4420f9c846e4dde2fc6c0",
+      "after": "41159e91ebfbb31e6ec521d27310a0e3d59bac707174abdbb6e674cf99fd996f"
+    },
+    {
+      "path": "/assets/hungary-D-5ep7Fh.webp",
+      "before": "90faf50aaaa18fca44d8e52d5a8131afc6fdb42eb279bbe2fb99b9e835813f23",
+      "after": "5691b92bcec6db0dbbaf13c92d535836239e193b317c4a70cb50d7c1704b4b0f"
+    },
+    {
+      "path": "/assets/hungary-BhnZNlvb.webp",
+      "before": "d146952292aeace53f3df952c921700991b9e7bfbd496a8c98accb318132342d",
+      "after": "2f976ecf477ed5c256b9eab26eb04c632b88327786bd1cd8848d8f7478070c2e"
+    },
+    {
+      "path": "/assets/india-CIGqjNI0.webp",
+      "before": "96b59d2b1e4b97b54b11f9b73f584152730b3f506314232da074b2b7d5c5f66c",
+      "after": "bc9ebd8d3779c76f94d90dd3175fddb235e759079f6545b329e3d239a3f07a9f"
+    },
+    {
+      "path": "/assets/india-CutD2fOA.webp",
+      "before": "d823ea4d93342d3b2217a338f700596ed1dbddb18c9102f94e31c309090dc6ac",
+      "after": "46032caaab5a137503091f69e3c59509d6cdca73c77f19197fd5bf3a95c4c49c"
+    },
+    {
+      "path": "/assets/japan-C0y9cz91.webp",
+      "before": "fa6db2051cf07b1839596e5086bcb019f2776f6451dda021ad9f332f3c3b0f43",
+      "after": "76843b9ba5c5200dab844ab8347e1a28f49b27f442c8b9cbd485949eb6a57749"
+    },
+    {
+      "path": "/assets/japan-BCUvZ3m7.webp",
+      "before": "3a691494182d89625205b28c028c8130c01ae54393cb9c20c2015fd525f1dbf1",
+      "after": "d091af0ceaff7159c2a659d72b8963fe22dffbb69e46423bdbe1d2ee1a23641d"
+    },
+    {
+      "path": "/assets/malta-DgPMtpxs.webp",
+      "before": "00783adaa03733ed6667793b6243d066523ddb741a4f4759e7b0faa16f3715de",
+      "after": "b1af6b2f7ed25a89577799070c0d58795297dfa3ae9b8c77ff83c1a6cc9f37c1"
+    },
+    {
+      "path": "/assets/malta-Bo0jJ-wI.webp",
+      "before": "1f4a182095229c3ebe4bea8868d6cacb9d6941194cbca8724c1203918810480f",
+      "after": "70f865f88e9eb3139e657d67cf9d5b9a2c92428db017071318c4a289107a19e6"
+    },
+    {
+      "path": "/assets/peru-B7QGQhLZ.webp",
+      "before": "188fde89c56a6f68fa554d54644fc7a8bc1f63398a9a8d48fb8b5707cf203872",
+      "after": "7fd4bef9909b822c179ebde463f0aecafd1ca2d754219244b35553871b1c0766"
+    },
+    {
+      "path": "/assets/peru-Cl5TFrUB.webp",
+      "before": "e4528057d222a685373125a5632d7e294081b5182afb21522351c9994dad4ce2",
+      "after": "9640ec0be4bdb9482ceab51307030b49d162ab7fd8b935944c1b41bf5e30333a"
+    },
+    {
+      "path": "/assets/poland-Dwuldk_k.webp",
+      "before": "6e9f09fb7cae8f18df64ada2d08c44b63aa8f28a6e8094c930dd07ae41324661",
+      "after": "3187ec0099d1e0061818c667ec337082938ee7fd5437e67020ca9178c68177ec"
+    },
+    {
+      "path": "/assets/poland-DTvIIFMc.webp",
+      "before": "968e8658bf263fd2ae6bb1409c5dd034ac82da28cbab30f300d30ca1fa3981d5",
+      "after": "81d89bccfdb68ec81daad14fe7c6741e245479a69ef06d0e451ae4decd319db1"
+    },
+    {
+      "path": "/assets/romania-BFUaLdzq.webp",
+      "before": "2cb46d01b478235473a810cb7561d4069110b0a6b72815354854d9d426a25e9e",
+      "after": "e618a53c8fc340db9c57714d504d7d8f54ee341e98767aa48ae34c026117a692"
+    },
+    {
+      "path": "/assets/romania-CeU5BslG.webp",
+      "before": "acbb3c350b2db4b27709c7c2928590b7d1a425e08fe28eda3acf7819efafb82e",
+      "after": "2b608aea08bab77ece4a693d8a7b1856d7baac4d04130a987a9906706cdb18a3"
+    },
+    {
+      "path": "/assets/south-africa-B6qYwsCs.webp",
+      "before": "5efca1307814aea47134516fa230092aee56ca52efe54d358053032bfe0d021c",
+      "after": "ee429443fa06f565030bcf1035761e3c376ca973f48550e85884ebecb287daaf"
+    },
+    {
+      "path": "/assets/south-africa-DlcCgLCn.webp",
+      "before": "d5e3e21380ad41ecd712deb4c4df75bcc565ecd9e8b95aea8803c424c5803905",
+      "after": "0959f934637b8e855c3ce42519d20ba09a30d03663df0066250f2285439b3319"
+    },
+    {
+      "path": "/assets/south-korea-Jk17OFvi.webp",
+      "before": "54de536d345b9210c37cb98d4c8f3ff34444731b79e2c00350c21467894cc3a0",
+      "after": "e1a0a8ef3ec44179cdf1bffcc7ffdc5f6c0bbde8f8ec91bece72907f60aa501c"
+    },
+    {
+      "path": "/assets/south-korea-E5VFG7tA.webp",
+      "before": "b999da468674592e3408293558fac80e11f4fdc8f70fd514d1a07554cff575ca",
+      "after": "777be754dfd0dabcc1fbef87c57a75bc8a9cc6fa42fdc11380b74d355262fb13"
+    },
+    {
+      "path": "/assets/sri-lanka-CnKAL_v3.webp",
+      "before": "d1c528f7647b453b439174dba6eb2f69c93f98fb3c542b37a92abc4ded3e89eb",
+      "after": "a803b867463ddef000f9ca3839dc77bded1d22f0e31383395001e0a1ceb00a00"
+    },
+    {
+      "path": "/assets/sri-lanka-BUeMlFnX.webp",
+      "before": "8993f7668f4da5bcd8f91ecadd76fdeae16e9d0ec10a1009e851bcaacba1e413",
+      "after": "2eb1a4a2d6f47aa9e1b6814adbf1ef2fbb2257c8fcb45a7d9cd913961c8334b6"
+    },
+    {
+      "path": "/assets/taiwan-OX1D4YgK.webp",
+      "before": "ad462e96d1365eec32906cdb06fdfc462878685b80df2ec15d79438c5bf421b5",
+      "after": "4e708149b12756d7a28fb99b15af2fa5cc4797bea5f42c56b8b1aa46903e0366"
+    },
+    {
+      "path": "/assets/taiwan-YsScncom.webp",
+      "before": "9123da4def78e91845bdd311fab85b0665a625bc5543e7ed363a5ef266a9f631",
+      "after": "3dc4adc2ddc5767f75537b0a038c97512c087499faff64b40df5adafe521da8e"
+    },
+    {
+      "path": "/assets/turkey-gOVqaplc.webp",
+      "before": "d7d739ab93997ed2916a4d5e3bd40d525f905be84f596545f42557b9d5de8799",
+      "after": "8234ba5a4a3ff05ac91538d61c6b7fc179576479a5eaf59810b45ec260c09437"
+    },
+    {
+      "path": "/assets/turkey-DIN4H-NQ.webp",
+      "before": "e74edcb29c49f33d0e044649753be441bc08d8a53a83ab5e39b0156fa62ee837",
+      "after": "f7dde04072fa23ad79ea7bfce9cc0e3c0124a7c177fa14abbfe6bc9fd6a977c1"
     }
-  ],
-  "parent": "9a62623de8536478037ea32b32185fb46ce11e4d"
+  ]
 }
