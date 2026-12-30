@@ -1,3 +1,5 @@
+import {keys,pilotCountries,matchTopic,topicPath,topicMeta} from './topics'
+import {CountryTopic,TopicLinks} from './components/CountryTopic'
 import samples from './data/sampleIndex.json';
 import {guideSearch} from './data/guideSearch';
 import { PricingPage } from './components/PricingPage';
@@ -673,6 +675,7 @@ function renderCountryPage(country: Country): RenderResult {
             {country.flag} Retire Early &amp; Live in {country.name}: Costs, Visas &amp; Guide
           </h1>
           <p className="mt-2 text-lg font-medium text-slate-700">{country.tagline}</p>
+          {pilotCountries.includes(id)&&<TopicLinks id={id}/>}
           <p className="mt-4 max-w-4xl text-base leading-relaxed text-slate-600">{country.overview}</p>
 
           <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3 lg:grid-cols-6">
@@ -1398,6 +1401,21 @@ export function render(url: string): RenderResult {
   }
 
   // Country routes: /country/<id>
+  const topic=matchTopic(cleanPath)
+  if(topic){
+    const country=COUNTRY_BY_ID.get(topic.id)
+    if(country){
+      const meta=topicMeta(topic.id,country.name,topic.key)
+      const html=renderToString(<SsrShell>
+        <a href={'/country/'+topic.id}>{country.name} overview</a>
+        <h1 className="text-3xl font-bold">{meta.heading}</h1>
+        <TopicLinks id={topic.id} active={topic.key}/>
+        <CountryTopic country={country} topic={topic.key}/>
+        <a href={'/dossier/'+topic.id}>Explore the {country.name} Master dossier</a>
+      </SsrShell>)
+      return {html,head:{...meta,ogImage:PUBLIC_SITE_ORIGIN+'/assets/og/countries/'+topic.id+'.jpg',ogImageWidth:'1200',ogImageHeight:'630',ogImageType:'image/jpeg',ogImageAlt:meta.heading}}
+    }
+  }
   const countryMatch = cleanPath.match(/^\/country\/([^/]+)$/i);
   if (countryMatch) {
     const id = decodeURIComponent(countryMatch[1]).trim().toLowerCase();
@@ -1467,6 +1485,10 @@ export function getPrerenderRoutes(): PrerenderRouteEntry[] {
   }
 
   for (const country of UNIQUE_COUNTRIES) {
+    if(pilotCountries.includes(country.id))for(const k of keys){
+      const urlPath=topicPath(country.id,k)
+      routes.push({urlPath,outputRelativeDir:urlPath.slice(1),writeFlatHtml:true})
+    }
     routes.push({
       urlPath: `/dossier/${country.id}`,
       outputRelativeDir: `dossier/${country.id}`,
@@ -1543,6 +1565,9 @@ export function generateSitemapXml(todayDate: string): string {
       country.lastVerified && /^\d{4}-\d{2}-\d{2}$/.test(country.lastVerified)
         ? country.lastVerified
         : todayDate;
+    if(pilotCountries.includes(country.id))for(const k of keys){
+      entries.push({loc:PUBLIC_SITE_ORIGIN+topicPath(country.id,k),lastmod:verifiedLastMod,changefreq:'monthly',priority:'0.7'})
+    }
     entries.push({
       loc: `${PUBLIC_SITE_ORIGIN}/dossier/${encodeURIComponent(country.id)}`,
       lastmod: verifiedLastMod,

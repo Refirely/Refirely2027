@@ -1,3 +1,7 @@
+import {matchTopic,keys,topics,topicPath,pilotCountries,type Topic} from '../topics'
+import {CountryTopic,TopicLinks} from './CountryTopic'
+import sampleIndex from '../data/sampleIndex.json'
+import {updatePageSeo} from '../utils/seo'
 import { ResidenceNotes } from './ResidenceNotes';
 import corrections from '../data/dossierCorrections.json';
 import fiveEditions from '../data/fiveEditions.json'
@@ -160,7 +164,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
       : null;
 
   // Active section tab
-  const [activeTab, setActiveTab] = useState<
+  const [activeTab, selectTab] = useState<
     | 'overview'
     | 'visa'
     | 'healthcare'
@@ -176,7 +180,35 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'cities'
     | 'community'
     | 'customised'
-  >('overview');
+  >(()=>matchTopic(location.pathname)?.tab??'overview');
+  const pilot=pilotCountries.includes(country.id)
+  const [topic,setTopic]=useState(()=>matchTopic(location.pathname)?.key)
+  useEffect(()=>{
+    function sync(){
+      const found=matchTopic(location.pathname)
+      if(found&&found.id!==country.id)return
+      selectTab(found?.tab??'overview')
+      setTopic(found?.key)
+    }
+    sync()
+    window.addEventListener('popstate',sync)
+    return ()=>window.removeEventListener('popstate',sync)
+  },[country.id])
+  useEffect(()=>{
+    if(pilot)updatePageSeo('country-detail',country,undefined,currentPersona)
+  },[country.id,topic,currentPersona])
+  function setActiveTab(tab:typeof activeTab,key?:Topic){
+    selectTab(tab)
+    if(!pilot)return
+    const next=key??keys.find(k=>topics[k].tab===tab&&tab!=='overview')
+    setTopic(next)
+    const path=next?topicPath(country.id,next):'/country/'+country.id
+    if(location.pathname!==path)history.pushState({...history.state,view:'country-detail',countryId:country.id},'',path+location.search)
+  }
+  function lens(k:'retirement'|'digital-nomad'){
+    if(pilot&&activeTab==='overview')setActiveTab('overview',k)
+    setCurrentPersona(k==='retirement'?'retiree':'nomad')
+  }
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';
   const [selectedBuyerNationality, setSelectedBuyerNationality] = useState<BuyerNationalityId>(() => {
@@ -206,7 +238,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
   const compared = isCountryCompared(country.id);
 
   const handleCopyCountryLink = () => {
-    const shareUrl = getFullCountryUrl(country.id);
+    const shareUrl = getFullCountryUrl(country.id)+(topic?'/'+topic:'');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
@@ -394,7 +426,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             <div className="inline-flex items-center p-1 bg-slate-100 rounded-2xl border border-slate-200/90 shadow-inner">
               <button
                 onClick={() => {
-                  setCurrentPersona('retiree');
+                  lens('retirement');
                   trackAnalyticsEvent('persona_switched', { persona: 'retiree', source: 'dossier_sticky' });
                 }}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -407,7 +439,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               </button>
               <button
                 onClick={() => {
-                  setCurrentPersona('nomad');
+                  lens('digital-nomad');
                   trackAnalyticsEvent('persona_switched', { persona: 'nomad', source: 'dossier_sticky' });
                 }}
                 className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
@@ -523,7 +555,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-extrabold tracking-tight text-white leading-tight drop-shadow-sm">
                         {country.name}{' '}
                         <span className="bg-gradient-to-r from-teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent">
-                          {currentPersona === 'nomad' ? 'Digital Nomad & Remote Hub' : 'Retirement Guide'}
+                          {topic ? topics[topic].label : currentPersona === 'nomad' ? 'Digital Nomad & Remote Hub' : 'Retirement Guide'}
                         </span>
                       </h1>
                     </div>
@@ -630,7 +662,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             {/* Seamlessly Merged Below Hero Photo: Animated 3D E-Book Dossier Showcase */}
             <CountryGuideOffer
               country={country}
-              pageCount={country.id==='portugal'?100:38}
+              pageCount={sampleIndex[country.id as keyof typeof sampleIndex]?.pages??(country.id==='portugal'?100:38)}
               variant="hero"
               onOpenEdition={() => openDossierPdfPage()}
               onOpenContents={() => openDossierPdfPage()}
@@ -738,6 +770,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
           >
             {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && ['visa','healthcare','finances'].includes(activeTab) &&
               <MemberNotes key={country.id+activeTab} id={country.id} topic={activeTab}/>}
+            {topic&&<CountryTopic country={country} topic={topic}/>}
             <ResidenceNotes id={country.id} tab={activeTab} />
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
             {activeTab === 'overview' && (
@@ -2404,6 +2437,11 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             </div>
           </div>
         </div>
+        {pilot&&<TopicLinks id={country.id} active={topic} go={k=>{
+          if(k==='retirement'||k==='digital-nomad')setCurrentPersona(k==='retirement'?'retiree':'nomad')
+          setActiveTab(topics[k].tab,k)
+          document.querySelector('main')?.scrollIntoView()
+        }}/>}
       </main>
     </div>
   );

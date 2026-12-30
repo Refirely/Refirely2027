@@ -1,3 +1,4 @@
+import {pilotCountries,keys,topicPath} from '../src/topics'
 import fs from 'fs';
 import path from 'path';
 import { INITIAL_COUNTRIES } from '../src/data/countries';
@@ -101,6 +102,9 @@ export function generateSitemapXml(todayDate: string): string {
       changefreq: 'monthly',
       priority: '0.7',
     });
+    if(pilotCountries.includes(id))for(const k of keys){
+      entries.push({loc:SITE_ORIGIN+topicPath(id,k),lastmod:verifiedLastMod,changefreq:'monthly',priority:'0.7'})
+    }
     entries.push({
       loc: `${SITE_ORIGIN}/country/${encodeURIComponent(id)}`,
       lastmod: verifiedLastMod,

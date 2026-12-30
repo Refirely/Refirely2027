@@ -165,7 +165,7 @@ async function main() {
   for (const route of routes) {
     const { html: renderedHtml, head } = render(route.urlPath);
     let pageHtml = injectHeadMetadata(originalTemplateHtml, head);
-    const match = /^\/(country|dossier)\/([a-z0-9-]+)$/.exec(route.urlPath);
+    const match = /^\/(country|dossier)\/([a-z0-9-]+)(?:\/[a-z-]+)?$/.exec(route.urlPath);
     const chunk = match ? (match[1] === 'country' ? 'CountryDossier' : 'CountryDossierPdfPage') : routeChunks[route.urlPath];
     const routeJs = chunk && assets.find(file => file.startsWith(chunk + '-') && file.endsWith('.js'));
     const cover = match && fs.existsSync(path.join(cwd,'src/assets/dossier-covers',match[2]+'.webp'))
@@ -178,7 +178,7 @@ async function main() {
     pageHtml = injectRootHtml(pageHtml, renderedHtml);
     writeRouteHtml(distDir, route, pageHtml);
 
-    if (route.urlPath.startsWith('/country/')) countryCount++;
+    if (/^\/country\/[^/]+$/.test(route.urlPath)) countryCount++;
     else if (route.urlPath.startsWith('/visa-check/')) visaCorridorCount++;
     else if (route.urlPath.startsWith('/expat/')) profileCount++;
   }

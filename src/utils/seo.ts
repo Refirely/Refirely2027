@@ -1,3 +1,4 @@
+import {matchTopic,topicMeta} from '../topics'
 import {articlePath} from '../components/GuideArticle';
 import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
@@ -328,6 +329,8 @@ async function updateStructuredDataJsonLd(
     return;
   }
   if (currentView === 'country-detail' && selectedCountry) {
+    const topic=matchTopic(location.pathname)
+    if(topic?.id===selectedCountry.id){scriptEl.textContent=JSON.stringify(topicMeta(topic.id,selectedCountry.name,topic.key).jsonLd);return}
     scriptEl.textContent = '{}';
     const {getCountryGastronomyProfile} = await import('../data/countryFoodAndGastronomy');
     if (revision !== schemaRevision || !scriptEl.isConnected) return;
@@ -1017,6 +1020,8 @@ export function updatePageSeo(
       : '';
     keywords = `digital nomad ${selectedCountry.name}, ${selectedCountry.name} monthly cash burn, ${selectedCountry.name} digital nomad visa, ${dnvName}, ${selectedCountry.name} internet speed Mbps, coworking in ${selectedCountry.name}, retire in ${selectedCountry.name}, ${selectedCountry.name} retirement visa, ${visaName}, ${selectedCountry.name} cost of living, ${selectedCountry.name} housing rent costs, ${selectedCountry.name} furnished apartment rent, ${selectedCountry.name} food and gastronomy, ${selectedCountry.name} expat healthcare, ReFirely ${selectedCountry.name}${thailandKeywords}`;
     canonicalUrl = `${origin}/country/${encodeURIComponent(selectedCountry.id)}`;
+    const topic=matchTopic(location.pathname)
+    if(topic?.id===selectedCountry.id)({title,description,canonicalUrl}=topicMeta(topic.id,selectedCountry.name,topic.key))
     ogUrl = canonicalUrl;
     activeImage = `${origin}/assets/og/countries/${encodeURIComponent(selectedCountry.id)}.jpg`;
     activeImageType = 'image/jpeg';
