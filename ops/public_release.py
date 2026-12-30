@@ -79,7 +79,9 @@ def check_live(changes):
 
 def deploy(spec, changes):
     old = spec['baseline']
-    require(api.current() == old, 'Stale baseline, review current Hosting version')
+    current = api.current()
+    print('Current Hosting version', current, flush=True)
+    require(current == old, 'Stale baseline, review current Hosting version')
     config = api.request(old)['config']
     files, uploads = plan(api.inventory(old), changes)
     print('Baseline', old, len(files), 'files', flush=True)
