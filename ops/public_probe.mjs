@@ -140,7 +140,7 @@ try{
       return r.fulfill({response:res,json:body})
     })()
   }
-  const file=u.pathname==='/'?'/index.html':u.pathname
+  const file=paths.has(u.pathname+'.html')?u.pathname+'.html':u.pathname==='/'?'/index.html':u.pathname
   if(process.env.OVERLAY&&u.hostname==='refirely.com'&&paths.has(file)){
    pending.delete(file)
    return r.fulfill({path:process.env.OVERLAY+file})
@@ -158,6 +158,31 @@ try{
      assert(!body.includes('Something went wrong'))
      if(q==='thai'||q==='Bangkok')assert(body.includes('Thailand'))
      if(q==='Portugal')assert(body.includes(q))
+   }
+ }
+ if(artPaths.includes('/sitemap.xml')){
+   const routes=artPaths.filter(p=>p.startsWith('/country/')&&p.split('/').length===4)
+   assert.equal(routes.length,50)
+   if(width===390){
+     for(const file of artPaths.filter(f=>f.endsWith('.html')||f.endsWith('.xml'))){
+       const url='https://refirely.com'+file.replace(/\.html$/,'')
+       const html=process.env.OVERLAY?readFileSync(process.env.OVERLAY+file,'utf8'):await (await p.request.get(url)).text()
+       if(file.endsWith('.xml'))for(const route of routes)assert(html.includes('<loc>https://refirely.com'+route.slice(0,-5)+'</loc>'))
+       else{
+         assert(html.includes('id="canonical-link" href="'+url+'"'))
+         assert(html.includes('aria-label="Country topics"'))
+         if(routes.includes(file))assert(html.includes('data-country-topic="'+url.split('/').pop()+'"'))
+       }
+       pending.delete(file)
+     }
+   }
+   for(const path of routes.filter(x=>x.includes('/thailand/'))){
+     const url='https://refirely.com'+path.slice(0,-5)
+     await p.goto(url,{waitUntil:'domcontentloaded'})
+     await p.locator('nav[aria-label="Country topics"]').first().waitFor()
+     await p.waitForFunction(()=>document.querySelector('header button')&&document.querySelector('[data-country-topic]'))
+     assert.equal(p.url(),url)
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    }
  }
  const home=await p.goto('https://refirely.com/',{waitUntil:'domcontentloaded'})

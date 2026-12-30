@@ -1,5 +1,6 @@
 """Apply reviewed public file changes on top of an exact Firebase Hosting version."""
 import gzip
+import topic_release as topics
 import hashlib
 import json
 import os
@@ -19,7 +20,7 @@ sha = lambda data: hashlib.sha256(data).hexdigest()
 
 def fetch(path, fresh=False):
     # Firebase serves these two stored HTML files at clean URLs. Keep redirects disabled.
-    if path in ("/plan/thailand.html", "/dossier/thailand.html"):
+    if path in topics.pages or path in {"/country/"+i+".html" for i in topics.ids} or path in ("/plan/thailand.html", "/dossier/thailand.html"):
         path = path[:-5]
     if fresh:
         path += '?rf_verify=' + str(time.time_ns())
@@ -44,6 +45,20 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
+    if spec.get('scope')=='topics50':
+        original={}
+        def get(p):
+            raw=fetch(p)
+            original[p+'.html' if p.startswith('/country/') else p]=raw
+            return raw
+        output=topics.build(get)
+        expected={e['path']:(e['before'],e['after']) for e in spec['changes']}
+        require(len(expected)==len(spec['changes'])==63 and set(output)-set(original)==topics.pages,'Topic scope')
+        for p,data in output.items():
+            require(expected.get(p)==(sha(original[p]) if p in original else None,sha(data)), 'Stale topic input or output '+p)
+            if p.endswith('.js'):
+                subprocess.run(['node','--input-type=module','--check'],input=data,check=True)
+        return output
     changes = {}
     for entry in spec['changes']:
         path = entry['path']
@@ -83,7 +98,7 @@ def prepare(spec):
 
 
 def plan(original, changes, additions=frozenset()):
-    require(additions <= PUBLIC_ART.keys() and additions <= changes.keys()
+    require(additions <= (PUBLIC_ART.keys() | topics.pages) and additions <= changes.keys()
             and not additions.intersection(original), 'Unexpected new file or collision')
     require({'/index.html', '/sitemap.xml', *(changes.keys() - additions)} <= original.keys(), 'Missing baseline file')
     files = original.copy()
