@@ -1,17 +1,28 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/576e1dd489e03160",
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/ac445bcdf647c3f7",
   "changes": [
     {
-      "path": "/assets/chile-card-v1.webp",
-      "before": "e686112a355bb78f5b333697fdb39a6d732e646fe123cd4671b9ed342b97a264",
-      "after": "30065192df404e6ed1fdecd659991fc33fc3e35e184c870338d1b4378b0f7071"
+      "path": "/assets/AppContext-Cp5wZ4-j.js",
+      "before": "067867f651d45821aa811780e543bcd3663abc1bb90533d05d1cc20c4d01b75e",
+      "after": "1ddd92952fcc9fc055fe5013e5188d86bba39786b99b975cac8aadd26f7c1756",
+      "replace": [
+        [
+          "if(ao.trim()){let t=ao.trim().toLowerCase(),n=ot(e);if(!(e.name.toLowerCase().includes(t)||e.capital.toLowerCase().includes(t)||e.region.toLowerCase().includes(t)||e.tagline.toLowerCase().includes(t)||e.overview.toLowerCase().includes(t)||e.climate.category.toLowerCase().includes(t)||e.climate.bestMonths.toLowerCase().includes(t)||e.visa.retirementVisaName.toLowerCase().includes(t)||e.visa.pathwayToPR.toLowerCase().includes(t)||e.visa.taxStatus.toLowerCase().includes(t)||e.visa.keyRequirements.some(e=>e.toLowerCase().includes(t))||e.topCities.some(e=>e.name.toLowerCase().includes(t)||e.vibe.toLowerCase().includes(t))||n.remoteWorkVisaName.toLowerCase().includes(t)||n.remoteWorkVisaDetails.toLowerCase().includes(t)||n.creatorVibe.toLowerCase().includes(t)||n.coworkingDensity.toLowerCase().includes(t)||n.cafeWorkCulture.toLowerCase().includes(t)||n.topNomadCities.some(e=>e.toLowerCase().includes(t))))return!1}return!(!an(e,so)||ho<3500&&e.costOfLiving.monthlyBudgetSingleUSD>ho||_o!==`All`&&e.climate.category!==_o||e.visa.difficultyRating>ns||is<3500&&e.visa.minimumIncomeUSD>is)}).sort((e,t)=>{if(ao.trim()){let n=ao.trim().toLowerCase(),r=e=>{let t=e.name.toLowerCase();if(t===n)return 5;if(t.startsWith(n))return 4;if(t.includes(n))return 3;let r=ot(e);return e.capital.toLowerCase().includes(n)||e.topCities.some(e=>e.name.toLowerCase().includes(n))||r.topNomadCities.some(e=>e.toLowerCase().includes(n))?2:1},i=r(t)-r(e);",
+          "if(ao.trim()){let t=ao.trim().toLowerCase(),n=ot(e);if(!(String(e.name??\"\").toLowerCase().includes(t)||String(e.capital??\"\").toLowerCase().includes(t)||String(e.region??\"\").toLowerCase().includes(t)||String(e.tagline??\"\").toLowerCase().includes(t)||String(e.overview??\"\").toLowerCase().includes(t)||String(e.climate.category??\"\").toLowerCase().includes(t)||String(e.climate.bestMonths??\"\").toLowerCase().includes(t)||String(e.visa.retirementVisaName??\"\").toLowerCase().includes(t)||String(e.visa.pathwayToPR??\"\").toLowerCase().includes(t)||String(e.visa.taxStatus??\"\").toLowerCase().includes(t)||(Array.isArray(e.visa.keyRequirements)?e.visa.keyRequirements:[]).some(e=>String(e??\"\").toLowerCase().includes(t))||(Array.isArray(e.topCities)?e.topCities:[]).some(e=>String(e.name??\"\").toLowerCase().includes(t)||String(e.vibe??\"\").toLowerCase().includes(t))||String(n.remoteWorkVisaName??\"\").toLowerCase().includes(t)||String(n.remoteWorkVisaDetails??\"\").toLowerCase().includes(t)||String(n.creatorVibe??\"\").toLowerCase().includes(t)||String(n.coworkingDensity??\"\").toLowerCase().includes(t)||String(n.cafeWorkCulture??\"\").toLowerCase().includes(t)||(Array.isArray(n.topNomadCities)?n.topNomadCities:[]).some(e=>String(e??\"\").toLowerCase().includes(t))))return!1}return!(!an(e,so)||ho<3500&&e.costOfLiving.monthlyBudgetSingleUSD>ho||_o!==`All`&&e.climate.category!==_o||e.visa.difficultyRating>ns||is<3500&&e.visa.minimumIncomeUSD>is)}).sort((e,t)=>{if(ao.trim()){let n=ao.trim().toLowerCase(),r=e=>{let t=String(e.name??\"\").toLowerCase();if(t===n)return 5;if(t.startsWith(n))return 4;if(t.includes(n))return 3;let r=ot(e);return String(e.capital??\"\").toLowerCase().includes(n)||(Array.isArray(e.topCities)?e.topCities:[]).some(e=>String(e.name??\"\").toLowerCase().includes(n))||(Array.isArray(r.topNomadCities)?r.topNomadCities:[]).some(e=>String(e??\"\").toLowerCase().includes(n))?2:1},i=r(t)-r(e);"
+        ]
+      ]
     },
     {
-      "path": "/assets/chile-hero-v1.webp",
-      "before": "9eebe38b1d00980e868e1090652287054cb9bad905acfa816dcabbbe9d2b6741",
-      "after": "3a99dfeb7607c079d40e3a47506be481ac1957edb9c3028bc80a16018323e47c"
+      "path": "/assets/DirectoryExplorer-uZso0kC8.js",
+      "before": "f7d678e135c33e285d15802ac6487df20c863c7cbcf041684eb8f207bf10ba5c",
+      "after": "b3de91b38346ec75a297456bd51deadbb62047a2ee40b78ed88d6e5ca5415a83",
+      "replace": [
+        [
+          "topCities.find(t=>t.name.toLowerCase().includes(e)),d=i.topNomadCities.find(t=>t.toLowerCase().includes(e));t.capital.toLowerCase().includes(e)?(o=2,_=`Capital: ${t.capital}`):n?(o=2,_=`Hub: ${n.name}`):d?(o=2,_=`",
+          "topCities.find(t=>String(t.name??\"\").toLowerCase().includes(e)),d=(Array.isArray(i.topNomadCities)?i.topNomadCities:[]).find(t=>String(t??\"\").toLowerCase().includes(e));String(t.capital??\"\").toLowerCase().includes(e)?(o=2,_=`Capital: ${t.capital}`):n?(o=2,_=`Hub: ${n.name}`):d?(o=2,_=`"
+        ]
+      ]
     }
-  ],
-  "parent": "7b57fbdf9802fb979d7d087aea2ca42f81a3aff4"
+  ]
 }
