@@ -1,0 +1,27 @@
+name: Read-only country cover inventory
+on:
+  push:
+    branches: [review/country-cover-rollout]
+    paths: ['ops/cover-rollout/audit.mjs','.github/workflows/country-cover-audit.yml']
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install isolated browser dependency
+        run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - name: Audit rendered public image paths and hashes, without writing to Firebase
+        run: |
+          cp ops/cover-rollout/audit.mjs "$RUNNER_TEMP/"
+          node "$RUNNER_TEMP/audit.mjs"
+      - name: Retain exact public image manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: cover-audit-manifest
+          path: cover-audit.json
+          retention-days: 7
