@@ -1,111 +1,16 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/638cb2fc8ae57cca",
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/576e1dd489e03160",
   "changes": [
     {
-      "path": "/sample-pages/chile/1.webp",
-      "before": null,
-      "after": "5c05bf60562cad144896ef0ef83e666a2562104ebe7902e0be3d2cf569fd8ee0"
-    },
-    {
-      "path": "/sample-pages/chile/2.webp",
-      "before": null,
-      "after": "e1e502044d3894d2066fd99c58a19512fbab82cdca4fe5090515217c0e96d502"
-    },
-    {
-      "path": "/sample-pages/chile/3.webp",
-      "before": null,
-      "after": "970cd4a147f5350058eceb91e8211139a305285d278dc702273a6c9fe8563868"
-    },
-    {
-      "path": "/sample-pages/chile/4.webp",
-      "before": null,
-      "after": "8c39062eaffc9f3be351dd00f61400e07d7e1b2a475700ca9ebf7e4cbf2eb0de"
-    },
-    {
-      "path": "/sample-pages/chile/5.webp",
-      "before": null,
-      "after": "8498444f2b522708b85a24e975e98a09b45f241aabfb394a6972c14c29c883d7"
-    },
-    {
-      "path": "/sample-pages/chile/6.webp",
-      "before": null,
-      "after": "c3ed16f85a3328d493511ca2d463592dc704202c497a5c9edc3b5d95d24b9444"
-    },
-    {
       "path": "/assets/chile-card-v1.webp",
-      "before": null,
-      "after": "e686112a355bb78f5b333697fdb39a6d732e646fe123cd4671b9ed342b97a264"
+      "before": "e686112a355bb78f5b333697fdb39a6d732e646fe123cd4671b9ed342b97a264",
+      "after": "30065192df404e6ed1fdecd659991fc33fc3e35e184c870338d1b4378b0f7071"
     },
     {
       "path": "/assets/chile-hero-v1.webp",
-      "before": null,
-      "after": "9eebe38b1d00980e868e1090652287054cb9bad905acfa816dcabbbe9d2b6741"
-    },
-    {
-      "path": "/assets/CountryDossierPdfPage-H99drore.js",
-      "before": "1988a78cd0ead6e53644e703d7a699ea964b7e1892244708e4893b31cfc40a3b",
-      "after": "9026ef430754c5a30e2af8061915f78a395e505a87814a8cf8acbec22a26665a",
-      "replace": [
-        [
-          "\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/DossiersStorefrontPage-B9IsuBho.js",
-      "before": "2cda53361bdcbfe17d6d578da679dd6f583bd7bb3640c698c7d5fc36f2a79a75",
-      "after": "614b61555357cff421f9442cdb159b06ceec9abbb8cbf9d41b1df22fcba907ff",
-      "replace": [
-        [
-          "\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/PortugalOffer-BBEvwggG.js",
-      "before": "c369b244d4c4e40888be1523c1093c685f2d59b666a4cd04a5258eab3f7c7c47",
-      "after": "3d0e3cb0d2067c23ddcf494d00d2b845094511ae63a8fd64c51f792b5fd033d9",
-      "replace": [
-        [
-          "\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/index-CgjIZ5UD.js",
-      "before": "d405bf6ff94a5a0c327d97ff47e382ea8025c7cefc9a898626979b0c17cfe5aa",
-      "after": "b9be4faec92ebb16da021922612ea3b835b1c389c758fbbc6c80a5ab25f61225",
-      "replace": [
-        [
-          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},",
-          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},"
-        ]
-      ]
+      "before": "9eebe38b1d00980e868e1090652287054cb9bad905acfa816dcabbbe9d2b6741",
+      "after": "3a99dfeb7607c079d40e3a47506be481ac1957edb9c3028bc80a16018323e47c"
     }
-  ],
-  "parent": "d4de577b10f51d2ac3c3cc6dbea8861f1a72ca2d"
+  ]
 }

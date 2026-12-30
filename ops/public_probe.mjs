@@ -112,7 +112,9 @@ async function verifyCoverRollout(browser,pendingPaths){
  }
 }
 
-const chileGallery=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/chile/1.webp')
+const artPaths=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path).sort()
+const chileArt=JSON.stringify(artPaths)===JSON.stringify(['/assets/chile-card-v1.webp','/assets/chile-hero-v1.webp'])
+const chileGallery=chileArt||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/chile/1.webp')
 const withParaguay=chileGallery||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
 const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
 const pending=new Set(paths)
@@ -126,7 +128,7 @@ try{
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
   if(!['refirely.com','commerce-live-api-795180907285.asia-south1.run.app','flagcdn.com'].includes(u.hostname)||r.request().method()!=='GET')return r.abort()
-  if(chileGallery && u.hostname==='commerce-live-api-795180907285.asia-south1.run.app' && u.pathname==='/api/catalog'){
+  if(chileGallery && !chileArt && u.hostname==='commerce-live-api-795180907285.asia-south1.run.app' && u.pathname==='/api/catalog'){
     return (async()=>{
       const res=await r.fetch()
       assert(res.ok())
@@ -197,6 +199,12 @@ try{
    await collection.scrollIntoViewIfNeeded()
    await collection.evaluate(img=>img.decode())
    assert((await collection.getAttribute('src')).includes('/assets/'+country+'-hero-v1.webp'))
+   if(chileArt&&country==='chile'){
+    for(const img of [collection,p.locator('main img[alt$="Dossier Cover"]').first()]){
+     await img.evaluate(i=>i.decode())
+     assert.deepEqual(await img.evaluate(i=>[new URL(i.currentSrc).pathname,i.naturalWidth,i.naturalHeight,i.clientWidth>0&&i.clientHeight>0]),['/assets/chile-hero-v1.webp',880,440,true])
+    }
+   }
    for(const n of [3,4,5,6,1,2]){
     await p.waitForFunction(([id,n])=>document.querySelector('#inside-guide .sheet32 img')?.src.endsWith('/'+id+'/'+n+'.webp'),[country,n])
     await sample.evaluate(img=>img.decode())
@@ -228,6 +236,10 @@ try{
   const cover=p.locator('img[src*="chile-card-v1"]').first()
   await cover.scrollIntoViewIfNeeded()
   await cover.evaluate(img=>img.decode())
+  if(chileArt){
+   assert.deepEqual(await cover.evaluate(i=>[i.naturalWidth,i.naturalHeight,i.clientWidth>0&&i.clientHeight>0]),[384,192,true])
+   assert(await cover.locator('xpath=ancestor::article').locator('h3 img').count()===1)
+  }
   await search.fill('')
   await p.waitForFunction(()=>document.querySelectorAll('.info31 h3').length>=24)
  }
@@ -269,6 +281,7 @@ try{
  }
  await p.close()
  }
- await verifyCoverRollout(b,pending)
+ // Chile-only artwork uses the four-width Chile checks above instead of the historical 20-country manifest.
+ if(!chileArt) await verifyCoverRollout(b,pending)
  assert.deepEqual([...pending],[], 'Extend browser coverage for every changed file')
 }finally{await b.close()}
