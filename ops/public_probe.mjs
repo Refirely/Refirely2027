@@ -5,7 +5,7 @@ const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-up
 const pending=new Set(paths)
 const b=await chromium.launch({channel:'chrome'})
 try{
- for(const width of [360,768,1366]){
+ for(const width of [360,390,768,1366]){
  const p=await b.newPage({serviceWorkers:'block',viewport:{width,height:880}})
  p.setDefaultTimeout(18000)
  const errors=[]
@@ -39,10 +39,20 @@ try{
  await ptContents.waitFor()
  const dismissCookies=p.getByRole('button',{name:'Decline',exact:true})
  if(await dismissCookies.isVisible())await dismissCookies.click()
+ // Wait for asynchronous stylesheet and entrance animation to settle.
+ // CSS min-block-size is exact; allow 0.01px for DOMRect floating-point rounding only.
+ await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))})
+ await p.waitForFunction(()=>{
+  const el=document.querySelector('nav[aria-label="Dossier navigation"] a[href="#portugal-offer"]')
+  if(!el)return false
+  const r=el.getBoundingClientRect()
+  return parseFloat(getComputedStyle(el).minBlockSize)>=44&&r.height>=43.99&&r.y>=0&&r.bottom<innerHeight
+ })
  const ptLinkRect=await ptLink.boundingBox(), ptSampleRect=await ptSample.boundingBox(), ptContentsRect=await ptContents.boundingBox()
- assert(ptLinkRect&&ptLinkRect.height>=44&&ptLinkRect.y+ptLinkRect.height<880,'Portugal offer link must be a visible 44px tap target')
+ assert(ptLinkRect&&ptLinkRect.height>=43.99&&ptLinkRect.y>=0&&ptLinkRect.y+ptLinkRect.height<880,'Portugal offer link must be a visible 44px tap target')
+ assert(await ptLink.evaluate(el=>parseFloat(getComputedStyle(el).minBlockSize)>=44))
  assert(ptSampleRect&&ptSampleRect.height>=44&&ptContentsRect&&ptContentsRect.height>=44)
- if(width===360)assert(Math.abs(ptSampleRect.y-ptContentsRect.y)<2,'Portugal sample controls should share mobile row')
+ if(width===360||width===390)assert(Math.abs(ptSampleRect.y-ptContentsRect.y)<2,'Portugal sample controls should share mobile row')
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Portugal width overflow')
  await ptLink.click()
  assert.equal(new URL(p.url()).hash,'#portugal-offer')

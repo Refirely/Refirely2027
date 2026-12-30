@@ -1,6 +1,6 @@
 {
   "mode": "verify",
-  "baseline": "sites/refirely2026/versions/0a868e2c41dd55b9",
+  "baseline": "sites/refirely2026/versions/21d200d50cf2c38f",
   "changes": [
     {
       "path": "/assets/CountryDossierPdfPage-BVdtNvVE.css",
@@ -15,4 +15,3 @@
     }
   ]
 }
-
