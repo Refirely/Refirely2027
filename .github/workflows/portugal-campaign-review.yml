@@ -18,7 +18,7 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
       - name: Preview production stylesheet overlay without writing to production
         env:
-          HOSTING_BASELINE: sites/refirely2026/versions/0a868e2c41dd55b9
+          HOSTING_BASELINE: sites/refirely2026/versions/21d200d50cf2c38f
         run: |
           cp ops/portugal-campaign/preview.mjs "$RUNNER_TEMP/portugal-campaign-preview.mjs"
           node "$RUNNER_TEMP/portugal-campaign-preview.mjs"
