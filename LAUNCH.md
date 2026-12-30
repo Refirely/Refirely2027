@@ -427,3 +427,9 @@ Final Firebase build index-D82myjlP.js verified on all 12 route checks. Signed-o
 ## 2026-12-26 • Colombia, Malaysia and Greece v2.8
 
 Firebase country pages verified on apex and www. Three private Masters and six companions passed 34-section checks. [Review, source limits and persona proposal](ops/colombia-malaysia-greece.md). Sales withheld pending evidence and approval.
+
+## 2026-12-30 • Portugal campaign mobile conversion update
+
+- Public Portugal-only CSS overlay staged in `review/portugal-campaign-mobile` at `7714ab5c1f1b819e385a9971548d6a8ee5ba64a7`. Read-only run 52658732437 passed 360, 390, 768 and 1366 px checks, Portugal purchase/sample controls and unchanged Thailand regression. No checkout, price, ads, auth or private content changes.
+- Protected verify `f02256898ed7af8aa239f466dedb555e1cdc8884` (run 52659001880) passed public parity and owner approval, but stopped before any publication because the recorded Hosting version was stale. Console showed a newer Thailand search-description/offer-visibility release. The exact version must be obtained and request regenerated from current bytes before proceeding.
+- Diagnostic verify `e7dec2a1077cc3553bf739d4f1dc81e37ea9c27f` (run 52660468106) logs the current version, retaining the same strict equality guard and owner approval. This is verification only; no live Portugal update until a matching successful protected verify and separately approved publish.
