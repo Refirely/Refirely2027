@@ -53,6 +53,16 @@ async function inspect(width,patched,country='portugal'){
     await sample.waitFor(); await contents.waitFor();
     const decline=p.getByRole('button',{name:'Decline',exact:true});
     if(await decline.isVisible())await decline.click();
+    // Wait for stylesheet/layout and entrance motion to settle before evaluating tap targets.
+    await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});
+    if(country==='portugal'&&patched){
+      await p.waitForFunction(()=>{
+        const a=document.querySelector('nav[aria-label="Dossier navigation"] a[href="#portugal-offer"]');
+        if(!a)return false;
+        const r=a.getBoundingClientRect();
+        return r.height>=44&&r.y>=0&&r.bottom<innerHeight;
+      });
+    }
     const link=await priceLink.boundingBox();
     const offerBox=await offer.boundingBox();
     const sampleBox=await sample.boundingBox();
@@ -61,6 +71,7 @@ async function inspect(width,patched,country='portugal'){
     const background=await priceLink.evaluate(e=>getComputedStyle(e).backgroundImage);
     const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);
     const row={width,patched,country,label,linkHeight:link?.height,linkY:link?.y,offerY:offerBox?.y,previewY:sampleBox?.y,previewHeight:sampleBox?.height,contentsHeight:contentsBox?.height,sideBySide:Math.abs((sampleBox?.y??-1000)-(contentsBox?.y??1000))<2,overflow,background,served};
+    console.log(JSON.stringify(row));
     if(country==='portugal'){
       assert.match(label,/Portugal Master/);
       assert.match(label,/109/);
@@ -80,7 +91,6 @@ async function inspect(width,patched,country='portugal'){
       }
       await p.screenshot({path:dir+'/portugal-'+width+'-'+(patched?'candidate':'before')+'.png'});
     }
-    console.log(JSON.stringify(row));
     return row;
   }finally{await p.close()}
 }
