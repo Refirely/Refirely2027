@@ -89,7 +89,7 @@ try {
  }
  const assetList=[];
  for(const [path,name] of paths){
-  const resp=await fetch(origin+path,{redirect:'error'});assert(resp.ok(),path);
+  const resp=await fetch(origin+path,{redirect:'error'});assert(resp.ok,path);
   assert.match(resp.headers.get('content-type')||'',/image\/webp/i);
   const data=Buffer.from(await resp.arrayBuffer());
   const [width,height]=webpSize(data);
