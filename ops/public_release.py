@@ -18,6 +18,9 @@ sha = lambda data: hashlib.sha256(data).hexdigest()
 
 
 def fetch(path):
+    # Firebase serves these two stored HTML files at clean URLs. Keep redirects disabled.
+    if path in ("/plan/thailand.html", "/dossier/thailand.html"):
+        path = path[:-5]
     with api.opener.open(origin + path, timeout=30) as response:
         require(response.status == 200, 'Missing public file')
         return response.read()
@@ -73,7 +76,7 @@ def promote(version, message):
 def check_live(changes):
     for path, expected in changes.items():
         require(fetch(path) == expected, 'Live mismatch ' + path)
-    subprocess.run(['node', os.environ['PROBE']], check=True, timeout=100,
+    subprocess.run(['node', os.environ['PROBE']], check=True, timeout=240,
                    env={k: os.environ[k] for k in ('HOME', 'PATH')})
 
 

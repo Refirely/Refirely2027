@@ -584,3 +584,6 @@ Published sitemap.xml with 526 canonical URLs (209 country, 209 dossier, 84 visa
 ### App branding update
 - Published versioned flame-and-wing mobile emblem for browser, iOS and Android including separate maskable icons. Live manifest, 10 icon paths and 3 page heads verified. Preserve public/app-icons and site.webmanifest in future releases. Existing devices may cache old launcher icons.
 - Thailand Ads review updated for conditional ₹300–₹500 daily range subject to prior ₹2,100 total cap. No spend change made while campaign pending.
+
+## Phase 10 • 30 December 2026
+Protected verification request against 31ff2dc061111a6e. Limit edits to the Thailand guide title, planning-page navigation and CTA, and four persona event labels. The global source field was appearing as an acquisition channel. Local clean URL overlay passed 360/390/768/1366 with outbound analytics and writes blocked. Allow 240 seconds for the expanded browser suite. Eleven release tests passed. No commerce edits. Payment reconciliation still needs merchant confirmation. Publication pending protected checks.

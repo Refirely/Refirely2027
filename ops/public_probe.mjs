@@ -13,13 +13,29 @@ try{
  await p.route('**/*',r=>{
   const u=new URL(r.request().url())
   if(!['refirely.com','commerce-live-api-795180907285.asia-south1.run.app','flagcdn.com'].includes(u.hostname)||r.request().method()!=='GET')return r.abort()
-  const file=u.pathname==='/'?'/index.html':u.pathname
+  const file=u.pathname==='/'?'/index.html':paths.has(u.pathname+'.html')?u.pathname+'.html':u.pathname
   if(process.env.OVERLAY&&u.hostname==='refirely.com'&&paths.has(file)){
    pending.delete(file)
    return r.fulfill({path:process.env.OVERLAY+file})
   }
   return r.continue()
  })
+ const thPlan=await p.goto('https://refirely.com/plan/thailand',{waitUntil:'domcontentloaded'})
+ assert(thPlan.ok())
+ const buy=p.locator('a.buy').first()
+ assert.equal(await buy.innerText(),'Review price & buy →')
+ assert.equal(await p.locator('footer a[href="/country/thailand"]').count(),1)
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+ const responsePromise=p.waitForResponse(r=>new URL(r.url()).pathname==='/dossier/thailand')
+ await buy.click()
+ assert((await (await responsePromise).text()).includes('<title>Thailand Retirement &amp; Relocation Guide PDF | ReFIREly</title>'))
+ await p.locator('#thailand-offer').waitFor()
+ assert.equal(new URL(p.url()).hash,'#thailand-offer')
+ await p.goto('https://refirely.com/country/thailand',{waitUntil:'domcontentloaded'})
+ const code=await p.evaluate(async()=>await (await fetch('/assets/CountryDossier-DYQrAJKz.js')).text())
+ assert.equal(code.split('interaction_location:`dossier_sticky`').length,5)
+ assert(!code.includes('source:`dossier_sticky`'))
+ await p.locator('h1:visible').first().waitFor()
  const home=await p.goto('https://refirely.com/',{waitUntil:'domcontentloaded'})
  assert(home.ok())
  await p.locator('h1:visible').first().waitFor()

@@ -12,6 +12,20 @@ entry = dict(path=path, before=p.sha(b'first'), after=p.sha(b'updated'), replace
 spec = dict(mode='publish', baseline=old, parent='abc', changes=[entry])
 
 
+class CleanUrls(unittest.TestCase):
+    def test_thailand_clean_urls_only(self):
+        with patch.object(p.api.opener, 'open') as op:
+            response = op.return_value.__enter__.return_value
+            response.status = 200
+            response.read.return_value = b'html'
+            for path, target in [('/plan/thailand.html', '/plan/thailand'),
+                                 ('/dossier/thailand.html', '/dossier/thailand'),
+                                 ('/index.html', '/index.html'),
+                                 ('/other.html', '/other.html')]:
+                self.assertEqual(p.fetch(path), b'html')
+                op.assert_called_with(p.origin + target, timeout=30)
+
+
 class Release(unittest.TestCase):
     def setUp(self):
         self.api = Mock(site='sites/refirely2026')
