@@ -140,7 +140,19 @@ def deploy(spec, changes):
     print('Current Hosting version', current, flush=True)
     require(current == old, 'Stale baseline, review current Hosting version')
     config = api.request(old)['config']
-    files, uploads = plan(api.inventory(old), changes, {e['path'] for e in spec['changes'] if e['before'] is None})
+    original = api.inventory(old)
+    planned = changes.copy()
+    if spec.get('overviewAliases'):
+        require(spec.get('scope')=='topics50', 'Invalid alias scope')
+        prior = {entry['path']:entry['before'] for entry in spec['changes']}
+        for country in topics.ids:
+            base = '/country/' + country
+            primary, alias = base+'.html', base+'/index.html'
+            require(alias in original and primary in original and alias not in planned, 'Missing overview pair '+base)
+            require(sha(fetch(base+'/')) == prior[primary], 'Distinct overview content '+base)
+            planned[alias] = changes[primary]
+        print('Validated ten matching overview pairs',flush=True)
+    files, uploads = plan(original, planned, {e['path'] for e in spec['changes'] if e['before'] is None})
     print('Baseline', old, len(files), 'files', flush=True)
     if spec['mode'] == 'verify':
         print('Verified only. No deployment.')
@@ -168,6 +180,10 @@ def deploy(spec, changes):
             require(api.current() == new, 'Unexpected release')
             try:
                 check_live(changes, previous, deadline)
+                if spec.get('overviewAliases'):
+                    for country in topics.ids:
+                        base = '/country/'+country
+                        require(fetch(base+'/') == changes[base+'.html'], 'Overview alias mismatch '+base)
                 require(api.current() == new, 'Concurrent update')
                 print('Published and verified', new)
                 return
