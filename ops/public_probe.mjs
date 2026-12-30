@@ -147,6 +147,19 @@ try{
   }
   return r.continue()
  })
+ if(artPaths.includes('/assets/DirectoryExplorer-uZso0kC8.js')){
+   await p.goto('https://refirely.com/explore',{waitUntil:'domcontentloaded'})
+   const search=p.locator('input[placeholder*="earch" i]').first()
+   for(const q of ['thai','Bangkok','D7','zzzxxyy','','Portugal']){
+     await search.fill(q)
+     await p.waitForTimeout(350)
+     assert(await search.isVisible() && await search.inputValue()===q)
+     const body=await p.locator('body').innerText()
+     assert(!body.includes('Something went wrong'))
+     if(q==='thai'||q==='Bangkok')assert(body.includes('Thailand'))
+     if(q==='Portugal')assert(body.includes(q))
+   }
+ }
  const home=await p.goto('https://refirely.com/',{waitUntil:'domcontentloaded'})
  assert(home.ok())
  await p.locator('h1:visible').first().waitFor()

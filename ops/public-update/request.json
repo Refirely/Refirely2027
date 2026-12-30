@@ -1,11 +1,10 @@
 {
-  "mode": "verify",
   "baseline": "sites/refirely2026/versions/ac445bcdf647c3f7",
   "changes": [
     {
-      "path": "/assets/AppContext-Cp5wZ4-j.js",
-      "before": "067867f651d45821aa811780e543bcd3663abc1bb90533d05d1cc20c4d01b75e",
       "after": "1ddd92952fcc9fc055fe5013e5188d86bba39786b99b975cac8aadd26f7c1756",
+      "before": "067867f651d45821aa811780e543bcd3663abc1bb90533d05d1cc20c4d01b75e",
+      "path": "/assets/AppContext-Cp5wZ4-j.js",
       "replace": [
         [
           "if(ao.trim()){let t=ao.trim().toLowerCase(),n=ot(e);if(!(e.name.toLowerCase().includes(t)||e.capital.toLowerCase().includes(t)||e.region.toLowerCase().includes(t)||e.tagline.toLowerCase().includes(t)||e.overview.toLowerCase().includes(t)||e.climate.category.toLowerCase().includes(t)||e.climate.bestMonths.toLowerCase().includes(t)||e.visa.retirementVisaName.toLowerCase().includes(t)||e.visa.pathwayToPR.toLowerCase().includes(t)||e.visa.taxStatus.toLowerCase().includes(t)||e.visa.keyRequirements.some(e=>e.toLowerCase().includes(t))||e.topCities.some(e=>e.name.toLowerCase().includes(t)||e.vibe.toLowerCase().includes(t))||n.remoteWorkVisaName.toLowerCase().includes(t)||n.remoteWorkVisaDetails.toLowerCase().includes(t)||n.creatorVibe.toLowerCase().includes(t)||n.coworkingDensity.toLowerCase().includes(t)||n.cafeWorkCulture.toLowerCase().includes(t)||n.topNomadCities.some(e=>e.toLowerCase().includes(t))))return!1}return!(!an(e,so)||ho<3500&&e.costOfLiving.monthlyBudgetSingleUSD>ho||_o!==`All`&&e.climate.category!==_o||e.visa.difficultyRating>ns||is<3500&&e.visa.minimumIncomeUSD>is)}).sort((e,t)=>{if(ao.trim()){let n=ao.trim().toLowerCase(),r=e=>{let t=e.name.toLowerCase();if(t===n)return 5;if(t.startsWith(n))return 4;if(t.includes(n))return 3;let r=ot(e);return e.capital.toLowerCase().includes(n)||e.topCities.some(e=>e.name.toLowerCase().includes(n))||r.topNomadCities.some(e=>e.toLowerCase().includes(n))?2:1},i=r(t)-r(e);",
@@ -14,9 +13,9 @@
       ]
     },
     {
-      "path": "/assets/DirectoryExplorer-uZso0kC8.js",
-      "before": "f7d678e135c33e285d15802ac6487df20c863c7cbcf041684eb8f207bf10ba5c",
       "after": "b3de91b38346ec75a297456bd51deadbb62047a2ee40b78ed88d6e5ca5415a83",
+      "before": "f7d678e135c33e285d15802ac6487df20c863c7cbcf041684eb8f207bf10ba5c",
+      "path": "/assets/DirectoryExplorer-uZso0kC8.js",
       "replace": [
         [
           "topCities.find(t=>t.name.toLowerCase().includes(e)),d=i.topNomadCities.find(t=>t.toLowerCase().includes(e));t.capital.toLowerCase().includes(e)?(o=2,_=`Capital: ${t.capital}`):n?(o=2,_=`Hub: ${n.name}`):d?(o=2,_=`",
@@ -24,5 +23,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "mode": "verify"
 }
