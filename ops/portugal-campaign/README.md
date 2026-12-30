@@ -1,0 +1,9 @@
+# Portugal campaign mobile optimization — review only
+
+30 December 2026. The campaign landing page is https://refirely.com/dossier/portugal. Live signed-in inspection showed the 109-page edition, INR 999 navigation price, sample buttons and existing checkout/ownership component. A guest browser check is required separately; owner state does not establish customer checkout.
+
+Visual-only CSS: prominent dynamic price/offer link, 44px minimum targets, compact mobile hero spacing and offer card, side-by-side preview and contents (350–639px), visible focus, no fixed overlay or duplicate CTA. All selectors depend on the Portugal country-guide link. No text, product price, payment, sign-in, tracking, entitlement or other country change.
+
+This branch cannot publish production. Its workflow runs a GET-only public-site overlay at 360/390/768/1366px, checks the existing price link/anchor, preview controls, overflow and Thailand regression. It produces a hash-bound candidate request for the existing page-specific public CSS file only if browser checks pass. The recorded baseline is from review/recovered-storefront; protected verification must independently confirm current Firebase version. It never rebuilds the historical app, changes commerce or starts a payment.
+
+To publish: review generated request and metrics, extend the protected public probe with Portugal checks and route coverage (including existing Albania/Brazil/store checks), confirm exact current Hosting version and hashes, follow ops/PUBLIC-UPDATES.md on review/recovered-storefront with explicit owner-approved verification and separate publish push. Do not replace production with this branch and do not bypass review. Repeat public guest/mobile verification after publication. A live paid transaction is not part of this work.

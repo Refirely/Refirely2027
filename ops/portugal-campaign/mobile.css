@@ -1,0 +1,89 @@
+/* ReFIREly Portugal paid-search landing page — visual-only, scoped explicitly to Portugal. */
+@supports selector(:has(*)) {
+  nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) > a[href="#portugal-offer"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: .625rem 1rem;
+    border-radius: .75rem;
+    background: linear-gradient(110deg, #115e59, #3730a3);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: center;
+  }
+  nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) > a[href="#portugal-offer"]:hover {
+    background: #115e59;
+    text-decoration: underline;
+  }
+  nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) a:focus-visible,
+  main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) :is(button,a):focus-visible {
+    outline: 3px solid #4338ca;
+    outline-offset: 3px;
+  }
+  main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) #portugal-offer {
+    scroll-margin-block-start: 6rem;
+  }
+  @media (max-width: 767px) {
+    nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) {
+      inline-size: 100%;
+      gap: .25rem .75rem;
+      padding-block: .375rem;
+      font-size: .8125rem;
+    }
+    nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) > a:not([href="#portugal-offer"]) {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+    }
+    nav[aria-label="Dossier navigation"]:has(> a[href="/country/portugal"]) > a[href="#portugal-offer"] {
+      flex: 1 0 100%;
+      min-inline-size: 0;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) > div:has(> div.grid) {
+      padding-block: .875rem;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) > div > div.grid {
+      gap: .625rem;
+      align-items: start;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) h1 {
+      font-size: clamp(1.125rem, 5vw, 1.5rem);
+      line-height: 1.18;
+      text-wrap: balance;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) h1 + p {
+      font-size: .8125rem;
+      line-height: 1.45;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) div:has(> #portugal-offer) {
+      padding: .75rem;
+      border-radius: 1.125rem;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) #portugal-offer > div {
+      padding: .875rem;
+      overflow-wrap: anywhere;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) div:has(> #portugal-offer) > button {
+      min-block-size: 44px;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) div:has(> #portugal-offer) :is(button,a) {
+      min-block-size: 44px;
+      max-inline-size: 100%;
+      white-space: normal;
+    }
+  }
+  @media (min-width: 350px) and (max-width: 639px) {
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) div:has(> #portugal-offer) > div.grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .5rem;
+    }
+    main:has(nav[aria-label="Dossier navigation"] > a[href="/country/portugal"]) section:has(#portugal-offer) div:has(> #portugal-offer) > div.grid > button {
+      min-inline-size: 0;
+      padding-inline: .5rem;
+      font-size: .8125rem;
+    }
+  }
+}
