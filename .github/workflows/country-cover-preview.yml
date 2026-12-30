@@ -1,0 +1,24 @@
+name: Cover-only visual release preview (read-only)
+on:
+  push:
+    branches: [review/country-cover-rollout]
+    paths: ['ops/public-update/request.json','ops/cover-rollout/probe.mjs','.github/workflows/country-cover-preview.yml']
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Prepare checked image overlay
+        run: |
+          python3 ops/test_public_release.py
+          python3 ops/public_release.py preview "$RUNNER_TEMP/overlay"
+      - name: Render every approved cover at mobile and desktop widths
+        run: |
+          cp ops/cover-rollout/probe.mjs "$RUNNER_TEMP/probe.mjs"
+          npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          OVERLAY="$RUNNER_TEMP/overlay" node "$RUNNER_TEMP/probe.mjs"
