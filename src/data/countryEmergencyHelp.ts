@@ -316,15 +316,15 @@ const CURATED_EMERGENCY_NUMBERS: Record<string, CountryNumberSeed> = {
   },
   singapore: {
     code: '+65',
-    police: '999 (SMS: 70999)',
+    police: '999',
     ambulance: '995 (SCDF)',
     fire: '995 (SCDF)',
     touristLine: '1800-255-0000 (Police Hotline — not a separate Tourist Police force)',
-    touristNote: '999 (Police), 70999 (Police SMS), and 995 (SCDF Ambulance & Fire) operate in English 24/7.',
+    touristNote: 'Call 999 for police. If speaking is unsafe, send an SMS to 70999. Call 995 for emergency ambulance or fire.',
     womenCrisis: 'Check official gov.sg directory',
     englishStatus: '24/7 Direct English Operators',
     englishOverview:
-      'Dial 999 for Police (SMS 70999) and 995 for SCDF Ambulance and Fire. For non-emergency medical advice, call NurseFirst at 6262 6262 (legacy 1777 transitioned).',
+      'Call 999 for police. If speaking is unsafe, send an emergency SMS to 70999. Call 995 for emergency ambulance or fire.',
   },
   india: {
     code: '+91',
@@ -880,6 +880,34 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
       ],
       dialing:{internationalDialCode:edition.code,fromLocalMobile:'Use the short number directly.',fromLocalLandline:'If calling from a hotel, ask reception for an outside line.',fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',voipAndNoSimWarning:'Use the phone dialler. Do not rely on messaging apps for emergency calls.'}
     }
+  }
+  // US State Department Paraguay travel advisory and UK FCDO Chile getting help.
+  // Keep Paraguay medical and fire references informational until local coverage is confirmed.
+  if (country.id === 'paraguay' || country.id === 'chile') {
+    const py = country.id === 'paraguay';
+    const englishSupport = 'Language availability varies';
+    const notes = 'Give your exact location, a landmark and a callback number.';
+    const helplines: EmergencyHelplineItem[] = [
+      {service:'Police',number:py?'911':'133',notes,englishSupport}
+    ];
+    if (!py) helplines.push(
+      {service:'Ambulance & Medical ER',number:'131',notes,englishSupport},
+      {service:'Fire Brigade',number:'132',notes,englishSupport}
+    );
+    return {
+      countryId:country.id, countryName:country.name, englishStatus:englishSupport,
+      englishOverview:py
+        ? 'Police 911. US consular guidance lists ambulance 141 and fire 132. Confirm local coverage and save the nearest emergency department’s number.'
+        : 'Police 133, ambulance 131, fire 132. Give your location and ask for the service you need.',
+      helplines,
+      dialing:{
+        internationalDialCode:py?'+595':'+56',
+        fromLocalMobile:'Use the local short number without a country code.',
+        fromLocalLandline:'Ask reception if an outside line is required.',
+        fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',
+        voipAndNoSimWarning:'Use a local phone dialler. Do not rely on messaging apps.'
+      }
+    };
   }
   const curated = CURATED_EMERGENCY_NUMBERS[country.id.toLowerCase()];
   const hc = getCountryHealthcareProfile(country);

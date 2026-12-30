@@ -200,6 +200,28 @@ try{
  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  assert.deepEqual(errors,[])
  console.log('Verified',width,count,'flag images and names, no horizontal overflow')
+ // Check the source-built emergency module without placing any calls.
+ if(JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/assets/countryEmergencyHelp-DVEPsLv3.js')){
+   for(const [slug,expected,info] of [
+     ['singapore',['999','995','995'],'70999'],
+     ['paraguay',['911'],'141'],
+     ['chile',['133','131','132'],'132']
+   ]){
+     await p.goto('https://refirely.com/country/'+slug,{waitUntil:'domcontentloaded'})
+     await p.getByRole('button',{name:'Emergency Help',exact:true}).first().press('Enter')
+     const links=p.locator('a[href^="tel:"]')
+     await links.first().waitFor()
+     const targets=await links.evaluateAll(list=>list.map(a=>a.getAttribute('href')))
+     assert.deepEqual(targets.slice(0,expected.length),expected.map(n=>'tel:'+n))
+     if(slug==='paraguay')assert.deepEqual(targets,['tel:911'])
+     assert(!targets.includes('tel:99970999'))
+     const body=await p.locator('body').innerText()
+     assert(body.includes(info))
+     if(slug==='paraguay')assert(body.includes('132'))
+     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+   }
+   assert.deepEqual(errors,[])
+ }
  await p.close()
  }
  await verifyCoverRollout(b,pending)
