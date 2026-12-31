@@ -231,6 +231,15 @@ try{
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    }
  }
+ if(paths.has('/assets/UserDashboard-m8eO4RJb.js')){
+   await p.goto('https://refirely.com/dashboard',{waitUntil:'domcontentloaded'})
+   const google=p.getByRole('button',{name:'Continue with Google',exact:true})
+   await google.waitFor()
+   assert(await google.isEnabled())
+   assert(!/Admin Dashboard/i.test(await p.locator('body').innerText()))
+   assert.equal(await p.locator('[data-google-status]').count(),1)
+   assert.deepEqual(errors,[])
+ }
  if(paths.has('/assets/AppContext-Cp5wZ4-j.js')){
    await p.addInitScript(()=>{localStorage.setItem('refirely_app_state_v1_explicit_auth_v2','true');localStorage.setItem('refirely_app_state_v1_current_user_id','usr-ganesh')})
    await p.goto('https://refirely.com/expats',{waitUntil:'domcontentloaded'})

@@ -1,50 +1,26 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/da705b3db3018795",
-  "review": "Separate private owner member roster from published Expats. Remove deleted demo flash.",
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/0cf072da3b8f70bc",
+  "review": "Protect dashboard against repeated popup cancellation, allow retry and surface Google sign-in failures",
   "changes": [
     {
-      "path": "/assets/AppContext-Cp5wZ4-j.js",
-      "before": "803731639fea37ce25ca5625260b958bd2c15a07f5b86448907255e7c9db8f5d",
-      "after": "185d5889369ee3549b0e556ee39d266d795d675e5a0a658ae297f66754d92b2e",
+      "path": "/assets/UserDashboard-m8eO4RJb.js",
+      "before": "c85bc381549d3615d5778c1a6c16d4e62846284b46c2a0a71524a7674b773a75",
+      "after": "0eb635a98be2ff4f021714fb4c8b57120b3866c686332167247672d3bbdca0f0",
       "replace": [
         [
-          "return [...V.filter(t=>t&&t.id&&!e.has(t.id)&&ea(t)),...rfCards]},[F,rfCards])",
-          "return rfCards.filter(t=>!e.has(t.id))},[F,rfCards]),rfRoster=j.useMemo(()=>{if(!rfOwner(z)||!ln)return [];const deleted=_t();return F.filter(t=>t?.cloudSynced===true&&t.id&&!deleted.has(t.id)&&ea(t)).map(t=>String(t.profile.name||t.name||\"Member\")).sort()},[F,z,ln])"
+          "[q,ti]=X.useState(!1)",
+          "[rfStatus,rfSet]=X.useState(\"\"),rfAttempt=X.useRef(0),rfClear=X.useEffect(()=>{if(B){rfAttempt.current++;rfSet(\"\")}},[B]),rfConnect=async()=>{const id=++rfAttempt.current;rfSet(\"Complete sign-in in the Google window.\");const timer=setTimeout(()=>{if(rfAttempt.current===id)rfSet(\"Still waiting for Google. If the window is blank, close it and retry in this tab.\")},45000);try{const result=await dt();if(rfAttempt.current===id)rfSet(result.success?\"\":\"Google sign-in did not finish. Allow pop-ups for ReFIREly and try again.\")}catch{if(rfAttempt.current===id)rfSet(\"Could not connect to Google. Please retry.\")}finally{clearTimeout(timer)}},[q,ti]=X.useState(!1)"
         ],
         [
-          "publicMemberAccounts:ha,",
-          "publicMemberAccounts:ha,privateRoster:rfRoster,"
-        ]
-      ]
-    },
-    {
-      "path": "/assets/CommunityHub-BisLZeiC.js",
-      "before": "097833b7bec2a2824852d65f897c0785e2314734559e498338d0e810d250e90a",
-      "after": "0408716b1f63e9590f42a11580b6bce9d7f39f6730eaca5aaaf7b3c75a52c6cc",
-      "replace": [
-        [
-          "publicMemberAccounts:G,",
-          "privateRoster:rfNames=[],publicMemberAccounts:G,"
+          "onClick:dt,className:",
+          "onClick:rfConnect,disabled:rfStatus===\"Complete sign-in in the Google window.\",className:"
         ],
         [
-          "R===`profiles`&&F.jsx(I,",
-          "R===`profiles`&&b&&F.jsxs(\"details\",{className:\"bg-white rounded-xl p-4 text-sm text-slate-800\",children:[F.jsxs(\"summary\",{className:\"cursor-pointer font-bold\",children:[\"Private admin view · Registered members (\",rfNames.length,\")\"]}),F.jsx(\"p\",{children:\"These names are visible only to the owner. Public profiles are listed separately below.\"}),F.jsx(\"ul\",{className:\"grid sm:grid-cols-2 max-h-80 overflow-auto gap-2\",children:rfNames.map((name,index)=>F.jsx(\"li\",{className:\"break-words\",children:name},index))})]}),R===`profiles`&&F.jsx(I,"
-        ],
-        [
-          "children:`No profiles match these filters yet`",
-          "children:x.length?\"No profiles match these filters yet\":\"No published profiles yet\""
-        ],
-        [
-          "children:`Try clearing one of your role, meetup toggle, or country filters — or join free to be the first member in this category.`",
-          "children:x.length?\"Clear your filters to see all public profiles.\":\"Only approved public profiles appear here. Registration alone keeps your account private.\""
-        ],
-        [
-          "children:[F.jsx(`button`,{type:`button`,onClick:Q,className:`px-4 py-2 rounded-xl bg-gradient",
-          "children:[x.length>0&&F.jsx(`button`,{type:`button`,onClick:Q,className:`px-4 py-2 rounded-xl bg-gradient"
+          "Z.jsxs(`div`,{className:`mt-10 pt-8 border-t border-indigo-100/80 text-left relative`",
+          "Z.jsx(\"p\",{role:\"status\",\"data-google-status\":\"\",children:rfStatus}),Z.jsxs(`div`,{className:`mt-10 pt-8 border-t border-indigo-100/80 text-left relative`"
         ]
       ]
     }
-  ],
-  "parent": "ff4dbbe719fc436c717fa199fd410c96f67f0782"
+  ]
 }
