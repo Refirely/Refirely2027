@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/0bd62637c7c7a7c0",
   "scope": "topics-batch",
   "overviewAliases": true,
@@ -619,5 +619,6 @@
       "before": "474e6c2351cfa800f837560c91722b77bc23f27156969ed8b3259d54fb4cc3d7",
       "after": "95ff24985f22f37be0a4c1a0e8c35633ce763749adc90a4a618ec6d302cd2b27"
     }
-  ]
+  ],
+  "parent": "fbfeb2d17d88f3ca4ebd2800ba51486575fc50a9"
 }
