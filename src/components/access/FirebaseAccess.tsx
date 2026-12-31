@@ -6,12 +6,27 @@ import {Access} from './Access'
 
 export const indiaAccess=import.meta.env.VITE_INDIA_ACCESS==='true'
 export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal?:boolean}){
- const {firebaseUser,login,loginWithGoogle,isOwnerAdmin,authModalPrompt,completeAuthModalSuccess,setIsAuthModalOpen}=useApp()
+ const {firebaseUser,isAuthenticated,isFirebaseSyncing,currentUserId,login,loginWithGoogle,isOwnerAdmin,authModalPrompt,completeAuthModalSuccess,setIsAuthModalOpen}=useApp()
  const captcha=useRef<RecaptchaVerifier|null>(null)
  const [delivery,setDelivery]=useState('')
  const [sending,setSending]=useState(false)
  const [message,notify]=useState('')
  useEffect(()=>()=>{captcha.current?.clear();captcha.current=null},[])
+ // OTP confirmation may precede Firestore profile resolution. Never resume
+ // a checkout or saved trip against guest state or a different session.
+ const [pendingUid,setPendingUid]=useState('')
+ useEffect(()=>{
+   if(!modal||!pendingUid||isFirebaseSyncing)return
+   if(auth.currentUser?.uid!==pendingUid){
+     setPendingUid('')
+     notify('Your session changed. Sign in again to continue.')
+     return
+   }
+   if(firebaseUser?.uid===pendingUid&&isAuthenticated&&currentUserId!=='guest'){
+     setPendingUid('')
+     completeAuthModalSuccess()
+   }
+ },[modal,pendingUid,isFirebaseSyncing,firebaseUser,isAuthenticated,currentUserId,completeAuthModalSuccess])
  const account=manage?firebaseUser:null
  const owner=account?.email?.toLowerCase()==='ganesh.indireddy@gmail.com'
  if(!indiaAccess||manage&&(!account||owner||isOwnerAdmin))return null
@@ -38,7 +53,11 @@ export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal
   linked={account?{phone:!!account.phoneNumber,google:account.providerData.some(p=>p.providerId==='google.com'),emailVerified:account.emailVerified}:undefined}
   prompt={modal?authModalPrompt?.title:undefined}
   close={modal?()=>setIsAuthModalOpen(false):undefined}
-  onDone={modal?completeAuthModalSuccess:undefined}
+  onDone={modal?()=>{
+    const uid=auth.currentUser?.uid
+    if(uid)setPendingUid(uid)
+    else completeAuthModalSuccess()
+  }:undefined}
   legacy={async(id,pw)=>{if(!login(id,pw).success)throw Error('Sign in failed')}}
   google={async()=>{
     sameSession()
@@ -65,6 +84,7 @@ export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal
         if(!account)localStorage.removeItem('refirely_app_state_v1_logged_out_explicitly')
         const result=await pending.confirm(code)
         if(account)await linked(result.user)
+        else if(result.user.uid!==auth.currentUser?.uid)throw Error("Session changed")
       }
     }finally{if(captcha.current===verifier){verifier.clear();captcha.current=null}}
   }}/>

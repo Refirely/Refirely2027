@@ -1,0 +1,223 @@
+diff --git a/src/components/AuthModal.tsx b/src/components/AuthModal.tsx
+index e4c756e..7ee09a4 100644
+--- a/src/components/AuthModal.tsx
++++ b/src/components/AuthModal.tsx
+@@ -1 +1,2 @@
++import {FirebaseAccess,indiaAccess} from './access/FirebaseAccess';
+ import React, { useState } from 'react';
+@@ -65,2 +66,5 @@ export const AuthModal: React.FC = () => {
+   if (!isAuthModalOpen) return null;
++  if (indiaAccess) return <div role="dialog" aria-modal="true" aria-label="Sign in" className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/60 p-3 flex">
++    <FirebaseAccess modal/>
++  </div>;
+ 
+diff --git a/src/components/GuideBundles.tsx b/src/components/GuideBundles.tsx
+index 7a0858f..75a25ce 100644
+--- a/src/components/GuideBundles.tsx
++++ b/src/components/GuideBundles.tsx
+@@ -25,3 +25,3 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
+  const [seed]=useState(initialSelection)
+- const {loginWithGoogle}=useApp()
++ const {loginWithGoogle,openAuthModal}=useApp()
+  const [expanded,expand]=useState(seed.length>0)
+@@ -82,3 +82,3 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
+  async function pay(){
+-  if(!uid){checkoutLogin('guide-bundle');await loginWithGoogle();return}
++  if(!uid){checkoutLogin('guide-bundle');if(import.meta.env.VITE_INDIA_ACCESS==='true')openAuthModal('login');else await loginWithGoogle();return}
+   const user=auth.currentUser
+@@ -160,3 +160,3 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
+    </fieldset>
+-   <p role="status" className="mt-3 break-words">{note}</p>{uid&&<a className="font-bold text-indigo-700" href="/dashboard#library">Open My Library →</a>}
++   <p role="status" className="mt-3 break-words">{note}{import.meta.env.VITE_INDIA_ACCESS==='true'&&uid&&auth.currentUser?.uid===uid&&!auth.currentUser.emailVerified&&<a className="ml-2 underline" href="/dashboard#profile">Verify delivery email in Profile</a>}</p>{uid&&<a className="font-bold text-indigo-700" href="/dashboard#library">Open My Library →</a>}
+    </>}
+diff --git a/src/components/PortugalOffer.tsx b/src/components/PortugalOffer.tsx
+index 0386493..5fb13a8 100644
+--- a/src/components/PortugalOffer.tsx
++++ b/src/components/PortugalOffer.tsx
+@@ -19,3 +19,3 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
+  const title=product.name+' Master';
+- const {loginWithGoogle}=useApp();
++ const {loginWithGoogle,openAuthModal}=useApp();
+  const [buyer,setBuyer]=useState('');
+@@ -79,2 +79,3 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
+  if(receipt&&receipt.guides[0].id===product.countryId)return <PurchaseReceipt receipt={receipt}/>;
++ if(import.meta.env.VITE_INDIA_ACCESS==='true'&&auth.currentUser?.phoneNumber&&!auth.currentUser.emailVerified)return <p>Verify your delivery email in <a className="underline" href="/dashboard#profile">Dashboard → Profile</a> before checkout.</p>;
+  if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-amber-50 flex flex-wrap items-center gap-3 text-sm'}>
+@@ -93,3 +94,3 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
+  async function checkout(){
+-   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);await loginWithGoogle();return}
++   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);if(import.meta.env.VITE_INDIA_ACCESS==='true')openAuthModal('login');else await loginWithGoogle();return}
+    const user=auth.currentUser;
+@@ -139,3 +140,3 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
+            const data=await response.json();
+-           const row=!test&&data.ownerId===buyer&&data.orders.find((item:{id:string,countryId:string})=>item.id===result.id&&item.countryId===product.countryId);
++           const row=!test&&data.ownerId===buyer?data.orders.find((item:{id:string,countryId:string})=>item.id===result.id&&item.countryId===product.countryId):undefined;
+            const status=test?data.status:row?.status;
+diff --git a/src/components/ScoutHopPlanner.tsx b/src/components/ScoutHopPlanner.tsx
+index 20a0618..8c8a747 100644
+--- a/src/components/ScoutHopPlanner.tsx
++++ b/src/components/ScoutHopPlanner.tsx
+@@ -549,3 +549,3 @@ export const ScoutHopPlanner: React.FC = () => {
+     signup,
+-    loginWithGoogle,
++    loginWithGoogle, openAuthModal,
+     setCurrentView,
+@@ -2070,2 +2070,8 @@ export const ScoutHopPlanner: React.FC = () => {
+       setAuthError(null);
++      if (import.meta.env.VITE_INDIA_ACCESS === 'true') {
++        openAuthModal('login',undefined,session=>{
++          if(session.isAuthenticated)void persistDraftToUserTrips(auth.currentUser?.uid,session.userId)
++        })
++        return
++      }
+       setIsConversionModalOpen(true);
+diff --git a/src/components/UserDashboard.tsx b/src/components/UserDashboard.tsx
+index b4a8a04..e441c05 100644
+--- a/src/components/UserDashboard.tsx
++++ b/src/components/UserDashboard.tsx
+@@ -5,2 +5,3 @@ import { CommerceContext } from './CommerceContext';
+ import {ReadingList} from './ReadingList';
++import {FirebaseAccess,indiaAccess} from './access/FirebaseAccess';
+ import React, { useState, useEffect, useMemo } from 'react';
+@@ -92,2 +93,23 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+ 
++  const [googleStatus, setGoogleStatus] = useState('');
++  const attempt = React.useRef(0);
++  const connectGoogle = async () => {
++    const id = ++attempt.current;
++    setGoogleStatus('Complete sign-in in the Google window.');
++    const timer = window.setTimeout(() => {
++      if (attempt.current === id) setGoogleStatus('Still waiting for Google. If the window is blank, close it and retry in this tab.');
++    }, 45000);
++    try {
++      const result = await loginWithGoogle();
++      if (attempt.current === id) setGoogleStatus(result.success ? '' :
++        'Google sign-in did not finish. Allow pop-ups for ReFIREly and try again.');
++    } catch {
++      if (attempt.current === id) setGoogleStatus('Could not connect to Google. Please retry.');
++    } finally {
++      window.clearTimeout(timer);
++    }
++  };
++  useEffect(() => {
++    if (isAuthenticated) { attempt.current++; setGoogleStatus(''); }
++  }, [isAuthenticated]);
+   const [copiedOwnProfileLink, setCopiedOwnProfileLink] = useState(false);
+@@ -193,2 +215,3 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+     try {
++      if (indiaAccess && window.location.hash === '#profile') return 'profile';
+       if (window.location.hash === '#library') return 'library';
+@@ -209,3 +232,3 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+       const section = window.location.hash.slice(1);
+-      if (section==='library' || section==='purchases') setActiveTab(section);
++      if (section==='library' || section==='purchases' || (indiaAccess && section==='profile')) setActiveTab(section);
+     };
+@@ -233,5 +256,5 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+   const handleSelectTab = (tab: UserDashboardTab) => {
+-    if (['#library','#purchases'].includes(window.location.hash)) {
++    if (['#library','#purchases','#profile'].includes(window.location.hash)) {
+       window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+
+-        (tab==='library'||tab==='purchases'?'#'+tab:''));
++        (tab==='library'||tab==='purchases'||(indiaAccess&&tab==='profile')?'#'+tab:''));
+     }
+@@ -405,2 +428,3 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+   // If user is logged out, lock the dashboard to protect personal salary, net worth, checklist, and journal data
++  if (!isAuthenticated && indiaAccess) return <div className="px-3 py-6"><FirebaseAccess/></div>;
+   if (!isAuthenticated) {
+@@ -465,3 +489,4 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+               whileTap={{ scale: 0.97 }}
+-              onClick={loginWithGoogle}
++              onClick={connectGoogle}
++              disabled={googleStatus === 'Complete sign-in in the Google window.'}
+               className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all shadow-2xs flex items-center gap-2 cursor-pointer"
+@@ -478,2 +503,3 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+ 
++          <p role="status">{googleStatus}</p>
+           {/* Public Expat Profiles Preview (Strictly Non-Admin & Privacy-Protected) */}
+@@ -1969,2 +1995,3 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({
+       {/* ===================================================================== */}
++      {indiaAccess && (activeTab === 'profile' || activeTab === 'all') && <FirebaseAccess manage/>}
+       {(activeTab === 'profile' || activeTab === 'all') && (
+diff --git a/src/firebase.ts b/src/firebase.ts
+index 61db404..77e7b0b 100644
+--- a/src/firebase.ts
++++ b/src/firebase.ts
+@@ -21,2 +21,3 @@ export const auth = getAuth(app);
+ export const googleProvider = new GoogleAuthProvider();
++googleProvider.setCustomParameters({ prompt: 'select_account' });
+ 
+diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
+--- a/src/context/AppContext.tsx
++++ b/src/context/AppContext.tsx
+@@ -2717,5 +2593,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     // Non-admin Google users never match the 3 preloaded default IDs (usr-ganesh, usr-elena, usr-marcus)
+-    const existingByEmail = accountsList.find(
++    // A phone-first account keeps its original key after Google is linked.
++    // Never infer an account match from two missing email addresses.
++    const phoneKey = 'mobile-' + user.uid;
++    const phoneFirst = !!user.phoneNumber && (!googleEmail || firestoreRootData?.activeAccountId === phoneKey);
++    const existingByEmail = phoneFirst ? accountsList.find(a=>a.id===phoneKey) : accountsList.find(
+       a =>
+-        a.id !== 'guest' &&
++        !!googleEmail && a.id !== 'guest' &&
+         (isAdminEmail || !defaultIds.has(a.id)) &&
+@@ -2727,3 +2607,3 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     const emailPrefix = googleEmail ? googleEmail.split('@')[0].replace(/[^a-z0-9]/g, '-') : '';
+-    let candidateId = existingByEmail?.id
++    let candidateId = phoneFirst ? phoneKey : existingByEmail?.id
+       ? sanitizeAccountId(existingByEmail.id)
+@@ -2741,3 +2621,3 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       ? user.displayName!.trim()
+-      : formatNameFromEmail(user.email);
++      : googleEmail ? formatNameFromEmail(user.email) : 'Member';
+ 
+@@ -3130,7 +3017,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+ 
+-        // Immediately resolve and activate the Google user's account BEFORE any Firestore network calls
+-        // so the UI immediately shows their real Google Name, Gmail ID, and usr-<gmail> User ID (never "Guest")!
++        // A phone-first user can now have a Google email. Resolve the original
++        // UID-bound profile before activating any email-derived local profile.
++        const userDocRef = doc(db, 'users', user.uid);
++        let phoneRoot: Awaited<ReturnType<typeof getDocFromServer>> | undefined;
++        if (user.phoneNumber) {
++          try {
++            phoneRoot = await getDocFromServer(userDocRef);
++          } catch {
++            if (logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid) return;
++            setIsFirebaseSyncing(false);
++            setIsAuthenticated(false);
++            isAuthenticatedRef.current = false;
++            await signOut(auth);
++            return;
++          }
++          if (logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid) return;
++        }
+         const googleEmail = (user.email || '').trim().toLowerCase();
+         const isAdminUser = googleEmail === 'ganesh.indireddy@gmail.com';
+-        const immediateGoogleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, null);
++        const immediateGoogleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, phoneRoot?.data() as Partial<UserProfile> | undefined);
+ 
+@@ -3159,4 +3052,3 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+         try {
+-          const userDocRef = doc(db, 'users', user.uid);
+-          const userDocSnap = await getDoc(userDocRef);
++          const userDocSnap = phoneRoot ?? await getDoc(userDocRef);
+ 
+@@ -3361,3 +3233,3 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+               safeId === resolvedGoogleAccount.id ||
+-              (!STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
++              (!!googleEmail && !STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
+               (isAdminUser && !acc.cloudSynced);
+@@ -4425,3 +4302,4 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+       try {
+-        const docSnap = await getDoc(doc(db, 'users', user.uid));
++        const ref = doc(db, 'users', user.uid);
++        const docSnap = user.phoneNumber ? await getDocFromServer(ref) : await getDoc(ref);
+         if (docSnap.exists()) {
+@@ -4429,3 +4307,5 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+         }
+-      } catch {}
++      } catch {
++        if (user.phoneNumber) return { success:false, error:'Unable to load your linked profile. Try again.' };
++      }
+ 
