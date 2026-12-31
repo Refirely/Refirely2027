@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/c8c81782cbb4fdc7",
   "review": "Require verified Google admin, guest startup, explicit chooser, remove demo credentials and login cleanup, public approved mentor cards only.",
   "changes": [
@@ -90,5 +90,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "parent": "34efd98248dfca37f0c06a01e100c93d854674f8"
 }
