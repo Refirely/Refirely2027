@@ -1,11 +1,94 @@
 {
-  "scope": "shared-review",
-  "review": "Read-only Ireland review. Verify replacement guide worksheets, planning links, reserve accounting and storefront parity. No shared application switch.",
   "mode": "verify",
   "baseline": "sites/refirely2026/versions/c8c81782cbb4fdc7",
-  "changes": [],
-  "liveEntries": {
-    "/assets/index-CgjIZ5UD.js": "9fbad665a9d1cdfa9e43dc58e214909f309e6f195a3fddc53011e346961f6df1",
-    "/assets/index-2mzRF6d8.css": "a05635ac84d94534ffae57d911477a83c761baad15e175303de93e54778680e6"
-  }
+  "review": "Require verified Google admin, guest startup, explicit chooser, remove demo credentials and login cleanup, public approved mentor cards only.",
+  "changes": [
+    {
+      "path": "/assets/AppContext-Cp5wZ4-j.js",
+      "before": "21db9b138fbf68eac72002b18be84141cc75aed9dcb3e2b04cfa3384fba19179",
+      "after": "803731639fea37ce25ca5625260b958bd2c15a07f5b86448907255e7c9db8f5d",
+      "replace": [
+        [
+          "ft=new f,pt=",
+          "ft=new f,rfGooglePrompt=ft.setCustomParameters({prompt:\"select_account\"}),rfOwner=u=>!!(u?.uid&&u.uid===N.currentUser?.uid&&u.emailVerified&&u.email?.trim().toLowerCase()===\"ganesh.indireddy@gmail.com\"&&u.providerData?.some(p=>p.providerId===\"google.com\")),rfPriv=a=>a?.id===\"usr-ganesh\"||a?.profile?.role===\"admin\"||[a?.email,a?.profile?.email].some(v=>v?.toLowerCase()===\"ganesh.indireddy@gmail.com\"),pt="
+        ],
+        [
+          "let e=localStorage.getItem(`${q}_explicit_auth_v2`),t=localStorage.getItem(`${q}_current_user_id`);if(e===`true`&&t===`usr-ganesh`&&fe.view===`landing`)return`admin`",
+          ""
+        ],
+        [
+          "[ln,L]=j.useState(()=>{try{return localStorage.getItem(`${q}_explicit_auth_v2`)===`true`}catch{}return!1}),[R,un]=j.useState(()=>{try{if(localStorage.getItem(`${q}_explicit_auth_v2`)!==`true`)return`guest`;let e=localStorage.getItem(`${q}_current_user_id`);if(e)return e}catch{}return`guest`}),",
+          "[ln,L]=j.useState(false),[R,un]=j.useState(\"guest\"),"
+        ],
+        [
+          "[H,W]=j.useState(()=>{try{if(localStorage.getItem(`${q}_explicit_auth_v2`)!==`true`)return _i;let e=localStorage.getItem(`${q}_google_photo_ganesh.indireddy@gmail.com`)||localStorage.getItem(`${q}_google_photo_usr-ganesh`)||``,t=localStorage.getItem(`${q}_registered_accounts`),n=localStorage.getItem(`${q}_current_user_id`),r=n?localStorage.getItem(`${q}_profile_${n}`):null,i=r?JSON.parse(r):null;if(t&&n){let r=JSON.parse(t).find(e=>e.id===n);if(r&&r.profile){let t=sn(r.profile,i,!0),n=r.id===`usr-ganesh`||r.email?.toLowerCase()===`ganesh.indireddy@gmail.com`||t.role===`admin`,a=t.avatarUrl||``,o=n&&ut(a)?e:a;return{...t,avatarUrl:o,role:n?`admin`:t.role||`member`}}}let a=r||localStorage.getItem(`${q}_profile`)||localStorage.getItem(`havenroute_app_state_v1_profile`);if(a){let t=JSON.parse(a),n=t.id===`usr-ganesh`||t.email?.toLowerCase()===`ganesh.indireddy@gmail.com`||t.role===`admin`,r=t.avatarUrl||``,i=n&&ut(r)?e:r;return sn(null,{...t,avatarUrl:i})}}catch{}return _i}),",
+          "[H,W]=j.useState(_i),"
+        ],
+        [
+          "[oc,K]=j.useState(()=>{try{let e=localStorage.getItem(`${q}_explicit_auth_v2`),t=localStorage.getItem(`${q}_current_user_id`)||`guest`;if(e===`true`&&t!==`guest`)return cc(t,V)}catch{}return cc(`usr-ganesh`,V)}),[fc,gc]=j.useState(()=>{try{let e=localStorage.getItem(`${q}_explicit_auth_v2`),t=localStorage.getItem(`${q}_current_user_id`)||`guest`;if(e===`true`&&t!==`guest`)return cc(t,V)[0]?.id||null}catch{}return`dm-arthur`}),",
+          "[oc,K]=j.useState([]),[fc,gc]=j.useState(null),"
+        ],
+        [
+          "cg=!(!ln||H.role!==`admin`&&R!==`usr-ganesh`&&H.email?.toLowerCase()!==`ganesh.indireddy@gmail.com`&&z?.email?.toLowerCase()!==`ganesh.indireddy@gmail.com`)",
+          "cg=!!(ln&&rfOwner(z)&&R===\"usr-ganesh\"&&H.email?.toLowerCase()===z.email.toLowerCase())"
+        ],
+        [
+          "if(!r.password)return n.includes",
+          "if(rfPriv(r))return{success:false,error:\"Use Continue with Google and choose your verified administrator account.\"};if(!r.password)return n.includes"
+        ],
+        [
+          "hp=e=>{if((Y.current",
+          "hp=e=>{if(!rfOwner(z)||e!==\"usr-ganesh\")return;if((Y.current"
+        ],
+        [
+          "df=async()=>{cd(!0);try{let e=[]",
+          "df=async()=>{if(!rfOwner(z))return{success:false,error:\"Verified administrator required\"};cd(!0);try{let e=[]"
+        ],
+        [
+          "if(!(z?.uid&&e===`ganesh.indireddy@gmail.com`))return",
+          "if(!rfOwner(z))return"
+        ],
+        [
+          "let t=nf.current;hi(e),cd(!0)",
+          "if(e.email?.toLowerCase()===\"ganesh.indireddy@gmail.com\"&&!rfOwner(e)){await v(N);return}let t=++nf.current;hi(e),cd(!0)"
+        ],
+        [
+          "!ul()&&(i||a.id===`usr-ganesh`||a.profile.role===`admin`)&&$.current===`landing`&&(O(`admin`),$.current=`admin`)",
+          "void 0"
+        ],
+        [
+          "}else hi(null)});return()=>e()},[]),j.useEffect",
+          "}else{hi(null);if(Y.current===\"usr-ganesh\"||Z.current?.role===\"admin\"||Y.current!==\"guest\"&&J.current.some(a=>a.id===Y.current&&a.cloudSynced)){nf.current++;L(false);X.current=false;un(\"guest\");Y.current=\"guest\";W(_i);Z.current=_i;K([]);gc(null);cd(false)}}});return()=>e()},[]),j.useEffect"
+        ],
+        [
+          "sp=async()=>{try{try{",
+          "sp=async()=>{const epoch=nf.current;try{try{"
+        ],
+        [
+          "a=await cf();try{localStorage.setItem(`refirely_detected_country`,a)",
+          "a=await cf();if(N.currentUser?.uid!==t.uid||t.email?.toLowerCase()===\"ganesh.indireddy@gmail.com\"&&!rfOwner(t))return{success:false,error:\"Please sign in again.\"};try{localStorage.setItem(`refirely_detected_country`,a)"
+        ],
+        [
+          "let s=r?.isNewUser===!0,c=lf",
+          "if(N.currentUser?.uid!==t.uid||localStorage.getItem(q+\"_logged_out_explicitly\")===\"true\")return{success:false,error:\"Session ended.\"};let s=r?.isNewUser===!0,c=lf"
+        ],
+        [
+          "j.useEffect(()=>{let e=(N.currentUser?.email||``).toLowerCase();if(!N.currentUser||e!==`ganesh.indireddy@gmail.com`)return;let t=`${q}_thailand_test_users_purged_v1`;try{if(localStorage.getItem(t)===`true`)return}catch{}(async()=>{let e=[`usr-pimchanok-th`,`usr-arthit-th`,`usr-kanya-th`,`usr-rohan-bkk`,`usr-ananya-hkt`,`usr-vikram-cnx`],n=[`mentor-rohan-bangkok`,`mentor-ananya-phuket`,`mentor-vikram-chiangmai`];try{await Promise.all(e.flatMap(e=>[T(C(M,`savedAccounts`,e)).catch(()=>{}),T(C(M,`users`,e)).catch(()=>{}),N.currentUser?T(C(M,`users`,N.currentUser.uid,`savedAccounts`,e)).catch(()=>{}):Promise.resolve()])),await Promise.all(n.map(e=>T(C(M,`thailandMentors`,e)).catch(()=>{}))),tn(e),localStorage.setItem(t,`true`)}catch{}})()},[z?.uid]);",
+          ""
+        ],
+        [
+          "for(let t of Array.from(c)){if(t===`usr-ganesh`||!dt.has(t))continue;let n=A(t);try{await T(C(M,`savedAccounts`,n)),await T(C(M,`users`,e.uid,`savedAccounts`,n)),n!==e.uid&&await T(C(M,`users`,n)),await T(C(M,`relocationChecklists`,n))}catch{}}for(let e of Array.from(l))try{await T(C(M,`feedbackReports`,e))}catch{}",
+          ""
+        ],
+        [
+          "un(w.id),Y.current=w.id",
+          "if(nf.current!==t||N.currentUser?.uid!==e.uid||rfPriv(w)&&!rfOwner(e))return;un(w.id),Y.current=w.id"
+        ],
+        [
+          "ha=j.useMemo(()=>{let e=_t();return F.filter(t=>t&&t.id&&!e.has(t.id)&&ea(t)).map(e=>e.id===R&&R!==`guest`?{...e,profile:sn(e.profile,H,!0)}:e)},[F,R,H])",
+          "[rfCards,rfSetCards]=j.useState([]),rfWatch=j.useEffect(()=>{if(D!==\"community\"&&D!==\"public-profile\")return;return S(g(M,\"thailandMentors\"),snap=>{let cards=[];snap.forEach(doc=>{const m=doc.data();if(m?.isVerifiedMentor!==true||!m.publishedAt||typeof m.displayName!==\"string\"||!m.displayName.trim()||!/^[-a-zA-Z0-9_]{1,100}$/.test(doc.id))return;const id=\"mentor-public-\"+doc.id,name=m.displayName.trim().slice(0,80);cards.push({id,username:id,name,email:\"\",profile:{..._i,id,name,email:\"\",role:\"member\",communityRole:\"mentor\",isVerifiedMentor:true,residingCountry:\"Thailand\",targetCountry:\"Thailand\",avatarUrl:typeof m.headshotUrl===\"string\"&&m.headshotUrl.startsWith(\"https://\")?m.headshotUrl:\"\",bio:typeof m.shortBio===\"string\"?m.shortBio.slice(0,300):\"\"}})});rfSetCards(cards)},()=>rfSetCards([]))},[D]),ha=j.useMemo(()=>{let e=_t();return [...V.filter(t=>t&&t.id&&!e.has(t.id)&&ea(t)),...rfCards]},[F,rfCards])"
+        ]
+      ]
+    }
+  ]
 }

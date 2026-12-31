@@ -231,6 +231,14 @@ try{
      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
    }
  }
+ if(paths.has('/assets/AppContext-Cp5wZ4-j.js')){
+   await p.addInitScript(()=>{localStorage.setItem('refirely_app_state_v1_explicit_auth_v2','true');localStorage.setItem('refirely_app_state_v1_current_user_id','usr-ganesh')})
+   await p.goto('https://refirely.com/expats',{waitUntil:'domcontentloaded'})
+   await p.getByText(/Expat Directory [(]/).first().waitFor()
+   assert(/Log In/i.test(await p.locator('body').innerText()))
+   assert(!/Admin Dashboard/i.test(await p.locator('body').innerText()))
+   assert.deepEqual(errors,[])
+ }
  const home=await p.goto('https://refirely.com/',{waitUntil:'domcontentloaded'})
  assert(home.ok())
  await p.locator('h1:visible').first().waitFor()

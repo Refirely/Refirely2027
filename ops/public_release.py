@@ -97,6 +97,10 @@ def prepare(spec):
         require(sha(before) == entry['before'], 'Rebase on live bytes for ' + path)
         if path.endswith(('.js', '.html', '.css')):
             after = before
+            # Strip seeded credentials without copying their values into a manifest.
+            if path == '/assets/AppContext-Cp5wZ4-j.js' and sha(before) == '21db9b138fbf68eac72002b18be84141cc75aed9dcb3e2b04cfa3384fba19179':
+                after, count = re.subn(rb'password:`[^`]*`,', b'', before)
+                require(count == 9, 'Unexpected seed inventory')
             for old, new in entry['replace']:
                 require(old and after.count(old.encode()) == 1, 'Ambiguous edit ' + path)
                 after = after.replace(old.encode(), new.encode())
