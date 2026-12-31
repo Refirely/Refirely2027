@@ -3,106 +3,21 @@
   "baseline": "sites/refirely2026/versions/e88b4ecef8998462",
   "changes": [
     {
-      "path": "/sample-pages/singapore/1.webp",
-      "before": null,
-      "after": "e3d7ce3ccd37f4e7470b057672bbbe8eaf882bc58157720a3f1463e221ac50d4"
-    },
-    {
-      "path": "/sample-pages/singapore/2.webp",
-      "before": null,
-      "after": "1a5a272bdf150599a7fe61373f7254ac932ef50a9ccc64344bbebc116b439d69"
-    },
-    {
-      "path": "/sample-pages/singapore/3.webp",
-      "before": null,
-      "after": "6b5f85c77a98b38eaed1419633c24d76ea82fc38ed7abb721b747bb792df5820"
-    },
-    {
-      "path": "/sample-pages/singapore/4.webp",
-      "before": null,
-      "after": "b279e05f6ef8692e7309d438d2e24484ebb9b2804f2dce6167bddeef4cef3175"
-    },
-    {
-      "path": "/sample-pages/singapore/5.webp",
-      "before": null,
-      "after": "170fce9de4fbd98097d0cf75b019b1c8702c793de22d30b685d10902d467f091"
-    },
-    {
-      "path": "/sample-pages/singapore/6.webp",
-      "before": null,
-      "after": "f0956b6875a88ef9c26a45bb3c5a65274a130795df4e2a7a97e858590ebc723d"
-    },
-    {
-      "path": "/assets/singapore-card-v1.webp",
-      "before": null,
-      "after": "dfee9c5759d17cfd3d11b513bc3779a78bb353abb33476d7392cd1a9e0513ef9"
-    },
-    {
-      "path": "/assets/singapore-hero-v1.webp",
-      "before": null,
-      "after": "716a9e03f54121e0ae2a29701ceef6783e23b0144893a61fcb10dd8272ec3777"
-    },
-    {
-      "path": "/assets/CountryDossierPdfPage-H99drore.js",
-      "before": "9026ef430754c5a30e2af8061915f78a395e505a87814a8cf8acbec22a26665a",
-      "after": "1105a82df78120cd131f83616c45977b83506b2917b564be5bbf3a24177f487f",
+      "path": "/assets/CountryDossier-DYQrAJKz.js",
+      "before": "a8c81ebf4fd811845f5ffd0bbd25b77abe31319a5604e2311897d947329cd628",
+      "after": "0474ab194c5cb5e89b638963a6969cebe174c8d01f9053e1014f77bcaa1ff581",
       "replace": [
         [
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/DossiersStorefrontPage-B9IsuBho.js",
-      "before": "614b61555357cff421f9442cdb159b06ceec9abbb8cbf9d41b1df22fcba907ff",
-      "after": "9ce252cf40a2db69b8097cbef1fa68366f29d3eafc3a682fbeabb0f3067e45be",
-      "replace": [
-        [
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/PortugalOffer-BBEvwggG.js",
-      "before": "3d0e3cb0d2067c23ddcf494d00d2b845094511ae63a8fd64c51f792b5fd033d9",
-      "after": "c071b0f50bf79771e3f2294a4d440cbb522e74d87c391b4a2eae107e6a547896",
-      "replace": [
-        [
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ]
-      ]
-    },
-    {
-      "path": "/assets/index-CgjIZ5UD.js",
-      "before": "b9be4faec92ebb16da021922612ea3b835b1c389c758fbbc6c80a5ab25f61225",
-      "after": "0a51aa985b2b0b80a6782ef965e5390417f8fc520993bd95c8492104e32fae2b",
-      "replace": [
-        [
-          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+          "rfSection,rfLinks,z===",
+          "rfSection,z==="
         ],
         [
-          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+          "teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent`,children:rfLabel||(i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)})]})]})]}),Y.jsxs(`div`,{className:`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-100/95 drop-shadow-xs`,children:[Y.jsxs(`span`,{className:`font-bold text-white`,children:[`Capital: `,e.capital]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{children:[`Currency: `,e.currency]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{children:[`Language: `,e.language]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{className:`text-teal-200 font-bold`,children:[`English: `,e.lifestyle.englishProficiency]})]}),Y.jsx(`p`,{className:`text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs`,children:i===`nomad`?`Verified remote work infrastructure, short-term furnished living burn ($${j.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`:e.tagline})]}),Y.jsx(`div`,{className:`flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 bg",
+          "teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent`,children:rfLabel||(i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)})]})]})]}),Y.jsxs(`div`,{className:`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-100/95 drop-shadow-xs`,children:[Y.jsxs(`span`,{className:`font-bold text-white`,children:[`Capital: `,e.capital]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{children:[`Currency: `,e.currency]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{children:[`Language: `,e.language]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`\u00b7`}),Y.jsxs(`span`,{className:`text-teal-200 font-bold`,children:[`English: `,e.lifestyle.englishProficiency]})]}),Y.jsx(`p`,{className:`text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs`,children:i===`nomad`?`Verified remote work infrastructure, short-term furnished living burn ($${j.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`:e.tagline}),rfLinks]}),Y.jsx(`div`,{className:`flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 bg"
         ],
         [
-          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
-          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
-        ],
-        [
-          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},",
-          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},singapore:{version:`v1.0`,pages:110,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},"
+          "pilot&&Y.jsx('nav',{'aria-label':'Country topics',className:'flex flex-wrap gap-2 my-4',children:Object.keys(rfTabs).map(k=>Y.jsx('a',{href:base+'/'+k,className:'rounded-xl px-3 py-2.5 text-sm font-bold bg-indigo-50 text-indigo-800',children:rfLabels[k]},k))})",
+          "pilot&&Y.jsx('nav',{'aria-label':'Country topics',style:{display:'flex',flexWrap:'wrap',gap:6,marginTop:12,width:'100%',maxWidth:640},children:Object.keys(rfTabs).map(k=>Y.jsx('a',{href:base+'/'+k,'aria-current':key===k?'page':undefined,style:{display:'inline-flex',alignItems:'center',justifyContent:'center',textAlign:'center',flex:'1 1 auto',minHeight:44,padding:'6px 10px',fontSize:13,lineHeight:1.25,fontWeight:700,borderRadius:12,background:key===k?'#4338ca':'#fff',color:key===k?'#fff':'#312e81',boxShadow:'0 1px 4px #0f172a33'},children:rfLabels[k]},k))})"
         ]
       ]
     }

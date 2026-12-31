@@ -165,6 +165,15 @@ try{
      if(q==='Portugal')assert(body.includes(q))
    }
  }
+ if(artPaths.length===1&&artPaths[0]==='/assets/CountryDossier-DYQrAJKz.js'){
+   await p.goto('https://refirely.com/country/thailand',{waitUntil:'domcontentloaded'})
+   const links=p.locator('nav[aria-label="Country topics"]')
+   await links.locator('a').first().waitFor()
+   await p.waitForFunction(()=>document.querySelector('nav[aria-label="Country topics"]')?.previousElementSibling?.tagName==='P')
+   assert.equal(await links.locator('a').count(),5)
+   assert(await links.evaluate(n=>[...n.children].every(a=>a.getBoundingClientRect().height>=44&&a.getBoundingClientRect().right<=innerWidth+1)))
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+ }
  if(artPaths.includes('/sitemap.xml')){
    const routes=artPaths.filter(p=>p.startsWith('/country/')&&p.split('/').length===4)
    assert.equal(routes.length,50)
