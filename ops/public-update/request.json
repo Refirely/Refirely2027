@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/f160b681ade502cb",
   "review": "Signed-out dashboard branding and Google-first sign-in. Existing password login retained. No change to signed-in dashboard, SMS, orders, identities or checkout.",
   "changes": [
@@ -14,5 +14,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "parent": "b9c2401884fc6019aeda27f4d66896af056af7ff"
 }
