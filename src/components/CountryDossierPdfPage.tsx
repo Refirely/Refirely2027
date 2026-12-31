@@ -633,7 +633,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-amber-50 text-slate-900 pb-24 lg:pb-16">
+    <main className="min-h-screen bg-gradient-to-b from-teal-50 via-white to-amber-50 text-slate-900 pb-24 lg:pb-16">
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-slate-200/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-14 flex items-center justify-between gap-4">
@@ -1240,6 +1240,6 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
           )}
         </div>
       </div>
-    </div>
+    </main>
   );
 };
