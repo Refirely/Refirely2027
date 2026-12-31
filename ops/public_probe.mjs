@@ -171,6 +171,7 @@ try{
    await links.locator('a').first().waitFor()
    await p.waitForFunction(()=>document.querySelector('nav[aria-label="Country topics"]')?.previousElementSibling?.tagName==='P')
    assert.equal(await links.locator('a').count(),5)
+   await p.waitForFunction(()=>Array.from(document.querySelectorAll('nav[aria-label="Country topics"] a')).filter(a=>a.getBoundingClientRect().height>=44 && a.getBoundingClientRect().right<=innerWidth+1).length===5)
    assert(await links.evaluate(n=>[...n.children].every(a=>a.getBoundingClientRect().height>=44&&a.getBoundingClientRect().right<=innerWidth+1)))
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
  }
