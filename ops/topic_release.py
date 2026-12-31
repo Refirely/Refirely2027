@@ -1,13 +1,15 @@
 from pathlib import Path
 import json,re,html
 root=Path(__file__).resolve().parent
-ids='thailand portugal spain malaysia vietnam indonesia philippines greece mexico costa-rica'.split()
+from topic_content import render
+db=json.loads((root/'public-update/batch.json').read_text())
+ids=list(db)
 keys='cost-of-living retirement visas healthcare digital-nomad'.split()
 pages={f'/country/{i}/{k}.html' for i in ids for k in keys}
 app='/assets/AppContext-Cp5wZ4-j.js'
 country='/assets/CountryDossier-DYQrAJKz.js'
 def build(fetch):
- rows=json.loads((root/'public-update/topics.json').read_text())
+ rows=render(db)
  def sub(s,a,b):
   if s.count(a)!=1: raise ValueError('Unexpected live marker '+a[:60])
   return s.replace(a,b)
@@ -16,7 +18,7 @@ def build(fetch):
  for i in ids:
   live=fetch('/country/'+i).decode()
   if live.count('<main ')!=1:raise ValueError(i)
-  nav=re.search('<nav aria-label="Country topics".*?</nav>',rows[i+'/visas'][2],re.S)[0].replace(' aria-current="page"','').replace('bg-indigo-700 text-white','bg-indigo-50 text-indigo-800')
+  nav=re.search('<nav aria-label="Country topics".*?</nav>',rows[i+'/visas'][2],re.S)[0].replace(' aria-current="page"','').replace('#4338ca;color:white','#eef2ff;color:#342b93')
   out['/country/'+i+'.html']=sub(live,'</main>',nav+'</main>')
   for k in keys:
    slug=i+'/'+k
@@ -31,6 +33,8 @@ def build(fetch):
    s=sub(s,re.search('<script[^>]+id="schema-jsonld".*?</script>',s,re.S)[0],schema)
    s=re.sub('<title>.*?</title>',lambda m:'<title>'+html.escape(title)+'</title>',s)
    s=sub(s,'id="canonical-link" href="https://refirely.com/country/'+i+'"','id="canonical-link" href="'+url+'"')
+   for attr in ('hreflang-en','hreflang-default'):
+    s=re.sub('(<link [^>]*id="'+attr+'"[^>]*href=")[^"]+(")',lambda m:m[1]+url+m[2],s)
    def meta(m):
     tag=m[1]
     v=url if tag=='og:url' else desc if 'description' in tag else title
@@ -41,14 +45,27 @@ def build(fetch):
    sm=sub(sm,'</urlset>','  <url><loc>'+url+'</loc></url>\n</urlset>')
  out['/sitemap.xml']=sm
  a=fetch(app).decode()
- guard='if(D===`guide-article`)return;let e=uo('
- out[app]=sub(a,guard,'if(D==="country-detail"&&'+json.dumps(ids)+'.includes(pe)&&location.pathname.startsWith("/country/"+pe+"/")&&'+json.dumps(keys)+'.includes(location.pathname.split("/")[3]))return;'+guard)
- s=fetch(country).decode()
- s=sub(s,'[z,B]=X.useState(`overview`),ce=','[z,B,rfLabel,rfSection,rfLinks]=rfUse(e.id,o),ce=')
- s=sub(s,'Y.jsx(mp,{id:e.id,tab:z}),z===','Y.jsx(mp,{id:e.id,tab:z}),rfSection,rfLinks,z===')
- s=sub(s,'children:i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`','children:rfLabel||(i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)')
- for persona,key in [('nomad','digital-nomad'),('retiree','retirement')]:
-  a='o(`'+persona+'`),ll(`persona_switched`'
-  s=sub(s,a,'z==="overview"&&B("overview","'+key+'"),'+a)
- out[country]=s+'\n'+(root/'topic_runtime.js').read_text().replace('__TOPICS__',json.dumps(runtime,ensure_ascii=False,separators=(',',':')))
- return {p:v.encode() for p,v in out.items()}
+ guard='if(D==="country-detail"&&'
+ prefix,tail=a.split(guard)
+ old,tail=tail.split('.includes(pe)',1)
+ prior=json.loads(old)
+ if set(prior)&set(ids):raise ValueError('Existing topic country')
+ out[app]=prefix+guard+json.dumps(prior+ids)+'.includes(pe)'+tail
+ prefix,tail=fetch(country).decode().split('const rfTopics=')
+ if '[W,G]=X.useState(`overview`)' in prefix:
+  prefix=sub(prefix,'[W,G]=X.useState(`overview`)','[W,G,rfLabel,rfSection,rfLinks]=rfUse(e.id,g)')
+  prefix=sub(prefix,':e.tagline})]})',':e.tagline}),rfLinks]})')
+  prefix=sub(prefix,'Y.jsx(mp,{id:e.id,tab:W}),W===','Y.jsx(mp,{id:e.id,tab:W}),rfSection,W===')
+  prefix=sub(prefix,'children:h===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`','children:rfLabel||(h===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)')
+  for who,k in [('nomad','digital-nomad'),('retiree','retirement')]:
+   marker='g(`'+who+'`),ll(`persona_switched`'
+   prefix=sub(prefix,marker,'W==="overview"&&G("overview","'+k+'"),'+marker)
+ if prefix.count('rfLinks]=rfUse(')!=2:raise ValueError('Unknown country layouts')
+ old,tail=tail.split(',rfTabs=',1)
+ existing=json.loads(old)
+ if existing.keys() & runtime.keys(): raise ValueError('Existing topic page')
+ out[country]=prefix+'const rfTopics='+json.dumps(existing|runtime,ensure_ascii=False,separators=(',',':'))+',rfTabs='+tail
+ from topic_audit import audit
+ result={p:v.encode() for p,v in out.items()}
+ audit(db,result)
+ return result

@@ -179,7 +179,8 @@ try{
  }
  if(artPaths.includes('/sitemap.xml')){
    const routes=artPaths.filter(p=>p.startsWith('/country/')&&p.split('/').length===4)
-   assert.equal(routes.length,50)
+   const cohort=Object.keys(JSON.parse(readFileSync('ops/public-update/batch.json','utf8')))
+   assert.equal(routes.length,cohort.length*5)
    if(width===390){
      for(const file of artPaths.filter(f=>f.endsWith('.html')||f.endsWith('.xml'))){
        const url='https://refirely.com'+file.replace(/\.html$/,'')
@@ -193,7 +194,7 @@ try{
        pending.delete(file)
      }
    }
-   for(const path of routes.filter(x=>x.includes('/thailand/'))){
+   for(const path of routes.filter(x=>x.includes('/'+cohort[0]+'/'))){
      const url='https://refirely.com'+path.slice(0,-5)
      await p.goto(url,{waitUntil:'domcontentloaded'})
      await p.locator('nav[aria-label="Country topics"]').first().waitFor()

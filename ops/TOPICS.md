@@ -1,0 +1,11 @@
+# Country topics
+
+The batch is an input for the existing Refirely2027 protected Hosting release. This package has no deploy credentials. The release request starts in verify mode. No publication is scheduled.
+
+1. For a new cohort, archive the previous batch with its source review. Replace ops/public-update/batch.json with only the new countries. Use their existing route IDs, both ISO codes, currency, city, ambulance guidance, three dated World Bank observations, a border note and five reviewed topic entries. Format follows the Phase A examples. Review any new government domain before adding it to ops/topic_sources.txt.
+2. Manually review each statement against its citation and check nationality, local jurisdiction, current dates and exceptions. The reference checker verifies access and data, not legal interpretation. Do not infer work permission from an entry visa. Check travel guidance again before release.
+3. Run python3 ops/prepare_topics.py sites/refirely2026/versions/VERSION PREVIEW_DIR with the current Hosting version. It checks the citations and figures, renders HTML and shared app changes from the current site, checks for collisions and writes the verification manifest. Use a new preview folder. Country routes must already exist. An existing topic, a changed application signature or a changed baseline requires review.
+4. Run python3 ops/test_public_release.py. Review the generated overlay on mobile and desktop. The existing protected workflow on review/recovered-storefront rebuilds the preview against live content and checks hashes. Both stored overview aliases must match. Review the preview with the owner before releasing.
+5. After protected verification succeeds, the existing workflow only permits a publication commit that changes request.json to publish mode with the verified parent SHA and identical hashes. Production reviewer approval is still required. The release checks the current version, verifies published files and rolls back on failure if still current.
+
+The current frontend is delivered as compiled modules. A full source rebuild that replaces these modules requires integration of the topic hooks in the new frontend before release. The generator refuses unknown module markers. This is an additive publishing workflow, not an unattended content writer.

@@ -1,26 +1,623 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/ed27ddc69f43c0a1",
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/0550b6dda9626a8d",
+  "scope": "topics-batch",
+  "overviewAliases": true,
   "changes": [
     {
+      "path": "/country/italy.html",
+      "before": "5aacf51a19c75b4510e6f2b5b4f83d7019277972dd6c577bb2b1283cf848de80",
+      "after": "7efea867e093e2831d649c8e67f10f1046c7c27a7097293900f7f3643ffec87b"
+    },
+    {
+      "path": "/country/italy/cost-of-living.html",
+      "before": null,
+      "after": "e11dec0650136ca3e550e4a4805762196371cc3af015e820c8b3894d008a55e9"
+    },
+    {
+      "path": "/country/italy/retirement.html",
+      "before": null,
+      "after": "1924223c09007d3cdc8f8ce2ad5a6ab6f06d2f39ad98b3cde47cf935dccb6872"
+    },
+    {
+      "path": "/country/italy/visas.html",
+      "before": null,
+      "after": "7bc10d0d473890975258117c06586b53b2e67f625dc3bc9068ad526a634ebd35"
+    },
+    {
+      "path": "/country/italy/healthcare.html",
+      "before": null,
+      "after": "964ec395b1556c4671204b99a529c6fef82dc77f45c5f6cbcaec2ef95b91bdb1"
+    },
+    {
+      "path": "/country/italy/digital-nomad.html",
+      "before": null,
+      "after": "ecc91b1d4d50c9ab576191c700d02d274eecb5a565c56ac8085e3d9f998056f9"
+    },
+    {
+      "path": "/country/france.html",
+      "before": "678c804c7c89df09cabfdd43bdbcb9210626445c39b57d4fe8876ac8409afa6d",
+      "after": "32c97134a5c6f70043f7ba3bc6a87796a243daebfc1dcbc02da6796d6ee321d0"
+    },
+    {
+      "path": "/country/france/cost-of-living.html",
+      "before": null,
+      "after": "2d5af3ce8184bae39dac60ac405c3e448a598e197f1cc9c3eec8006b9af7b6db"
+    },
+    {
+      "path": "/country/france/retirement.html",
+      "before": null,
+      "after": "ffc4231fcab4ee934f5813d4e139d7010113ce3e3f2a072040bc7e58d29d85ca"
+    },
+    {
+      "path": "/country/france/visas.html",
+      "before": null,
+      "after": "bbd0ccd73ebf29ab66a40272de5690b8e7ac3304784026d961399e1e93654188"
+    },
+    {
+      "path": "/country/france/healthcare.html",
+      "before": null,
+      "after": "cb2d73d1cc96afbee4442f21d17506f6215ec1ac851779c2af843373b5782d78"
+    },
+    {
+      "path": "/country/france/digital-nomad.html",
+      "before": null,
+      "after": "e5ee4ed96067cdd52c6353bf7de5673b32a4e62b84123d2136f0d0c57d7da075"
+    },
+    {
+      "path": "/country/germany.html",
+      "before": "85d4bb1471aa7702d903917590f5f802fd6679a485d15d0dc426349c68ebe66a",
+      "after": "3e1deba44b6f9f94c6d3ed48dbd79f6881f8e549a888c419abfb3e69778ae5b8"
+    },
+    {
+      "path": "/country/germany/cost-of-living.html",
+      "before": null,
+      "after": "e302fd19c0f32d28a83239352b009ab0d93a58280fd2606724e310ddac3b16cd"
+    },
+    {
+      "path": "/country/germany/retirement.html",
+      "before": null,
+      "after": "6cddbbbb15b6460fdba54617399abf5b7a499ebfa31a3c88d5bf8cf0daefab96"
+    },
+    {
+      "path": "/country/germany/visas.html",
+      "before": null,
+      "after": "d3c50f371ce0d7b654b979e6eaca80ca3d920bbd337a0d7a07cfdf4492c5daab"
+    },
+    {
+      "path": "/country/germany/healthcare.html",
+      "before": null,
+      "after": "6246b8615ce0cd7029d79d83aeca0de07b8d24f3b6ca319ac36322973ac45f69"
+    },
+    {
+      "path": "/country/germany/digital-nomad.html",
+      "before": null,
+      "after": "d47c58576544961ff78456247ba8d90a10af8817a0092ddf88a212265c3edc10"
+    },
+    {
+      "path": "/country/croatia.html",
+      "before": "dd631536f5391324dd9605ba161be316d4cf7be80d0cea4f95ce91ea615aeba7",
+      "after": "e75e6d97a25a82998d77f9bc717eeee2153d04a4d2f45fd9e32484466e01d45b"
+    },
+    {
+      "path": "/country/croatia/cost-of-living.html",
+      "before": null,
+      "after": "26d6a3cd979649bfe1863b9b8a4134f975dabf28b75c35bcafc8131dfcf45420"
+    },
+    {
+      "path": "/country/croatia/retirement.html",
+      "before": null,
+      "after": "6b805474cbfb15d738ac2b0045ceb661763630ce53bb1c5c3098c6c2b4e33458"
+    },
+    {
+      "path": "/country/croatia/visas.html",
+      "before": null,
+      "after": "97cba3416c375ce428f98518907f8b42ef67f1d257d7736d2f79bcc6fa1f11b5"
+    },
+    {
+      "path": "/country/croatia/healthcare.html",
+      "before": null,
+      "after": "330b7a4a284b4adf69b0c26f43a0f1ef052f8ce25f39e10e63c7791eb2ac9461"
+    },
+    {
+      "path": "/country/croatia/digital-nomad.html",
+      "before": null,
+      "after": "a536fd575695f162ac0108afe890df0f4476623a0dbdf140ee838ca02291d316"
+    },
+    {
+      "path": "/country/albania.html",
+      "before": "282bf2e0a952ced6220aecf1a3ab79f43bc4685e1ef9ef64e02ed8b467951ed3",
+      "after": "0f5394e736b6a2ed91435ca17eeea7d0eb110ed4735302c1fdce9299157f6e9f"
+    },
+    {
+      "path": "/country/albania/cost-of-living.html",
+      "before": null,
+      "after": "458535ed6196bb3c3e24ec31cf0da4e639a6c1f8cbc600b08462648f5924a888"
+    },
+    {
+      "path": "/country/albania/retirement.html",
+      "before": null,
+      "after": "f2a56f0cf6435a1f7194fbafb1dbd5afcb8abac1c23ffe762eab62a39df7f3ca"
+    },
+    {
+      "path": "/country/albania/visas.html",
+      "before": null,
+      "after": "a6774c7722c42711efd936959a21fe7b17af04e5e09b696a96a9976e4bdbde10"
+    },
+    {
+      "path": "/country/albania/healthcare.html",
+      "before": null,
+      "after": "b0ac69f089ed12d79060e616d1662238751199b6654350c1066cc790d73ffbdb"
+    },
+    {
+      "path": "/country/albania/digital-nomad.html",
+      "before": null,
+      "after": "c0e0a449c720b5fdc48ac7888165741ced29ba8668bde72d3e4a7e88ecec227b"
+    },
+    {
+      "path": "/country/cyprus.html",
+      "before": "19f896c27b81690538dacd15dfdd97c193462d2ec33c85898bd661182fb07729",
+      "after": "4711de10f39255ceb533096a5d64e0f3c5a87f180de6a1ee5bb4d29ca84a9aff"
+    },
+    {
+      "path": "/country/cyprus/cost-of-living.html",
+      "before": null,
+      "after": "1627f662df84d410639b21706b076cf4f157ba0e6d3c10335a9ba5a28cdd3cbe"
+    },
+    {
+      "path": "/country/cyprus/retirement.html",
+      "before": null,
+      "after": "ca1a991d6763906610a1a481dc2a9fd8f846ad0ac15d139526b6353b044bcf38"
+    },
+    {
+      "path": "/country/cyprus/visas.html",
+      "before": null,
+      "after": "cc33a4b6759c6342a43694533f0c13dba668d9aa3d29ae7cc6f8cb17c6d00552"
+    },
+    {
+      "path": "/country/cyprus/healthcare.html",
+      "before": null,
+      "after": "48957e39e7fb4d911c36fdc3236e471962c9c580648a83eff8d1fd0c6a2873af"
+    },
+    {
+      "path": "/country/cyprus/digital-nomad.html",
+      "before": null,
+      "after": "6c581ff7146eea6b6147d7dbf7eb1a7c3a19e81f416bb7efc1cb1aae494eb8ee"
+    },
+    {
+      "path": "/country/malta.html",
+      "before": "9fab99d5d5772c9b6e91d93fd438344d2899d768c92ea8dcc9d66754ba6a90b4",
+      "after": "02483d060f7670043acd72532dc9659720b19fb181cedbe8d7cbd6caf5e9c6e6"
+    },
+    {
+      "path": "/country/malta/cost-of-living.html",
+      "before": null,
+      "after": "1ac4d93d87a2b1cc07a5f6b29f8b0dba5dbbe8292b6c1faaab39dd0bc884f441"
+    },
+    {
+      "path": "/country/malta/retirement.html",
+      "before": null,
+      "after": "bd58b8673ded87d2f2201a01f4dad5f99c5910b679ae867aae7f117ba427c0d1"
+    },
+    {
+      "path": "/country/malta/visas.html",
+      "before": null,
+      "after": "e14f6cff64ce2bff48edfcf7176175c134e3ea07c0d16856b382a015535ab41e"
+    },
+    {
+      "path": "/country/malta/healthcare.html",
+      "before": null,
+      "after": "5a34ac79f14f5b5b04083f77a48d34fea3b3c6c42de43b332b3b036fb42e65ee"
+    },
+    {
+      "path": "/country/malta/digital-nomad.html",
+      "before": null,
+      "after": "6466a3cfb57c91842878018029de86af994d749eb5921111a7bf577af84fb299"
+    },
+    {
+      "path": "/country/singapore.html",
+      "before": "ffb9664314eddb4432c70186d5feb53f884bfeba7afd92ea52862bd4824d655f",
+      "after": "6748983094a16439a095eab5953ea45ac00cba11a11c47abd9edc6048e1a89a2"
+    },
+    {
+      "path": "/country/singapore/cost-of-living.html",
+      "before": null,
+      "after": "906046ed8ce063d5ef4b203606a8db57a0a41767588d560965e70f4779f070cb"
+    },
+    {
+      "path": "/country/singapore/retirement.html",
+      "before": null,
+      "after": "f026dc4ad1a54664e7a4e9657f1889c750032122a1218966c3315fbf46b898d7"
+    },
+    {
+      "path": "/country/singapore/visas.html",
+      "before": null,
+      "after": "7303c425fcd13c92fe39ce01c120214449f31dd76602a994e3ae9e151c4516ba"
+    },
+    {
+      "path": "/country/singapore/healthcare.html",
+      "before": null,
+      "after": "9bb163b0afab49d82c7c2524a7934e833e97adbe8986b89dc726de2a0c8db293"
+    },
+    {
+      "path": "/country/singapore/digital-nomad.html",
+      "before": null,
+      "after": "b43eb6a35ce04aa5dcfe1e84f653bbeff16759cddc6525e5095ffebc8de24d43"
+    },
+    {
+      "path": "/country/japan.html",
+      "before": "a707c2a71d7161a6ffebe214d64d907f50aeb74ef7245fb7bca8522d60863689",
+      "after": "8115429964add8f967a276ee9300a035aea71261bcf4aa64ec3c99f2a4ffda48"
+    },
+    {
+      "path": "/country/japan/cost-of-living.html",
+      "before": null,
+      "after": "c34f1e49e30104bf37a26fd6cfb718a24ea836f47ee405b2c36f51670b3df739"
+    },
+    {
+      "path": "/country/japan/retirement.html",
+      "before": null,
+      "after": "c6f8b016e5c2ed1dc0fb33250abfd0dc70797204fa09eb258ef860c4502a4d19"
+    },
+    {
+      "path": "/country/japan/visas.html",
+      "before": null,
+      "after": "856a7e8b2e45e3259acdba7d8bd4dac8d0bd90c3610e425af6f6d89ce581d8fa"
+    },
+    {
+      "path": "/country/japan/healthcare.html",
+      "before": null,
+      "after": "96f92ae0786cc142aa4c6c2b2352f8dbe09527467c87d63288c7cee650cb961d"
+    },
+    {
+      "path": "/country/japan/digital-nomad.html",
+      "before": null,
+      "after": "0f831cd6d9eacaf3dbdddc09c5df0536e2874933c073de910138d26e1de7c4ff"
+    },
+    {
+      "path": "/country/united-arab-emirates.html",
+      "before": "d079fc771ab3899d0a4263d6bc430da7add4c796354b81e1e3c48712926f9a74",
+      "after": "13856c6a888f22d9bdf02e4213cde13283db4f628fcc62319296763cdb468d07"
+    },
+    {
+      "path": "/country/united-arab-emirates/cost-of-living.html",
+      "before": null,
+      "after": "493eca4253782896427fc1f4a602d494884e321763479f7652a3b4580c6135f2"
+    },
+    {
+      "path": "/country/united-arab-emirates/retirement.html",
+      "before": null,
+      "after": "08ebd01e3ae94aaadfb25d4beccc005fcb7cb9625d3a1c4405e9ff6a1afa1cb5"
+    },
+    {
+      "path": "/country/united-arab-emirates/visas.html",
+      "before": null,
+      "after": "921b3e119d6d78758edf7c06d8f93109cd438a64e99e4fa8925415d7caf7e872"
+    },
+    {
+      "path": "/country/united-arab-emirates/healthcare.html",
+      "before": null,
+      "after": "cde2af15454158468cc64c1ad25c4d2a932adaaca88c7f6d6610155e663dd452"
+    },
+    {
+      "path": "/country/united-arab-emirates/digital-nomad.html",
+      "before": null,
+      "after": "6c04b7ce3be2f0f7a7b30b73cca57c3fe31efea4c596f23f3cf63ebbb1aa9f16"
+    },
+    {
+      "path": "/country/cambodia.html",
+      "before": "b1e0e096daf0be3398812991a33a0e8a974a5ce24f196de940bdbf0b753c8ca0",
+      "after": "54ca17ca50dd711cbab7192273d57bf862a6ac45b547241ee61f436d4e52d7b5"
+    },
+    {
+      "path": "/country/cambodia/cost-of-living.html",
+      "before": null,
+      "after": "4094fb12753dcaf83242f8df2e232d485ff2c4b31d4ec5d4114c77d811c8b946"
+    },
+    {
+      "path": "/country/cambodia/retirement.html",
+      "before": null,
+      "after": "8d6950b0f09f80f9341b755f80656b3d12c82934e7ba5939ebd26f1d7be1a9d5"
+    },
+    {
+      "path": "/country/cambodia/visas.html",
+      "before": null,
+      "after": "64740d8cdc1a10dab382d8954a90586534d8bfcd15caca3e083af1c94bd779b8"
+    },
+    {
+      "path": "/country/cambodia/healthcare.html",
+      "before": null,
+      "after": "f15e4dccc7f33b23b2ff4d4c48c20cf71d43d398dec4bab634f94f9c4070a787"
+    },
+    {
+      "path": "/country/cambodia/digital-nomad.html",
+      "before": null,
+      "after": "d9b76483c4102ff7d830d1c5e67f23b99f02defa0c32349256b472c67e21c1d9"
+    },
+    {
+      "path": "/country/sri-lanka.html",
+      "before": "d62308fce28be690db5d1a26b29e05c9f167ff318ba10ef3e3938e07d2a658be",
+      "after": "b4d10e6ff3de7b9515775d3ec016b64056149c377ad21b13069ed424c365db0e"
+    },
+    {
+      "path": "/country/sri-lanka/cost-of-living.html",
+      "before": null,
+      "after": "ee7a9fa1093a912694d981e570d2da6c6e3908b3b4bc7af7fd72799c866b757d"
+    },
+    {
+      "path": "/country/sri-lanka/retirement.html",
+      "before": null,
+      "after": "c0fd0b94c60b33b559d4355acd1e57eb8054a2497b1a15ed08408d7a9e22964d"
+    },
+    {
+      "path": "/country/sri-lanka/visas.html",
+      "before": null,
+      "after": "50227a1d7e8b7dc207e58496ea2ec2e9be65cad03992b8ee9fd47ed3b9726969"
+    },
+    {
+      "path": "/country/sri-lanka/healthcare.html",
+      "before": null,
+      "after": "13486b3c35ea7f722e74d426d8671f1cad7e0595b1651cd9da3ea2d166be0250"
+    },
+    {
+      "path": "/country/sri-lanka/digital-nomad.html",
+      "before": null,
+      "after": "fc11e8c2bc9d1d4dd88bf49e114aff7710135b4638442ae78a587d6b8305662d"
+    },
+    {
+      "path": "/country/nepal.html",
+      "before": "6c9f8e87d58a3ca2c3fec043835858fa2a7e0b37f58cd044c6062ea0991dee01",
+      "after": "3eefbae7d2442792990b64e42d0fac6637cfd19a7c81a9b877dd35d4203ac4d9"
+    },
+    {
+      "path": "/country/nepal/cost-of-living.html",
+      "before": null,
+      "after": "66b43ed6b39c8fa6a9b0738d9c5f4c809bb5c91e9c740df0505a8f2a62e52b2b"
+    },
+    {
+      "path": "/country/nepal/retirement.html",
+      "before": null,
+      "after": "63a6e2de5374049b554e328bc08216a1ee3fec57ffdbd00fa82e20def8441120"
+    },
+    {
+      "path": "/country/nepal/visas.html",
+      "before": null,
+      "after": "75bd3b7510ac663e02c179a39c5f3bc13fa6ccba5c145d521365d1c4f032f688"
+    },
+    {
+      "path": "/country/nepal/healthcare.html",
+      "before": null,
+      "after": "8e6aa3c4110953c536f3f9037658565acfdb1477156fdb95685121bf3101aa4b"
+    },
+    {
+      "path": "/country/nepal/digital-nomad.html",
+      "before": null,
+      "after": "7543aa55baf57de481a5dab4c0cd1aaedac1340ff863eceb5c3ff8848c18633a"
+    },
+    {
+      "path": "/country/brazil.html",
+      "before": "688cee718e792278bd60d549e0d8f9980db044894fa72544c4e5057bc9010558",
+      "after": "0666d731a688df9e224b1beaf3febb46a761f5992ec27e3dbb15b7e2b48e79d3"
+    },
+    {
+      "path": "/country/brazil/cost-of-living.html",
+      "before": null,
+      "after": "623119a4a0d077dd5aa15b407e1fcd0a2658b2a33f42ebbaf1bbb761b1905bf8"
+    },
+    {
+      "path": "/country/brazil/retirement.html",
+      "before": null,
+      "after": "07baf0cb9f21cd66c6a5012ecaf2a9dee989dfd5dabe85e6e9522aaf77afa439"
+    },
+    {
+      "path": "/country/brazil/visas.html",
+      "before": null,
+      "after": "3a4a79eb672ad697653e2c6501b9ce3dc3755ed2328b8a76de8ab3a546f04f20"
+    },
+    {
+      "path": "/country/brazil/healthcare.html",
+      "before": null,
+      "after": "359a2980e01073e19c7b241718c11dbadacafeb10db4019e79b63826e8947a5a"
+    },
+    {
+      "path": "/country/brazil/digital-nomad.html",
+      "before": null,
+      "after": "8ac67043157e33ddf54ace25c4650a16b07f447e7d7d92607dc432f623deb93c"
+    },
+    {
+      "path": "/country/panama.html",
+      "before": "7531a17a44018b0b7613312bb2d86473d4df2f0091894afbd9a5e7d88e4703ee",
+      "after": "81620be15257dc8f42f39f6567b7fb5d596ea595bda8f66b09ec77e1cfbcef24"
+    },
+    {
+      "path": "/country/panama/cost-of-living.html",
+      "before": null,
+      "after": "a9f64a52dafb0b71a0d97bc55b9e09772f61a96b4153e502ef1e3e46b714712f"
+    },
+    {
+      "path": "/country/panama/retirement.html",
+      "before": null,
+      "after": "4a8b57bce3d9eff3950b329592bb91b3a8c1f09ad1ccd642b53f018ecf878e56"
+    },
+    {
+      "path": "/country/panama/visas.html",
+      "before": null,
+      "after": "4db8ab9ea3f5eb14c3093fce043c5d4e2df6dd8bf56b427022c1bb698a3115b4"
+    },
+    {
+      "path": "/country/panama/healthcare.html",
+      "before": null,
+      "after": "496e5079c8008f360f689ad16a2d0ee745dd61e3a7f06b54b2048d2707bc54e9"
+    },
+    {
+      "path": "/country/panama/digital-nomad.html",
+      "before": null,
+      "after": "013744fc8fef8dde6c608a628a34fcc0abfb95039797bacf3bfc5ddbffd7afa3"
+    },
+    {
+      "path": "/country/colombia.html",
+      "before": "feb8e2337ea6f95770ad8404f892d65a3138dd32d8f719fd59b28dcf7a8c5e91",
+      "after": "239ab1e373171b604c7587dc81021b0ce8b3c7fec215c47524713c080ecd8d59"
+    },
+    {
+      "path": "/country/colombia/cost-of-living.html",
+      "before": null,
+      "after": "e05999be4a4ca0070f4b2e99cfecb4473c44e000f307c741f20f8ec4a4cbceb3"
+    },
+    {
+      "path": "/country/colombia/retirement.html",
+      "before": null,
+      "after": "771e0cafd05c0e5c604f63a4a9bdcb85880e397a205c52cb9d334264a0b62f27"
+    },
+    {
+      "path": "/country/colombia/visas.html",
+      "before": null,
+      "after": "d523e5f8a23936c0f971bb285cb656d635f6960db7910bfab34bd22412168b93"
+    },
+    {
+      "path": "/country/colombia/healthcare.html",
+      "before": null,
+      "after": "b6c3a072d4358b9e6cf47bab9a101b9d995d067c8e27d2fe39443f619e80382a"
+    },
+    {
+      "path": "/country/colombia/digital-nomad.html",
+      "before": null,
+      "after": "9ea7f51ffd146058fe7f62c7848bdaafe630f6a7e985cc4543949a55e682c4cc"
+    },
+    {
+      "path": "/country/ecuador.html",
+      "before": "45805acd0a5a67abcdf6c9d01a9fe3d6fa330c0fe384dac2aa2d13f3429e171e",
+      "after": "6faa395b5adef2649ffae958564e3c8cbcd2217f9419c1763086163b39863945"
+    },
+    {
+      "path": "/country/ecuador/cost-of-living.html",
+      "before": null,
+      "after": "cf788fb88afc01ad5ce4e3b3ba2c275005c185b37f12d5d2b363dabb11ceb1e5"
+    },
+    {
+      "path": "/country/ecuador/retirement.html",
+      "before": null,
+      "after": "1a0741daece1e4ece34aa89caa0c1cecda5e9e951606803df59a68e4bd0b11ab"
+    },
+    {
+      "path": "/country/ecuador/visas.html",
+      "before": null,
+      "after": "a0f2301833f7b9662f3334014747903d066ab1e624e2a21686d91035fd2d9b8c"
+    },
+    {
+      "path": "/country/ecuador/healthcare.html",
+      "before": null,
+      "after": "1e99c186bf896ba6e0fdbc2affabbb693d53b9e95649907f9ec12690e503df5a"
+    },
+    {
+      "path": "/country/ecuador/digital-nomad.html",
+      "before": null,
+      "after": "732933c2aa37e6f86c185edcaed1603b27f8264c90f8fa250fb101488f885d47"
+    },
+    {
+      "path": "/country/uruguay.html",
+      "before": "e7056c0797b203e69c43385a011ed7db40cab286d236a8961e9b964bc3be2e71",
+      "after": "02f336f17fcbd501cbd9f7e4427a6df2dcd4c3857edf4971e8eec860a6cad7cf"
+    },
+    {
+      "path": "/country/uruguay/cost-of-living.html",
+      "before": null,
+      "after": "0969b99fb31960e50b6fab52a437b989fe52a427e7baa0c2032ee493f34b62e1"
+    },
+    {
+      "path": "/country/uruguay/retirement.html",
+      "before": null,
+      "after": "9da882cbe925a25af1fb6a193234071fbe0086a7292f26026e75ba9bd71b0094"
+    },
+    {
+      "path": "/country/uruguay/visas.html",
+      "before": null,
+      "after": "a7668a6af34cc845310712e4139a056dfc0d822e5a510e189e89e90d1f6db7aa"
+    },
+    {
+      "path": "/country/uruguay/healthcare.html",
+      "before": null,
+      "after": "98f6e7c300fd2284e2d90e8c95235799a7fbced4316a442906b23fbb66561466"
+    },
+    {
+      "path": "/country/uruguay/digital-nomad.html",
+      "before": null,
+      "after": "3cb2f71693f5fb550fd41e7615e4b6fc38315b20d2e7499327df0fee526ec8d8"
+    },
+    {
+      "path": "/country/paraguay.html",
+      "before": "c0b2b2470ed2fefc35e0ec8e706fcaff06b4c103bcb3bff17c14f764eab10f60",
+      "after": "9411622ffc136f86cb24d9b2c373d8f63af9812f93759d0ff0918722c3809ef8"
+    },
+    {
+      "path": "/country/paraguay/cost-of-living.html",
+      "before": null,
+      "after": "d8693906364a260c36ae758d412b583172d09bc1b3b751b8ff770d392ba34f57"
+    },
+    {
+      "path": "/country/paraguay/retirement.html",
+      "before": null,
+      "after": "4f083610affd0084417030f9815719421d3fd53fceb29368d3206cbc1db6a392"
+    },
+    {
+      "path": "/country/paraguay/visas.html",
+      "before": null,
+      "after": "ad3f0e06e6ace0a76a4c966191e196db323cc66f8291c84bd1e16af5f2fd150e"
+    },
+    {
+      "path": "/country/paraguay/healthcare.html",
+      "before": null,
+      "after": "004cc7e26cf85f011bd0c6ddccef22b53e4c5ec7ea6bfb5af347e01952fff613"
+    },
+    {
+      "path": "/country/paraguay/digital-nomad.html",
+      "before": null,
+      "after": "ed9ad60dc80030d4700e88d52c5ce4bd81f6f11562a4560ad0b08c67c11dfc0b"
+    },
+    {
+      "path": "/country/mauritius.html",
+      "before": "cf25c64e954a6140835eb34ecab85198cdb9499e88b861ac7825a748cfb0f005",
+      "after": "c261fcb4512de600d7f6e0fd77ffde29f21a4356c56d04c84727ae4102c27f69"
+    },
+    {
+      "path": "/country/mauritius/cost-of-living.html",
+      "before": null,
+      "after": "18c5c7dbba41c2127f876e73066e93e10e56b2b99f5832d7c2861b6a1eadd039"
+    },
+    {
+      "path": "/country/mauritius/retirement.html",
+      "before": null,
+      "after": "c9df37541148241061b71f3372ce7b396819f4ab2ec6ac3a8fabc101218e021d"
+    },
+    {
+      "path": "/country/mauritius/visas.html",
+      "before": null,
+      "after": "bd4a0496163d940b198f3889f924fbb4a1310017a61d6c431dcb505f5378b939"
+    },
+    {
+      "path": "/country/mauritius/healthcare.html",
+      "before": null,
+      "after": "b5844021681844797fa4aed547c27c0bb517f49ab8923be120ed5a6d259ee821"
+    },
+    {
+      "path": "/country/mauritius/digital-nomad.html",
+      "before": null,
+      "after": "eb84a0a23a32e5b71e930f89699413cc4ff61453036ab69200f0e621afc0bf7d"
+    },
+    {
+      "path": "/sitemap.xml",
+      "before": "d372ad8628dc66138a02a7d2f436f4b79ec5748dc173b21cd4855f90553300e4",
+      "after": "e6555a86a940d326d7f702b77ee60e68a0e38377fd00d46b717b275da12c43a5"
+    },
+    {
+      "path": "/assets/AppContext-Cp5wZ4-j.js",
+      "before": "abcc8183d08d8527fe716049b6120b6af639f409688591f475c9128144106f2d",
+      "after": "9e8df82353f0208a91204efeee1c1b51d52bcc6e918fb85bd9d3ffb44543ed80"
+    },
+    {
       "path": "/assets/CountryDossier-DYQrAJKz.js",
-      "before": "a8c81ebf4fd811845f5ffd0bbd25b77abe31319a5604e2311897d947329cd628",
-      "after": "0474ab194c5cb5e89b638963a6969cebe174c8d01f9053e1014f77bcaa1ff581",
-      "replace": [
-        [
-          "rfSection,rfLinks,z===",
-          "rfSection,z==="
-        ],
-        [
-          "teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent`,children:rfLabel||(i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)})]})]})]}),Y.jsxs(`div`,{className:`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-100/95 drop-shadow-xs`,children:[Y.jsxs(`span`,{className:`font-bold text-white`,children:[`Capital: `,e.capital]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{children:[`Currency: `,e.currency]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{children:[`Language: `,e.language]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{className:`text-teal-200 font-bold`,children:[`English: `,e.lifestyle.englishProficiency]})]}),Y.jsx(`p`,{className:`text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs`,children:i===`nomad`?`Verified remote work infrastructure, short-term furnished living burn ($${j.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`:e.tagline})]}),Y.jsx(`div`,{className:`flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 bg",
-          "teal-300 via-sky-200 to-amber-200 bg-clip-text text-transparent`,children:rfLabel||(i===`nomad`?`Digital Nomad & Remote Hub`:`Retirement Guide`)})]})]})]}),Y.jsxs(`div`,{className:`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-slate-100/95 drop-shadow-xs`,children:[Y.jsxs(`span`,{className:`font-bold text-white`,children:[`Capital: `,e.capital]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{children:[`Currency: `,e.currency]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{children:[`Language: `,e.language]}),Y.jsx(`span`,{\"aria-hidden\":`true`,className:`text-white/50`,children:`·`}),Y.jsxs(`span`,{className:`text-teal-200 font-bold`,children:[`English: `,e.lifestyle.englishProficiency]})]}),Y.jsx(`p`,{className:`text-sm text-slate-100/95 max-w-2xl leading-relaxed drop-shadow-xs`,children:i===`nomad`?`Verified remote work infrastructure, short-term furnished living burn ($${j.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`:e.tagline}),rfLinks]}),Y.jsx(`div`,{className:`flex flex-wrap sm:flex-nowrap items-center gap-4 sm:gap-5 bg"
-        ],
-        [
-          "pilot&&Y.jsx('nav',{'aria-label':'Country topics',className:'flex flex-wrap gap-2 my-4',children:Object.keys(rfTabs).map(k=>Y.jsx('a',{href:base+'/'+k,className:'rounded-xl px-3 py-2.5 text-sm font-bold bg-indigo-50 text-indigo-800',children:rfLabels[k]},k))})",
-          "pilot&&Y.jsx('nav',{'aria-label':'Country topics',style:{display:'flex',flexWrap:'wrap',gap:6,marginTop:12,width:'100%',maxWidth:640},children:Object.keys(rfTabs).map(k=>Y.jsx('a',{href:base+'/'+k,'aria-current':key===k?'page':undefined,style:{display:'inline-flex',alignItems:'center',justifyContent:'center',textAlign:'center',flex:'1 1 auto',minHeight:44,padding:'6px 10px',fontSize:13,lineHeight:1.25,fontWeight:700,borderRadius:12,background:key===k?'#4338ca':'#fff',color:key===k?'#fff':'#312e81',boxShadow:'0 1px 4px #0f172a33'},children:rfLabels[k]},k))})"
-        ]
-      ]
+      "before": "0474ab194c5cb5e89b638963a6969cebe174c8d01f9053e1014f77bcaa1ff581",
+      "after": "474e6c2351cfa800f837560c91722b77bc23f27156969ed8b3259d54fb4cc3d7"
     }
-  ],
-  "parent": "aa62891c8e3fab55a37c86cdb53510980f8a3c36"
+  ]
 }

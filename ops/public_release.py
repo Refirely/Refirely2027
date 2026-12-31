@@ -49,7 +49,7 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
-    if spec.get('scope')=='topics50':
+    if spec.get('scope')=='topics-batch':
         original={}
         def get(p):
             raw=fetch(p)
@@ -57,7 +57,7 @@ def prepare(spec):
             return raw
         output=topics.build(get)
         expected={e['path']:(e['before'],e['after']) for e in spec['changes']}
-        require(len(expected)==len(spec['changes'])==63 and set(output)-set(original)==topics.pages,'Topic scope')
+        require(len(expected)==len(spec['changes'])==len(topics.pages)+len(topics.ids)+3 and set(output)-set(original)==topics.pages,'Topic scope')
         for p,data in output.items():
             require(expected.get(p)==(sha(original[p]) if p in original else None,sha(data)), 'Stale topic input or output '+p)
             if p.endswith('.js'):
@@ -147,7 +147,7 @@ def deploy(spec, changes):
     original = api.inventory(old)
     planned = changes.copy()
     if spec.get('overviewAliases'):
-        require(spec.get('scope')=='topics50', 'Invalid alias scope')
+        require(spec.get('scope')=='topics-batch', 'Invalid alias scope')
         prior = {entry['path']:entry['before'] for entry in spec['changes']}
         for country in topics.ids:
             base = '/country/' + country
