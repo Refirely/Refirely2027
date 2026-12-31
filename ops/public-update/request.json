@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/0cf072da3b8f70bc",
   "review": "Protect dashboard against repeated popup cancellation, allow retry and surface Google sign-in failures",
   "changes": [
@@ -22,5 +22,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "parent": "eb5f2fc355a8366e5cba4b35fa7c51a41ef97657"
 }
