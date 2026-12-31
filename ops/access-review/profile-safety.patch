@@ -1,0 +1,421 @@
+diff --git a/firestore.rules b/firestore.rules
+index 9b64fc9..7c3b635 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -18,8 +18,9 @@ service cloud.firestore {
+ 
+     function isBootstrappedAdmin() {
+       return isSignedIn() &&
+-        request.auth.token.email_verified == true &&
+-        request.auth.token.email.lower() == 'ganesh.indireddy@gmail.com';
++        request.auth.token.get('firebase', {}).get('sign_in_provider', '') == 'google.com' &&
++        request.auth.token.get('email_verified', false) == true &&
++        request.auth.token.get('email','').lower() == 'ganesh.indireddy@gmail.com';
+     }
+ 
+     function isValidId(id) {
+@@ -335,28 +336,14 @@ service cloud.firestore {
+ 
+     // 1. Root /users/{userId}: strictly the authenticated user's session anchor (NO public listing, NO unauthenticated writes)
+     match /users/{userId} {
+-      allow get: if isValidId(userId) &&
+-        (isBootstrappedAdmin() || (isSignedIn() && (userId == request.auth.uid || (resource != null && resource.data.userId == request.auth.uid))));
++      allow get: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+       allow list: if isBootstrappedAdmin();
+-      allow create: if isSignedIn() &&
+-        isValidId(userId) &&
+-        isValidUserProfile(userId, incoming()) &&
+-        (isBootstrappedAdmin() || (userId == request.auth.uid && (!('userId' in incoming()) || incoming().userId == request.auth.uid))) &&
+-        (!('role' in incoming()) || incoming().role == 'member' || isBootstrappedAdmin());
+-      allow update: if isSignedIn() &&
+-        isValidId(userId) &&
+-        isValidUserProfile(userId, incoming()) &&
+-        (
+-          isBootstrappedAdmin() ||
+-          (
+-            (userId == request.auth.uid || existing().userId == request.auth.uid) &&
+-            (!('role' in incoming()) || incoming().role == existing().role || incoming().role == 'member')
+-          )
+-        );
+-      allow delete: if isValidId(userId) &&
+-        (isBootstrappedAdmin() || (isSignedIn() && (userId == request.auth.uid || existing().userId == request.auth.uid)));
++      allow create, update: if isValidId(userId) && isValidUserProfile(userId, incoming()) &&
++        (isBootstrappedAdmin() || (isOwner(userId) &&
++          incoming().get('userId', userId) == userId &&
++          incoming().get('role', 'member') == 'member'));
++      allow delete: if isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+ 
+-      // Legacy subcollection kept strictly owner/admin readable & deletable for orphan cleanup (no longer written to)
+       match /savedAccounts/{accountId} {
+         allow get: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId) && isValidId(accountId);
+         allow list: if (isOwner(userId) || isBootstrappedAdmin()) && isValidId(userId);
+@@ -459,32 +446,31 @@ service cloud.firestore {
+     // 2. Top-level /savedAccounts/{accountId}: single authoritative member account collection
+     //    NO public directory listing, NO unauthenticated writes, NO plaintext password field allowed.
+     match /savedAccounts/{accountId} {
+-      allow get: if isValidId(accountId);
++      function ownsRecord() {
++        return isSignedIn() && resource != null &&
++          existing().get('userId', accountId) == request.auth.uid;
++      }
++      // Historical share links only. Never grant access by prefix alone.
++      function legacyPreview() {
++        let d = resource.data;
++        return accountId.matches('^usr-p-[a-z0-9-]{1,48}$') &&
++          d.keys().hasOnly(['id','name','username','profile']) && d.id == accountId &&
++          d.profile.keys().hasOnly(['id','name','digitalPassport']) && d.profile.id == accountId &&
++          d.profile.digitalPassport.passportNumber == 'P84••••92' &&
++          d.profile.digitalPassport.dateOfBirth == '19••-••-••' &&
++          d.profile.digitalPassport.placeOfBirth == 'PRIVATE • REDACTED';
++      }
++      allow get: if isValidId(accountId) && (isBootstrappedAdmin() ||
++        (isSignedIn() && resource == null) || ownsRecord() ||
++        (resource != null && legacyPreview()));
+       allow list: if isBootstrappedAdmin() || (isSignedIn() && resource.data.userId == request.auth.uid);
+-      allow create: if isSignedIn() &&
+-        isValidId(accountId) &&
+-        isValidSavedAccountDoc(accountId, incoming()) &&
+-        (
+-          isBootstrappedAdmin() ||
+-          accountId == request.auth.uid ||
+-          incoming().userId == request.auth.uid ||
+-          accountId.matches('^usr-p-.*')
+-        );
+-      allow update: if isSignedIn() &&
+-        isValidId(accountId) &&
++      allow create, update: if isValidId(accountId) && !accountId.matches('^usr-p-.*') &&
+         isValidSavedAccountDoc(accountId, incoming()) &&
+-        (
+-          isBootstrappedAdmin() ||
+-          existing().userId == request.auth.uid ||
+-          accountId == request.auth.uid
+-        );
+-      allow delete: if isSignedIn() &&
+-        isValidId(accountId) &&
+-        (
+-          isBootstrappedAdmin() ||
+-          existing().userId == request.auth.uid ||
+-          accountId == request.auth.uid
+-        );
++        (isBootstrappedAdmin() || (isSignedIn() &&
++          (resource == null || ownsRecord()) && incoming().userId == request.auth.uid &&
++          incoming().get('role','member') == 'member' &&
++          incoming().profile.get('role','member') == 'member'));
++      allow delete: if isValidId(accountId) && (isBootstrappedAdmin() || ownsRecord());
+     }
+ 
+     // 3. Top-level /countryJournals/{countryId} collection
+@@ -587,7 +573,7 @@ service cloud.firestore {
+         incoming().keys().hasOnly(['id','countryId','countryName','countryCode','flag','isRegisteredUser','userName','userEmail','exportFormat','downloadedAt']) &&
+         (!('countryCode' in incoming()) || (incoming().countryCode is string && incoming().countryCode.size() <= 12)) &&
+         (!('flag' in incoming()) || (incoming().flag is string && incoming().flag.size() <= 64)) &&
+-        (!incoming().isRegisteredUser || (isSignedIn() && request.auth.token.email_verified == true)) &&
++        (!incoming().isRegisteredUser || (isSignedIn() && request.auth.token.get('email_verified', false) == true)) &&
+         (!('userEmail' in incoming()) || (incoming().isRegisteredUser && incoming().userEmail == request.auth.token.email)) &&
+         incoming().countryId.matches('^[a-z0-9-]+$') &&
+         incoming().downloadedAt.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z$') &&
+diff --git a/src/components/DigitalPassportStudio.tsx b/src/components/DigitalPassportStudio.tsx
+index a78de81..9b6214a 100644
+--- a/src/components/DigitalPassportStudio.tsx
++++ b/src/components/DigitalPassportStudio.tsx
+@@ -30,7 +30,7 @@ import {
+   VolumeX,
+   Lock,
+ } from 'lucide-react';
+-import { doc, getDoc, setDoc } from 'firebase/firestore';
++import { doc, getDoc } from 'firebase/firestore';
+ import { db } from '../firebase';
+ import { useApp } from '../context/AppContext';
+ import {
+@@ -57,7 +57,6 @@ import {
+   exportDigitalPassportPdf,
+   generateMrzLines,
+   getDefaultPortForCountry,
+-  getPassportShareSlug,
+   getPassportSpecForNationality,
+   preloadPassportFlagImages,
+   redactDigitalPassportForPrivacy,
+@@ -239,42 +238,17 @@ const NationalCrestSvg: React.FC<{
+ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+   embeddedInDashboard = false,
+ }) => {
+-  const { userProfile, updateUserProfile, journalEntries, countries, registeredAccounts } =
++  const { userProfile, updateUserProfile, journalEntries, countries } =
+     useApp();
+ 
+   const [ownerPassport, setOwnerPassport] = useState<DigitalPassportData>(() =>
+     buildInitialDigitalPassportFromProfile(userProfile, journalEntries, countries)
+   );
+ 
+-  // Helper to resolve a shared passport by short slug (?p=<slug>) from local state or registeredAccounts
+-  const findLocalPassportBySlug = (slug: string): DigitalPassportData | null => {
+-    const clean = slug.trim().toLowerCase();
+-    if (!clean) return null;
+-    if (getPassportShareSlug(ownerPassport) === clean) {
+-      return redactDigitalPassportForPrivacy(ownerPassport);
+-    }
+-    for (const acc of registeredAccounts || []) {
+-      const accPassport = acc.profile?.digitalPassport;
+-      if (accPassport) {
+-        const accSlug = getPassportShareSlug(accPassport);
+-        const nameSlug = (acc.name || '')
+-          .trim()
+-          .toLowerCase()
+-          .replace(/[^a-z0-9]+/g, '-')
+-          .replace(/^-+|-+$/g, '');
+-        if (
+-          accSlug === clean ||
+-          nameSlug === clean ||
+-          acc.id.toLowerCase() === clean ||
+-          (acc.username || '').toLowerCase() === clean
+-        ) {
+-          return redactDigitalPassportForPrivacy(accPassport);
+-        }
+-      }
+-    }
+-    return null;
+-  };
+-
++  // A shared link must never fall back to another member's local data.
++  const readPreview = (params: URLSearchParams) =>
++    new URLSearchParams(window.location.hash.slice(1)).get('sharedPassport') ||
++    params.get('sharedPassport') || params.get('passportShare');
+   // Detect if the page was opened via a shared Digital Passport Preview link (?p=<slug> or ?sharedPassport=<token>)
+   const initialSharedInfo = useMemo(() => {
+     if (typeof window === 'undefined' || embeddedInDashboard) {
+@@ -286,10 +260,10 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+       return {
+         isShared: true,
+         slug: shortSlug,
+-        data: findLocalPassportBySlug(shortSlug) || redactDigitalPassportForPrivacy(ownerPassport),
++        data: null,
+       };
+     }
+-    const token = params.get('sharedPassport') || params.get('passportShare');
++    const token = readPreview(params);
+     const decoded = token ? decodeSharedPassportPayload(token) : null;
+     return {
+       isShared: Boolean(decoded),
+@@ -311,72 +285,26 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+   const [isHorizontalBookletForced, setIsHorizontalBookletForced] = useState<boolean>(true);
+   const [isAutoTourPlaying, setIsAutoTourPlaying] = useState<boolean>(false);
+ 
+-  // Sync a privacy-redacted passport snapshot to Firestore (/savedAccounts/usr-p-<slug>) so clean https://refirely.com/digital-passport?p=<slug> links load on any device
+-  const syncRedactedPassportToCloud = (passportToSync: DigitalPassportData) => {
+-    try {
+-      const slug = getPassportShareSlug(passportToSync);
+-      const docId = `usr-p-${slug}`;
+-      const redacted = redactDigitalPassportForPrivacy(passportToSync);
+-      const holderName =
+-        `${passportToSync.holderGivenNames} ${passportToSync.holderSurname}`.trim().slice(0, 100) ||
+-        'Traveler';
+-      setDoc(
+-        doc(db, 'savedAccounts', docId),
+-        {
+-          id: docId,
+-          name: holderName,
+-          username: slug.slice(0, 64),
+-          profile: {
+-            id: docId,
+-            name: holderName,
+-            digitalPassport: JSON.parse(JSON.stringify(redacted)),
+-          },
+-        },
+-        { merge: true }
+-      ).catch(() => {});
+-    } catch {}
+-  };
+-
+-  useEffect(() => {
+-    if (!isSharedPreviewMode && ownerPassport) {
+-      syncRedactedPassportToCloud(ownerPassport);
+-    }
+-  }, [
+-    isSharedPreviewMode,
+-    ownerPassport.nationality,
+-    ownerPassport.passportType,
+-    ownerPassport.coverThemeOverride,
+-    ownerPassport.holderGivenNames,
+-    ownerPassport.holderSurname,
+-    ownerPassport.visas.length,
+-    ownerPassport.stamps.length,
+-    ownerPassport.updatedAt,
+-  ]);
+-
+-  // When viewing a ?p=<slug> shared link, resolve the privacy-redacted passport from Firestore /savedAccounts/usr-p-<slug> or registeredAccounts
++  // Historical links are read-only. Never write a passport into savedAccounts.
++  const [unavailable, setUnavailable] = useState(false);
+   useEffect(() => {
+     if (!isSharedPreviewMode || !sharedSlugParam) return;
+-    const localMatch = findLocalPassportBySlug(sharedSlugParam);
+-    if (localMatch) {
+-      setSharedPassportViewData(localMatch);
+-    }
++    setUnavailable(false);
+     let active = true;
+-    const docId = `usr-p-${sharedSlugParam}`;
+-    getDoc(doc(db, 'savedAccounts', docId))
+-      .then(snap => {
+-        if (!active || !snap.exists()) return;
+-        const data = snap.data() as { profile?: { digitalPassport?: DigitalPassportData } };
+-        if (data?.profile?.digitalPassport) {
+-          setSharedPassportViewData(
+-            redactDigitalPassportForPrivacy(data.profile.digitalPassport)
+-          );
+-        }
+-      })
+-      .catch(() => {});
+-    return () => {
+-      active = false;
+-    };
+-  }, [isSharedPreviewMode, sharedSlugParam, registeredAccounts]);
++    const id = 'usr-p-' + sharedSlugParam;
++    if (!/^usr-p-[a-z0-9-]{1,48}$/.test(id)) { setUnavailable(true); return; }
++    getDoc(doc(db, 'savedAccounts', id)).then(snap => {
++      if (!active) return;
++      const data = snap.data();
++      const preview = data?.profile?.digitalPassport;
++      if (!preview || data?.userId || data?.id !== id || data?.profile?.id !== id) {
++        setUnavailable(true);
++        return;
++      }
++      setSharedPassportViewData(redactDigitalPassportForPrivacy(preview));
++    }).catch(() => { if (active) setUnavailable(true); });
++    return () => { active = false; };
++  }, [isSharedPreviewMode, sharedSlugParam]);
+ 
+   // Listen for browser popstate changes when entering/exiting shared passport links
+   useEffect(() => {
+@@ -387,13 +315,13 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+       if (shortSlug) {
+         setSharedSlugParam(shortSlug);
+         setSharedPassportViewData(
+-          findLocalPassportBySlug(shortSlug) || redactDigitalPassportForPrivacy(ownerPassport)
++          null
+         );
+         setIsSharedPreviewMode(true);
+         setIsExternalSharedVisitor(true);
+         return;
+       }
+-      const token = params.get('sharedPassport') || params.get('passportShare');
++      const token = readPreview(params);
+       const decoded = token ? decodeSharedPassportPayload(token) : null;
+       if (decoded) {
+         setSharedSlugParam(null);
+@@ -407,7 +335,8 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+       }
+     };
+     window.addEventListener('popstate', onPopState);
+-    return () => window.removeEventListener('popstate', onPopState);
++    window.addEventListener('hashchange', onPopState);
++    return () => { window.removeEventListener('popstate', onPopState); window.removeEventListener('hashchange', onPopState); };
+   }, [embeddedInDashboard, ownerPassport]);
+ 
+   useEffect(() => {
+@@ -428,7 +357,7 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+     };
+     setOwnerPassport(stamped);
+     updateUserProfile({ digitalPassport: stamped, ...(selectedPassport?{passportCountry:selectedPassport}:{}) });
+-    syncRedactedPassportToCloud(stamped);
++
+   };
+ 
+   // Active Booklet Spread Index:
+@@ -1227,7 +1156,7 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+   };
+ 
+   const shareUrl = useMemo(() => buildSharedPassportPreviewUrl(passport), [passport]);
+-  const shareSummaryText = `Check out my live interactive Digital Passport on ReFirely! 🛂✨ ${passport.nationality} (${typeMeta.label}) with ${passport.stamps.length} countries stamped & ${passport.visas.length} international visas (Horizontal Open-Booklet & Privacy Mode): ${passport.stamps
++  const shareSummaryText = `Check out my interactive Digital Passport snapshot on ReFirely! 🛂✨ ${passport.nationality} (${typeMeta.label}) with ${passport.stamps.length} countries stamped & ${passport.visas.length} international visas (Horizontal Open-Booklet & Privacy Mode): ${passport.stamps
+     .slice(0, 5)
+     .map(s => s.countryName)
+     .join(', ')}.`;
+@@ -1256,23 +1185,21 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+     }
+     try {
+       await navigator.clipboard.writeText(`${shareSummaryText} ${shareUrl}`);
+-      showToast('Share caption & live Horizontal Privacy-Mode link copied to clipboard!');
++      showToast('Share caption and passport snapshot link copied.');
+     } catch {
+       showToast('Ready to share! Copy your link or download your images/video below.');
+     }
+   };
+ 
+   const handleEnterSharedHorizontalPreview = () => {
+-    const slug = getPassportShareSlug(ownerPassport);
+-    syncRedactedPassportToCloud(ownerPassport);
+-    setSharedSlugParam(slug);
++    setSharedSlugParam(null);
+     setSharedPassportViewData(redactDigitalPassportForPrivacy(ownerPassport));
+     try {
+       if (typeof window !== 'undefined') {
+         window.history.pushState(
+           { view: 'digital-passport' },
+           '',
+-          `/digital-passport?p=${encodeURIComponent(slug)}`
++          buildSharedPassportPreviewUrl(ownerPassport).replace('https://refirely.com', '')
+         );
+       }
+     } catch {}
+@@ -1806,6 +1733,10 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+     );
+   };
+ 
++  if (isSharedPreviewMode && !sharedPassportViewData) {
++    return <p role="status" className="p-6 text-center">{unavailable ? 'This preview is unavailable. Please ask the sender for a new link.' : 'Loading passport preview…'}</p>;
++  }
++
+   return (
+     <div
+       className={
+@@ -2247,7 +2178,7 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+                     type="button"
+                     onClick={() => setIsShareLinkModalOpen(true)}
+                     className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-700 hover:to-teal-700 text-white text-xs font-black flex items-center gap-1.5 cursor-pointer shadow-2xs"
+-                    title="Share a live link that opens your passport in Horizontal Mode with personal details blurred"
++                    title="Share a snapshot in Horizontal Mode with personal identifiers masked"
+                   >
+                     <Share2 className="w-3.5 h-3.5" />
+                     <span>Share Horizontal Link</span>
+@@ -4140,7 +4071,7 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+                     <span>Full 3D Animations</span>
+                   </div>
+                   <p className="text-[11px] text-teal-900/90 leading-snug">
+-                    Viewers can flip all {totalSpreads} spreads, inspect {passport.visas.length} visas &amp; animate all {passport.stamps.length} stamps.
++                    Includes up to 20 visas and 40 stamps.
+                   </p>
+                 </div>
+               </div>
+@@ -4148,8 +4079,9 @@ export const DigitalPassportStudio: React.FC<DigitalPassportStudioProps> = ({
+               {/* Shareable Link Input + Copy Button */}
+               <div className="space-y-1.5">
+                 <label className="block text-xs font-black uppercase tracking-wider text-slate-700">
+-                  Public Shareable Passport Preview Link (Anyone with the link can view)
++                  Passport snapshot link
+                 </label>
++                <p className="text-xs text-slate-700">Anyone with this link can see the name, nationality and travel dates in this snapshot. Shared copies cannot be revoked. Create a new link to share changes.</p>
+                 <div className="flex items-center gap-2">
+                   <input
+                     type="text"
+diff --git a/src/utils/digitalPassportCatalog.ts b/src/utils/digitalPassportCatalog.ts
+index 3301d99..6a641d5 100644
+--- a/src/utils/digitalPassportCatalog.ts
++++ b/src/utils/digitalPassportCatalog.ts
+@@ -5675,8 +5675,15 @@ export function getPassportShareSlug(passport: DigitalPassportData): string {
+  * directly in Horizontal Open-Booklet Mode with Privacy Mode locked (personal details blurred).
+  */
+ export function buildSharedPassportPreviewUrl(passport: DigitalPassportData): string {
+-  const slug = getPassportShareSlug(passport);
+-  return `https://refirely.com/digital-passport?p=${encodeURIComponent(slug)}`;
++  // Snapshot only. The fragment stays out of HTTP requests and referrer headers.
++  const snapshot = redactDigitalPassportForPrivacy(passport);
++  const token = encodeSharedPassportPayload({
++    ...snapshot,
++    issuingAuthority: 'Private', issueDate: 'Private', expiryDate: 'Private',
++    visas: snapshot.visas.map(v => ({ ...v, remarks: '', issuingPost: 'Private' })),
++    stamps: snapshot.stamps.map(s => ({ ...s, purpose: '' })),
++  });
++  return `https://refirely.com/digital-passport#sharedPassport=${token}`;
+ }
+ 
+ 
