@@ -533,19 +533,19 @@ export const PublicMemberDirectory: React.FC<PublicMemberDirectoryProps> = ({
         <div className="bg-gradient-to-br from-white via-indigo-50/30 to-amber-50/30 rounded-2xl border border-indigo-200/80 p-12 text-center space-y-3 shadow-xs">
           <Users className="w-8 h-8 text-indigo-500 mx-auto" />
           <h3 className="font-display text-base font-bold text-slate-900">
-            No profiles match these filters yet
+            {publicMemberAccounts.length ? "No profiles match these filters yet" : "No published profiles yet"}
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 max-w-md mx-auto">
-            Try clearing one of your role, meetup toggle, or country filters — or join free to be the first member in this category.
+            {publicMemberAccounts.length ? "Clear your filters to see all public profiles." : "Only approved public profiles appear here. Registration alone keeps your account private."}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-2.5 pt-2">
-            <button
+            {publicMemberAccounts.length > 0 && <button
               type="button"
               onClick={handleResetFilters}
               className="px-4 py-2 rounded-xl bg-gradient-to-r from-teal-600 to-indigo-600 hover:from-teal-700 hover:to-indigo-700 text-white text-xs font-bold transition-all cursor-pointer"
             >
               Show All Members
-            </button>
+            </button>}
             {(!isAuthenticated || currentUserId === 'guest') && (
               <button
                 type="button"

@@ -17,7 +17,7 @@ import {useApp} from '../context/AppContext';
 export function PortugalOffer({product=portugal,onEligible}:{product?:Release,onEligible?:(id:string)=>void}){
  const legacy=product.countryId==='portugal';
  const title=product.name+' Master';
- const {loginWithGoogle}=useApp();
+ const {loginWithGoogle,openAuthModal}=useApp();
  const [buyer,setBuyer]=useState('');
  const [attempt,retry]=useState(0);
  const [busy,setBusy]=useState(false);
@@ -77,6 +77,7 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
  },[product.countryId,buyer,busy,test,message,receipt,issue,onEligible])
  if(issue&&issue.receipt.guides[0].id===product.countryId)return <PaymentIssue issue={issue} back={()=>{setIssue(null);setMessage('');setOrder('');refreshPrice(n=>n+1)}}/>
  if(receipt&&receipt.guides[0].id===product.countryId)return <PurchaseReceipt receipt={receipt}/>;
+ if(import.meta.env.VITE_INDIA_ACCESS==='true'&&auth.currentUser?.phoneNumber&&!auth.currentUser.emailVerified)return <p>Verify your delivery email in <a className="underline" href="/dashboard#profile">Dashboard → Profile</a> before checkout.</p>;
  if(buyer==='unavailable')return <div role="status" className={panel+' from-teal-50 to-amber-50 flex flex-wrap items-center gap-3 text-sm'}>
    <TriangleAlert className="text-amber-700" size={18} aria-hidden/>Checkout unavailable.
    <button type="button" className={secondary} onClick={()=>retry(n=>n+1)}>Try again</button>
@@ -91,7 +92,7 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
  </div>;
  if(!buyer)return <p role="status" className={panel+' from-teal-50 to-amber-50 flex gap-2 items-center text-sm'}><LoaderCircle size={18} aria-hidden className="motion-safe:animate-spin text-indigo-700"/>Checking {title} availability…</p>;
  async function checkout(){
-   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);await loginWithGoogle();return}
+   if(buyer==='login'){if(!test)checkoutLogin(product.countryId);if(import.meta.env.VITE_INDIA_ACCESS==='true')openAuthModal('login');else await loginWithGoogle();return}
    const user=auth.currentUser;
    if(!display||!user||user.uid!==buyer||busy)return;
    setBusy(true);
@@ -137,7 +138,7 @@ export function PortugalOffer({product=portugal,onEligible}:{product?:Release,on
              redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)});
            if(!response.ok)throw Error();
            const data=await response.json();
-           const row=!test&&data.ownerId===buyer&&data.orders.find((item:{id:string,countryId:string})=>item.id===result.id&&item.countryId===product.countryId);
+           const row=!test&&data.ownerId===buyer?data.orders.find((item:{id:string,countryId:string})=>item.id===result.id&&item.countryId===product.countryId):undefined;
            const status=test?data.status:row?.status;
            if(auth.currentUser?.uid!==buyer)return;
            if(status==='Under review'){setMessage('Payment under review');return}

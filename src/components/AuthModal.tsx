@@ -1,3 +1,4 @@
+import {FirebaseAccess,indiaAccess} from './access/FirebaseAccess';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../context/AppContext';
@@ -63,6 +64,9 @@ export const AuthModal: React.FC = () => {
   const [signupStep, setSignupStep] = useState<1 | 2>(1);
 
   if (!isAuthModalOpen) return null;
+  if (indiaAccess) return <div role="dialog" aria-modal="true" aria-label="Sign in" className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/60 p-3 flex">
+    <FirebaseAccess modal/>
+  </div>;
 
   const handleLoginSubmit = (e: React.FormEvent) => {
     e.preventDefault();

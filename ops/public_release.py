@@ -58,7 +58,7 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
-    if spec.get('scope') == 'shared-review':
+    if spec.get('scope') in ('shared-review','access-review'):
         require(spec['mode']=='verify' and spec['changes']==[], 'Shared entry review is read only')
         assets = cb.assets(Path('dist-country'))
         print('Shared build', len(assets), 'assets', sha(json.dumps({p:sha(d) for p,d in assets.items()},sort_keys=True).encode()))
@@ -166,7 +166,7 @@ def deploy(spec, changes):
     require(current == old, 'Stale baseline, review current Hosting version')
     config = api.request(old)['config']
     original = api.inventory(old)
-    if spec.get('scope') == 'shared-review':
+    if spec.get('scope') in ('shared-review','access-review'):
         require(spec['mode']=='verify' and not changes, 'Read-only review')
         require(set(spec['liveEntries']) <= original.keys(), 'Unexpected live app entry')
         for path, expected in spec['liveEntries'].items():
@@ -176,7 +176,7 @@ def deploy(spec, changes):
         for path in sorted(shared):
             require(fetch(path) == built[path], 'Immutable asset conflict '+path)
         print('HTML inventory',sum(p.endswith('.html') for p in original),'matching assets',len(shared))
-        for route in ['/country/ireland','/compare','/fire-calculator','/explore','/dossiers','/plan/thailand']:
+        for route in ['/dashboard','/country/ireland','/compare','/fire-calculator','/explore','/dossiers','/plan/thailand']:
             print('Public entry',route,[p for p in [route+'.html',route+'/index.html'] if p in original])
         require(api.current()==old,'Concurrent publication')
         print('Verified only. No deployment.')

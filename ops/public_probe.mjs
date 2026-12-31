@@ -123,7 +123,7 @@ const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-up
 const sourceRelease=readFileSync('ops/public-update/request.json','utf8')
 const sourceSpec=JSON.parse(sourceRelease)
 const sourceMode=sourceSpec.scope==='country-source'
-if(sourceMode||sourceSpec.scope==='shared-review'&&process.env.OVERLAY)await import('./country_probe.mjs')
+if(sourceMode||['shared-review','access-review'].includes(sourceSpec.scope)&&process.env.OVERLAY)await import('./country_probe.mjs')
 // All emitted assets are checked by digest. Exercise the four HTML entries
 // in country_probe in addition to the normal storefront checks.
 const pending=new Set(paths)

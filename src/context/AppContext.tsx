@@ -1,4 +1,5 @@
 import topics from '../data/countryTopics.json'
+import { startWelcome } from '../components/access/welcome'
 import {social,sexRatio} from '../data/lifestyle'
 import {mergeResearch,researchOrigin} from '../utils/countryResearch';
 import editionHistory from '../data/editionHistory.json';
@@ -231,6 +232,7 @@ interface AppContextType {
 
   // Public Member Profiles (Strictly Non-Admin Registered Users)
   publicMemberAccounts: UserAccount[];
+  privateRoster: string[];
   selectedPublicProfileId: string | null;
   selectedPublicProfileAccount: UserAccount | null;
   pendingPublicProfileSlug: string | null;
@@ -396,6 +398,12 @@ interface AppContextType {
 }
 
 const AppContext = createContext<AppContextType | undefined>(undefined);
+
+function verifiedOwner(user: FirebaseUser | null) {
+  return Boolean(user?.uid && user.uid === auth.currentUser?.uid && user.emailVerified &&
+    user.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' &&
+    user.providerData.some(provider => provider.providerId === 'google.com'));
+}
 
 const LOCAL_STORAGE_KEY = 'refirely_app_state_v1';
 
@@ -595,11 +603,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return 'digital-passport';
         }
       }
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      if (explicitAuth === 'true' && savedUserId === 'usr-ganesh' && initialRoute.view === 'landing') {
-        return 'admin';
-      }
     } catch {}
     return initialRoute.view;
   });
@@ -691,6 +694,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       ? `${baseTargetUrl}${baseTargetUrl.includes('?') ? '&' : '?'}${extraQuery}`
       : baseTargetUrl;
     const currentFull = window.location.pathname + window.location.search;
+    // Preserve the purchase and verification destination across dashboard hydration.
+    if (targetUrl === '/dashboard' && /^\/dashboard\/?$/.test(window.location.pathname)
+        && ['#profile', '#purchases', '#library'].includes(window.location.hash)) return;
     if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && (currentParams.get('checkout')==='sandbox'||currentParams.has('bundle')))return;
     // Preserve '?signup=success' while staying on the same path, but allow normal URL updates when navigating elsewhere
     if (window.location.search.includes('signup=success')) {
@@ -1266,23 +1272,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return DEFAULT_ACCOUNTS.filter(d => !deletedUserIds.has(d.id));
   });
 
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      return explicitAuth === 'true';
-    } catch {}
-    return false; // Always require explicit login with password or Google Auth
-  });
-
-  const [currentUserId, setCurrentUserId] = useState<string>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      if (explicitAuth !== 'true') return 'guest';
-      const saved = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      if (saved) return saved;
-    } catch {}
-    return 'guest';
-  });
+  // A cached profile does not authenticate the browser.
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [currentUserId, setCurrentUserId] = useState('guest');
 
   // Auth, Profile, and Firebase Cloud Modals state
   const [isAuthModalOpen, setIsAuthModalOpenRaw] = useState(false);
@@ -1507,19 +1499,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
+  React.useEffect(() => startWelcome(firebaseUser), [firebaseUser]);
 
   // Real-time synchronization of expat profiles from the single authoritative Firestore collection (/savedAccounts)
   // Gate collection-wide listing strictly to verified Admin sessions so hardened Firestore rules never block normal visitors
   // and orphaned /users docs or stale local caches can never resurrect deleted accounts.
   useEffect(() => {
-    const emailLower = (firebaseUser?.email || '').trim().toLowerCase();
-    const isAdminSession =
-      Boolean(firebaseUser?.uid) &&
-      emailLower === 'ganesh.indireddy@gmail.com';
-
-    if (!isAdminSession) {
-      return;
-    }
+    if (!verifiedOwner(firebaseUser)) return;
 
     let unsubscribeSavedAccounts: (() => void) | undefined;
     try {
@@ -1717,64 +1703,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Role and profile
-  const [userProfile, setUserProfile] = useState<UserProfile>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      if (explicitAuth !== 'true') {
-        return GUEST_PROFILE;
-      }
-      const savedAdminGooglePhoto =
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_ganesh.indireddy@gmail.com`) ||
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_google_photo_usr-ganesh`) ||
-        '';
-
-      const savedAccountsRaw = localStorage.getItem(`${LOCAL_STORAGE_KEY}_registered_accounts`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`);
-      const savedPerUserProfRaw = savedUserId
-        ? localStorage.getItem(`${LOCAL_STORAGE_KEY}_profile_${savedUserId}`)
-        : null;
-      const savedPerUserProf = savedPerUserProfRaw ? JSON.parse(savedPerUserProfRaw) : null;
-
-      if (savedAccountsRaw && savedUserId) {
-        const parsedAccounts: UserAccount[] = JSON.parse(savedAccountsRaw);
-        const matchedAcc = parsedAccounts.find(a => a.id === savedUserId);
-        if (matchedAcc && matchedAcc.profile) {
-          const mergedProf = mergeUserProfiles(matchedAcc.profile, savedPerUserProf, true);
-          const isAdminAcc =
-            matchedAcc.id === 'usr-ganesh' ||
-            matchedAcc.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-            mergedProf.role === 'admin';
-          const rawAvatar = mergedProf.avatarUrl || '';
-          const cleanedAvatar =
-            isAdminAcc && isSampleStockAvatar(rawAvatar) ? savedAdminGooglePhoto : rawAvatar;
-          return {
-            ...mergedProf,
-            avatarUrl: cleanedAvatar,
-            role: isAdminAcc ? 'admin' : mergedProf.role || 'member',
-          };
-        }
-      }
-      const saved =
-        savedPerUserProfRaw ||
-        localStorage.getItem(`${LOCAL_STORAGE_KEY}_profile`) ||
-        localStorage.getItem('havenroute_app_state_v1_profile');
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        const isAdminProf =
-          parsed.id === 'usr-ganesh' ||
-          parsed.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-          parsed.role === 'admin';
-        const rawAvatar = parsed.avatarUrl || '';
-        const cleanedAvatar =
-          isAdminProf && isSampleStockAvatar(rawAvatar) ? savedAdminGooglePhoto : rawAvatar;
-        return mergeUserProfiles(null, {
-          ...parsed,
-          avatarUrl: cleanedAvatar,
-        });
-      }
-    } catch {}
-    return GUEST_PROFILE;
-  });
+  const [userProfile, setUserProfile] = useState<UserProfile>(GUEST_PROFILE);
 
   // Public Member Profile full-page state (excludes admin role / admin user)
   const [selectedPublicProfileId, setSelectedPublicProfileId] = useState<string | null>(null);
@@ -1783,22 +1712,38 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     Boolean(initialRoute.profileSlug)
   );
 
-  const publicMemberAccounts = React.useMemo(
-    () => {
-      const deletedUserIds = getDeletedUserAccountIds();
-      return registeredAccounts
-        .filter(acc => acc && acc.id && !deletedUserIds.has(acc.id) && isPublicMemberAccount(acc))
-        .map(acc =>
-          acc.id === currentUserId && currentUserId !== 'guest'
-            ? {
-                ...acc,
-                profile: mergeUserProfiles(acc.profile, userProfile, true),
-              }
-            : acc
-        );
-    },
-    [registeredAccounts, currentUserId, userProfile]
-  );
+  // Public cards come from an approved publication, never an administrator's cached registry.
+  const [publishedMentors, setPublishedMentors] = useState<UserAccount[]>([]);
+  useEffect(() => {
+    if (currentView !== 'community' && currentView !== 'public-profile') return;
+    return onSnapshot(collection(db, 'thailandMentors'), snapshot => {
+      const cards: UserAccount[] = [];
+      snapshot.forEach(record => {
+        const m = record.data();
+        if (m.isVerifiedMentor !== true || !m.publishedAt || typeof m.displayName !== 'string' ||
+            !m.displayName.trim() || !/^[-a-zA-Z0-9_]{1,100}$/.test(record.id)) return;
+        const id = 'mentor-public-' + record.id;
+        const name = m.displayName.trim().slice(0, 80);
+        cards.push({ id, username: id, name, email: '', createdAt: m.publishedAt,
+          profile: { ...GUEST_PROFILE, id, name, email: '', role: 'member', communityRole: 'mentor',
+            isVerifiedMentor: true, residingCountry: 'Thailand', targetCountry: 'Thailand',
+            avatarUrl: typeof m.headshotUrl === 'string' && m.headshotUrl.startsWith('https://') ? m.headshotUrl : '',
+            bio: typeof m.shortBio === 'string' ? m.shortBio.slice(0, 300) : '' } });
+      });
+      setPublishedMentors(cards);
+    }, () => setPublishedMentors([]));
+  }, [currentView]);
+  const publicMemberAccounts = React.useMemo(() => {
+    const deleted = getDeletedUserAccountIds();
+    return publishedMentors.filter(a => !deleted.has(a.id));
+  }, [registeredAccounts, publishedMentors]);
+
+  const privateRoster = React.useMemo(() => {
+    if (!isAuthenticated || !verifiedOwner(firebaseUser)) return [];
+    const deleted = getDeletedUserAccountIds();
+    return registeredAccounts.filter(a => a?.cloudSynced === true && a.id && !deleted.has(a.id) && isPublicMemberAccount(a))
+      .map(a => String(a.profile.name || a.name || "Member")).sort();
+  }, [registeredAccounts, firebaseUser, isAuthenticated]);
 
   const matchAccountBySlug = (accountsList: UserAccount[], rawIdentifier: string): UserAccount | undefined => {
     const decoded = (() => {
@@ -2145,27 +2090,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   });
 
   // Direct Messages
-  const [dmThreads, setDmThreads] = useState<DirectMessageThread[]>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`) || 'guest';
-      if (explicitAuth === 'true' && savedUserId !== 'guest') {
-        return loadUserDmThreads(savedUserId, DEFAULT_ACCOUNTS);
-      }
-    } catch {}
-    return loadUserDmThreads('usr-ganesh', DEFAULT_ACCOUNTS);
-  });
-  const [activeDmThreadId, setActiveDmThreadId] = useState<string | null>(() => {
-    try {
-      const explicitAuth = localStorage.getItem(`${LOCAL_STORAGE_KEY}_explicit_auth_v2`);
-      const savedUserId = localStorage.getItem(`${LOCAL_STORAGE_KEY}_current_user_id`) || 'guest';
-      if (explicitAuth === 'true' && savedUserId !== 'guest') {
-        const loaded = loadUserDmThreads(savedUserId, DEFAULT_ACCOUNTS);
-        return loaded[0]?.id || null;
-      }
-    } catch {}
-    return 'dm-arthur';
-  });
+  const [dmThreads, setDmThreads] = useState<DirectMessageThread[]>([]);
+  const [activeDmThreadId, setActiveDmThreadId] = useState<string | null>(null);
 
   // Notifications & Auto-Reply configuration state
   const [incomingNotification, setIncomingNotification] = useState<InAppMessageNotification | null>(null);
@@ -2409,51 +2335,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   });
   const persistedFirestoreRoleRef = React.useRef<'member' | 'admin'>('member');
-
-  // One-time Admin Firestore cleanup of retired Thailand mentor test accounts & demo mentor cards
-  useEffect(() => {
-    const emailLower = (auth.currentUser?.email || '').toLowerCase();
-    if (!auth.currentUser || emailLower !== 'ganesh.indireddy@gmail.com') return;
-    const cleanupKey = `${LOCAL_STORAGE_KEY}_thailand_test_users_purged_v1`;
-    try {
-      if (localStorage.getItem(cleanupKey) === 'true') return;
-    } catch {}
-
-    const runPurge = async () => {
-      const testAccountIds = [
-        'usr-pimchanok-th',
-        'usr-arthit-th',
-        'usr-kanya-th',
-        'usr-rohan-bkk',
-        'usr-ananya-hkt',
-        'usr-vikram-cnx',
-      ];
-      const testMentorDocIds = [
-        'mentor-rohan-bangkok',
-        'mentor-ananya-phuket',
-        'mentor-vikram-chiangmai',
-      ];
-      try {
-        await Promise.all(
-          testAccountIds.flatMap(id => [
-            deleteDoc(doc(db, 'savedAccounts', id)).catch(() => {}),
-            deleteDoc(doc(db, 'users', id)).catch(() => {}),
-            auth.currentUser
-              ? deleteDoc(doc(db, 'users', auth.currentUser.uid, 'savedAccounts', id)).catch(() => {})
-              : Promise.resolve(),
-          ])
-        );
-        await Promise.all(
-          testMentorDocIds.map(mId => deleteDoc(doc(db, 'thailandMentors', mId)).catch(() => {}))
-        );
-        markUserAccountIdsDeleted(testAccountIds);
-        localStorage.setItem(cleanupKey, 'true');
-      } catch {
-        // Non-fatal; will retry next Admin login
-      }
-    };
-    runPurge();
-  }, [firebaseUser?.uid]);
 
   // Live refs to prevent stale closures inside onAuthStateChanged, timers & async Firestore handlers
   const registeredAccountsRef = React.useRef<UserAccount[]>(registeredAccounts);
@@ -2711,9 +2592,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // 1. Check if there is already a non-guest account matching this Google email
     // Non-admin Google users never match the 3 preloaded default IDs (usr-ganesh, usr-elena, usr-marcus)
-    const existingByEmail = accountsList.find(
+    // A phone-first account keeps its original key after Google is linked.
+    // Never infer an account match from two missing email addresses.
+    const phoneKey = 'mobile-' + user.uid;
+    const phoneFirst = !!user.phoneNumber && (!googleEmail || firestoreRootData?.activeAccountId === phoneKey);
+    const existingByEmail = phoneFirst ? accountsList.find(a=>a.id===phoneKey) : accountsList.find(
       a =>
-        a.id !== 'guest' &&
+        !!googleEmail && a.id !== 'guest' &&
         (isAdminEmail || !defaultIds.has(a.id)) &&
         a.email &&
         a.email.trim().toLowerCase() === googleEmail
@@ -2721,7 +2606,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // 2. Generate a clean human-readable User ID from the Gmail handle (e.g., usr-ganesh-photolife)
     const emailPrefix = googleEmail ? googleEmail.split('@')[0].replace(/[^a-z0-9]/g, '-') : '';
-    let candidateId = existingByEmail?.id
+    let candidateId = phoneFirst ? phoneKey : existingByEmail?.id
       ? sanitizeAccountId(existingByEmail.id)
       : isAdminEmail
         ? 'usr-ganesh'
@@ -2735,7 +2620,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // 3. Resolve display name prioritizing user-edited custom name in localStorage/profile/Firestore over default Google Auth displayName
     const googleDisplayName = !isGuestPlaceholder(user.displayName)
       ? user.displayName!.trim()
-      : formatNameFromEmail(user.email);
+      : googleEmail ? formatNameFromEmail(user.email) : 'Member';
 
     let customLocalName: string | null = null;
     try {
@@ -2985,6 +2870,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const resetCloudAndLocalState = async (): Promise<{ success: boolean; message: string }> => {
     setIsFirebaseSyncing(true);
     try {
+      if (!verifiedOwner(firebaseUser)) return { success: false, message: 'Verified administrator required' };
       // Clear local storage keys
       const keysToRemove: string[] = [];
       for (let i = 0; i < localStorage.length; i++) {
@@ -3120,15 +3006,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
         } catch {}
 
-        const syncEpoch = logoutEpochRef.current;
+        if (user.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' &&
+          (!verifiedOwner(user) || (await user.getIdTokenResult()).signInProvider !== 'google.com')) {
+          if (auth.currentUser?.uid !== user.uid) return;
+          await signOut(auth);
+          return;
+        }
+        const syncEpoch = ++logoutEpochRef.current;
         setFirebaseUser(user);
         setIsFirebaseSyncing(true);
 
-        // Immediately resolve and activate the Google user's account BEFORE any Firestore network calls
-        // so the UI immediately shows their real Google Name, Gmail ID, and usr-<gmail> User ID (never "Guest")!
+        // A phone-first user can now have a Google email. Resolve the original
+        // UID-bound profile before activating any email-derived local profile.
+        const userDocRef = doc(db, 'users', user.uid);
+        let phoneRoot: Awaited<ReturnType<typeof getDocFromServer>> | undefined;
+        if (user.phoneNumber) {
+          try {
+            phoneRoot = await getDocFromServer(userDocRef);
+          } catch {
+            if (logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid) return;
+            setIsFirebaseSyncing(false);
+            setIsAuthenticated(false);
+            isAuthenticatedRef.current = false;
+            await signOut(auth);
+            return;
+          }
+          if (logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid) return;
+        }
         const googleEmail = (user.email || '').trim().toLowerCase();
         const isAdminUser = googleEmail === 'ganesh.indireddy@gmail.com';
-        const immediateGoogleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, null);
+        const immediateGoogleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, phoneRoot?.data() as Partial<UserProfile> | undefined);
 
         setCurrentUserId(immediateGoogleAcc.id);
         currentUserIdRef.current = immediateGoogleAcc.id;
@@ -3136,15 +3043,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         userProfileRef.current = immediateGoogleAcc.profile;
         setIsAuthenticated(true);
         isAuthenticatedRef.current = true;
-        const hasPendingQuiz = hasPendingFreedomQuizHydration();
-        if (
-          !hasPendingQuiz &&
-          (isAdminUser || immediateGoogleAcc.id === 'usr-ganesh' || immediateGoogleAcc.profile.role === 'admin') &&
-          currentViewRef.current === 'landing'
-        ) {
-          setCurrentView('admin');
-          currentViewRef.current = 'admin';
-        }
         try {
           localStorage.setItem(`${LOCAL_STORAGE_KEY}_current_user_id`, immediateGoogleAcc.id);
           localStorage.setItem(`${LOCAL_STORAGE_KEY}_profile`, JSON.stringify(immediateGoogleAcc.profile));
@@ -3153,8 +3051,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } catch {}
 
         try {
-          const userDocRef = doc(db, 'users', user.uid);
-          const userDocSnap = await getDoc(userDocRef);
+          const userDocSnap = phoneRoot ?? await getDoc(userDocRef);
 
           // Load any remote tombstones for deleted users and feedback
           try {
@@ -3298,26 +3195,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           });
 
-          // Proactively purge deleted static demo accounts from Firestore
-          for (const deadId of Array.from(currentDeletedUserIds)) {
-            if (deadId === 'usr-ganesh' || !STATIC_DEMO_ACCOUNT_IDS.has(deadId)) continue;
-            const safeDeadId = sanitizeAccountId(deadId);
-            try {
-              await deleteDoc(doc(db, 'savedAccounts', safeDeadId));
-              await deleteDoc(doc(db, 'users', user.uid, 'savedAccounts', safeDeadId));
-              if (safeDeadId !== user.uid) {
-                await deleteDoc(doc(db, 'users', safeDeadId));
-              }
-              await deleteDoc(doc(db, 'relocationChecklists', safeDeadId));
-            } catch {}
-          }
-
-          // Proactively purge any tombstoned feedback tickets from Firestore and clean up active state
-          for (const deadFbId of Array.from(currentDeletedFeedbackIds)) {
-            try {
-              await deleteDoc(doc(db, 'feedbackReports', deadFbId));
-            } catch {}
-          }
           setFeedbackReports(prev => {
             const cleaned = prev.filter(r => !currentDeletedFeedbackIds.has(r.id));
             try {
@@ -3355,7 +3232,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             if (currentDeletedUserIds.has(safeId)) continue;
             const belongsToCurrentUser =
               safeId === resolvedGoogleAccount.id ||
-              (!STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
+              (!!googleEmail && !STATIC_DEMO_ACCOUNT_IDS.has(safeId) && acc.email.trim().toLowerCase() === googleEmail) ||
               (isAdminUser && !acc.cloudSynced);
 
             if (belongsToCurrentUser) {
@@ -3425,6 +3302,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           }
 
           // Activate the signed-in Google user's User ID and profile
+          if (logoutEpochRef.current !== syncEpoch || auth.currentUser?.uid !== user.uid ||
+              ((activeAccount.id === 'usr-ganesh' || activeAccount.profile.role === 'admin') && !verifiedOwner(user))) return;
           setCurrentUserId(activeAccount.id);
           currentUserIdRef.current = activeAccount.id;
           setUserProfile({
@@ -3549,6 +3428,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         }
       } else {
         setFirebaseUser(null);
+        const prior = currentUserIdRef.current;
+        if (prior === 'usr-ganesh' || userProfileRef.current.role === 'admin' ||
+            registeredAccountsRef.current.some(a => a.id === prior && a.cloudSynced)) {
+          logoutEpochRef.current++;
+          setIsAuthenticated(false);
+          isAuthenticatedRef.current = false;
+          setCurrentUserId('guest');
+          currentUserIdRef.current = 'guest';
+          setUserProfile(GUEST_PROFILE);
+          userProfileRef.current = GUEST_PROFILE;
+          setDmThreads([]);
+          setActiveDmThreadId(null);
+          setIsFirebaseSyncing(false);
+        }
       }
     });
 
@@ -3963,6 +3856,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
+    if (account.id === 'usr-ganesh' || account.profile.role === 'admin' ||
+        account.email.toLowerCase() === 'ganesh.indireddy@gmail.com') {
+      return { success: false, error: 'Use Continue with Google for administrator access.' };
+    }
     if (!account.password) {
       if (cleanInput.includes('@') && password) {
         signInWithEmailAndPassword(auth, cleanInput, password).catch(() => {});
@@ -3979,23 +3876,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       };
     }
 
-    const isAccountOwnerAdmin =
-      account.id === 'usr-ganesh' ||
-      account.email.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-      account.profile.role === 'admin';
-
-    // A local profile alone cannot establish the Firebase session required for orders.
-    if (isAccountOwnerAdmin && (
-      !auth.currentUser?.emailVerified ||
-      auth.currentUser.email?.toLowerCase() !== account.email.toLowerCase()
-    )) {
-      return {
-        success: false,
-        error: 'For administrator access, choose Continue with Google and select your verified administrator account.',
-      };
-    }
-
-    // If logging in as Admin or a Google-linked account, prefer any saved Google photo or live auth.currentUser.photoURL over sample Unsplash photos
+    const isAccountOwnerAdmin = false; // Local passwords never authorize administrators.
     let effectiveAvatar = account.profile.avatarUrl || '';
     if (isSampleStockAvatar(effectiveAvatar)) {
       try {
@@ -4140,6 +4021,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     skipAnalytics?: boolean;
   }) => {
     const cleanEmail = data.email.trim().toLowerCase();
+    if (import.meta.env.VITE_INDIA_ACCESS==='true' && !verifiedOwner(auth.currentUser)) return {success:false,error:'Please use Google or mobile OTP.'};
     const desiredIdRaw = data.customUserId?.trim()
       ? sanitizeAccountId(data.customUserId.trim())
       : sanitizeAccountId(`usr-${data.name.trim().toLowerCase().replace(/[^a-z0-9]/g, '-')}-${Date.now().toString().slice(-4)}`);
@@ -4419,16 +4301,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // Pre-fetch user document from Firestore if it exists so custom avatar & profile are instantly resolved
       let firestoreRootData: (UserProfile & { activeAccountId?: string; checklist?: RelocationChecklistTask[] }) | null = null;
       try {
-        const docSnap = await getDoc(doc(db, 'users', user.uid));
+        const ref = doc(db, 'users', user.uid);
+        const docSnap = user.phoneNumber ? await getDocFromServer(ref) : await getDoc(ref);
         if (docSnap.exists()) {
           firestoreRootData = docSnap.data() as any;
         }
-      } catch {}
+      } catch {
+        if (user.phoneNumber) return { success:false, error:'Unable to load your linked profile. Try again.' };
+      }
 
       const isBrandNewGoogleSignup =
         Boolean(additionalUserInfo?.isNewUser) || (!firestoreRootData && !hadExistingLocalAccount);
 
       // Immediately create/resolve the Google user's dedicated User ID (e.g., usr-<gmail-handle>) and profile
+      if (auth.currentUser?.uid !== user.uid || safeStorageGet(`${LOCAL_STORAGE_KEY}_logged_out_explicitly`) === 'true' ||
+          (user.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' && !verifiedOwner(user))) {
+        return { success: false, error: 'Session ended. Please sign in again.' };
+      }
       let googleAcc = resolveGoogleAccountForUser(user, registeredAccountsRef.current, firestoreRootData);
       const googleQuizHydration = hydrateUserProfileFromFreedomQuiz(
         googleAcc.profile,
@@ -4801,6 +4690,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const switchAccount = (userId: string) => {
+    if (!verifiedOwner(firebaseUser) || userId !== 'usr-ganesh') return;
     // Admin user cannot switch into a normal/retiree user view
     const isCurrentlyAdmin =
       currentUserIdRef.current === 'usr-ganesh' ||
@@ -6417,13 +6307,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return 0; // Default recommended
   });
 
-  const isOwnerAdmin = Boolean(
-    isAuthenticated &&
-      (userProfile.role === 'admin' ||
-        currentUserId === 'usr-ganesh' ||
-        userProfile.email?.toLowerCase() === 'ganesh.indireddy@gmail.com' ||
-        firebaseUser?.email?.toLowerCase() === 'ganesh.indireddy@gmail.com')
-  );
+  const isOwnerAdmin = Boolean(isAuthenticated && verifiedOwner(firebaseUser) &&
+    currentUserId === 'usr-ganesh' && userProfile.email?.toLowerCase() === firebaseUser?.email?.toLowerCase());
 
   // Enforce role-based view guards:
   // 1. If not Admin (or after logout), never stay on 'admin' view.
@@ -6498,7 +6383,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         shareFireCardData,
         openShareFireCardModal,
         closeShareFireCardModal,
-        publicMemberAccounts,
+        publicMemberAccounts, privateRoster,
         selectedPublicProfileId,
         selectedPublicProfileAccount,
         pendingPublicProfileSlug,

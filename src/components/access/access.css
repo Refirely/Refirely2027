@@ -1,0 +1,62 @@
+@font-face{font-family:RFHead;src:url(/fonts/Outfit-Bold.ttf)}
+@font-face{font-family:RFBody;src:url(/fonts/Figtree-Regular.ttf)}
+.rf-access{display:grid;grid-template-columns:42% 58%;width:min(920px,100%);margin:auto;border-radius:26px;overflow:hidden;background:white;box-shadow:0 20px 80px #14364522;color:#171942;font:16px/1.45 RFBody,Arial;text-align:left}
+.rf-access *{box-sizing:border-box}
+.rf-access aside{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(#ffffffcc,transparent 34%,#0c2333e8 91%),url(/assets/countries/portugal.jpg) center/cover;padding:38px;color:white}
+.rf-access aside div{margin-top:auto;margin-bottom:30px}
+.rf-access h2{font:44px/1.05 RFHead;letter-spacing:-1.8px;margin:0}
+.rf-access aside p{color:white;font-size:17px;max-width:270px;margin:14px 0}
+.rf-access aside small,.rf-access button,.rf-access .kicker,.rf-access .method,.rf-access .method span{display:flex;align-items:center;gap:9px}
+.rf-access main{padding:42px 52px;position:relative;min-width:0;align-self:center}
+.rf-access .kicker{color:#5242aa;text-transform:uppercase;font:bold 11px RFHead;letter-spacing:1.7px}
+.rf-access h1{font:32px/1.14 RFHead;letter-spacing:-1.15px;margin:10px 0 6px}
+.rf-access p{margin:0 0 23px;color:#526477}
+.rf-access button{cursor:pointer;justify-content:center;border:none;background:none;padding:0;font:bold 15px RFBody;color:#143d50;min-height:44px}
+.rf-access button:disabled{cursor:default;opacity:.62}
+.rf-access .google,.rf-access .primary,.rf-access input,.rf-access .phone{border:1px solid #c8d4de;background:white;border-radius:12px;height:50px;width:100%;padding:0 14px;min-width:0;font-size:16px}
+.rf-access input{margin-top:7px;display:block;font-family:RFBody}
+.rf-access .phone{display:flex;align-items:center;margin-top:7px}
+.rf-access .phone input{border:0;margin:0;height:40px;padding-right:0}
+.rf-access .phone b{border-right:1px solid #d7dee4;padding-right:14px;font-size:16px}
+.rf-access .primary{background:linear-gradient(105deg,#006c79,#2052bc 48%,#6937bd);color:white;border:0;margin-top:14px}
+.rf-access .primary:hover{filter:brightness(.91)}
+.rf-access .divider{display:flex;align-items:center;gap:12px;margin:14px 0;color:#647489;font-size:14px}
+.rf-access .divider:before,.rf-access .divider:after{content:"";flex:1;height:1px;background:#e0e6ea}
+.rf-access label{display:block;font:bold 14px RFBody;margin-top:12px}
+.rf-access main small,.rf-access footer{display:block;margin:10px 0;color:#53677b;font-size:13px}
+.rf-access .hint{font-size:14px;background:linear-gradient(110deg,#fff3e6,#fff3f3);box-shadow:inset 3px 0 #fa7828;padding:13px 15px;border-radius:12px;color:#603523;margin:18px 0 5px}
+.rf-access .link{color:#3a45aa;font-size:14px}
+.rf-access .center{margin:auto}
+.rf-access footer{text-align:center;margin-bottom:0}
+.rf-access a{color:inherit;text-decoration:underline}
+.rf-access .method{border-top:1px solid #e1e7eb;min-height:64px;font-weight:bold}
+.rf-access .method span,.rf-access .method button{margin-left:auto;color:#4038a5;font-size:14px}
+.rf-access .exit{position:absolute;right:16px;top:10px;width:44px;border-radius:50%;background:white}
+.rf-access .digits{font:24px RFHead;letter-spacing:8px;text-align:center}
+.rf-access [role=alert]{color:#992c25}
+.rf-access .back{margin-bottom:12px}
+@media(max-width:720px){
+.rf-access{display:block;border-radius:18px;position:relative}
+.rf-access aside{padding:19px 22px;height:96px;background-position:center 46%}
+.rf-access aside div,.rf-access aside small{display:none}
+.rf-access main{padding:23px 21px;position:static}
+.rf-access h1{font-size:26px}
+.rf-access p{font-size:15px;margin-bottom:17px}
+.rf-access .exit{right:10px;top:10px}
+.rf-access .method{font-size:14px}
+}
+.rf-access .rf-access-logo{display:block;width:min(250px,100%);height:auto;object-fit:contain;filter:drop-shadow(0 0 5px #ffffffb0)}
+@media(max-width:720px){
+.rf-access aside{padding:8px 18px;justify-content:center;background-image:linear-gradient(110deg,#ffffffe0,transparent),url(/assets/countries/portugal.jpg)}
+.rf-access .rf-access-logo{width:min(200px,80%);height:auto}
+}
+
+.rf-access .method span{color:#00705e}
+.rf-access .kicker svg{color:#087979}
+.rf-access .kicker::after{content:"";width:54px;height:3px;border-radius:5px;background:linear-gradient(90deg,#0cc1be,#5755dc,#ff423b,#ff9e09)}
+.rf-access .fire{color:#c53721;background:linear-gradient(90deg,#d01f38,#bd5000);background-clip:text;-webkit-text-fill-color:transparent}
+.rf-access .ly{color:#007265}
+.rf-access .phone:focus-within,.rf-access input:focus-visible,.rf-access button:focus-visible{outline:3px solid #5652c8;outline-offset:2px}
+.rf-access .phone input:focus-visible{outline:none}
+.rf-access .digits{color:#292275}
+@media(forced-colors:active){.rf-access .fire{-webkit-text-fill-color:currentColor}}

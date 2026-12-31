@@ -139,6 +139,14 @@ class CountrySource(unittest.TestCase):
             gate.validate(spec,dict(spec,scope='shared-review',mode='verify',changes=[]),'a'*40,[])
 
 
+    def test_access_review_cannot_publish(self):
+        for mode, entries in [('publish',[]),('verify',[entry])]:
+            with self.assertRaisesRegex(RuntimeError,'read only'):
+                p.prepare(dict(spec,mode=mode,scope='access-review',changes=entries))
+        with self.assertRaises(ValueError):
+            gate.validate(spec,dict(spec,scope='access-review',mode='verify',changes=[]),'a'*40,[])
+
+
     def test_source_addition_is_scoped(self):
         asset = '/assets/index-1234Abcd.js'
         files, _ = p.plan(original,{asset:b'new'},{asset},{asset})

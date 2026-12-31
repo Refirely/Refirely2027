@@ -547,7 +547,7 @@ export const ScoutHopPlanner: React.FC = () => {
     firebaseUser,
     login,
     signup,
-    loginWithGoogle,
+    loginWithGoogle, openAuthModal,
     setCurrentView,
     navigateToCountry,
     currentPersona,
@@ -2068,6 +2068,12 @@ export const ScoutHopPlanner: React.FC = () => {
     }
     if (!isAuthenticated || currentUserId === 'guest') {
       setAuthError(null);
+      if (import.meta.env.VITE_INDIA_ACCESS === 'true') {
+        openAuthModal('login',undefined,session=>{
+          if(session.isAuthenticated)void persistDraftToUserTrips(auth.currentUser?.uid,session.userId)
+        })
+        return
+      }
       setIsConversionModalOpen(true);
       return;
     }

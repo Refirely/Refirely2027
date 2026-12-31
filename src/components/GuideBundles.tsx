@@ -21,7 +21,7 @@ type Props={indiaRates?:readonly number[],items:Map<string,Release>,paused:strin
 export function GuideBundles({indiaRates=defaultIndiaRates,items,paused,ready,displayCurrency='INR'}:Props){
  const prices=foreign.map((value,i)=>({INR:indiaRates[i+1],USD:value,EUR:value}))
  const [seed]=useState(initialSelection)
- const {loginWithGoogle}=useApp()
+ const {loginWithGoogle,openAuthModal}=useApp()
  const [expanded,expand]=useState(seed.length>0)
  const [uid,setUid]=useState('')
  const [owned,setOwned]=useState<string[]>([])
@@ -78,7 +78,7 @@ export function GuideBundles({indiaRates=defaultIndiaRates,items,paused,ready,di
   return ()=>{active=false;stop()}
  },[expanded])
  async function pay(){
-  if(!uid){checkoutLogin('guide-bundle');await loginWithGoogle();return}
+  if(!uid){checkoutLogin('guide-bundle');if(import.meta.env.VITE_INDIA_ACCESS==='true')openAuthModal('login');else await loginWithGoogle();return}
   const user=auth.currentUser
   if(processing.current||!verified||!user||user.uid!==uid||!amount||!accountOrigin)return
   processing.current=true;setBusy(true);say('Checking your selection…')
@@ -156,7 +156,7 @@ export function GuideBundles({indiaRates=defaultIndiaRates,items,paused,ready,di
     <p className="my-3 text-sm" aria-live="polite">{ids.length} selected · {ids.map(k=>items.get(k)?.name).join(', ')}</p>
     <button className={primary} onClick={pay} disabled={!accountOrigin||index<0||!!uid&&!verified}>{!uid?'Sign in to continue':index<0?'Select 3, 5 or 10 guides':'Pay '+money(prices[index],currency)}</button>
    </fieldset>
-   <p role="status" className="mt-3 break-words">{note}</p>{uid&&<a className="font-bold text-indigo-700" href="/dashboard#library">Open My Library →</a>}
+   <p role="status" className="mt-3 break-words">{note}{import.meta.env.VITE_INDIA_ACCESS==='true'&&uid&&auth.currentUser?.uid===uid&&!auth.currentUser.emailVerified&&<a className="ml-2 underline" href="/dashboard#profile">Verify delivery email in Profile</a>}</p>{uid&&<a className="font-bold text-indigo-700" href="/dashboard#library">Open My Library →</a>}
    </>}
   </div>
  </section>

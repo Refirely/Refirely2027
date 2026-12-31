@@ -2,7 +2,7 @@ name: Protected Firebase public update
 on:
   push:
     branches: [review/recovered-storefront]
-    paths: ['.github/workflows/hosting-release.yml','ops/public-update/request.json','ops/public_release.py','ops/public_probe.mjs','ops/verify_parent.py','ops/test_public_release.py','ops/country_build.py','ops/build_country.mjs','ops/country_probe.mjs']
+    paths: ['.github/workflows/hosting-release.yml','ops/public-update/request.json','ops/public_release.py','ops/public_probe.mjs','ops/verify_parent.py','ops/test_public_release.py','ops/country_build.py','ops/build_country.mjs','ops/country_probe.mjs','ops/access_probe.mjs']
 permissions: {}
 concurrency:
   group: commerce-production
@@ -30,7 +30,7 @@ jobs:
           PUSH_PARENT: ${{ github.event.before }}
         run: python3 ops/verify_parent.py
       - run: python3 ops/test_public_release.py
-      - name: Compile country candidate without production credentials
+      - name: Compile reviewed source candidate without production credentials
         if: steps.intent.outputs.source == 'true'
         run: |
           if jq -e '.scope=="shared-review" and .mode=="verify" and .changes==[]' ops/public-update/request.json >/dev/null; then
@@ -42,6 +42,10 @@ jobs:
             bash ops/check-release-source.sh
           fi
           npm exec --yes --package=bun@1.5.0 -- bun install --frozen-lockfile --ignore-scripts
+          if jq -e '.scope=="access-review"' ops/public-update/request.json >/dev/null; then
+            node tests/legacy-return.mjs
+            export VITE_INDIA_ACCESS=true
+          fi
           node ops/build_country.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.intent.outputs.source == 'true'
@@ -58,6 +62,10 @@ jobs:
           fi
           cp ops/public_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          if jq -e '.scope=="access-review"' ops/public-update/request.json >/dev/null && [ -n "${OVERLAY:-}" ]; then
+            cp ops/access_probe.mjs "$RUNNER_TEMP/"
+            node "$RUNNER_TEMP/access_probe.mjs"
+          fi
           node "$RUNNER_TEMP/public_probe.mjs"
   hosting:
     if: needs.parity.outputs.requested == 'true' && github.ref == 'refs/heads/review/recovered-storefront' && github.event_name == 'push'

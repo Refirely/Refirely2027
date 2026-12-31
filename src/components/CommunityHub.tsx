@@ -40,7 +40,7 @@ export const CommunityHub: React.FC = () => {
     openEditProfile,
     openPublicProfile,
     startDmWithPeer,
-    publicMemberAccounts,
+    publicMemberAccounts, privateRoster,
     thailandMentorsEnabled,
   } = useApp();
 
@@ -374,7 +374,15 @@ export const CommunityHub: React.FC = () => {
         )}
       </div>
 
-      {/* TAB 1: RENOVATED EXPAT PROFILES DIRECTORY */}
+      {hubTab === 'profiles' && isOwnerAdmin && (
+        <details className="bg-white rounded-xl p-4 text-sm text-slate-800">
+          <summary className="cursor-pointer font-bold">Private admin view · Registered members ({privateRoster.length})</summary>
+          <p>These names are visible only to the owner. Public profiles are listed separately below.</p>
+          <ul className="grid sm:grid-cols-2 max-h-80 overflow-auto gap-2">
+            {privateRoster.map((name,index) => <li className="break-words" key={index}>{name}</li>)}
+          </ul>
+        </details>
+      )}
       {hubTab === 'profiles' && (
         <PublicMemberDirectory
           externalRoleFilter={heroSelectedRole}

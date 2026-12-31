@@ -524,7 +524,7 @@ const MainContent: React.FC = () => {
                 <li><a href={getViewUrl('refund-policy')} onClick={(e) => handleSpaViewClick(e, 'refund-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Refund &amp; Cancellation Policy</a></li>
                 <li><a href={getViewUrl('delivery-policy')} onClick={(e) => handleSpaViewClick(e, 'delivery-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Digital Delivery Policy</a></li>
                 <li><a href={getViewUrl('disclaimer')} onClick={(e) => handleSpaViewClick(e, 'disclaimer')} className="hover:text-indigo-700 hover:underline transition-colors">Disclaimer</a></li>
-                <li><MeasurementChoice/></li>
+                <li><MeasurementChoice inline={import.meta.env.VITE_INDIA_ACCESS==="true" && currentView==="dashboard" && !isAuthenticated}/></li>
                 <li><a href={getViewUrl('cookie-policy')} onClick={(e) => handleSpaViewClick(e, 'cookie-policy')} className="hover:text-indigo-700 hover:underline transition-colors">Cookie Policy</a></li>
               </ul>
               <p className="text-[11px] text-slate-500 leading-relaxed pt-2">

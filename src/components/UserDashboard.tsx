@@ -3,6 +3,7 @@ import {DashboardResidence} from './ResidenceFields';
 import {AccountLibrary} from './AccountLibrary';
 import { CommerceContext } from './CommerceContext';
 import {ReadingList} from './ReadingList';
+import {FirebaseAccess,indiaAccess} from './access/FirebaseAccess';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../context/AppContext';
 import { ScoutTrip, ScoutScheduledItineraryItem, UserAccount } from '../types';
@@ -90,6 +91,27 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
     [registeredAccounts, currentUserId]
   );
 
+  const [googleStatus, setGoogleStatus] = useState('');
+  const attempt = React.useRef(0);
+  const connectGoogle = async () => {
+    const id = ++attempt.current;
+    setGoogleStatus('Complete sign-in in the Google window.');
+    const timer = window.setTimeout(() => {
+      if (attempt.current === id) setGoogleStatus('Still waiting for Google. If the window is blank, close it and retry in this tab.');
+    }, 45000);
+    try {
+      const result = await loginWithGoogle();
+      if (attempt.current === id) setGoogleStatus(result.success ? '' :
+        'Google sign-in did not finish. Allow pop-ups for ReFIREly and try again.');
+    } catch {
+      if (attempt.current === id) setGoogleStatus('Could not connect to Google. Please retry.');
+    } finally {
+      window.clearTimeout(timer);
+    }
+  };
+  useEffect(() => {
+    if (isAuthenticated) { attempt.current++; setGoogleStatus(''); }
+  }, [isAuthenticated]);
   const [copiedOwnProfileLink, setCopiedOwnProfileLink] = useState(false);
   const [showOwnProfileCardModal, setShowOwnProfileCardModal] = useState(false);
 
@@ -191,6 +213,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   // Active dashboard module tab (persisted for smooth navigation)
   const [activeTab, setActiveTab] = useState<UserDashboardTab>(() => {
     try {
+      if (indiaAccess && window.location.hash === '#profile') return 'profile';
       if (window.location.hash === '#library') return 'library';
       if (window.location.hash === '#purchases') return 'purchases';
       const saved = localStorage.getItem('refirely_user_dashboard_tab') as string | null;
@@ -207,7 +230,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   useEffect(() => {
     const followReceipt = () => {
       const section = window.location.hash.slice(1);
-      if (section==='library' || section==='purchases') setActiveTab(section);
+      if (section==='library' || section==='purchases' || (indiaAccess && section==='profile')) setActiveTab(section);
     };
     window.addEventListener('hashchange',followReceipt);
     return () => window.removeEventListener('hashchange',followReceipt);
@@ -231,9 +254,9 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   }, []);
 
   const handleSelectTab = (tab: UserDashboardTab) => {
-    if (['#library','#purchases'].includes(window.location.hash)) {
+    if (['#library','#purchases','#profile'].includes(window.location.hash)) {
       window.history.replaceState(window.history.state,'',window.location.pathname+window.location.search+
-        (tab==='library'||tab==='purchases'?'#'+tab:''));
+        (tab==='library'||tab==='purchases'||(indiaAccess&&tab==='profile')?'#'+tab:''));
     }
     setActiveTab(tab);
     try {
@@ -403,6 +426,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
   };
 
   // If user is logged out, lock the dashboard to protect personal salary, net worth, checklist, and journal data
+  if (!isAuthenticated && indiaAccess) return <div className="px-3 py-6"><FirebaseAccess/></div>;
   if (!isAuthenticated) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 animate-in fade-in duration-200">
@@ -463,7 +487,8 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
             <motion.button
               whileHover={{ scale: 1.03, y: -2 }}
               whileTap={{ scale: 0.97 }}
-              onClick={loginWithGoogle}
+              onClick={connectGoogle}
+              disabled={googleStatus === 'Complete sign-in in the Google window.'}
               className="px-6 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all shadow-2xs flex items-center gap-2 cursor-pointer"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -476,6 +501,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
             </motion.button>
           </div>
 
+          <p role="status">{googleStatus}</p>
           {/* Public Expat Profiles Preview (Strictly Non-Admin & Privacy-Protected) */}
           <div className="mt-10 pt-8 border-t border-indigo-100/80 text-left relative">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -1967,6 +1993,7 @@ export const UserDashboard: React.FC<{ dossierData?: DossierAccountData }> = ({ 
       {/* ===================================================================== */}
       {/* TAB: EXPAT IDENTITY, TRAVEL JOURNAL & RETIREMENT VISION               */}
       {/* ===================================================================== */}
+      {indiaAccess && (activeTab === 'profile' || activeTab === 'all') && <FirebaseAccess manage/>}
       {(activeTab === 'profile' || activeTab === 'all') && (
       <motion.div
         initial={{ opacity: 0, y: 16 }}

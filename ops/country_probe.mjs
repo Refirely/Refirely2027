@@ -8,7 +8,7 @@ const api='https://commerce-live-api-795180907285.asia-south1.run.app'
 const local=process.env.LOCAL_FIXTURES
 const preview=process.env.OVERLAY
 const manifest=read('ops/public-update/request.json')
-const shared=manifest.scope==='shared-review'
+const shared=['shared-review','access-review'].includes(manifest.scope)
 const entries=new Set(['/country/ireland','/compare','/fire-calculator','/explore'])
 const failures=[]
 const catalog=local?read(local+'/newcatalog'):await (await fetch(api+'/api/catalog',{headers:{Origin:origin}})).json()

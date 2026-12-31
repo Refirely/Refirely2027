@@ -5675,8 +5675,15 @@ export function getPassportShareSlug(passport: DigitalPassportData): string {
  * directly in Horizontal Open-Booklet Mode with Privacy Mode locked (personal details blurred).
  */
 export function buildSharedPassportPreviewUrl(passport: DigitalPassportData): string {
-  const slug = getPassportShareSlug(passport);
-  return `https://refirely.com/digital-passport?p=${encodeURIComponent(slug)}`;
+  // Snapshot only. The fragment stays out of HTTP requests and referrer headers.
+  const snapshot = redactDigitalPassportForPrivacy(passport);
+  const token = encodeSharedPassportPayload({
+    ...snapshot,
+    issuingAuthority: 'Private', issueDate: 'Private', expiryDate: 'Private',
+    visas: snapshot.visas.map(v => ({ ...v, remarks: '', issuingPost: 'Private' })),
+    stamps: snapshot.stamps.map(s => ({ ...s, purpose: '' })),
+  });
+  return `https://refirely.com/digital-passport#sharedPassport=${token}`;
 }
 
 
