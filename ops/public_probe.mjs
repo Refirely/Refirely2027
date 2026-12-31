@@ -123,10 +123,21 @@ const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-up
 const sourceRelease=readFileSync('ops/public-update/request.json','utf8')
 const sourceSpec=JSON.parse(sourceRelease)
 const sourceMode=sourceSpec.scope==='country-source'
-if(sourceMode||['shared-review','access-review'].includes(sourceSpec.scope)&&process.env.OVERLAY)await import('./country_probe.mjs')
+if(sourceMode||['shared-review','access-review','access-source'].includes(sourceSpec.scope)&&process.env.OVERLAY)await import('./country_probe.mjs')
 // All emitted assets are checked by digest. Exercise the four HTML entries
 // in country_probe in addition to the normal storefront checks.
 const pending=new Set(paths)
+if(sourceSpec.scope==='access-source'){
+ if(!process.env.OVERLAY)await import('./access_probe.mjs')
+ else {
+   // access_probe has visited each of the four reviewed entry pages.
+   for(const entry of sourceSpec.changes){
+     assert.equal(createHash('sha256').update(readFileSync(process.env.OVERLAY+entry.path)).digest('hex'),entry.after)
+     pending.delete(entry.path)
+   }
+   for(const path of Object.keys(sourceSpec.buildHashes))paths.add(path)
+ }
+}
 if(sourceMode){
  for(const path of paths){
    if(path.endsWith('.html')) {

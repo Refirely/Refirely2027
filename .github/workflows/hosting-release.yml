@@ -31,6 +31,7 @@ jobs:
         run: python3 ops/verify_parent.py
       - run: python3 ops/test_public_release.py
       - run: python3 ops/test_access_inventory.py
+      - run: python3 -m unittest discover -s ops -p test_access_shell.py
       - name: Compile reviewed source candidate without production credentials
         if: steps.intent.outputs.source == 'true'
         run: |
@@ -43,7 +44,7 @@ jobs:
             bash ops/check-release-source.sh
           fi
           npm exec --yes --package=bun@1.5.0 -- bun install --frozen-lockfile --ignore-scripts
-          if jq -e '.scope=="access-review"' ops/public-update/request.json >/dev/null; then
+          if jq -e '.scope=="access-review" or .scope=="access-source"' ops/public-update/request.json >/dev/null; then
             node tests/legacy-return.mjs
             export VITE_INDIA_ACCESS=true
           fi
@@ -61,9 +62,9 @@ jobs:
             python3 ops/public_release.py preview "$RUNNER_TEMP/overlay"
             export OVERLAY="$RUNNER_TEMP/overlay"
           fi
-          cp ops/public_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
+          cp ops/public_probe.mjs ops/access_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
-          if jq -e '.scope=="access-review"' ops/public-update/request.json >/dev/null && [ -n "${OVERLAY:-}" ]; then
+          if jq -e '.scope=="access-review" or .scope=="access-source"' ops/public-update/request.json >/dev/null && [ -n "${OVERLAY:-}" ]; then
             cp ops/access_probe.mjs "$RUNNER_TEMP/"
             node "$RUNNER_TEMP/access_probe.mjs"
           fi
@@ -96,7 +97,7 @@ jobs:
           path: dist-country/assets
       - name: Prepare isolated browser probe
         run: |
-          cp ops/public_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
+          cp ops/public_probe.mjs ops/access_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         id: auth

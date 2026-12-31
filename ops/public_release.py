@@ -58,6 +58,9 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
+    if spec.get('scope')=='access-source':
+        import access_shell
+        return access_shell.preview(spec,cb.assets(Path('dist-country')))
     if spec.get('scope') in ('shared-review','access-review'):
         require(spec['mode']=='verify' and spec['changes']==[], 'Shared entry review is read only')
         assets = cb.assets(Path('dist-country'))
@@ -206,7 +209,15 @@ def deploy(spec, changes):
             if alias in original:
                 require(fetch(path[:-5]+'/') == fetch(path), 'Distinct alias '+alias)
                 planned[alias] = changes[path]
-    files, uploads = plan(original, planned, {e['path'] for e in spec['changes'] if e['before'] is None}, built)
+    additions={e['path'] for e in spec['changes'] if e['before'] is None}
+    account=spec.get('scope')=='access-source'
+    if account:
+        import access_shell
+        assets=cb.assets(Path('dist-country'))
+        built=set(assets)
+        planned,additions=access_shell.expand(spec,original,assets,changes,fetch)
+        require(api.current()==old,'Concurrent publication')
+    files, uploads = plan(original, planned, additions, built)
     print('Baseline', old, len(files), 'files', flush=True)
     if spec['mode'] == 'verify':
         print('Verified only. No deployment.')
@@ -218,9 +229,12 @@ def deploy(spec, changes):
     pairs = list(files.items())
     for i in range(0, len(pairs), 500):
         result = api.request(new + ':populateFiles', 'POST', {'files': dict(pairs[i:i+500])})
-        for digest in result.get('uploadRequiredHashes', []):
+        from concurrent.futures import ThreadPoolExecutor
+        def upload(digest):
             require(digest in uploads, 'Cannot preserve original files')
             api.request(result['uploadUrl'] + '/' + digest, 'POST', uploads[digest])
+        with ThreadPoolExecutor(max_workers=6 if account else 1) as pool:
+            list(pool.map(upload,set(result.get('uploadRequiredHashes', []))))
     final = api.request(new + '?updateMask=status', 'PATCH', {'status': 'FINALIZED'})
     require(final['status'] == 'FINALIZED' and final.get('config') == config, 'Config changed')
     require(api.inventory(new) == files, 'Manifest mismatch')
@@ -233,7 +247,11 @@ def deploy(spec, changes):
         for attempt in range(3):
             require(api.current() == new, 'Unexpected release')
             try:
-                check_live(changes, previous, deadline)
+                if account:
+                    access_shell.verify_live(planned,fetch)
+                    check_live({}, {}, deadline)
+                else:
+                    check_live(changes, previous, deadline)
                 if spec.get('scope') == cb.SCOPE:
                     for alias in planned.keys()-changes.keys():
                         require(fetch(alias[:-10])==planned[alias], 'Alias drift '+alias)
@@ -262,7 +280,7 @@ if __name__ == '__main__':
         folder = Path(sys.argv[2])
         folder.mkdir(parents=True, exist_ok=False)
         changes = prepare(spec)
-        if spec.get('scope') == cb.SCOPE:
+        if spec.get('scope') in (cb.SCOPE,'access-source'):
             changes.update(cb.assets(Path('dist-country')))
         for path, data in changes.items():
             target = folder / path[1:]

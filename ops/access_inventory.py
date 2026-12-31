@@ -45,7 +45,7 @@ def read(path):
         except OSError:pass
     return None
 
-def report(original,build_hashes,reader=read):
+def report(original,build_hashes,reader=read,contents=None):
     by_hash=defaultdict(list)
     for path,sha in original.items():
         if path.lower().endswith('.html'):by_hash[sha].append(path)
@@ -54,6 +54,7 @@ def report(original,build_hashes,reader=read):
         for p in sorted(paths,key=lambda s:(s.endswith('/index.html'),s)):
             data=reader(route(p))
             if data is not None:
+                if contents is not None:contents[sha]=data
                 return sha,(classify(data),digest(data))
         return sha,('unresolved','')
     with ThreadPoolExecutor(max_workers=6) as pool:
