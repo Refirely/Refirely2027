@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {
   UserProfile,
   UserAccount,
@@ -480,6 +481,7 @@ export const getCountryCurrencyMacro = (countryName?: string): CountryCurrencyMa
     'Switzerland': { currencyCode: 'CHF', symbol: 'CHF ', rateToUSD: 0.88, defaultInflationPercent: 1.6, defaultReturnPercent: 6.8, typicalMonthlyExpenseUSD: 4200 },
     'United Arab Emirates': { currencyCode: 'AED', symbol: 'AED ', rateToUSD: 3.67, defaultInflationPercent: 2.8, defaultReturnPercent: 8.0, typicalMonthlyExpenseUSD: 3200 },
     'Saudi Arabia': { currencyCode: 'SAR', symbol: 'SAR ', rateToUSD: 3.75, defaultInflationPercent: 2.4, defaultReturnPercent: 7.8, typicalMonthlyExpenseUSD: 2600 },
+    'Ireland': { currencyCode:'EUR',symbol:'€',rateToUSD:ie.fx,defaultInflationPercent:2.5,defaultReturnPercent:7,typicalMonthlyExpenseUSD:ie.baseline.single },
     'Thailand': { currencyCode: 'THB', symbol: '฿', rateToUSD: 34.5, defaultInflationPercent: 2.2, defaultReturnPercent: 7.5, typicalMonthlyExpenseUSD: 1550 },
     'Malaysia': { currencyCode: 'MYR', symbol: 'RM', rateToUSD: 4.42, defaultInflationPercent: 2.5, defaultReturnPercent: 7.8, typicalMonthlyExpenseUSD: 1500 },
     'Philippines': { currencyCode: 'PHP', symbol: '₱', rateToUSD: 58.0, defaultInflationPercent: 4.2, defaultReturnPercent: 8.5, typicalMonthlyExpenseUSD: 1350 },

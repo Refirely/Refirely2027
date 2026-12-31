@@ -1,3 +1,4 @@
+import './portugalMobile.css'
 import {InsideGuide} from './InsideGuide'
 import {funnel} from '../utils/growth'
 import {RelatedDossiers} from './RelatedDossiers'

@@ -58,6 +58,11 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
+    if spec.get('scope') == 'shared-review':
+        require(spec['mode']=='verify' and spec['changes']==[], 'Shared entry review is read only')
+        assets = cb.assets(Path('dist-country'))
+        print('Shared build', len(assets), 'assets', sha(json.dumps({p:sha(d) for p,d in assets.items()},sort_keys=True).encode()))
+        return {}
     if spec.get('scope')==cb.SCOPE:
         return cb.prepare(spec, fetch)
     if spec.get('scope')=='topics-batch':
@@ -157,6 +162,20 @@ def deploy(spec, changes):
     require(current == old, 'Stale baseline, review current Hosting version')
     config = api.request(old)['config']
     original = api.inventory(old)
+    if spec.get('scope') == 'shared-review':
+        require(spec['mode']=='verify' and not changes, 'Read-only review')
+        require(set(spec['liveEntries']) <= original.keys(), 'Unexpected live app entry')
+        for path, expected in spec['liveEntries'].items():
+            require(cb.ASSET.fullmatch(path) and sha(fetch(path)) == expected,'Live entry drift')
+        built = cb.assets(Path('dist-country'))
+        shared = set(built).intersection(original)
+        for path in sorted(shared):
+            require(fetch(path) == built[path], 'Immutable asset conflict '+path)
+        print('HTML inventory',sum(p.endswith('.html') for p in original),'matching assets',len(shared))
+        print('HTML paths',json.dumps(sorted(p for p in original if p.endswith('.html') and not p.endswith('/index.html'))))
+        require(api.current()==old,'Concurrent publication')
+        print('Verified only. No deployment.')
+        return
     planned = changes.copy()
     if spec.get('overviewAliases'):
         require(spec.get('scope')=='topics-batch', 'Invalid alias scope')

@@ -1,0 +1,765 @@
+{
+  "slug": "ireland",
+  "reviewed": "2026-12-31",
+  "fxDate": "2026-12-30",
+  "fx": 0.9436633009342266,
+  "model": {
+    "single": [
+      2150,
+      350,
+      130,
+      200,
+      180,
+      80,
+      110
+    ],
+    "couple": [
+      2400,
+      550,
+      240,
+      250,
+      360,
+      160,
+      340
+    ]
+  },
+  "periodic": [
+    960,
+    240,
+    600,
+    600
+  ],
+  "tabs": {
+    "overview": {
+      "label": "Overview",
+      "title": "Overview · Ireland",
+      "pages": [
+        [
+          "What would make Ireland work?",
+          "Start with the Republic of Ireland. Dublin is the capital, the euro is the spending currency and English and Irish appear in everyday life. A home in Northern Ireland falls under a different immigration and currency system.",
+          "Choose one address in the Republic. Write down its county and nearest full-service town before checking a lease."
+        ],
+        [
+          "Three decisions before moving",
+          "A pensioner, a sponsored engineer and a contractor can rent the same apartment and face three different legal outcomes. Screen the activity that pays the bills before comparing rent.",
+          "If a pension only works with two days of consulting, evaluate work permission first. Keep the consulting income out of the retirement base case."
+        ],
+        [
+          "A country of five million",
+          "The census counted 5,149,139 people in the State on 3 April 2022, up 8% from 2016. This historical count excludes Northern Ireland. It says little about rental supply in an individual neighbourhood.",
+          "Compare two places by available homes within your commute limit. Count unique addresses, removing duplicate agent listings."
+        ],
+        [
+          "What households spent",
+          "The CSO Household Budget Survey 2022–23 reported weekly household averages of €185 for housing, €161 for food and €63 for fuel and light. Housing mixes owners and renters.",
+          "Weekly food converted at 52/12 is about €698 a month per surveyed household. Using four weeks would miss €54 a month. Keep household size visible."
+        ],
+        [
+          "Read the exchange rate forwards",
+          "The ECB reference for 30 December 2026 was US$1.0597 per euro. Multiply euro bills by 1.0597. Divide dollar income by the same number. Fees and the retail spread sit outside this reference.",
+          "A €2,000 rent costs US$2,119.40 before charges. A transfer company quoting US$2,150 would cost US$30.60 more for the same euro delivery."
+        ],
+        [
+          "Advantages and disadvantages",
+          "Dublin offers rail, tram and bus connections on one eligible fare. The trade-off is housing. New-tenancy averages topped €2,000 in Dublin, Cork, Galway and Limerick cities in Q2 2026.",
+          "Independent retirees have a documented route, but the income test, reserves and private cover can rule it out. A walkable district only saves money if it removes a real expense."
+        ],
+        [
+          "When a smaller town wins",
+          "Consider a lower rent against the total cost of mobility. A town centre near a pharmacy may suit someone who rarely commutes. An isolated house can make every appointment a car trip.",
+          "A €320 rent saving minus €260 extra transport leaves €60. Two €35 late returns would erase it. Replace these assumptions with route quotes."
+        ],
+        [
+          "Could you retire here?",
+          "An independent retiree needing Stamp 0 should first test €50,000 annual individual income, additional accessible capital and full private hospital cover. Residence rights for other groups need separate assessment.",
+          "A €52,000 pension clears the illustrative income comparison by €2,000. It does not establish acceptance, insurance or reserve sufficiency. Screen each adult separately."
+        ],
+        [
+          "A retirement on two incomes",
+          "Identify what continues after the first death. A survivor may lose pension income while keeping the entire rent. Ask the scheme for the survivor percentage and whether it changes abroad.",
+          "Illustration in net euros. Two pensions of €2,400 and €1,800 become €2,700 if the smaller survives and the larger pays 37.5%. Compare this with the solo plan."
+        ],
+        [
+          "Ageing in the chosen home",
+          "Inspect the entrance, lift, shower and route to groceries with reduced mobility in mind. Map the nearest place to collect medication and the hospital your insurer will actually cover.",
+          "Visit the address after dark with a bag of shopping. Count steps and time the return uphill. A second-floor bargain deserves a lift outage plan."
+        ],
+        [
+          "Can you work remotely?",
+          "No standalone digital nomad permission was verified in the routes reviewed. A foreign payroll does not settle work rights. Stamp 0 normally bars employment and business unless specifically authorised.",
+          "A British citizen can assess Common Travel Area rights. A contractor without independent work rights should obtain a lawful basis covering the activity before accepting bookings."
+        ],
+        [
+          "Employer sign-off",
+          "Get written approval covering the Irish work address and intended days. Ask payroll to assess withholding, social insurance, employment law and company exposure separately from your own residence test.",
+          "Log a Monday arrival and Friday departure as five potential Irish presence days even if only three were billed. Keep travel records separate from invoices."
+        ],
+        [
+          "The outage test",
+          "Run a real call at the target address during working hours. Check upload reliability, mobile signal indoors and permission to install equipment. National broadband statistics cannot certify one flat.",
+          "Allow US$200 a month for backup workspace in this scenario. Added to the solo plan that means US$3,600. Remove the allowance if a reliable office is provided."
+        ],
+        [
+          "East coast or Atlantic base?",
+          "Dublin faces the Irish Sea. Galway opens onto the Atlantic west. Cork sits in the south and Limerick on the Shannon. Compare the direction of daily trips before ranking scenic advantages.",
+          "Build a triangle between home, regular care and a community activity. Walk each side in ordinary weather. Reject a route that depends on an unsafe crossing."
+        ],
+        [
+          "A winter viewing checklist",
+          "An attractive coastal view can come with wind exposure. Inspect window seals, damp marks, ventilation, drying space and heating controls. Request winter bills for the actual dwelling.",
+          "Compare two annual heating totals divided by twelve. A €600 annual difference is worth €50 a month when choosing between rents."
+        ],
+        [
+          "Crossing the border",
+          "Northern Ireland is part of the UK. Do not treat a land crossing as evidence of permission to enter either jurisdiction. British and Irish Common Travel Area rights do not transfer to every travel companion.",
+          "For a Dublin to Belfast trip, check both entry regimes, sterling costs, vehicle cover and return eligibility before booking."
+        ]
+      ],
+      "refs": [
+        "pop",
+        "iee",
+        "ret",
+        "iePerm",
+        "ieCSO",
+        "fx",
+        "ieFare",
+        "rtb",
+        "stamp",
+        "iePension",
+        "em",
+        "cta",
+        "ieTax2",
+        "ireland_safety-and-security",
+        "ireland_entry-requirements"
+      ]
+    },
+    "visa": {
+      "label": "Visas",
+      "title": "Visas · Ireland",
+      "pages": [
+        [
+          "Permission comes before the ticket",
+          "For the independent retirement route, apply for Stamp 0 before travelling. Visa-required applicants need the approval letter before seeking a D Reside visa. An entry visa alone does not authorise settlement.",
+          "Separate permission, entry and registration. The standard single-entry visa fee is €60 where applicable. Confirm exemptions, service fees and the registration charge independently."
+        ],
+        [
+          "EU mobility and British citizens",
+          "An economically inactive EU citizen staying beyond three months should document sufficient resources and comprehensive health cover. Workers have a different basis. British citizens can live and work under the Common Travel Area.",
+          "Prepare proof of nationality and the basis of residence. Check the rights of a non-EU partner separately. Do not apply Stamp 0 income guidance to an EU pensioner by default."
+        ],
+        [
+          "Stamp 0 evidence file",
+          "Retirement guidance describes €50,000 per person per year plus a lump sum for major unexpected costs. Show reliable accessible income. Prepare a euro spreadsheet of income, outgoings and liabilities verified by an accountant based in Ireland.",
+          "Use the current TPER form. Gather passport evidence, reasons for moving, six months of statements, police clearance and full private hospital insurance. Check the current list for further documents."
+        ],
+        [
+          "Foreign clients and consulting",
+          "A remote contract can still involve working or operating a business while in Ireland. Do not rely on Stamp 0, a tourist stay or overseas payment as blanket permission. Check the exact conditions of the permission letter.",
+          "List each activity including invoicing, client calls and directorships. Obtain confirmation before the first workday. If no basis covers them, postpone work or change the proposed route."
+        ],
+        [
+          "Arrival and renewal",
+          "Carry the conditional approval letter. A landing stamp of up to 90 days is an arrival step. Follow the ISD instructions to finalise permission and registration. Record the actual expiry on the permission received.",
+          "Use the TPER renewal process and current submission channel. Keep fresh insurance and finance evidence. Check current forms before filing. Neither processing time nor renewal is guaranteed."
+        ],
+        [
+          "Critical Skills route",
+          "A qualifying offer must normally last at least two years. The restricted strategic occupations route lists €40,904 with relevant qualifications. Specific recent graduates may qualify at €36,848. Check the occupation and remuneration components.",
+          "A separate route above €68,911 still has exclusions. The permit fee is €1,000 for up to 24 months. File at least 12 weeks before the proposed start. This is a lead time, not a processing promise."
+        ],
+        [
+          "Other employment options",
+          "A shorter offer may warrant checking the General Employment Permit. Verify occupation restrictions, pay, employer eligibility and any labour market test. Do not reuse a Critical Skills salary threshold.",
+          "The general permit application schedule lists €500 for six months or less and €1,000 up to 24 months. Match the contract, employer details and qualifications before filing."
+        ],
+        [
+          "Founders and capital",
+          "The Start-up Entrepreneur Programme calls for an innovative proposal and €50,000 funding. Document the source of capital and the business plan. This is a different test from annual retiree income.",
+          "Ring-fence venture funds from the household runway. Check the current ISD guidelines for charges and review dates. The parliamentary funding example dates to 2019. No passive property purchase route is assumed."
+        ],
+        [
+          "Study and family",
+          "Eligible students on Stamp 2 can generally work up to 20 hours weekly during term under the concession. Verify course eligibility and registration. Do not budget on full-time work or assume dependants can accompany you.",
+          "For a family route, establish sponsor category, relationship documents, finances and application location. Check the actual stamp granted before a partner begins work. Fees and timelines depend on the case."
+        ],
+        [
+          "Long residence and citizenship",
+          "The ordinary adult test requires a continuous year immediately before applying and four years of reckonable residence in the preceding eight. Absence rules and permission types matter. Eligibility does not guarantee approval.",
+          "Keep a dated travel and permission ledger. Verify every stamp with ISD. Qualifying EU citizens generally acquire permanent residence after five continuous lawful years. This is distinct from citizenship."
+        ],
+        [
+          "Allow time for the retirement decision",
+          "Submit the completed TPER application with supporting documents to the Domestic Residence and Permissions Division at the address on the latest ISD instructions. Keep a copy and proof of delivery. Apply from outside Ireland.",
+          "Indexed ISD guidance gives a four-month average. Recheck the current queue. A January submission therefore suggests May as a rough checkpoint. Missing evidence, a D visa and registration can extend the timeline. Avoid non-refundable commitments."
+        ],
+        [
+          "Price the application in stages",
+          "Registration can cost €300 when payable. The €60 single-entry visa is a separate charge for relevant applicants. Neither figure is the price of buying Stamp 0. Do not assume every applicant pays both.",
+          "If both apply, allow €360 before accountant, translation, insurance and delivery costs. Ask whether an exemption applies and budget the excess over the household administration allowance separately."
+        ],
+        [
+          "When a partner joins",
+          "Eligible spouses and de facto partners of Critical Skills permit holders can work without a separate employment permit once authorised. This does not itself confer family admission. Verify sponsor category and any D Join Family visa before travel.",
+          "Prepare the sponsor’s status evidence and proof of the relationship. Verify finances and the correct route for spouses versus unmarried partners. Check the actual grant for employment and self-employment rights before earning."
+        ],
+        [
+          "Which five-year test applies?",
+          "Ireland’s employment-based Long Term Residency scheme normally looks for at least 60 months of qualifying legal residence under employment permits. Physical presence alone cannot satisfy that requirement. Do not count independent retirement years towards it automatically.",
+          "List each registration interval alongside its employment permit. Subtract gaps. Keep a separate worksheet for citizenship, where reckonability and the final continuous year matter. Check the appropriate scheme before paying a fee."
+        ]
+      ],
+      "refs": [
+        "ret",
+        "stamp",
+        "fees",
+        "eu",
+        "cta",
+        "iePerm",
+        "ieFees",
+        "step",
+        "study",
+        "cit",
+        "reg",
+        "join",
+        "pr"
+      ]
+    },
+    "healthcare": {
+      "label": "Healthcare",
+      "title": "Healthcare · Ireland",
+      "pages": [
+        [
+          "Who pays for treatment?",
+          "An EHIC covers necessary state care during a qualifying temporary stay under local rules. A permanent move needs its own assessment. Stamp 0 applicants must plan for private cover and restrictions on publicly funded services.",
+          "Ask the insurer to confirm full private hospital cover in writing. A medical card application or travel policy cannot establish eligibility under the permission letter."
+        ],
+        [
+          "Find care before you need it",
+          "Call a local practice about new patients, medication reviews and charges. The GP out-of-hours service is appointment only. For a serious life-threatening emergency use 112 or 999 immediately.",
+          "Cork University Hospital has an emergency department on Wilton Road. Save the correct entrance for your town and a separate after-hours GP contact. Verify opening arrangements directly."
+        ],
+        [
+          "A charge is not a ceiling",
+          "HSE guidance describes a possible €100 emergency department fee without GP referral, subject to exemptions. It is unsafe to use that figure as the full cost of care for someone outside normal public entitlement.",
+          "With a hypothetical €250 deductible and €80 uncovered visit, the household pays €330. Check whether excess applies per claim or policy year. Never delay emergency care over cost."
+        ],
+        [
+          "Long-term care exposure",
+          "Fair Deal uses a care and financial assessment. For a single applicant the income component can be 80% of assessable income. Assets, disregards and household circumstances affect the outcome.",
+          "At €400 assessable weekly income, the income component alone would be €320. Obtain a separate assessment before assuming funding. Home care and nursing-home support require separate plans."
+        ]
+      ],
+      "refs": [
+        "ret",
+        "ieeuhealth",
+        "hse",
+        "gp",
+        "hospital",
+        "em",
+        "ed",
+        "stamp",
+        "care"
+      ]
+    },
+    "finances": {
+      "label": "Finances & Tax",
+      "title": "Finances & Tax · Ireland",
+      "pages": [
+        [
+          "Count days across two years",
+          "Irish tax residence generally arises at 183 days in one tax year or 280 across the current and preceding year. The two-year rule excludes a year with 30 days or fewer. Part-days usually count.",
+          "An arrival year with 120 days followed by 165 yields 285 across the pair. The second year can qualify even though neither reaches 183. Check transit exceptions and treaty residence."
+        ],
+        [
+          "Domicile is a separate question",
+          "A person can be Irish tax resident while domiciled elsewhere. The remittance basis can affect certain foreign income and gains. Offshore banking alone does not make a pension or Irish work tax-free.",
+          "Separate original savings, investment income and realised gains before moving funds. Ask an adviser to trace mixed accounts and classify any spending in Ireland from foreign cards."
+        ],
+        [
+          "Pension by pension",
+          "Revenue generally subjects taxable foreign pensions to income tax and USC, without PRSI. Foreign state pensions are exempt from USC. Some pensions are exempt from Irish tax. Treaty terms can change taxing rights.",
+          "Record pension type, paying jurisdiction, gross amount and tax withheld. Ask how to report each stream and claim treaty relief. Use spendable income after tax in the calculator."
+        ],
+        [
+          "Protect the cash reserve",
+          "The Irish Deposit Guarantee Scheme generally covers eligible deposits up to €100,000 per depositor per institution. Check the actual licence and home scheme. Two brands can belong to the same institution.",
+          "Two balances of €70,000 and €45,000 under one licence total €115,000. Without additional protection, €15,000 is above the standard limit."
+        ],
+        [
+          "Banking before the first rent",
+          "Ask which identity and address documents a bank accepts for a newcomer. Retain an alternative card and access to the original account while payroll and recurring payments transfer.",
+          "Compare euro proceeds for the same US$5,000 transfer at the same time. A 1% cost is US$50. Check cut-off times before promising cleared funds to a landlord."
+        ]
+      ],
+      "refs": [
+        "ieTax2",
+        "ietax",
+        "tax",
+        "iePension",
+        "ieD",
+        "iee",
+        "fx"
+      ]
+    },
+    "cost": {
+      "label": "Budget",
+      "title": "Budget · Ireland",
+      "pages": [
+        [
+          "A solo budget in seven parts",
+          "Our worked solo household spends US$3,200 monthly before reserves. Adding US$2,400 a year for irregular costs gives US$3,400 monthly or US$40,800 annually. These are adjustable assumptions.",
+          "The rent allocation is US$2,150. It sits below the Q2 Galway new-tenancy measure after conversion. Substitute a current lease before relying on the surplus."
+        ],
+        [
+          "Two adults sharing a home",
+          "The couple model assumes one lease, shared utilities and individual care needs. US$4,300 recurring plus US$200 monthly reserve gives US$4,500, or US$54,000 a year.",
+          "The second adult adds US$1,100 a month in this example. Reprice insurance and annual travel individually. A shared reserve may understate two long-haul trips."
+        ],
+        [
+          "Irregular bills without double counting",
+          "The household envelope contains US$960 flights, US$240 administration, US$600 medical contingencies and US$600 general buffer per year. These are allowances, not immigration fees.",
+          "Save US$80, US$20, US$50 and US$50 monthly respectively. If the calculator displays a loaded monthly total, these amounts are already included."
+        ],
+        [
+          "A pension-funded shortfall",
+          "The solo household receives US$1,700 net per month against US$3,400 spending. The remaining US$1,700 multiplied by twelve is US$20,400 a year.",
+          "Dividing the annual gap by 0.04 gives US$510,000. At 3.5% the figure rises to about US$582,857. Neither rate guarantees that a portfolio lasts."
+        ],
+        [
+          "Surplus or deficit?",
+          "Two adults with US$4,800 net and US$4,500 spending have a US$300 monthly surplus. Model required withdrawals as zero and show the US$3,600 annual margin separately.",
+          "A US$400 monthly rent increase reverses the outcome. The new annual deficit is US$1,200, equivalent to US$30,000 at an illustrative 4% rate."
+        ]
+      ],
+      "refs": [
+        "fx",
+        "rtb"
+      ]
+    },
+    "housing": {
+      "label": "Housing & Rental",
+      "title": "Housing & Rental · Ireland",
+      "pages": [
+        [
+          "Rent evidence across cities",
+          "RTB standardised monthly averages for new tenancies in Q2 2026 were €2,245 in Galway City, €2,041 in Limerick City and €2,002 in Cork City. These combine different dwelling types.",
+          "The Galway to Cork gap is €243 per month or €2,916 annually. Compare like-sized properties before treating that as a saving. Sitting tenants face a different market."
+        ],
+        [
+          "Do not confuse a room with a flat",
+          "EURES lists illustrative Dublin centre room costs of €1,500 to €2,600. Check the unit, publication period and inclusions carefully. A room range and an RTB tenancy average answer different questions.",
+          "Build a sample of current properties with the same bedrooms, furnishing and commute. Record separate charges for bins, internet, heating and parking."
+        ],
+        [
+          "Cash needed for keys",
+          "The RTB private tenancy template describes a deposit ceiling of one month’s rent. Check that residential tenancy rules apply, particularly with an owner-occupier. Obtain signed terms and receipts.",
+          "At €2,000 monthly, a one-month deposit plus first month requires €4,000. Keep the refundable deposit separate from annual spending. Verify the recipient before paying."
+        ],
+        [
+          "Rent first or buy?",
+          "Before buying, commission an independent legal and condition review. Investigate title, management charges, flood exposure and energy performance. Ownership itself does not answer immigration questions.",
+          "A hypothetical €12,000 of purchase and exit costs over three years equates to €333 monthly before financing, repairs or price movements. Test a shorter stay as well."
+        ]
+      ],
+      "refs": [
+        "rtb",
+        "iee",
+        "rent"
+      ]
+    },
+    "food": {
+      "label": "Food & Dining",
+      "title": "Food & Dining · Ireland",
+      "pages": [
+        [
+          "A Dublin shopping basket",
+          "EURES examples include bread €1.99, two litres of milk €2.35, six eggs €2.39 and 200 g cheddar €1.69. This small basket demonstrates unit pricing, not a complete diet.",
+          "The four items total €8.42. Reprice at the shops within walking distance. Compare the same pack sizes and add any delivery fee before deciding a supermarket is cheaper."
+        ],
+        [
+          "Dining out without surprises",
+          "A Dublin three-course meal is illustrated at €35 to €60 by EURES. Drinks, transport and any extras need separate treatment. Verify current menus and allergen handling.",
+          "Two people eating out twice monthly spend €140 to €240 on this assumption. A four-person celebration consumes the same range in a single sitting."
+        ],
+        [
+          "The weekly routine",
+          "Use the CSO household survey for context and a personal receipt diary for the actual plan. Separate groceries eaten at home from prepared lunches and food bought while travelling.",
+          "Replacing three hypothetical €12 lunches each week with €5 packed meals saves €21 weekly or €91 per average month before any equipment cost."
+        ]
+      ],
+      "refs": [
+        "iee",
+        "ieCSO"
+      ]
+    },
+    "travel": {
+      "label": "Travel",
+      "title": "Travel · Ireland",
+      "pages": [
+        [
+          "Dublin on a single fare",
+          "The €2 adult TFI 90 Minute Leap fare covers eligible Dublin city buses, Luas and Zone 1 DART or commuter rail trips within its rules. Express and Nitelink services are excluded. Validate each leg as instructed.",
+          "Twenty eligible fare windows cost €40 solo or €80 for two adults before caps. Count windows rather than vehicles. An evening return several hours later is another window."
+        ],
+        [
+          "Rail to Cork and Galway",
+          "Dublin Heuston is a departure point for intercity routes to Cork Kent and Galway. Check the station on the ticket. A city-centre connection or a change from another terminal needs its own margin.",
+          "For a timed appointment, plan backwards from check-in. Add the walk from the arrival station and identify the previous train. Check engineering works and assistance arrangements."
+        ],
+        [
+          "Airport to the actual doorstep",
+          "Check the operating company, accepted ticket, luggage rules and final stop. Do not assume a Dublin urban fare covers an airport coach. Save a licensed taxi alternative before landing.",
+          "A scenario with a €15 coach per adult and €12 last-mile taxi totals €27 alone or €42 together. Compare a single through fare with luggage included."
+        ],
+        [
+          "A rural weekend without a car",
+          "Start with the final Sunday departure. Confirm the direction, holiday timetable and whether a rural connection needs advance booking. Save the stop name offline and plan shelter at transfers.",
+          "A €24 return and €16 shared last leg cost €40 solo or €64 together in this example. An unplanned overnight stay can outweigh an apparent fare saving."
+        ],
+        [
+          "A drive along the coast",
+          "Use short daylight stages and check licence recognition, the insurance excess and the vehicle agreement. Do not treat a coastal lane as an ordinary high-speed road.",
+          "At the EURES example of €1.75 per litre, 240 km at 6.5 litres per 100 km takes 15.6 litres or €27.30. Add parking, tolls and rental separately."
+        ]
+      ],
+      "refs": [
+        "ieFare",
+        "rail",
+        "ieTr",
+        "night",
+        "iee",
+        "ireland_safety-and-security"
+      ]
+    },
+    "soloFemale": {
+      "label": "Solo Female Travelers",
+      "title": "Solo Female Travelers · Ireland",
+      "pages": [
+        [
+          "A safer solo arrival",
+          "Plan the first arrival in daylight. Save the accommodation address offline and share the route with someone you trust. Choose a staffed meeting point if a pickup changes unexpectedly.",
+          "Walk the station-to-door route in both directions. Check visibility, alternative exits, late shops and where you could ask for assistance. Trust discomfort and change plans early."
+        ],
+        [
+          "What recorded crime can tell you",
+          "In the year to Q3 2026 the CSO reported a 9% rise in the robbery, extortion and hijacking group compared with the preceding annual period. This national grouping cannot predict an individual journey.",
+          "Check the reporting period and offence definition before comparing places. Avoid turning recorded incidents into a women’s safety ranking. Pay attention to transport access after dark."
+        ],
+        [
+          "A change of plan at night",
+          "Use TFI Driver Check to compare the licensed vehicle and driver with the person collecting you. If details differ, stay in a staffed place and arrange another ride.",
+          "Keep enough battery and money for an independent return. If unwell, tell staff and someone you trust. For immediate danger call 112 or 999."
+        ]
+      ],
+      "refs": [
+        "ireland_safety-and-security",
+        "night",
+        "ieDet",
+        "em"
+      ]
+    },
+    "emergency": {
+      "label": "Emergency Help",
+      "title": "Emergency Help · Ireland",
+      "pages": [
+        [
+          "Two free emergency numbers",
+          "Dial 112 or 999 for an emergency in Ireland. Ask for the service needed, such as ambulance, Gardaí, fire or coast guard. Give a callback number, exact location and what happened.",
+          "Save the Eircode and entrance details for home. At an unfamiliar site give the road, landmark and direction. Stay on the line and follow instructions."
+        ],
+        [
+          "While help is coming",
+          "The call handler can continue asking questions after dispatch. Report changes in breathing or consciousness. Follow instructions and avoid moving someone unless directed or necessary for immediate safety.",
+          "If safe, unlock the entrance, secure pets and send a person to meet the crew. Gather a medication list without leaving a vulnerable person alone."
+        ],
+        [
+          "Non-emergency contact sheet",
+          "Store your regular GP, local out-of-hours service, insurer assistance number and your own consular contact separately. The out-of-hours GP requires an appointment and is for urgent care when the practice is closed.",
+          "Keep a paper copy where a visitor can find it. For a lost passport with no immediate danger, secure accounts and follow local police and consular instructions."
+        ]
+      ],
+      "refs": [
+        "em",
+        "help-ireland",
+        "gp"
+      ]
+    },
+    "faq": {
+      "label": "FAQ",
+      "title": "FAQ · Ireland",
+      "pages": [
+        [
+          "Can savings replace a pension?",
+          "ISD asks for individual annual income and a separate lump sum. An investment valuation alone is a weak substitute for accessible, documented income. Ask how a proposed drawdown will be treated.",
+          "A €500,000 portfolio at an assumed 4% produces €20,000 on paper. That calculation neither promises returns nor proves qualifying income."
+        ],
+        [
+          "Does a lower rent solve eligibility?",
+          "A lower rent can make a household viable without changing the conditions of a residence permission. Equally, someone with sufficient qualifying income may find the chosen city too expensive after tax.",
+          "Run the legal and affordability checks in parallel. A €250 monthly rent reduction saves €3,000 a year but does not change ISD guidance."
+        ],
+        [
+          "Can I keep a foreign bank account?",
+          "Ask the bank whether it supports customers resident in Ireland. Confirm notification requirements, authentication abroad and address changes. Foreign account location alone cannot determine Irish tax.",
+          "Download statements before changing a telephone number. Test account recovery while both numbers work. Keep records of pension credits separate from transfers between accounts."
+        ]
+      ],
+      "refs": [
+        "ret",
+        "rtb",
+        "iePension",
+        "tax"
+      ]
+    },
+    "lifestyle": {
+      "label": "Lifestyle & Dating",
+      "title": "Lifestyle & Dating · Ireland",
+      "pages": [
+        [
+          "Build a social week",
+          "A familiar weekly activity can be easier to sustain than a series of expensive outings. Try a local walking group, library event or music session and leave room for an unplanned invitation.",
+          "Four outings with two eligible €2 fare windows each cost €16 before admissions. Against a €60 monthly cap, that leaves €11 per outing for everything else."
+        ],
+        [
+          "A first meeting in Dublin",
+          "For an online introduction, choose a busy daytime venue and arrange separate transport. Keep home and workplace details private until trust develops. A date should be easy to leave.",
+          "A scenario with €6 refreshments, €4 transport and a €20 fallback ride requires €30 accessible. Keep the fallback separate from expected spending."
+        ],
+        [
+          "Culture without a large bill",
+          "Heritage Ireland lists €8 adult admission for Kilmainham Gaol. Use the official booking channel and verify the time slot. Plan a quiet debrief after the visit given the history of the site.",
+          "Admission plus two €2 fare windows makes €12 per adult, €24 for two. Add refreshments separately. If sold out, change the itinerary rather than buy an uncertain ticket."
+        ],
+        [
+          "A meal for two",
+          "Ask whether the menu is fixed price, what sides cost and whether a service charge applies. Agree a comfortable spend before ordering. There is no need to assume who pays on a date.",
+          "Two three-course meals at the EURES range total €70 to €120 before extras. With a €100 ceiling and €20 reserved for the journey, allow €40 each."
+        ],
+        [
+          "Pubs, music and alcohol-free plans",
+          "A pub session can be about listening. Ask before sitting with musicians or recording a performance. Look for seated performances, daytime cafés and arts venues if alcohol is unwelcome.",
+          "EURES illustrates a pint at €6.50. Two at that reference price cost €13. Price non-alcoholic choices from the actual menu and keep a transport reserve."
+        ],
+        [
+          "Going out after the last tram",
+          "Check the exact last departure and the named stop. Nitelink is outside the regular TFI 90 Minute fare. Make the return decision before the group splits up.",
+          "A hypothetical €18 ticket, €8 snack and €26 ride home total €52. Sharing the ride equally with one other person reduces the individual spend to €39."
+        ],
+        [
+          "Dating, privacy and scams",
+          "If a new contact asks for a travel deposit, investment or bank verification, pause. Independently verify identities and never forward access codes. Keep early conversations on a service with reporting controls.",
+          "A request for an urgent transfer after a cancelled meeting is reason to stop. Preserve messages, report through the platform and contact the bank promptly if funds moved."
+        ],
+        [
+          "Consent and personal boundaries",
+          "Irish law frames consent around free and voluntary agreement. Consent can change. A previous relationship, payment for dinner or admission to a venue gives no entitlement to sexual activity.",
+          "If someone is impaired, uncertain or unable to communicate a choice, stop. Ask before sharing photographs or private messages. Seek support if you feel unsafe."
+        ],
+        [
+          "Adult nightlife and legal limits",
+          "Section 25 of the 2017 Act introduced an offence covering payment, offers or promises of consideration for sexual activity with a prostitute. Do not treat a venue listing as legal clearance.",
+          "For adult-only performances, confirm age policy, admission price, recording restrictions and transport. No verified national cover charge is assumed. Leave if pressured or if exploitation is suspected."
+        ],
+        [
+          "Moving in together",
+          "A shared address changes financial exposure. It does not by itself confer immigration permission. Confirm who appears on the lease, whose name is on the bills and how the deposit is held.",
+          "On €2,000 rent, a 60/40 split means €1,200 and €800. Agree what happens during unemployment, a breakup or an early move. Retain independent emergency funds."
+        ]
+      ],
+      "refs": [
+        "iee",
+        "ieFare",
+        "night",
+        "tour",
+        "ireland_safety-and-security",
+        "consent",
+        "law",
+        "rent",
+        "stamp"
+      ]
+    },
+    "community": {
+      "label": "Expat cities & Community",
+      "title": "Expat cities & Community · Ireland",
+      "pages": [
+        [
+          "Dublin for connected routines",
+          "Compare a home near a Luas stop with one near a direct bus. Count the changes needed for groceries, care and evening activities. A radial route to the centre may be poor for cross-city trips.",
+          "Try one commute at peak time and a return in the evening. Ask a local group whether its meeting place changes seasonally."
+        ],
+        [
+          "Cork for a southern base",
+          "Test the connection between Kent station, the centre and Wilton. Cork City’s €2,002 Q2 new-tenancy average cannot determine the price of a particular home near the hospital.",
+          "For a regular appointment, compare two candidate addresses by door-to-door time and the number of transfers. Include the walk from the final stop."
+        ],
+        [
+          "Galway beyond a holiday",
+          "Galway City’s Q2 new-tenancy measure rose from €1,822 in 2025 to €2,245 in 2026. The €423 monthly difference makes an older relocation blog a poor budget anchor.",
+          "Try a normal weekday outside the visitor itinerary. Time grocery shopping, a community activity and the wet-weather return to the property."
+        ],
+        [
+          "Limerick as a comparison base",
+          "Limerick City averaged €2,041 for new tenancies in Q2 2026, €39 above Cork City. That difference can be smaller than the cost of one additional weekly journey.",
+          "At €10 extra per week, transport adds about €43 a month. Compare actual neighbourhoods and recurring activities before ranking either city."
+        ]
+      ],
+      "refs": [
+        "ieFare",
+        "iee",
+        "rail",
+        "hospital",
+        "rtb",
+        "ieTr"
+      ]
+    },
+    "customised": {
+      "label": "Customised for You",
+      "title": "Customised for You · Ireland",
+      "pages": [
+        [
+          "Build your household profile",
+          "Record each person’s passport, intended duration, income source, work activity and care requirements. A couple may share a lease while relying on different legal bases.",
+          "Write one sentence per person giving the route and the evidence still needed. Mark pending work permission as a blocker in the plan."
+        ],
+        [
+          "Price the address you found",
+          "Replace the model rent with an actual quote. Preserve the other categories for the first pass, then replace utilities and transport. This shows which change drives the result.",
+          "A €2,300 lease costs about US$2,437. Replacing US$2,150 gives roughly US$3,687 monthly in the solo plan. Do not add the entire lease twice."
+        ],
+        [
+          "A personal minimum for healthcare",
+          "List regular prescriptions, review appointments, specialist access and mobility needs. Match each item to a provider and payer. Keep medical details out of shared financial worksheets.",
+          "If a treatment needs quarterly travel, enter four return trips in annual costs. Check appointment availability before committing to a long lease."
+        ],
+        [
+          "Record the decision together",
+          "Give each person a veto on a critical constraint such as safe access or lawful employment. Score conveniences separately. A high overall preference should never cancel a legal barrier.",
+          "If one person needs rail access and the other needs quiet, test a street ten minutes from a station before abandoning the town."
+        ],
+        [
+          "Currency stress",
+          "Suppose all solo expenses remain fixed in euros while income is in dollars. A 10% rise in the dollar cost of one euro takes the US$3,400 equivalent to US$3,740.",
+          "At unchanged US$1,700 income, the gap rises to US$24,480 a year. At 4% this implies US$612,000. Only stress the bills actually paid in euros."
+        ],
+        [
+          "A rent shock",
+          "A 15% shock to the solo US$2,150 rent adds US$322.50 per month. This stress test models a new quote, not a legally permitted rent increase under a particular tenancy.",
+          "The new monthly figure is US$3,722.50. With US$1,700 income the annual gap becomes US$24,270. Check alternative districts before increasing withdrawals."
+        ],
+        [
+          "No pension yet",
+          "A household bridging a delayed pension needs a time-limited reserve. Six months of the full solo budget means US$20,400 before moving costs. A couple needs US$27,000.",
+          "If a reliable US$1,000 monthly benefit begins in month four, subtract only three payments from the six-month requirement. The solo bridge falls to US$17,400."
+        ],
+        [
+          "Lower withdrawals",
+          "For a couple with US$3,000 monthly net income and US$4,500 spending, the annual gap is US$18,000. The same gap requires different capital at different assumed withdrawal rates.",
+          "At 3% the implied capital is US$600,000. At 3.5% it is roughly US$514,286 and at 4% US$450,000. Fees and taxes may increase the need."
+        ],
+        [
+          "One-off costs outside the portfolio",
+          "A refundable deposit is liquidity tied up. Flights, temporary lodging and setup purchases are usually spending. Keep these distinct from the ongoing retirement capital calculation.",
+          "A €2,000 deposit, €1,200 temporary stay and €800 setup cost need €4,000 before first rent. Track the deposit as recoverable only after it is returned."
+        ],
+        [
+          "Before booking",
+          "Confirm legal basis, entry documents, usable funds, insurance and a cancellation policy. Keep approval correspondence available offline. Do not resign or sign a long tenancy on a pending decision.",
+          "Set a go date only after the last required approval arrives. Check that accommodation remains available if the travel date shifts."
+        ],
+        [
+          "Days 1 to 7",
+          "Save the Eircode, inspect the property and photograph meter readings with permission. Test the commute, food shop and pharmacy route. Follow the actual landing instructions immediately.",
+          "Make a small purchase using the intended payment method. Check the posted exchange cost. Save proof of the address and the tenancy payment."
+        ],
+        [
+          "Days 8 to 30",
+          "Check permission registration progress and document outstanding steps. Identify a GP, reconcile the first bills and ensure overseas pension providers have the right address and payment details.",
+          "Separate moving receipts from routine spending. A €900 furniture purchase should not silently inflate every future month by €900."
+        ],
+        [
+          "Days 31 to 90",
+          "Update the day ledger and review tax obligations. Reprice the budget with settled bills and revisit cover exclusions. The calendar here is a planning aid. An official deadline always takes precedence.",
+          "Compare average spending in months two and three with the planned amount. Investigate any unexplained gap before increasing withdrawals."
+        ],
+        [
+          "When Ireland is a good fit",
+          "A household with secure rights, dependable net income, verified cover and an accessible home can move from research to a reversible trial. A social routine is part of feasibility.",
+          "Choose a specific trial objective, such as living without a car. Set the maximum cost and the date to reassess. Keep an exit fund untouched."
+        ],
+        [
+          "When to defer",
+          "Defer if work rights are unresolved, the budget relies on unconfirmed tax relief, or necessary treatment is excluded. These are different problems and should have separate owners.",
+          "For each unresolved item, record the document needed, responsible authority and review date. Restart only when the missing evidence changes the decision."
+        ]
+      ],
+      "refs": [
+        "ret",
+        "eu",
+        "cta",
+        "rtb",
+        "fx",
+        "gp",
+        "care",
+        "iee",
+        "rent",
+        "stamp",
+        "em",
+        "ieFare",
+        "ieTax2",
+        "iePension"
+      ]
+    }
+  },
+  "phones": {
+    "Emergency services": "112",
+    "Alternative emergency number": "999"
+  },
+  "baseline": {
+    "single": 3400,
+    "couple": 4500
+  },
+  "refs": {
+    "pop": "https://www.cso.ie/en/releasesandpublications/ep/p-cpsr/censusofpopulation2022-summaryresults/keyfindings/",
+    "iee": "https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-ireland_en",
+    "ret": "https://data.oireachtas.ie/ie/oireachtas/debateRecord/dail/2016-04-26/writtens/mul%40/main.pdf#page=89",
+    "iePerm": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+    "ieCSO": "https://www.cso.ie/en/releasesandpublications/ep/p-hbs/householdbudgetsurvey2022-2023/",
+    "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+    "ieFare": "https://www.transportforireland.ie/fares/leap-card/tfi-90-minute-fare/",
+    "rtb": "https://rtb.ie/wp-content/uploads/2026/12/RTB-Rent-Index-Q2-2026-Final.pdf#page=15",
+    "stamp": "https://data.oireachtas.ie/ie/oireachtas/debateRecord/dail/2021-09-09/writtens/mul%40/main.pdf#page=461",
+    "iePension": "https://www.revenue.ie/en/jobs-and-pensions/pension/private/foreign-pensions.aspx",
+    "em": "https://www2.hse.ie/emergencies/when-to-call-112-or-999/",
+    "cta": "https://assets.gov.ie/static/documents/employment-permits-faqs-2024.pdf#page=7",
+    "ieTax2": "https://www.revenue.ie/en/jobs-and-pensions/tax-residence/resident-for-tax-purposes.aspx",
+    "ireland_safety-and-security": "https://www.gov.uk/foreign-travel-advice/ireland/safety-and-security",
+    "ireland_entry-requirements": "https://www.gov.uk/foreign-travel-advice/ireland/entry-requirements",
+    "fees": "https://api.ireland.ie/en/dfa/visas-for-ireland/",
+    "eu": "https://europa.eu/youreurope/citizens/residence/residence-rights/pensioners/index_en.htm",
+    "ieFees": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/fees/",
+    "step": "https://data.oireachtas.ie/ie/oireachtas/debateRecord/dail/2019-02-20/writtens/mul%40/main.pdf#page=57",
+    "study": "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permit-eligibility/who-needs-an-employment-permit-/who-needs-an-employment-permit-.html",
+    "cit": "https://revisedacts.lawreform.ie/eli/1956/act/26/section/15/revised/en/html",
+    "reg": "https://www.irishstatutebook.ie/eli/2025/si/421/made/en/pdf#page=2",
+    "join": "https://www.enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/dependant-partner-spouse-employment-permit/",
+    "pr": "https://data.oireachtas.ie/ie/oireachtas/libraryResearch/2026/2026-12-01_briefing-paper-general-scheme-of-the-irish-nationality-and-citizenship-amendment-bill_en.pdf#page=31",
+    "ieeuhealth": "https://europa.eu/youreurope/citizens/health/unplanned-healthcare/temporary-stays/index_en.htm",
+    "hse": "https://assets.hse.ie/media/documents/Medical_Card_and_GP_Visit_Card_Application_Form.pdf#page=6",
+    "gp": "https://www2.hse.ie/emergencies/when-to-go-to-a-gp-out-of-hours/",
+    "hospital": "https://www.hse.ie/services/find-urgent-emergency-care/cork-university-hospital-emergency-department/",
+    "ed": "https://about.hse.ie/api/v2/download-file/healthcare_professional_publications/HSE_About_the_Irish_health_service_Guide_2026_Eng_o_LG0gFFn.pdf/#page=15",
+    "care": "https://www.hse.ie/services/schemes-allowances/fair-deal-scheme/financial-assessment/",
+    "ietax": "https://www.revenue.ie/en/jobs-and-pensions/tax-residence/domicile-domicile-levy.aspx",
+    "tax": "https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-34/34-00-01.pdf#page=16",
+    "ieD": "https://www.depositguarantee.ie/en/what-we-cover",
+    "rent": "https://rtb.ie/wp-content/uploads/2026/03/Sample-Private-Residential-Tenancy-Agreement_Updated-March-2026.pdf#page=5",
+    "rail": "https://www.irishrail.ie/en-ie/travel-information/station-and-route-maps/accessible-intercity-map-information",
+    "ieTr": "https://www.transportforireland.ie/fares/",
+    "night": "https://www.transportforireland.ie/getting-around/by-taxi/driver-check-app/",
+    "ieDet": "https://www.cso.ie/en/releasesandpublications/ep/p-rc/recordedcrimeq32026/keyfindings/",
+    "help-ireland": "https://www.gov.uk/foreign-travel-advice/ireland/getting-help",
+    "tour": "https://heritageireland.ie/visit/places-to-visit/kilmainham-gaol/",
+    "consent": "https://www.irishstatutebook.ie/eli/2017/act/2/enacted/en/pdf#page=36",
+    "law": "https://www.irishstatutebook.ie/eli/2017/act/2/section/25/enacted/en/html"
+  }
+}

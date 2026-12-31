@@ -1,3 +1,4 @@
+import topics from '../data/countryTopics.json'
 import {social,sexRatio} from '../data/lifestyle'
 import {mergeResearch,researchOrigin} from '../utils/countryResearch';
 import editionHistory from '../data/editionHistory.json';
@@ -671,6 +672,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     if(currentView==='guide-article')return;
+    if(currentView==='country-detail' && window.location.pathname.startsWith('/country/'+activeCountryId+'/')
+      && Object.hasOwn(topics,window.location.pathname.slice('/country/'.length)))return;
     const baseTargetUrl = getViewUrl(
       currentView,
       currentView === 'country-detail' || currentView === 'dossier-pdf' ? activeCountryId : undefined
@@ -6278,24 +6281,24 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const q = searchQuery.trim().toLowerCase();
       const nomadProf = getCountryNomadProfile(c);
       const match =
-        c.name.toLowerCase().includes(q) ||
-        c.capital.toLowerCase().includes(q) ||
-        c.region.toLowerCase().includes(q) ||
-        c.tagline.toLowerCase().includes(q) ||
-        c.overview.toLowerCase().includes(q) ||
-        c.climate.category.toLowerCase().includes(q) ||
-        c.climate.bestMonths.toLowerCase().includes(q) ||
-        c.visa.retirementVisaName.toLowerCase().includes(q) ||
-        c.visa.pathwayToPR.toLowerCase().includes(q) ||
-        c.visa.taxStatus.toLowerCase().includes(q) ||
-        c.visa.keyRequirements.some(req => req.toLowerCase().includes(q)) ||
-        c.topCities.some(tc => tc.name.toLowerCase().includes(q) || tc.vibe.toLowerCase().includes(q)) ||
-        nomadProf.remoteWorkVisaName.toLowerCase().includes(q) ||
-        nomadProf.remoteWorkVisaDetails.toLowerCase().includes(q) ||
-        nomadProf.creatorVibe.toLowerCase().includes(q) ||
-        nomadProf.coworkingDensity.toLowerCase().includes(q) ||
-        nomadProf.cafeWorkCulture.toLowerCase().includes(q) ||
-        nomadProf.topNomadCities.some(nc => nc.toLowerCase().includes(q));
+        String(c.name ?? '').toLowerCase().includes(q) ||
+        String(c.capital ?? '').toLowerCase().includes(q) ||
+        String(c.region ?? '').toLowerCase().includes(q) ||
+        String(c.tagline ?? '').toLowerCase().includes(q) ||
+        String(c.overview ?? '').toLowerCase().includes(q) ||
+        String(c.climate.category ?? '').toLowerCase().includes(q) ||
+        String(c.climate.bestMonths ?? '').toLowerCase().includes(q) ||
+        String(c.visa.retirementVisaName ?? '').toLowerCase().includes(q) ||
+        String(c.visa.pathwayToPR ?? '').toLowerCase().includes(q) ||
+        String(c.visa.taxStatus ?? '').toLowerCase().includes(q) ||
+        (Array.isArray(c.visa.keyRequirements) ? c.visa.keyRequirements : []).some(req => String(req ?? '').toLowerCase().includes(q)) ||
+        (Array.isArray(c.topCities) ? c.topCities : []).some(tc => String(tc.name ?? '').toLowerCase().includes(q) || String(tc.vibe ?? '').toLowerCase().includes(q)) ||
+        String(nomadProf.remoteWorkVisaName ?? '').toLowerCase().includes(q) ||
+        String(nomadProf.remoteWorkVisaDetails ?? '').toLowerCase().includes(q) ||
+        String(nomadProf.creatorVibe ?? '').toLowerCase().includes(q) ||
+        String(nomadProf.coworkingDensity ?? '').toLowerCase().includes(q) ||
+        String(nomadProf.cafeWorkCulture ?? '').toLowerCase().includes(q) ||
+        (Array.isArray(nomadProf.topNomadCities) ? nomadProf.topNomadCities : []).some(nc => String(nc ?? '').toLowerCase().includes(q));
       if (!match) return false;
     }
 

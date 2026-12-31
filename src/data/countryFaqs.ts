@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { Country, PreRetirementFaqItem } from '../types';
@@ -448,6 +449,7 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
  * language barriers, healthcare, and housing nuances based on empirical country metadata.
  */
 export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
+ if(country.id==='ireland') return ie.tabs.faq.pages.map(([question,answer,action],i)=>({hurdleSeverity:'Moderate',keyAgenciesOrForms:i?['Revenue']:['ISD'],id:'ie-faq-'+i,question,category:i?'tax':'housing',categoryLabel:i?'Pensions and tax':'Residence',shortSummary:answer,detailedAnswer:answer,actionableChecklist:[action],estimatedResolutionTime:'Depends on route'}))
  const value=originalgetFaqsForCountry(country)
  const r=six[country.id]
  if(!r)return value

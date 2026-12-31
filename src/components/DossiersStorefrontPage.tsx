@@ -191,7 +191,7 @@ export const DossiersStorefrontPage: React.FC = () => {
   const promoActive = isPromoCurrentlyActive(promo, now);
   const discount = promoActive ? (promo.makeAllFree ? 100 : promo.discountPercent ?? 0) : 0;
 
-  const {items,paused,state,refresh}=useReleases();
+  const {items,paused,state,refresh,indiaRates}=useReleases();
   const publishedProducts = useMemo(
     () =>
       resolveAllDossierProducts(
@@ -390,7 +390,7 @@ export const DossiersStorefrontPage: React.FC = () => {
             </div>
 
         </div>
-        <GuideBundles items={items} paused={paused} ready={state==='ready'} displayCurrency={dossierDisplayCurrency}/>
+        <GuideBundles indiaRates={indiaRates} items={items} paused={paused} ready={state==='ready'} displayCurrency={dossierDisplayCurrency}/>
         <div className="tabs31">{[true,false].map(v=><button key={String(v)} aria-pressed={masters===v} onClick={()=>{setMasters(v);setVisibleCount(INITIAL_GRID_COUNT)}}>{v?'Master PDFs':'All countries'}{state==='ready'?' · '+(v?count:publishedProducts.length):''}</button>)}</div>
         {(searchTerm||continentFilter!=='All'||accessFilter!=='all'||tierFilter!=='all')&&<>
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 pt-1">

@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {six} from '../data/sixReviews'
 import React from 'react';
 import { Country } from '../types';
@@ -25,6 +26,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
     // 1. Age Eligibility
+    if (c.id==='ireland') return [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>({category:ie.tabs.visa.pages[i][0],icon:<FileText/>,detail:'Check by route',requirement:ie.tabs.visa.pages[i][1],notes:'Verify with ISD before applying.'}))
     const ageReq = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
       c.id === 'thailand'
         ? 'Age 50+ (Non-O, O-A & LTR Wealthy Pensioner); under-50 options exist via DTV (remote work/activities), LTR Work-From-Thailand, or Privilege'

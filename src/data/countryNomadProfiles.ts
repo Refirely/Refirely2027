@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {six,scenario} from './sixReviews'
 import { spainNomad, spainMonthly } from './spainCosts';
 import { Country } from '../types';
@@ -1107,8 +1108,8 @@ function originalgetCountryNomadProfile(country: Country): CountryNomadProfile {
 
   // Graceful, deterministic country-specific calculation for countries currently indexing deep nomad data
   const shortRent = Math.round(country.costOfLiving.rent1BedCenterUSD * 1.35);
-  const coworking = Math.max(95, Math.round(country.costOfLiving.rent1BedCenterUSD * 0.16));
-  const livingBurn = Math.round(country.costOfLiving.monthlyBudgetSingleUSD * 1.12 + coworking);
+  const coworking = country.id==='ireland'?200:Math.max(95, Math.round(country.costOfLiving.rent1BedCenterUSD * 0.16));
+  const livingBurn = country.id==='ireland'?ie.baseline.single+coworking:Math.round(country.costOfLiving.monthlyBudgetSingleUSD * 1.12 + coworking);
 
   // Deterministic country hash for realistic variance (-15 to +25 Mbps)
   const idHash = country.id.split('').reduce((acc, ch, i) => acc + ch.charCodeAt(0) * (i + 1), 0);
@@ -1161,10 +1162,10 @@ function originalgetCountryNomadProfile(country: Country): CountryNomadProfile {
     internetReliability,
     coworkingDensity,
     topNomadCities: country.topCities.map(c => c.name),
-    remoteWorkVisaName: dnvOption?.name || `No dedicated digital nomad visa — ${touristOption?.name || 'standard short-stay entry'}`,
+    remoteWorkVisaName: country.id==='ireland'?'No dedicated route verified':dnvOption?.name || `No dedicated digital nomad visa — ${touristOption?.name || 'standard short-stay entry'}`,
     remoteWorkVisaIncomeUSD: dnvOption?.incomeThresholdUSD || 0,
-    remoteWorkVisaStay: dnvOption?.duration || touristOption?.duration || 'Check official immigration site for entry length',
-    remoteWorkVisaDetails: dnvOption?.allowedActivities || `No dedicated digital nomad visa is listed for ${country.name}. Check the official immigration authority for tourist stay limits, business visas, or long-stay residence rules.`,
+    remoteWorkVisaStay: country.id==='ireland'?'Check permission':dnvOption?.duration || touristOption?.duration || 'Check official immigration site for entry length',
+    remoteWorkVisaDetails: country.id==='ireland'?ie.tabs.visa.pages[3][1]:dnvOption?.allowedActivities || `No dedicated digital nomad visa is listed for ${country.name}. Check the official immigration authority for tourist stay limits, business visas, or long-stay residence rules.`,
     creatorVibe: `Welcoming destination in ${country.region} with scenic surroundings and growing remote-worker amenities.`,
     cafeWorkCulture,
     powerAndBackupStability: country.lifestyle.healthcareScore >= 82 ? 'Extremely Reliable (99.9%)' : 'Very Stable',

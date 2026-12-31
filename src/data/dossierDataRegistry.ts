@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {six} from './sixReviews'
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import { Country } from '../types';
@@ -21,6 +22,7 @@ export interface CanonicalExchangeRate {
  * (e.g., ECB, Federal Reserve H.10, Bank of Thailand, or RBI reference rates).
  */
 export const CANONICAL_EXCHANGE_RATES: Record<string, CanonicalExchangeRate> = {
+  ireland: {rate:ie.fx,symbol:'€',code:'EUR',name:'Euro',dateChecked:ie.fxDate,source:'ECB',verified:true},
   portugal: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
   spain: { rate: 1/1.0695, symbol: '€', code: 'EUR', name: 'Euro', dateChecked: '2026-12-24', source: 'ECB euro reference rate, EUR 1 = USD 1.0695 (24 Dec 2026)', verified: true },
   thailand: { verified:true, rate: 36.267/1.0695, symbol: '฿', code:'THB', name:'Thai Baht', dateChecked:'2026-12-24', source:'ECB cross rate, rounded by ReFIREly. Free data at www.ecb.europa.eu' },

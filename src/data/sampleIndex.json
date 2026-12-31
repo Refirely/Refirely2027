@@ -268,5 +268,11 @@
     "pages": 106,
     "edition": "December 2026",
     "worksheets": true
+  },
+  "albania": {
+    "version": "v1.0",
+    "pages": 114,
+    "edition": "December 2026",
+    "worksheets": false
   }
 }

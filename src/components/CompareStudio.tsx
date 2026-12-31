@@ -862,7 +862,7 @@ export const CompareStudio: React.FC = () => {
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-extrabold text-teal-800">
                         ${m.loadedSingleMo.toLocaleString('en-US')} / mo
                         <span className="block text-[10px] font-normal text-slate-500">
-                          +${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve
+                          {m.country.id==='ireland'?'Annual reserve included':<>+${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve</>}
                         </span>
                       </td>
                     ))}
@@ -886,7 +886,7 @@ export const CompareStudio: React.FC = () => {
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-teal-800">
                         ${m.loadedCoupleMo.toLocaleString('en-US')} / mo
                         <span className="block text-[10px] font-normal text-slate-500">
-                          +${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve
+                          {m.country.id==='ireland'?'Annual reserve included':<>+${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve</>}
                         </span>
                       </td>
                     ))}
@@ -931,66 +931,66 @@ export const CompareStudio: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Rent (1-Bed Center)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'Check district listings' : <>
                         ${m.country.costOfLiving.rent1BedCenterUSD.toLocaleString('en-US')} / mo
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Rent (2-Bed Center, avg)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'Check current tenancy listings' : <>
                         ${m.housing.avgNationalRent2BedCenterUSD.toLocaleString('en-US')} / mo
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Rent (Outside Center)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'US$2,150 solo model only' : <>
                         ${m.country.costOfLiving.rent1BedOutsideUSD.toLocaleString('en-US')} / mo
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Monthly Utilities (avg)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'US$200 solo model only' : <>
                         ${m.country.costOfLiving.utilitiesMonthlyUSD.toLocaleString('en-US')} / mo
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Groceries Index (NYC = 100)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'No verified index' : <>
                         {m.country.costOfLiving.groceriesIndex ? m.country.costOfLiving.groceriesIndex+' / 100' : '—'}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Meal (Inexpensive Diner)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'Check current menu' : <>
                         ${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Verified Fiber Speed &amp; Cost</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'Check address with provider' : <>
                         {m.nomad.verifiedInternetMbps} Mbps
                         <span className="block text-[10px] font-normal text-slate-500">
                           ~${m.housing.highSpeedInternetUSD.toLocaleString('en-US')} / mo
                         </span>
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
@@ -1004,32 +1004,32 @@ export const CompareStudio: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Broker Fee Norm</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">{m.country.id==='ireland' ? 'Confirm commission in writing' : <>
                         {m.housing.brokerAndFees.whoPaysBrokerFee}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Security Deposit &amp; Advance</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-600 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-600 leading-snug">{m.country.id==='ireland' ? 'Check the lease before transfer' : <>
                         {m.housing.brokerAndFees.securityDepositRequirement}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Rental Trend (YoY)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">{m.country.id==='ireland' ? 'Compare current district listings' : <>
                         <span className="font-mono font-bold text-slate-900 block">
                           {m.housing.marketTrends.yearOverYearRentChange}
                         </span>
                         <span className="text-[10.5px] text-slate-500">
                           {m.housing.marketTrends.marketVelocity}
                         </span>
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
@@ -1054,7 +1054,7 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          {six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
+                          {m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">
@@ -1069,10 +1069,10 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Processing &amp; Consular Difficulty</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                        ~{m.country.visa.processingMonths} months
+                        {m.country.id==='ireland'?'Stamp 0 application average 4 months. Timing varies.':<>~{m.country.visa.processingMonths} months
                         <span className="block text-[10px] font-sans font-semibold text-slate-500">
                           Difficulty: {m.country.visa.difficultyRating} / 5
-                        </span>
+                        </span></>}
                       </td>
                     ))}
                   </tr>
@@ -1135,36 +1135,36 @@ export const CompareStudio: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Healthcare Quality Index (Est.)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-purple-700">{m.country.id==='ireland' ? 'Check provider access' : <>
                         {m.country.lifestyle.healthcareScore} / 100
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Public Health System</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">{m.country.id==='ireland' ? 'Verify HSE eligibility and private cover' : <>
                         {m.healthcare.routineCare.publicSystemName}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Private Health Insurance (Est.)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
+                      <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">{m.country.id==='ireland' ? 'US$180 solo reserve, not a premium' : <>
                         ~${m.country.costOfLiving.healthcareMonthlyUSD.toLocaleString('en-US')} / mo
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Public Healthcare Access</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">
+                      <td key={m.country.id} className="py-3 px-4 text-xs text-slate-600 leading-relaxed">{m.country.id==='ireland' ? 'Verify HSE eligibility and private cover' : <>
                         {m.country.lifestyle.publicHealthcareAccess}
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
@@ -1174,40 +1174,40 @@ export const CompareStudio: React.FC = () => {
                       <span className="block text-[10px] text-slate-400 font-normal">Indicative private clinic estimate</span>
                     </td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">{m.country.id==='ireland' ? 'Check current intake with the practice' : <>
                         <span className="font-mono font-bold text-slate-900 block">
                           {m.healthcare.routineCare.easeScore} / 100
                         </span>
                         <span className="text-[10.5px] text-slate-500">
                           {m.healthcare.routineCare.gpWaitTimePrivate}
                         </span>
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Primary Emergency Numbers</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">{m.country.id==='ireland' ? '112 or 999' : <>
                         <span className="font-mono font-bold text-rose-700 block">
                           {m.healthcare.emergencyServices.emergencyNumberPrimary}
                         </span>
                         <span className="text-[10.5px] text-slate-500">{m.emergency.englishStatus}</span>
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Emergency Reliability (Est.)</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">
+                      <td key={m.country.id} className="py-3 px-4 text-slate-700 leading-snug">{m.country.id==='ireland' ? 'No verified response score' : <>
                         <span className="font-mono font-bold text-slate-900 block">
                           {m.healthcare.emergencyServices.responseReliabilityScore} / 100
                         </span>
                         <span className="text-[10.5px] text-slate-500">
                           {m.healthcare.emergencyServices.responseVerdict}
                         </span>
-                      </td>
+                      </>}</td>
                     ))}
                   </tr>
 

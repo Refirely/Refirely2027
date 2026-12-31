@@ -221,7 +221,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
           country: c,
           slotIndex: idx,
           score: computeVisaScore(c),
-          raw: six[c.id]?.visa ?? `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
+          raw: c.id==="ireland"?"Stamp 0 · €50,000/yr + reserve":six[c.id]?.visa ?? `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
         })),
       },
       {

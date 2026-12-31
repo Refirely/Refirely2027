@@ -504,9 +504,9 @@ export const DirectoryExplorer: React.FC = () => {
         rank = 3;
         matchedContext = `${c.capital} · ${c.region}`;
       } else {
-        const matchedTopCity = c.topCities.find(tc => tc.name.toLowerCase().includes(q));
-        const matchedNomadCity = nomadProf.topNomadCities.find(nc => nc.toLowerCase().includes(q));
-        if (c.capital.toLowerCase().includes(q)) {
+        const matchedTopCity = (Array.isArray(c.topCities) ? c.topCities : []).find(tc => String(tc.name ?? '').toLowerCase().includes(q));
+        const matchedNomadCity = (Array.isArray(nomadProf.topNomadCities) ? nomadProf.topNomadCities : []).find(nc => String(nc ?? '').toLowerCase().includes(q));
+        if (String(c.capital ?? '').toLowerCase().includes(q)) {
           rank = 2;
           matchedContext = `Capital: ${c.capital}`;
         } else if (matchedTopCity) {

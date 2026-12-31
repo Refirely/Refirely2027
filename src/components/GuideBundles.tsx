@@ -7,18 +7,19 @@ import {auth} from '../firebase'
 import {useApp} from '../context/AppContext'
 import {accountOrigin} from './AccountLibrary'
 import {billingDefault,rememberBilling} from './billingDefault'
-import {money,type Release} from './CommercialCatalog'
+import {money,defaultIndiaRates,type Release} from './CommercialCatalog'
 import {funnel} from '../utils/growth'
 import regions from '../data/portugalRegions.json'
 import {primary,control} from './CommerceUi'
 const tiers=[3,5,10]
-const prices=[{INR:99900,USD:1999,EUR:1999},{INR:149900,USD:2999,EUR:2999},{INR:249900,USD:4999,EUR:4999}]
+const foreign=[1999,2999,4999]
 const names=new Intl.DisplayNames(['en'],{type:'region'})
 const countries=Object.keys(regions).sort((a,b)=>names.of(a)!.localeCompare(names.of(b)!))
 import {ReleaseArtwork} from './ReleaseArtwork'
 const initialSelection=()=>typeof location==='undefined'?[]:(new URLSearchParams(location.search).get('bundle')||'').split(',').filter(Boolean)
-type Props={items:Map<string,Release>,paused:string[],ready:boolean,displayCurrency?:"INR"|"USD"|"EUR"}
-export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
+type Props={indiaRates?:readonly number[],items:Map<string,Release>,paused:string[],ready:boolean,displayCurrency?:"INR"|"USD"|"EUR"}
+export function GuideBundles({indiaRates=defaultIndiaRates,items,paused,ready,displayCurrency='INR'}:Props){
+ const prices=foreign.map((value,i)=>({INR:indiaRates[i+1],USD:value,EUR:value}))
  const [seed]=useState(initialSelection)
  const {loginWithGoogle}=useApp()
  const [expanded,expand]=useState(seed.length>0)
@@ -131,7 +132,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
    <p className="mt-2 text-slate-700">Please keep this page open while we check your order. You don’t need to pay again.</p>
   </div>
  </section>
- if(!expanded)return <section ref={section} className="bundle31"><CoverFan/><div><strong>Build your collection</strong><p>3 guides for {money(prices[0],displayCurrency)} · Save {money({INR:49800,USD:998,EUR:998},displayCurrency)}</p></div><button type="button" onClick={()=>{funnel('bundle_open','collection');expand(true)}}>Bundle →</button></section>
+ if(!expanded)return <section ref={section} className="bundle31"><CoverFan/><div><strong>Build your collection</strong><p>3 guides for {money(prices[0],displayCurrency)} · Save {money({INR:3*indiaRates[0]-prices[0].INR,USD:998,EUR:998},displayCurrency)}</p></div><button type="button" onClick={()=>{funnel('bundle_open','collection');expand(true)}}>Bundle →</button></section>
  return <section ref={section} className="scroll-mt-24 max-w-6xl mx-auto my-4">
   <div className="p-5 sm:p-8 rounded-[2rem] border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-amber-50 shadow-sm">
    <a href="/guides" className="text-indigo-700 font-bold text-sm">Browse planning guides and comparisons ↗</a>
@@ -145,7 +146,7 @@ export function GuideBundles({items,paused,ready,displayCurrency='INR'}:Props){
      </select>
     </label>
     <div className="grid sm:grid-cols-3 gap-3 my-5">{tiers.map((n,i)=><div key={n} className={'rounded-2xl border p-4 '+(index===i?'bg-teal-100 border-teal-400':'bg-white border-slate-200')}>
-     <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*49900-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
+     <strong>{n} guides · {money(prices[i],currency)}</strong><p className="text-teal-800 text-sm">Save {money({INR:n*indiaRates[0]-prices[i].INR,USD:n*999-prices[i].USD,EUR:n*999-prices[i].EUR},currency)}</p></div>)}</div>
     <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 max-h-96 overflow-auto p-1">
      {list.map(({countryId:k,name,media})=><label key={k} className={'flex items-center gap-3 rounded-xl p-3 border '+(ids.includes(k)?'bg-teal-50 border-teal-400':'bg-white border-slate-100')}>
      <input type="checkbox" checked={ids.includes(k)} disabled={owned.includes(k)||(!ids.includes(k)&&ids.length>=10)} onChange={()=>{if(!ids.includes(k))funnel('bundle_select',k);choose(ids.includes(k)?ids.filter(x=>x!==k):[...ids,k])}}/>

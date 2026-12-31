@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {applyReview} from './sixReviews'
 import { spainMonthly, spainSingle } from './spainCosts';
 import { Country } from '../types';
@@ -1856,34 +1857,10 @@ const baseCountries: Country[] = [
     currency: 'Euro (EUR)',
     currencySymbol: '€',
     language: 'English (Official and primary spoken language) & Irish (Gaeilge)',
-    tagline: 'Emerald Isle warmth, English-speaking literary charm, and legendary village hospitality',
-    overview: 'Ireland offers English-speaking retirees an incomparably warm, welcoming culture steeped in music, storytelling, and lush coastal beauty. From the dramatic Wild Atlantic Way cliffs and traditional music pubs in Galway to the sheltered sunny bays of West Cork and the historic regency town of Kinsale, retirees find deep community connections, rich literature, and excellent healthcare in a politically stable EU democracy.',
-    costOfLiving: {
-      monthlyBudgetSingleUSD: 2950,
-      monthlyBudgetCoupleUSD: 4200,
-      rent1BedCenterUSD: 1450,
-      rent1BedOutsideUSD: 1050,
-      mealInexpensiveUSD: 18,
-      utilitiesMonthlyUSD: 160,
-      groceriesIndex: 62,
-      healthcareMonthlyUSD: 130,
-    },
-    visa: {
-      retirementVisaName: 'Stamp 0 (Permission to Remain as a Person of Independent Means)',
-      minimumIncomeUSD: 4500,
-      processingMonths: 4,
-      pathwayToPR: 'Renewable annually; does not lead directly to permanent residency, but long-term presence permitted',
-      difficultyRating: 4,
-      keyRequirements: [
-        'Proof of independent annual pension/passive income of at least €50,000 per person (~$54,000 USD/yr) or €100,000 for a couple',
-        'Substantial lump-sum financial reserve verified by an Irish chartered accountant',
-        'Comprehensive private medical insurance policy with top hospital cover',
-        'Detailed letter of intent outlining ties to Ireland and planned accommodation',
-        'Clean police conduct record with Apostille'
-      ],
-      taxStatus: 'Remittance basis of taxation available for non-domiciled residents; income kept offshore not remitted to Ireland is not taxed.',
-      allowedToWork: false,
-    },
+    tagline:'Atlantic towns and connected cities',
+    overview:ie.tabs.overview.pages[0][1],
+    costOfLiving:{monthlyBudgetSingleUSD:ie.baseline.single,monthlyBudgetCoupleUSD:ie.baseline.couple,rent1BedCenterUSD:ie.model.single[0],rent1BedOutsideUSD:ie.model.single[0],mealInexpensiveUSD:16,utilitiesMonthlyUSD:200,groceriesIndex:62,healthcareMonthlyUSD:180},
+    visa:{retirementVisaName:'Stamp 0 • €50,000 yearly per individual plus reserve',minimumIncomeUSD:Math.round(50000/12/ie.fx),processingMonths:4,pathwayToPR:ie.tabs.visa.pages[13][1],difficultyRating:4,keyRequirements:ie.tabs.visa.pages.slice(0,4).map(x=>x[1]),taxStatus:ie.tabs.finances.pages[1][1],allowedToWork:false},
     climate: {
       category: 'Temperate',
       averageTempC: 10,

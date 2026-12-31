@@ -47,4 +47,4 @@ if __name__ == '__main__':
         validate(spec, prior, parent, runs)
     with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
         print('requested=' + str(changed).lower(), file=output)
-        output.write('source=' + str(changed and spec.get('scope')=='country-source').lower() + '\n')
+        output.write('source=' + str(changed and spec.get('scope') in ('country-source','shared-review')).lower() + '\n')

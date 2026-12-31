@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {six} from '../data/sixReviews'
 import { jsPDF } from 'jspdf';
 import jspdfAutoTable, { UserOptions } from 'jspdf-autotable';
@@ -99,10 +100,10 @@ function getShortVisasForCountry(countryId: string) {
  * so web table metrics and PDF values never diverge.
  */
 export function getCountryComparisonMetrics(country: Country): CountryComparisonMetrics {
-  const periodicSingleYr = (country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
-  const periodicCoupleYr = (country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
-  const coreSingleMo = country.costOfLiving.monthlyBudgetSingleUSD;
-  const coreCoupleMo = country.costOfLiving.monthlyBudgetCoupleUSD;
+  const periodicSingleYr = country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
+  const periodicCoupleYr = country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
+  const coreSingleMo = country.id==='ireland'?ie.model.single.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetSingleUSD;
+  const coreCoupleMo = country.id==='ireland'?ie.model.couple.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetCoupleUSD;
   const coreSingleYr = coreSingleMo * 12;
   const coreCoupleYr = coreCoupleMo * 12;
   const loadedSingleYr = coreSingleYr + periodicSingleYr;
@@ -139,7 +140,7 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
   );
 
   const isPortugal = country.id === 'portugal';
-  const workRightsSummary = isPortugal
+  const workRightsSummary = country.id==='ireland'?'No automatic work rights under Stamp 0':isPortugal
     ? 'Yes after residence permit (Art. 83, Law 23/2007); D7 eligibility itself uses passive income.'
     : country.visa.allowedToWork
     ? 'Generally permitted (verify specific permit terms with local counsel).'
@@ -153,7 +154,7 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     ? `${country.visa.pathwayToPR} (confirm Lei Orgânica n.º 1/2026 transitional rules with a PT lawyer)`
     : country.visa.pathwayToPR;
 
-  const visaIncomeDisplay = six[country.id]?.visa || (isPortugal
+  const visaIncomeDisplay = country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
     ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo floor (EUR 920 baseline; consulates may require higher buffers)`
     : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`);
 
@@ -258,7 +259,7 @@ export function computeComparisonWinners(metrics: CountryComparisonMetrics[]): C
     {
       label: metrics.some(m=>six[m.country.id])?'RESIDENCE CHECK':'LOWEST VISA FLOOR',
       countryName: metrics[visaIdx].country.name,
-      value: six[metrics[visaIdx].country.id]?.visa ?? `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+      value: metrics[visaIdx].country.id==='ireland'?'Individual annual test':six[metrics[visaIdx].country.id]?.visa ?? `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
       slotIndex: visaIdx,
     },
   ];
@@ -1316,27 +1317,27 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
 
       sectionRow('MONTHLY BUDGETS & FIRE NEST EGG TARGETS (PLANNING ASSUMPTIONS, NOT GUARANTEED)', colSpanAll, TEAL_LIGHT, [17, 94, 89]),
       ['Core Single Budget / mo', ...metrics.map(m => `${fmtUsd(m.coreSingleMo)} / mo`)],
-      ['Fully Loaded Single / mo*', ...metrics.map(m => `${fmtUsd(m.loadedSingleMo)} / mo (+$${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve)`)],
+      ['Fully Loaded Single / mo*', ...metrics.map(m => `${fmtUsd(m.loadedSingleMo)} / mo ${m.country.id==='ireland'?'(reserve included)':`(+$${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve)`}`)],
       ['Core Couple Budget / mo', ...metrics.map(m => `${fmtUsd(m.coreCoupleMo)} / mo`)],
-      ['Fully Loaded Couple / mo*', ...metrics.map(m => `${fmtUsd(m.loadedCoupleMo)} / mo (+$${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve)`)],
+      ['Fully Loaded Couple / mo*', ...metrics.map(m => `${fmtUsd(m.loadedCoupleMo)} / mo ${m.country.id==='ireland'?'(reserve included)':`(+$${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve)`}`)],
       ['4.0% SWR FIRE (Single, Loaded)', ...metrics.map(m => `${fmtUsd(m.loadedFire4Single)} (25x annual loaded)`)],
       ['3.5% SWR FIRE (Single, Loaded)', ...metrics.map(m => `${fmtUsd(m.loadedFire35Single)} (28.6x conservative)`)],
       ['4.0% SWR FIRE (Couple, Loaded)', ...metrics.map(m => `${fmtUsd(m.loadedFire4Couple)} (25x annual loaded)`)],
       ['3.5% SWR FIRE (Couple, Loaded)', ...metrics.map(m => `${fmtUsd(m.loadedFire35Couple)} (28.6x conservative)`)],
 
       sectionRow('RENT, LIVING COSTS & DIGITAL CONNECTIVITY (DEC 2026 SNAPSHOT)', colSpanAll, AMBER_LIGHT, [120, 53, 15]),
-      ['Rent — 1-Bed City Center (avg)', ...metrics.map(m => `${fmtUsd(m.country.costOfLiving.rent1BedCenterUSD)} / mo`)],
-      ['Rent — 1-Bed Outside Center', ...metrics.map(m => `${fmtUsd(m.country.costOfLiving.rent1BedOutsideUSD)} / mo`)],
-      ['Rent — 2-Bed Center (avg)', ...metrics.map(m => `${fmtUsd(m.housing.avgNationalRent2BedCenterUSD)} / mo`)],
-      ['Monthly Utilities (avg)', ...metrics.map(m => `${fmtUsd(m.country.costOfLiving.utilitiesMonthlyUSD)} / mo`)],
-      ['Groceries Index (NYC = 100)', ...metrics.map(m => m.country.costOfLiving.groceriesIndex ? `${m.country.costOfLiving.groceriesIndex} / 100` : '—')],
-      ['Meal (Inexpensive Diner)', ...metrics.map(m => `$${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}`)],
-      ['High-Speed Fiber & Monthly Cost', ...metrics.map(m => `${m.nomad.verifiedInternetMbps} Mbps median (~${fmtUsd(m.housing.highSpeedInternetUSD)}/mo)`)],
+      ['Rent — 1-Bed City Center (avg)', ...metrics.map(m => m.country.id==='ireland' ? 'Check district listings' : `${fmtUsd(m.country.costOfLiving.rent1BedCenterUSD)} / mo`)],
+      ['Rent — 1-Bed Outside Center', ...metrics.map(m => m.country.id==='ireland' ? 'US$2,150 solo model only' : `${fmtUsd(m.country.costOfLiving.rent1BedOutsideUSD)} / mo`)],
+      ['Rent — 2-Bed Center (avg)', ...metrics.map(m => m.country.id==='ireland' ? 'Check current tenancy listings' : `${fmtUsd(m.housing.avgNationalRent2BedCenterUSD)} / mo`)],
+      ['Monthly Utilities (avg)', ...metrics.map(m => m.country.id==='ireland' ? 'US$200 solo model only' : `${fmtUsd(m.country.costOfLiving.utilitiesMonthlyUSD)} / mo`)],
+      ['Groceries Index (NYC = 100)', ...metrics.map(m => m.country.id==='ireland' ? 'No verified index' : m.country.costOfLiving.groceriesIndex ? `${m.country.costOfLiving.groceriesIndex} / 100` : '—')],
+      ['Meal (Inexpensive Diner)', ...metrics.map(m => m.country.id==='ireland' ? 'Check current menu' : `$${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}`)],
+      ['High-Speed Fiber & Monthly Cost', ...metrics.map(m => m.country.id==='ireland' ? 'Check address with provider' : `${m.nomad.verifiedInternetMbps} Mbps median (~${fmtUsd(m.housing.highSpeedInternetUSD)}/mo)`)],
 
       sectionRow('TENANCY RULES, DEPOSITS & RENTAL MARKET MOMENTUM', colSpanAll, VIOLET_LIGHT, [76, 29, 149]),
-      ['Broker Fee Norm', ...metrics.map(m => cleanText(m.housing.brokerAndFees.whoPaysBrokerFee))],
-      ['Security Deposit & Advance Rent', ...metrics.map(m => cleanText(m.housing.brokerAndFees.securityDepositRequirement))],
-      ['Rental Market Trend (YoY)', ...metrics.map(m => cleanText(`${m.housing.marketTrends.yearOverYearRentChange}  •  ${m.housing.marketTrends.marketVelocity}`))],
+      ['Broker Fee Norm', ...metrics.map(m => m.country.id==='ireland' ? 'Confirm commission in writing' : cleanText(m.housing.brokerAndFees.whoPaysBrokerFee))],
+      ['Security Deposit & Advance Rent', ...metrics.map(m => m.country.id==='ireland' ? 'Check lease before transfer' : cleanText(m.housing.brokerAndFees.securityDepositRequirement))],
+      ['Rental Market Trend (YoY)', ...metrics.map(m => m.country.id==='ireland' ? 'Compare district listings' : cleanText(`${m.housing.marketTrends.yearOverYearRentChange}  •  ${m.housing.marketTrends.marketVelocity}`))],
     ],
     columnStyles: colStyles,
     styles: {
@@ -1399,7 +1400,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       sectionRow('VISA, WORK RIGHTS, PR PATHWAYS & TAX TREATMENT', colSpanAll, VIOLET_LIGHT, [76, 29, 149]),
       ['Primary Retirement / Passive Visa', ...metrics.map(m => cleanText(m.country.visa.retirementVisaName))],
       ['Min. Monthly Income Baseline', ...metrics.map(m => cleanText(m.visaIncomeDisplay))],
-      ['Processing Timeline & Difficulty', ...metrics.map(m => `~${m.country.visa.processingMonths} mo  •  Difficulty ${m.country.visa.difficultyRating}/5`)],
+      ['Processing Timeline & Difficulty', ...metrics.map(m => m.country.id==='ireland' ? 'Stamp 0 application average 4 months. Timing varies.' : `~${m.country.visa.processingMonths} mo  •  Difficulty ${m.country.visa.difficultyRating}/5`)],
       ['Work Rights Nuance', ...metrics.map(m => cleanText(m.workRightsSummary))],
       ['Pathway to PR / Citizenship', ...metrics.map(m => cleanText(m.prPathwayDisplay))],
       ['Tax Treatment on Foreign Pension', ...metrics.map(m => cleanText(m.taxSummaryNote))],
@@ -1417,13 +1418,13 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       ],
 
       sectionRow('HEALTHCARE QUALITY, INSURANCE & EMERGENCY READINESS', colSpanAll, TEAL_LIGHT, [17, 94, 89]),
-      ['Healthcare Quality Index (Est.)', ...metrics.map(m => `${m.country.lifestyle.healthcareScore} / 100`)],
-      ['Public Health System', ...metrics.map(m => cleanText(m.healthcare.routineCare.publicSystemName))],
-      ['Public Healthcare Access', ...metrics.map(m => cleanText(m.country.lifestyle.publicHealthcareAccess))],
-      ['Private Health Insurance Est.', ...metrics.map(m => `~${fmtUsd(m.country.costOfLiving.healthcareMonthlyUSD)} / mo (age ~55-65 est.)`)],
-      ['Routine Care Ease & Private GP Wait', ...metrics.map(m => cleanText(`${m.healthcare.routineCare.easeScore}/100  •  ${m.healthcare.routineCare.gpWaitTimePrivate}`))],
-      ['Primary Emergency Dial Numbers', ...metrics.map(m => cleanText(`${m.healthcare.emergencyServices.emergencyNumberPrimary} — ${m.emergency.englishStatus}`))],
-      ['Emergency Response Reliability (Est.)', ...metrics.map(m => `${m.healthcare.emergencyServices.responseReliabilityScore}/100 (${cleanText(m.healthcare.emergencyServices.responseVerdict)})`)],
+      ['Healthcare Quality Index (Est.)', ...metrics.map(m => m.country.id==='ireland' ? 'Check provider access' : `${m.country.lifestyle.healthcareScore} / 100`)],
+      ['Public Health System', ...metrics.map(m => m.country.id==='ireland' ? 'Verify HSE eligibility and private cover' : cleanText(m.healthcare.routineCare.publicSystemName))],
+      ['Public Healthcare Access', ...metrics.map(m => m.country.id==='ireland' ? 'Verify HSE eligibility and private cover' : cleanText(m.country.lifestyle.publicHealthcareAccess))],
+      ['Private Health Insurance Est.', ...metrics.map(m => m.country.id==='ireland' ? 'US$180 solo reserve, not a premium' : `~${fmtUsd(m.country.costOfLiving.healthcareMonthlyUSD)} / mo (age ~55-65 est.)`)],
+      ['Routine Care Ease & Private GP Wait', ...metrics.map(m => m.country.id==='ireland' ? 'Check current intake with the practice' : cleanText(`${m.healthcare.routineCare.easeScore}/100  •  ${m.healthcare.routineCare.gpWaitTimePrivate}`))],
+      ['Primary Emergency Dial Numbers', ...metrics.map(m => m.country.id==='ireland' ? '112 or 999' : cleanText(`${m.healthcare.emergencyServices.emergencyNumberPrimary} — ${m.emergency.englishStatus}`))],
+      ['Emergency Response Reliability (Est.)', ...metrics.map(m => m.country.id==='ireland' ? 'No verified response score' : `${m.healthcare.emergencyServices.responseReliabilityScore}/100 (${cleanText(m.healthcare.emergencyServices.responseVerdict)})`)],
     ],
     columnStyles: colStyles,
     styles: {
@@ -1581,7 +1582,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
     doc.setFont(font, 'bold');
     doc.setFontSize(9.2);
     doc.setTextColor(...SLATE_900);
-    doc.text(cleanText(`${m.country.name} Master Dossier`), lx + 4, ly + 7.2);
+    doc.text(cleanText(m.country.id==="ireland"?"Ireland Master Dossier":`${m.country.name} Master Dossier`), lx + 4, ly + 7.2);
     doc.setFont(font, 'normal');
     doc.setFontSize(6.6);
     doc.setTextColor(...SLATE_600);
@@ -1589,7 +1590,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
     doc.setFont(font, 'bold');
     doc.setFontSize(6.8);
     doc.setTextColor(...slot.rgb);
-    const dossierUrl = `https://refirely.com/countries/${m.country.id}`;
+    const dossierUrl = m.country.id==="ireland"?"https://refirely.com/dossier/ireland":`https://refirely.com/countries/${m.country.id}`;
     doc.textWithLink(`Open refirely.com/countries/${m.country.id}  ->`, lx + 4, ly + 16.8, {
       url: dossierUrl,
     });

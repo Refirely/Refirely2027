@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
@@ -72,7 +73,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   }
 
   // 2. Monthly Groceries
-  const baseGroceriesUSD = reviewPlans[country.id]?.groceries ?? Math.round(country.costOfLiving.groceriesIndex * 7.5);
+  const baseGroceriesUSD = country.id==='ireland'?ie.model.single[1]:reviewPlans[country.id]?.groceries ?? Math.round(country.costOfLiving.groceriesIndex * 7.5);
   let monthlyGroceriesUSD = household === 'couple' ? baseGroceriesUSD * 1.75 : baseGroceriesUSD;
   if (groceryStyle === 'imported') {
     monthlyGroceriesUSD = Math.round(monthlyGroceriesUSD * 1.35);
@@ -83,7 +84,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   const mealsCount = diningFrequency === 'frequent'
     ? (household === 'couple' ? 36 : 22)
     : (household === 'couple' ? 18 : 10);
-  const monthlyDiningUSD = Math.round(mealPrice * mealsCount + (household === 'couple' ? 120 : 60));
+  let monthlyDiningUSD = Math.round(mealPrice * mealsCount + (household === 'couple' ? 120 : 60));
 
   // 4. Monthly Utilities & Fiber
   let monthlyUtilitiesUSD = country.costOfLiving.utilitiesMonthlyUSD * (household === 'couple' ? 1.3 : 1);
@@ -96,7 +97,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   }
 
   // 6. Monthly Transport
-  const monthlyTransportUSD = transportMode === 'car'
+  let monthlyTransportUSD = transportMode === 'car'
     ? (country.region === 'Europe' ? 380 : 260)
     : (household === 'couple' ? 95 : 55);
 
@@ -105,9 +106,20 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   if (includeDomesticHelp) {
     monthlyDomesticUSD = country.region === 'Southeast Asia' || country.region === 'Americas' ? 140 : 280;
   }
-  const monthlyLeisureUSD = household === 'couple' ? 180 : 110;
+  let monthlyLeisureUSD = household === 'couple' ? 180 : 110;
 
   // Total Monthly Outlay
+  if (country.id==='ireland') {
+    const [rent,groceries,dining,utilities,health,travel,leisure]=ie.model[household]
+    if(housingType==='coastal') monthlyRentUSD=rent
+    monthlyGroceriesUSD=Math.round(groceries*(groceryStyle==='imported'?1.35:1))
+    monthlyDiningUSD=dining+(diningFrequency==='frequent'?mealPrice*(household==='couple'?18:12):0)
+    monthlyUtilitiesUSD=utilities
+    monthlyHealthUSD=Math.round(health*(healthcareTier==='premium'?1.55:1))
+    if(transportMode!=='car')monthlyTransportUSD=travel
+    monthlyLeisureUSD=leisure
+  }
+
   const totalMonthlyUSD = Math.round(
     monthlyRentUSD +
     monthlyGroceriesUSD +
@@ -120,10 +132,10 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   );
 
   // 8. Annual Overheads (One-Time / Periodic items)
-  const annualFlightsUSD = household === 'couple' ? 2400 : 1300;
-  const annualVisaFeesUSD = 350;
-  const annualMedicalReserveUSD = household === 'couple' ? 1200 : 700;
-  const annualContingencyUSD = 800;
+  const annualFlightsUSD = country.id==='ireland'?ie.periodic[0]:household === 'couple' ? 2400 : 1300;
+  const annualVisaFeesUSD = country.id==='ireland'?ie.periodic[1]:350;
+  const annualMedicalReserveUSD = country.id==='ireland'?ie.periodic[2]:household === 'couple' ? 1200 : 700;
+  const annualContingencyUSD = country.id==='ireland'?ie.periodic[3]:800;
 
   const totalAnnualOverheadsUSD = annualFlightsUSD + annualVisaFeesUSD + annualMedicalReserveUSD + annualContingencyUSD;
   const grandTotalAnnualUSD = (totalMonthlyUSD * 12) + totalAnnualOverheadsUSD;
@@ -196,7 +208,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="flex items-center gap-1 text-[11px] text-slate-500">
             <span>Rate:</span>
             <span className="font-mono tabular-nums font-bold text-slate-800">
-              1 USD = {customExchangeRate} {currencyInfo.code}
+              1 USD = {country.id==='ireland'?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
             </span>
             {customExchangeRate !== currencyInfo.rate && (
               <button
@@ -221,7 +233,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-emerald-400" />
           <div>
             <span className="text-xs text-indigo-200 font-semibold block">
-              Estimated Monthly Living Cost
+              {country.id==='ireland'?'Recurring spend before reserves':'Estimated Monthly Living Cost'}
             </span>
             <div className="font-mono tabular-nums text-2xl sm:text-3xl font-extrabold text-teal-300 mt-2">
               ${totalMonthlyUSD.toLocaleString()}
@@ -233,7 +245,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           </div>
           <div className="mt-4 pt-3 border-t border-white/10 text-[11px] text-emerald-300 flex items-center justify-between">
             <span>Vs. US Average ($3,650):</span>
-            <span className="font-bold">Save {savingsPercent}% (${monthlySavingsUSD.toLocaleString()}/mo)</span>
+            <span className="font-bold">{country.id==='ireland'?'Difference US$'+monthlySavingsUSD.toLocaleString()+'/mo':<>Save {savingsPercent}% (${monthlySavingsUSD.toLocaleString()}/mo)</>}</span>
           </div>
         </motion.div>
 
@@ -292,7 +304,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
             Customize Lifestyle & Cost Parameters
           </span>
           <span className="text-xs text-slate-500">
-            {reviewPlans[country.id]?`Monthly grocery allowance · US$${baseGroceriesUSD}`:`Local CoL Index: ${country.costOfLiving.groceriesIndex} (NYC=100)`}
+            {country.id==='ireland'||reviewPlans[country.id]?`Monthly grocery allowance · US$${baseGroceriesUSD}`:`Local CoL Index: ${country.costOfLiving.groceriesIndex} (NYC=100)`}
           </span>
         </div>
 

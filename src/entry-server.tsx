@@ -1,3 +1,4 @@
+import ie from './data/irelandPlan.json'
 import samples from './data/sampleIndex.json';
 import {guideSearch} from './data/guideSearch';
 import { PricingPage } from './components/PricingPage';
@@ -705,7 +706,7 @@ function renderCountryPage(country: Country): RenderResult {
           </dl>
         </header>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6">
+        {country.id==='ireland'?Object.entries(ie.tabs).map(([k,t])=><section key={k}><h2>{t.label}</h2><p>{t.pages[0][1]}</p>{k==='emergency'&&Object.entries(ie.phones).map(([l,n])=><a key={n} href={'tel:'+n}>{l} {n}</a>)}</section>):<><section className="rounded-2xl border border-slate-200 bg-white p-6">
           <h2 className="text-2xl font-bold text-slate-900">Cost of Living &amp; Monthly Budget Breakdown</h2>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-sm">
@@ -872,7 +873,7 @@ function renderCountryPage(country: Country): RenderResult {
           </div>
         </section>
 
-        {isThailand && (
+        </>}{isThailand && (
           <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-6">
             <h2 className="text-xl font-bold text-slate-900">Founding Thailand Insider Mentors</h2>
             <p className="mt-2 text-sm text-slate-700">

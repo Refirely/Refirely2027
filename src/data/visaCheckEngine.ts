@@ -1,3 +1,4 @@
+import ie from '../data/irelandPlan.json';
 import { INITIAL_COUNTRIES } from './countries';
 import { getCountryNomadProfile } from './countryNomadProfiles';
 import {
@@ -1520,6 +1521,11 @@ function buildPurposeGuidance(
   const refirelyCountry = dest.refirelyCountryId
     ? INITIAL_COUNTRIES.find(c => c.id === dest.refirelyCountryId)
     : undefined;
+
+  if(refirelyCountry?.id==='ireland' && ['retirement','digital_nomad'].includes(purpose)){
+ const p=ie.tabs.visa.pages[purpose==='retirement'?2:3]
+ return {label:p[0],summary:p[1],actionItems:[p[2]]}
+ }
 
   if (purpose === 'retirement') {
     if (refirelyCountry) {
