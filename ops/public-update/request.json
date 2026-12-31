@@ -1,5 +1,6 @@
 {
   "scope": "shared-review",
+  "review": "Ireland shared app inventory only. Missing launch50 source blocks publication.",
   "mode": "verify",
   "baseline": "sites/refirely2026/versions/c8c81782cbb4fdc7",
   "changes": [],
