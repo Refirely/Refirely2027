@@ -168,6 +168,8 @@ try{
  if(artPaths.length===1&&artPaths[0]==='/assets/CountryDossier-DYQrAJKz.js'){
    await p.goto('https://refirely.com/country/thailand',{waitUntil:'domcontentloaded'})
    const links=p.locator('nav[aria-label="Country topics"]')
+   await p.getByText("Share Link",{exact:true}).first().waitFor({timeout:40000})
+   console.log(width,errors,pending.size,await links.evaluateAll(ns=>ns.map(n=>[n.previousElementSibling?.tagName,n.outerHTML.slice(0,180)])))
    await links.locator('a').first().waitFor()
    await p.waitForFunction(()=>document.querySelector('nav[aria-label="Country topics"]')?.previousElementSibling?.tagName==='P')
    assert.equal(await links.locator('a').count(),5)
