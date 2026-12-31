@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/da705b3db3018795",
   "review": "Separate private owner member roster from published Expats. Remove deleted demo flash.",
   "changes": [
@@ -45,5 +45,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "parent": "ff4dbbe719fc436c717fa199fd410c96f67f0782"
 }
