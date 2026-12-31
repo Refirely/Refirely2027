@@ -1,27 +1,13 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/0cf072da3b8f70bc",
-  "review": "Protect dashboard against repeated popup cancellation, allow retry and surface Google sign-in failures",
-  "changes": [
-    {
-      "path": "/assets/UserDashboard-m8eO4RJb.js",
-      "before": "c85bc381549d3615d5778c1a6c16d4e62846284b46c2a0a71524a7674b773a75",
-      "after": "0eb635a98be2ff4f021714fb4c8b57120b3866c686332167247672d3bbdca0f0",
-      "replace": [
-        [
-          "[q,ti]=X.useState(!1)",
-          "[rfStatus,rfSet]=X.useState(\"\"),rfAttempt=X.useRef(0),rfClear=X.useEffect(()=>{if(B){rfAttempt.current++;rfSet(\"\")}},[B]),rfConnect=async()=>{const id=++rfAttempt.current;rfSet(\"Complete sign-in in the Google window.\");const timer=setTimeout(()=>{if(rfAttempt.current===id)rfSet(\"Still waiting for Google. If the window is blank, close it and retry in this tab.\")},45000);try{const result=await dt();if(rfAttempt.current===id)rfSet(result.success?\"\":\"Google sign-in did not finish. Allow pop-ups for ReFIREly and try again.\")}catch{if(rfAttempt.current===id)rfSet(\"Could not connect to Google. Please retry.\")}finally{clearTimeout(timer)}},[q,ti]=X.useState(!1)"
-        ],
-        [
-          "onClick:dt,className:",
-          "onClick:rfConnect,disabled:rfStatus===\"Complete sign-in in the Google window.\",className:"
-        ],
-        [
-          "Z.jsxs(`div`,{className:`mt-10 pt-8 border-t border-indigo-100/80 text-left relative`",
-          "Z.jsx(\"p\",{role:\"status\",\"data-google-status\":\"\",children:rfStatus}),Z.jsxs(`div`,{className:`mt-10 pt-8 border-t border-indigo-100/80 text-left relative`"
-        ]
-      ]
-    }
-  ],
-  "parent": "eb5f2fc355a8366e5cba4b35fa7c51a41ef97657"
+  "mode": "verify",
+  "scope": "shared-review",
+  "baseline": "sites/refirely2026/versions/f160b681ade502cb",
+  "review": "Read-only comparison of production sign-in dependencies with recovered source before Google and India OTP rollout. No publication.",
+  "changes": [],
+  "liveEntries": {
+    "/assets/index-CgjIZ5UD.js": "9fbad665a9d1cdfa9e43dc58e214909f309e6f195a3fddc53011e346961f6df1",
+    "/assets/vendor-firebase-DSMxNrZY.js": "b87b736093a98a65e868aa6607173d7fc5f9e2673c6467ee8a0e58e5e5c0bafa",
+    "/assets/AppContext-Cp5wZ4-j.js": "185d5889369ee3549b0e556ee39d266d795d675e5a0a658ae297f66754d92b2e",
+    "/assets/UserDashboard-m8eO4RJb.js": "0eb635a98be2ff4f021714fb4c8b57120b3866c686332167247672d3bbdca0f0"
+  }
 }
