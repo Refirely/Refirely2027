@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "baseline": "sites/refirely2026/versions/93a2d184b1057424",
   "changes": [
     {
@@ -106,5 +106,6 @@
         ]
       ]
     }
-  ]
+  ],
+  "parent": "008a6c7d1688fe2e0b42710f6f67a36f9496cbfa"
 }
