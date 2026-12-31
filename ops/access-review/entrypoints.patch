@@ -149,6 +149,12 @@ index 61db404..77e7b0b 100644
 diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
 --- a/src/context/AppContext.tsx
 +++ b/src/context/AppContext.tsx
+@@ -694,2 +696,5 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+     const currentFull = window.location.pathname + window.location.search;
++    // Preserve the purchase and verification destination across dashboard hydration.
++    if (targetUrl === '/dashboard' && /^\/dashboard\/?$/.test(window.location.pathname)
++        && ['#profile', '#purchases', '#library'].includes(window.location.hash)) return;
+     if(targetUrl==='/dossiers' && window.location.pathname==='/dossiers' && (currentParams.get('checkout')==='sandbox'||currentParams.has('bundle')))return;
 @@ -2717,5 +2593,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
      // Non-admin Google users never match the 3 preloaded default IDs (usr-ganesh, usr-elena, usr-marcus)
 -    const existingByEmail = accountsList.find(
