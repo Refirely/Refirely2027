@@ -1,0 +1,10 @@
+diff --git a/src/context/AppContext.tsx b/src/context/AppContext.tsx
+--- a/src/context/AppContext.tsx
++++ b/src/context/AppContext.tsx
+@@ -1 +1,2 @@
++import { startWelcome } from '../components/access/welcome'
+ import {matchTopic} from '../topics'
+@@ -1510,2 +1502,3 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children
+   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
++  React.useEffect(() => startWelcome(firebaseUser), [firebaseUser]);
+ 

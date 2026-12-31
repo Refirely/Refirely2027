@@ -58,7 +58,7 @@ export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal
     if(uid)setPendingUid(uid)
     else completeAuthModalSuccess()
   }:undefined}
-  legacy={async(id,pw)=>{
+  legacy={registeredAccounts.some(a=>!!a.password && a.profile.role!=='admin') ? async(id,pw)=>{
     sameSession()
     const key=id.trim().toLowerCase()
     if(!key||!pw.trim()||key==='ganesh.indireddy@gmail.com')throw Error('Sign in failed')
@@ -78,7 +78,7 @@ export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal
       if(wasOut&&!auth.currentUser)localStorage.setItem(flag,'true')
       throw error
     }
-  }}
+  }:undefined}
   google={async()=>{
     sameSession()
     if(account){

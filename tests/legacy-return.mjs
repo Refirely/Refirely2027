@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 const source=readFileSync(new URL('../src/components/access/FirebaseAccess.tsx',import.meta.url),'utf8')
-const body=source.split('legacy={async(id,pw)=>{')[1].split('\n  }}')[0]
+const body=source.split('async(id,pw)=>{')[1].split('\n  }:undefined}')[0]
 const flag='refirely_app_state_v1_logged_out_explicitly'
 const storage=new Map([[flag,'true']])
 const auth={currentUser:null}
