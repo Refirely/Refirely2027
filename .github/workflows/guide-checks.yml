@@ -103,7 +103,7 @@ jobs:
           python3 tools/bootstrap-albania.py
           demo=$(mktemp -d)
           mkdir -p "$demo/src/"{components,data,utils,context,assets/card-small}
-          cp src/components/{InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,GuideBundles.tsx} "$demo/src/components/"
+          cp src/components/{InsideGuide.tsx,inside.css,ReleaseArtwork.tsx,guideCover.ts,CommercialCatalog.ts,GuideBundles.tsx} "$demo/src/components/"
           cp src/data/{sampleIndex,portugalRegions}.json "$demo/src/data/"
           cp src/assets/card-small/albania.webp "$demo/src/assets/card-small/"
           cp -R public/sample-pages/albania "$demo/pages"
@@ -116,7 +116,6 @@ jobs:
           echo 'export const funnel=()=>{},checkoutLogin=()=>{}' > src/utils/growth.ts
           echo 'export const useApp=()=>({})' > src/context/AppContext.ts
           echo "export const accountOrigin=''" > src/components/AccountLibrary.ts
-          echo "export const money=()=>''" > src/components/CommercialCatalog.ts
           echo 'export const PurchaseReceipt=()=>null, PaymentIssue=()=>null, monitorPurchase=()=>{}' > src/components/PurchaseReceipt.ts
           echo 'export const CoverFan=()=>null' > src/components/GuideShelf.ts
           echo "export const primary='',control=''" > src/components/CommerceUi.ts
