@@ -172,6 +172,11 @@ def deploy(spec, changes):
         for path, expected in spec['liveEntries'].items():
             require(cb.ASSET.fullmatch(path) and sha(fetch(path)) == expected,'Live entry drift')
         built = cb.assets(Path('dist-country'))
+        if spec.get('scope')=='access-review' and 'reviewBuild' in spec:
+            import access_inventory as access
+            hashes={p:sha(data) for p,data in built.items()}
+            require(access.fingerprint(hashes)==spec['reviewBuild'],'Reviewed account assets changed')
+            access.report(original,hashes)
         shared = set(built).intersection(original)
         for path in sorted(shared):
             require(fetch(path) == built[path], 'Immutable asset conflict '+path)

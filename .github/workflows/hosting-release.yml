@@ -30,6 +30,7 @@ jobs:
           PUSH_PARENT: ${{ github.event.before }}
         run: python3 ops/verify_parent.py
       - run: python3 ops/test_public_release.py
+      - run: python3 ops/test_access_inventory.py
       - name: Compile reviewed source candidate without production credentials
         if: steps.intent.outputs.source == 'true'
         run: |
