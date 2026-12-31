@@ -1,624 +1,110 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/0bd62637c7c7a7c0",
-  "scope": "topics-batch",
-  "overviewAliases": true,
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/93a2d184b1057424",
   "changes": [
     {
-      "path": "/country/new-zealand.html",
-      "before": "8da3349e16a3ecb5652e6185b2184c863245f3b8756d662061a6a3ee41a5500c",
-      "after": "481ac4f6302955a7f22bd2892b730bbb97aaf9a871e274c91e1f52f7b2a4b95a"
-    },
-    {
-      "path": "/country/new-zealand/cost-of-living.html",
-      "before": null,
-      "after": "068fbe9700ccea8fcabc2f0120da09759c1cda81e493a64b167e02395cccb081"
-    },
-    {
-      "path": "/country/new-zealand/retirement.html",
-      "before": null,
-      "after": "76abc1e1ebf01751b13cdfed7195cdcc2725364fee44d65cc392adb0791641a9"
-    },
-    {
-      "path": "/country/new-zealand/visas.html",
-      "before": null,
-      "after": "c271dcd969e33987bc089e999c720108a90b102bae344e7bde75c81e59ca3cc9"
-    },
-    {
-      "path": "/country/new-zealand/healthcare.html",
-      "before": null,
-      "after": "d8e8e7fa75c671c2c841e986b045a315be54ecf8a6b50464e19fee286dbd2b7a"
-    },
-    {
-      "path": "/country/new-zealand/digital-nomad.html",
-      "before": null,
-      "after": "c1821353ef50af3b025814faa91d1151d269596b75f61523377b9d3d315efec9"
-    },
-    {
-      "path": "/country/argentina.html",
-      "before": "39cf086770db8522bf8f572458d5148f3d647af40dd44209a0b8e83cda7b1c3e",
-      "after": "e17dad508699d0541fe0fadd30502b6b5e4386fa91e5d196ee088b1d86b4fc4c"
-    },
-    {
-      "path": "/country/argentina/cost-of-living.html",
-      "before": null,
-      "after": "beeb152223ad35c959fe2b174d72ca7d9069abf05501d35e1f012eb4b02f44a6"
-    },
-    {
-      "path": "/country/argentina/retirement.html",
-      "before": null,
-      "after": "675e560c9fa411c478e0400ce1f9d6bd13a11e3c157bbad76fe7b731f44d20d7"
-    },
-    {
-      "path": "/country/argentina/visas.html",
-      "before": null,
-      "after": "2088960a4b7859966e9cd7243888705de0e6a5356ec6dbe846a4b0fb142ea0dc"
-    },
-    {
-      "path": "/country/argentina/healthcare.html",
-      "before": null,
-      "after": "123ecf8e9b4a7f3882dc60358d44b4a5522cf911ce7551ee4bd857869e4a2a70"
-    },
-    {
-      "path": "/country/argentina/digital-nomad.html",
-      "before": null,
-      "after": "b078cf6b1b9594dc5f737e1944040ed996228702b39def45a3cac22dd4fa516f"
-    },
-    {
-      "path": "/country/bulgaria.html",
-      "before": "5c0c10020486c8ef32773bc4af228edca53facd54f6c52d0fbc02ad6541f998e",
-      "after": "4700ff36e95f7dd6dadb71e19989597c39af013196ad780ad9929b95413422fe"
-    },
-    {
-      "path": "/country/bulgaria/cost-of-living.html",
-      "before": null,
-      "after": "1593e58d5a213a42e1b5e6370979b1d57a9b8ca1325486f30dc1852d12a28bb2"
-    },
-    {
-      "path": "/country/bulgaria/retirement.html",
-      "before": null,
-      "after": "1b736838a41ecfb57c78259e23dcef06202393345f20c8fdcfc6b24aa5aa25f2"
-    },
-    {
-      "path": "/country/bulgaria/visas.html",
-      "before": null,
-      "after": "5185613e89643090589c8c2c262ca415187571c9873acab7b16a1544ec006cec"
-    },
-    {
-      "path": "/country/bulgaria/healthcare.html",
-      "before": null,
-      "after": "916e4e6c727958f24098c490afaa092903895b24f836377fa5f4ac103a23152b"
-    },
-    {
-      "path": "/country/bulgaria/digital-nomad.html",
-      "before": null,
-      "after": "f45fce4f40e8ff5ad4441d5b6fed696322af0ad23b8092f7d0103a1280c8da08"
-    },
-    {
-      "path": "/country/chile.html",
-      "before": "97b6235d59f00772d6a5241d61d73388241f83d8aaf0a80ef78d8a888e484892",
-      "after": "58dea0b3fc22a500d54a9c3bee25460fa242f10fd067f42a34ca03dfe682964a"
-    },
-    {
-      "path": "/country/chile/cost-of-living.html",
-      "before": null,
-      "after": "a67a0ce2f251a45421a429947eeb8d23f377cf7f1b89932c22c842fd19513cdf"
-    },
-    {
-      "path": "/country/chile/retirement.html",
-      "before": null,
-      "after": "8c364dbc426e642d1b292b88a359820d041c349d2ffccbd6a912e05ba93f26dd"
-    },
-    {
-      "path": "/country/chile/visas.html",
-      "before": null,
-      "after": "3f5d2e05201c8825639d03daf49c5dff838e81bf7895f11863a6a7cc61508785"
-    },
-    {
-      "path": "/country/chile/healthcare.html",
-      "before": null,
-      "after": "3a97ff9a80185012fc14f62818494d6ebd44797207b62f233d7547e209f49029"
-    },
-    {
-      "path": "/country/chile/digital-nomad.html",
-      "before": null,
-      "after": "16773985e4b7b8c3d4c4e53e3f0d15b8c6e45bcf9bc88e74558834c7272558ab"
-    },
-    {
-      "path": "/country/czech-republic.html",
-      "before": "0ff521ca05c40d30b71e92c8d131817b7a77033adeac97e0e236d88b736c07cf",
-      "after": "b620deb9bbc0ff25fc139e290b4b3a6ae46cce023ea915dd19b0af56b3e8bd38"
-    },
-    {
-      "path": "/country/czech-republic/cost-of-living.html",
-      "before": null,
-      "after": "e6ecc4a6f65b775c7f4bf8d01e652e940461e77e38df282609682ec4b72a67ef"
-    },
-    {
-      "path": "/country/czech-republic/retirement.html",
-      "before": null,
-      "after": "6d96b9121d12abfedf28083f1672d05c4ba4e9501b30cf624304af621090d100"
-    },
-    {
-      "path": "/country/czech-republic/visas.html",
-      "before": null,
-      "after": "5a772032c896876e577de0192b84e9afee8a99f65b9f01ba25a43b76940aa7f8"
-    },
-    {
-      "path": "/country/czech-republic/healthcare.html",
-      "before": null,
-      "after": "6b5e92c3f7fa09e0bb679e3468efa57cf8a68a6e4bb693a55c40f7679bdc81ef"
-    },
-    {
-      "path": "/country/czech-republic/digital-nomad.html",
-      "before": null,
-      "after": "8de159a5ac6b71bb055ea7275fdc91732b5a900a211966e00f9abdf82d0de924"
-    },
-    {
-      "path": "/country/dominican-republic.html",
-      "before": "297daa5545b42dfb23aab09042ef08d9901a49616914e9fc99ea4f9d9a639f12",
-      "after": "d901093eabc1a45f630e7817fb21f0c960f20ce03a6241a3862a2b2df65f4591"
-    },
-    {
-      "path": "/country/dominican-republic/cost-of-living.html",
-      "before": null,
-      "after": "a779f866d4caec86cca6df79804ab7f0af113adbc274b221b3d6e33e0eeba889"
-    },
-    {
-      "path": "/country/dominican-republic/retirement.html",
-      "before": null,
-      "after": "70c98e36355ba2c1d7a8fe34e46ae28b7900545b921e573d31409c15901101dc"
-    },
-    {
-      "path": "/country/dominican-republic/visas.html",
-      "before": null,
-      "after": "f6fa1f32b380d5939cfe9cb5829b0f10c94967047fbe0fd740bb58a5d2fd6d7d"
-    },
-    {
-      "path": "/country/dominican-republic/healthcare.html",
-      "before": null,
-      "after": "f0b813982348296f472ef23c56f7765802018f01ae07397b763f1bda27bafdb8"
-    },
-    {
-      "path": "/country/dominican-republic/digital-nomad.html",
-      "before": null,
-      "after": "d39d33ed676cc0b1268e60aa1802abbad76aba32392786f52217701f16843099"
-    },
-    {
-      "path": "/country/el-salvador.html",
-      "before": "0356cf4c1c6b0e18dc6ce267bbb844e5089e499d334243d325c00f10cd6c9ef0",
-      "after": "c88525248a019340fbb2b708db459916d4dde32900973fe08d53cf4a8d68e974"
-    },
-    {
-      "path": "/country/el-salvador/cost-of-living.html",
-      "before": null,
-      "after": "911031cfbfa24a9286e385eb0c1e2d4b1aa7323953f9ac50eaac8f78e29e0096"
-    },
-    {
-      "path": "/country/el-salvador/retirement.html",
-      "before": null,
-      "after": "99449137945505ae94e2e7e885aef8716d83b8a2e227c13c65594cc1b47608f7"
-    },
-    {
-      "path": "/country/el-salvador/visas.html",
-      "before": null,
-      "after": "15d672da4d0bdd6d1921161a92d3fbccefc3865507c46cd841ffe2b316a5407c"
-    },
-    {
-      "path": "/country/el-salvador/healthcare.html",
-      "before": null,
-      "after": "6ae49d96328acb720f915287c61340f0d790be4a94f72c304ca38660cf1d90c2"
-    },
-    {
-      "path": "/country/el-salvador/digital-nomad.html",
-      "before": null,
-      "after": "f6f3734310f57ebfb712052c755e4780b5baa6b10a297d7d687a04223169d447"
-    },
-    {
-      "path": "/country/georgia.html",
-      "before": "41f728ac0aa01c0bb0ce2e1325b9fa3c05200c4f4369219599a73d340a72f9bb",
-      "after": "5a0d1b172f8b2dd2a926e03fe7f1322c09864018b87f5ff2bef82f9d6eaca850"
-    },
-    {
-      "path": "/country/georgia/cost-of-living.html",
-      "before": null,
-      "after": "f96a4f2623f900196eb3543f9e4a8fe08a681bb518ff9ade4eee569d2bdea754"
-    },
-    {
-      "path": "/country/georgia/retirement.html",
-      "before": null,
-      "after": "d79116f1f32e7e6ea8e795ed37441b99bf82c1475beaba898e3a783d88aedc5b"
-    },
-    {
-      "path": "/country/georgia/visas.html",
-      "before": null,
-      "after": "228d703efc2426150dff5f150ca042358b92fd58e99a6cfbacc7b564cbf91398"
-    },
-    {
-      "path": "/country/georgia/healthcare.html",
-      "before": null,
-      "after": "9c9f33bf7d8daea1c605775426acd4b9b48ed515342fe5b725477dd16c858b29"
-    },
-    {
-      "path": "/country/georgia/digital-nomad.html",
-      "before": null,
-      "after": "de59e062828a87f0284638040dae7243acaee853ddfab9d5d05579357d591f94"
-    },
-    {
-      "path": "/country/guatemala.html",
-      "before": "52d9619c599377f3e4040a03db9d3240a03a52e1ea7b637645f230769d5a448a",
-      "after": "5dd760cfb48888e937eb842e53271d1758255a47cc41cedfeeb277ed5a85ed06"
-    },
-    {
-      "path": "/country/guatemala/cost-of-living.html",
-      "before": null,
-      "after": "8b1f36f2d1b37cfa82816ce9f526b4031a48d93e83ce93ef102aa27e88f95d8f"
-    },
-    {
-      "path": "/country/guatemala/retirement.html",
-      "before": null,
-      "after": "ca4a68d3be2367ee72138c4eb55fcecdd82672e1183cc2c91b42152f704e7565"
-    },
-    {
-      "path": "/country/guatemala/visas.html",
-      "before": null,
-      "after": "a89d1eafcee5a7a8a7168f9bb6b17149f716e4b5902b086502b04bf071b15b69"
-    },
-    {
-      "path": "/country/guatemala/healthcare.html",
-      "before": null,
-      "after": "e7527a3a2b8179a75807f727105a03a1a3a3acc57f1e4fc60eb0297cf7b5fc5d"
-    },
-    {
-      "path": "/country/guatemala/digital-nomad.html",
-      "before": null,
-      "after": "0dff49fe7337b4329e07592df84c3792e9d77d569ce0dd0ba700ebfa83a8c596"
-    },
-    {
-      "path": "/country/hungary.html",
-      "before": "5dab7157c7568c5555fdd03fdeec23153cb861efcf04a1662dd23423aa3455f5",
-      "after": "6f52155cedcc0bbd7c983befb1deee579f4877d6ecab4b5c722bc827a2940421"
-    },
-    {
-      "path": "/country/hungary/cost-of-living.html",
-      "before": null,
-      "after": "99961f99e9d5e72b7efa96b36da15a91ee1bbaeec3db595415956896628a8a9b"
-    },
-    {
-      "path": "/country/hungary/retirement.html",
-      "before": null,
-      "after": "6b177704bd6ae2f8826ba3e66004fca86a44b36ccd2d029576c08d3beae9c6dd"
-    },
-    {
-      "path": "/country/hungary/visas.html",
-      "before": null,
-      "after": "08b04b4df4adf2365023009c8fef4d9a971394597cec2b5956d5f4ca808c9b6b"
-    },
-    {
-      "path": "/country/hungary/healthcare.html",
-      "before": null,
-      "after": "6e373d55caa9abf6b17b6de2e762961593d2793d81d25230cc0ec2f34b955781"
-    },
-    {
-      "path": "/country/hungary/digital-nomad.html",
-      "before": null,
-      "after": "4c5c7454999d3ee7bc3aad952433478713e3839513e3bb526711d899d6dea26f"
-    },
-    {
-      "path": "/country/india.html",
-      "before": "50b369f5e7dae2497cc822582270337ec00444eb4cb5d9403409b109739b71fb",
-      "after": "d4dbc3544322ef33eafa3fb4be0b5cde53ec3bbf19ba33aa28ff6c400ec08ef0"
-    },
-    {
-      "path": "/country/india/cost-of-living.html",
-      "before": null,
-      "after": "8c94f32b735cd48ae2aa7f73290c390b47bde73bf686910698ae264bd34eacd6"
-    },
-    {
-      "path": "/country/india/retirement.html",
-      "before": null,
-      "after": "a25f42cba4222f37d70f60cd3cf88a48258501f639ec6fdffa7f0b935796be42"
-    },
-    {
-      "path": "/country/india/visas.html",
-      "before": null,
-      "after": "153e1903098e42b539574acb4a14a6e638b753a469f8477f8d34abe763489c8f"
-    },
-    {
-      "path": "/country/india/healthcare.html",
-      "before": null,
-      "after": "9b65843cebd8145020d1d78b0ee3a5600d5a4c4674396b23d12c17046e8c5675"
-    },
-    {
-      "path": "/country/india/digital-nomad.html",
-      "before": null,
-      "after": "dd53a248bf51f43149fa61493ab7927f7172e4103b1586df9f20e66a0c879107"
-    },
-    {
-      "path": "/country/peru.html",
-      "before": "5056524b8ccfd306d1e915cd82df600d99eb7f064add3bafd1e2b85e4d45c9b3",
-      "after": "06998e8cd60a538bbed4875813fffd8b07fe36ee763ea4877539084ba8691bee"
-    },
-    {
-      "path": "/country/peru/cost-of-living.html",
-      "before": null,
-      "after": "2077dbd12719c844ed30394f4f6d51972120195156af1b7a092b8280f8b4e3ef"
-    },
-    {
-      "path": "/country/peru/retirement.html",
-      "before": null,
-      "after": "275892469c3e2c4548af635da0edded0cfd8960881303ad4d9b95b301de87a7b"
-    },
-    {
-      "path": "/country/peru/visas.html",
-      "before": null,
-      "after": "9f3e2adc7c70e43634c148411968bee7a1eb3bdb93fb832087a8c9e42c8a2a7b"
-    },
-    {
-      "path": "/country/peru/healthcare.html",
-      "before": null,
-      "after": "cbe9617944623e060c511832861fa83b2e44bd4d254a322380a6789b0a0bd734"
-    },
-    {
-      "path": "/country/peru/digital-nomad.html",
-      "before": null,
-      "after": "661009bf424da35ff9210c9660c136543326cf17a3ae56c3137e4b4d2d9ae22b"
-    },
-    {
-      "path": "/country/poland.html",
-      "before": "249a3002cf35d0cd9f759b48cb65a02e4d26acf675d1c66a3b9ba02146aa2e3e",
-      "after": "a4059e58f8b663dfdbb62a35bd5a4df10306ee053be687558f1ac1ec4f128cb9"
-    },
-    {
-      "path": "/country/poland/cost-of-living.html",
-      "before": null,
-      "after": "bd816ab1cdb4ffacbfd330dd076d275b0c8d410a1b041757fdf91e6f2c1c7aba"
-    },
-    {
-      "path": "/country/poland/retirement.html",
-      "before": null,
-      "after": "3fabee18960e6690626545a3c04478dac72ba341490e09f943933bfbdb75ca5c"
-    },
-    {
-      "path": "/country/poland/visas.html",
-      "before": null,
-      "after": "c6fb4f9b338a23e988b5c0e430b12ab256279376e382e04d0aac6b0f0349ff69"
-    },
-    {
-      "path": "/country/poland/healthcare.html",
-      "before": null,
-      "after": "f36c5bda4799bcd3f3dcb5ce57a934bc84b81e080893904938f9f2316d0a4c06"
-    },
-    {
-      "path": "/country/poland/digital-nomad.html",
-      "before": null,
-      "after": "9805f5497e89da67652c6c4e1081029b33a30a60221945a1be67b9452da612c9"
-    },
-    {
-      "path": "/country/romania.html",
-      "before": "05abe19dacd8d13b66146eaf56347afb084c0efaad613b805950917ead453979",
-      "after": "43a6c3c93196013883958dbc2df7bf978ba757cacab5daf0bc87dec8b537e102"
-    },
-    {
-      "path": "/country/romania/cost-of-living.html",
-      "before": null,
-      "after": "7fc33c6de42e6dd903e5b9e74197202fb468c8cef1e78738e6920de2ce1f41ef"
-    },
-    {
-      "path": "/country/romania/retirement.html",
-      "before": null,
-      "after": "e29348bd46fd1d1a18f687f78146bc6c122e3ab249aacf493639526b2fccc879"
-    },
-    {
-      "path": "/country/romania/visas.html",
-      "before": null,
-      "after": "b734ca293c14432eef900da8ea54daeb25cb1f6e25c37fd4e4e529b3e4468d15"
-    },
-    {
-      "path": "/country/romania/healthcare.html",
-      "before": null,
-      "after": "0db6e927c46da765bf9e88f63f09a68317e5104c98a0f231b30897b586858cf3"
-    },
-    {
-      "path": "/country/romania/digital-nomad.html",
+      "path": "/sample-pages/slovenia/1.webp",
       "before": null,
-      "after": "a58f322d32f29447cc4d68ae3e19599ab7ed766cec96c77108590d221bdba04d"
+      "after": "158d62ae9b3908704efc5db0e41660fed1855ead4065f8221587e4694b21adc9"
     },
     {
-      "path": "/country/south-africa.html",
-      "before": "fb82864bd1759b0c1854e0a10b0a2c40ecd715f4bb98584b7057cb7ee34e3ed4",
-      "after": "4b5fb659a158a63070809c96c172e68a302cd517b71313cbbff8662165134359"
-    },
-    {
-      "path": "/country/south-africa/cost-of-living.html",
-      "before": null,
-      "after": "5b34315388d438d815f4b4799c748edf4ebc9a0c0a56899c24a45531f7e6335a"
-    },
-    {
-      "path": "/country/south-africa/retirement.html",
-      "before": null,
-      "after": "62a937a3a5bebd89e363c7db7469237b806996259cd5d2304adb3497e94f6414"
-    },
-    {
-      "path": "/country/south-africa/visas.html",
-      "before": null,
-      "after": "8c1da7871741c142a583dcdec935753f704d9a1f1f9913bfa5a3b813916f3eff"
-    },
-    {
-      "path": "/country/south-africa/healthcare.html",
-      "before": null,
-      "after": "f65ad6709517a30d853c8a9e0a49a7c60e6a1850406ee607d4e17c630b5ab824"
-    },
-    {
-      "path": "/country/south-africa/digital-nomad.html",
-      "before": null,
-      "after": "6ddd20ef72434bc17d1438a23ad3c63f856c4133ad5c676a03ab52b35b22ddb9"
-    },
-    {
-      "path": "/country/south-korea.html",
-      "before": "7841ce52d5a0156021943ef9dd8b3bec2bc91fce54ebf3d1b7ef7159cb55fe10",
-      "after": "5f7ecbc3d17ea07040e2358cf87815708cf7a020190f13bc42b2eca69c36ad70"
-    },
-    {
-      "path": "/country/south-korea/cost-of-living.html",
-      "before": null,
-      "after": "9cb6caa2d198835d757444bc75bec1dc59a1da60ba7c9400a1a3623a80ba2e34"
-    },
-    {
-      "path": "/country/south-korea/retirement.html",
-      "before": null,
-      "after": "8e70c99c8d4657b9f7a977232257272425677a4dd516c517741486f100e92bbc"
-    },
-    {
-      "path": "/country/south-korea/visas.html",
-      "before": null,
-      "after": "297bc19ab636aca94502164a717ae4f4747f76e605e0744727af0675e012bbb1"
-    },
-    {
-      "path": "/country/south-korea/healthcare.html",
-      "before": null,
-      "after": "45b42f2ad6b416ad015fce1d01239e6c2c27650a4c0e78bc611c7ce0a8f97baa"
-    },
-    {
-      "path": "/country/south-korea/digital-nomad.html",
-      "before": null,
-      "after": "a746df20ed2731982a22409e0ed989f79ec442641bf564a52170e1480c4203e4"
-    },
-    {
-      "path": "/country/taiwan.html",
-      "before": "ed11c8bcd6558f1ea492ba30a2e087f3e7d64e4bc0d36e090bffbc1daa33f6d0",
-      "after": "40c28790dc2487f19fa19a093d6f0a3f84c206083f16733ea4d615496f64b1e7"
-    },
-    {
-      "path": "/country/taiwan/cost-of-living.html",
-      "before": null,
-      "after": "6d27455273fdf8c5a4335f8d96af23e5c487a8408e8a2bd04cdb4f62bc9ceca3"
-    },
-    {
-      "path": "/country/taiwan/retirement.html",
+      "path": "/sample-pages/slovenia/2.webp",
       "before": null,
-      "after": "993d044c9e60989071dd8e075c33529f2f45e611e5aa7f2f3385619e3252ee28"
+      "after": "4abf2b116b3468240c30f2bf9ae34770011ee52923bbf6bf3b35ab0b800ebafd"
     },
     {
-      "path": "/country/taiwan/visas.html",
+      "path": "/sample-pages/slovenia/3.webp",
       "before": null,
-      "after": "9d6d52bc941d13ba1870d33290d5d07717714c5a4b79ab7b12cf015164e7c4db"
+      "after": "255ff829d0d7a294f01165c7037277d0d0d653d05634ec670ce212c2caa294d2"
     },
     {
-      "path": "/country/taiwan/healthcare.html",
+      "path": "/sample-pages/slovenia/4.webp",
       "before": null,
-      "after": "f57d6fe666572c54ed25d792808f0a2ca8f999a5eb7b204d310a787d84e497d9"
+      "after": "be4d1bbfdead649715066d3400f18f4a758dd4376544cf266ead1b65d4513e27"
     },
     {
-      "path": "/country/taiwan/digital-nomad.html",
+      "path": "/sample-pages/slovenia/5.webp",
       "before": null,
-      "after": "ae568f85ee90eba2ea88e5133afdb98403f5d5a406ec4f79ef92ca4839127418"
+      "after": "15d8a03651a120a8b9c79d2d8e58c29283899ea49ff377e6d0681112778184e6"
     },
     {
-      "path": "/country/turkey.html",
-      "before": "a3dc646c57da61856cbf5de0736a9b26b9a5a6723cc7b8fbc719788e59cc79cc",
-      "after": "34faedd93232044abbded270d8fdf862e23b64fbe10dfeca85c4affba6d6ff4d"
-    },
-    {
-      "path": "/country/turkey/cost-of-living.html",
-      "before": null,
-      "after": "2b4c73323c18387d7b245277fc2bfa3fe3d347d4acca1f312351a4075bd2f12f"
-    },
-    {
-      "path": "/country/turkey/retirement.html",
-      "before": null,
-      "after": "1d386b098730457df3015c5eb1425abd52a564b418c01f5cfb4236bdec376aa4"
-    },
-    {
-      "path": "/country/turkey/visas.html",
-      "before": null,
-      "after": "dffe1809307b4055a0e85159310d93fd5fc4233071442135bb8744eb0eb6d6e6"
-    },
-    {
-      "path": "/country/turkey/healthcare.html",
-      "before": null,
-      "after": "2097cf571f4e5d55e067dc1d7d255abe70bf3dd88d9ff28351c6b32994e5afa8"
-    },
-    {
-      "path": "/country/turkey/digital-nomad.html",
-      "before": null,
-      "after": "0ea529b1d55d02865a7f39b851147246a83da66fc7cd01aa69822aa967f9bdcb"
-    },
-    {
-      "path": "/country/australia.html",
-      "before": "91ce3a370df72ba955626b633ffd38f615268fb84c890e32463a8e464e34b3ae",
-      "after": "a1d175682a9fae4a7879d619a288335d56870b11e889224717b5f5db1e81132d"
-    },
-    {
-      "path": "/country/australia/cost-of-living.html",
-      "before": null,
-      "after": "d3bfc5b47d604c255804ead8cbad75a1d6d7092bfe36cfc03e29972e1148f966"
-    },
-    {
-      "path": "/country/australia/retirement.html",
-      "before": null,
-      "after": "9840d71d5c826e948b5bf01174ec4ebb0b6780be38f41e8a4c1b5950b48fce3b"
-    },
-    {
-      "path": "/country/australia/visas.html",
-      "before": null,
-      "after": "5f02b4aba0268afb231acd794bd951dbb9070e7b2f6d99cbae16a8333ce14e28"
-    },
-    {
-      "path": "/country/australia/healthcare.html",
-      "before": null,
-      "after": "e46277b9b168c164257b911cc639e85013d4721715b8462aef71df8c56486c01"
-    },
-    {
-      "path": "/country/australia/digital-nomad.html",
-      "before": null,
-      "after": "23b13ce8adc65f83dc2677d19c3cf8ff57ed39a5951a9f1f675e0b8af2a9a774"
-    },
-    {
-      "path": "/country/switzerland.html",
-      "before": "04a893a16c13f07382aed42cae811d41aaa337e1c345518f42855ab0629e39e9",
-      "after": "4163e36687bf2edd6d8794cbfc949e7a24d2913cc1194316d175baa82d4c37d0"
-    },
-    {
-      "path": "/country/switzerland/cost-of-living.html",
-      "before": null,
-      "after": "e0a86109ef093f2751a22fcab5391bf5607d14ee4238941507e995cee9ebf261"
-    },
-    {
-      "path": "/country/switzerland/retirement.html",
+      "path": "/sample-pages/slovenia/6.webp",
       "before": null,
-      "after": "231f47888477d299298f34afcbf5789a7397ce75b902eeb96254d7ae17159333"
+      "after": "436aeb8d100c2827b2d630e3779ff91e2975e009cb231692f92346fbaf68daea"
     },
     {
-      "path": "/country/switzerland/visas.html",
+      "path": "/assets/slovenia-card-v1.webp",
       "before": null,
-      "after": "17db9da4c41836c69566c175b74a95dd27147bcc9e8862415133239fc0111985"
+      "after": "061c6c50db9f19d82924d32f9158e9f4c490d5cb159544553e301b111c3e2631"
     },
     {
-      "path": "/country/switzerland/healthcare.html",
+      "path": "/assets/slovenia-hero-v1.webp",
       "before": null,
-      "after": "71e8d18400eac6be5894dd3156b8f74ddb65a51677385dcefd2f31a455127e42"
+      "after": "da85c2befb12bc4159075d62ece747c8fe9aed3153ea96b76c59a7e42258ca99"
     },
     {
-      "path": "/country/switzerland/digital-nomad.html",
-      "before": null,
-      "after": "db2575a42a39098ce2863c5263dd880640512836710bb12ef0cb3e3c793392f7"
+      "path": "/assets/CountryDossierPdfPage-H99drore.js",
+      "before": "1105a82df78120cd131f83616c45977b83506b2917b564be5bbf3a24177f487f",
+      "after": "89c3728f0d3ce143ee781b199b2e44f034cbb302e38c6da855294e156c2cdd8c",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
     },
     {
-      "path": "/sitemap.xml",
-      "before": "e6555a86a940d326d7f702b77ee60e68a0e38377fd00d46b717b275da12c43a5",
-      "after": "1192acad1585919817ec46895ea46daedbe49e535ce6224666989bb700f39e45"
+      "path": "/assets/DossiersStorefrontPage-B9IsuBho.js",
+      "before": "9ce252cf40a2db69b8097cbef1fa68366f29d3eafc3a682fbeabb0f3067e45be",
+      "after": "2daa0f25cfeb77494553dce47583f8bb73389a46e83b2b8b3b1dd1a67ac44cb9",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
     },
     {
-      "path": "/assets/AppContext-Cp5wZ4-j.js",
-      "before": "9e8df82353f0208a91204efeee1c1b51d52bcc6e918fb85bd9d3ffb44543ed80",
-      "after": "fc1efb9e7f85585ced0bcb83620d697169a7cd5c06353e3a17a449ce06f79a50"
+      "path": "/assets/PortugalOffer-BBEvwggG.js",
+      "before": "c071b0f50bf79771e3f2294a4d440cbb522e74d87c391b4a2eae107e6a547896",
+      "after": "ae875931ecfea7582d5ab035dae20bd68dc675cf2fb3242ebd708d8de5d3159b",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
     },
     {
-      "path": "/assets/CountryDossier-DYQrAJKz.js",
-      "before": "474e6c2351cfa800f837560c91722b77bc23f27156969ed8b3259d54fb4cc3d7",
-      "after": "95ff24985f22f37be0a4c1a0e8c35633ce763749adc90a4a618ec6d302cd2b27"
+      "path": "/assets/index-CgjIZ5UD.js",
+      "before": "0a51aa985b2b0b80a6782ef965e5390417f8fc520993bd95c8492104e32fae2b",
+      "after": "bd2ff11a7a0805bddb894b9bb8a630a7f70fb57a6280e88d818ffe508b9ff8bc",
+      "replace": [
+        [
+          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},singapore:{version:`v1.0`,pages:110,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},",
+          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},singapore:{version:`v1.0`,pages:110,edition:`December 2026`,worksheets:!0},slovenia:{version:`v1.0`,pages:105,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},"
+        ]
+      ]
     }
-  ],
-  "parent": "fbfeb2d17d88f3ca4ebd2800ba51486575fc50a9"
+  ]
 }
