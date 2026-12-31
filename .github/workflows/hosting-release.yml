@@ -2,7 +2,7 @@ name: Protected Firebase public update
 on:
   push:
     branches: [review/recovered-storefront]
-    paths: ['.github/workflows/hosting-release.yml','ops/public-update/request.json','ops/public_release.py','ops/public_probe.mjs','ops/verify_parent.py','ops/test_public_release.py']
+    paths: ['.github/workflows/hosting-release.yml','ops/public-update/request.json','ops/public_release.py','ops/public_probe.mjs','ops/verify_parent.py','ops/test_public_release.py','ops/country_build.py','ops/build_country.mjs','ops/country_probe.mjs']
 permissions: {}
 concurrency:
   group: commerce-production
@@ -11,6 +11,7 @@ jobs:
   parity:
     outputs:
       requested: ${{ steps.intent.outputs.requested }}
+      source: ${{ steps.intent.outputs.source }}
     if: github.repository_id == '1493963818' && github.repository_owner_id == '345673068'
     runs-on: ubuntu-24.04
     permissions:
@@ -29,13 +30,26 @@ jobs:
           PUSH_PARENT: ${{ github.event.before }}
         run: python3 ops/verify_parent.py
       - run: python3 ops/test_public_release.py
+      - name: Compile country candidate without production credentials
+        if: steps.intent.outputs.source == 'true'
+        run: |
+          bash ops/check-release-source.sh
+          npm exec --yes --package=bun@1.3.5 -- bun install --frozen-lockfile --ignore-scripts
+          node ops/build_country.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.intent.outputs.source == 'true'
+        with:
+          name: country-assets
+          path: dist-country/assets
+          if-no-files-found: error
+          retention-days: 1
       - name: Test requested files against the live storefront
         run: |
           if [ "${{ steps.intent.outputs.requested }}" = true ]; then
             python3 ops/public_release.py preview "$RUNNER_TEMP/overlay"
             export OVERLAY="$RUNNER_TEMP/overlay"
           fi
-          cp ops/public_probe.mjs "$RUNNER_TEMP/"
+          cp ops/public_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
           node "$RUNNER_TEMP/public_probe.mjs"
   hosting:
@@ -59,9 +73,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.parity.outputs.source == 'true'
+        with:
+          name: country-assets
+          path: dist-country/assets
       - name: Prepare isolated browser probe
         run: |
-          cp ops/public_probe.mjs "$RUNNER_TEMP/"
+          cp ops/public_probe.mjs ops/country_probe.mjs "$RUNNER_TEMP/"
           npm install --prefix "$RUNNER_TEMP" --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
       - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
         id: auth

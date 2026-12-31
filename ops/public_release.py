@@ -1,5 +1,6 @@
 """Apply reviewed public file changes on top of an exact Firebase Hosting version."""
 import gzip
+import country_build as cb
 import topic_release as topics
 import hashlib
 import json
@@ -20,7 +21,7 @@ sha = lambda data: hashlib.sha256(data).hexdigest()
 
 def fetch(path, fresh=False):
     # Firebase serves these two stored HTML files at clean URLs. Keep redirects disabled.
-    if path in topics.pages or path in {"/country/"+i+".html" for i in topics.ids} or path in ("/plan/thailand.html", "/dossier/thailand.html"):
+    if path in cb.ROUTES or path in topics.pages or path in {"/country/"+i+".html" for i in topics.ids} or path in ("/plan/thailand.html", "/dossier/thailand.html"):
         path = path[:-5]
     if fresh:
         path += '?rf_verify=' + str(time.time_ns())
@@ -57,6 +58,8 @@ PUBLIC_ART = {
 def prepare(spec):
     require(spec['mode'] in ('verify', 'publish'), 'Unknown mode')
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
+    if spec.get('scope')==cb.SCOPE:
+        return cb.prepare(spec, fetch)
     if spec.get('scope')=='topics-batch':
         original={}
         def get(p):
@@ -109,8 +112,9 @@ def prepare(spec):
     return changes
 
 
-def plan(original, changes, additions=frozenset()):
-    require(additions <= (PUBLIC_ART.keys() | topics.pages) and additions <= changes.keys()
+def plan(original, changes, additions=frozenset(), built=frozenset()):
+    require(all(cb.ASSET.fullmatch(p) for p in built), "Invalid built asset")
+    require(additions <= (PUBLIC_ART.keys() | topics.pages | built) and additions <= changes.keys()
             and not additions.intersection(original), 'Unexpected new file or collision')
     require({'/index.html', '/sitemap.xml', *(changes.keys() - additions)} <= original.keys(), 'Missing baseline file')
     files = original.copy()
@@ -164,7 +168,16 @@ def deploy(spec, changes):
             require(sha(fetch(base+'/')) == prior[primary], 'Distinct overview content '+base)
             planned[alias] = changes[primary]
         print('Validated ten matching overview pairs',flush=True)
-    files, uploads = plan(original, planned, {e['path'] for e in spec['changes'] if e['before'] is None})
+    built = set()
+    if spec.get('scope') == cb.SCOPE:
+        built = set(spec['buildHashes'])
+        require(built - changes.keys() <= original.keys(), 'Missing shared assets')
+        for path in cb.ROUTES:
+            alias = path[:-5]+'/index.html'
+            if alias in original:
+                require(fetch(path[:-5]+'/') == fetch(path), 'Distinct alias '+alias)
+                planned[alias] = changes[path]
+    files, uploads = plan(original, planned, {e['path'] for e in spec['changes'] if e['before'] is None}, built)
     print('Baseline', old, len(files), 'files', flush=True)
     if spec['mode'] == 'verify':
         print('Verified only. No deployment.')
@@ -192,6 +205,9 @@ def deploy(spec, changes):
             require(api.current() == new, 'Unexpected release')
             try:
                 check_live(changes, previous, deadline)
+                if spec.get('scope') == cb.SCOPE:
+                    for alias in planned.keys()-changes.keys():
+                        require(fetch(alias[:-10])==planned[alias], 'Alias drift '+alias)
                 if spec.get('overviewAliases'):
                     for country in topics.ids:
                         base = '/country/'+country
@@ -216,7 +232,10 @@ if __name__ == '__main__':
     if sys.argv[1] == 'preview':
         folder = Path(sys.argv[2])
         folder.mkdir(parents=True, exist_ok=False)
-        for path, data in prepare(spec).items():
+        changes = prepare(spec)
+        if spec.get('scope') == cb.SCOPE:
+            changes.update(cb.assets(Path('dist-country')))
+        for path, data in changes.items():
             target = folder / path[1:]
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)

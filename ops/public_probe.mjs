@@ -120,7 +120,25 @@ const sgGallery=siGallery||artPaths.includes("/sample-pages/singapore/1.webp")
 const chileGallery=sgGallery||chileArt||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/chile/1.webp')
 const withParaguay=chileGallery||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
 const paths=new Set(process.env.OVERLAY ? JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path) : [])
+const sourceRelease=readFileSync('ops/public-update/request.json','utf8')
+const sourceSpec=JSON.parse(sourceRelease)
+const sourceMode=sourceSpec.scope==='country-source'
+if(sourceMode)await import('./country_probe.mjs')
+// All emitted assets are checked by digest. Exercise the four HTML entries
+// in country_probe in addition to the normal storefront checks.
 const pending=new Set(paths)
+if(sourceMode){
+ for(const path of paths){
+   if(path.endsWith('.html')) {
+     // country_probe explicitly visits each route and checks its entry.
+     assert(['/country/ireland.html','/compare.html','/fire-calculator.html','/explore.html'].includes(path))
+   }else{
+     const bytes=readFileSync(process.env.OVERLAY+path)
+     assert.equal(createHash('sha256').update(bytes).digest('hex'),sourceSpec.buildHashes[path])
+   }
+   pending.delete(path)
+ }
+}
 const b=await chromium.launch({channel:'chrome'})
 try{
  for(const width of [360,390,768,1366]){

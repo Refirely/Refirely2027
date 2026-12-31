@@ -130,5 +130,32 @@ class Release(unittest.TestCase):
         for bad in [dict(path='/../private.js'),dict(before='stale'),dict(after='wrong'),dict(replace=[['missing','x']])]:
             with self.assertRaises(RuntimeError): p.prepare(dict(spec,changes=[dict(entry,**bad)]))
 
+class CountrySource(unittest.TestCase):
+    def test_source_addition_is_scoped(self):
+        asset = '/assets/index-1234Abcd.js'
+        files, _ = p.plan(original,{asset:b'new'},{asset},{asset})
+        self.assertEqual(files[path],original[path])
+        for forbidden in ['/private.pdf','/assets/../index-1234Abcd.js','/assets/file.map','/assets/file.js']:
+            with self.assertRaises(RuntimeError):
+                p.plan(original,{forbidden:b'bad'},{forbidden},{forbidden})
+        with self.assertRaises(RuntimeError):
+            p.plan(files,{asset:b'changed'},{asset},{asset})
+
+    def test_source_manifest_drift(self):
+        with patch.object(p.cb,'assets',return_value={'/assets/a-1234Abcd.js':b'new'}):
+            with self.assertRaisesRegex(ValueError,'hashes'):
+                p.cb.prepare({'buildHashes':{}},Mock())
+            with self.assertRaisesRegex(ValueError,'paths'):
+                p.cb.prepare({'buildHashes':{'/assets/a-1234Abcd.js':p.sha(b'new')},'changes':[]},Mock())
+
+    def test_source_artifact_rejects_private_files(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as folder:
+            root=p.Path(folder)
+            (root/'assets').mkdir()
+            (root/'assets/guide-1234Abcd.js').write_bytes(b'%PDF-1.6')
+            with self.assertRaises(ValueError):
+                p.cb.assets(root)
+
 if __name__ == '__main__':
     unittest.main()
