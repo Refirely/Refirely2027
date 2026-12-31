@@ -1,0 +1,2169 @@
+{
+  "/visa-check/au-to-id": {
+    "/country/indonesia": "Indonesia living costs and healthcare",
+    "/dossier/indonesia": "Indonesia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-id": "India to Indonesia Visa",
+    "/visa-check/us-to-id": "United States to Indonesia Visa"
+  },
+  "/visa-check/au-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/au-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/ca-to-cr": {
+    "/country/costa-rica": "Costa Rica living costs and healthcare",
+    "/dossier/costa-rica": "Costa Rica guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa"
+  },
+  "/visa-check/ca-to-mx": {
+    "/country/mexico": "Mexico living costs and healthcare",
+    "/dossier/mexico": "Mexico guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa"
+  },
+  "/visa-check/ca-to-pt": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa"
+  },
+  "/visa-check/ca-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/cn-to-fr-diplomatic": {
+    "/country/france": "France living costs and healthcare",
+    "/dossier/france": "France guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-fr": "India to France Visa",
+    "/visa-check/in-to-fr-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to France Visa",
+    "/visa-check/us-to-fr": "United States to France Visa"
+  },
+  "/visa-check/cn-to-mx-us-visa": {
+    "/country/mexico": "Mexico living costs and healthcare",
+    "/dossier/mexico": "Mexico guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa"
+  },
+  "/visa-check/gb-to-au": {
+    "/country/australia": "Australia living costs and healthcare",
+    "/dossier/australia": "Australia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-au": "India to Australia Visa",
+    "/visa-check/us-to-au": "United States to Australia Visa"
+  },
+  "/visa-check/gb-to-cr": {
+    "/country/costa-rica": "Costa Rica living costs and healthcare",
+    "/dossier/costa-rica": "Costa Rica guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa"
+  },
+  "/visa-check/gb-to-es": {
+    "/country/spain": "Spain living costs and healthcare",
+    "/dossier/spain": "Spain guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-es": "India to Spain Visa",
+    "/visa-check/us-to-es": "United States to Spain Visa"
+  },
+  "/visa-check/gb-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/gb-to-my": {
+    "/country/malaysia": "Malaysia living costs and healthcare",
+    "/dossier/malaysia": "Malaysia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-my": "India to Malaysia Visa",
+    "/visa-check/us-to-my": "United States to Malaysia Visa"
+  },
+  "/visa-check/gb-to-pt": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa"
+  },
+  "/visa-check/gb-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/in-to-ae": {
+    "/country/united-arab-emirates": "United Arab Emirates living costs and healthcare",
+    "/dossier/united-arab-emirates": "United Arab Emirates guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ae-official": "India (Official Passport (White – Type S)) to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-us-visa": "India to United Arab Emirates Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-ae": "United States to United Arab Emirates Visa"
+  },
+  "/visa-check/in-to-ae-official": {
+    "/country/united-arab-emirates": "United Arab Emirates living costs and healthcare",
+    "/dossier/united-arab-emirates": "United Arab Emirates guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ae": "India to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-us-visa": "India to United Arab Emirates Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-ae": "United States to United Arab Emirates Visa"
+  },
+  "/visa-check/in-to-ae-us-visa": {
+    "/country/united-arab-emirates": "United Arab Emirates living costs and healthcare",
+    "/dossier/united-arab-emirates": "United Arab Emirates guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ae": "India to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-official": "India (Official Passport (White – Type S)) to United Arab Emirates Visa",
+    "/visa-check/us-to-ae": "United States to United Arab Emirates Visa"
+  },
+  "/visa-check/in-to-au": {
+    "/country/australia": "Australia living costs and healthcare",
+    "/dossier/australia": "Australia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-au": "United Kingdom to Australia Visa",
+    "/visa-check/us-to-au": "United States to Australia Visa"
+  },
+  "/visa-check/in-to-ca": {
+    "/country/canada": "Canada living costs and healthcare",
+    "/dossier/canada": "Canada guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-ch": {
+    "/country/switzerland": "Switzerland living costs and healthcare",
+    "/dossier/switzerland": "Switzerland guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-co-us-visa": {
+    "/country/colombia": "Colombia living costs and healthcare",
+    "/dossier/colombia": "Colombia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/us-to-co": "United States to Colombia Visa"
+  },
+  "/visa-check/in-to-cr": {
+    "/country/costa-rica": "Costa Rica living costs and healthcare",
+    "/dossier/costa-rica": "Costa Rica guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa"
+  },
+  "/visa-check/in-to-cr-us-visa": {
+    "/country/costa-rica": "Costa Rica living costs and healthcare",
+    "/dossier/costa-rica": "Costa Rica guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa"
+  },
+  "/visa-check/in-to-cy-schengen-visa": {
+    "/country/cyprus": "Cyprus living costs and healthcare",
+    "/dossier/cyprus": "Cyprus guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-de": {
+    "/country/germany": "Germany living costs and healthcare",
+    "/dossier/germany": "Germany guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-de-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Germany Visa",
+    "/visa-check/tr-to-de-special": "Turkey (Special Passport (Green – Hususi Damgalı)) to Germany Visa",
+    "/visa-check/us-to-de": "United States to Germany Visa"
+  },
+  "/visa-check/in-to-de-diplomatic": {
+    "/country/germany": "Germany living costs and healthcare",
+    "/dossier/germany": "Germany guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-de": "India to Germany Visa",
+    "/visa-check/tr-to-de-special": "Turkey (Special Passport (Green – Hususi Damgalı)) to Germany Visa",
+    "/visa-check/us-to-de": "United States to Germany Visa"
+  },
+  "/visa-check/in-to-es": {
+    "/country/spain": "Spain living costs and healthcare",
+    "/dossier/spain": "Spain guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-es": "United Kingdom to Spain Visa",
+    "/visa-check/us-to-es": "United States to Spain Visa"
+  },
+  "/visa-check/in-to-fr": {
+    "/country/france": "France living costs and healthcare",
+    "/dossier/france": "France guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/cn-to-fr-diplomatic": "China (Diplomatic Passport (Bright Red)) to France Visa",
+    "/visa-check/in-to-fr-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to France Visa",
+    "/visa-check/us-to-fr": "United States to France Visa"
+  },
+  "/visa-check/in-to-fr-diplomatic": {
+    "/country/france": "France living costs and healthcare",
+    "/dossier/france": "France guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/cn-to-fr-diplomatic": "China (Diplomatic Passport (Bright Red)) to France Visa",
+    "/visa-check/in-to-fr": "India to France Visa",
+    "/visa-check/us-to-fr": "United States to France Visa"
+  },
+  "/visa-check/in-to-gb": {
+    "/country/united-kingdom": "United Kingdom living costs and healthcare",
+    "/dossier/united-kingdom": "United Kingdom guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/us-to-gb": "United States to United Kingdom Visa"
+  },
+  "/visa-check/in-to-ge": {
+    "/country/georgia": "Georgia living costs and healthcare",
+    "/dossier/georgia": "Georgia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ge-schengen-visa": "India to Georgia Visa with Schengen Visa"
+  },
+  "/visa-check/in-to-ge-schengen-visa": {
+    "/country/georgia": "Georgia living costs and healthcare",
+    "/dossier/georgia": "Georgia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ge": "India to Georgia Visa"
+  },
+  "/visa-check/in-to-gr": {
+    "/country/greece": "Greece living costs and healthcare",
+    "/dossier/greece": "Greece guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/us-to-gr": "United States to Greece Visa"
+  },
+  "/visa-check/in-to-id": {
+    "/country/indonesia": "Indonesia living costs and healthcare",
+    "/dossier/indonesia": "Indonesia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-id": "Australia to Indonesia Visa",
+    "/visa-check/us-to-id": "United States to Indonesia Visa"
+  },
+  "/visa-check/in-to-it": {
+    "/country/italy": "Italy living costs and healthcare",
+    "/dossier/italy": "Italy guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/us-to-it": "United States to Italy Visa"
+  },
+  "/visa-check/in-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/in-to-jp-diplomatic": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/in-to-lk": {
+    "/country/sri-lanka": "Sri Lanka living costs and healthcare",
+    "/dossier/sri-lanka": "Sri Lanka guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-mv": {
+    "/country/maldives": "Maldives living costs and healthcare",
+    "/dossier/maldives": "Maldives guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-mx-us-visa": {
+    "/country/mexico": "Mexico living costs and healthcare",
+    "/dossier/mexico": "Mexico guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa"
+  },
+  "/visa-check/in-to-my": {
+    "/country/malaysia": "Malaysia living costs and healthcare",
+    "/dossier/malaysia": "Malaysia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-my": "United Kingdom to Malaysia Visa",
+    "/visa-check/us-to-my": "United States to Malaysia Visa"
+  },
+  "/visa-check/in-to-pa": {
+    "/country/panama": "Panama living costs and healthcare",
+    "/dossier/panama": "Panama guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-pa-us-visa": "India to Panama Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-pa": "United States to Panama Visa"
+  },
+  "/visa-check/in-to-pa-us-visa": {
+    "/country/panama": "Panama living costs and healthcare",
+    "/dossier/panama": "Panama guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-pa": "India to Panama Visa",
+    "/visa-check/us-to-pa": "United States to Panama Visa"
+  },
+  "/visa-check/in-to-ph-us-visa": {
+    "/country/philippines": "Philippines living costs and healthcare",
+    "/dossier/philippines": "Philippines guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-pt": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa"
+  },
+  "/visa-check/in-to-pt-diplomatic": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa"
+  },
+  "/visa-check/in-to-pt-official": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa"
+  },
+  "/visa-check/in-to-rs-schengen-visa": {
+    "/country/serbia": "Serbia living costs and healthcare",
+    "/dossier/serbia": "Serbia guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-sg": {
+    "/country/singapore": "Singapore living costs and healthcare",
+    "/dossier/singapore": "Singapore guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-sg-official": "India (Official Passport (White – Type S)) to Singapore Visa"
+  },
+  "/visa-check/in-to-sg-official": {
+    "/country/singapore": "Singapore living costs and healthcare",
+    "/dossier/singapore": "Singapore guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-sg": "India to Singapore Visa"
+  },
+  "/visa-check/in-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/in-to-tr": {
+    "/country/turkey": "Turkey (Turkiye) living costs and healthcare",
+    "/dossier/turkey": "Turkey (Turkiye) guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-tr-us-visa": "India to Turkey Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/in-to-tr-us-visa": {
+    "/country/turkey": "Turkey (Turkiye) living costs and healthcare",
+    "/dossier/turkey": "Turkey (Turkiye) guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-tr": "India to Turkey Visa"
+  },
+  "/visa-check/in-to-us": {
+    "/country/united-states": "United States living costs and healthcare",
+    "/dossier/united-states": "United States guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/in-to-vn": {
+    "/country/vietnam": "Vietnam living costs and healthcare",
+    "/dossier/vietnam": "Vietnam guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/us-to-vn": "United States to Vietnam Visa"
+  },
+  "/visa-check/ph-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/ph-to-mx-us-visa": {
+    "/country/mexico": "Mexico living costs and healthcare",
+    "/dossier/mexico": "Mexico guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa"
+  },
+  "/visa-check/ph-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/sg-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa"
+  },
+  "/visa-check/sg-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa"
+  },
+  "/visa-check/tr-to-de-special": {
+    "/country/germany": "Germany living costs and healthcare",
+    "/dossier/germany": "Germany guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-de": "India to Germany Visa",
+    "/visa-check/in-to-de-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Germany Visa",
+    "/visa-check/us-to-de": "United States to Germany Visa"
+  },
+  "/visa-check/us-to-ae": {
+    "/country/united-arab-emirates": "United Arab Emirates living costs and healthcare",
+    "/dossier/united-arab-emirates": "United Arab Emirates guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-ae": "India to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-official": "India (Official Passport (White – Type S)) to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-us-visa": "India to United Arab Emirates Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/us-to-au": {
+    "/country/australia": "Australia living costs and healthcare",
+    "/dossier/australia": "Australia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-au": "United Kingdom to Australia Visa",
+    "/visa-check/in-to-au": "India to Australia Visa"
+  },
+  "/visa-check/us-to-co": {
+    "/country/colombia": "Colombia living costs and healthcare",
+    "/dossier/colombia": "Colombia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-co-us-visa": "India to Colombia Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/us-to-cr": {
+    "/country/costa-rica": "Costa Rica living costs and healthcare",
+    "/dossier/costa-rica": "Costa Rica guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/us-to-de": {
+    "/country/germany": "Germany living costs and healthcare",
+    "/dossier/germany": "Germany guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-de": "India to Germany Visa",
+    "/visa-check/in-to-de-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Germany Visa",
+    "/visa-check/tr-to-de-special": "Turkey (Special Passport (Green – Hususi Damgalı)) to Germany Visa"
+  },
+  "/visa-check/us-to-ec": {
+    "/country/ecuador": "Ecuador living costs and healthcare",
+    "/dossier/ecuador": "Ecuador guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/us-to-es": {
+    "/country/spain": "Spain living costs and healthcare",
+    "/dossier/spain": "Spain guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-es": "United Kingdom to Spain Visa",
+    "/visa-check/in-to-es": "India to Spain Visa"
+  },
+  "/visa-check/us-to-fr": {
+    "/country/france": "France living costs and healthcare",
+    "/dossier/france": "France guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/cn-to-fr-diplomatic": "China (Diplomatic Passport (Bright Red)) to France Visa",
+    "/visa-check/in-to-fr": "India to France Visa",
+    "/visa-check/in-to-fr-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to France Visa"
+  },
+  "/visa-check/us-to-gb": {
+    "/country/united-kingdom": "United Kingdom living costs and healthcare",
+    "/dossier/united-kingdom": "United Kingdom guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-gb": "India to United Kingdom Visa"
+  },
+  "/visa-check/us-to-gr": {
+    "/country/greece": "Greece living costs and healthcare",
+    "/dossier/greece": "Greece guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-gr": "India to Greece Visa"
+  },
+  "/visa-check/us-to-hr": {
+    "/country/croatia": "Croatia living costs and healthcare",
+    "/dossier/croatia": "Croatia guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/us-to-id": {
+    "/country/indonesia": "Indonesia living costs and healthcare",
+    "/dossier/indonesia": "Indonesia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-id": "Australia to Indonesia Visa",
+    "/visa-check/in-to-id": "India to Indonesia Visa"
+  },
+  "/visa-check/us-to-it": {
+    "/country/italy": "Italy living costs and healthcare",
+    "/dossier/italy": "Italy guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-it": "India to Italy Visa"
+  },
+  "/visa-check/us-to-jp": {
+    "/country/japan": "Japan living costs and healthcare",
+    "/dossier/japan": "Japan guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa"
+  },
+  "/visa-check/us-to-mx": {
+    "/country/mexico": "Mexico living costs and healthcare",
+    "/dossier/mexico": "Mexico guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/us-to-my": {
+    "/country/malaysia": "Malaysia living costs and healthcare",
+    "/dossier/malaysia": "Malaysia guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/gb-to-my": "United Kingdom to Malaysia Visa",
+    "/visa-check/in-to-my": "India to Malaysia Visa"
+  },
+  "/visa-check/us-to-pa": {
+    "/country/panama": "Panama living costs and healthcare",
+    "/dossier/panama": "Panama guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-pa": "India to Panama Visa",
+    "/visa-check/in-to-pa-us-visa": "India to Panama Visa with U.S. Visa (B1/B2)"
+  },
+  "/visa-check/us-to-pt": {
+    "/country/portugal": "Portugal living costs and healthcare",
+    "/dossier/portugal": "Portugal guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa"
+  },
+  "/visa-check/us-to-th": {
+    "/country/thailand": "Thailand living costs and healthcare",
+    "/dossier/thailand": "Thailand guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa"
+  },
+  "/visa-check/us-to-uy": {
+    "/country/uruguay": "Uruguay living costs and healthcare",
+    "/dossier/uruguay": "Uruguay guide options",
+    "/visa-check": "Check another passport"
+  },
+  "/visa-check/us-to-vn": {
+    "/country/vietnam": "Vietnam living costs and healthcare",
+    "/dossier/vietnam": "Vietnam guide options",
+    "/visa-check": "Check another passport",
+    "/visa-check/in-to-vn": "India to Vietnam Visa"
+  },
+  "/country/indonesia": {
+    "/visa-check/au-to-id": "Australia to Indonesia Visa",
+    "/visa-check/in-to-id": "India to Indonesia Visa",
+    "/visa-check/us-to-id": "United States to Indonesia Visa",
+    "/guides/indonesia-rent-tradeoffs": "Indonesia rent calculator",
+    "/dossier/indonesia": "Indonesia dossier options"
+  },
+  "/dossier/indonesia": {
+    "/visa-check/au-to-id": "Australia to Indonesia Visa",
+    "/visa-check/in-to-id": "India to Indonesia Visa",
+    "/visa-check/us-to-id": "United States to Indonesia Visa",
+    "/guides/indonesia-rent-tradeoffs": "Indonesia rent calculator",
+    "/country/indonesia": "Explore life in Indonesia"
+  },
+  "/country/japan": {
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa",
+    "/dossier/japan": "Japan dossier options"
+  },
+  "/dossier/japan": {
+    "/visa-check/au-to-jp": "Australia to Japan Visa",
+    "/visa-check/gb-to-jp": "United Kingdom to Japan Visa",
+    "/visa-check/in-to-jp": "India to Japan Visa",
+    "/visa-check/in-to-jp-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Japan Visa",
+    "/visa-check/ph-to-jp": "Philippines to Japan Visa",
+    "/visa-check/sg-to-jp": "Singapore to Japan Visa",
+    "/visa-check/us-to-jp": "United States to Japan Visa",
+    "/country/japan": "Explore life in Japan"
+  },
+  "/country/thailand": {
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa",
+    "/guides/thailand-rent-tradeoffs": "Thailand rent calculator",
+    "/dossier/thailand": "Thailand dossier options"
+  },
+  "/dossier/thailand": {
+    "/visa-check/au-to-th": "Australia to Thailand Visa",
+    "/visa-check/ca-to-th": "Canada to Thailand Visa",
+    "/visa-check/gb-to-th": "United Kingdom to Thailand Visa",
+    "/visa-check/in-to-th": "India to Thailand Visa",
+    "/visa-check/ph-to-th": "Philippines to Thailand Visa",
+    "/visa-check/sg-to-th": "Singapore to Thailand Visa",
+    "/visa-check/us-to-th": "United States to Thailand Visa",
+    "/guides/thailand-rent-tradeoffs": "Thailand rent calculator",
+    "/country/thailand": "Explore life in Thailand"
+  },
+  "/country/costa-rica": {
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa",
+    "/dossier/costa-rica": "Costa Rica dossier options"
+  },
+  "/dossier/costa-rica": {
+    "/visa-check/ca-to-cr": "Canada to Costa Rica Visa",
+    "/visa-check/gb-to-cr": "United Kingdom to Costa Rica Visa",
+    "/visa-check/in-to-cr": "India to Costa Rica Visa",
+    "/visa-check/in-to-cr-us-visa": "India to Costa Rica Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-cr": "United States to Costa Rica Visa",
+    "/country/costa-rica": "Explore life in Costa Rica"
+  },
+  "/country/mexico": {
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa",
+    "/guides/mexico-rent-tradeoffs": "Mexico rent calculator",
+    "/dossier/mexico": "Mexico dossier options"
+  },
+  "/dossier/mexico": {
+    "/visa-check/ca-to-mx": "Canada to Mexico Visa",
+    "/visa-check/cn-to-mx-us-visa": "China to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/in-to-mx-us-visa": "India to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/ph-to-mx-us-visa": "Philippines to Mexico Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-mx": "United States to Mexico Visa",
+    "/guides/mexico-rent-tradeoffs": "Mexico rent calculator",
+    "/country/mexico": "Explore life in Mexico"
+  },
+  "/country/portugal": {
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa",
+    "/guides/portugal-rent-tradeoffs": "Portugal rent calculator",
+    "/dossier/portugal": "Portugal dossier options"
+  },
+  "/dossier/portugal": {
+    "/visa-check/ca-to-pt": "Canada to Portugal Visa",
+    "/visa-check/gb-to-pt": "United Kingdom to Portugal Visa",
+    "/visa-check/in-to-pt": "India to Portugal Visa",
+    "/visa-check/in-to-pt-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Portugal Visa",
+    "/visa-check/in-to-pt-official": "India (Official Passport (White – Type S)) to Portugal Visa",
+    "/visa-check/us-to-pt": "United States to Portugal Visa",
+    "/guides/portugal-rent-tradeoffs": "Portugal rent calculator",
+    "/country/portugal": "Explore life in Portugal"
+  },
+  "/country/france": {
+    "/visa-check/cn-to-fr-diplomatic": "China (Diplomatic Passport (Bright Red)) to France Visa",
+    "/visa-check/in-to-fr": "India to France Visa",
+    "/visa-check/in-to-fr-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to France Visa",
+    "/visa-check/us-to-fr": "United States to France Visa",
+    "/guides/france-rent-tradeoffs": "France rent calculator",
+    "/dossier/france": "France dossier options"
+  },
+  "/dossier/france": {
+    "/visa-check/cn-to-fr-diplomatic": "China (Diplomatic Passport (Bright Red)) to France Visa",
+    "/visa-check/in-to-fr": "India to France Visa",
+    "/visa-check/in-to-fr-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to France Visa",
+    "/visa-check/us-to-fr": "United States to France Visa",
+    "/guides/france-rent-tradeoffs": "France rent calculator",
+    "/country/france": "Explore life in France"
+  },
+  "/country/australia": {
+    "/visa-check/gb-to-au": "United Kingdom to Australia Visa",
+    "/visa-check/in-to-au": "India to Australia Visa",
+    "/visa-check/us-to-au": "United States to Australia Visa",
+    "/dossier/australia": "Australia dossier options"
+  },
+  "/dossier/australia": {
+    "/visa-check/gb-to-au": "United Kingdom to Australia Visa",
+    "/visa-check/in-to-au": "India to Australia Visa",
+    "/visa-check/us-to-au": "United States to Australia Visa",
+    "/country/australia": "Explore life in Australia"
+  },
+  "/country/spain": {
+    "/visa-check/gb-to-es": "United Kingdom to Spain Visa",
+    "/visa-check/in-to-es": "India to Spain Visa",
+    "/visa-check/us-to-es": "United States to Spain Visa",
+    "/guides/spain-rent-tradeoffs": "Spain rent calculator",
+    "/dossier/spain": "Spain dossier options"
+  },
+  "/dossier/spain": {
+    "/visa-check/gb-to-es": "United Kingdom to Spain Visa",
+    "/visa-check/in-to-es": "India to Spain Visa",
+    "/visa-check/us-to-es": "United States to Spain Visa",
+    "/guides/spain-rent-tradeoffs": "Spain rent calculator",
+    "/country/spain": "Explore life in Spain"
+  },
+  "/country/malaysia": {
+    "/visa-check/gb-to-my": "United Kingdom to Malaysia Visa",
+    "/visa-check/in-to-my": "India to Malaysia Visa",
+    "/visa-check/us-to-my": "United States to Malaysia Visa",
+    "/guides/malaysia-rent-tradeoffs": "Malaysia rent calculator",
+    "/dossier/malaysia": "Malaysia dossier options"
+  },
+  "/dossier/malaysia": {
+    "/visa-check/gb-to-my": "United Kingdom to Malaysia Visa",
+    "/visa-check/in-to-my": "India to Malaysia Visa",
+    "/visa-check/us-to-my": "United States to Malaysia Visa",
+    "/guides/malaysia-rent-tradeoffs": "Malaysia rent calculator",
+    "/country/malaysia": "Explore life in Malaysia"
+  },
+  "/country/united-arab-emirates": {
+    "/visa-check/in-to-ae": "India to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-official": "India (Official Passport (White – Type S)) to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-us-visa": "India to United Arab Emirates Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-ae": "United States to United Arab Emirates Visa",
+    "/dossier/united-arab-emirates": "United Arab Emirates dossier options"
+  },
+  "/dossier/united-arab-emirates": {
+    "/visa-check/in-to-ae": "India to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-official": "India (Official Passport (White – Type S)) to United Arab Emirates Visa",
+    "/visa-check/in-to-ae-us-visa": "India to United Arab Emirates Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-ae": "United States to United Arab Emirates Visa",
+    "/country/united-arab-emirates": "Explore life in United Arab Emirates"
+  },
+  "/country/canada": {
+    "/visa-check/in-to-ca": "India to Canada Visa",
+    "/dossier/canada": "Canada dossier options"
+  },
+  "/dossier/canada": {
+    "/visa-check/in-to-ca": "India to Canada Visa",
+    "/country/canada": "Explore life in Canada"
+  },
+  "/country/switzerland": {
+    "/visa-check/in-to-ch": "India to Switzerland Visa",
+    "/dossier/switzerland": "Switzerland dossier options"
+  },
+  "/dossier/switzerland": {
+    "/visa-check/in-to-ch": "India to Switzerland Visa",
+    "/country/switzerland": "Explore life in Switzerland"
+  },
+  "/country/colombia": {
+    "/visa-check/in-to-co-us-visa": "India to Colombia Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-co": "United States to Colombia Visa",
+    "/guides/colombia-rent-tradeoffs": "Colombia rent calculator",
+    "/dossier/colombia": "Colombia dossier options"
+  },
+  "/dossier/colombia": {
+    "/visa-check/in-to-co-us-visa": "India to Colombia Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-co": "United States to Colombia Visa",
+    "/guides/colombia-rent-tradeoffs": "Colombia rent calculator",
+    "/country/colombia": "Explore life in Colombia"
+  },
+  "/country/cyprus": {
+    "/visa-check/in-to-cy-schengen-visa": "India to Cyprus Visa with Schengen Visa",
+    "/dossier/cyprus": "Cyprus dossier options"
+  },
+  "/dossier/cyprus": {
+    "/visa-check/in-to-cy-schengen-visa": "India to Cyprus Visa with Schengen Visa",
+    "/country/cyprus": "Explore life in Cyprus"
+  },
+  "/country/germany": {
+    "/visa-check/in-to-de": "India to Germany Visa",
+    "/visa-check/in-to-de-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Germany Visa",
+    "/visa-check/tr-to-de-special": "Turkey (Special Passport (Green – Hususi Damgalı)) to Germany Visa",
+    "/visa-check/us-to-de": "United States to Germany Visa",
+    "/dossier/germany": "Germany dossier options"
+  },
+  "/dossier/germany": {
+    "/visa-check/in-to-de": "India to Germany Visa",
+    "/visa-check/in-to-de-diplomatic": "India (Diplomatic Passport (Maroon – Type D)) to Germany Visa",
+    "/visa-check/tr-to-de-special": "Turkey (Special Passport (Green – Hususi Damgalı)) to Germany Visa",
+    "/visa-check/us-to-de": "United States to Germany Visa",
+    "/country/germany": "Explore life in Germany"
+  },
+  "/country/united-kingdom": {
+    "/visa-check/in-to-gb": "India to United Kingdom Visa",
+    "/visa-check/us-to-gb": "United States to United Kingdom Visa",
+    "/dossier/united-kingdom": "United Kingdom dossier options"
+  },
+  "/dossier/united-kingdom": {
+    "/visa-check/in-to-gb": "India to United Kingdom Visa",
+    "/visa-check/us-to-gb": "United States to United Kingdom Visa",
+    "/country/united-kingdom": "Explore life in United Kingdom"
+  },
+  "/country/georgia": {
+    "/visa-check/in-to-ge": "India to Georgia Visa",
+    "/visa-check/in-to-ge-schengen-visa": "India to Georgia Visa with Schengen Visa",
+    "/dossier/georgia": "Georgia dossier options"
+  },
+  "/dossier/georgia": {
+    "/visa-check/in-to-ge": "India to Georgia Visa",
+    "/visa-check/in-to-ge-schengen-visa": "India to Georgia Visa with Schengen Visa",
+    "/country/georgia": "Explore life in Georgia"
+  },
+  "/country/greece": {
+    "/visa-check/in-to-gr": "India to Greece Visa",
+    "/visa-check/us-to-gr": "United States to Greece Visa",
+    "/guides/greece-rent-tradeoffs": "Greece rent calculator",
+    "/dossier/greece": "Greece dossier options"
+  },
+  "/dossier/greece": {
+    "/visa-check/in-to-gr": "India to Greece Visa",
+    "/visa-check/us-to-gr": "United States to Greece Visa",
+    "/guides/greece-rent-tradeoffs": "Greece rent calculator",
+    "/country/greece": "Explore life in Greece"
+  },
+  "/country/italy": {
+    "/visa-check/in-to-it": "India to Italy Visa",
+    "/visa-check/us-to-it": "United States to Italy Visa",
+    "/guides/italy-rent-tradeoffs": "Italy rent calculator",
+    "/dossier/italy": "Italy dossier options"
+  },
+  "/dossier/italy": {
+    "/visa-check/in-to-it": "India to Italy Visa",
+    "/visa-check/us-to-it": "United States to Italy Visa",
+    "/guides/italy-rent-tradeoffs": "Italy rent calculator",
+    "/country/italy": "Explore life in Italy"
+  },
+  "/country/sri-lanka": {
+    "/visa-check/in-to-lk": "India to Sri Lanka Visa",
+    "/dossier/sri-lanka": "Sri Lanka dossier options"
+  },
+  "/dossier/sri-lanka": {
+    "/visa-check/in-to-lk": "India to Sri Lanka Visa",
+    "/country/sri-lanka": "Explore life in Sri Lanka"
+  },
+  "/country/maldives": {
+    "/visa-check/in-to-mv": "India to Maldives Visa",
+    "/dossier/maldives": "Maldives dossier options"
+  },
+  "/dossier/maldives": {
+    "/visa-check/in-to-mv": "India to Maldives Visa",
+    "/country/maldives": "Explore life in Maldives"
+  },
+  "/country/panama": {
+    "/visa-check/in-to-pa": "India to Panama Visa",
+    "/visa-check/in-to-pa-us-visa": "India to Panama Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-pa": "United States to Panama Visa",
+    "/dossier/panama": "Panama dossier options"
+  },
+  "/dossier/panama": {
+    "/visa-check/in-to-pa": "India to Panama Visa",
+    "/visa-check/in-to-pa-us-visa": "India to Panama Visa with U.S. Visa (B1/B2)",
+    "/visa-check/us-to-pa": "United States to Panama Visa",
+    "/country/panama": "Explore life in Panama"
+  },
+  "/country/philippines": {
+    "/visa-check/in-to-ph-us-visa": "India to Philippines Visa with U.S. Visa (B1/B2)",
+    "/dossier/philippines": "Philippines dossier options"
+  },
+  "/dossier/philippines": {
+    "/visa-check/in-to-ph-us-visa": "India to Philippines Visa with U.S. Visa (B1/B2)",
+    "/country/philippines": "Explore life in Philippines"
+  },
+  "/country/serbia": {
+    "/visa-check/in-to-rs-schengen-visa": "India to Serbia Visa with Schengen Visa",
+    "/dossier/serbia": "Serbia dossier options"
+  },
+  "/dossier/serbia": {
+    "/visa-check/in-to-rs-schengen-visa": "India to Serbia Visa with Schengen Visa",
+    "/country/serbia": "Explore life in Serbia"
+  },
+  "/country/singapore": {
+    "/visa-check/in-to-sg": "India to Singapore Visa",
+    "/visa-check/in-to-sg-official": "India (Official Passport (White – Type S)) to Singapore Visa",
+    "/dossier/singapore": "Singapore dossier options"
+  },
+  "/dossier/singapore": {
+    "/visa-check/in-to-sg": "India to Singapore Visa",
+    "/visa-check/in-to-sg-official": "India (Official Passport (White – Type S)) to Singapore Visa",
+    "/country/singapore": "Explore life in Singapore"
+  },
+  "/country/turkey": {
+    "/visa-check/in-to-tr": "India to Turkey Visa",
+    "/visa-check/in-to-tr-us-visa": "India to Turkey Visa with U.S. Visa (B1/B2)",
+    "/dossier/turkey": "Turkey (Turkiye) dossier options"
+  },
+  "/dossier/turkey": {
+    "/visa-check/in-to-tr": "India to Turkey Visa",
+    "/visa-check/in-to-tr-us-visa": "India to Turkey Visa with U.S. Visa (B1/B2)",
+    "/country/turkey": "Explore life in Turkey (Turkiye)"
+  },
+  "/country/united-states": {
+    "/visa-check/in-to-us": "India to United States Visa",
+    "/dossier/united-states": "United States dossier options"
+  },
+  "/dossier/united-states": {
+    "/visa-check/in-to-us": "India to United States Visa",
+    "/country/united-states": "Explore life in United States"
+  },
+  "/country/vietnam": {
+    "/visa-check/in-to-vn": "India to Vietnam Visa",
+    "/visa-check/us-to-vn": "United States to Vietnam Visa",
+    "/dossier/vietnam": "Vietnam dossier options"
+  },
+  "/dossier/vietnam": {
+    "/visa-check/in-to-vn": "India to Vietnam Visa",
+    "/visa-check/us-to-vn": "United States to Vietnam Visa",
+    "/country/vietnam": "Explore life in Vietnam"
+  },
+  "/country/ecuador": {
+    "/visa-check/us-to-ec": "United States to Ecuador Visa",
+    "/dossier/ecuador": "Ecuador dossier options"
+  },
+  "/dossier/ecuador": {
+    "/visa-check/us-to-ec": "United States to Ecuador Visa",
+    "/country/ecuador": "Explore life in Ecuador"
+  },
+  "/country/croatia": {
+    "/visa-check/us-to-hr": "United States to Croatia Visa",
+    "/dossier/croatia": "Croatia dossier options"
+  },
+  "/dossier/croatia": {
+    "/visa-check/us-to-hr": "United States to Croatia Visa",
+    "/country/croatia": "Explore life in Croatia"
+  },
+  "/country/uruguay": {
+    "/visa-check/us-to-uy": "United States to Uruguay Visa",
+    "/dossier/uruguay": "Uruguay dossier options"
+  },
+  "/dossier/uruguay": {
+    "/visa-check/us-to-uy": "United States to Uruguay Visa",
+    "/country/uruguay": "Explore life in Uruguay"
+  },
+  "/guides": {
+    "/guides/portugal-rent-tradeoffs": "Portugal rent calculator",
+    "/guides/spain-rent-tradeoffs": "Spain rent calculator",
+    "/guides/thailand-rent-tradeoffs": "Thailand rent calculator",
+    "/guides/mexico-rent-tradeoffs": "Mexico rent calculator",
+    "/guides/greece-rent-tradeoffs": "Greece rent calculator",
+    "/guides/italy-rent-tradeoffs": "Italy rent calculator",
+    "/guides/malaysia-rent-tradeoffs": "Malaysia rent calculator",
+    "/guides/colombia-rent-tradeoffs": "Colombia rent calculator",
+    "/guides/france-rent-tradeoffs": "France rent calculator",
+    "/guides/indonesia-rent-tradeoffs": "Indonesia rent calculator",
+    "/country/thailand": "Thailand retirement costs",
+    "/country/malaysia": "Malaysia retirement costs",
+    "/country/portugal": "Portugal retirement costs",
+    "/country/spain": "Spain retirement costs",
+    "/country/vietnam": "Vietnam retirement costs",
+    "/country/colombia": "Colombia retirement costs",
+    "/compare": "Compare destinations",
+    "/explore": "Explore retirement destinations",
+    "/scout": "Plan a scouting trip",
+    "/meetups": "Local meetups",
+    "/digital-passport": "Digital passport"
+  },
+  "/dossier/malta": {
+    "/country/malta": "Explore life in Malta"
+  },
+  "/country/malta": {
+    "/dossier/malta": "Malta dossier options"
+  },
+  "/dossier/belize": {
+    "/country/belize": "Explore life in Belize"
+  },
+  "/country/belize": {
+    "/dossier/belize": "Belize dossier options"
+  },
+  "/dossier/dominican-republic": {
+    "/country/dominican-republic": "Explore life in Dominican Republic"
+  },
+  "/country/dominican-republic": {
+    "/dossier/dominican-republic": "Dominican Republic dossier options"
+  },
+  "/dossier/slovenia": {
+    "/country/slovenia": "Explore life in Slovenia"
+  },
+  "/country/slovenia": {
+    "/dossier/slovenia": "Slovenia dossier options"
+  },
+  "/dossier/chile": {
+    "/country/chile": "Explore life in Chile"
+  },
+  "/country/chile": {
+    "/dossier/chile": "Chile dossier options"
+  },
+  "/dossier/ireland": {
+    "/country/ireland": "Explore life in Ireland"
+  },
+  "/country/ireland": {
+    "/dossier/ireland": "Ireland dossier options"
+  },
+  "/dossier/cambodia": {
+    "/country/cambodia": "Explore life in Cambodia"
+  },
+  "/country/cambodia": {
+    "/dossier/cambodia": "Cambodia dossier options"
+  },
+  "/dossier/argentina": {
+    "/country/argentina": "Explore life in Argentina"
+  },
+  "/country/argentina": {
+    "/dossier/argentina": "Argentina dossier options"
+  },
+  "/dossier/albania": {
+    "/country/albania": "Explore life in Albania"
+  },
+  "/country/albania": {
+    "/dossier/albania": "Albania dossier options"
+  },
+  "/dossier/guatemala": {
+    "/country/guatemala": "Explore life in Guatemala"
+  },
+  "/country/guatemala": {
+    "/dossier/guatemala": "Guatemala dossier options"
+  },
+  "/dossier/taiwan": {
+    "/country/taiwan": "Explore life in Taiwan"
+  },
+  "/country/taiwan": {
+    "/dossier/taiwan": "Taiwan dossier options"
+  },
+  "/dossier/montenegro": {
+    "/country/montenegro": "Explore life in Montenegro"
+  },
+  "/country/montenegro": {
+    "/dossier/montenegro": "Montenegro dossier options"
+  },
+  "/dossier/bulgaria": {
+    "/country/bulgaria": "Explore life in Bulgaria"
+  },
+  "/country/bulgaria": {
+    "/dossier/bulgaria": "Bulgaria dossier options"
+  },
+  "/dossier/hungary": {
+    "/country/hungary": "Explore life in Hungary"
+  },
+  "/country/hungary": {
+    "/dossier/hungary": "Hungary dossier options"
+  },
+  "/dossier/austria": {
+    "/country/austria": "Explore life in Austria"
+  },
+  "/country/austria": {
+    "/dossier/austria": "Austria dossier options"
+  },
+  "/dossier/peru": {
+    "/country/peru": "Explore life in Peru"
+  },
+  "/country/peru": {
+    "/dossier/peru": "Peru dossier options"
+  },
+  "/dossier/brazil": {
+    "/country/brazil": "Explore life in Brazil"
+  },
+  "/country/brazil": {
+    "/dossier/brazil": "Brazil dossier options"
+  },
+  "/dossier/nicaragua": {
+    "/country/nicaragua": "Explore life in Nicaragua"
+  },
+  "/country/nicaragua": {
+    "/dossier/nicaragua": "Nicaragua dossier options"
+  },
+  "/dossier/paraguay": {
+    "/country/paraguay": "Explore life in Paraguay"
+  },
+  "/country/paraguay": {
+    "/dossier/paraguay": "Paraguay dossier options"
+  },
+  "/dossier/honduras": {
+    "/country/honduras": "Explore life in Honduras (Roatán)"
+  },
+  "/country/honduras": {
+    "/dossier/honduras": "Honduras (Roatán) dossier options"
+  },
+  "/dossier/south-korea": {
+    "/country/south-korea": "Explore life in South Korea"
+  },
+  "/country/south-korea": {
+    "/dossier/south-korea": "South Korea dossier options"
+  },
+  "/dossier/laos": {
+    "/country/laos": "Explore life in Laos"
+  },
+  "/country/laos": {
+    "/dossier/laos": "Laos dossier options"
+  },
+  "/dossier/mauritius": {
+    "/country/mauritius": "Explore life in Mauritius"
+  },
+  "/country/mauritius": {
+    "/dossier/mauritius": "Mauritius dossier options"
+  },
+  "/dossier/czech-republic": {
+    "/country/czech-republic": "Explore life in Czech Republic (Czechia)"
+  },
+  "/country/czech-republic": {
+    "/dossier/czech-republic": "Czech Republic (Czechia) dossier options"
+  },
+  "/dossier/andorra": {
+    "/country/andorra": "Explore life in Andorra"
+  },
+  "/country/andorra": {
+    "/dossier/andorra": "Andorra dossier options"
+  },
+  "/dossier/romania": {
+    "/country/romania": "Explore life in Romania"
+  },
+  "/country/romania": {
+    "/dossier/romania": "Romania dossier options"
+  },
+  "/dossier/poland": {
+    "/country/poland": "Explore life in Poland"
+  },
+  "/country/poland": {
+    "/dossier/poland": "Poland dossier options"
+  },
+  "/dossier/estonia": {
+    "/country/estonia": "Explore life in Estonia"
+  },
+  "/country/estonia": {
+    "/dossier/estonia": "Estonia dossier options"
+  },
+  "/dossier/new-zealand": {
+    "/country/new-zealand": "Explore life in New Zealand"
+  },
+  "/country/new-zealand": {
+    "/dossier/new-zealand": "New Zealand dossier options"
+  },
+  "/dossier/india": {
+    "/country/india": "Explore life in India"
+  },
+  "/country/india": {
+    "/dossier/india": "India dossier options"
+  },
+  "/dossier/nepal": {
+    "/country/nepal": "Explore life in Nepal"
+  },
+  "/country/nepal": {
+    "/dossier/nepal": "Nepal dossier options"
+  },
+  "/dossier/barbados": {
+    "/country/barbados": "Explore life in Barbados"
+  },
+  "/country/barbados": {
+    "/dossier/barbados": "Barbados dossier options"
+  },
+  "/dossier/bahamas": {
+    "/country/bahamas": "Explore life in Bahamas"
+  },
+  "/country/bahamas": {
+    "/dossier/bahamas": "Bahamas dossier options"
+  },
+  "/dossier/curacao": {
+    "/country/curacao": "Explore life in Curacao"
+  },
+  "/country/curacao": {
+    "/dossier/curacao": "Curacao dossier options"
+  },
+  "/dossier/el-salvador": {
+    "/country/el-salvador": "Explore life in El Salvador"
+  },
+  "/country/el-salvador": {
+    "/dossier/el-salvador": "El Salvador dossier options"
+  },
+  "/dossier/morocco": {
+    "/country/morocco": "Explore life in Morocco"
+  },
+  "/country/morocco": {
+    "/dossier/morocco": "Morocco dossier options"
+  },
+  "/dossier/south-africa": {
+    "/country/south-africa": "Explore life in South Africa"
+  },
+  "/country/south-africa": {
+    "/dossier/south-africa": "South Africa dossier options"
+  },
+  "/dossier/fiji": {
+    "/country/fiji": "Explore life in Fiji"
+  },
+  "/country/fiji": {
+    "/dossier/fiji": "Fiji dossier options"
+  },
+  "/dossier/st-kitts-and-nevis": {
+    "/country/st-kitts-and-nevis": "Explore life in Saint Kitts and Nevis"
+  },
+  "/country/st-kitts-and-nevis": {
+    "/dossier/st-kitts-and-nevis": "Saint Kitts and Nevis dossier options"
+  },
+  "/dossier/aruba": {
+    "/country/aruba": "Explore life in Aruba"
+  },
+  "/country/aruba": {
+    "/dossier/aruba": "Aruba dossier options"
+  },
+  "/dossier/cayman-islands": {
+    "/country/cayman-islands": "Explore life in Cayman Islands"
+  },
+  "/country/cayman-islands": {
+    "/dossier/cayman-islands": "Cayman Islands dossier options"
+  },
+  "/dossier/jamaica": {
+    "/country/jamaica": "Explore life in Jamaica"
+  },
+  "/country/jamaica": {
+    "/dossier/jamaica": "Jamaica dossier options"
+  },
+  "/dossier/saint-lucia": {
+    "/country/saint-lucia": "Explore life in Saint Lucia"
+  },
+  "/country/saint-lucia": {
+    "/dossier/saint-lucia": "Saint Lucia dossier options"
+  },
+  "/dossier/grenada": {
+    "/country/grenada": "Explore life in Grenada"
+  },
+  "/country/grenada": {
+    "/dossier/grenada": "Grenada dossier options"
+  },
+  "/dossier/antigua-and-barbuda": {
+    "/country/antigua-and-barbuda": "Explore life in Antigua and Barbuda"
+  },
+  "/country/antigua-and-barbuda": {
+    "/dossier/antigua-and-barbuda": "Antigua and Barbuda dossier options"
+  },
+  "/dossier/bermuda": {
+    "/country/bermuda": "Explore life in Bermuda"
+  },
+  "/country/bermuda": {
+    "/dossier/bermuda": "Bermuda dossier options"
+  },
+  "/dossier/seychelles": {
+    "/country/seychelles": "Explore life in Seychelles"
+  },
+  "/country/seychelles": {
+    "/dossier/seychelles": "Seychelles dossier options"
+  },
+  "/dossier/slovakia": {
+    "/country/slovakia": "Explore life in Slovakia"
+  },
+  "/country/slovakia": {
+    "/dossier/slovakia": "Slovakia dossier options"
+  },
+  "/dossier/monaco": {
+    "/country/monaco": "Explore life in Monaco"
+  },
+  "/country/monaco": {
+    "/dossier/monaco": "Monaco dossier options"
+  },
+  "/dossier/netherlands": {
+    "/country/netherlands": "Explore life in Netherlands"
+  },
+  "/country/netherlands": {
+    "/dossier/netherlands": "Netherlands dossier options"
+  },
+  "/dossier/belgium": {
+    "/country/belgium": "Explore life in Belgium"
+  },
+  "/country/belgium": {
+    "/dossier/belgium": "Belgium dossier options"
+  },
+  "/dossier/latvia": {
+    "/country/latvia": "Explore life in Latvia"
+  },
+  "/country/latvia": {
+    "/dossier/latvia": "Latvia dossier options"
+  },
+  "/dossier/lithuania": {
+    "/country/lithuania": "Explore life in Lithuania"
+  },
+  "/country/lithuania": {
+    "/dossier/lithuania": "Lithuania dossier options"
+  },
+  "/dossier/north-macedonia": {
+    "/country/north-macedonia": "Explore life in North Macedonia"
+  },
+  "/country/north-macedonia": {
+    "/dossier/north-macedonia": "North Macedonia dossier options"
+  },
+  "/dossier/bosnia-and-herzegovina": {
+    "/country/bosnia-and-herzegovina": "Explore life in Bosnia and Herzegovina"
+  },
+  "/country/bosnia-and-herzegovina": {
+    "/dossier/bosnia-and-herzegovina": "Bosnia and Herzegovina dossier options"
+  },
+  "/dossier/armenia": {
+    "/country/armenia": "Explore life in Armenia"
+  },
+  "/country/armenia": {
+    "/dossier/armenia": "Armenia dossier options"
+  },
+  "/dossier/tunisia": {
+    "/country/tunisia": "Explore life in Tunisia"
+  },
+  "/country/tunisia": {
+    "/dossier/tunisia": "Tunisia dossier options"
+  },
+  "/dossier/namibia": {
+    "/country/namibia": "Explore life in Namibia"
+  },
+  "/country/namibia": {
+    "/dossier/namibia": "Namibia dossier options"
+  },
+  "/dossier/vanuatu": {
+    "/country/vanuatu": "Explore life in Vanuatu"
+  },
+  "/country/vanuatu": {
+    "/dossier/vanuatu": "Vanuatu dossier options"
+  },
+  "/dossier/turks-and-caicos": {
+    "/country/turks-and-caicos": "Explore life in Turks and Caicos Islands"
+  },
+  "/country/turks-and-caicos": {
+    "/dossier/turks-and-caicos": "Turks and Caicos Islands dossier options"
+  },
+  "/dossier/dominica": {
+    "/country/dominica": "Explore life in Dominica"
+  },
+  "/country/dominica": {
+    "/dossier/dominica": "Dominica dossier options"
+  },
+  "/dossier/oman": {
+    "/country/oman": "Explore life in Oman"
+  },
+  "/country/oman": {
+    "/dossier/oman": "Oman dossier options"
+  },
+  "/dossier/cape-verde": {
+    "/country/cape-verde": "Explore life in Cape Verde"
+  },
+  "/country/cape-verde": {
+    "/dossier/cape-verde": "Cape Verde dossier options"
+  },
+  "/dossier/luxembourg": {
+    "/country/luxembourg": "Explore life in Luxembourg"
+  },
+  "/country/luxembourg": {
+    "/dossier/luxembourg": "Luxembourg dossier options"
+  },
+  "/dossier/jordan": {
+    "/country/jordan": "Explore life in Jordan"
+  },
+  "/country/jordan": {
+    "/dossier/jordan": "Jordan dossier options"
+  },
+  "/dossier/kenya": {
+    "/country/kenya": "Explore life in Kenya"
+  },
+  "/country/kenya": {
+    "/dossier/kenya": "Kenya dossier options"
+  },
+  "/dossier/tanzania": {
+    "/country/tanzania": "Explore life in Tanzania (Zanzibar)"
+  },
+  "/country/tanzania": {
+    "/dossier/tanzania": "Tanzania (Zanzibar) dossier options"
+  },
+  "/dossier/french-polynesia": {
+    "/country/french-polynesia": "Explore life in French Polynesia (Tahiti)"
+  },
+  "/country/french-polynesia": {
+    "/dossier/french-polynesia": "French Polynesia (Tahiti) dossier options"
+  },
+  "/dossier/finland": {
+    "/country/finland": "Explore life in Finland"
+  },
+  "/country/finland": {
+    "/dossier/finland": "Finland dossier options"
+  },
+  "/dossier/puerto-rico": {
+    "/country/puerto-rico": "Explore life in Puerto Rico"
+  },
+  "/country/puerto-rico": {
+    "/dossier/puerto-rico": "Puerto Rico dossier options"
+  },
+  "/dossier/us-virgin-islands": {
+    "/country/us-virgin-islands": "Explore life in U.S. Virgin Islands"
+  },
+  "/country/us-virgin-islands": {
+    "/dossier/us-virgin-islands": "U.S. Virgin Islands dossier options"
+  },
+  "/dossier/bonaire": {
+    "/country/bonaire": "Explore life in Bonaire"
+  },
+  "/country/bonaire": {
+    "/dossier/bonaire": "Bonaire dossier options"
+  },
+  "/dossier/sint-maarten": {
+    "/country/sint-maarten": "Explore life in Sint Maarten / Saint-Martin"
+  },
+  "/country/sint-maarten": {
+    "/dossier/sint-maarten": "Sint Maarten / Saint-Martin dossier options"
+  },
+  "/dossier/anguilla": {
+    "/country/anguilla": "Explore life in Anguilla"
+  },
+  "/country/anguilla": {
+    "/dossier/anguilla": "Anguilla dossier options"
+  },
+  "/dossier/british-virgin-islands": {
+    "/country/british-virgin-islands": "Explore life in British Virgin Islands"
+  },
+  "/country/british-virgin-islands": {
+    "/dossier/british-virgin-islands": "British Virgin Islands dossier options"
+  },
+  "/dossier/martinique": {
+    "/country/martinique": "Explore life in Martinique"
+  },
+  "/country/martinique": {
+    "/dossier/martinique": "Martinique dossier options"
+  },
+  "/dossier/guadeloupe": {
+    "/country/guadeloupe": "Explore life in Guadeloupe"
+  },
+  "/country/guadeloupe": {
+    "/dossier/guadeloupe": "Guadeloupe dossier options"
+  },
+  "/dossier/trinidad-and-tobago": {
+    "/country/trinidad-and-tobago": "Explore life in Trinidad and Tobago"
+  },
+  "/country/trinidad-and-tobago": {
+    "/dossier/trinidad-and-tobago": "Trinidad and Tobago dossier options"
+  },
+  "/dossier/gibraltar": {
+    "/country/gibraltar": "Explore life in Gibraltar"
+  },
+  "/country/gibraltar": {
+    "/dossier/gibraltar": "Gibraltar dossier options"
+  },
+  "/dossier/san-marino": {
+    "/country/san-marino": "Explore life in San Marino"
+  },
+  "/country/san-marino": {
+    "/dossier/san-marino": "San Marino dossier options"
+  },
+  "/dossier/liechtenstein": {
+    "/country/liechtenstein": "Explore life in Liechtenstein"
+  },
+  "/country/liechtenstein": {
+    "/dossier/liechtenstein": "Liechtenstein dossier options"
+  },
+  "/dossier/sweden": {
+    "/country/sweden": "Explore life in Sweden"
+  },
+  "/country/sweden": {
+    "/dossier/sweden": "Sweden dossier options"
+  },
+  "/dossier/denmark": {
+    "/country/denmark": "Explore life in Denmark"
+  },
+  "/country/denmark": {
+    "/dossier/denmark": "Denmark dossier options"
+  },
+  "/dossier/norway": {
+    "/country/norway": "Explore life in Norway"
+  },
+  "/country/norway": {
+    "/dossier/norway": "Norway dossier options"
+  },
+  "/dossier/iceland": {
+    "/country/iceland": "Explore life in Iceland"
+  },
+  "/country/iceland": {
+    "/dossier/iceland": "Iceland dossier options"
+  },
+  "/dossier/hong-kong": {
+    "/country/hong-kong": "Explore life in Hong Kong"
+  },
+  "/country/hong-kong": {
+    "/dossier/hong-kong": "Hong Kong dossier options"
+  },
+  "/dossier/samoa": {
+    "/country/samoa": "Explore life in Samoa"
+  },
+  "/country/samoa": {
+    "/dossier/samoa": "Samoa dossier options"
+  },
+  "/dossier/cook-islands": {
+    "/country/cook-islands": "Explore life in Cook Islands"
+  },
+  "/country/cook-islands": {
+    "/dossier/cook-islands": "Cook Islands dossier options"
+  },
+  "/dossier/bahrain": {
+    "/country/bahrain": "Explore life in Bahrain"
+  },
+  "/country/bahrain": {
+    "/dossier/bahrain": "Bahrain dossier options"
+  },
+  "/dossier/moldova": {
+    "/country/moldova": "Explore life in Moldova"
+  },
+  "/country/moldova": {
+    "/dossier/moldova": "Moldova dossier options"
+  },
+  "/dossier/kosovo": {
+    "/country/kosovo": "Explore life in Kosovo"
+  },
+  "/country/kosovo": {
+    "/dossier/kosovo": "Kosovo dossier options"
+  },
+  "/dossier/ukraine": {
+    "/country/ukraine": "Explore life in Ukraine"
+  },
+  "/country/ukraine": {
+    "/dossier/ukraine": "Ukraine dossier options"
+  },
+  "/dossier/belarus": {
+    "/country/belarus": "Explore life in Belarus"
+  },
+  "/country/belarus": {
+    "/dossier/belarus": "Belarus dossier options"
+  },
+  "/dossier/russia": {
+    "/country/russia": "Explore life in Russia"
+  },
+  "/country/russia": {
+    "/dossier/russia": "Russia dossier options"
+  },
+  "/dossier/azerbaijan": {
+    "/country/azerbaijan": "Explore life in Azerbaijan"
+  },
+  "/country/azerbaijan": {
+    "/dossier/azerbaijan": "Azerbaijan dossier options"
+  },
+  "/dossier/vatican-city": {
+    "/country/vatican-city": "Explore life in Vatican City (Rome Enclave)"
+  },
+  "/country/vatican-city": {
+    "/dossier/vatican-city": "Vatican City (Rome Enclave) dossier options"
+  },
+  "/dossier/jersey": {
+    "/country/jersey": "Explore life in Jersey (Channel Islands)"
+  },
+  "/country/jersey": {
+    "/dossier/jersey": "Jersey (Channel Islands) dossier options"
+  },
+  "/dossier/guernsey": {
+    "/country/guernsey": "Explore life in Guernsey (Channel Islands)"
+  },
+  "/country/guernsey": {
+    "/dossier/guernsey": "Guernsey (Channel Islands) dossier options"
+  },
+  "/dossier/isle-of-man": {
+    "/country/isle-of-man": "Explore life in Isle of Man"
+  },
+  "/country/isle-of-man": {
+    "/dossier/isle-of-man": "Isle of Man dossier options"
+  },
+  "/dossier/faroe-islands": {
+    "/country/faroe-islands": "Explore life in Faroe Islands"
+  },
+  "/country/faroe-islands": {
+    "/dossier/faroe-islands": "Faroe Islands dossier options"
+  },
+  "/dossier/bolivia": {
+    "/country/bolivia": "Explore life in Bolivia"
+  },
+  "/country/bolivia": {
+    "/dossier/bolivia": "Bolivia dossier options"
+  },
+  "/dossier/guyana": {
+    "/country/guyana": "Explore life in Guyana"
+  },
+  "/country/guyana": {
+    "/dossier/guyana": "Guyana dossier options"
+  },
+  "/dossier/suriname": {
+    "/country/suriname": "Explore life in Suriname"
+  },
+  "/country/suriname": {
+    "/dossier/suriname": "Suriname dossier options"
+  },
+  "/dossier/venezuela": {
+    "/country/venezuela": "Explore life in Venezuela (Margarita Island & Mérida)"
+  },
+  "/country/venezuela": {
+    "/dossier/venezuela": "Venezuela (Margarita Island & Mérida) dossier options"
+  },
+  "/dossier/french-guiana": {
+    "/country/french-guiana": "Explore life in French Guiana"
+  },
+  "/country/french-guiana": {
+    "/dossier/french-guiana": "French Guiana dossier options"
+  },
+  "/dossier/saint-vincent-and-the-grenadines": {
+    "/country/saint-vincent-and-the-grenadines": "Explore life in Saint Vincent and the Grenadines"
+  },
+  "/country/saint-vincent-and-the-grenadines": {
+    "/dossier/saint-vincent-and-the-grenadines": "Saint Vincent and the Grenadines dossier options"
+  },
+  "/dossier/cuba": {
+    "/country/cuba": "Explore life in Cuba"
+  },
+  "/country/cuba": {
+    "/dossier/cuba": "Cuba dossier options"
+  },
+  "/dossier/haiti": {
+    "/country/haiti": "Explore life in Haiti"
+  },
+  "/country/haiti": {
+    "/dossier/haiti": "Haiti dossier options"
+  },
+  "/dossier/st-barts": {
+    "/country/st-barts": "Explore life in Saint Barthélemy (St. Barts)"
+  },
+  "/country/st-barts": {
+    "/dossier/st-barts": "Saint Barthélemy (St. Barts) dossier options"
+  },
+  "/dossier/montserrat": {
+    "/country/montserrat": "Explore life in Montserrat"
+  },
+  "/country/montserrat": {
+    "/dossier/montserrat": "Montserrat dossier options"
+  },
+  "/dossier/greenland": {
+    "/country/greenland": "Explore life in Greenland"
+  },
+  "/country/greenland": {
+    "/dossier/greenland": "Greenland dossier options"
+  },
+  "/dossier/brunei": {
+    "/country/brunei": "Explore life in Brunei Darussalam"
+  },
+  "/country/brunei": {
+    "/dossier/brunei": "Brunei Darussalam dossier options"
+  },
+  "/dossier/timor-leste": {
+    "/country/timor-leste": "Explore life in Timor-Leste (East Timor)"
+  },
+  "/country/timor-leste": {
+    "/dossier/timor-leste": "Timor-Leste (East Timor) dossier options"
+  },
+  "/dossier/myanmar": {
+    "/country/myanmar": "Explore life in Myanmar (Burma)"
+  },
+  "/country/myanmar": {
+    "/dossier/myanmar": "Myanmar (Burma) dossier options"
+  },
+  "/dossier/christmas-island": {
+    "/country/christmas-island": "Explore life in Christmas Island & Cocos (Keeling) Islands"
+  },
+  "/country/christmas-island": {
+    "/dossier/christmas-island": "Christmas Island & Cocos (Keeling) Islands dossier options"
+  },
+  "/dossier/qatar": {
+    "/country/qatar": "Explore life in Qatar"
+  },
+  "/country/qatar": {
+    "/dossier/qatar": "Qatar dossier options"
+  },
+  "/dossier/saudi-arabia": {
+    "/country/saudi-arabia": "Explore life in Saudi Arabia"
+  },
+  "/country/saudi-arabia": {
+    "/dossier/saudi-arabia": "Saudi Arabia dossier options"
+  },
+  "/dossier/kuwait": {
+    "/country/kuwait": "Explore life in Kuwait"
+  },
+  "/country/kuwait": {
+    "/dossier/kuwait": "Kuwait dossier options"
+  },
+  "/dossier/china": {
+    "/country/china": "Explore life in China"
+  },
+  "/country/china": {
+    "/dossier/china": "China dossier options"
+  },
+  "/dossier/macau": {
+    "/country/macau": "Explore life in Macau"
+  },
+  "/country/macau": {
+    "/dossier/macau": "Macau dossier options"
+  },
+  "/dossier/kazakhstan": {
+    "/country/kazakhstan": "Explore life in Kazakhstan"
+  },
+  "/country/kazakhstan": {
+    "/dossier/kazakhstan": "Kazakhstan dossier options"
+  },
+  "/dossier/uzbekistan": {
+    "/country/uzbekistan": "Explore life in Uzbekistan"
+  },
+  "/country/uzbekistan": {
+    "/dossier/uzbekistan": "Uzbekistan dossier options"
+  },
+  "/dossier/kyrgyzstan": {
+    "/country/kyrgyzstan": "Explore life in Kyrgyzstan"
+  },
+  "/country/kyrgyzstan": {
+    "/dossier/kyrgyzstan": "Kyrgyzstan dossier options"
+  },
+  "/dossier/bhutan": {
+    "/country/bhutan": "Explore life in Bhutan"
+  },
+  "/country/bhutan": {
+    "/dossier/bhutan": "Bhutan dossier options"
+  },
+  "/dossier/mongolia": {
+    "/country/mongolia": "Explore life in Mongolia"
+  },
+  "/country/mongolia": {
+    "/dossier/mongolia": "Mongolia dossier options"
+  },
+  "/dossier/botswana": {
+    "/country/botswana": "Explore life in Botswana"
+  },
+  "/country/botswana": {
+    "/dossier/botswana": "Botswana dossier options"
+  },
+  "/dossier/rwanda": {
+    "/country/rwanda": "Explore life in Rwanda"
+  },
+  "/country/rwanda": {
+    "/dossier/rwanda": "Rwanda dossier options"
+  },
+  "/dossier/ghana": {
+    "/country/ghana": "Explore life in Ghana"
+  },
+  "/country/ghana": {
+    "/dossier/ghana": "Ghana dossier options"
+  },
+  "/dossier/senegal": {
+    "/country/senegal": "Explore life in Senegal"
+  },
+  "/country/senegal": {
+    "/dossier/senegal": "Senegal dossier options"
+  },
+  "/dossier/egypt": {
+    "/country/egypt": "Explore life in Egypt"
+  },
+  "/country/egypt": {
+    "/dossier/egypt": "Egypt dossier options"
+  },
+  "/dossier/zambia": {
+    "/country/zambia": "Explore life in Zambia"
+  },
+  "/country/zambia": {
+    "/dossier/zambia": "Zambia dossier options"
+  },
+  "/dossier/gambia": {
+    "/country/gambia": "Explore life in The Gambia"
+  },
+  "/country/gambia": {
+    "/dossier/gambia": "The Gambia dossier options"
+  },
+  "/dossier/uganda": {
+    "/country/uganda": "Explore life in Uganda"
+  },
+  "/country/uganda": {
+    "/dossier/uganda": "Uganda dossier options"
+  },
+  "/dossier/madagascar": {
+    "/country/madagascar": "Explore life in Madagascar"
+  },
+  "/country/madagascar": {
+    "/dossier/madagascar": "Madagascar dossier options"
+  },
+  "/dossier/reunion": {
+    "/country/reunion": "Explore life in Réunion Island"
+  },
+  "/country/reunion": {
+    "/dossier/reunion": "Réunion Island dossier options"
+  },
+  "/dossier/palau": {
+    "/country/palau": "Explore life in Palau"
+  },
+  "/country/palau": {
+    "/dossier/palau": "Palau dossier options"
+  },
+  "/dossier/tonga": {
+    "/country/tonga": "Explore life in Tonga"
+  },
+  "/country/tonga": {
+    "/dossier/tonga": "Tonga dossier options"
+  },
+  "/dossier/guam": {
+    "/country/guam": "Explore life in Guam"
+  },
+  "/country/guam": {
+    "/dossier/guam": "Guam dossier options"
+  },
+  "/dossier/northern-mariana-islands": {
+    "/country/northern-mariana-islands": "Explore life in Northern Mariana Islands (Saipan)"
+  },
+  "/country/northern-mariana-islands": {
+    "/dossier/northern-mariana-islands": "Northern Mariana Islands (Saipan) dossier options"
+  },
+  "/dossier/new-caledonia": {
+    "/country/new-caledonia": "Explore life in New Caledonia"
+  },
+  "/country/new-caledonia": {
+    "/dossier/new-caledonia": "New Caledonia dossier options"
+  },
+  "/dossier/norfolk-island": {
+    "/country/norfolk-island": "Explore life in Norfolk Island"
+  },
+  "/country/norfolk-island": {
+    "/dossier/norfolk-island": "Norfolk Island dossier options"
+  },
+  "/dossier/cote-divoire": {
+    "/country/cote-divoire": "Explore life in Côte d’Ivoire (Ivory Coast)"
+  },
+  "/country/cote-divoire": {
+    "/dossier/cote-divoire": "Côte d’Ivoire (Ivory Coast) dossier options"
+  },
+  "/dossier/benin": {
+    "/country/benin": "Explore life in Benin"
+  },
+  "/country/benin": {
+    "/dossier/benin": "Benin dossier options"
+  },
+  "/dossier/togo": {
+    "/country/togo": "Explore life in Togo"
+  },
+  "/country/togo": {
+    "/dossier/togo": "Togo dossier options"
+  },
+  "/dossier/sao-tome-and-principe": {
+    "/country/sao-tome-and-principe": "Explore life in São Tomé and Príncipe"
+  },
+  "/country/sao-tome-and-principe": {
+    "/dossier/sao-tome-and-principe": "São Tomé and Príncipe dossier options"
+  },
+  "/dossier/malawi": {
+    "/country/malawi": "Explore life in Malawi"
+  },
+  "/country/malawi": {
+    "/dossier/malawi": "Malawi dossier options"
+  },
+  "/dossier/eswatini": {
+    "/country/eswatini": "Explore life in Eswatini"
+  },
+  "/country/eswatini": {
+    "/dossier/eswatini": "Eswatini dossier options"
+  },
+  "/dossier/lesotho": {
+    "/country/lesotho": "Explore life in Lesotho"
+  },
+  "/country/lesotho": {
+    "/dossier/lesotho": "Lesotho dossier options"
+  },
+  "/dossier/algeria": {
+    "/country/algeria": "Explore life in Algeria"
+  },
+  "/country/algeria": {
+    "/dossier/algeria": "Algeria dossier options"
+  },
+  "/dossier/angola": {
+    "/country/angola": "Explore life in Angola"
+  },
+  "/country/angola": {
+    "/dossier/angola": "Angola dossier options"
+  },
+  "/dossier/gabon": {
+    "/country/gabon": "Explore life in Gabon"
+  },
+  "/country/gabon": {
+    "/dossier/gabon": "Gabon dossier options"
+  },
+  "/dossier/republic-of-the-congo": {
+    "/country/republic-of-the-congo": "Explore life in Republic of the Congo"
+  },
+  "/country/republic-of-the-congo": {
+    "/dossier/republic-of-the-congo": "Republic of the Congo dossier options"
+  },
+  "/dossier/cameroon": {
+    "/country/cameroon": "Explore life in Cameroon"
+  },
+  "/country/cameroon": {
+    "/dossier/cameroon": "Cameroon dossier options"
+  },
+  "/dossier/comoros": {
+    "/country/comoros": "Explore life in Comoros"
+  },
+  "/country/comoros": {
+    "/dossier/comoros": "Comoros dossier options"
+  },
+  "/dossier/djibouti": {
+    "/country/djibouti": "Explore life in Djibouti"
+  },
+  "/country/djibouti": {
+    "/dossier/djibouti": "Djibouti dossier options"
+  },
+  "/dossier/equatorial-guinea": {
+    "/country/equatorial-guinea": "Explore life in Equatorial Guinea"
+  },
+  "/country/equatorial-guinea": {
+    "/dossier/equatorial-guinea": "Equatorial Guinea dossier options"
+  },
+  "/dossier/ethiopia": {
+    "/country/ethiopia": "Explore life in Ethiopia"
+  },
+  "/country/ethiopia": {
+    "/dossier/ethiopia": "Ethiopia dossier options"
+  },
+  "/dossier/guinea": {
+    "/country/guinea": "Explore life in Guinea"
+  },
+  "/country/guinea": {
+    "/dossier/guinea": "Guinea dossier options"
+  },
+  "/dossier/guinea-bissau": {
+    "/country/guinea-bissau": "Explore life in Guinea-Bissau"
+  },
+  "/country/guinea-bissau": {
+    "/dossier/guinea-bissau": "Guinea-Bissau dossier options"
+  },
+  "/dossier/liberia": {
+    "/country/liberia": "Explore life in Liberia"
+  },
+  "/country/liberia": {
+    "/dossier/liberia": "Liberia dossier options"
+  },
+  "/dossier/mauritania": {
+    "/country/mauritania": "Explore life in Mauritania"
+  },
+  "/country/mauritania": {
+    "/dossier/mauritania": "Mauritania dossier options"
+  },
+  "/dossier/sierra-leone": {
+    "/country/sierra-leone": "Explore life in Sierra Leone"
+  },
+  "/country/sierra-leone": {
+    "/dossier/sierra-leone": "Sierra Leone dossier options"
+  },
+  "/dossier/zimbabwe": {
+    "/country/zimbabwe": "Explore life in Zimbabwe"
+  },
+  "/country/zimbabwe": {
+    "/dossier/zimbabwe": "Zimbabwe dossier options"
+  },
+  "/dossier/mozambique": {
+    "/country/mozambique": "Explore life in Mozambique"
+  },
+  "/country/mozambique": {
+    "/dossier/mozambique": "Mozambique dossier options"
+  },
+  "/dossier/tajikistan": {
+    "/country/tajikistan": "Explore life in Tajikistan"
+  },
+  "/country/tajikistan": {
+    "/dossier/tajikistan": "Tajikistan dossier options"
+  },
+  "/dossier/turkmenistan": {
+    "/country/turkmenistan": "Explore life in Turkmenistan"
+  },
+  "/country/turkmenistan": {
+    "/dossier/turkmenistan": "Turkmenistan dossier options"
+  },
+  "/dossier/micronesia": {
+    "/country/micronesia": "Explore life in Federated States of Micronesia"
+  },
+  "/country/micronesia": {
+    "/dossier/micronesia": "Federated States of Micronesia dossier options"
+  },
+  "/dossier/marshall-islands": {
+    "/country/marshall-islands": "Explore life in Marshall Islands"
+  },
+  "/country/marshall-islands": {
+    "/dossier/marshall-islands": "Marshall Islands dossier options"
+  },
+  "/dossier/solomon-islands": {
+    "/country/solomon-islands": "Explore life in Solomon Islands"
+  },
+  "/country/solomon-islands": {
+    "/dossier/solomon-islands": "Solomon Islands dossier options"
+  },
+  "/dossier/kiribati": {
+    "/country/kiribati": "Explore life in Kiribati"
+  },
+  "/country/kiribati": {
+    "/dossier/kiribati": "Kiribati dossier options"
+  },
+  "/dossier/tuvalu": {
+    "/country/tuvalu": "Explore life in Tuvalu"
+  },
+  "/country/tuvalu": {
+    "/dossier/tuvalu": "Tuvalu dossier options"
+  },
+  "/dossier/nauru": {
+    "/country/nauru": "Explore life in Nauru"
+  },
+  "/country/nauru": {
+    "/dossier/nauru": "Nauru dossier options"
+  },
+  "/dossier/niue": {
+    "/country/niue": "Explore life in Niue"
+  },
+  "/country/niue": {
+    "/dossier/niue": "Niue dossier options"
+  },
+  "/dossier/american-samoa": {
+    "/country/american-samoa": "Explore life in American Samoa"
+  },
+  "/country/american-samoa": {
+    "/dossier/american-samoa": "American Samoa dossier options"
+  },
+  "/dossier/falkland-islands": {
+    "/country/falkland-islands": "Explore life in Falkland Islands"
+  },
+  "/country/falkland-islands": {
+    "/dossier/falkland-islands": "Falkland Islands dossier options"
+  },
+  "/dossier/saint-helena": {
+    "/country/saint-helena": "Explore life in Saint Helena"
+  },
+  "/country/saint-helena": {
+    "/dossier/saint-helena": "Saint Helena dossier options"
+  },
+  "/dossier/saint-pierre-and-miquelon": {
+    "/country/saint-pierre-and-miquelon": "Explore life in Saint Pierre and Miquelon"
+  },
+  "/country/saint-pierre-and-miquelon": {
+    "/dossier/saint-pierre-and-miquelon": "Saint Pierre and Miquelon dossier options"
+  },
+  "/": {
+    "/country/thailand": "Thailand retirement costs",
+    "/country/malaysia": "Malaysia retirement costs",
+    "/country/portugal": "Portugal retirement costs",
+    "/country/spain": "Spain retirement costs",
+    "/country/vietnam": "Vietnam retirement costs",
+    "/country/colombia": "Colombia retirement costs",
+    "/compare": "Compare destinations",
+    "/explore": "Explore retirement destinations"
+  },
+  "/explore": {
+    "/country/thailand": "Thailand retirement costs",
+    "/country/malaysia": "Malaysia retirement costs",
+    "/country/portugal": "Portugal retirement costs",
+    "/country/spain": "Spain retirement costs",
+    "/country/vietnam": "Vietnam retirement costs",
+    "/country/colombia": "Colombia retirement costs",
+    "/compare": "Compare destinations",
+    "/scout": "Plan a scouting trip",
+    "/meetups": "Local meetups",
+    "/digital-passport": "Digital passport"
+  },
+  "/dossiers": {
+    "/country/thailand": "Thailand retirement costs",
+    "/country/malaysia": "Malaysia retirement costs",
+    "/country/portugal": "Portugal retirement costs",
+    "/country/spain": "Spain retirement costs",
+    "/country/vietnam": "Vietnam retirement costs",
+    "/country/colombia": "Colombia retirement costs",
+    "/compare": "Compare destinations",
+    "/explore": "Explore retirement destinations"
+  },
+  "/compare": {
+    "/country/thailand": "Thailand retirement costs",
+    "/country/malaysia": "Malaysia retirement costs",
+    "/country/portugal": "Portugal retirement costs",
+    "/country/spain": "Spain retirement costs",
+    "/country/vietnam": "Vietnam retirement costs",
+    "/country/colombia": "Colombia retirement costs",
+    "/explore": "Explore retirement destinations"
+  },
+  "/expats": {
+    "/scout": "Plan a scouting trip",
+    "/meetups": "Local meetups",
+    "/digital-passport": "Digital passport"
+  }
+}

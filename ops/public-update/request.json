@@ -1,6 +1,6 @@
 {
   "scope": "shared-review",
-  "review": "Ireland shared app inventory with catalogue-backed gallery checks. Missing launch50 source blocks publication.",
+  "review": "Read-only Ireland review. Verify replacement guide worksheets, planning links, reserve accounting and storefront parity. No shared application switch.",
   "mode": "verify",
   "baseline": "sites/refirely2026/versions/c8c81782cbb4fdc7",
   "changes": [],

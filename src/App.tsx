@@ -1,3 +1,4 @@
+import { RelatedPlanning } from './launch50/Insights'
 import {Interest} from './components/Campaigns';
 import { CommerceContext } from './components/CommerceContext';
 import { PricingPage } from './components/PricingPage';
@@ -19,7 +20,7 @@ import { BrandKitModal } from './components/BrandKitModal';
 import { BadgeCodexModal } from './components/BadgeCodexModal';
 import { ShareableFireCardModal } from './components/ShareableFireCardModal';
 import { updatePageSeo, getCountryUrl, getViewUrl } from './utils/seo';
-import {GuideArticle} from './components/GuideArticle'
+import {GuideArticle} from './launch50/Insights'
 import {MeasurementChoice} from './components/MeasurementChoice';
 import { initGoogleAnalytics, trackPageView } from './utils/analytics';
 import { initGlobalRangeSliderFill, syncAllRangeInputs } from './utils/rangeSliderFill';
@@ -387,6 +388,7 @@ const MainContent: React.FC = () => {
         initialData={shareFireCardData}
       />
 
+      {typeof window !== "undefined" && <RelatedPlanning path={window.location.pathname} />}
       {/* Multi-Colored Elegant Footer */}
       <footer className="relative bg-white text-slate-600 border-t border-indigo-100 text-xs py-12 overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-500 via-indigo-500 via-50% to-amber-500" />

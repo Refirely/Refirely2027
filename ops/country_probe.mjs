@@ -30,6 +30,12 @@ try{
     return r.continue()
    }
    if(u.origin!==origin)return r.abort()
+   if(shared && path==='/guides/retiring-abroad-on-a-pension' && r.request().resourceType()==='document'){
+     const shell=readFileSync('dist-country/index.html','utf8')
+     const fields=[2000,800,150,550].map(value=>`<input type="number" value="${value}">`).join('')
+     const fixture=`<main class="rf-study" data-guide-route="${path}"><details open>${fields}<output>Monthly balance 500</output></details></main>`
+     return r.fulfill({contentType:'text/html',body:shell.replace('<div id="root">','<div id="root">'+fixture)})
+   }
    if((local||shared)&&r.request().resourceType()==='document')return r.fulfill({path:'dist-country/index.html'})
    if((local||shared)&&path.startsWith('/assets/')&&existsSync('dist-country'+path))return r.fulfill({path:'dist-country'+path})
    if(preview && r.request().resourceType()==='document' && !entries.has(path)){
@@ -51,6 +57,13 @@ try{
   }
   const button=name=>p.getByRole('button',{name,exact:true}).first()
   if(shared){
+    await go('/guides/retiring-abroad-on-a-pension')
+    await p.waitForFunction(()=>window.__REFIRELY_MOUNTED__ && document.querySelector('footer'))
+    const worksheet=p.locator('main.rf-study')
+    await worksheet.locator('input').first().fill('2200')
+    assert.equal(await worksheet.locator('output').innerText(),'Monthly balance 700.00')
+    await worksheet.locator('input').first().fill('-1')
+    assert.equal(await worksheet.locator('output').innerText(),'Enter four non-negative amounts.')
     await go('/')
     if(width===1366){
       await p.locator('a[href="/explore"]').first().click()
@@ -61,6 +74,7 @@ try{
   }
   await go('/country/ireland')
   await button('Emergency Help').waitFor()
+  if(shared)await p.locator('nav[aria-label="Related planning tools"] a[href="/dossier/ireland"]').waitFor()
   assert.equal(Object.keys(plan.tabs).length,14)
   for(const [key,tab] of Object.entries(plan.tabs)){
     await button(tab.label).press('Enter')
@@ -89,6 +103,17 @@ try{
   await go('/compare')
   await p.locator('select').filter({has:p.locator('option[value=ireland]')}).first().selectOption('ireland')
   for(const s of ['$3,400','$4,500','112 or 999','Stamp 0','4 months'])await p.getByText(s,{exact:false}).first().waitFor({state:'attached'})
+  // Catch double-counted reserves even if headline budgets pass.
+  for(const [kind,key] of [['Single','single'],['Couple','couple']]){
+    const base=plan.model[key].reduce((a,b)=>a+b,0)
+    const monthly=base+plan.periodic.reduce((a,b)=>a+b,0)/12
+    assert.equal(monthly,plan.baseline[key])
+    for(const [label,amount] of [[kind+' Monthly Budget (Core)',base],['Fully Loaded '+kind+' Budget',monthly],['4.0% SWR FIRE ('+kind+', Loaded)',monthly*300]]){
+      const row=p.locator('tr').filter({hasText:label}).first()
+      const value=await row.locator('td').nth(1).innerText()
+      assert.equal(value.match(/[$][0-9,]+/)?.[0],'$'+amount.toLocaleString('en-US'),label)
+    }
+  }
   await go('/fire-calculator')
   await p.getByRole('button',{name:/Portugal/}).first().click()
   await p.getByPlaceholder('Search 209 global havens...').fill('Ireland')

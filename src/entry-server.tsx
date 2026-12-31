@@ -1,3 +1,4 @@
+import { RelatedPlanning } from './launch50/Insights'
 import ie from './data/irelandPlan.json'
 import samples from './data/sampleIndex.json';
 import {guideSearch} from './data/guideSearch';
@@ -1365,6 +1366,12 @@ function renderExpatProfilePage(slugOrId: string): RenderResult | null {
 }
 
 export function render(url: string): RenderResult {
+  const page = renderPage(url);
+  const links = renderToString(<RelatedPlanning path={url} />);
+  return { ...page, html: page.html + links };
+}
+
+function renderPage(url: string): RenderResult {
   const cleanPath = (url.split('?')[0].split('#')[0] || '/').replace(/\/+$/, '') || '/';
 
   if (cleanPath === '/') {

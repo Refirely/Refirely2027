@@ -1,4 +1,4 @@
-import {articlePath} from '../components/GuideArticle';
+import {articlePath} from '../launch50/Insights';
 import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
 import { AppView } from '../context/AppContext';
