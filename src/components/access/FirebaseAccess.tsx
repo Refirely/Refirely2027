@@ -1,12 +1,12 @@
 import React,{useRef,useEffect,useState} from 'react'
-import {verifyBeforeUpdateEmail,getIdTokenResult,linkWithPopup,linkWithPhoneNumber,RecaptchaVerifier,signInWithPhoneNumber,reauthenticateWithPopup,User} from 'firebase/auth'
+import {signInWithEmailAndPassword,verifyBeforeUpdateEmail,getIdTokenResult,linkWithPopup,linkWithPhoneNumber,RecaptchaVerifier,signInWithPhoneNumber,reauthenticateWithPopup,User} from 'firebase/auth'
 import {auth,googleProvider} from '../../firebase'
 import {useApp} from '../../context/AppContext'
 import {Access} from './Access'
 
 export const indiaAccess=import.meta.env.VITE_INDIA_ACCESS==='true'
 export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal?:boolean}){
- const {firebaseUser,isAuthenticated,isFirebaseSyncing,currentUserId,login,loginWithGoogle,isOwnerAdmin,authModalPrompt,completeAuthModalSuccess,setIsAuthModalOpen}=useApp()
+ const {firebaseUser,isAuthenticated,isFirebaseSyncing,currentUserId,registeredAccounts,login,loginWithGoogle,isOwnerAdmin,authModalPrompt,completeAuthModalSuccess,setIsAuthModalOpen}=useApp()
  const captcha=useRef<RecaptchaVerifier|null>(null)
  const [delivery,setDelivery]=useState('')
  const [sending,setSending]=useState(false)
@@ -58,7 +58,27 @@ export function FirebaseAccess({manage=false,modal=false}:{manage?:boolean;modal
     if(uid)setPendingUid(uid)
     else completeAuthModalSuccess()
   }:undefined}
-  legacy={async(id,pw)=>{if(!login(id,pw).success)throw Error('Sign in failed')}}
+  legacy={async(id,pw)=>{
+    sameSession()
+    const key=id.trim().toLowerCase()
+    if(!key||!pw.trim()||key==='ganesh.indireddy@gmail.com')throw Error('Sign in failed')
+    const local=registeredAccounts.find(a=>a.email.toLowerCase()===key||
+      a.id.toLowerCase()===key||a.username?.toLowerCase()===key)
+    if(local?.password||!key.includes('@')){
+      if(!login(id,pw).success)throw Error('Sign in failed')
+      return
+    }
+    const flag='refirely_app_state_v1_logged_out_explicitly'
+    const wasOut=localStorage.getItem(flag)==='true'
+    localStorage.removeItem(flag)
+    try{
+      const result=await signInWithEmailAndPassword(auth,key,pw)
+      if(result.user.uid!==auth.currentUser?.uid)throw Error('Session changed')
+    }catch(error){
+      if(wasOut&&!auth.currentUser)localStorage.setItem(flag,'true')
+      throw error
+    }
+  }}
   google={async()=>{
     sameSession()
     if(account){
