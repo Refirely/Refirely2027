@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "scope": "access-source",
   "reviewBuild": "11e38d79beb6da269ea550ada711820cbf857089219480801b81781d1cf35b6f",
   "baseline": "sites/refirely2026/versions/92a9109d2ccd2a92",
@@ -187,5 +187,6 @@
     "/assets/visa_check_hero_1797506074115-Dzna0uc8.jpg": "4b8d5c05656018beb8d3fc922d28f098b2100acdcec140b68ec8f733336eb247",
     "/assets/visa_mobility_world_1795241174950-G_9JvRqO.jpg": "67ce4fe87dc9e9e6a08ddd8e501791eeb13ddec64feae36aa6fe129414cdcfb6",
     "/assets/visa_passports_infographic_1795241302411-DVxsZke7.jpg": "19f75ca47aab8bdd3d1d309dde27c9274b9e15780e1616764cce3ec9a0d83722"
-  }
+  },
+  "parent": "735cb148b381fb69e347aafb9ce0dcb5f8481f66"
 }
