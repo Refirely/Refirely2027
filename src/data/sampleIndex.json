@@ -262,5 +262,11 @@
     "pages": 105,
     "edition": "December 2026",
     "worksheets": true
+  },
+  "ireland": {
+    "version": "v1.0",
+    "pages": 106,
+    "edition": "December 2026",
+    "worksheets": true
   }
 }

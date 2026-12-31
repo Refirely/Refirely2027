@@ -1,54 +1,110 @@
 {
-  "mode": "publish",
-  "baseline": "sites/refirely2026/versions/e822e784842a8dc7",
-  "scope": "topics-batch",
-  "overviewAliases": true,
+  "mode": "verify",
+  "baseline": "sites/refirely2026/versions/d0143275c77071cb",
   "changes": [
     {
-      "path": "/country/slovenia.html",
-      "before": "1c9585e77dfab15b8ee50d5ba01ea35b58c41173411f230ce3825ecd3dfe9ba8",
-      "after": "6cfde23c2fd171f28d9a8f229e0cc61f0a52f34a39439ba85d2cf3c42a43a76d"
-    },
-    {
-      "path": "/country/slovenia/cost-of-living.html",
+      "path": "/sample-pages/ireland/1.webp",
       "before": null,
-      "after": "cfd252428841589a390dc299cd3eddb0843695c01040f19681a953cf2e340adf"
+      "after": "bad71b6b8eced3bc2b922f7775c6e90bc6e94086b728e55237953fed9ad1cee7"
     },
     {
-      "path": "/country/slovenia/retirement.html",
+      "path": "/sample-pages/ireland/2.webp",
       "before": null,
-      "after": "07dd2b1c7a2fd997df7b10187ed38da5c53eb308ababbda26c38fb9d48b9318a"
+      "after": "782a313cacdf3f727de55b63796d7aa7608d7b9e5fdabb986366eb7d7d5bf599"
     },
     {
-      "path": "/country/slovenia/visas.html",
+      "path": "/sample-pages/ireland/3.webp",
       "before": null,
-      "after": "8a181dea4b98e80865739e2e641d5efd04b125da9756ca35b3118d2d36c54b43"
+      "after": "8a146df9fe90ade9f06e8bf353dcbc0bb12502ec29126d00e30211309944c487"
     },
     {
-      "path": "/country/slovenia/healthcare.html",
+      "path": "/sample-pages/ireland/4.webp",
       "before": null,
-      "after": "159214a9cbf30f997749354b1b9763f364349691db1e8d2ce5c805eef828620d"
+      "after": "671aa92e5f16954e90995aa0e0cf5bc744adce4a0caf1eba6884314ba2b32ecb"
     },
     {
-      "path": "/country/slovenia/digital-nomad.html",
+      "path": "/sample-pages/ireland/5.webp",
       "before": null,
-      "after": "889a061e2c1d329bc756454c2a2c5be40c152a5975faf7d03cdea2353ba9050a"
+      "after": "bc27e5b50a90ab87c252aa32e8007963c0bcd88304f92699da88a3487477be8f"
     },
     {
-      "path": "/sitemap.xml",
-      "before": "1192acad1585919817ec46895ea46daedbe49e535ce6224666989bb700f39e45",
-      "after": "8d9d1f4df7720a1d438f311366071e25cc925bd587fd8f6c639c55bf3bcfef90"
+      "path": "/sample-pages/ireland/6.webp",
+      "before": null,
+      "after": "e9114ea4d46679caf1db3c3f9532431f951af6db61700fbabd4b57df7d9874a7"
     },
     {
-      "path": "/assets/AppContext-Cp5wZ4-j.js",
-      "before": "fc1efb9e7f85585ced0bcb83620d697169a7cd5c06353e3a17a449ce06f79a50",
-      "after": "21db9b138fbf68eac72002b18be84141cc75aed9dcb3e2b04cfa3384fba19179"
+      "path": "/assets/ireland-card-v1.webp",
+      "before": null,
+      "after": "b8adb8daa8c62bda620e513dc75de385792387cc8db03c42463c4b8aed3f800b"
     },
     {
-      "path": "/assets/CountryDossier-DYQrAJKz.js",
-      "before": "95ff24985f22f37be0a4c1a0e8c35633ce763749adc90a4a618ec6d302cd2b27",
-      "after": "1c499a45a8d1f6a1a2ca3212b227c0cef40ed4cbfd146ee1d2b3549014dc373a"
+      "path": "/assets/ireland-hero-v1.webp",
+      "before": null,
+      "after": "fff6a46fa02ba3d620847a20912fcd1790a2b954a8e4ff92560343064b78b2c7"
+    },
+    {
+      "path": "/assets/CountryDossierPdfPage-H99drore.js",
+      "before": "89c3728f0d3ce143ee781b199b2e44f034cbb302e38c6da855294e156c2cdd8c",
+      "after": "9a705b1b48236135e788ba83c5143c6cc26fd16f207722113ba0014cc63aad05",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
+    },
+    {
+      "path": "/assets/DossiersStorefrontPage-B9IsuBho.js",
+      "before": "2daa0f25cfeb77494553dce47583f8bb73389a46e83b2b8b3b1dd1a67ac44cb9",
+      "after": "ff1c2e740990176042e8b18728cc7b8c35ede6bedbd6805819b345c89cd75b93",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
+    },
+    {
+      "path": "/assets/PortugalOffer-BBEvwggG.js",
+      "before": "ae875931ecfea7582d5ab035dae20bd68dc675cf2fb3242ebd708d8de5d3159b",
+      "after": "da0cbbe60d47826d5a7ddaadd75f3af345eb9427d644409fe009c92f8bf460d7",
+      "replace": [
+        [
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ]
+      ]
+    },
+    {
+      "path": "/assets/index-CgjIZ5UD.js",
+      "before": "bd2ff11a7a0805bddb894b9bb8a630a7f70fb57a6280e88d818ffe508b9ff8bc",
+      "after": "9fbad665a9d1cdfa9e43dc58e214909f309e6f195a3fddc53011e346961f6df1",
+      "replace": [
+        [
+          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "c=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/ireland.webp\":\"/assets/ireland-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "d=Object.assign({\"../assets/card-small/paraguay.webp\":\"/assets/paraguay-card-v1.webp\",\"../assets/card-small/chile.webp\":\"/assets/chile-card-v1.webp\",\"../assets/card-small/singapore.webp\":\"/assets/singapore-card-v1.webp\",\"../assets/card-small/slovenia.webp\":\"/assets/slovenia-card-v1.webp\",\"../assets/card-small/ireland.webp\":\"/assets/ireland-card-v1.webp\",\"../assets/card-small/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "c=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "d=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\",",
+          "p=Object.assign({\"../assets/dossier-covers/paraguay.webp\":\"/assets/paraguay-hero-v1.webp\",\"../assets/dossier-covers/chile.webp\":\"/assets/chile-hero-v1.webp\",\"../assets/dossier-covers/singapore.webp\":\"/assets/singapore-hero-v1.webp\",\"../assets/dossier-covers/slovenia.webp\":\"/assets/slovenia-hero-v1.webp\",\"../assets/dossier-covers/ireland.webp\":\"/assets/ireland-hero-v1.webp\",\"../assets/dossier-covers/albania.webp\":\"/assets/albania-berat-de88b0f0a578.jpg\","
+        ],
+        [
+          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},singapore:{version:`v1.0`,pages:110,edition:`December 2026`,worksheets:!0},slovenia:{version:`v1.0`,pages:105,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},",
+          "chile:{version:`v1.0`,pages:111,edition:`December 2026`,worksheets:!0},singapore:{version:`v1.0`,pages:110,edition:`December 2026`,worksheets:!0},slovenia:{version:`v1.0`,pages:105,edition:`December 2026`,worksheets:!0},ireland:{version:`v1.0`,pages:106,edition:`December 2026`,worksheets:!0},paraguay:{version:`v1.0`,pages:119,edition:`December 2026`,worksheets:!1},albania:{version:`v1.0`,pages:114,edition:`December 2026`,worksheets:!1},"
+        ]
+      ]
     }
-  ],
-  "parent": "ac15671d713a6914771dc3a86144aff1d476f819"
+  ]
 }

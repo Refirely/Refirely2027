@@ -114,7 +114,8 @@ async function verifyCoverRollout(browser,pendingPaths){
 
 const artPaths=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.map(c=>c.path).sort()
 const chileArt=JSON.stringify(artPaths)===JSON.stringify(['/assets/chile-card-v1.webp','/assets/chile-hero-v1.webp'])
-const siGallery=artPaths.includes("/sample-pages/slovenia/1.webp")
+const ieGallery=artPaths.includes("/sample-pages/ireland/1.webp")
+const siGallery=ieGallery||artPaths.includes("/sample-pages/slovenia/1.webp")
 const sgGallery=siGallery||artPaths.includes("/sample-pages/singapore/1.webp")
 const chileGallery=sgGallery||chileArt||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/chile/1.webp')
 const withParaguay=chileGallery||JSON.parse(readFileSync('ops/public-update/request.json','utf8')).changes.some(c=>c.path==='/sample-pages/paraguay/1.webp')
@@ -146,6 +147,10 @@ try{
       if(siGallery&&!body.products.some(x=>x.countryId==='slovenia')){
         console.log('Pre-activation UI test only: Slovenia catalogue fixture')
         body.products.push({countryId:'slovenia',name:'Slovenia',version:'v1.0',pages:105,prices:{INR:99900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499},preview:'/api/samples/slovenia/preview',contents:'/api/samples/slovenia/contents',revision:3})
+      }
+      if(ieGallery&&!body.products.some(x=>x.countryId==='ireland')){
+        console.log('Pre-activation UI test only: Ireland catalogue fixture')
+        body.products.push({countryId:'ireland',name:'Ireland',version:'v1.0',pages:106,prices:{INR:99900,USD:999,EUR:999},regular:{INR:249900,USD:3499,EUR:3499},preview:'/api/samples/ireland/preview',contents:'/api/samples/ireland/contents',revision:3})
       }
       return r.fulfill({response:res,json:body})
     })()
@@ -245,7 +250,7 @@ try{
  await ptLink.click()
  assert.equal(new URL(p.url()).hash,'#portugal-offer')
  console.log('Verified Portugal price link, sample controls and anchor at',width)
- for(const country of ['albania','brazil',...(withParaguay?['paraguay']:[]),...(chileGallery?['chile']:[]),...(sgGallery?['singapore']:[]),...(siGallery?['slovenia']:[])]){
+ for(const country of ['albania','brazil',...(withParaguay?['paraguay']:[]),...(chileGallery?['chile']:[]),...(sgGallery?['singapore']:[]),...(siGallery?['slovenia']:[]),...(ieGallery?['ireland']:[])]){
   const response=await p.goto('https://refirely.com/dossier/'+country,{waitUntil:'domcontentloaded'})
   assert(response.ok())
   const panel=p.locator('#inside-guide')
@@ -254,8 +259,8 @@ try{
   await sample.scrollIntoViewIfNeeded()
   await sample.evaluate(image=>image.decode())
   assert((await sample.getAttribute('src')).includes('/sample-pages/'+country+'/'))
-  if(country==='slovenia'||country==='singapore'||country==='paraguay'||country==='chile'){
-   assert((await panel.innerText()).includes(country==='slovenia'?'105 pages':country==='singapore'?'110 pages':country==='chile'?'111 pages':'119 pages'))
+  if(country==='ireland'||country==='slovenia'||country==='singapore'||country==='paraguay'||country==='chile'){
+   assert((await panel.innerText()).includes(country==='ireland'?'106 pages':country==='slovenia'?'105 pages':country==='singapore'?'110 pages':country==='chile'?'111 pages':'119 pages'))
    const collection=p.locator('aside').filter({hasText:/Build your own collection/i}).locator('img').first()
    await collection.scrollIntoViewIfNeeded()
    await collection.evaluate(img=>img.decode())
@@ -324,6 +329,19 @@ try{
   await cover.scrollIntoViewIfNeeded()
   await cover.evaluate(img=>img.decode())
   if(siGallery){
+   assert.deepEqual(await cover.evaluate(i=>[i.naturalWidth,i.naturalHeight,i.clientWidth>0&&i.clientHeight>0]),[384,192,true])
+   assert(await cover.locator('xpath=ancestor::article').locator('h3 img').count()===1)
+  }
+  await search.fill('')
+  await p.waitForFunction(()=>document.querySelectorAll('.info31 h3').length>=24)
+ }
+ if(ieGallery){
+  const search=p.getByRole('searchbox').first()
+  await search.fill('Ireland')
+  const cover=p.locator('img[src*="ireland-card-v1"]').first()
+  await cover.scrollIntoViewIfNeeded()
+  await cover.evaluate(img=>img.decode())
+  if(ieGallery){
    assert.deepEqual(await cover.evaluate(i=>[i.naturalWidth,i.naturalHeight,i.clientWidth>0&&i.clientHeight>0]),[384,192,true])
    assert(await cover.locator('xpath=ancestor::article').locator('h3 img').count()===1)
   }

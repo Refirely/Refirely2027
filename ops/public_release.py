@@ -46,6 +46,10 @@ PUBLIC_ART = {
     '/assets/slovenia-card-v1.webp': 'src/assets/card-small/slovenia.webp',
     '/assets/slovenia-hero-v1.webp': 'src/assets/dossier-covers/slovenia.webp',
     **{f'/sample-pages/slovenia/{i}.webp': f'public/sample-pages/slovenia/{i}.webp'
+       for i in range(1, 7)},
+    '/assets/ireland-card-v1.webp': 'src/assets/card-small/ireland.webp',
+    '/assets/ireland-hero-v1.webp': 'src/assets/dossier-covers/ireland.webp',
+    **{f'/sample-pages/ireland/{i}.webp': f'public/sample-pages/ireland/{i}.webp'
        for i in range(1, 7)}
 }
 
