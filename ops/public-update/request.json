@@ -1,28 +1,33 @@
 {
-  "mode": "publish",
+  "mode": "verify",
   "scope": "access-source",
-  "reviewBuild": "11e38d79beb6da269ea550ada711820cbf857089219480801b81781d1cf35b6f",
+  "reviewBuild": "5f6b7b5beedee66539fd51b99b4022dfe8c9647d0e8ee97d4201542f382b37e1",
   "baseline": "sites/refirely2026/versions/92a9109d2ccd2a92",
   "changes": [
     {
       "path": "/dashboard.html",
       "before": "360b403224c725e113a33efb13b681b513931d495a5860f08d36f41339ae3a23",
-      "after": "5fb4589a44e9fcbe56b470e8d612e912685bd4b49da950c8e53f0e08e3238b3d"
+      "after": "b53d7923d7ee4c44948d851a9fd7fa26e0f435b8a9d421ed9494cc9f9c550c9d"
     },
     {
       "path": "/dossier/portugal.html",
       "before": "d3fa37f67b98565a257f65389287238b28806b916ac8b6627efc1596a4f68c59",
-      "after": "33b0a6d47df2033831f7602379e80765e193555ac520f563f8513e4105e6302b"
+      "after": "8faa0504a95afe89ee390dcf36da4e6928728f94b298d56eca8d2e7eed5c8de9"
     },
     {
       "path": "/explore.html",
       "before": "07885c8c8f018bb61f356e99114a4cfa63f1fda9ad955b317ac05306690d1519",
-      "after": "5fb3ed8dfd0600751b22290faeb9fc84446a2d3c7c448445ce11eb7967880d5b"
+      "after": "105845ce3174d4eda5e5e4b6965baab01826c02196c4c071506f47af9f05326f"
     },
     {
       "path": "/index.html",
       "before": "5d9623ad77ff0a6c1bb546f61261460873ed513a9093b605fe1662cc8c0c298a",
-      "after": "0de2bc38279f8179ef3497fe66c150da712a5192067a6ab6ff4b01f8a4282afb"
+      "after": "9234418231c637c4d47873715fa169601ed032060946ede32700df2f903bec3d"
+    },
+    {
+      "path": "/dossiers.html",
+      "before": "93773c90996c656b999d02304adec435d1e4c1ca440169d4b7641e0765e2daf5",
+      "after": "3026d06afb0ef14e701826de0f16a169e3eb7975e634510a0867070cbb90d402"
     }
   ],
   "liveEntries": {
@@ -33,41 +38,41 @@
   },
   "inventoryDigest": "faac4e3e84101b5e4c522f89d8481038def8cf5e47205e5f44679d605286b250",
   "buildHashes": {
-    "/assets/AdminDashboard-BrwdfL5H.js": "25780a13b49648bd0ec8e8ce047c71d707ead1e88b64da919cb0b1f671dbceef",
+    "/assets/AdminDashboard-BJuKY-Qf.js": "91d7182975f1047322a896ffa6f56fa04e9cb983f4dd5b1dd4d6b5bad0443ee9",
     "/assets/AdminDashboard-DNq4z-xh.css": "4e832d4b4b27c2e6fdc43d2819820ce9207fdda854742fdd774a0b61f9b92785",
-    "/assets/AndroidAppShell-BU-cmxDj.js": "6a863e749a597d712e4167b538fc55abddee4747c36b87d23c855898a48e26e0",
+    "/assets/AndroidAppShell-UZIZnUSI.js": "8e55b94dbbddbe081d0fa610b26cc0bd26516b3611a0d3095bde8d1bf1e5fd5d",
     "/assets/AppContext-B5CNBFT4.js": "eb17cf4028e0ba0ff5c0f7a0f3e5497b7023f6b724beab74a5d548f2ac44d406",
-    "/assets/BecomeMentorPage-B66ELkDI.js": "cfd3ecd770ebe677d1f662f4be9f3d8ec39e6dc48a33c69829991c55b5035f24",
+    "/assets/BecomeMentorPage-CkjEEYV-.js": "d71c372581f1a02e4e539bf5a5b9ad0e0a3548d13148ed0f0ec949719d4c04e7",
     "/assets/CategoricalChart-BzSO9GDg.js": "7ee586c4c97ddf69b8f266059e351c1789c87844819bb596d3cfcab099513da1",
-    "/assets/CommunityHub-B5Vj9Stp.js": "c8b7eff00aa00adf70e43b8aaec8f4e6a678574877bc70d9b055278cb4463488",
-    "/assets/CompareStudio-BNxg9OL_.js": "b828c9c6521f48ab0c683b1d0165038f8831b690a5b2cc5de6fcb0c0e40fd420",
-    "/assets/CompliancePage-BCE50pxr.js": "e72328a9a990f5a8664e7bf6dfdf0a4bf3ac626f5e624781358db5619b60d485",
-    "/assets/CountryDossier-IkjaQq_F.js": "d153afc26804a8f8d10a59a0feb959423fef0922a0f6233f9c6eef57c4a36a9c",
-    "/assets/CountryDossierPdfModal-DcQrakVf.js": "79f867c1a932754e452d9000db750b5dcff0df0239e8b7a43800b779aadfa46a",
+    "/assets/CommunityHub-CuQGibZd.js": "b4181903836dd60879037e2a5442f61aa31776932b03ac6d6959f76c2da36ecf",
+    "/assets/CompareStudio-BgZ1zj_x.js": "f65c6a0b6cd17afd72715e84b98eff78a04712daac0caaf6a6142a8331524b2d",
+    "/assets/CompliancePage-eLcVVsZ6.js": "a767511c3547215edc8d44dbd3fd4c34302f2815ef60eaddb633ace090139f24",
+    "/assets/CountryDossier-BdOFU0iM.js": "d90a73ca03d55a01d2c54b555c40d1d86579bb5e52f96e1157c3114ffc57583d",
+    "/assets/CountryDossierPdfModal-DN1nEqX6.js": "7a3083b41da4479ca0b1a4ddf5654d800da818eb90069e691b6ecdd2a47303d5",
     "/assets/CountryDossierPdfPage-BBfOJvrv.css": "e86eebdf5443c887ba4f04abaf9e73069e5f912c959f1999cfd91503e5d2f6e9",
-    "/assets/CountryDossierPdfPage-CKHObYzY.js": "a9ba669e6d8bd5932876213a591c3ac4b9aba8c8586e74b3e61d1e434db65825",
+    "/assets/CountryDossierPdfPage-PqzGS4Aa.js": "eec440cf34deb484511fac7d239588f90fac01301bf25242fe916deabcd971a5",
     "/assets/DestinationFit-B1cwEH1a.js": "f41775816e5ae7719392cc3330b0f8c36d6eadace505a496e12a0a25bd01274e",
     "/assets/DestinationFit-DX6SWfPl.css": "f96ea1e0d57471142f0cdb7bbcd132a6b5b5277faaec0f7765f28a4420db5302",
-    "/assets/DigitalPassportStudio-BrWm5kbs.js": "6dfb1204325693b7e81ceed7836811446c02a235765bc152e1cfebc9de811149",
+    "/assets/DigitalPassportStudio-CXc4M4Jm.js": "898a581cf9a1c2eada9acfec5bcd19f24c65049868cc9b4b8e0676f0aa88b59b",
     "/assets/DirectMessagesAuthGate-9_ZH7ki0.js": "f7b44aace9baba85e611d9d300b4f702b6fb8e84ef3fd34fa3de102dcb02cf3e",
     "/assets/DirectMessenger-Cbn1c2Nb.js": "a190fbf57fedbb2a7fc73649f368ece0b906009d192985fa6bc522dff5026a5c",
+    "/assets/DirectoryExplorer-CNLdJ3mO.js": "0b3e3387d3bb2718eff86ce121be2a2253728fab98d4b828c03d153a4b724884",
     "/assets/DirectoryExplorer-DNaXh2CH.css": "5336fdb1afaf215c22e19940250ce7753b53773728819a8ab1a64a5a3ca9fabc",
-    "/assets/DirectoryExplorer-Xm2nMn1b.js": "3b90512bdf0fa921c4ac70508ab2074ecd85a817dabf8903fcf30aed2222df22",
-    "/assets/DossiersStorefrontPage-BoO39XA1.js": "c937d55b303690187e11b20b23720de5281c076afccc5ed55a44d2bbc28136f5",
-    "/assets/FireCalculatorPage-CDWphir5.js": "05bb49d18a1accc1b8b64f62af97b6b77d169e42967a581840e1e89538485749",
-    "/assets/GlobalFreedomIqQuiz-CQPFBZzV.js": "1b0ec39e7f75086b09bb7b93c4efc636eebb4501b5c12512331d699f899fd6f2",
+    "/assets/DossiersStorefrontPage-C5N42ug4.js": "b91cd29f25921eeaedc59bb83afe581aa92e21974643beedba24931aecba3e21",
+    "/assets/FireCalculatorPage-DX3HGz8r.js": "9ca713395c36b615209b0cbcb18a30221a419d59198480951f6b1d997124ef1f",
+    "/assets/GlobalFreedomIqQuiz-BqSeWVAk.js": "5b0c5a1dc960f93d1ad91d118fbde376b12161b4767010f865150334c81309cf",
     "/assets/HavenMatcherPromoCard-ByTpJT8A.js": "124a06d37de5f3314b384069e0cd601a65b00a5ac180aa7b6415f2b21f8e2bdb",
     "/assets/LifeExplore-DfeV8bLU.css": "e17f2aa1d5ea1c61db0265f97ed6adbe7011a19832530e7cb8b0cda82317d28b",
     "/assets/LifeExplore-m2QUZMN5.js": "51af6abf3ed2cfee5727c447dbe924f8076d1f11d947b1d5370a9548f3a16ff9",
     "/assets/MeetupsView-DmNDFG2F.js": "79defd48485a1e877dae74f8d302a796a28e48535e06fa3fad4142fa16d427d3",
-    "/assets/MentorBookingModal-C0astY5M.js": "33aeac174443e51e8da60790212ad9da510c4a39539cdb973e89d3ce35f446a1",
-    "/assets/PortugalOffer-u9QLmoyD.js": "96c6e7d433a087c15bb0139c4f25f85eeaed612ec329cf657d1362ef016c166c",
-    "/assets/PublicProfilePage-D_W8PmKW.js": "8440f48fd879fc30c78b9d9458bc8a6e872b307cb71ab2cc6ba2dfd2ada8c796",
-    "/assets/ResidenceFields-DQYxZCnm.js": "77a336e3c570ca168b87b356c7680b86c04b383bab5e6742b293ce2654d5cb0b",
-    "/assets/ScoutHopPlanner-DdXcPfOh.js": "4a48fa3e1e0db0bfa3301561a63f3011d2f77b084c15686f1eac407dd8e6c018",
-    "/assets/ThailandInsiderDirectory-ZyKE0tot.js": "8e68483acc185bf731558a9e030f82e6ec8eaaf8b1a98b14d8ba294e48a1962a",
-    "/assets/UserDashboard-Ctu5ZPC8.js": "66aeeeb1b65a783eb0e3ead46f5a31a1750404a9c152d13ab1f32ca2d461d3c2",
-    "/assets/VisaCheckPage-Sz-G3vIb.js": "38962b19ffc769d84829f37c190f85443e67a6eb4893b55311e48f0ed49aeb41",
+    "/assets/MentorBookingModal-BRrsiPYF.js": "8ed43ef47a634a396e388cdfe47493d907f9faba0621b9fe5672cfa91442f780",
+    "/assets/PortugalOffer-BYd_CO5I.js": "cfa4f0617e98126ee87fd5597d331e3266bc378687111f32cba416fef5aea0e4",
+    "/assets/PublicProfilePage-COd7g2Cc.js": "d090fc51bc25453d340ea338558be77c31032838f66b787da1ee96892c66f73e",
+    "/assets/ResidenceFields-Cnx97UbA.js": "673b475d8ebc7992d9b75bf49df7e6e2ad934ba62064770e5e5534fff640235d",
+    "/assets/ScoutHopPlanner-BaCyZIT9.js": "4936df5c4126f165bfc9e6b9a245020a7b12d150ccb31bb94e6e0c5cc21228b9",
+    "/assets/ThailandInsiderDirectory-BEhLxAn1.js": "4018bb7d87537048a3745b5183f39e38790c12b08818ea69836431b55e32a8d9",
+    "/assets/UserDashboard-DYkof5aS.js": "5631f4d2ffe4460dfb73d084e43741e1ecdb564e27482178420778293d19d266",
+    "/assets/VisaCheckPage-BfgxNiCs.js": "0b440b1ddd71445d566e00aa25033daa7bd0532c673adfb097c290c34b21cf0f",
     "/assets/albania-V-_UUsGP.jpg": "de88b0f0a5789460fd8ab30f9ee84f57522a8c8bfbf855c1ab71b726b05e8379",
     "/assets/argentina-CU78wvUX.webp": "6ca24cb95ae130a552c9265df9a65f11008e2611d45c8b6edf7071000c8cf29c",
     "/assets/argentina-CuxPS_0p.webp": "96f58305f04d152abe10b5129c2eb9bb2182ca4273343f51b5bd76584935200e",
@@ -98,8 +103,8 @@
     "/assets/el-salvador-BVN1ibO7.webp": "e3ab85670358a2cbc6687b682120b4b37cfa8698c7f3c9351c09332f85826e66",
     "/assets/el-salvador-DvQRYAUR.webp": "2918e315191b798ca1cdeb3bbab18061e4258dc429eb6eaaa2ba85a811b54d7b",
     "/assets/explore-havens-CkfFBjER.webp": "df72e110640ec3a30efe81e23634be80a8e95b394ad76b09594dbffeeb6fb315",
-    "/assets/exportCountryDossierPdf-BOlyb3iM.js": "d864bec2c2f90415f26cf4688e299a29d7e11c71382ac0ea421452d2a177861b",
-    "/assets/exportDossierPreviewAndContentsPdf-B5jfHcWk.js": "78aadb77a281ce1c08894415018c26b80fdd367001ebe314745d00a4e9a43e9a",
+    "/assets/exportCountryDossierPdf-CbHG59BK.js": "e1f6fa1f9e091b639de24732b23d127565c843e8e8f1d389c84a4777b573f841",
+    "/assets/exportDossierPreviewAndContentsPdf-B1yD-juU.js": "aabec21a331ac9b0ce5750a00991548ffc3111a565297b8dbe7dd87d9c407a70",
     "/assets/fire_freedom_hero_1797505245540-Cc526CLr.jpg": "92e350bf92afa508cb307a217e58258c986792c26f92b18713cc04362096f7c8",
     "/assets/fire_runway_calculator_card_1797918733457-CczpSq4H.jpg": "355844574235258c9f2483db41c5ef61e5eb45b5e8e05caf4f3c8e2dd1aa6067",
     "/assets/france-BQWZNrps.webp": "46cc439c6a59050875ddb6dc8d3d0f7453bfcf2c2c674fabd21947dd1d8687a8",
@@ -116,8 +121,8 @@
     "/assets/html2canvas-BqEG83m6.js": "72d11758db7fc950ec9af9e6f815f6773ebab6393bab3f9f6f717679fb38bacf",
     "/assets/hungary-BBU8C-dm.webp": "2f976ecf477ed5c256b9eab26eb04c632b88327786bd1cd8848d8f7478070c2e",
     "/assets/hungary-Bff-yVSF.webp": "5691b92bcec6db0dbbaf13c92d535836239e193b317c4a70cb50d7c1704b4b0f",
-    "/assets/index-2SBfxp0g.js": "599a5c9d2d7f47f0e3d112077760c3be9a1856a30b0083cd85674a93f26a95bf",
     "/assets/index-CXI6ujuS.css": "242b3b61a05fc5cb99b2be13c436b07ab82222de87e7447bf2beb8182f2b8259",
+    "/assets/index-D_9h5NE8.js": "6b085fa7dd1d2be6dd50b01bec535a7768eaeffa75ddec7c215d02d17c6b7649",
     "/assets/index.es-sOZVynQ7.js": "414def790449ac597c3246f457dc6c3d5d42bd6b4a6b20ac5d5f7627c56c54d1",
     "/assets/india-BkXrANwR.webp": "bc9ebd8d3779c76f94d90dd3175fddb235e759079f6545b329e3d239a3f07a9f",
     "/assets/india-CfoPIMLk.webp": "46032caaab5a137503091f69e3c59509d6cdca73c77f19197fd5bf3a95c4c49c",
@@ -145,7 +150,7 @@
     "/assets/poland-Bkj1nmgW.webp": "81d89bccfdb68ec81daad14fe7c6741e245479a69ef06d0e451ae4decd319db1",
     "/assets/portugal-DqYvbTkY.webp": "d9ed74493aba9ae42634d6ec7cc8aaacb22a30351ffa3906dbce1df7bcb00b45",
     "/assets/preload-helper-BX4g8YCu.js": "c4653954f1f3e6fb1582d59136e7399b3e01de01a97c90de127a9f86c43a28ce",
-    "/assets/promoVideoEngine-D1yeFFHI.js": "3b4355d1451467f583d57d9f60b491e4eb5c5dd970562ad1b7c7d0aa1398d92b",
+    "/assets/promoVideoEngine-C2s8UlzS.js": "bcd244e85cbae6968e8e5cce93202ddd84f584c3f5f24ed25fb742c4203e078b",
     "/assets/purify.es-BKhw-OoW.js": "8805e5577ea22e901fe2c32e3b2a18f0792ec8828c3fd7ef64e2ef7dfdc5f48b",
     "/assets/relocation-D73cE0B5.js": "aea6269d752648936622fc6aa5fb60fa1d62a626618f10228a0d005f73660c0f",
     "/assets/reviewBudgets-CoCKJYtN.js": "881c05cbe894cb2a1a96bd3e3a65fcad0d04f58acfbc6859c1620e55ef1c1695",
@@ -153,7 +158,7 @@
     "/assets/romania-BPMvkBuF.webp": "2b608aea08bab77ece4a693d8a7b1856d7baac4d04130a987a9906706cdb18a3",
     "/assets/romania-CXwfp1oq.webp": "e618a53c8fc340db9c57714d504d7d8f54ee341e98767aa48ae34c026117a692",
     "/assets/routeReview-OJk7Q9Nx.js": "45471c1fe18c733e61ef63a464596f39c246dac75f3d9e7b6ad7e98feb91b3da",
-    "/assets/scoutVenueRecommendations-DeqtW3ZC.js": "128e43e455c6c4295de6a4fdb02559bf556ae2c926c6b718dca74bfa2664bdd5",
+    "/assets/scoutVenueRecommendations-Cb0Ev3kJ.js": "fcc56656c4d01ecee91341744260e984c0303485e17b7b339be67f96da38d1c6",
     "/assets/scout_hop_hero_1797505244328-TLMf1IXZ.jpg": "7320977eefe186e4b45f3afd28fda3cc8067578cdb423229d135bba04b9ce857",
     "/assets/singapore-C_0ij7oN.webp": "dfee9c5759d17cfd3d11b513bc3779a78bb353abb33476d7392cd1a9e0513ef9",
     "/assets/singapore-CwJPnqZv.webp": "716a9e03f54121e0ae2a29701ceef6783e23b0144893a61fcb10dd8272ec3777",
@@ -187,6 +192,5 @@
     "/assets/visa_check_hero_1797506074115-Dzna0uc8.jpg": "4b8d5c05656018beb8d3fc922d28f098b2100acdcec140b68ec8f733336eb247",
     "/assets/visa_mobility_world_1795241174950-G_9JvRqO.jpg": "67ce4fe87dc9e9e6a08ddd8e501791eeb13ddec64feae36aa6fe129414cdcfb6",
     "/assets/visa_passports_infographic_1795241302411-DVxsZke7.jpg": "19f75ca47aab8bdd3d1d309dde27c9274b9e15780e1616764cce3ec9a0d83722"
-  },
-  "parent": "735cb148b381fb69e347aafb9ce0dcb5f8481f66"
+  }
 }

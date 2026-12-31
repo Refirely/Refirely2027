@@ -10,6 +10,19 @@ import './shelf.css'
 const art=import.meta.glob('../assets/dossier-covers/*.webp',{eager:true,import:'default'}) as Record<string,string>
 const artwork=(id:string)=>art['../assets/dossier-covers/'+id+'.webp']
 export const featured=['portugal','thailand','spain','colombia']
+function GuideFlag({value}:{value:string}){
+ const chars=Array.from((value||'').trim())
+ if(chars.length!==2)return null
+ const code=chars.map(c=>{
+   const n=c.codePointAt(0)!
+   return n>=0x1f1e6 && n<=0x1f1ff ? String.fromCharCode(n-0x1f1e6+97) : c
+ }).join('').toLowerCase()
+ if(!/^[a-z]{2}$/.test(code))return null
+ return <img key={code} alt="" aria-hidden="true" src={'https://flagcdn.com/w80/'+code+'.png'}
+   loading="lazy" decoding="async" referrerPolicy="no-referrer"
+   style={{display:'inline-block',height:'0.88em',width:'auto',verticalAlign:'-0.06em',borderRadius:'0.106em',boxShadow:'0 0 0 1px #162c4814'}}
+   onError={e=>{e.currentTarget.style.display='none'}}/>
+}
 export function GuideCard({country,release,currency,store=false}:{country:Country,release:Release,currency:DossierCurrency,store?:boolean}){
  const {countryId:id,pages,prices,regular,name}=release
  const sale=regular[currency]>prices[currency]
@@ -17,7 +30,7 @@ export function GuideCard({country,release,currency,store=false}:{country:Countr
   <a className="open31" href={'/dossier/'+encodeURIComponent(id)}>
    <div className="art31"><ReleaseArtwork release={release}/>
     <div><b>Master edition</b>{sale&&<b>On sale</b>}</div></div>
-   <div className="info31"><h3><span aria-hidden>{country.flag}</span> {name}</h3>
+   <div className="info31"><h3><GuideFlag value={country.flag}/> {name}</h3>
     <small>{pages} pages · PDF</small>
     <div className="price31">{money(prices,currency)}{sale&&<s>{money(regular,currency)}</s>}<ArrowUpRight size={17} aria-hidden/></div>
    </div>

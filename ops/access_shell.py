@@ -5,7 +5,7 @@ script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
 deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-2mzRF6d8.css" onload="this.media='all'">"""
-new_js=b'/assets/index-2SBfxp0g.js'
+new_js=b'/assets/index-D_9h5NE8.js'
 new_css=b'/assets/index-CXI6ujuS.css'
 
 def prepare(path,data,expected):
@@ -25,11 +25,11 @@ from country_build import require
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 
-anchors={'/index.html','/dashboard.html','/explore.html','/dossier/portugal.html'}
+anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/dossier/portugal.html'}
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='11e38d79beb6da269ea550ada711820cbf857089219480801b81781d1cf35b6f','Build drift')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='5f6b7b5beedee66539fd51b99b4022dfe8c9647d0e8ee97d4201542f382b37e1','Build drift')
     require(spec['inventoryDigest']=='faac4e3e84101b5e4c522f89d8481038def8cf5e47205e5f44679d605286b250','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}

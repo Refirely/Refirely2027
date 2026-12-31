@@ -130,10 +130,10 @@ const pending=new Set(paths)
 if(sourceSpec.scope==='access-source'){
  if(!process.env.OVERLAY)await import('./access_probe.mjs')
  else {
-   // access_probe has visited each of the four reviewed entry pages.
+   // access_probe visits four entries. The store must use the candidate too.
    for(const entry of sourceSpec.changes){
      assert.equal(createHash('sha256').update(readFileSync(process.env.OVERLAY+entry.path)).digest('hex'),entry.after)
-     pending.delete(entry.path)
+     if(entry.path!=='/dossiers.html')pending.delete(entry.path)
    }
    for(const path of Object.keys(sourceSpec.buildHashes))paths.add(path)
  }
