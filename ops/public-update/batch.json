@@ -1,902 +1,889 @@
 {
-  "italy": {
-    "iso2": "IT",
-    "iso": "ITA",
-    "currency": "EUR",
-    "city": "Rome",
-    "ambulance": "118",
+  "new-zealand": {
+    "iso": "NZL",
+    "iso2": "NZ",
+    "city": "Auckland",
+    "currency": "NZD",
+    "ambulance": "111",
     "metrics": {
       "PA.NUS.PRVT.PP": [
-        "2023",
-        0.631546
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2024",
-        22.30979538
-      ],
-      "IT.NET.USER.ZS": [
         "2025",
-        90.31610826
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "Rome or Bologna? Price a furnished flat near a tram stop against a cheaper address that needs a car. Ask for the annual condominio statement and check whether heating is included before adding a separate winter allowance.",
-        null
-      ],
-      "visas": [
-        "Italy separates the residence permit from town registration. For a move longer than three months, ask the comune about iscrizione anagrafica after applying for the permit. Bring your lease to check whether the address qualifies.",
-        "https://www.gov.uk/guidance/living-in-italy"
-      ],
-      "healthcare": [
-        "A pharmacy near a Roman apartment can be useful for routine prescriptions. For specialist appointments ask whether the provider works through the state system or bills privately. Eligible visitors should check GHIC or EHIC coverage before booking.",
-        "https://www.gov.uk/foreign-travel-advice/italy/health"
-      ],
-      "retirement": [
-        "Italy lists living without working separately from employment. For a pension-funded move, take pension award letters and a record of deposits to your consulate. Ask whether any ongoing consultancy changes the route before signing a long lease.",
-        "https://www.gov.uk/guidance/living-in-italy"
-      ],
-      "digital-nomad": [
-        "Italy targets highly specialised workers. Separate freelance contracts from an employment agreement when choosing between digital nomad and remote worker applications. Ask your consulate what proves the qualification level for your profession.",
-        "https://consnewyork.esteri.it/en/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/visas-to-enter-italy/digital-nomad-remote-worker-visa/"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/italy/entry-requirements",
-    "border": "For a trial stay at your own property, carry proof of its address. Italian border checks can include accommodation evidence, even when you have no hotel reservation."
-  },
-  "france": {
-    "iso2": "FR",
-    "iso": "FRA",
-    "currency": "EUR",
-    "city": "Paris",
-    "ambulance": "112",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.719442
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2024",
-        9.22742558
-      ],
-      "IT.NET.USER.ZS": [
-        "2025",
-        89.58614784
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "Compare Paris with Bordeaux by adding the monthly commute to the advertised rent. Request a breakdown of charges and check whether the flat uses individual electric heating. A winter bill will tell you more than a summer viewing.",
-        null
-      ],
-      "visas": [
-        "Arrival can start a second administrative step. Read the endorsement on the French long-stay visa to see whether to validate it or apply for a residence permit. Keep the confirmation with your entry record.",
-        "https://www.gov.uk/guidance/living-in-france"
-      ],
-      "healthcare": [
-        "The UK foreign office lists facilities with English-speaking staff in Paris, Marseille and the Bordeaux region. Before choosing a specialist, ask for the consultation fee, likely reimbursement and any amount above the standard tariff.",
-        "https://www.gov.uk/foreign-travel-advice/france/health"
-      ],
-      "retirement": [
-        "For a Bordeaux retirement, put the long-stay validation deadline and the first date of health cover on one calendar. Price the gap separately and ask the pension provider what proof of residence it will accept.",
-        "https://www.gov.uk/guidance/living-in-france"
-      ],
-      "digital-nomad": [
-        "French guidance distinguishes work permits and work visas. Send the consulate a description of who pays you, where you perform the work and whether you will meet French customers. Clarify the conditions of visitor status before accepting a project.",
-        "https://www.gov.uk/guidance/living-in-france"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/france/entry-requirements",
-    "border": "A French border officer may ask for both accommodation evidence and proof of funds. If you split the trip between a hotel and a friend’s home, check what each host should supply."
-  },
-  "germany": {
-    "iso2": "DE",
-    "iso": "DEU",
-    "currency": "EUR",
-    "city": "Berlin",
-    "ambulance": "112",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.702414
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2024",
-        10.7067318
-      ],
-      "IT.NET.USER.ZS": [
-        "2025",
-        94.58132765
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For Berlin, compare Kaltmiete with the full Warmmiete quote. Get electricity, internet and any heating adjustment in writing. In Munich, repeat the exercise for a suburban flat with the rail fare included.",
-        null
-      ],
-      "visas": [
-        "Germany’s Anmeldung is address registration. The relocation guide gives a 14-day window after moving in. Ask the landlord for registration paperwork and find the Bürgeramt appointment system before arrival.",
-        "https://www.gov.uk/guidance/living-in-germany"
-      ],
-      "healthcare": [
-        "Ask a Berlin practice whether it accepts statutory patients or only private appointments. For temporary stays check eligibility for medically necessary state care using a GHIC or EHIC. Bring the prescription and generic medicine name to the first visit.",
-        "https://www.gov.uk/foreign-travel-advice/germany/health"
-      ],
-      "retirement": [
-        "Before settling in Munich, ask an insurer how pension income and prior coverage affect enrolment. Match the insurer’s address requirements against the Anmeldung timetable. Keep an interim address available for letters from your pension fund.",
-        "https://www.gov.uk/guidance/living-in-germany"
-      ],
-      "digital-nomad": [
-        "Work in Germany can require a work visa or residence permit. For a Berlin software contract, distinguish an employed posting from independent consulting. Take the draft contract and client list to the immigration office before agreeing a start date.",
-        "https://www.gov.uk/guidance/living-in-germany"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/germany/entry-requirements",
-    "border": "An onward rail booking may matter as much as the inbound flight. German border checks can include onward travel and funds for the stay. Keep evidence available offline."
-  },
-  "croatia": {
-    "iso2": "HR",
-    "iso": "HRV",
-    "currency": "EUR",
-    "city": "Zagreb",
-    "ambulance": "112",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.482556929236252
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        9.37740326
-      ],
-      "IT.NET.USER.ZS": [
-        "2025",
-        85.90072913
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Split ask for a written July and August price and whether you can keep the apartment through summer. Compare twelve months with a Zagreb lease plus occasional coastal trips. Include storage and moving costs if the summer lease ends.",
-        null
-      ],
-      "visas": [
-        "Croatia directs newcomers to register their address with local police. Ask your host who will report the stay and obtain confirmation. Check again if you move from a hotel into a private apartment.",
-        "https://www.gov.uk/guidance/living-in-croatia"
-      ],
-      "healthcare": [
-        "Use the medical facilities directory linked by the foreign office to check English-speaking care. On an island, locate the emergency point and ask which mainland hospital accepts referrals. Check transfer arrangements outside the summer ferry season.",
-        "https://www.gov.uk/foreign-travel-advice/croatia/health"
-      ],
-      "retirement": [
-        "For a split year between Zagreb and the coast, ask police how to report a second address. Compare access to a year-round pharmacy, specialist transport and a home with a lift before choosing the summer property for retirement.",
-        "https://www.gov.uk/guidance/living-in-croatia"
-      ],
-      "digital-nomad": [
-        "Croatia’s digital nomad category covers qualifying third-country nationals working through technology for a business registered outside Croatia. It excludes providing services to Croatian employers. Review every client before taking local consulting work.",
-        "https://mup.gov.hr/aliens-281621/temporary-stay-of-digital-nomads/286833"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/croatia/entry-requirements",
-    "border": "A second home can raise two separate questions. Bring its address as accommodation evidence at the border, then follow up on police registration at the property."
-  },
-  "albania": {
-    "iso2": "AL",
-    "iso": "ALB",
-    "currency": "ALL",
-    "city": "Tirana",
-    "ambulance": "127",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        45.7303370221987
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        48.27462769
+        1.529087
       ],
       "IT.NET.USER.ZS": [
         "2024",
-        85.86389923
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "Compare Tirana and Durrës using the same lease dates. If a landlord quotes euros, agree the exchange rate and payment currency on paper. Add air conditioning, winter electricity and repeat trips to Tirana for appointments.",
-        null
-      ],
-      "visas": [
-        "Albania distinguishes an advance long-stay visa application from applying for a residence permit. For a stay beyond a short visit, ask which process applies to your passport and whether you can file after arrival.",
-        "https://www.gov.uk/guidance/living-in-albania"
-      ],
-      "healthcare": [
-        "Emergency and dental facilities can be limited outside Tirana. Ask a coastal clinic where it transfers urgent cases and whether the ambulance can reach your building. Confirm the insurer will authorise transport to the receiving hospital.",
-        "https://www.gov.uk/foreign-travel-advice/albania/health"
-      ],
-      "retirement": [
-        "A low coastal rent may leave you far from specialist care. For a Durrës retirement, price a regular return trip to Tirana with a companion. Test the journey before deciding how much of a pension to commit to housing.",
-        "https://www.gov.uk/foreign-travel-advice/albania/health"
-      ],
-      "digital-nomad": [
-        "Albania’s unique permit combines stay and work permission through e-Albania. Ask which category fits overseas clients and whether a foreign employment contract needs translation. Keep the application receipt separate from the eventual authorisation.",
-        "https://www.gov.uk/guidance/living-in-albania"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/albania/entry-requirements",
-    "border": "For visitors covered by the cited guidance, Albania measures the three-month passport validity buffer from planned departure. Recheck the date if you decide to extend the trip."
-  },
-  "cyprus": {
-    "iso2": "CY",
-    "iso": "CYP",
-    "currency": "EUR",
-    "city": "Nicosia",
-    "ambulance": "112",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.593287591147368
+        93.51930237
       ],
       "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        17.9429245
-      ],
-      "IT.NET.USER.ZS": [
         "2024",
-        89.60099246
+        12.68764019
       ]
     },
+    "entry": "https://www.gov.uk/foreign-travel-advice/new-zealand/entry-requirements",
     "notes": {
       "cost-of-living": [
-        "Compare Nicosia with Limassol using an August electricity bill for a similar apartment. Ask whether communal pool fees, parking and water are included. Recalculate with a car if the office or clinic lies outside walking distance.",
+        "Auckland rent is easier to compare once every listing uses the same time period. For example, a hypothetical NZ$600 weekly lease costs NZ$31,200 over 52 weeks, or NZ$2,600 per average month. Multiplying by four would leave a NZ$2,400 annual gap. Ask for three current offers in the same suburb with the same bedroom count. Check the bond and utility charges separately from the rent.",
         null
       ],
       "visas": [
-        "For the Republic of Cyprus, the guide describes temporary visitor residence for qualifying third-country nationals staying beyond 90 days. Check the Migration Department’s current appointment process and proof of funds before your visit expires.",
-        "https://www.gov.uk/guidance/living-in-cyprus"
+        "For eligible British visitors, New Zealand allows a visa-free visit of up to six months with an NZeTA. UK guidance recommends allowing up to 72 hours for processing. Check the conservation and tourism levy when applying. A two-year electronic authority does not grant two years of continuous residence.",
+        "https://www.gov.uk/foreign-travel-advice/new-zealand/entry-requirements"
       ],
       "healthcare": [
-        "Check whether your planned Nicosia appointment is with a state provider. Eligible visitors should consult the health card rules. If you plan to cross the island, ask the insurer to confirm territorial cover for each location in writing.",
-        "https://www.gov.uk/foreign-travel-advice/cyprus/health"
+        "Healthline offers free medical advice 24 hours a day in New Zealand. For an emergency call 111. The reciprocal agreement covers urgent care for eligible British nationals living in the UK on short visits. Routine appointments and prescriptions fall outside that agreement. Ask the Auckland practice for a self-pay quote before a scheduled visit.",
+        "https://www.gov.uk/foreign-travel-advice/new-zealand/health"
       ],
       "retirement": [
-        "Treat temporary visitor residence as a renewal decision. Before retiring in Limassol, ask which overseas pension statements count as income and how often they must be refreshed. Add translation and bank charges to the annual plan.",
-        "https://www.gov.uk/guidance/living-in-cyprus"
+        "Before moving to Auckland on a pension, separate a trial visit from a residence application. Ask Immigration New Zealand which retirement route covers your age, intended duration and dependants. Keep investment capital separate from the money you need for rent and medical care. For example, a UK resident using reciprocal urgent care during a short visit should budget separately for routine prescriptions and check eligibility again for a longer stay.",
+        "https://www.gov.uk/foreign-travel-advice/new-zealand/health"
       ],
       "digital-nomad": [
-        "The Cyprus guide flags possible work permit or visa requirements. For a Nicosia base, ask whether overseas salaried work qualifies under a dedicated arrangement and whether the same permission covers local invoices. Keep those two revenue streams separate.",
-        "https://www.gov.uk/guidance/living-in-cyprus"
+        "A designer continuing an overseas contract in Auckland and a creator reviewing a local hotel in exchange for accommodation should check different activities with Immigration New Zealand. Describe the location of each client, what you supply and any non-cash compensation. Check the work conditions attached to your visitor status before agreeing to local services. An NZeTA alone cannot establish permission to do that work.",
+        "https://www.gov.uk/foreign-travel-advice/new-zealand/entry-requirements"
       ]
     },
-    "entry": "https://www.gov.uk/foreign-travel-advice/cyprus/entry-requirements",
-    "border": "The entry guide treats time in the north as part of the Republic’s visitor allowance. Include those nights when calculating the end of a stay that crosses the island."
+    "border": "British travel guidance calls for passport validity extending at least three months beyond departure from New Zealand. Check transit country rules separately."
   },
-  "malta": {
-    "iso2": "MT",
-    "iso": "MLT",
-    "currency": "EUR",
-    "city": "Valletta",
-    "ambulance": "112",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.575226970381381
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        30.92565918
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        93.86029816
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For Valletta, compare a walkable apartment with a ferry commute from across the harbour. Include late-night transport, summer cooling and a backup journey when boats are unavailable. Check the utility tariff used by the landlord.",
-        null
-      ],
-      "visas": [
-        "Malta’s Identità handles residence enquiries. Establish which long-stay visa you require before travel and which residence application follows arrival. Check whether the lease and identification documents use exactly the same address.",
-        "https://www.gov.uk/guidance/living-in-malta"
-      ],
-      "healthcare": [
-        "Most pharmacies can arrange a private GP consultation according to the travel guidance. Ask the pharmacy for appointment hours and the charge. For a stay on Gozo check where to go for imaging after a GP referral.",
-        "https://www.gov.uk/foreign-travel-advice/malta/health"
-      ],
-      "retirement": [
-        "Maltese residence guidance includes retired applicants among non-EU categories. Ask Identità which evidence supports your route before relying on pension income. Check health insurance and residence requirements independently of any tax programme.",
-        "https://www.servizz.gov.mt/en/services/web-00080"
-      ],
-      "digital-nomad": [
-        "Malta’s national visa guidance lists nomad visits. Ask the Central Visa Unit how that entry step relates to the Nomad Residence Permit. Verify whether an overseas company owner and a salaried employee submit different records.",
-        "https://identita.gov.mt/central-visa-unit-national-visa-long-stay-visa/"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/malta/entry-requirements",
-    "border": "Keep the return or onward booking accessible at Malta’s border. If a sponsor is funding the visit, ask which evidence will satisfy a request for proof of funds."
-  },
-  "singapore": {
-    "iso2": "SG",
-    "iso": "SGP",
-    "currency": "SGD",
-    "city": "Singapore",
-    "ambulance": "995",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        1.04772912674495
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        25.41850281
-      ],
-      "IT.NET.USER.ZS": [
-        "2025",
-        97.36776388
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Singapore compare a room near an MRT station with a whole unit farther out. Check the air-conditioning allowance, cooking rules and any cap on utilities. Use door-to-door time for late shifts when estimating taxi costs.",
-        null
-      ],
-      "visas": [
-        "The SG Arrival Card is an arrival declaration. Immigration officers decide admission and length of stay. Check your recorded departure deadline even if you already submitted the card and booked a longer hotel stay.",
-        "https://www.gov.uk/foreign-travel-advice/singapore/entry-requirements"
-      ],
-      "healthcare": [
-        "Singapore care can be expensive even when communication is easy in English. Ask which hospital network the insurer recognises and what pre-authorisation a planned scan requires. Check the outpatient limit separately from inpatient benefits.",
-        "https://www.gov.uk/foreign-travel-advice/singapore/health"
-      ],
-      "retirement": [
-        "Singapore lists family passes among its residence options. If moving to live near adult children, check the sponsor’s eligibility, renewal conditions and what happens if they change jobs. Model housing costs without assuming permanent residence.",
-        "https://www.gov.uk/guidance/living-in-singapore"
-      ],
-      "digital-nomad": [
-        "Singapore’s Ministry of Manpower lists the Employment Pass for foreign professionals and managers. Check the actual employer and sponsoring entity before relocating. Ask the ministry whether your overseas arrangement needs permission before working from a rented room.",
-        "https://www.mom.gov.sg/passes-and-permits"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/singapore/entry-requirements",
-    "border": "The declaration includes health information. For travellers covered by the guidance, complete it within the three days before arrival. Check the official arrival service for exemptions."
-  },
-  "japan": {
-    "iso2": "JP",
-    "iso": "JPN",
-    "currency": "JPY",
-    "city": "Tokyo",
-    "ambulance": "119",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        99.191165
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        12.23568153
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        85.54153081
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For Tokyo, spread agency fees, move-in charges and furnishing costs over the months you actually plan to stay. Compare the resulting figure with a furnished monthly rental near a direct train to work. Keep refundable deposits separate.",
-        null
-      ],
-      "visas": [
-        "Japan requires address registration for relocating residents. Ask the municipal office which documents establish your new address. If you start in a hotel, check when registration applies and how to report a later move.",
-        "https://www.gov.uk/guidance/living-in-japan"
-      ],
-      "healthcare": [
-        "The travel guidance warns that patients may need to pay the whole treatment cost. Ask a Tokyo clinic whether it accepts direct settlement and whether it can issue an itemised receipt for reimbursement in your insurer’s language.",
-        "https://www.gov.uk/foreign-travel-advice/japan/health"
-      ],
-      "retirement": [
-        "Japan’s digital nomad category lasts six months without extension. A couple planning successive winters should ask about an appropriate longer-term residence basis before buying furniture or committing to a year of rent.",
-        "https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html"
-      ],
-      "digital-nomad": [
-        "Japan’s designated activities route requires evidence of at least JPY 10 million annual income for the principal digital nomad. Check the eligible country list and separate medical insurance requirement. The six-month stay cannot be extended.",
-        "https://www.mofa.go.jp/ca/fna/pagewe_000001_00046.html"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/japan/entry-requirements",
-    "border": "Visit Japan Web offers advance immigration and customs registration. Completing those forms and registering a residential address at the municipal office serve different purposes."
-  },
-  "united-arab-emirates": {
-    "iso2": "AE",
-    "iso": "ARE",
-    "currency": "AED",
-    "city": "Dubai",
-    "ambulance": "998",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        2.59553628608134
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        9.66616821
-      ],
-      "IT.NET.USER.ZS": [
-        "2025",
-        100
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For Dubai, turn an annual rent quote into a payment calendar. Check how many cheques are expected, whether cooling is billed separately and what deposits are due for utilities. Compare the largest payment month with your available cash.",
-        null
-      ],
-      "visas": [
-        "The UAE guidance distinguishes visitors from residence permit holders for passport validity. Check your remaining validity under the correct category. If returning after employment, confirm the old work visa was cancelled before booking flights.",
-        "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/entry-requirements"
-      ],
-      "healthcare": [
-        "An unpaid medical bill can affect departure from the UAE. Confirm the hospital is inside your policy network and obtain an authorisation number before planned treatment. Keep accessible funds for the part insurance excludes.",
-        "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/health"
-      ],
-      "retirement": [
-        "For a Dubai retirement, request an individual insurance quote before employer cover ends. Ask about renewal premiums at the next age band and exclusions for ongoing treatment. Budget for hospital deposits alongside the first housing payment.",
-        "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/health"
-      ],
-      "digital-nomad": [
-        "Dubai enforces restrictions on working on a visit visa. Before joining an overseas team from Dubai, obtain confirmation of the applicable remote-work status. If the arrangement changes to a UAE employer, check its work permit responsibilities first.",
-        "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/entry-requirements"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/entry-requirements",
-    "border": "The cited guidance distinguishes six months of remaining passport validity for ordinary visitors from three months for residence permit holders, both calculated from arrival. Check the status recorded against the passport you plan to use."
-  },
-  "cambodia": {
-    "iso2": "KH",
-    "iso": "KHM",
-    "currency": "KHR",
-    "city": "Phnom Penh",
-    "ambulance": "119",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        1509.18675513561
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        60.60118866
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        68.47530365
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For Phnom Penh, note the currency of every lease item, particularly electricity and the security deposit. Request a previous meter reading and a worked bill. Compare a serviced apartment with a cheaper unit after laundry, water and cooling.",
-        null
-      ],
-      "visas": [
-        "Cambodia’s tourist visa guidance gives 30 days from entry. Check the arrival stamp at the checkpoint. Before choosing an e-visa, confirm that your intended land border accepts it and that the entry date fits the approval.",
-        "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements"
-      ],
-      "healthcare": [
-        "The foreign office links a Cambodia medical directory identifying providers with some English-speaking staff. Contact a Phnom Penh provider about your exact medicine and strength. Ask who handles urgent refills when the prescribing clinic is closed.",
-        "https://www.gov.uk/foreign-travel-advice/cambodia/health"
-      ],
-      "retirement": [
-        "A 30-day tourist admission gives little time to organise a long stay. Before retiring in Cambodia, ask immigration which entry category supports your intended extension and whether proof of pension is required. Avoid paying annual rent against a tourist stamp.",
-        "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements"
-      ],
-      "digital-nomad": [
-        "Cambodia’s employment guidance calls for a business visa and a work permit, with the employer involved in the permit application. An independent contractor should ask the labour authorities who can file when there is no Cambodian employer.",
-        "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/cambodia/entry-requirements",
-    "border": "Cambodia uses the Foreigners Present in Cambodia System. Check the hotel or landlord filed your details. Staying with family can mean registering yourself, which requires a Cambodian phone number."
-  },
-  "sri-lanka": {
-    "iso2": "LK",
-    "iso": "LKA",
-    "currency": "LKR",
-    "city": "Colombo",
-    "ambulance": "1990",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        90.4582262264315
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        54.81069946
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        49.9
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "Compare a Colombo lease with a coastal rental by adding trips back to the capital for appointments. Ask whether backup power serves the apartment or only shared areas and who pays for generator fuel during interruptions.",
-        null
-      ],
-      "visas": [
-        "Sri Lanka describes the ETA as an electronic travel authorisation for entry. Confirm the official application channel and the permitted purpose before paying an intermediary. Save the approval and compare its passport number with your travel document.",
-        "https://www.gov.uk/foreign-travel-advice/sri-lanka/entry-requirements"
-      ],
-      "healthcare": [
-        "Emergency care may require transfer to Colombo from outside the main cities. Ask the local hospital about night transfers and find out whether your policy pays the sending clinic and ambulance separately.",
-        "https://www.gov.uk/foreign-travel-advice/sri-lanka/health"
-      ],
-      "retirement": [
-        "Run a trial journey from the coastal home to your Colombo specialist. Price an overnight stay for an early appointment and the cost of a companion. For ongoing treatment, check where you can obtain the next month’s supply.",
-        "https://www.gov.uk/foreign-travel-advice/sri-lanka/health"
-      ],
-      "digital-nomad": [
-        "Sri Lanka’s immigration department lists Digital Nomad under residence visas. Ask the department for the active application instructions and evidence of offshore earnings. Check the accompanying family rules before relying on a tourist ETA for the household.",
-        "https://www.immigration.gov.lk/pages_e.php?id=18"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/sri-lanka/entry-requirements",
-    "border": "An airport stop can change the paperwork. The guidance distinguishes remaining in the transit area from leaving the airport. Check ETA requirements before arranging a night in Colombo between flights."
-  },
-  "nepal": {
-    "iso2": "NP",
-    "iso": "NPL",
-    "currency": "NPR",
-    "city": "Kathmandu",
-    "ambulance": "-",
+  "argentina": {
+    "iso": "ARG",
+    "iso2": "AR",
+    "city": "Buenos Aires",
+    "currency": "ARS",
+    "ambulance": "107/911",
     "metrics": {
       "PA.NUS.PRVT.PP": [
         "2021",
-        33.8332138061523
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        59.38827515
+        42.9862403869629
       ],
       "IT.NET.USER.ZS": [
         "2024",
-        46.32189941
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Kathmandu, request an itemised rent quote covering water delivery, backup power and internet. Compare it with Pokhara after including flights or road transfers for necessary appointments. Update every figure locally because the national benchmark here is older.",
-        null
-      ],
-      "visas": [
-        "Eligible travellers can submit a visa-on-arrival form online in advance. The receipt still needs to be presented for collection and payment. Keep a cash backup and check the visa duration before leaving the airport.",
-        "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements"
-      ],
-      "healthcare": [
-        "Nepal has no central public ambulance service according to the travel guidance. Save a local hospital and private ambulance contact before arrival. For mountain trips, confirm the insurer’s altitude limit and procedure for authorising evacuation.",
-        "https://www.gov.uk/foreign-travel-advice/nepal/health"
-      ],
-      "retirement": [
-        "The visitor guidance describes extensions up to 150 days in one year. If eligible, add every planned visit before arranging a seasonal retirement. For a longer stay, obtain a residence decision before committing to a full-year lease.",
-        "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements"
-      ],
-      "digital-nomad": [
-        "Nepal’s online tourist extension changes the time allowed for a visit. It does not establish eligibility for your specific work. Ask immigration to classify the overseas contract in writing and confirm any additional labour approval needed before starting.",
-        "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/nepal/entry-requirements",
-    "border": "Border officials may request confirmation of the first night’s accommodation and insurance covering emergencies and repatriation. Download both before going to the visa desk."
-  },
-  "brazil": {
-    "iso2": "BR",
-    "iso": "BRA",
-    "currency": "BRL",
-    "city": "São Paulo",
-    "ambulance": "192",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        2.4901986753165
+        89.66715228
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2023",
-        26.23070717
+        24.46961784
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/argentina/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "In Buenos Aires, compare a fixed quote with a lease that resets quarterly. If a hypothetical ARS 500,000 rent rises 10% each quarter, the fourth quarter costs ARS 665,500 a month. Request the actual index, adjustment dates and building expenses in writing.",
+        null
+      ],
+      "visas": [
+        "A British tourist can visit Argentina for up to 90 days without a visa. A Spanish course with a placement changes the question. Send the consulate the course dates and placement duties before buying a long return fare.",
+        "https://www.gov.uk/foreign-travel-advice/argentina/entry-requirements"
+      ],
+      "healthcare": [
+        "Public hospitals can be crowded in Argentina. For a planned scan in Buenos Aires, compare the earliest appointment with the price at a private centre and ask whether the radiologist’s report is included.",
+        "https://www.gov.uk/foreign-travel-advice/argentina/health"
+      ],
+      "retirement": [
+        "For a pension paid abroad, test the Buenos Aires lease on each adjustment date. Keep a separate line for transfers and ask the consulate what proof of recurring pension deposits it accepts for residence before translating bank statements.",
+        "https://www.gov.uk/foreign-travel-advice/argentina/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Buenos Aires client workshop and a month of online editing for an overseas publisher involve different activities. Describe both to the Argentine consulate. Its advice on tourism alone cannot settle whether you may invoice for either job.",
+        "https://www.gov.uk/foreign-travel-advice/argentina/entry-requirements"
+      ]
+    },
+    "border": "For a non-tourist stay, Argentina’s consulate should confirm the documents for your purpose. Carry the reply alongside the itinerary you submitted."
+  },
+  "bulgaria": {
+    "iso": "BGR",
+    "iso2": "BG",
+    "city": "Sofia",
+    "currency": "BGN",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        0.414616944167498
       ],
       "IT.NET.USER.ZS": [
         "2025",
-        84.92315026
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "For São Paulo, ask whether the condomínio charge includes water or building services and who pays IPTU. Put both alongside rent. Compare a flat near a metro station with one requiring daily ride-hailing during your actual commute hours.",
-        null
-      ],
-      "visas": [
-        "Brazil’s relocation guidance describes registration with the Federal Police and the RNM foreigner record. Check whether your visa requires an appointment after arrival. Use the same name order across the application and identification documents.",
-        "https://www.gov.uk/guidance/living-in-brazil"
-      ],
-      "healthcare": [
-        "Foreign nationals can access emergency treatment in public hospitals. Private hospitals may demand proof of funds or insurance. In São Paulo, identify one public emergency department and one insurer-approved private option before you need them.",
-        "https://www.gov.uk/foreign-travel-advice/brazil/health"
-      ],
-      "retirement": [
-        "Retirement appears as a separate residence purpose in Brazilian guidance. Ask the consulate how to document a pension paid into an overseas account. Build a second budget with fewer reais per pension payment before deciding what rent you can sustain.",
-        "https://www.gov.uk/guidance/living-in-brazil"
-      ],
-      "digital-nomad": [
-        "Brazilian guidance separates employment from investment and business activity. Present your actual role to the consulate when asking about digital nomad eligibility. Document whether you own the overseas company or receive a salary, and flag any Brazilian customers.",
-        "https://www.gov.uk/guidance/living-in-brazil"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/brazil/entry-requirements",
-    "border": "Check the passport stamp before leaving border control. The entry guide warns that missing stamps can result in a fine on departure. Federal Police registration for residents is a separate task."
-  },
-  "panama": {
-    "iso2": "PA",
-    "iso": "PAN",
-    "currency": "PAB",
-    "city": "Panama City",
-    "ambulance": "103",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        0.522526393539257
+        79.68352221
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2023",
-        40.45503235
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        72.77149963
+        35.50430679
       ]
     },
+    "entry": "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements",
     "notes": {
       "cost-of-living": [
-        "Compare Panama City with a smaller inland base using a year of specialist trips, overnight stays and transport. Ask for building maintenance fees and the last dry-season electricity bill. Check whether air conditioning serves every occupied room.",
+        "A Sofia flat with low summer bills can be expensive over winter. Ask for twelve statements covering heating, building maintenance and electricity. Dividing the full total by twelve makes two flats with different heating systems easier to compare.",
         null
       ],
       "visas": [
-        "Panama distinguishes arrivals by land or air from those by sea. Private vessel passengers should check maritime entry conditions separately from cruise rules. Confirm that the arrival date is recorded before travelling onward from the port.",
-        "https://www.gov.uk/foreign-travel-advice/panama/entry-requirements"
+        "Bulgaria shares the Schengen short-stay allowance. A British visitor who spent 55 days in Greece has at most 35 left in Sofia while those days remain inside the rolling 180-day window.",
+        "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements"
       ],
       "healthcare": [
-        "Panama City has private hospital and clinic options that may be harder to find outside the capital. Ask your local clinic which emergencies require transfer and who handles the authorisation if a referral happens at night.",
-        "https://www.gov.uk/foreign-travel-advice/panama/health"
+        "At a Bulgarian resort, a hotel may arrange a private clinic. For routine treatment ask for the clinic name, consultation price and insurer approval first. UK guidance reports cases of overcharging in resort clinics.",
+        "https://www.gov.uk/foreign-travel-advice/bulgaria/health"
       ],
       "retirement": [
-        "Panama’s embassy lists notarised pension evidence and a police record for the pensioner route. Ask the handling lawyer whether a spouse needs a certified marriage record and how dependants change the income test before ordering documents.",
-        "https://www.embassyofpanama.org/retire-in-panama"
+        "Split a proposed retirement between Sofia and the Black Sea coast into summer and winter budgets. Include transport back to your regular specialist. A full seasonal cycle may require Bulgarian residence permission even when each booking is short.",
+        "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements"
       ],
       "digital-nomad": [
-        "A Panama Canal crossing and a working stay ashore raise different immigration questions. For a yacht-based business, record the day you disembark and ask migration officials which permission covers offshore client work from a rented office.",
-        "https://www.gov.uk/foreign-travel-advice/panama/entry-requirements"
+        "A freelancer moving from Athens to Sofia midway through a contract needs two checks. Calculate remaining Schengen days and ask Bulgaria’s authorities whether the planned work for a foreign customer requires separate permission.",
+        "https://www.gov.uk/foreign-travel-advice/bulgaria/entry-requirements"
       ]
     },
-    "entry": "https://www.gov.uk/foreign-travel-advice/panama/entry-requirements",
-    "border": "Keep the first accommodation address and a working contact number with your onward booking. Panama’s border officials may ask for all three, even when another person made the reservation."
+    "border": "Count arrival and departure dates in the Schengen calculation. A domestic trip from Sofia to Varna adds no new allowance for a short stay."
   },
-  "colombia": {
-    "iso2": "CO",
-    "iso": "COL",
-    "currency": "COP",
-    "city": "Bogotá",
-    "ambulance": "123",
+  "chile": {
+    "iso": "CHL",
+    "iso2": "CL",
+    "city": "Santiago",
+    "currency": "CLP",
+    "ambulance": "131",
     "metrics": {
       "PA.NUS.PRVT.PP": [
-        "2023",
-        1520.222239
+        "2025",
+        486.878432
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        95.590243
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2024",
-        14.73741817
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        79.34543299
+        39.14786911
       ]
     },
+    "entry": "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements",
     "notes": {
       "cost-of-living": [
-        "Compare Bogotá neighbourhoods using rent plus administración and the cost of reaching your regular destinations. Ask for the last two utility bills from the exact apartment. Test the commute at your intended start time before valuing a lower rent.",
+        "In Santiago compare a flat near your daily destination with one requiring a transfer. A hypothetical CLP 3,000 daily difference over 22 commuting days absorbs CLP 66,000 of monthly rent savings before occasional taxis.",
         null
       ],
       "visas": [
-        "Colombia’s relocation guide flags registration for visas valid beyond 90 days. Ask Migración Colombia about the cédula de extranjería. Check appointment availability before choosing where to spend your first weeks.",
-        "https://www.gov.uk/guidance/living-in-colombia"
+        "Chile issues a tourist card called the tarjeta de turismo. Keep the original accessible for departure and a separate copy for reference. British visitors can generally visit visa-free for up to 90 days.",
+        "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements"
       ],
       "healthcare": [
-        "Large-city pharmacies may lack medicines for complex treatment. Give a Bogotá specialist the generic name, dose and formulation before departure. Confirm the next dispensing date and whether a local prescription is needed for continuity.",
-        "https://www.gov.uk/foreign-travel-advice/colombia/health"
+        "Santiago has private hospitals that can be expensive. Rapa Nui has just one hospital with limited facilities. If your trip includes the island, confirm who arranges onward medical transport and whether your policy covers it.",
+        "https://www.gov.uk/foreign-travel-advice/chile/health"
       ],
       "retirement": [
-        "Colombia lists retirement separately from work. For an incoming pension, request the current evidence rules from the visa office and check whether a translated award letter is needed. Plan the identity card appointment before arranging longer-term health cover.",
-        "https://www.gov.uk/guidance/living-in-colombia"
+        "Retiring partly in Santiago and partly on Rapa Nui raises a medical travel question. Price a mainland visit with a companion and accommodation near the clinic. Confirm the residence category for repeated stays before committing to two homes.",
+        "https://www.gov.uk/foreign-travel-advice/chile/health"
       ],
       "digital-nomad": [
-        "Colombia separates work and business purposes. Ask the visa office to assess digital nomad eligibility against your contracts, especially if a Colombian customer pays part of the invoices. Include a timeline for registration if the visa exceeds 90 days.",
-        "https://www.gov.uk/guidance/living-in-colombia"
+        "If your Santiago trip combines software support abroad with training for a Chilean customer, list each service separately. Ask Chilean immigration which activities fall within your permission before scheduling training or promising local delivery.",
+        "https://www.gov.uk/foreign-travel-advice/chile/entry-requirements"
       ]
     },
-    "entry": "https://www.gov.uk/foreign-travel-advice/colombia/entry-requirements",
-    "border": "For visitors using the 90-day concession described in the guidance, the onward or return booking must fall within that period. For residence registration the guide counts 15 days from the visa start date."
+    "border": "Keep the Chilean tourist card with your passport for the exit check. For a longer work or study stay check the relevant Chilean requirements beforehand."
   },
-  "ecuador": {
-    "iso2": "EC",
-    "iso": "ECU",
+  "czech-republic": {
+    "iso": "CZE",
+    "iso2": "CZ",
+    "city": "Prague",
+    "currency": "CZK",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        14.65771
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        88.46604907
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2024",
+        14.06390572
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For a Prague rental, separate the base rent from service advances. Ask how water and heat are reconciled at move-out. An extra CZK 2,000 per month in advances ties up CZK 24,000 over a year.",
+        null
+      ],
+      "visas": [
+        "Czechia is part of Schengen. For British tourists a 60-day Prague stay followed immediately by 31 days in Vienna exceeds the ordinary 90-day allowance even if the Austrian accommodation is booked separately.",
+        "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements"
+      ],
+      "healthcare": [
+        "For a temporary stay in Prague, ask a clinic whether it accepts your health insurance card for medically necessary public care. Obtain a separate quote for a planned dental procedure and confirm the language of the discharge notes.",
+        "https://www.gov.uk/foreign-travel-advice/czechia/health"
+      ],
+      "retirement": [
+        "Try the journey from a prospective Prague home to a pharmacy and clinic in winter. A cheaper hillside flat may require regular taxis. Add that cost before comparing it with an accessible flat near a tram stop.",
+        "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Prague conference invitation can describe a speaking engagement, sales meetings or paid consulting. Give the Czech authorities the agenda and payer details to establish what is permitted before adding client work to a short visit.",
+        "https://www.gov.uk/foreign-travel-advice/czechia/entry-requirements"
+      ]
+    },
+    "border": "Check the issue date as well as expiry. British short-stay guidance requires at least three months of passport validity beyond the intended Schengen departure."
+  },
+  "dominican-republic": {
+    "iso": "DOM",
+    "iso2": "DO",
+    "city": "Santo Domingo",
+    "currency": "DOP",
+    "ambulance": "911",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        23.8084706913572
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        91.0022446
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        25.05566978
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/dominican-republic/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For Santo Domingo ask whether the furnished rent includes electricity or caps usage. In a sample lease with a DOP 3,000 allowance, a DOP 5,200 bill adds DOP 2,200 to the advertised monthly total.",
+        null
+      ],
+      "visas": [
+        "The Dominican Republic uses an electronic entry and exit form. Keep the QR code available offline for check-in and prepare the departure information too. Verify the latest passport validity requirement for your travel dates.",
+        "https://www.gov.uk/foreign-travel-advice/dominican-republic/entry-requirements"
+      ],
+      "healthcare": [
+        "In Santo Domingo call 911 for an ambulance. Outside the capital confirm the local emergency route with your accommodation. Public facilities can be limited, so ask your insurer which nearby hospital can arrange direct billing.",
+        "https://www.gov.uk/foreign-travel-advice/dominican-republic/health"
+      ],
+      "retirement": [
+        "A retirement trial near a Dominican beach should include a trip to the specialist you would actually use. Compare regular transport to Santo Domingo with a second home base in the capital during treatment.",
+        "https://www.gov.uk/foreign-travel-advice/dominican-republic/entry-requirements"
+      ],
+      "digital-nomad": [
+        "Before booking a long work stay in Santo Domingo, ask the Dominican authorities about overseas consulting. The entry form records travel details. It cannot answer whether paid remote services are allowed under your immigration category.",
+        "https://www.gov.uk/foreign-travel-advice/dominican-republic/entry-requirements"
+      ]
+    },
+    "border": "The entry form can be completed up to seven days before arrival. Check each traveller’s passport number before saving the QR code."
+  },
+  "el-salvador": {
+    "iso": "SLV",
+    "iso2": "SV",
+    "city": "San Salvador",
     "currency": "USD",
-    "city": "Quito",
     "ambulance": "911",
     "metrics": {
       "PA.NUS.PRVT.PP": [
-        "2023",
-        0.456437126526775
-      ],
-      "SH.XPD.OOPC.CH.ZS": [
-        "2023",
-        30.88848877
+        "2025",
+        0.468846458572408
       ],
       "IT.NET.USER.ZS": [
         "2025",
-        80.07074816
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Quito compare monthly building charges, transport and the cost of reaching your preferred clinic. A dollar-denominated lease can still vary sharply once utilities and security charges are added. Price a coastal alternative with cooling included.",
-        null
-      ],
-      "visas": [
-        "Ecuador’s visitor guidance counts days across a twelve-month period. If travelling overland from Peru or Colombia, use an official checkpoint and verify the entry record. Keep earlier arrival dates available when asking about an extension.",
-        "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements"
-      ],
-      "healthcare": [
-        "The public system offers care to foreigners, but a mainland hospital plan may be impractical for the Galápagos. Check island referral arrangements and whether your evacuation policy pays for a transfer to the mainland.",
-        "https://www.gov.uk/foreign-travel-advice/ecuador/health"
-      ],
-      "retirement": [
-        "A return visit to Quito can fall inside the same twelve-month visitor calculation. Map both stays before booking a winter retirement trial. If the plan becomes permanent, ask the consulate which pension evidence supports residence instead of extending repeated visits.",
-        "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements"
-      ],
-      "digital-nomad": [
-        "Ecuador directs workers and business travellers to separate entry requirements. Ask the consulate about the remote-work residence category for foreign income. Describe any paid workshops in Quito separately so the response covers both activities.",
-        "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/ecuador/entry-requirements",
-    "border": "Travel to the Galápagos adds another clock. The entry guide gives a tourist limit of 60 days on the islands. Confirm island paperwork before purchasing flights from the mainland."
-  },
-  "uruguay": {
-    "iso2": "UY",
-    "iso": "URY",
-    "currency": "UYU",
-    "city": "Montevideo",
-    "ambulance": "911",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        28.7674029529763
+        82.24387
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2023",
-        17.09811211
+        32.4943924
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "In San Salvador price a week of commuting at the hours you expect to travel. A hypothetical USD 6 extra each way on 15 days adds USD 180 monthly, enough to change a neighbourhood comparison.",
+        null
+      ],
+      "visas": [
+        "British visitors can travel to El Salvador for tourism or business for up to 180 days. If an exploratory meeting turns into a job offer, check work authorisation before accepting a start date.",
+        "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements"
+      ],
+      "healthcare": [
+        "Healthcare outside San Salvador may be basic. If staying along the coast, identify the first point of care and a hospital in the capital. Ask your assistance provider who authorises transfers between them.",
+        "https://www.gov.uk/foreign-travel-advice/el-salvador/health"
+      ],
+      "retirement": [
+        "For retirement near the Salvadoran coast, test a month without driving. Include a paid trip to San Salvador for repeat prescriptions and compare that total with a city home and occasional beach stays.",
+        "https://www.gov.uk/foreign-travel-advice/el-salvador/health"
+      ],
+      "digital-nomad": [
+        "A business visit to San Salvador for negotiations can develop into a paid implementation project. Send the proposed deliverables and payment arrangements to the consulate before agreeing to perform services during the visit.",
+        "https://www.gov.uk/foreign-travel-advice/el-salvador/entry-requirements"
+      ]
+    },
+    "border": "UK guidance asks for six months of passport validity from arrival in El Salvador. Confirm requirements for other countries on your itinerary separately."
+  },
+  "georgia": {
+    "iso": "GEO",
+    "iso2": "GE",
+    "city": "Tbilisi",
+    "currency": "GEL",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        1.08749274580271
       ],
       "IT.NET.USER.ZS": [
         "2024",
-        91.99109007
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Montevideo request a full year of gastos comunes before comparing rents. Look for winter heating and building staff costs. Compare an annual agreement with a coastal seasonal offer only after confirming the price and availability through January.",
-        null
-      ],
-      "visas": [
-        "Uruguay publishes a distinct permanent Mercosur residence pathway for qualifying nationalities. Check the official country list before collecting records. A current address in a member country alone is a poor basis for choosing a nationality-based application.",
-        "https://www.gub.uy/tramites/residencia-legal"
-      ],
-      "healthcare": [
-        "Medical and dental care can be expensive in Uruguay. Ask a Montevideo provider for a written dental estimate and an emergency consultation price. Check policy sublimits for dentistry before counting it as part of general outpatient cover.",
-        "https://www.gov.uk/foreign-travel-advice/uruguay/health"
-      ],
-      "retirement": [
-        "Start a Uruguay retirement move by comparing the general residence procedure with the Mercosur option. Check each partner’s nationality separately. Ask which pension records and civil documents need authentication before leaving the issuing country.",
-        "https://www.gub.uy/tramites/residencia-legal"
-      ],
-      "digital-nomad": [
-        "Uruguay’s provisional identity procedure has a digital nomad section. It calls for a copy of the travel identification document and a sworn declaration with a matching signature. Use the separate renewal checklist for a subsequent application.",
-        "https://www.gub.uy/tramites/hoja-identidad-provisoria"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/uruguay/entry-requirements",
-    "border": "For visitors covered by the entry guidance, check that your passport covers the entire stay and has a blank page for the entry stamp. Review this before applying for a residence appointment."
-  },
-  "paraguay": {
-    "iso2": "PY",
-    "iso": "PRY",
-    "currency": "PYG",
-    "city": "Asunción",
-    "ambulance": "141",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        2813.33114182473
+        83.79855689
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2023",
-        36.32289886
+        58.75926208
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "A Tbilisi apartment may quote rent in a different currency from household bills. Ask what exchange rate applies on payment day. If the local cost of a GEL 2,000 equivalent rises 8%, allow another GEL 160 each month.",
+        null
+      ],
+      "visas": [
+        "Georgia’s entry guidance for British visitors allows up to a year visa-free. Carry evidence of health and accident insurance for the entire visit, including the days you arrive and leave.",
+        "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements"
+      ],
+      "healthcare": [
+        "Georgia’s visitor insurance guidance specifies at least GEL 30,000 in cover. Check the geographical limits of your policy before a mountain trip. Outside major towns some facilities may lack antivenom for snake bites.",
+        "https://www.gov.uk/foreign-travel-advice/georgia/health"
+      ],
+      "retirement": [
+        "For a Tbilisi retirement trial, request insurance quotes for your current age and next renewal. Compare exclusions for existing conditions against the full stay. A policy meeting an entry minimum may leave routine treatment entirely self-funded.",
+        "https://www.gov.uk/foreign-travel-advice/georgia/health"
+      ],
+      "digital-nomad": [
+        "Georgia changed its work rules on 1 March 2026. UK travel guidance explicitly flags remote work and running a business. Obtain a determination on permit requirements or any applicable exemption before starting a contract from Tbilisi.",
+        "https://www.gov.uk/foreign-travel-advice/georgia/entry-requirements"
+      ]
+    },
+    "border": "An airline or Georgian immigration officer can ask to see insurance. Check that both travel dates are printed correctly on the certificate."
+  },
+  "guatemala": {
+    "iso": "GTM",
+    "iso2": "GT",
+    "city": "Guatemala City",
+    "currency": "GTQ",
+    "ambulance": "122/123",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        3.43217668006573
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        60.22140121
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        57.18184662
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "Compare a Guatemala City base with repeated trips from Antigua. For example, eight return journeys costing GTQ 160 each add GTQ 1,280 to a monthly budget. Include the cost of late returns separately.",
+        null
+      ],
+      "visas": [
+        "Check both blank pages and expiry before travelling to Guatemala. UK guidance specifies two blank pages and at least six months of validity on arrival. Review your permitted departure date before making regional side trips.",
+        "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
+      ],
+      "healthcare": [
+        "Save both 122 and 123 for ambulance assistance in Guatemala. Give a local contact your exact street address, zone and building entrance. Ask the receiving clinic how to share an existing prescription in Spanish.",
+        "https://www.gov.uk/foreign-travel-advice/guatemala/health"
+      ],
+      "retirement": [
+        "For retirement split between Antigua and Guatemala City, test the journey on a clinic day. Budget for a night near the hospital after a procedure and check the residence documents needed beyond the initial visit.",
+        "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Guatemala City assignment may involve local filming as well as editing for an overseas producer. Ask about permission for both activities and equipment before relying on entry as a tourist for the production schedule.",
+        "https://www.gov.uk/foreign-travel-advice/guatemala/entry-requirements"
+      ]
+    },
+    "border": "British tourist guidance describes visits of up to 90 days without a visa. Ask immigration how previous regional travel affects your remaining time."
+  },
+  "hungary": {
+    "iso": "HUN",
+    "iso2": "HU",
+    "city": "Budapest",
+    "currency": "HUF",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        204.540733
       ],
       "IT.NET.USER.ZS": [
         "2025",
-        85.35536962
-      ]
-    },
-    "notes": {
-      "cost-of-living": [
-        "In Asunción compare a shaded apartment with a larger exposed unit using peak summer power bills. Convert any rent quoted in dollars to guaraníes at the rate you can actually obtain. Leave room for variations between pension transfers.",
-        null
-      ],
-      "visas": [
-        "Paraguay directs visitors seeking another 90 days to the immigration department. Check your actual admission record and extension options before a cross-border trip. Keep proof of entry and a copy of any approved extension together.",
-        "https://www.gov.uk/foreign-travel-advice/paraguay/entry-requirements"
-      ],
-      "healthcare": [
-        "Private facilities are concentrated in major cities, and providers may expect immediate payment. Before choosing a rural address, check transport time to Asunción and ask the admitting hospital which payment methods it accepts after hours.",
-        "https://www.gov.uk/foreign-travel-advice/paraguay/health"
-      ],
-      "retirement": [
-        "For a retirement outside Asunción, test the trip to a specialist without driving yourself. Include the cost of an accompanying person and make an emergency payment plan. Check how much treatment you could fund before reimbursement.",
-        "https://www.gov.uk/foreign-travel-advice/paraguay/health"
-      ],
-      "digital-nomad": [
-        "Paraguay directs work enquiries to its foreign ministry or embassy. Ask for a written determination for foreign clients and explain where the services are performed. If you plan to hire locally, include that fact before choosing an immigration route.",
-        "https://www.gov.uk/foreign-travel-advice/paraguay/entry-requirements"
-      ]
-    },
-    "entry": "https://www.gov.uk/foreign-travel-advice/paraguay/entry-requirements",
-    "border": "At Ciudad del Este, complete immigration at the border with Brazil. The entry guide specifically warns bus passengers against waiting until Asunción to get the passport stamped."
-  },
-  "mauritius": {
-    "iso2": "MU",
-    "iso": "MUS",
-    "currency": "MUR",
-    "city": "Port Louis",
-    "ambulance": "999/114",
-    "metrics": {
-      "PA.NUS.PRVT.PP": [
-        "2023",
-        19.7904218502731
+        92.80462302
       ],
       "SH.XPD.OOPC.CH.ZS": [
         "2023",
-        45.2427063
-      ],
-      "IT.NET.USER.ZS": [
-        "2024",
-        73.30793533
+        23.05996895
       ]
     },
+    "entry": "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements",
     "notes": {
       "cost-of-living": [
-        "Compare Port Louis with a coastal base after adding weekday transport, cooling and internet backup. Ask the owner for a wet-season maintenance history. Set aside a separate reserve for travel if a medical referral requires leaving Mauritius.",
+        "Compare a Budapest apartment on the Buda side with a Pest address near regular appointments. Check bridge crossings at your normal travel hour and add building charges before ranking the two monthly rents.",
         null
       ],
       "visas": [
-        "The date stamped at the Mauritian border establishes the authorised visitor stay. Check it before arranging a return flight. For a longer residence or a change of purpose, ask immigration which application must be completed before that date.",
-        "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements"
+        "A British traveller spending six weeks in Budapest and six weeks in Bratislava uses 84 Schengen days. With no other visits in the rolling window, only six days remain for a further short trip.",
+        "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements"
       ],
       "healthcare": [
-        "Complex treatment can require evacuation to Réunion. Ask the insurer if authorisation covers both the transfer and the receiving hospital. Check travel paperwork for an accompanying relative and who pays for returning to Mauritius.",
-        "https://www.gov.uk/foreign-travel-advice/mauritius/health"
+        "The UK publishes a Hungary medical directory identifying facilities with some English-speaking staff. Confirm who will be available for your Budapest appointment and whether the written results can be issued in a language you understand.",
+        "https://www.gov.uk/foreign-travel-advice/hungary/health"
       ],
       "retirement": [
-        "Mauritius explicitly includes retirees in its renewable one-year Premium Visa. Before choosing it for a trial year, ask about renewal evidence and dependent coverage. Compare that timetable with any longer-term residence option you are considering.",
-        "https://passport.govmu.org/passport/?page_id=595"
+        "Test a Budapest pension budget with the forint moving against you. If monthly proceeds fall from HUF 600,000 to HUF 540,000, identify which expenses could absorb the HUF 60,000 gap without cutting medical cover.",
+        "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements"
       ],
       "digital-nomad": [
-        "The Premium Visa permits qualifying professionals to work remotely from Mauritius. The passport office describes a one-year renewable stay. For a business owner, document where clients are based and ask separately about permission for local trading.",
-        "https://passport.govmu.org/passport/?page_id=595"
+        "A Budapest contractor working for several clients should prepare a list of customer countries, payment sources and duties. Ask Hungary’s immigration authority which residence category fits before taking a year-long coworking membership.",
+        "https://www.gov.uk/foreign-travel-advice/hungary/entry-requirements"
       ]
     },
-    "entry": "https://www.gov.uk/foreign-travel-advice/mauritius/entry-requirements",
-    "border": "Keep proof of onward or return travel ready for the border. If considering a longer stay through the Premium Visa, confirm the approved dates before changing the ticket."
+    "border": "Hungary participates in the shared 90 days in 180 Schengen calculation for eligible short visits. Include days in other participating countries before booking."
+  },
+  "india": {
+    "iso": "IND",
+    "iso2": "IN",
+    "city": "Bengaluru",
+    "currency": "INR",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        19.8389160640447
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        70
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        43.88510513
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/india/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For Bengaluru housing compare the deposit and rent together. A refundable INR 200,000 deposit ties up INR 100,000 more than an INR 100,000 deposit. At an assumed 6% annual return that difference costs INR 500 per month in foregone income.",
+        null
+      ],
+      "visas": [
+        "British travellers generally need an Indian visa unless they hold an OCI card. Check the electronic arrival requirements separately and make sure the passport details match the document you will use at immigration.",
+        "https://www.gov.uk/foreign-travel-advice/india/entry-requirements"
+      ],
+      "healthcare": [
+        "When arranging a Bengaluru prescription refill, take the original box and a copy of the prescription. Confirm the active ingredient, strength and release formulation with a pharmacist before accepting an alternative brand.",
+        "https://www.gov.uk/foreign-travel-advice/india/health"
+      ],
+      "retirement": [
+        "For a Bengaluru retirement plan, map time in India against each permitted stay. A non-OCI visitor considering more than 180 days should check registration requirements with the relevant Foreigners Regional Registration Office before arrival.",
+        "https://www.gov.uk/foreign-travel-advice/india/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Bengaluru visit to meet a software supplier differs from joining its engineering team for a paid project. Describe on-site duties, payroll and contract duration when asking the Indian mission which visa to obtain.",
+        "https://www.gov.uk/foreign-travel-advice/india/entry-requirements"
+      ]
+    },
+    "border": "The UK guidance specifies a passport valid for at least six months after arrival and at least two blank pages for entry into India."
+  },
+  "peru": {
+    "iso": "PER",
+    "iso2": "PE",
+    "city": "Lima",
+    "currency": "PEN",
+    "ambulance": "106",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        1.92703167944646
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        81.95705992
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        26.98286247
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "A Lima rental quoted in dollars can shift a budget funded in soles. Compare a fixed PEN quote with a dollar lease at two exchange rates. Add building maintenance and parking to each before calculating the cheaper option.",
+        null
+      ],
+      "visas": [
+        "Peru normally grants British visitors up to 90 days in a 180-day period measured from first entry. Check your actual permission on arrival. A higher annual ceiling does not guarantee a longer initial stay.",
+        "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements"
+      ],
+      "healthcare": [
+        "In Lima save 106 for ambulance help and check the alternative local numbers in the linked health guidance. Before travelling inland, ask whether your insurer can coordinate transport back to Lima for specialist treatment.",
+        "https://www.gov.uk/foreign-travel-advice/peru/health"
+      ],
+      "retirement": [
+        "If Lima is your retirement base and Cusco a second home, plan a trial at altitude with medical advice. Ask your insurer about altitude exclusions and budget for an early return to the coast.",
+        "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Lima-based editor with a long contract should compare the delivery calendar against the stay actually granted. Ask Peruvian immigration about remote services and record the answer before committing to a second project in Peru.",
+        "https://www.gov.uk/foreign-travel-advice/peru/entry-requirements"
+      ]
+    },
+    "border": "Peruvian immigration can grant up to 183 visitor days in a 365-day period. Use your individual authorised dates to plan departure."
+  },
+  "poland": {
+    "iso": "POL",
+    "iso2": "PL",
+    "city": "Warsaw",
+    "currency": "PLN",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        2.063158
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        89.65309231
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2024",
+        16.20527458
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For a Warsaw rental ask which administration charges are included in the headline figure. A hypothetical PLN 3,100 flat with PLN 850 of extra charges costs more than a PLN 3,800 alternative that includes them.",
+        null
+      ],
+      "visas": [
+        "A British tourist entering Poland after 75 days in Germany could have only 15 days left in the shared Schengen allowance. Recalculate each planned date if earlier visits are about to leave the window.",
+        "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements"
+      ],
+      "healthcare": [
+        "For a Warsaw consultation ask whether the appointment is public or private. A clinic offering both may quote different waiting times. Include diagnostic tests and a follow-up visit when comparing private prices.",
+        "https://www.gov.uk/foreign-travel-advice/poland/health"
+      ],
+      "retirement": [
+        "Compare retirement in Warsaw with a smaller town by pricing four specialist visits a year. Include rail fares for a companion and an overnight stay when an early appointment makes same-day travel impractical.",
+        "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Warsaw coworking pass gives access to a desk. To check work rights, send Polish authorities a description of your overseas employment and any duties at a Polish branch before agreeing to an extended stay.",
+        "https://www.gov.uk/foreign-travel-advice/poland/entry-requirements"
+      ]
+    },
+    "border": "Poland uses the rolling 180-day Schengen window for qualifying visits. Keep records of earlier entry and departure dates even when travelling overland."
+  },
+  "romania": {
+    "iso": "ROU",
+    "iso2": "RO",
+    "city": "Bucharest",
+    "currency": "RON",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        2.18053324965105
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        93.15054174
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        22.96146011
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "In Bucharest, compare winter bills for two apartments of similar size. Ask whether the heating charge is individual or shared and whether arrears appear on the statement. Separate one-off repairs from normal annual running costs.",
+        null
+      ],
+      "visas": [
+        "Romania participates in Schengen short-stay counting. For British tourists, 50 days in Bucharest and 40 in Sofia use the full 90 days if taken within one 180-day period.",
+        "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements"
+      ],
+      "healthcare": [
+        "Eligible UK visitors can use a GHIC or EHIC for medically necessary state care in Romania. Before a Bucharest visit, confirm that the provider participates and arrange separate travel cover for repatriation.",
+        "https://www.gov.uk/foreign-travel-advice/romania/health"
+      ],
+      "retirement": [
+        "A long retirement in Bucharest needs a medical plan beyond temporary visitor cover. Ask about enrolment after residence, arrange a bridge policy for any gap and confirm whether medication costs change on enrolment.",
+        "https://www.gov.uk/foreign-travel-advice/romania/health"
+      ],
+      "digital-nomad": [
+        "For a project split between Bucharest and Sofia, record the days worked in each country separately. The Schengen calendar tracks presence across both. Ask each authority about local work permission and payroll obligations.",
+        "https://www.gov.uk/foreign-travel-advice/romania/entry-requirements"
+      ]
+    },
+    "border": "UK short-stay guidance for Romania requires passport validity for at least three months beyond the intended departure from the whole Schengen area."
+  },
+  "south-africa": {
+    "iso": "ZAF",
+    "iso2": "ZA",
+    "city": "Cape Town",
+    "currency": "ZAR",
+    "ambulance": "112/10177",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        7.73995922531754
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        78.35759735
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        6.69263172
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For Cape Town, compare a full-year offer with seasonal rates. At hypothetical rents of ZAR 20,000 for four months and ZAR 14,000 for eight, the average is ZAR 16,000 before utilities and moving costs.",
+        null
+      ],
+      "visas": [
+        "British visitors can generally enter South Africa for tourism or business for up to 90 days. Check blank pages before leaving home, especially on a multi-country itinerary that needs additional stamps.",
+        "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements"
+      ],
+      "healthcare": [
+        "In South Africa dial 112 from a mobile or 10177 for an ambulance. Keep your Cape Town street address and building access details with your medical aid or insurance reference for the dispatcher.",
+        "https://www.gov.uk/foreign-travel-advice/south-africa/health"
+      ],
+      "retirement": [
+        "For a Cape Town retirement funded abroad, compare the rand value of your pension at the actual bank transfer rate with a weaker scenario. Ask the South African mission how pension income must be evidenced for residence.",
+        "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements"
+      ],
+      "digital-nomad": [
+        "Planning a Cape Town work stay with an overseas employer requires a description of who directs and pays you. Ask about the appropriate remote work permission before using a business visit to start a regular working schedule.",
+        "https://www.gov.uk/foreign-travel-advice/south-africa/entry-requirements"
+      ]
+    },
+    "border": "South African entry guidance for British travellers specifies two blank pages and passport validity for at least 30 days after leaving South Africa."
+  },
+  "south-korea": {
+    "iso": "KOR",
+    "iso2": "KR",
+    "city": "Seoul",
+    "currency": "KRW",
+    "ambulance": "119",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        880.125358
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        96.09182149
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2024",
+        33.73815536
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "In Seoul a higher housing deposit can reduce monthly rent. If an additional KRW 10 million saves KRW 50,000 a month, the implied annual saving is 6%. Compare it with funding costs and investigate deposit protection before transferring money.",
+        null
+      ],
+      "visas": [
+        "South Korea’s K-ETA requirement depends on passport and travel dates. The UK guidance describes a temporary exemption for eligible British visitors. Recheck the official notice before departure, particularly for a return trip after the exemption period.",
+        "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements"
+      ],
+      "healthcare": [
+        "South Korean guidance for travellers carrying small personal supplies of medicine recommends an English prescription. Check restrictions on each active ingredient before flying and keep permitted medicine in carry-on baggage with the supporting paperwork.",
+        "https://www.gov.uk/foreign-travel-advice/south-korea/health"
+      ],
+      "retirement": [
+        "A Seoul retirement plan involving a large refundable deposit needs accessible cash while the deposit is locked away. Model a delayed refund at move-out and check the residence route independently of the lease term.",
+        "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements"
+      ],
+      "digital-nomad": [
+        "A Seoul client visit for short business meetings may differ from delivering paid development work. Describe the actual project to the Korean mission. A K-ETA exemption answers a travel authorisation question only.",
+        "https://www.gov.uk/foreign-travel-advice/south-korea/entry-requirements"
+      ]
+    },
+    "border": "For a long-term South Korean visa, British travel guidance specifies at least six months of passport validity on arrival. Recheck your visa category before booking."
+  },
+  "taiwan": {
+    "iso": "TWN",
+    "iso2": "TW",
+    "city": "Taipei",
+    "currency": "TWD",
+    "ambulance": "119",
+    "metrics": {},
+    "entry": "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For Taipei compare the rent premium near a station with the cost of connecting journeys. At an illustrative TWD 50 each way for 20 days, the feeder trips cost TWD 2,000 per month.",
+        null
+      ],
+      "visas": [
+        "Taiwan asks arriving travellers to complete the online Taiwan Arrival Card within three days before arrival unless exempt. Check whether your residence document qualifies for an exemption before filling out the form.",
+        "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
+      ],
+      "healthcare": [
+        "When bringing prescription medicine to Taiwan, carry the prescription from the issuing doctor or clinic. Save 119 for an ambulance. UK guidance cautions that a paramedic is usually absent from the crew.",
+        "https://www.gov.uk/foreign-travel-advice/taiwan/health"
+      ],
+      "retirement": [
+        "Before planning six months in Taipei, separate the first authorised visit from any extension. British guidance describes an initial 90 days and the possibility of another 90. A stay beyond 180 days requires advance visa planning.",
+        "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
+      ],
+      "digital-nomad": [
+        "For a Taipei assignment, distinguish attending meetings from carrying out daily billable work. Ask the Taipei Representative Office which authorisation covers your contract and whether an application must be made before entry.",
+        "https://www.gov.uk/foreign-travel-advice/taiwan/entry-requirements"
+      ]
+    },
+    "border": "UK guidance asks for six months of passport validity from arrival in Taiwan. Special rules apply to some British passport categories and birthplaces."
+  },
+  "turkey": {
+    "iso": "TUR",
+    "iso2": "TR",
+    "city": "Istanbul",
+    "currency": "TRY",
+    "ambulance": "112",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        17.744381
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        89.77024003
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        19.04723167
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "For an Istanbul home, price a week of crossing between the European and Asian sides. Include the connection to the ferry and a late-night alternative. Multiply weekly commuting costs by 52 and divide by twelve.",
+        null
+      ],
+      "visas": [
+        "British tourists can generally visit Turkey for 90 days in a 180-day period. Two 45-day stays can exhaust the allowance. Check the rolling dates before booking a third trip to Istanbul.",
+        "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements"
+      ],
+      "healthcare": [
+        "British prescriptions are not accepted at Turkish pharmacies. Before a long Istanbul stay, ask a Turkish hospital how to arrange a local prescription and whether it can coordinate with your usual doctor about an equivalent medicine.",
+        "https://www.gov.uk/foreign-travel-advice/turkey/health"
+      ],
+      "retirement": [
+        "In Istanbul, price a local medical consultation alongside each regular prescription renewal. Add translation costs if needed and check that your preferred clinic remains accessible from the neighbourhood you are considering in retirement.",
+        "https://www.gov.uk/foreign-travel-advice/turkey/health"
+      ],
+      "digital-nomad": [
+        "A remote consultant in Istanbul taking on a Turkish customer should review the change before issuing an invoice. Ask how local delivery and payment affect permission to work and the tax treatment of the contract.",
+        "https://www.gov.uk/foreign-travel-advice/turkey/entry-requirements"
+      ]
+    },
+    "border": "Treat Turkey’s visitor calendar separately from Schengen. Check your Turkish entry record and allowed stay before relying on a return flight through Istanbul."
+  },
+  "australia": {
+    "iso": "AUS",
+    "iso2": "AU",
+    "city": "Melbourne",
+    "currency": "AUD",
+    "ambulance": "000",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        1.464593
+      ],
+      "IT.NET.USER.ZS": [
+        "2024",
+        96.13140106
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        15.84897614
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/australia/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "In Melbourne, a hypothetical AUD 550 weekly rent equals AUD 28,600 a year. Set aside AUD 2,383.33 per average month and keep a separate reserve for months containing five weekly payments.",
+        null
+      ],
+      "visas": [
+        "Eligible British visitors considering Australia can compare an eVisitor with an Electronic Travel Authority. The eVisitor has no application charge or service fee according to UK guidance. Check eligibility and conditions directly before applying.",
+        "https://www.gov.uk/foreign-travel-advice/australia/entry-requirements"
+      ],
+      "healthcare": [
+        "Australia offers limited reciprocal care to eligible UK residents. Confirm Medicare eligibility before a Melbourne appointment and check GP and prescription charges. Budget separately for ambulance cover and any treatment outside the agreement.",
+        "https://www.gov.uk/foreign-travel-advice/australia/health"
+      ],
+      "retirement": [
+        "Before choosing Melbourne for retirement, ask which visa would allow the intended pattern of residence. Price health cover for the whole period and compare it with the limited treatment arrangements available during a temporary visit.",
+        "https://www.gov.uk/foreign-travel-advice/australia/health"
+      ],
+      "digital-nomad": [
+        "A Melbourne business trip can include requests to support an Australian office. Ask Home Affairs which duties are allowed under your particular visa before agreeing to shift cover or a regular local work schedule.",
+        "https://www.gov.uk/foreign-travel-advice/australia/entry-requirements"
+      ]
+    },
+    "border": "Transit countries on the way to Australia may require six months of passport validity. Review every stop and the travel document linked to the visa."
+  },
+  "switzerland": {
+    "iso": "CHE",
+    "iso2": "CH",
+    "city": "Zurich",
+    "currency": "CHF",
+    "ambulance": "112/144",
+    "metrics": {
+      "PA.NUS.PRVT.PP": [
+        "2025",
+        1.065544
+      ],
+      "IT.NET.USER.ZS": [
+        "2025",
+        97.32103855
+      ],
+      "SH.XPD.OOPC.CH.ZS": [
+        "2023",
+        22.02737427
+      ]
+    },
+    "entry": "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements",
+    "notes": {
+      "cost-of-living": [
+        "When comparing Zurich with a nearby town, include the change in transport zones and the actual health premium quote for each address. A CHF 200 monthly rent saving disappears if those two items rise by CHF 2,400 annually.",
+        null
+      ],
+      "visas": [
+        "Switzerland counts towards Schengen short stays. A British visitor spending 30 days in France and 60 in Zurich has used the normal 90 days within the same rolling 180-day window.",
+        "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements"
+      ],
+      "healthcare": [
+        "For an ambulance in Switzerland call 144 or 112. If your Zurich itinerary includes mountain excursions, check whether your insurance covers rescue, transport off the mountain and onward treatment as separate expenses.",
+        "https://www.gov.uk/foreign-travel-advice/switzerland/health"
+      ],
+      "retirement": [
+        "A Zurich retirement budget should include a health premium quote for each person and a reserve for patient charges. Ask the cantonal migration office what evidence of financial means and insurance it needs before signing a lease.",
+        "https://www.gov.uk/foreign-travel-advice/switzerland/health"
+      ],
+      "digital-nomad": [
+        "A Zurich workshop for a Swiss customer may raise different requirements from working online for an overseas employer. Ask the cantonal authority whether notification or permission is necessary and how far ahead to submit it.",
+        "https://www.gov.uk/foreign-travel-advice/switzerland/entry-requirements"
+      ]
+    },
+    "border": "The passport expiry test in UK guidance looks three months beyond your intended departure from Schengen, even when Switzerland is only the first stop."
   }
 }

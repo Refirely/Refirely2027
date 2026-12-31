@@ -27,7 +27,10 @@ def review():
   rows=json.loads(check(url))[1]
   mapping={(m['countryiso3code'],m['date']):m['value'] for m in rows}
   for c,r in db.items():
+   if c=="taiwan" and r["iso"]=="TWN" and not r["metrics"]:
+    if any(code=="TWN" and val is not None for (code,date),val in mapping.items()):raise ValueError("Review new Taiwan data")
+    continue
    y,value=r['metrics'][field]
    if mapping.get((r['iso'],y))!=value:raise ValueError('Recheck '+field+' for '+c)
- print('Checked',len(refs),'government URLs and',3*len(db),'indicator values')
+ print('Checked',len(refs),'government URLs and',sum(len(r['metrics']) for r in db.values()),'indicator values')
 if __name__=='__main__':review()
