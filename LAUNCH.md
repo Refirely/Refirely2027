@@ -618,3 +618,7 @@ Inventory run 53088256644 passed on f99e974f6e7d7b97. Pin 157 build assets and t
 
 ## Country topic navigation | combined Ireland verification
 Owner approved retaining the Ireland design. Same Firebase baseline f99e974f6e7d7b97 and HTML inventory. Replace topic reloads and blank panel transitions with history-aware navigation. Retain linked routes, canonical metadata and ordinary modified clicks. 255 sitemap matches, 22 release tests, legacy sign-in tests, five representative HTML hashes and 157 asset digest passed. Added Slovenia navigation regression to protected browser checks. No publication until this combined candidate passes verification and production review.
+
+## Navigation and Ireland published | metadata follow-up
+Run 53097960196 published c81d896 to version 001cb63aac89b602. Verified all 255 live canonical HTML responses and sitemap entries. Chromium 390 and 1366 passed 14 Ireland panels, budget and calculator and 15 topic transitions per width across Thailand, Portugal and Slovenia, including history tests on Thailand and Portugal. No extra document navigations. Live country data refresh can overwrite client-side topic metadata. Route titles, canonicals and structured data through the shared SEO writer. Unchanged stylesheet. Request read-only inventory on the newly published version. 22 release tests passed.
+Candidate with live site data passed all 30 topic transitions at 390 and 1366 including delayed title, canonical and JSON-LD checks.

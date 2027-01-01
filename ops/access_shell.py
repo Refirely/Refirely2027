@@ -4,12 +4,12 @@ from access_inventory import old_js,old_css,digest,tags
 script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
-deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-CABIdihJ.css" onload="this.media='all'">"""
-new_js=b'/assets/index-q7O_WbOc.js'
+deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-CxGxoBTp.css" onload="this.media='all'">"""
+new_js=b'/assets/index-InMnrXnw.js'
 new_css=b'/assets/index-CxGxoBTp.css'
 
 def prepare(path,data,expected):
-    if digest(data)!=expected or new_js in data or new_css in data:
+    if digest(data)!=expected or new_js in data or (new_css!=old_css and new_css in data):
         raise ValueError('Unexpected content '+path)
     links=[style]
     if path=='/index.html' and data.count(old_css)==3:
@@ -29,7 +29,7 @@ anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/doss
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='07c4c8b33570912b6103b92726dd463d4cad7e01ceb4f613befd2a8b9bc585a4','Build drift')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='38705793832a8e2f173cd758df012f26ff47daf5ce305d21884e533210d9438c','Build drift')
     require(spec['inventoryDigest']=='6e52700fb5225b046103f6feae6caab257de8e8a745fc4539282fcc6f2de283a','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}

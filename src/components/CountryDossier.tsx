@@ -179,12 +179,12 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'cities'
     | 'community'
     | 'customised'
-  const topic = useCountryTopics(country.id,setCurrentPersona,currentPersona)
+  const topic = useCountryTopics(country.id,setCurrentPersona)
   const [localTab,selectTab] = useState<Tab>('overview')
   const activeTab = topic.enabled ? topic.tab as Tab : localTab
   const setActiveTab = (tab:Tab) => topic.enabled ? topic.change(tab) : selectTab(tab)
   useEffect(()=>{
-    if(topic.enabled && !topic.key) updatePageSeo('country-detail',country,countries,currentPersona)
+    if(topic.enabled) updatePageSeo('country-detail',country,countries,currentPersona)
   },[topic.enabled,topic.key,country,countries,currentPersona])
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';

@@ -6,7 +6,7 @@ const labels = {'cost-of-living':'Cost of living', visas:'Visas and residency', 
 type Key = keyof typeof tabs
 const keys = Object.keys(tabs) as Key[]
 
-export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>void, currentPersona:string) {
+export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>void) {
   const base='/country/'+id
   const enabled=Object.hasOwn(topics,id+'/visas')
   function current(){
@@ -31,24 +31,6 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
     addEventListener('popstate',sync)
     return ()=>removeEventListener('popstate',sync)
   },[id])
-  useEffect(()=>{
-    if(!row)return
-    const timer=setTimeout(()=>{
-      if(current()!==key)return
-      document.title=row[0]
-      const url=location.origin+base+'/'+key
-      document.querySelector('#canonical-link')?.setAttribute('href',url)
-      for(const el of document.querySelectorAll('meta')){
-        const tag=el.name||el.getAttribute('property')||el.getAttribute('itemprop')||''
-        if(['title','og:title','twitter:title','name'].includes(tag))el.content=row[0]
-        if(['description','og:description','twitter:description'].includes(tag))el.content=row[1]
-        if(tag==='og:url')el.content=url
-      }
-      const schema=document.getElementById('schema-jsonld')
-      if(schema)schema.textContent=row[3]
-    },0)
-    return ()=>clearTimeout(timer)
-  },[row,key,id,currentPersona])
   function change(tab:string, target?:Key){
     if(!enabled)return
     const k=target||keys.find(x=>tab!=='overview'&&tabs[x]===tab)

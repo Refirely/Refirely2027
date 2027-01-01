@@ -1,3 +1,4 @@
+import countryTopics from '../data/countryTopics.json';
 import {articlePath} from '../launch50/Insights';
 import {guideSearch} from '../data/guideSearch';
 import { Country, Persona } from '../types';
@@ -1082,6 +1083,18 @@ export function updatePageSeo(
     }
   }
 
+  // Country data may refresh after a topic has already been selected.
+  const path = window.location.pathname
+  const key = path.slice('/country/'.length)
+  const topic = currentView === 'country-detail' && selectedCountry &&
+    path.startsWith('/country/' + selectedCountry.id + '/') && Object.hasOwn(countryTopics, key)
+    ? countryTopics[key as keyof typeof countryTopics] : undefined
+  if (topic) {
+    title = topic[0]
+    description = topic[1]
+    ogUrl = canonicalUrl = origin + path
+  }
+
   document.title = title;
 
   setMetaTag('name', 'title', title);
@@ -1137,6 +1150,17 @@ export function updatePageSeo(
 
   // Update dynamic multi-colored SVG favicon in browser tab
   updateMultiColoredFavicon(currentView);
+
+  if (topic) {
+    ++schemaRevision
+    document.getElementById('schema-jsonld')?.remove()
+    const script = document.getElementById('dynamic-seo-jsonld') || document.createElement('script')
+    script.id = 'dynamic-seo-jsonld'
+    script.setAttribute('type','application/ld+json')
+    script.textContent = topic[3]
+    if (!script.isConnected) document.head.appendChild(script)
+    return
+  }
 
   // Update Schema.org JSON-LD Structured Data
   void updateStructuredDataJsonLd(origin, currentView, selectedCountry, allCountries)
