@@ -1,5 +1,6 @@
 {
   "mode": "verify",
+  "review": "planning and storefront measurement",
   "scope": "access-review",
   "baseline": "sites/refirely2026/versions/09872d22ea48d0b7",
   "changes": [],

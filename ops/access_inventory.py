@@ -16,7 +16,7 @@ def fingerprint(value):return digest(json.dumps(value,sort_keys=True).encode())
 def classify(data):
     found=tags.findall(data)
     if not found and old_js not in data and old_css not in data:return 'standalone'
-    if sorted(found)==[old_css,old_js] and data.count(old_js)==data.count(old_css)==1:return 'app'
+    if sorted(found)==sorted([old_css,old_js]) and data.count(old_js)==data.count(old_css)==1:return 'app'
     return 'different'
 
 def route(p):
