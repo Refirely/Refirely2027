@@ -1,3 +1,4 @@
+import {PriceDesk} from './PriceDesk';
 import {SalesPath} from './SalesPath'
 import {Engagement} from './Engagement';
 import {Campaigns} from './Campaigns';
@@ -13,7 +14,7 @@ import {OrderList,paymentName,useOrders,type Summary} from './OrderDesk';
 
 const sections={
   Overview:LayoutDashboard, Orders:ListChecks, Sales:ChartColumn, 'Email delivery':Mail,
-  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, Promotions:ShoppingBag, 'Comparison access':Layers,
+  'Purchase history':History, Downloads:Download, Analytics:ChartBar, Reports:Files, Publishing:BookOpen, Subscriptions:Users, 'Pricing & offers':Wallet, Promotions:ShoppingBag, 'Comparison access':Layers,
 };
 type Section=keyof typeof sections;
 const periods=['All time','Today','Yesterday','Last 7 days','This month','Last month','Financial year','Custom'];
@@ -95,7 +96,7 @@ export function CommerceManagement({connectAdmin,initialDownloads,manage,user,or
   const [loginError,showError]=useState(false);
   const {report,message,refresh,reauth}=useOrders({user:invalid?null:user,origin},range);
   const catalog=useReleases();
-  const data=!['Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
+  const data=!['Pricing & offers','Promotions','Publishing','Subscriptions','Comparison access'].includes(section);
   const summary=section==='Overview'||section==='Sales';
   const all=useOrders({user:summary&&range&&!invalid?user:null,origin},'');
   const jump=(name:Section,key='')=>{filter(key);select(name)};
@@ -108,7 +109,7 @@ export function CommerceManagement({connectAdmin,initialDownloads,manage,user,or
         {catalog.paused.map(id=><span key={id} className="text-amber-900 capitalize">{id} paused</span>)}
         <button aria-label="Refresh catalogue" className="p-2 hover:bg-white rounded-lg" onClick={catalog.refresh}><RefreshCw size={14}/></button>
       </div>
-      <button onClick={manage} className={secondary}>Pricing &amp; promotions →</button>
+      <button onClick={()=>jump("Pricing & offers")} className={secondary}>Pricing &amp; offers →</button>
     </div>
     <nav aria-label="Commerce sections" className="flex flex-wrap gap-1 p-1.5 rounded-2xl bg-white border border-slate-200 shadow-xs">
       {(Object.keys(sections) as Section[]).map(name=>{
@@ -155,8 +156,17 @@ export function CommerceManagement({connectAdmin,initialDownloads,manage,user,or
       <a href="/delivery-policy" target="_blank" rel="noopener">Delivery guidance ↗</a>
     </div>}
     <div hidden={section!=='Publishing'}>{publishing||<p>Admin access required.</p>}</div>
+    {section==='Pricing & offers'&&<div className={box}>
+      <h3 className="font-bold">India · Current storefront prices</h3>
+      {catalog.state==='ready'?<div className="grid grid-cols-2 lg:grid-cols-4 gap-3">{catalog.indiaRates.map((rate,i)=><div key={i} className="rounded-xl bg-indigo-50 p-3">
+        <small>{['Single dossier','3 guides','5 guides','10 guides'][i]}</small>
+        <strong className="block text-xl">₹{(rate/100).toLocaleString('en-IN')}</strong>
+      </div>)}</div>:<p>Waiting for verified catalogue prices.</p>}
+      <button className={secondary} onClick={manage}>Catalogue settings</button>
+    </div>}
+    {section==='Pricing & offers'&&catalog.state==='ready'&&user&&origin&&<PriceDesk key={user.uid} origin={origin} user={user} refresh={catalog.refresh} destinations={active} promotions={()=>jump('Promotions')}/>}
     {(section==='Promotions'||section==='Subscriptions')&&<Campaigns key={section+user?.uid} user={user} promos={section==='Promotions'}/>}
-    {!data&&section!=='Publishing'&&section!=='Promotions'&&<article className={box}>
+    {!data&&section!=='Pricing & offers'&&section!=='Publishing'&&section!=='Promotions'&&<article className={box}>
       <h3 className="font-extrabold">{section} preview</h3>
       <p className="text-sm text-slate-600">{section==='Subscriptions'?'Planned benefits and prices. Joining the list does not start billing.':'Choose a visitor type to review the rules. This preview leaves public access unchanged.'}</p>
       {section==='Subscriptions' && <div className="grid lg:grid-cols-3 gap-3">{plans.map(plan=>
