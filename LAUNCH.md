@@ -601,3 +601,5 @@ Inventory run 53016967383 verified 1,494 standard entry files, one homepage and 
 
 ## Member library and order history
 Approved responsive redesign. Pinned the previous protected publication 53025773429 and its five live entry hashes for a read-only inventory. No payment, authentication, entitlement or download service changes. Five sample-data widths passed for tab switching, order detail disclosure, selected edition navigation and feedback email composition. 22 release tests and legacy session checks passed. Publication and live member checks pending.
+
+Inventory 53075212318 stopped before writes. Rebuilt with locked dependencies inside the checkout instead of a symlink. All 156 asset hashes now match the GitHub parity fingerprint. Same UI source, exact baseline and mandatory protected checks.
