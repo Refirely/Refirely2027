@@ -5,7 +5,7 @@ script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
 deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-UvEON8On.css" onload="this.media='all'">"""
-new_js=b'/assets/index-DybUj07a.js'
+new_js=b'/assets/index-AGb0nYkg.js'
 new_css=b"/assets/index-CxGxoBTp.css"
 
 def prepare(path,data,expected):
