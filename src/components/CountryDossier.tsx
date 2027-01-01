@@ -1,5 +1,5 @@
 import {useCountryTopics} from './useCountryTopics'
-import ie from '../data/irelandPlan.json';
+import {IrelandPanel} from './IrelandPanel';
 import { ResidenceNotes } from './ResidenceNotes';
 import corrections from '../data/dossierCorrections.json';
 import fiveEditions from '../data/fiveEditions.json'
@@ -2419,30 +2419,3 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     </div>
   );
 };
-
-function IrelandPanel({section}:{section:string}){
- const key=(section==='cities'?'community':section) as keyof typeof ie.tabs
- const t=ie.tabs[key]
- const [pair,setPair]=useState(false),[money,setMoney]=useState(1700),[rate,setRate]=useState(4)
-
- const [route,setRoute]=useState('unsure')
- const [spend,setSpend]=useState('')
- const [remember,setRemember]=useState(false)
- useEffect(()=>{try{const v=JSON.parse(sessionStorage.getItem('iePlan01')||'null');if(v){setRoute(v.route);setSpend(v.spend);setRate(v.rate);setMoney(v.money);setPair(v.pair);setRemember(true)}}catch{}},[])
- useEffect(()=>{try{if(remember)sessionStorage.setItem('iePlan01',JSON.stringify({route,spend,rate,money,pair}))}catch{}},[remember,route,spend,rate,money,pair])
- const total=Number(spend)>0?Number(spend):pair?ie.baseline.couple:ie.baseline.single
- const gap=Math.max(0,total-money)*12
- return <section data-ie={key} className="space-y-5 text-slate-900">
- <h2 className="text-2xl font-bold">{t.title}</h2>
- {key==='emergency' && Object.entries(ie.phones).map(([label,n])=><a key={n} className="block rounded-xl bg-red-50 p-4 font-bold" href={'tel:'+n}>{label} · {n}</a>)}
- {['overview','cost','customised'].includes(key)&&<p>Monthly plan including annual reserves · US${ie.baseline.single.toLocaleString('en-US')} solo / US${ie.baseline.couple.toLocaleString('en-US')} couple</p>}
- {['travel','customised'].includes(key)&&<div className="rounded-xl bg-teal-50 p-5"><label><input type="checkbox" checked={pair} onChange={e=>setPair(e.target.checked)}/> Two adults</label>
- {key==='travel'? <p>20 Dublin adult Leap 90-minute fare windows per person before caps · €{pair?80:40} total.</p>:<div><label className="block">Residence situation <select aria-label="Residence situation" value={route} onChange={e=>setRoute(e.target.value)}><option value="unsure">Select a route</option><option value="eu">EU mobility</option><option value="foreign">Other passport</option><option value="remote">Foreign remote work</option></select></label>
- <p>{route==='unsure'?'Check residence rights separately from spending.':ie.tabs.visa.pages[route==='eu'?1:route==='foreign'?2:3][1]}</p>
- <label className="block">Monthly household spending including reserves USD <input type="number" min="1" placeholder={String(pair?ie.baseline.couple:ie.baseline.single)} value={spend} onChange={e=>setSpend(e.target.value)}/></label>
- <label className="block"><input type="checkbox" checked={remember} onChange={e=>{setRemember(e.target.checked);if(!e.target.checked)sessionStorage.removeItem('iePlan01')}}/> Remember in this tab</label>
- <label>Monthly net income USD <input type="number" min="0" value={money} onChange={e=>setMoney(Math.max(0,+e.target.value))}/></label><label>Withdrawal % <input type="number" min="0" step=".5" value={rate} onChange={e=>setRate(+e.target.value)}/></label><p>Annual surplus US${(Math.max(0,money-total)*12).toLocaleString('en-US')} · Annual gap US${gap.toLocaleString('en-US')} · Capital {rate>0&&rate<=100?'US$'+Math.round(gap*100/rate).toLocaleString('en-US'):'Choose a positive rate'}</p><button onClick={()=>{setPair(false);setMoney(1700);setRate(4);setSpend('');setRoute('unsure');setRemember(false);sessionStorage.removeItem('iePlan01')}}>Reset</button></div>}</div>}
- {t.pages.map(([title,text])=><article key={title} className="rounded-2xl border bg-white p-5 space-y-3"><h3 className="font-bold text-lg">{title}</h3><p>{text}</p></article>)}
- <p>31 Dec 2026 · €1 = US$1.0597 on 30 Dec 2026. Planning examples only. Verify with the relevant authority.</p>
- {t.refs.map(id=><a className="inline-block underline mr-4" key={id} href={ie.refs[id as keyof typeof ie.refs]}>{new URL(ie.refs[id as keyof typeof ie.refs]).hostname} · {id}</a>)}</section>
-}
