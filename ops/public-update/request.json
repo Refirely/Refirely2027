@@ -1,6 +1,6 @@
 {
   "mode": "verify",
-  "review": "planning and storefront measurement",
+  "review": "Montenegro integrated Explore only",
   "scope": "access-review",
   "baseline": "sites/refirely2026/versions/09872d22ea48d0b7",
   "changes": [],
@@ -11,5 +11,5 @@
     "/assets/index-UKbqbM6D.js": "8e0994f428753da21eea28798aefe550e4148d80280648ed541ece3eb38c1723",
     "/assets/CountryDossier-BoUWMwNa.js": "68990f0498b1b95485364947443ca07b340caae4d3e919be84bbbf45642aee87"
   },
-  "reviewBuild": "05ca243f365d0746c355ac36396b7c6b845749ae6b5d3d886a964ff2ef30c35c"
+  "reviewBuild": "f9892ab6a2ec0b3e70356761f93a40535580469eeb2dab1f45f785f338545bff"
 }

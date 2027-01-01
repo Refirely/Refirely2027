@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import me from '../data/meExplore.json';
 import {updatePageSeo} from '../utils/seo'
 import {useCountryTopics} from './useCountryTopics'
@@ -120,7 +121,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
     retirementVisaName:'Temporary residence for qualifying property owners in Montenegro',
     pathwayToPR:me.cards['ME-006'].text,
     keyRequirements:[me.cards['ME-002'].text,me.cards['ME-004'].text],
-    taxStatus:me.cards['ME-011'].text}},[original])
+    taxStatus:'Separate residence, source and treaty questions before calculating your tax bill.'}},[original])
 
   const {
     setCurrentView,
@@ -523,10 +524,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
 
                 <span
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-950/65 backdrop-blur-md text-emerald-100 border border-white/20 font-bold text-[11px] shadow-xs whitespace-nowrap"
-                  title={`Data last collected and verified on ${freshness.lastCollectedDate} (${freshness.auditCycle})`}
+                  title={isME?'Content revision date. Individual sources have separate dates.':freshness.auditCycle}
                 >
                   <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>Edition updated: {freshness.updated} · {freshness.editionVersion}</span>
+                  <span>{isME?'Explore updated '+me.contentDate:<>Edition updated: {freshness.updated} · {freshness.editionVersion}</>}</span>
                 </span>
               </div>
 
@@ -760,17 +761,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
             <ResidenceNotes id={country.id} tab={activeTab} />
             {topic.section}
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
-            {isME && <div data-me-review className="space-y-3 mb-5">
-  <p className="text-sm font-bold text-amber-900">Planning note · Scores and unsourced cost ranges are illustrative. Use the linked guidance for eligibility and current conditions. ECB 31 Dec 2026 · €1 = US${me.fx}</p>
-  {me.notes[activeTab as keyof typeof me.notes]?.map(id=>{
-    const item=me.cards[id as keyof typeof me.cards]
-    return <details key={id} className="rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-slate-800">
-      <summary className="cursor-pointer font-bold text-teal-900">{item.title}</summary>
-      <p className="my-3 leading-relaxed">{item.text}</p>
-      {item.refs.map((href,i)=><a className="underline mr-4" href={href} target="_blank" rel="noopener noreferrer" key={href}>{new URL(href).hostname} [{i+1}]</a>)}
-    </details>
-  })}
-</div>}
+{isME && <div data-me-review className="mb-4 text-xs text-slate-600">Explore updated {me.contentDate} · Partial review · Scores and unreferenced prices are illustrative. ECB 31 Dec 2026 · €1 = US${me.fx}</div>}
 {country.id==='ireland' ? <><IrelandPanel section={activeTab}/>{activeTab==='cost' && <AnnualRetirementBudgetCalculator country={country} onNavigateToHealthcare={()=>setActiveTab('healthcare')}/>}</> : <>
             {activeTab === 'overview' && (
               <div className="space-y-8">
@@ -812,6 +803,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                   <p className="text-slate-700 leading-relaxed text-sm sm:text-base">
                     {country.overview}
                   </p>
+{country.id==='montenegro' && <Evidence ids={[1]}/> }
 
                   {reviewPlans[country.id]&&<aside className="mt-5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-sky-50 p-5 space-y-2 text-sm text-slate-700">
  <h3 className="font-bold text-lg text-teal-950">How to read the monthly budget</h3>
@@ -846,13 +838,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <div className="text-xs text-slate-700 leading-relaxed">
                         <span className="font-extrabold text-emerald-950">
-                          {seasonal?'Residence planning':'Latest 2026 Regulatory & Residency Audit'} ({freshness.lastCollectedDate}):{' '}
+                          {isME?'Residence review · 1 January 2027':(seasonal?'Residence planning':'Latest 2026 Regulatory & Residency Audit')+' ('+freshness.lastCollectedDate+')'}:{' '}
                         </span>
                         <span>{freshness.latestRegulatoryHighlight}</span>
                       </div>
                     </div>
                     <span className="text-[11px] font-mono font-bold text-emerald-900 bg-white/90 px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0 self-start">
-                      Verified: {freshness.lastCollectedShort}
+                      {isME?'Partial review':'Verified: '+freshness.lastCollectedShort}
                     </span>
                   </div>
 
@@ -1034,7 +1026,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       </span>
                     </motion.div>
                     {isME && <div className="col-span-full rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
-                      <p><strong>Personal safety.</strong> {me.cards['ME-018'].text}</p>
+                      <p><strong>Personal safety.</strong> Map the route from your address to a staffed pickup point and save an offline map. See Solo Female Travelers for the return-trip checklist.</p>
                       <p className="mt-2"><strong>Walking your daily route.</strong> Try the walk from a potential home to the nearest grocer, pharmacy and bus stop. Check pavements, kerbs, gradients and lighting on the return trip. In Kotor, test the route with luggage before signing a lease. Compare the journey in daylight and after dark with a companion. These checks depend on your address and mobility needs.</p>
                     </div>}
                   </div>
@@ -1175,7 +1167,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                         <p className="text-xs text-slate-600 leading-relaxed max-w-2xl">
                           {edition ? edition.remote : incomeTest ? incomeTest+" · "+nomadProfile.remoteWorkVisaDetails : nomadProfile.remoteWorkVisaIncomeUSD > 0
                             ? `Requires verified remote monthly earnings of ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo. Duration: ${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`
-                            : `${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`}
+                            : isME?'Check the prior-year earnings evidence and foreign employer requirements under Visas before committing to accommodation.':`${nomadProfile.remoteWorkVisaStay}. ${nomadProfile.remoteWorkVisaDetails}`}
                         </p>
                       </div>
                       <button
@@ -1245,7 +1237,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                             `Furnished turnkey stays ($${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/mo) carry a markup over unfurnished 1-year leases`,
                             `Café work expectations: ${nomadProfile.cafeWorkCulture}`,
                             `Power continuity: ${nomadProfile.powerAndBackupStability}`,
-                            `Remote legal residency parameters: ${nomadProfile.remoteWorkVisaDetails}`,
+                            isME?'Ask your employer about payroll, data access and permission to work from Montenegro before booking a long stay.':`Remote legal residency parameters: ${nomadProfile.remoteWorkVisaDetails}`,
                           ]
                         : country.cons
                       ).map((con: string, idx: number) => (
@@ -1573,7 +1565,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                             {currentPersona === 'nomad' ? 'Remote Status & Stay Longevity' : 'Path to Permanent Residency & Citizenship'}
                           </span>
                           <p className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5 leading-relaxed">
-                            {isME ? country.visa.pathwayToPR : currentPersona === 'nomad'
+                            {isME ? 'Plan around five years of qualifying residence. Keep every permit and a dated travel log. See FAQ for the absence limits, older permits and partial study credit.' : currentPersona === 'nomad'
                               ? nomadProfile.remoteWorkVisaDetails
                               : country.visa.pathwayToPR}
                           </p>
@@ -1581,21 +1573,22 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       </div>
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/90 border border-teal-200 text-[11px] font-bold text-teal-900 shrink-0">
                         <Clock className="w-3 h-3 text-teal-600" />
-                        <span>Verified: {freshness.lastCollectedDate}</span>
+                        <span>{isME?'Route review · 1 January 2027':'Verified: '+freshness.lastCollectedDate}</span>
                       </span>
                     </div>
                     <div className="pt-2.5 border-t border-teal-200/60 text-xs text-slate-700 leading-relaxed">
-                      <strong className="text-indigo-950">2026 Statutory Audit Note:</strong>{' '}
+                      <strong className="text-indigo-950">{isME?'Application guidance':'2026 Statutory Audit Note:'}</strong>{' '}
                       {freshness.latestRegulatoryHighlight}
                     </div>
                   </div>
 
+{country.id==='montenegro' && <Evidence ids={[2, 3, 4, 5]}/> }
                   {/* Mandatory Checklist / Requirements */}
                   <h3 className="text-base font-extrabold text-slate-900 mb-3">
                     {currentPersona === 'nomad' ? 'Remote Worker & Nomad Checklist' : 'Key Qualification Requirements'}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {(isME && currentPersona==='nomad' ? [me.cards['ME-003'].text,me.cards['ME-004'].text] : edition ? country.visa.keyRequirements : currentPersona === 'nomad'
+                    {(isME ? (currentPersona==='nomad'?['Create a month-by-month income file and flag gaps between contracts.','Keep certified company records separate from proof of your own work and earnings.','Mark entry permission and residence expiry on separate calendars.']:['Match the land register entry to the property address, ownership share and assessed value.','Record the expiry date of each certificate and allow time for a certified translation.','Keep the submission receipt. Record when the Ministry accepted the application as complete.']) : edition ? country.visa.keyRequirements : currentPersona === 'nomad'
                       ? [
                           'Valid passport with minimum 6 months validity beyond intended stay',
                           incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0
@@ -1643,7 +1636,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                         {currentPersona === 'nomad' ? 'Digital Nomad Tax Exemption / Status:' : 'Fiscal Status & Treaties:'}
                       </strong>
                       <p className="pl-2">
-                        {isME ? country.visa.taxStatus : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
+                        {isME ? 'Immigration permission does not classify your income. Before applying, list pension payments, salary, dividends and withdrawals by payer and country. Use Finances & Tax to check which streams may qualify for relief.' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
                       </p>
                     </div>
                   </div>
@@ -1927,6 +1920,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                   <h2 className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-900 bg-clip-text text-transparent mb-1">
                     Demographics &amp; Social Atmosphere
                   </h2>
+{country.id==='montenegro' && <Evidence ids={[25]}/> }
                   <p className="text-xs text-slate-500 mb-6">
                     {['spain','portugal'].includes(country.id)?<>Eurostat, 1 January 2025 · <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table'>Median age</a> and <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table'>population</a>. ReFIREly calculated both ratios. Social ratings are editorial.</>:<>Factual population metrics and local social dynamics for {country.name}.</>}
                   </p>
@@ -2103,6 +2097,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                   <h2 className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent mb-1">
                     Premier Expat Cities, Towns &amp; Regions in {country.name}
                   </h2>
+{country.id==='montenegro' && <Evidence ids={[28]}/> }
                   <p className="text-xs text-slate-500 mb-6">
                     Explore the top retirement hubs across {country.name}, from coastal beach havens to cultural mountain valleys, and connect with local residents below.
                   </p>
@@ -2390,10 +2385,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold">
                   <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Edition updated: {freshness.updated} · Last checked: {freshness.lastCollectedDate}</span>
+                  <span>{isME?'Explore updated '+me.contentDate+' · Full verification pending':<>Edition updated: {freshness.updated} · Last checked: {freshness.lastCollectedDate}</>}</span>
                 </span>
                 <span className="text-xs font-bold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200/80">
-                  {freshness.auditCycle}
+                  {isME?'Archive · '+freshness.auditCycle:freshness.auditCycle}
                 </span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed pt-1">
@@ -2407,7 +2402,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
               {/* Unified Global Numbered References & Official Rule Citations */}
               <div className="pt-3 mt-2 border-t border-slate-100">
                 <h4 className="text-[11px] font-extrabold uppercase tracking-wider text-slate-700 mb-2">
-                  References &amp; Official Rule Links
+                  {isME?'Original reference list · access dates apply to these sources only':'References & Official Rule Links'}
                 </h4>
                 <ol className="space-y-1.5 text-[11px] text-slate-600">
                   {dossierDetail.references.map(ref => (

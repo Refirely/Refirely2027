@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
 import React from 'react';
@@ -26,7 +27,9 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
   country,
   onNavigateTab,
 }) => {
-  const sf = getSoloFemaleCountryProfile(country);
+  const profile=getSoloFemaleCountryProfile(country)
+ const sf=country.id!=='montenegro'?profile:{...profile,nightWalkabilityVerdict:'Assess each route after dark',rideshareReliabilityVerdict:'Confirm pickup before leaving',rideshareDetail:'Check dispatch locally. A global ride app installed on your phone does not guarantee a car in your municipality.',rideshareApps:profile.rideshareApps.map((a,i)=>({...a,appName:i?'Accommodation pickup':'Licensed taxi dispatch',reliability:'Official Dispatch Only' as const,guidance:i?'Ask the host to confirm the plate and pickup location.':'Agree on a fare or meter and confirm the destination before boarding.'})),rideshareSafetyHabits:profile.rideshareSafetyHabits.map(h=>/Bolt|Uber/.test(h)?'Share the plate, route and estimated arrival with a trusted person. Wait inside until the driver arrives.':h),vettedNeighborhoods:profile.vettedNeighborhoods.map((n,i)=>({...n,transitAndLighting:i===0?'Walk the route before dark. Check lighting, pavement and a staffed pickup point along the last stretch.':i===1?'Check the final return service and identify a well-lit place to wait if it is cancelled.':'Test phone coverage on the last stretch and agree on an identifiable pickup landmark.'}))}
+
 
   const getReliabilityBadge = (
     reliability: 'Primary Recommended' | 'Solid Backup' | 'Official Dispatch Only'
@@ -68,7 +71,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                 Solo Female Score
               </span>
               <span className="font-mono text-2xl font-extrabold text-violet-950 mt-0.5 block">
-                {sf.soloFemaleSafetyScore}/100
+                {country.id==='montenegro'?'Unrated':sf.soloFemaleSafetyScore+'/100'}
               </span>
               <span className="text-[11px] text-violet-700 font-semibold block">
                 Female-Calibrated
@@ -80,7 +83,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                 Night Walkability
               </span>
               <span className="font-mono text-2xl font-extrabold text-indigo-950 mt-0.5 block">
-                {sf.nightWalkabilityScore}/100
+                {country.id==='montenegro'?'Route specific':sf.nightWalkabilityScore+'/100'}
               </span>
               <span className="text-[11px] text-indigo-800 font-semibold block leading-tight">
                 {sf.nightWalkabilityVerdict}
@@ -119,6 +122,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
             <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
               Night Walkability &amp; Rideshare Reliability in {country.name}
             </h3>
+{country.id==='montenegro' && <Evidence ids={[18]}/> }
           </div>
           <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-extrabold self-start sm:self-auto">
             {sf.nightWalkabilityVerdict}

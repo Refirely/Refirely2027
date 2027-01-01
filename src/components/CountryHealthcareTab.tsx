@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
 import React, { useState, useMemo } from 'react';
@@ -183,6 +184,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 mt-1">
                 How Easy Is It to Get Routine Medical Care in {country.name}?
               </h3>
+{country.id==='montenegro' && <Evidence ids={[26]}/> }
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 self-start sm:self-auto">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
@@ -238,6 +240,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <Building2 className="w-4 h-4 text-teal-700" />
                   <span>Private Healthcare Network (Expat Primary Choice)</span>
                 </h4>
+{country.id==='montenegro' && <Evidence ids={[9]}/> }
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">
                   Fastest Access
                 </span>
@@ -269,6 +272,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <ShieldCheck className="w-4 h-4 text-slate-700" />
                   <span>Public System: {routineCare.publicSystemName}</span>
                 </h4>
+{country.id==='montenegro' && <Evidence ids={[8]}/> }
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">
                   Universal / Subsidized
                 </span>
@@ -324,6 +328,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                 <h4 className="text-sm sm:text-base font-bold text-slate-900">
                   Pharmacies, Prescriptions & Chronic Medication Access
                 </h4>
+{country.id==='montenegro' && <Evidence ids={[21]}/> }
                 <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                   {routineCare.pharmacyAndPrescriptions}
                 </p>
@@ -821,7 +826,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </motion.a>
                 <span className="text-[11px] text-slate-500 font-medium text-center lg:text-right">
-                  Rolling 4-week billing · Pause or cancel anytime
+                  {country.id==='montenegro'?<>Check billing and cancellation terms before buying</>:<>Rolling 4-week billing · Pause or cancel anytime</>}
                 </span>
               </div>
             </div>
@@ -834,7 +839,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Hospital &amp; Urgent Care</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Covers unexpected illnesses, injuries, private hospital stays, and diagnostic scans in {country.name} while scouting neighborhoods.
+                  {country.id==='montenegro'?<>Check whether illness, injury, private inpatient care and diagnostic scans are covered during a scouting trip.</>:<>Covers unexpected illnesses, injuries, private hospital stays, and diagnostic scans in {country.name} while scouting neighborhoods.</>}
                 </p>
               </div>
 
@@ -844,17 +849,17 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Emergency Medevac</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Includes up to $100,000 lifetime emergency medical evacuation to a better-equipped regional trauma center when medically necessary.
+                  {country.id==='montenegro'?<>Ask the insurer for its evacuation limit, prior approval process and destination rules. A transfer to a regional trauma centre may require medical authorisation.</>:<>Includes up to $100,000 lifetime emergency medical evacuation to a better-equipped regional trauma center when medically necessary.</>}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-white/90 border border-violet-200/70">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-violet-950 mb-1">
                   <Clock className="w-3.5 h-3.5 text-violet-600 shrink-0" />
-                  <span>Start Abroad &amp; Pause Anytime</span>
+                  <span>{country.id==='montenegro'?<>Start dates and cancellation</>:<>Start Abroad &amp; Pause Anytime</>}</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Can be activated even after you have already departed for {country.name}, and stopped the day your permanent local plan begins.
+                  {country.id==='montenegro'?<>Confirm whether cover may begin after arrival and when cancellation takes effect. Avoid a gap before the local policy starts.</>:<>Can be activated even after you have already departed for {country.name}, and stopped the day your permanent local plan begins.</>}
                 </p>
               </div>
 

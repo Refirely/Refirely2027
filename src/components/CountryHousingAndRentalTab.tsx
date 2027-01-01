@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
 import React, { useState, useMemo } from 'react';
@@ -262,6 +263,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
             <h3 className="text-xl font-extrabold text-white">
               Interactive Monthly Housing Budget Estimator
             </h3>
+{country.id==='montenegro' && <Evidence ids={[23]}/> }
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
               Select your preferred apartment size and lifestyle add-ons in {country.name} to view the realistic all-inclusive monthly housing cost.
             </p>
@@ -386,6 +388,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
             <h3 className="text-xl font-extrabold text-slate-900">
               Famous Neighborhoods &amp; Rent Costs in {country.name}
             </h3>
+{country.id==='montenegro' && <Evidence ids={[14, 22]}/> }
             <p className="text-xs text-slate-500 mt-0.5">
               {['spain','portugal','thailand'].includes(country.id)?housing.marketTrends.outlookSummary:'Dec 2026 market snapshot (Numbeo / local listing blend).'} Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
             </p>
@@ -663,6 +666,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
           <h3 className="text-xl font-extrabold text-slate-900">
             Legal Tenancy Framework &amp; Contract Rules in {country.name}
           </h3>
+{country.id==='montenegro' && <Evidence ids={[15]}/> }
           <p className="text-xs text-slate-500 mt-1 max-w-3xl leading-relaxed">
             Understanding statutory lease terms protects you against arbitrary rent increases, unfair deposit withholding, or sudden contract terminations.
           </p>

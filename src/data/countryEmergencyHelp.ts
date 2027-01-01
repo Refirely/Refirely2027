@@ -884,7 +884,7 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
   }
   if(country.id==='montenegro') return {
     countryId:country.id,countryName:country.name,englishStatus:'Language availability varies',
-    englishOverview:me.cards['ME-019'].text,
+    englishOverview:'If you need several services or cannot identify the right dispatcher, start with 112. Save the direct numbers below for a single emergency. Give your location first.',
     helplines:[
       {service:'General emergency',number:'112',englishSupport:'English supported',notes:'Visitors and residents can call 112 in an emergency, including when several services are needed. Ask for English if needed. For routine travel questions, use your accommodation or tourist information office.'},
       {service:'Police',number:'122',englishSupport:'Language availability varies',notes:'Report immediate danger or a crime. For a missing passport ask for the report reference.'},

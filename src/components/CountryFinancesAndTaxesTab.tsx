@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import React, { useState } from 'react';
 import { Country } from '../types';
 import { getCountryFinanceAndTaxProfile } from '../data/countryFinancesAndTaxes';
@@ -130,7 +131,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
               </span>
               <div className="text-sm sm:text-base font-extrabold text-slate-900 mt-1 flex items-start gap-2">
                 <ShieldCheck className="w-5 h-5 text-teal-600 shrink-0 mt-0.5" />
-                <span>{profile.inboundRemittanceTaxedVerdict}</span>
+                <span>{country.id==='montenegro'?'Identify the original source of each payment before transferring it. Keep evidence separating savings from income.':profile.inboundRemittanceTaxedVerdict}</span>
               </div>
               <p className="text-xs text-slate-600 mt-2 leading-relaxed">
                 Currency: <strong className="text-slate-900">{country.currency}</strong> · Tax ID:{' '}
@@ -171,7 +172,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
           <div className="relative overflow-hidden p-4 rounded-2xl bg-gradient-to-br from-amber-50/80 via-white to-orange-50/40 border border-amber-200/80 shadow-2xs">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-500" />
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-amber-900 block">
-              Central Bank AML Threshold
+              {country.id==='montenegro'?'Source of funds':'Central Bank AML Threshold'}
             </span>
             <div className="text-xs font-bold text-slate-900 mt-1 leading-snug">
               {profile.centralBankReportingThreshold}
@@ -184,7 +185,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
               Fintech vs. Bank Wire Savings
             </span>
             <div className="font-mono tabular-nums text-xl font-extrabold text-emerald-700 mt-1">
-              Save ~${(profile.averageMonthlyFxCostOn3000USD - profile.fintechCostOn3000USD) * 12}/yr
+              {country.id==='montenegro'?'Model · ~$':'Save ~$'}{(profile.averageMonthlyFxCostOn3000USD - profile.fintechCostOn3000USD) * 12}/yr
             </div>
             <span className="text-[11px] text-violet-700 font-medium mt-0.5 block">
               On $3,000/mo pension transfers
@@ -235,6 +236,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
               <h3 className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent">
                 Famous Nationalized &amp; Top Private Banks in {country.name}
               </h3>
+{country.id==='montenegro' && <Evidence ids={[12]}/> }
               <p className="text-xs sm:text-sm text-slate-600 mt-1">
                 Compare sovereign state-backed institutions, premier commercial banks with expat relationship desks, and multi-currency digital bridges.
               </p>
@@ -303,6 +305,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
               <FileText className="w-4 h-4 text-indigo-600" />
               <span>Mandatory Checklist to Open a Local Bank Account in {country.name}</span>
             </h4>
+{country.id==='montenegro' && <Evidence ids={[27]}/> }
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {profile.accountOpeningChecklist.map((step, idx) => (
                 <div
@@ -500,6 +503,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
             <h3 className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-amber-900 bg-clip-text text-transparent">
               Are Expats &amp; Retirees Taxed When Bringing Money Into {country.name}?
             </h3>
+{country.id==='montenegro' && <Evidence ids={[10, 11]}/> }
           </div>
 
           {/* Primary Callout Box Explaining Principal Savings vs Income */}
@@ -518,7 +522,7 @@ export const CountryFinancesAndTaxesTab: React.FC<CountryFinancesAndTaxesTabProp
                 {profile.inboundRemittanceExplanation}
               </p>
               <p className="text-xs text-indigo-950 font-semibold mt-2">
-                Country Statutory Summary: {country.visa.taxStatus}
+                {country.id==='montenegro'?'Keep a separate file for each tax year. Exchange rates and payment dates can differ from the transfer date.':<>Country Statutory Summary: {country.visa.taxStatus}</>}
               </p>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import meResearch from './meExplore.json'
 import fiveEditions from '../data/fiveEditions.json'
 import { Country } from '../types';
 
@@ -474,7 +475,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       ? `National Tax & Residency ID (RUC / NIT / Cédula) in ${country.name}`
       : `Expat Taxpayer Identification Number (TIN) & Residency Card in ${country.name}`);
 
-  const depositInsuranceLimit =
+  const depositInsuranceLimit = country.id==='montenegro'?meResearch.deposit:
     customBankEntry?.depositProtection ||
     (country.currency.includes('EUR')
       ? '€100,000 per depositor per bank under European Deposit Guarantee Scheme standards'
@@ -482,7 +483,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       ? 'Up to $250,000 FDIC (in US territories) or statutory central bank liquidity reserve requirements'
       : `Protected up to statutory national deposit insurance limits regulated by the Central Bank of ${country.name}`);
 
-  const centralBankReportingThreshold =
+  const centralBankReportingThreshold = country.id==='montenegro'?'Banks may ask for evidence at any amount. Keep pension statements, brokerage records or sale contracts. Ask the receiving bank about checks before sending funds.':
     customBankEntry?.centralBankThreshold ||
     `Inbound international wires exceeding $10,000 USD (or €10,000 EUR) require standard AML source-of-funds documentation (pension award letter, brokerage statement, or property sale contract).`;
 
@@ -575,7 +576,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     ? `Remittance-basis rules apply — foreign income remitted while tax resident may be taxable unless exempt by law or treaty.`
     : `Principal transfers differ from taxable income; worldwide tax residency rules may apply after meeting the statutory day count.`;
 
-  const inboundRemittanceExplanation = isZeroTax
+  const inboundRemittanceExplanation = country.id==='montenegro'?'Trace the payment back to the event that created it. A transfer from your own account can combine old savings and new earnings. Reconcile those components to bank and payer statements before filing.':isZeroTax
     ? `${country.name} does not generally levy personal income tax on individuals, though other taxes (such as corporate, customs, or indirect taxes) may apply. Check with the official tax authority before transferring funds. This is general information, not tax advice.`
     : isTerritorial
     ? `${country.name} applies territorial or conditional foreign-source income rules (${country.visa.taxStatus}). Specific exemptions, filing requirements, and expiry dates vary by visa class and tax residency status—confirm with the official tax authority. This is general information, not tax advice.`
@@ -611,7 +612,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       fxSpreadPercent: '0.02% (IBKR) – 0.40% (FX Broker)',
       typicalCostOn3000USD: '$2 – $15 (Saves $3,500+ on a $150k property buy!)',
       settlementSpeed: '1 to 2 business days',
-      idealUseCase: country.id==='portugal'?'For larger transfers, compare the final euros delivered and retain bank records.':`Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
+      idealUseCase: country.id==='montenegro'?'For property transfers, verify beneficiary details independently and compare the euros delivered after fees. Do not infer a mandatory visa deposit.':country.id==='portugal'?'For larger transfers, compare the final euros delivered and retain bank records.':`Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
       proTip: `Use a Forward Contract with OFX or Moneycorp when buying property in ${country.name} to lock in your exact exchange rate up to 12 months before closing day.`,
     },
     {
@@ -639,7 +640,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
         ? 'No personal income tax reported — verify statutory residency rules'
         : 'Confirm statutory day-count threshold with official tax authority',
       severity: isZeroTax ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
-      detailedExplanation: `Tax residency depends on local law (commonly 180, 182, or 183 days depending on jurisdiction, plus ties such as habitual abode). ${country.visa.taxStatus} This is general information, not tax advice.`,
+      detailedExplanation: country.id==='montenegro'?'If two countries regard you as resident, review the relevant treaty and obtain residence certificates for the same tax year. Record tax withheld by each payer and check the relief procedure before assuming a credit.':`Tax residency depends on local law (commonly 180, 182, or 183 days depending on jurisdiction, plus ties such as habitual abode). ${country.visa.taxStatus} This is general information, not tax advice.`,
     },
     {
       category: 'Foreign Private Pensions, 401(k) & IRA Withdrawals',

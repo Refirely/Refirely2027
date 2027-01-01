@@ -635,3 +635,6 @@ Three standalone pages lacked first-visit preferences. Basic Consent Mode v2, no
 
 ## Measurement inventory · Jan 1
 53159223833 restored 09872d22ea48d0b7 after Thailand continued to serve previous bytes. Recheck all three clean URL aliases with the shared application inventory. Basic v2 consent update, allowlisted landing attribution, 12 simulated page checks and synthetic GA4 purchase payload validation passed. No live test purchases.
+
+### Montenegro integrated Explore inventory
+Read-only against 09872d22ea48d0b7. Hold unpublished measurement work from 5dc055c separately (reverse 8d876f5 only after separate review). Preserve existing live consent, pricing, accounts and PDFs. Require protected verification and rollback to the exact prior Hosting version before switching.

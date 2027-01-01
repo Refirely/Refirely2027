@@ -1,58 +1,4 @@
 {
-  "notes": {
-    "overview": [
-      "ME-001"
-    ],
-    "visa": [],
-    "healthcare": [
-      "ME-008",
-      "ME-009",
-      "ME-021",
-      "ME-026"
-    ],
-    "finances": [
-      "ME-010",
-      "ME-011",
-      "ME-012",
-      "ME-027"
-    ],
-    "cost": [
-      "ME-013"
-    ],
-    "housing": [
-      "ME-014",
-      "ME-015",
-      "ME-022",
-      "ME-023"
-    ],
-    "food": [
-      "ME-016",
-      "ME-024"
-    ],
-    "travel": [
-      "ME-017"
-    ],
-    "soloFemale": [
-      "ME-018"
-    ],
-    "emergency": [],
-    "faq": [
-      "ME-006",
-      "ME-020"
-    ],
-    "lifestyle": [
-      "ME-025"
-    ],
-    "community": [
-      "ME-022"
-    ],
-    "customised": [
-      "ME-021"
-    ],
-    "cities": [
-      "ME-022"
-    ]
-  },
   "cards": {
     "ME-001": {
       "title": "Choose a municipality, then a neighbourhood",
@@ -64,24 +10,26 @@
     },
     "ME-002": {
       "title": "Retirement is a goal, not a permit category",
-      "text": "Article 38 identifies no separate pension-only route. For the property route, check title, eligible property type and the local transfer-tax assessment. Article 56 generally requires a taxable base of at least €150,000 (US$158,775.00) and at least half ownership if co-owned. A listing price alone proves neither. The value-document rule exempts EU citizens and their family members regardless of nationality, plus Icelandic, Liechtenstein, Norwegian and Swiss nationals. Earlier permits can fall under the old renewal rules. Do not imply a right to local employment.",
+      "text": "Article 38 identifies no separate pension-only route. For the property route, check title, eligible property type and the local transfer-tax assessment. Article 56 generally requires a taxable base of at least €150,000 (US$158,775.00) and at least half ownership if co-owned. A listing price alone proves neither. The value-document rule exempts EU citizens and their family members regardless of nationality, plus Icelandic, Liechtenstein, Norwegian and Swiss nationals. Earlier permits can fall under the old renewal rules. Check work authorisation separately.",
       "refs": [
         "https://wapi.gov.me/download/b123dbc2-dfce-4751-9086-322072f9d7f3?version="
       ]
     },
     "ME-003": {
       "title": "Remote work has two separate decisions",
-      "text": "First establish whether entry requires a visa. The D route covers more than 90 and up to 180 days in a year from first entry. Prepare passport, 35 × 45 mm photo, contract or electronic work evidence, certified foreign company registration and fee evidence. The published visa decision window is 10 days, extendable to 30 or exceptionally 60. A consular notice quotes €35 (US$37.05) for applications in its scope, with service and postage extras. Confirm the post and category before paying. Separately, qualifying work for a foreign or own foreign-registered company can support residence up to two years, extendable up to two more. A new permit has a six-month gap. The implementing rule refers to monthly personal income in the preceding year of at least three minimum wages. Confirm which minimum wage applies to your filing year and circumstances. Do not rely on one fixed income amount for every applicant.",
+      "text": "First establish whether entry requires a visa. The D route covers more than 90 and up to 180 days in a year from first entry. Prepare passport, 35 × 45 mm photo, contract or electronic work evidence, certified foreign company registration and fee evidence. The published visa decision window is 10 days, extendable to 30 or exceptionally 60. A consular notice quotes €35 (US$37.05) for applications in its scope, with service and postage extras. Confirm the post and category before paying. Separately, qualifying work for a foreign or own foreign-registered company can support residence up to two years, extendable up to two more. A new permit has a six-month gap. The implementing rule refers to monthly personal income in the preceding year of at least three minimum wages. Confirm which minimum wage applies to your filing year and circumstances. Do not rely on one fixed income amount for every applicant. For a 2027 filing, organise monthly evidence for 2026. Article 101 of the 2026 Labour Law distinguished jobs up to qualification level V from jobs at VI or above. Its €600 and €800 net floors give historical threefold examples of €1,800 (US$1,905.30) and €2,400 (US$2,540.40). A subsequent government announcement proposed changes. Before you budget, ask the Ministry which wage, reference date and evidence it accepts for foreign remote work. Neither example establishes eligibility.",
       "refs": [
         "https://wapi.gov.me/download/b123dbc2-dfce-4751-9086-322072f9d7f3?version=",
         "https://www.gov.me/en/article/visas",
         "https://wapi.gov.me/download/4fd3b2f4-afe2-4329-ab5e-6591974379a0?version=1.0",
-        "https://www.gov.me/amp/clanak/izmjene-viznog-rezima-koje-se-primjenjuju-od-1-novembra-2026-godine-servisne-informacije"
+        "https://www.gov.me/amp/clanak/izmjene-viznog-rezima-koje-se-primjenjuju-od-1-novembra-2026-godine-servisne-informacije",
+        "https://wapi.gov.me/download/5708ed78-5d80-492f-89f1-daa147732dc8?version=1.0#page=31",
+        "https://www.gov.me/clanak/spajic-najavio-euro-model-od-januara-novi-rast-zarada-minimalne-od-1000-do-1400-eura"
       ]
     },
     "ME-004": {
       "title": "Filing calendar and absence risk",
-      "text": "Apply personally to the Ministry at the place of stay. Prepare valid ID with the required three-month margin, maintenance funds, housing, health cover, origin-country criminal record evidence and proof of purpose. Biometrics and security checks apply. Allow 40 days from a complete ordinary application for the statutory decision. Standard duration is up to one year unless a specific rule applies. File ordinary renewals 60–30 days before expiry. Over 30 days abroad can end temporary status, subject to limited exceptions. Review travel plans before leaving. Check the current permit fee, card cost and any translation or legalisation charges before filing.",
+      "text": "Apply personally to the Ministry at the place of stay. Prepare valid ID with the required three-month margin, maintenance funds, housing, health cover, origin-country criminal record evidence and proof of purpose. Biometrics and security checks apply. Allow 40 days from a complete ordinary application for the statutory decision. Standard duration is up to one year unless a specific rule applies. File ordinary renewals 60–30 days before expiry. Over 30 days abroad can end temporary status, subject to limited exceptions. Review travel plans before leaving. Check the current permit fee, card cost and any translation or legalisation charges before filing. For budgeting, the ministry’s 2023 compilation of administrative fees, tariff 13, lists €40 (US$42.34) for ordinary temporary residence and €20 (US$21.17) for renewal. For a combined residence and work permit it lists €60 (US$63.51) and €30 (US$31.76). Study, training and certain agreements can exempt the first two charges. These are historical schedule amounts, separate from visa fees. Request a current itemised payment instruction before transferring funds.",
       "refs": [
         "https://wapi.gov.me/download/b123dbc2-dfce-4751-9086-322072f9d7f3?version=",
         "https://wapi.gov.me/download/ce8f51aa-4cb1-4415-aa76-5f9395224581?version=1.0"
@@ -97,7 +45,7 @@
     },
     "ME-006": {
       "title": "Can a homeowner qualify for permanent residence?",
-      "text": "The 2026 consolidated text gives an ordinary five-year lawful continuous residence test without the older web page’s express property exclusion. Article 219 addresses prior periods. Do not categorically exclude a homeowner or promise five-year qualification. Reconstruct permits and absences by date. Article 86 allows multiple absences up to ten months total or one up to six months, subject to retaining the underlying status. Education and specified training periods count at half weight. Check identity, regular resources, health cover, housing, basic Montenegrin, tax compliance and security. Obtain an individual determination before relying on prior credit.",
+      "text": "The 2026 consolidated text gives an ordinary five-year lawful continuous residence test without the older web page’s express property exclusion. Article 219 counts temporary residence approved under earlier rules toward Article 86. Keep the original decisions for each period, especially if the basis changed. Ask which years count towards permanent residence before assuming ownership qualifies or disqualifies you. Reconstruct permits and absences by date. Article 86 allows multiple absences up to ten months total or one up to six months, subject to retaining the underlying status. Education and specified training periods count at half weight. Check identity, regular resources, health cover, housing, basic Montenegrin, tax compliance and security. Obtain an individual determination before relying on prior credit.",
       "refs": [
         "https://wapi.gov.me/download/b123dbc2-dfce-4751-9086-322072f9d7f3?version=",
         "https://www.gov.me/en/article/permanent-residence"
@@ -105,7 +53,7 @@
     },
     "ME-008": {
       "title": "Separate permit insurance from public enrolment",
-      "text": "Temporary residents must establish an insured category. The listed pension category does not by itself prove eligibility for a foreign-only pension. A separate residual route covers certain permanent residents on application. Existing foreign insurance can preclude local insured status unless a social-security agreement changes the result. Identify the paying country, scheme, insured status and bilateral documentation first. Maintain independent cover until enrolment and benefit dates are documented. A visitor card does not settle long-term coverage.",
+      "text": "Temporary residents must establish an insured category. The listed pension category does not by itself prove eligibility for a foreign-only pension. A separate residual route covers certain permanent residents on application. Existing foreign insurance can preclude local insured status unless a social-security agreement changes the result. Identify the paying country, scheme, insured status and bilateral documentation first. Maintain independent cover until enrolment and benefit dates are documented. A visitor card does not settle long-term coverage. Before paying a contribution, ask the local fund to identify your legal category and confirm how continuity of medicines and referrals will work after the move.",
       "refs": [
         "https://fzocg.me/wp-content/uploads/2025/10/Zakon-o-obaveznom-zdravstvenom-osiguranju-2024.pdf",
         "https://fzocg.me/osiguranici-i-osigurana-lica-fonda/",
@@ -141,14 +89,14 @@
     },
     "ME-012": {
       "title": "Protect the relocation reserve",
-      "text": "The fund advertises €50,000 (US$52,925.00) protection. Before moving savings verify that the institution participates, how deposits are combined and whether the balance qualifies. Do not multiply the headline by account count.",
+      "text": "The fund lists €50,000 (US$52,925.00) in protection. Before moving savings verify that the institution participates, how deposits are combined and whether the balance qualifies. Do not multiply the headline by account count.",
       "refs": [
         "https://fzdcg.org/en/home/"
       ]
     },
     "ME-013": {
       "title": "Compare like with like",
-      "text": "The two calculator defaults include different periodic allowances from the headline. A $2,400 monthly headline gives $720,000 at 4% before annual extras. Model costs by household and expose the extras before comparing. November national inflation was 6.6% year on year and 0.3% month on month. Neither is a forecast for an individual lease.",
+      "text": "With annual expenses and the optional cushion included, one person budgets $1,650 a month and a couple $2,400. At 4%, those imply $495,000 and $720,000 respectively. Without the cushion, annual costs fall to $18,510 and $27,742. Do not add periodic expenses twice. November national inflation was 6.6% year on year and 0.3% month on month. Neither is a forecast for an individual lease.",
       "refs": [
         "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
         "https://www.monstat.org/eng/novosti.php?id=4476"
@@ -156,7 +104,7 @@
     },
     "ME-014": {
       "title": "Rental evidence by lease term",
-      "text": "Podgorica Central Point, 49 m², €550 (US$582.17) monthly, minimum 12 months with an early departure penalty. Budva Rozino, 30 m², €350 (US$370.48) monthly for a year with ambiguous advance terms. Bar Bjeliši, 50 m², €300 (US$317.55) monthly with one deposit and last month prepaid. If the first month is also due, Bar requires €900 (US$952.65) upfront before utilities. Compare written summer occupancy, deposits, utility bills and exit clauses. Each example represents a single advertised home, not a city average.",
+      "text": "Historical asking prices only. The Budva and Bar adverts could not be reopened. Podgorica Central Point, 49 m², €550 (US$582.17) monthly, minimum 12 months with an early departure penalty. Budva Rozino, 30 m², €350 (US$370.48) monthly for a year with ambiguous advance terms. Bar Bjeliši, 50 m², €300 (US$317.55) monthly with one deposit and last month prepaid. If the first month is also due, Bar requires €900 (US$952.65) upfront before utilities. Compare written summer occupancy, deposits, utility bills and exit clauses. Each example represents a single advertised home, not a city average.",
       "refs": [
         "https://estitor.com/me-en/real-estates/purpose-rent/type-apartment/city-podgorica/id-640608",
         "https://estitor.com/me-en/real-estates/purpose-rent/type-apartment/city-budva/id-615219",
@@ -165,14 +113,14 @@
     },
     "ME-015": {
       "title": "Purchase prices are a separate series",
-      "text": "Average new-build prices per square metre were €2,604 (US$2,756.33) nationally, €2,530 (US$2,678.01) in Podgorica and €3,192 (US$3,378.73) in the coastal region. Do not convert these to rents or a qualifying tax assessment.",
+      "text": "In Q3 2026, average new-build prices per square metre were €2,604 (US$2,756.33) nationally, €2,530 (US$2,678.01) in Podgorica and €3,192 (US$3,378.73) in the coastal region. Do not convert these to rents or a qualifying tax assessment.",
       "refs": [
         "https://monstat.org/uploads/files/gradjevinarstvo/Cijene%20stanova%20u%20novogradnji/2026/3/prices_of_dwellings_in_new_residential_buildings_iii_quarter_2026.pdf"
       ]
     },
     "ME-016": {
       "title": "Test a weekly dining habit",
-      "text": "One advertised pizza costs €10.90 (US$11.54). Four such visits for two people ordering one each cost €87.20 (US$92.30) before drinks. Treat this as a repeatable scenario. Remove national hygiene scores and blanket drinking-water assurances without inspection data and local notices.",
+      "text": "One advertised pizza costs €10.90 (US$11.54). Four such visits for two people ordering one each cost €87.20 (US$92.30) before drinks. Treat this as a repeatable scenario. Check the latest local water notice and look for proper food storage. A national score cannot establish how a particular kitchen handles food.",
       "refs": [
         "https://spagopodgorica.me/menu/"
       ]
@@ -195,7 +143,7 @@
     },
     "ME-019": {
       "title": "Use the right dispatch line",
-      "text": "112 coordinates emergency assistance and supports English among several languages. Direct numbers are police 122, fire and rescue 123 and medical emergency 124. Give the municipality, nearest landmark, incident and callback number. Do not promise English on every direct line.",
+      "text": "112 coordinates emergency assistance and supports English among several languages. Direct numbers are police 122, fire and rescue 123 and medical emergency 124. Give the municipality, nearest landmark, incident and callback number. English may not be available on every direct line. For a caller who needs a language other than Montenegrin, the Interior Ministry lists English, Italian, French, Russian and Albanian at 112. Start with your location and the help needed.",
       "refs": [
         "https://www.gov.me/clanak/saopstenje-povodom-evropskog-dana-broja-112",
         "https://wapi.gov.me/download/558bab8b-15a4-45fe-b7a0-476f21fd1441?version=1.0",
@@ -204,15 +152,16 @@
     },
     "ME-020": {
       "title": "What changed for registered partners?",
-      "text": "The amendment effective 19 August 2026 extends the specified Article 11 provisions to a person in a legally recognised same-sex life partnership with a Montenegrin citizen. It does not grant automatic citizenship or replace the ordinary Article 8 route. Check recognition and the full criteria before applying.",
+      "text": "The amendment effective 19 August 2026 extends the specified Article 11 provisions to a person in a legally recognised same-sex life partnership with a Montenegrin citizen. It does not grant automatic citizenship or replace the ordinary Article 8 route. Check recognition and the full criteria before applying. For ordinary admission, Article 8 sets a separate ten-year lawful and continuous residence condition. Check how qualifying residence is defined for citizenship before using your permanent residence timeline. Other conditions include adulthood, housing, regular income, basic language skills, criminal and security checks, tax compliance and normally release from prior nationality, subject to exceptions. Confirm your route before taking any irreversible nationality step.",
       "refs": [
         "https://www.sluzbenilist.me/propisi/397079",
-        "https://vijestomat.me/en/gazette/sections/cb2fff40-31a9-5332-b89a-143ae1156742"
+        "https://vijestomat.me/en/gazette/sections/cb2fff40-31a9-5332-b89a-143ae1156742",
+        "https://wapi.gov.me/download-preview/9a04a9a1-97a1-4727-8acc-7a16666811f5?version=1.0#page=14"
       ]
     },
     "ME-021": {
       "title": "Cover for a move, not just a visit",
-      "text": "For German statutory pensioners, check with the German insurance fund before relocating. A local pension claim or another insurance basis can change responsibility. Ask which document to register with the Montenegrin fund. UK residents should separately check the scope of reciprocal treatment. A policy such as UNIQA’s foreign-national cover describes sudden illness and accidents. Check chronic prescriptions, age limits, evacuation and exclusions before treating a quote as comprehensive.",
+      "text": "For German statutory pensioners, check with the German insurance fund before relocating. A local pension claim or another insurance basis can change responsibility. Ask which document to register with the Montenegrin fund. UK residents should separately check the scope of reciprocal treatment. A policy such as UNIQA’s foreign-national cover describes sudden illness and accidents. Check chronic prescriptions, age limits, evacuation and exclusions before treating a quote as comprehensive. Where Germany remains responsible, DVKA lists form MNE/D 121. Ask your German statutory insurer for the entitlement certificate and present it to the responsible health insurance office at your new address. Confirm the effective date and whether dependants need separate documentation.",
       "refs": [
         "https://www.uniqa.me/zdravstveno-osiguranje-stranih-drzavljana",
         "https://www.gov.uk/guidance/living-in-montenegro",
@@ -229,9 +178,10 @@
     },
     "ME-023": {
       "title": "What would 10 m³ of water cost?",
-      "text": "For Podgorica households on all three services, the fixed supply and wastewater charges total €0.9552 (US$1.01) monthly. Supply, collection and treatment together cost €0.7448 (US$0.79) per m³. At 10 m³, that gives €8.40 (US$8.89) before VAT. Check the meter, sewer connection and landlord’s bill. Electricity, heating and internet are separate.",
+      "text": "For Podgorica households on all three services, the fixed supply and wastewater charges total €0.9552 (US$1.01) monthly. Supply, collection and treatment together cost €0.7448 (US$0.79) per m³. At 10 m³, that gives €8.40 (US$8.89) before VAT. Check the meter, sewer connection and landlord’s bill. Electricity, heating and internet are separate. For electricity, enter actual consumption from a winter and a summer bill into EPCG’s tariff calculator. Keep the tariff plan and the number of billing days alongside each result. Ask whether the heating system runs on that meter.",
       "refs": [
-        "https://vikpg.me/korisnici/cjenovnik"
+        "https://vikpg.me/korisnici/cjenovnik",
+        "https://mobileapp.epcg.com/Uslovi_koriscenja_mobilne_aplikacije_EPCG.pdf#page=3"
       ]
     },
     "ME-024": {
@@ -263,10 +213,30 @@
     },
     "ME-027": {
       "title": "Prepare for bank onboarding",
-      "text": "Start by checking the institution against the central bank register. Confirm which account you need for receiving a pension or paying rent. CKB’s published conditions discuss national payment accounts for residents and non-residents. Prepare identification, residence or country of residence, contact details and an explanation of who will operate the account. If another person will act for you, check the certification and identification requirements in advance. Ask separately about receiving transfers from abroad, fees, currency conversion and evidence of source of funds. Keep a working payment method until the account is operational.",
+      "text": "Start by checking the institution against the central bank register. Confirm which account you need for receiving a pension or paying rent. Ask CKB for its current terms for residents and non-residents before relying on a local account. Prepare identification, residence or country of residence, contact details and an explanation of who will operate the account. If another person will act for you, check the certification and identification requirements in advance. Ask separately about receiving transfers from abroad, fees, currency conversion and evidence of source of funds. Keep a working payment method until the account is operational. Check the legal name and licence before sending funds or identification. A social-media offer or bank-like logo is insufficient. For an account opened by a representative, request the bank’s current mandate form. National payment access and international transfers may have separate terms.",
       "refs": [
         "https://www.ckb.me/upload/GTC-FOR-PAYMENT-TRANSACTIONS-AND-THE-ISSUANCE-AND-USE-OF-CARDS-18.-10.pdf",
-        "https://www.cbcg.me/me/javnost-rada/aktuelno/saopstenja/cbcg-upozorava-na-lazne-ponude-kreditnih-institucija-bez-licence-cbcg?id=2696"
+        "https://www.cbcg.me/me/javnost-rada/aktuelno/saopstenja/cbcg-upozorava-na-lazne-ponude-kreditnih-institucija-bez-licence-cbcg?id=2696",
+        "https://cbcg.me/en/public-relations/news/press-releases/the-cbcg-warns-fraudulent-offers-from-nonlicenced-credit-institutions?id=2696",
+        "https://www.ckb.me/upload/Retail/Home_page/General-terms-and-conditions-for-payment-operations-and-cards-23062021.pdf#page=17"
+      ]
+    },
+    "ME-028": {
+      "title": "Can you stay through the summer?",
+      "text": "MONSTAT recorded 22.67% of dwellings nationally in seasonal use in the 2023 census. That share measures dwelling use, not the probability of losing a particular lease. For Kotor and Tivat, compare the sample leases under Housing & Rental against a written summer occupancy clause. Test the journey to work or a clinic in peak traffic and price a backup route.",
+      "refs": [
+        "https://www.monstat.org/cg/novosti.php?id=4449",
+        "https://estitor.com/me-en/real-estates/purpose-rent/type-apartment/city-kotor/id-643927",
+        "https://estitor.com/me-en/real-estates/purpose-rent/type-apartment/city-tivat/id-652920"
+      ]
+    },
+    "ME-029": {
+      "title": "Build your personal coverage file",
+      "text": "List the country paying each pension, where you are insured, whether you also work and who depends on your cover. Obtain the document naming the responsible insurer, a start date and any registration deadline. Bring a medication list and check refill arrangements. See Healthcare for the German certificate, UK scope and private-policy exclusions.",
+      "refs": [
+        "https://www.uniqa.me/zdravstveno-osiguranje-stranih-drzavljana",
+        "https://www.gov.uk/guidance/living-in-montenegro",
+        "https://www.dvka.de/media/dokumente/merkblaetter/merkblatt-fuer-rentner/krankenversicherung_ausland.pdf"
       ]
     }
   },
@@ -298,5 +268,7 @@
   "floor": "Route specific",
   "timing": "40 days from complete temporary residence filing",
   "emergency": "112 general, 122 police, 123 fire, 124 ambulance",
-  "route": "Property or digital nomad residence"
+  "route": "Property or digital nomad residence",
+  "contentDate": "1 January 2027",
+  "deposit": "€50,000 per depositor at a participating institution for eligible deposits. Confirm combined balances and exclusions with the fund."
 }

@@ -671,6 +671,7 @@ function originalgetCountryTravelMobility(country: Country): CountryTravelMobili
     rideHailing = ['Uber', 'Cabify', 'Didi', 'Official Radio Taxis'];
   }
 
+  if(country.id==='montenegro') rideHailing=['Licensed taxi dispatch','Hotel-arranged pickup']
   // Synthesize rich bespoke activities tailored to country characteristics
   const defaultActivities: RetireeActivity[] = [
     {
@@ -782,7 +783,7 @@ function originalgetCountryTravelMobility(country: Country): CountryTravelMobili
     excitementLevel: existing?.solo?.excitementLevel || 'High Cultural Immersion',
     summary: existing?.solo?.summary || `Solo retirees find ${country.name} accessible and straightforward to navigate. Cafés and public squares invite relaxed solo reading and dining, while active expat clubs make finding companionship natural and unforced.`,
     recommendedDestinations: existing?.solo?.recommendedDestinations || [primaryCity, secondaryCity, `Central Walkable Districts`],
-    transportOptions: existing?.solo?.transportOptions || [`Public Metro & Tram Networks`, `Intercity Express Buses`, rideHailing[0]],
+    transportOptions: country.id==='montenegro'?['Local buses','Intercity buses and available rail services','Licensed taxi dispatch']:existing?.solo?.transportOptions || [`Public Metro & Tram Networks`, `Intercity Express Buses`, rideHailing[0]],
     safetyAdvice: existing?.solo?.safetyAdvice || [
       `Avoid poorly illuminated side alleys late at night; prefer well-traveled main avenues.`,
       `Save local emergency numbers and your accommodation's address card in your phone.`,
@@ -805,7 +806,7 @@ function originalgetCountryTravelMobility(country: Country): CountryTravelMobili
     excitementLevel: existing?.soloFemale?.excitementLevel || 'High Cultural Immersion',
     summary: existing?.soloFemale?.summary || `Solo female travelers and retirees in ${country.name} generally enjoy a secure, comfortable experience with low rates of violent crime. Everyday transit and town centers are welcoming when observing standard travel precautions.`,
     culturalDressAndEtiquette: existing?.soloFemale?.culturalDressAndEtiquette || `Smart-casual Western dress is widely embraced. Modest attire covering shoulders and knees is appreciated when touring historic religious sites.`,
-    nighttimeTransitAdvice: existing?.soloFemale?.nighttimeTransitAdvice || `Opt for licensed app-based rides (${rideHailing.slice(0, 2).join(' or ')}) or hotel-dispatched taxis when returning late rather than walking alone down dark alleys.`,
+    nighttimeTransitAdvice: country.id==='montenegro'?'Arrange a licensed taxi or hotel pickup before the return trip. Confirm the registration and fare. Do not rely on international ride apps.':existing?.soloFemale?.nighttimeTransitAdvice || `Opt for licensed app-based rides (${rideHailing.slice(0, 2).join(' or ')}) or hotel-dispatched taxis when returning late rather than walking alone down dark alleys.`,
     recommendedPrecautions: existing?.soloFemale?.recommendedPrecautions || [
       `Keep your mobile phone charged and share your travel itinerary with trusted friends or family.`,
       `Use hotel safes for original passport and credit cards; carry modest cash for daily excursions.`,
@@ -813,7 +814,7 @@ function originalgetCountryTravelMobility(country: Country): CountryTravelMobili
     ],
     femaleExpatCommunities: existing?.soloFemale?.femaleExpatCommunities || `Local women's expat circles, "Women Traveling in ${country.name}" social groups, and international ladies clubs.`,
     recommendedDestinations: existing?.soloFemale?.recommendedDestinations || [primaryCity, secondaryCity, `Walkable Historic Quarters`],
-    transportOptions: existing?.soloFemale?.transportOptions || [`App-based rides (${rideHailing[0]})`, `Daytime intercity trains and luxury coaches`, `Official radio taxis`],
+    transportOptions: country.id==='montenegro'?['Prearranged taxi pickup','Daytime rail or bus connections','Transport confirmed by your host']:existing?.soloFemale?.transportOptions || [`App-based rides (${rideHailing[0]})`, `Daytime intercity trains and luxury coaches`, `Official radio taxis`],
     safetyAdvice: existing?.soloFemale?.safetyAdvice || [
       `Stay alert in busy markets where pickpocketing can occur.`,
       `Connect with established female expat groups for trustworthy local driver and service recommendations.`,

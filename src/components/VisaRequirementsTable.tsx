@@ -27,9 +27,17 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
     // 1. Age Eligibility
-    if(c.id==='montenegro') return (['ME-002','ME-003','ME-004','ME-005','ME-006','ME-020'] as const).map(key=>{
+    if(c.id==='montenegro') return (['ME-002','ME-003','ME-004','ME-005','ME-006','ME-020'] as const).map((key,i)=>{
     const row=me.cards[key]
-    return {category:row.title,icon:<FileText/>,detail:'Check by route',requirement:row.text,notes:row.refs[0]}
+    const checklist=[
+     'Land registry extract, co-ownership share and municipal valuation. Flag any exemption and retain the decision supporting it.',
+     'Separate your consular entry file from your residence file. Match each income statement to the contract and the correct reference month.',
+     'Create a filing calendar with passport validity, submission receipt, renewal window, time abroad and a separate line for each fee.',
+     'Identify the sponsor, school or employer. Obtain relationship records, enrolment confirmation or a signed offer and fitness documents as appropriate.',
+     'Make a year-by-year table of permit types and travel days. Flag study years for a separate credit calculation. See FAQ.',
+     'Check the dates and recognition of the partnership documents. Assess citizenship separately from permission to live together. See FAQ.'
+    ]
+    return {category:row.title,icon:<FileText/>,detail:'File checklist',requirement:checklist[i],notes:row.refs[0]}
     })
     if (c.id==='ireland') return [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>({category:ie.tabs.visa.pages[i][0],icon:<FileText/>,detail:'Check by route',requirement:ie.tabs.visa.pages[i][1],notes:'Verify with ISD before applying.'}))
     const ageReq = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
@@ -340,7 +348,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 font-extrabold text-emerald-900 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-            <span>Data Last Collected &amp; Verified: {freshness.lastCollectedDate} ({freshness.auditCycle})</span>
+            <span>{country.id==='montenegro'?'Residence routes reviewed 1 January 2027 · Fees and individual eligibility require confirmation':<>Data Last Collected &amp; Verified: {freshness.lastCollectedDate} ({freshness.auditCycle})</>}</span>
           </span>
           <span className="text-[11px] font-semibold text-indigo-900">
             Authority: {freshness.primaryAuthority}
@@ -349,7 +357,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         <div className="flex items-start gap-2.5 pt-1">
           <AlertCircle className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong className="text-slate-900">2026 Statutory Update:</strong> {freshness.latestRegulatoryHighlight}
+            <strong className="text-slate-900">{country.id==='montenegro'?'Confirm before applying':'2026 Statutory Update:'}</strong> {freshness.latestRegulatoryHighlight}
           </p>
         </div>
       </div>

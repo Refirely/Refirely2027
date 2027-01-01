@@ -361,7 +361,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
       <div className="p-4 bg-gradient-to-r from-slate-50 via-indigo-50/30 to-amber-50/40 border border-indigo-100 rounded-2xl flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          {country.id==='montenegro'?me.cards['ME-010'].text:<><strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.</>}
+          {country.id==='montenegro'?'Log each entry and exit by tax year, including scouting trips. A visa expiry date cannot determine tax residence. See Finances & Tax for the statutory day test and other ties.':<><strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.</>}
         </p>
       </div>
     </div>

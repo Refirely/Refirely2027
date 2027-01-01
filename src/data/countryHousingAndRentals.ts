@@ -1084,7 +1084,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
       riskCategory: 'Petty Crime & Pickpocketing',
       severity: 'Exercise Caution at Night',
       reason: 'Dense transit hubs attract opportunistic pickpockets, luggage thieves, and unlicensed street solicitors after midnight.',
-      actionableSafetyAdvice: 'Use pre-booked licensed taxis or verified rideshare apps (Uber, Bolt, Grab) rather than hailing unmarked street cars late at night. Keep bags zipped in front of you.',
+      actionableSafetyAdvice: country.id==='montenegro'?'Pre-book a licensed taxi through your host, agree on a fare and share your pickup details with a trusted contact.':'Use pre-booked licensed taxis or verified rideshare apps (Uber, Bolt, Grab) rather than hailing unmarked street cars late at night. Keep bags zipped in front of you.',
     },
     {
       districtName: `${country.capital} Outer Industrial & Unregulated Margins`,

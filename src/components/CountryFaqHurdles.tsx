@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
 import { Country, FaqCategoryType, PreRetirementFaqItem } from '../types';
@@ -152,6 +153,7 @@ export const CountryFaqHurdles: React.FC<CountryFaqHurdlesProps> = ({
             <h2 className="text-xl sm:text-2xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent">
               Common Relocation Hurdles &amp; FAQs: {country.name}
             </h2>
+{country.id==='montenegro' && <Evidence ids={[6, 20]}/> }
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
               Factual, practical answers addressing banking regulations, cross-border tax residency, local language realities, healthcare transitions, and rental lease protocols.
             </p>

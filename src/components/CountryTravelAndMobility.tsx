@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Country } from '../types';
@@ -214,6 +215,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
               <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
                 Domestic Mobility &amp; Safety Profiles
               </h3>
+{country.id==='montenegro' && <Evidence ids={[17]}/> }
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               How safe, exciting, and accessible is traveling within {country.name}? Compare tailored insights for your travel configuration.
@@ -485,7 +487,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
             <div className="flex items-center gap-2 mb-2 text-purple-800">
               <Smartphone className="w-4 h-4 text-purple-600" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                Supported Ride Apps
+                {country.id==='montenegro'?'Local pickup options':'Supported Ride Apps'}
               </h4>
             </div>
             <div className="flex flex-wrap gap-1.5 mt-2">

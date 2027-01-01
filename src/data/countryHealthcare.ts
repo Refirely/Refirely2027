@@ -357,7 +357,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
   const emergencyActionChecklist = [
     `Save ${emergencyLookup.number} and the direct 24/7 Emergency Room landline of your closest private hospital in ${country.topCities[0]?.name || country.capital} in your phone favorites`,
     `Keep a laminated wallet card in ${country.language} and English listing your blood type, drug allergies, chronic medications, and policy number`,
-    isEurope
+    country.id==='montenegro'?'Ask your hospital about admission deposits and your insurer about direct payment. Carry a backup payment method.':isEurope
       ? 'Maintain a Visa/Mastercard with EUR 500–2,000 available limit (~$550–$2,200 USD) for private hospital admissions pending insurer Guarantee of Payment'
       : 'Maintain a dedicated Visa/Mastercard with at least $2,500–$5,000 USD available credit for private hospital ER admission deposits before insurer Guarantee of Payment arrives',
     isIsland
@@ -505,12 +505,12 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     {
       cityName: country.capital,
       tierLabel: 'Primary Tertiary Hub' as CityMedicalHubNote['tierLabel'],
-      facilitiesSummary: `Home to ${country.name}’s flagship university teaching hospitals, JCI-accredited private surgical centers, 24/7 cardiac/stroke ICUs, and international patient desks.`,
+      facilitiesSummary:country.id==='montenegro'?'Check whether the specific facility has the specialty, opening hours and referral capacity you need. Confirm accreditation directly with the provider.': `Home to ${country.name}’s flagship university teaching hospitals, JCI-accredited private surgical centers, 24/7 cardiac/stroke ICUs, and international patient desks.`,
     },
     ...(country.topCities.slice(0, 3).filter(c => c.name !== country.capital).map((city, idx) => ({
       cityName: city.name,
       tierLabel: (idx === 0 ? 'Regional Hospital Center' : 'Boutique / Coastal Clinic Hub') as CityMedicalHubNote['tierLabel'],
-      facilitiesSummary:
+      facilitiesSummary:country.id==='montenegro'?(idx===0?'Ask the local clinic where it refers urgent cases and how the transfer is arranged outside office hours.':idx===1?'Check whether a specialist visits year-round and how quickly follow-up appointments are available.':'Confirm the nearest pharmacy, prescription requirements and transport back after evening treatment.'):
         idx === 0
           ? `Well-equipped regional private hospitals and english-speaking specialist clinics serving the ${city.name} expat community (${city.vibe}).`
           : `Strong network of private GP clinics, dental studios, diagnostic labs, and urgent care in ${city.name}; complex inpatient surgeries typically refer to ${country.capital} or ${country.topCities[0]?.name || country.capital}.`,
@@ -573,13 +573,13 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     },
     emergencyServices: {
       emergencyNumberPrimary: emergencyLookup.number,
-      emergencyNumberNote: emergencyLookup.note,
+      emergencyNumberNote:country.id==='montenegro'?'112 coordinates emergencies. For direct medical assistance call 124. Language availability varies.': emergencyLookup.note,
       responseReliabilityScore,
       responseVerdict:pt?'Editorial assessment. Response times vary.':responseVerdict,
-      ambulanceGuidance:country.id==='paraguay'?'US consular guidance lists 141. Confirm local service coverage and identify a backup emergency department.':review?'Call '+emergencyLookup.number+'. Give the exact address and a local landmark.':th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
-      erTriageAndAdmissionProtocol:review?'Seek emergency care immediately. Contact the insurer once safe.':th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
-      publicVsPrivateEr:review?'Ask about the nearest equipped emergency department and referral pathway.':th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
-      medevacAndTraumaReadiness:pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
+      ambulanceGuidance:country.id==='montenegro'?'Call 124 for medical assistance or 112 for coordinated help. State the town, exact address, access instructions and a callback number. Stay on the line for instructions.':country.id==='paraguay'?'US consular guidance lists 141. Confirm local service coverage and identify a backup emergency department.':review?'Call '+emergencyLookup.number+'. Give the exact address and a local landmark.':th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
+      erTriageAndAdmissionProtocol:country.id==='montenegro'?'Do not delay an emergency call to arrange insurance. Once safe, ask about documentation, payment and direct billing.':review?'Seek emergency care immediately. Contact the insurer once safe.':th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
+      publicVsPrivateEr:country.id==='montenegro'?'In an emergency, follow dispatch instructions. Ask in advance which nearby facility can stabilise and transfer patients who need specialist care.':review?'Ask about the nearest equipped emergency department and referral pathway.':th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
+      medevacAndTraumaReadiness:country.id==='montenegro'?'Ask your insurer which transfers it authorises, who arranges transport and which receiving hospitals are covered.':pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
       emergencyActionChecklist:review?['Save the emergency number and home address.','Carry a medication list and insurance details.','Confirm the nearest 24-hour facility.']:th?['Medical emergency: 1669. Police: 191. Tourist Police: 1155.', 'Save your location in Thai and list medications and allergies.', 'Check coverage for transfers, scooters and existing conditions.']:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
     },
     insurance: {

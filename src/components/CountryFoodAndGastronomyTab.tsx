@@ -1,3 +1,4 @@
+import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
 import { Country } from '../types';
 import { getCountryGastronomyProfile } from '../data/countryFoodAndGastronomy';
@@ -121,7 +122,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <Droplets className="w-3.5 h-3.5 text-sky-600" />
               </div>
               <div className="font-extrabold text-slate-900 text-sm mt-1 truncate">
-                {gastronomy.costsAndHygiene.waterSafety}
+                {country.id==='montenegro'?'Check locally':gastronomy.costsAndHygiene.waterSafety}
               </div>
               <span className="text-[10px] text-sky-700/90 font-medium block mt-0.5">
                 Drinking Water Safety
@@ -134,7 +135,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               </div>
               <div className="font-mono font-extrabold text-emerald-950 text-base mt-1">
-                {gastronomy.costsAndHygiene.eatingOutHygieneScore} / 100
+                {country.id==='montenegro'?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
               </div>
               <span className="text-[10px] text-emerald-700/90 font-medium block mt-0.5">
                 Restaurant Inspections
@@ -548,6 +549,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
             <h3 className="text-lg sm:text-xl font-extrabold text-slate-900">
               Eating Out Costs, Groceries &amp; Interactive Monthly Dining Budget
             </h3>
+{country.id==='montenegro' && <Evidence ids={[24]}/> }
             <p className="text-xs text-slate-500 mt-0.5">
               How costly or cheap is dining out in {country.name}?
             </p>
@@ -615,6 +617,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               <h4 className="text-base font-extrabold text-slate-900">
                 Monthly Eating-Out Budget Simulator
               </h4>
+{country.id==='montenegro' && <Evidence ids={[16]}/> }
               <p className="text-xs text-slate-500 mt-0.5">
                 Adjust your weekly dining frequency to project your real food expenses.
               </p>
@@ -755,12 +758,12 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
                   : 'bg-rose-100 text-rose-900 border border-rose-300'
               }`}>
-                {gastronomy.costsAndHygiene.waterSafety}
+                {country.id==='montenegro'?'Check locally':gastronomy.costsAndHygiene.waterSafety}
               </span>
             </div>
 
             <p className="text-xs text-slate-700 leading-relaxed">
-              {gastronomy.costsAndHygiene.waterDetails}
+              {country.id==='montenegro'?'Ask your host which municipal supply serves the address. Check for a current restriction before drinking tap water or making ice. Follow local instructions during service interruptions.':gastronomy.costsAndHygiene.waterDetails}
             </p>
 
             <div className="p-3 rounded-xl bg-white/80 border border-sky-200/60 text-xs space-y-1">
@@ -781,7 +784,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <span>Street &amp; Restaurant Sanitation</span>
               </span>
               <span className="font-mono text-xs font-extrabold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200">
-                {gastronomy.costsAndHygiene.eatingOutHygieneScore} / 100
+                {country.id==='montenegro'?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
               </span>
             </div>
 
