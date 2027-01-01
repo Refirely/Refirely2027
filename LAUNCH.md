@@ -607,3 +607,6 @@ Inventory 53075212318 stopped before writes. Rebuilt with locked dependencies in
 Inventory 53077483800 passed on 3fbd8a4190be5bd0. Request exact verification of 156 assets including 30 additions, preserving 26 standalone files. Only script and stylesheet references change on the 1,494 app entries and homepage. Production publication and authenticated checks pending.
 
 Member dashboard release 53084047217 published and verified Firebase f99e974f6e7d7b97. Live member checks at 1165 and 388 CSS pixels (Chromium zoom) matched all ten prior order references, four Ready and one historical Failed. Six PDF controls at both widths. Two different downloads completed, one per width. Order to library and show all passed. Physical devices and remaining PDFs untested. At 291px observed one pixel of overflow.
+
+## Ireland Explore visual refresh
+Separate source review after verified library release f99e974f6e7d7b97. Checked the five previous entry digests and published asset hashes. Frozen build contains 157 assets. Local tests passed at 390, 768 and 1366 pixels for 14 tabs, 94 summaries, visual cards, budget switch, annual budget, comparison and FIRE. Read-only inventory request with no publication. Retain existing commerce and all non-app pages.
