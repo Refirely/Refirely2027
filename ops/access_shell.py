@@ -5,8 +5,8 @@ script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
 deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-CABIdihJ.css" onload="this.media='all'">"""
-new_js=b'/assets/index-BKPcEfyb.js'
-new_css=b'/assets/index-Dy1HRGp8.css'
+new_js=b'/assets/index-q7O_WbOc.js'
+new_css=b'/assets/index-CxGxoBTp.css'
 
 def prepare(path,data,expected):
     if digest(data)!=expected or new_js in data or new_css in data:
@@ -29,7 +29,7 @@ anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/doss
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='4c8444025e3d858eb35aef6c387d523fcf940b92730c785ec63d55635ecc8286','Build drift')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='07c4c8b33570912b6103b92726dd463d4cad7e01ceb4f613befd2a8b9bc585a4','Build drift')
     require(spec['inventoryDigest']=='6e52700fb5225b046103f6feae6caab257de8e8a745fc4539282fcc6f2de283a','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}

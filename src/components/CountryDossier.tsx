@@ -1,3 +1,4 @@
+import {updatePageSeo} from '../utils/seo'
 import {useCountryTopics} from './useCountryTopics'
 import {IrelandPanel} from './IrelandPanel';
 import { ResidenceNotes } from './ResidenceNotes';
@@ -76,7 +77,7 @@ import {
   ShieldCheck,
   Clock,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 
 interface CountryDossierProps {
   country: Country;
@@ -162,8 +163,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
       : null;
 
   // Active section tab
-  const topic = useCountryTopics(country.id,setCurrentPersona)
-  const [activeTab, selectTab] = useState<
+  type Tab =
     | 'overview'
     | 'visa'
     | 'healthcare'
@@ -179,9 +179,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
     | 'cities'
     | 'community'
     | 'customised'
-  >(topic.tab||'overview');
-  useEffect(()=>{if(topic.tab)selectTab(topic.tab)},[topic.tab])
-  const setActiveTab=(tab:typeof activeTab)=>{selectTab(tab);topic.change(tab)}
+  const topic = useCountryTopics(country.id,setCurrentPersona,currentPersona)
+  const [localTab,selectTab] = useState<Tab>('overview')
+  const activeTab = topic.enabled ? topic.tab as Tab : localTab
+  const setActiveTab = (tab:Tab) => topic.enabled ? topic.change(tab) : selectTab(tab)
+  useEffect(()=>{
+    if(topic.enabled && !topic.key) updatePageSeo('country-detail',country,countries,currentPersona)
+  },[topic.enabled,topic.key,country,countries,currentPersona])
   const isSignedInMember = Boolean(isAuthenticated && currentUserId !== 'guest');
   const savedUserNationality = isSignedInMember ? getUserSavedNationality(userProfile) : '';
   const [selectedBuyerNationality, setSelectedBuyerNationality] = useState<BuyerNationalityId>(() => {
@@ -734,16 +738,9 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
         </div>
       </div>
 
-      {/* Main Content Area with Smooth Animated Tab Transitions */}
+      {/* Switch content without fading the outgoing panel to blank */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ type: 'spring', stiffness: 340, damping: 28 }}
-          >
+          <div key={activeTab}>
             {import.meta.env.VITE_TEST_COMMERCE_ORIGIN && ['visa','healthcare','finances'].includes(activeTab) &&
               <MemberNotes key={country.id+activeTab} id={country.id} topic={activeTab}/>}
             <ResidenceNotes id={country.id} tab={activeTab} />
@@ -2354,8 +2351,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
               </div>
             )}
             </>}
-          </motion.div>
-        </AnimatePresence>
+          </div>
 
         {/* Authoritative Dossier Data Collection & Verification Timestamp Footer */}
         <div className="mt-10 relative overflow-hidden bg-white rounded-2xl border border-indigo-200/80 p-5 shadow-2xs">

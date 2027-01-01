@@ -615,3 +615,6 @@ Ireland inventory 53085026855 stopped before publication. Local review omitted V
 
 ## Ireland Explore redesign | exact verification pending
 Inventory run 53088256644 passed on f99e974f6e7d7b97. Pin 157 build assets and the HTML inventory for shared entry replacement on 1,494 application pages plus home. Preserve 26 standalone pages. Local release tests (22) and five representative preview hashes passed. No promotion in this request. Retain the baseline for rollback.
+
+## Country topic navigation | combined Ireland verification
+Owner approved retaining the Ireland design. Same Firebase baseline f99e974f6e7d7b97 and HTML inventory. Replace topic reloads and blank panel transitions with history-aware navigation. Retain linked routes, canonical metadata and ordinary modified clicks. 255 sitemap matches, 22 release tests, legacy sign-in tests, five representative HTML hashes and 157 asset digest passed. Added Slovenia navigation regression to protected browser checks. No publication until this combined candidate passes verification and production review.

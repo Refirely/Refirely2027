@@ -193,3 +193,8 @@ input[type="range"]::-moz-range-thumb {
   html { scroll-behavior: auto; }
   #root :is(.animate-bounce,.animate-pulse,.animate-ping) { animation: none; }
 }
+
+/* Mark the active topic without shifting adjacent links. */
+nav[aria-label="Country topics"] a[aria-current="page"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}

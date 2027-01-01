@@ -6,7 +6,7 @@ const labels = {'cost-of-living':'Cost of living', visas:'Visas and residency', 
 type Key = keyof typeof tabs
 const keys = Object.keys(tabs) as Key[]
 
-export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>void) {
+export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>void, currentPersona:string) {
   const base='/country/'+id
   const enabled=Object.hasOwn(topics,id+'/visas')
   function current(){
@@ -14,12 +14,18 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
     return keys.find(k=>location.pathname===base+'/'+k)
   }
   const [key,setKey]=useState(current)
+  const [panel,setPanel]=useState('overview')
+  function apply(k:Key|undefined,tab:string){
+    setKey(k)
+    setPanel(tab)
+    if(k==='digital-nomad'||k==='retirement') persona(k==='retirement'?'retiree':'nomad')
+  }
   const row=key && (topics as Record<string,string[]>)[id+'/'+key]
   useEffect(()=>{
-    const sync=()=>{
-      const k=current()
-      setKey(k)
-      if(k==='digital-nomad'||k==='retirement') persona(k==='retirement'?'retiree':'nomad')
+    if(!enabled)return
+    const sync=(event?:PopStateEvent)=>{
+      const state=event?.state
+      apply(current(),state?.countryId===id ? state.countryPanel || 'overview' : 'overview')
     }
     sync()
     addEventListener('popstate',sync)
@@ -42,16 +48,22 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
       if(schema)schema.textContent=row[3]
     },0)
     return ()=>clearTimeout(timer)
-  },[row,key,id])
+  },[row,key,id,currentPersona])
   function change(tab:string, target?:Key){
     if(!enabled)return
     const k=target||keys.find(x=>tab!=='overview'&&tabs[x]===tab)
     const path=base+(k?'/'+k:'')
-    if(path!==location.pathname)history.pushState({...history.state,view:'country-detail',countryId:id},'',path+location.search)
-    if(!k&&key)location.reload()
-    setKey(k)
+    const state={...history.state,view:'country-detail',countryId:id,countryPanel:tab}
+    if(path!==location.pathname) history.pushState(state,'',path+location.search)
+    else history.replaceState(state,'')
+    apply(k,tab)
   }
-  return {change,tab:key&&tabs[key],label:key&&labels[key],
+  return {enabled,key,change,tab:key ? tabs[key] : panel,label:key&&labels[key],
     section:row&&<div dangerouslySetInnerHTML={{__html:row[2]}}/>,
-    nav:enabled&&<nav aria-label="Country topics" className="flex flex-wrap gap-2 my-4">{keys.map(k=><a key={k} href={base+'/'+k} className="inline-flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-bold bg-indigo-50 text-indigo-800">{labels[k]}</a>)}</nav>}
+    nav:enabled&&<nav aria-label="Country topics" className="flex flex-wrap gap-2 my-4">{keys.map(k=><a key={k} aria-current={key===k?'page':undefined}
+      onClick={event=>{
+        if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+        event.preventDefault()
+        change(tabs[k],k)
+      }} href={base+'/'+k} className="inline-flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-bold bg-indigo-50 text-indigo-800">{labels[k]}</a>)}</nav>}
 }

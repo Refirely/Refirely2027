@@ -145,6 +145,22 @@ try{
   await go('/country/slovenia/visas')
   await p.locator('[data-country-topic="visas"]').waitFor()
   assert.equal(await p.locator('nav[aria-label="Country topics"] a').count(),5)
+  // A full document reload destroys this handle even if it returns to the same URL.
+  const topicsNav=p.locator('nav[aria-label="Country topics"]')
+  const originalNav=await topicsNav.elementHandle()
+  for(const topic of ['healthcare','retirement','digital-nomad','cost-of-living','visas']){
+    await topicsNav.locator('a[href$="/'+topic+'"]').click()
+    await p.locator('[data-country-topic="'+topic+'"]').waitFor()
+    await p.waitForFunction(url=>location.href===url && document.querySelector('#canonical-link')?.href===url,origin+'/country/slovenia/'+topic)
+    assert(await originalNav.evaluate(el=>el.isConnected))
+  }
+  await button('Housing & Rental').click()
+  await p.waitForURL(origin+'/country/slovenia')
+  await p.goBack()
+  await p.locator('[data-country-topic="visas"]').waitFor()
+  await p.goForward()
+  await p.waitForURL(origin+'/country/slovenia')
+  assert(await originalNav.evaluate(el=>el.isConnected))
   await go('/dossiers')
   const offer=p.locator('.bundle31')
   await offer.waitFor()
