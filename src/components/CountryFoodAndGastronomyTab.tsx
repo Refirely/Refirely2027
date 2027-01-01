@@ -1,3 +1,4 @@
+import { menuRate } from '../data/montenegroMenu'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
 import { Country } from '../types';
@@ -235,8 +236,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               Famous National Dishes &amp; Where to Taste Them Authentically
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-              Traditional recipes, flavor profiles, average costs, and authentic local eateries.
-            </p>
+               {country.id==='montenegro' ? <>Menu examples checked 1 January 2027. Prices cover the portions shown. Confirm availability and prices before travelling. Vegetarian options include dairy. Ask about rennet, stock and cooking fat. <a className="underline" href="https://www.montenegro.travel/en/explore-montenegro/food-wine/flavors-of-montenegro">Regional food guide</a> · <a className="underline" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml">ECB, 31 December 2026</a> · €1 ≈ US${menuRate}</> : <>Traditional recipes, flavor profiles, average costs, and authentic local eateries.</>}</p>
           </div>
 
           {/* Dish category filters */}
@@ -244,7 +244,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
             {['All', 'Signature Main', 'Street Food / Snack', 'Soup / Stew', 'Seafood Delicacy', 'Vegetarian'].map(
               cat => (
                 <button
-                  key={cat}
+                  key={cat} data-food-filter={cat} aria-pressed={dishFilter===cat}
                   onClick={() => setDishFilter(cat)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     dishFilter === cat
@@ -252,7 +252,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                   }`}
                 >
-                  {cat}
+                  {country.id==='montenegro' ? ({'Seafood Delicacy':'Freshwater fish','Street Food / Snack':'Snacks & starters','Signature Main':'Main dishes','Vegetarian':'Vegetarian options'} as Record<string,string>)[cat] || cat : cat}
                 </button>
               )
             )}
@@ -262,7 +262,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredDishes.map((dish, idx) => (
             <motion.div
-              key={dish.name}
+              key={dish.name} data-dish={dish.name}
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: idx * 0.04 }}
@@ -272,7 +272,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <span className="inline-block px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-rose-50 text-rose-800 border border-rose-200 mb-1">
-                      {dish.category}
+                      {dish.menuUrl && dish.category==='Seafood Delicacy'?'Freshwater fish':dish.menuUrl && dish.category==='Street Food / Snack'?'Snacks & starters':dish.category}
                     </span>
                     <h4 className="text-base sm:text-lg font-extrabold text-slate-900">
                       {dish.name}
@@ -286,7 +286,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
 
                   <div className="text-right shrink-0">
                     <span className="font-mono font-extrabold text-slate-900 text-base block">
-                      ${dish.typicalCostUSD}
+                      {dish.menuUrl?'≈ US$'+dish.typicalCostUSD.toFixed(2):'$'+dish.typicalCostUSD}
                     </span>
                     <span className="text-[10px] font-semibold text-slate-500 font-mono">
                       {dish.typicalCostLocalCurrency}
@@ -304,7 +304,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                     <span className="text-slate-600 italic text-[11px]">{dish.flavorProfile}</span>
                   </div>
                   <div className="text-[11px] text-slate-500 leading-snug">
-                    <strong className="text-slate-800">Heritage: </strong>
+                    <strong className="text-slate-800">{dish.menuUrl?'Ordering tip':'Heritage: '} </strong>
                     {dish.traditionOrHistory}
                   </div>
                 </div>
@@ -314,7 +314,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                   {dish.vegetarianFriendly ? (
                     <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                      <span>Naturally Vegetarian</span>
+                      <span>{dish.menuUrl?'Meat-free ingredients listed · confirm preparation':'Naturally Vegetarian'}</span>
                     </span>
                   ) : dish.vegetarianAlternative ? (
                     <div className="text-[11px] text-slate-600 bg-amber-50/80 border border-amber-200 p-2 rounded-xl">
@@ -333,13 +333,13 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               <div className="pt-3 border-t border-slate-100 space-y-1.5">
                 <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
                   <MapPin className="w-3.5 h-3.5 text-rose-500" />
-                  <span>Where to Get It Authentically:</span>
+                  <span>{dish.menuUrl?'Where to try it':'Where to Get It Authentically:'}</span>
                 </span>
                 <ul className="space-y-1 text-xs text-slate-700">
                   {dish.bestAuthenticPlaces.map((place, pIdx) => (
                     <li key={pIdx} className="flex items-start gap-1.5 text-[11px] text-slate-700 font-medium">
                       <span className="text-rose-500 font-bold">›</span>
-                      <span>{place}</span>
+                      <span>{dish.menuUrl?<a className="underline" href={dish.menuUrl} target="_blank" rel="noopener noreferrer">{place} · Menu ↗</a>:place}</span>
                     </li>
                   ))}
                 </ul>

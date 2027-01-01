@@ -638,3 +638,6 @@ Three standalone pages lacked first-visit preferences. Basic Consent Mode v2, no
 
 ### Montenegro integrated Explore inventory
 Read-only against 09872d22ea48d0b7. Hold unpublished measurement work from 5dc055c separately (reverse 8d876f5 only after separate review). Preserve existing live consent, pricing, accounts and PDFs. Require protected verification and rollback to the exact prior Hosting version before switching.
+
+### Montenegro Food & Dining
+Approved ten menu examples and six filters. Read-only inventory against 471bb15e39161e20, also the rollback target. Consent and analytics remain held. Require exact protected verification before publication. No commercial or PDF changes.

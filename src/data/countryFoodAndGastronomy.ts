@@ -1,3 +1,4 @@
+import { montenegroMenu } from './montenegroMenu'
 import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { spainFoodUSD, spainMonthly } from './spainCosts';
@@ -1866,6 +1867,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
  */
 export function getCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
  const value=originalgetCountryGastronomyProfile(country)
+ if(country.id==='montenegro')return {...value,nationalDishes:montenegroMenu}
  const r=six[country.id]
  if(!r)return value
  const b=scenario(country.id)
