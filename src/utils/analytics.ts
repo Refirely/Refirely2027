@@ -1,4 +1,3 @@
-import {defaultConsent,updateConsent,measuredLocation} from './measurement';
 import {optedIn,funnel} from './growth';
 import { Country, ViewState } from '../types';
 import firebaseConfig from '../../firebase-applet-config.json';
@@ -28,7 +27,6 @@ const trackedSignupTransactions = new Set<string>();
  * Ensures Google Analytics 4 & Google Ads (gtag.js) are available on window.
  */
 export function initGoogleAnalytics(): void {
-  defaultConsent();
   if (!optedIn() || isGaInitialized) return;
   if (!GA_MEASUREMENT_ID || !GA_MEASUREMENT_ID.startsWith('G-')) {
     return;
@@ -56,8 +54,7 @@ export function initGoogleAnalytics(): void {
       GA_MEASUREMENT_ID
     )}`;
     const ads=localStorage.getItem('refirely.measurement.v1')==='all'?'granted':'denied';
-    updateConsent(ads==='granted'?'all':'yes');
-    window.gtag('set',{page_location:measuredLocation()});
+    window.gtag('consent','default',{analytics_storage:'granted',ad_storage:ads,ad_personalization:'denied',ad_user_data:ads});
     document.head.appendChild(script);
     window.gtag('js', new Date());
     if(ads==='granted'){
@@ -76,7 +73,7 @@ export function initGoogleAnalytics(): void {
         campaign['campaign_'+(key==='campaign'?'name':key)]=value
       }
     }
-    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false, page_location:measuredLocation(), ...campaign });
+    window.gtag('config', GA_MEASUREMENT_ID, { send_page_view: false, ...campaign });
 
   }
 }
@@ -123,7 +120,7 @@ export function trackPageView(
   window.dataLayer.push({
     event: 'virtual_pageview',
     page_title: pageTitle,
-    page_location: measuredLocation(),
+    page_location: window.location.origin+window.location.pathname,
     page_path: pagePath,
     view_name: view,
     country_id: selectedCountry?.id || undefined,
@@ -132,7 +129,7 @@ export function trackPageView(
 
   window.gtag('event', 'page_view', {
     page_title: pageTitle,
-    page_location: measuredLocation(),
+    page_location: window.location.origin+window.location.pathname,
     page_path: pagePath,
     view_name: view,
     country_id: selectedCountry?.id || undefined,

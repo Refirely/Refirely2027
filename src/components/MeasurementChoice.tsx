@@ -1,4 +1,3 @@
-import {updateConsent} from '../utils/measurement'
 import React,{useEffect,useState} from 'react'
 export function MeasurementChoice({inline=false}={}){
  const [show,set]=useState(false)
@@ -8,7 +7,7 @@ export function MeasurementChoice({inline=false}={}){
    try{
     localStorage.setItem('refirely.measurement.v1',value)
     localStorage.setItem('rf.meta.v1',value==='all'?'yes':'no')
-    if(window.gtag){updateConsent(value);window.location.reload()}
+    if(window.gtag)window.location.reload()
     else if(value!=='no')window.dispatchEvent(new Event('rf-measurement'))
    }catch{/* Denied by default */}
  }
