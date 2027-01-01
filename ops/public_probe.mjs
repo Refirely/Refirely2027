@@ -152,6 +152,30 @@ if(sourceMode){
 }
 const b=await chromium.launch({channel:'chrome'})
 try{
+ for(const {path} of sourceSpec.changes.filter(x=>/^\/plan\/(thailand|malaysia|portugal)\.html$/.test(x.path)&&JSON.stringify(x).includes("function apply(choice)"))){
+  for(const choice of ['Decline','Analytics only','Analytics + ads']){
+   const page=await b.newPage({serviceWorkers:'block',viewport:{width:choice==='Decline'?1366:390,height:840}})
+   const url='https://refirely.com'+path.slice(0,-5)+'?utm_source=google&gclid=sample123&email=private'
+   await page.route('**/*',r=>r.request().url()!==url?r.abort():process.env.OVERLAY?r.fulfill({path:process.env.OVERLAY+path,contentType:'text/html'}):r.continue({url:url.split('?')[0]}))
+   await page.goto(url,{waitUntil:'domcontentloaded'})
+   const events=()=>page.evaluate(()=>Array.from(window.dataLayer||[],v=>Array.from(v)))
+   assert.equal((await events())[0][1],'default')
+   assert.equal((await events()).length,1)
+   await page.getByRole('button',{name:choice,exact:true}).click({timeout:4000})
+   const data=await events()
+   assert.equal(data[1][1],'update')
+   assert.equal(data[1][2].ad_user_data,choice==='Analytics + ads'?'granted':'denied')
+   const config=data.filter(v=>v[0]==='config'&&v[1]==='G-BF5ZNE0F65')
+   assert.equal(config.length,Number(choice!=='Decline'))
+   if(config.length){
+    assert(config[0][2].page_location.includes('utm_source=google'))
+    assert(!config[0][2].page_location.includes('private'))
+    assert.equal(config[0][2].page_location.includes('gclid'),choice==='Analytics + ads')
+   }
+   await page.close()
+  }
+  pending.delete(path)
+ }
  for(const width of [360,390,768,1366]){
  const p=await b.newPage({serviceWorkers:'block',viewport:{width,height:880}})
  p.setDefaultTimeout(18000)

@@ -21,7 +21,7 @@ sha = lambda data: hashlib.sha256(data).hexdigest()
 
 def fetch(path, fresh=False):
     # Firebase serves these two stored HTML files at clean URLs. Keep redirects disabled.
-    if path in cb.ROUTES or path in topics.pages or path in {"/country/"+i+".html" for i in topics.ids} or path in ("/plan/thailand.html", "/dossier/thailand.html"):
+    if path in cb.ROUTES or path in topics.pages or path in {"/country/"+i+".html" for i in topics.ids} or path in ("/plan/thailand.html", "/plan/malaysia.html", "/plan/portugal.html", "/dossier/thailand.html"):
         path = path[:-5]
     if fresh:
         path += '?rf_verify=' + str(time.time_ns())

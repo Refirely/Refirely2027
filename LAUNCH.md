@@ -629,3 +629,6 @@ Owner approved the reviewed 14-tab update, comparisons and planning calculations
 
 ## Montenegro Explore | exact verification
 Protected inventory 53151278366 confirmed c71c75b2fcd3b1db with 1494 app documents, one homepage and 26 standalone pages. Verify 39 immutable additions and updated app entry and stylesheet references, preserving standalone documents. All five representative live pages matched. No publication in this request. Retain c71c75b2fcd3b1db for recovery.
+
+## Planning landing page measurement · verification
+Three standalone pages lacked first-visit preferences. Basic Consent Mode v2, no personalization. Nine isolated browser cases and public release unit checks passed. Baseline 09872d22ea48d0b7. Pending protected inventory and publication. No campaign, order or checkout changes.
