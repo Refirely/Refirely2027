@@ -5,6 +5,7 @@ import {funnel} from '../utils/growth'
 import {mediaURL} from './guideCover'
 import index from '../data/sampleIndex.json'
 import './inside.css'
+const montenegroPages=import.meta.glob('../assets/montenegro-sample/*.webp',{eager:true,import:'default'}) as Record<string,string>
 export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,download:()=>void}){
  const [page,select]=useState(3),dialog=useRef<HTMLDialogElement>(null)
  const id=guide.countryId
@@ -19,7 +20,9 @@ export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,d
   return ()=>clearTimeout(timer)
  },[id])
  if(!sample||guide.pages!==sample.pages||guide.version!==sample.version)return null
- const src=(media?mediaURL(id,media.key):'/sample-pages/'+id+'/')+page+'.webp'
+ const src=!media && id==='montenegro'
+  ? montenegroPages['../assets/montenegro-sample/'+page+'.webp']
+  : (media?mediaURL(id,media.key):'/sample-pages/'+id+'/')+page+'.webp'
  const alt=guide.name+' Master, public preview page '+page+' of 6'
  function step(n:number){select((page-1+n+6)%6+1);funnel('sample_open',id)}
  const controls=<div className="controls32"><button aria-label="Previous page" onClick={()=>step(-1)}><ChevronLeft/></button><span aria-live="polite">Page {page} of 6</span><button aria-label="Next page" onClick={()=>step(1)}><ChevronRight/></button></div>

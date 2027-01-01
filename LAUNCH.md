@@ -641,3 +641,6 @@ Read-only against 09872d22ea48d0b7. Hold unpublished measurement work from 5dc05
 
 ### Montenegro Food & Dining
 Approved ten menu examples and six filters. Read-only inventory against 471bb15e39161e20, also the rollback target. Consent and analytics remain held. Require exact protected verification before publication. No commercial or PDF changes.
+
+### Montenegro Master v1.0 • January 2027
+Admin revision 2 enabled at 138 pages with Albania pricing. Both public PDFs matched the approved hashes. Private Master rejected anonymous access. Checkout reached without payment. Live image refresh failed. Request protected verification of image-only covers and six approved public sample slides via maintained source. No commerce changes in Hosting. Rollback baseline 0346944a9dc00de0.
