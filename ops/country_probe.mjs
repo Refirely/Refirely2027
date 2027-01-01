@@ -83,7 +83,22 @@ try{
     const body=await el.innerText()
     for(const [,summary] of tab.pages)assert(body.includes(summary),tab.label)
     if(key==='emergency')assert.deepEqual(await el.locator('a[href^="tel:"]').evaluateAll(as=>as.map(a=>a.getAttribute('href')).sort()),['tel:112','tel:999'])
+    if(key==='overview'){
+      assert.equal(await el.locator('.ie-fit').count(),2)
+      assert.equal(await el.locator('.ie-metrics strong').count(),4)
+    }
+    if(key==='housing'||key==='food'||key==='community'){
+      assert.equal(await el.locator('.ie-row').count(),key==='food'?4:3)
+    }
     if(key==='cost'){
+      const ring=el.locator('.ie-ring')
+      assert.match(await ring.innerText(),/3,400/)
+      assert(await ring.evaluate(node=>getComputedStyle(node).backgroundImage.includes('conic-gradient')))
+      await el.getByRole('button',{name:'Couple',exact:true}).press('Enter')
+      assert.match(await ring.innerText(),/4,500/)
+      assert.match(await el.locator('.ie-total').innerText(),/1,350,000/)
+      await el.getByRole('button',{name:'Solo',exact:true}).press('Enter')
+      assert.match(await el.locator('.ie-total').innerText(),/1,020,000/)
       await p.getByText('$40,800 / yr',{exact:false}).first().waitFor()
       await button('Couple (2 Adults)').click()
       await p.getByText('$54,000 / yr',{exact:false}).first().waitFor()
