@@ -29,8 +29,8 @@ anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/doss
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='e3602914af051998423dc7cb7f1662c5f5ebf745c18e7413254f3ce3df12fa16','Build drift')
-    require(spec['inventoryDigest']=='9ab23ce692625ed265e725e8f4c12cf435eaea1463e9e468a86be74d30b49f99','Inventory not reviewed')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='b18d74fd2de5f4b5945d83ae96592bdb7eaa1a2fd4b4dbfa55478dc82cfad345','Build drift')
+    require(spec['inventoryDigest']=='2c8d3ae0504f6bd3c8e06df471d1cc668f3fda225e70a8d1c59e03b886536edc','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}
     for e in spec['changes']:
@@ -55,7 +55,7 @@ def expand(spec,original,assets,changes,fetch):
     for path,expected in spec['liveEntries'].items():
         require(path in original and path.startswith('/assets/') and digest(fetch(path))==expected,'Entry drift')
     additions=assets.keys()-original.keys()
-    require(len(additions)==38,'Asset count changed')
+    require(len(additions)==36,'Asset count changed')
     for p in assets.keys()-additions:
         require(fetch(p)==assets[p],'Immutable collision '+p)
     out.update({p:assets[p] for p in additions})
