@@ -1,64 +1,14 @@
 {
-  "mode": "publish",
+  "mode": "verify",
+  "scope": "access-review",
   "baseline": "sites/refirely2026/versions/09872d22ea48d0b7",
-  "changes": [
-    {
-      "path": "/plan/thailand.html",
-      "before": "1cc2bcc6fee1efe69abb59822bbe39e9cdd61b2493a073480cb20512d9eab550",
-      "after": "34530b90f730f263928bfb468e3773e30b7b8bd59fc9a25e3f69c77f8f7a5f89",
-      "replace": [
-        [
-          " const consent=localStorage.getItem('refirely.measurement.v1')\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n tag('consent','default',{analytics_storage:'granted',ad_storage:ads,ad_personalization:'denied',ad_user_data:ads})\n",
-          " const key='refirely.measurement.v1'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}\n tag('consent','default',denied)\n function apply(choice){\n  const ad=choice==='all'?'granted':'denied'\n  tag('consent','update',{...denied,analytics_storage:['yes','all'].includes(choice)?'granted':'denied',ad_storage:ad,ad_user_data:ad})\n }\n function start(consent){\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n"
-        ],
-        [
-          " if(ads==='granted')tag('config','AW-18574633773')",
-          " if(ads==='granted'){tag('config','AW-18574633773',{page_location:clean.href});window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-N9HJNPS6';document.head.appendChild(g)}"
-        ],
-        [
-          " }catch{}\n}\n</script></html>",
-          " }\n if(!match){\n  let saved\n  try{saved=localStorage.getItem(key)}catch{}\n  const prefs=document.createElement('button'),box=document.createElement('aside')\n  prefs.textContent='Analytics preferences'\n  prefs.style.cssText='display:block;margin:1rem auto 6rem;padding:12px;cursor:pointer'\n  box.setAttribute('aria-label','Analytics preferences')\n  box.style.cssText='position:fixed;bottom:12px;left:12px;width:min(430px,calc(100vw - 24px));box-sizing:border-box;max-height:65vh;overflow:auto;background:white;color:#192443;z-index:10000;padding:18px;border:1px solid #ccd5ed;border-radius:20px;box-shadow:0 6px 30px #15274725;font:15px/1.5 system-ui'\n  box.innerHTML='<strong>Analytics preferences</strong><p style=\"color:inherit;font:inherit\">Allow optional Google Analytics cookies to measure visits and purchases? Analytics + ads also allows Google Ads and Meta purchase measurement. Change your choice below the page at any time. <a href=\"/cookie-policy\" style=\"color:#3345aa\">Cookie policy</a></p>'\n  document.body.append(prefs,box)\n  box.hidden=['yes','all','no'].includes(saved)\n  prefs.onclick=()=>{box.hidden=false;box.querySelector('button').focus()}\n  for(const [value,label] of [['no','Decline'],['yes','Analytics only'],['all','Analytics + ads']]){\n   const button=document.createElement('button')\n   button.textContent=label\n   button.style.cssText='background:#eef2ff;color:#233578;min-height:44px;margin:3px;padding:9px;border:0;border-radius:12px;cursor:pointer;font:600 14px system-ui'\n   box.append(button)\n   button.onclick=()=>{\n    try{localStorage.setItem(key,value);localStorage.setItem('rf.meta.v1',value==='all'?'yes':'no')}catch{box.hidden=true;return}\n    box.hidden=true\n    if(saved===value)return\n    apply(value)\n    if(['yes','all'].includes(saved)){location.reload();return}\n    saved=value\n    start(value)\n   }\n  }\n  if(box.hidden){apply(saved);start(saved)}\n }\n }catch{}\n}\n</script></html>"
-        ]
-      ]
-    },
-    {
-      "path": "/plan/malaysia.html",
-      "before": "883ed35d561c521f445bd09b7b6ef15792fb67b1afa075611ec0ff78552bf9ef",
-      "after": "7c2ec8aa9675e3ebfac20fe1302368f05d0f31d01888c6cdbc74562415fd82fb",
-      "replace": [
-        [
-          " const consent=localStorage.getItem('refirely.measurement.v1')\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n tag('consent','default',{analytics_storage:'granted',ad_storage:ads,ad_personalization:'denied',ad_user_data:ads})\n",
-          " const key='refirely.measurement.v1'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}\n tag('consent','default',denied)\n function apply(choice){\n  const ad=choice==='all'?'granted':'denied'\n  tag('consent','update',{...denied,analytics_storage:['yes','all'].includes(choice)?'granted':'denied',ad_storage:ad,ad_user_data:ad})\n }\n function start(consent){\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n"
-        ],
-        [
-          " if(ads==='granted')tag('config','AW-18574633773')",
-          " if(ads==='granted'){tag('config','AW-18574633773',{page_location:clean.href});window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-N9HJNPS6';document.head.appendChild(g)}"
-        ],
-        [
-          " }catch{}\n}\n</script></html>",
-          " }\n if(!match){\n  let saved\n  try{saved=localStorage.getItem(key)}catch{}\n  const prefs=document.createElement('button'),box=document.createElement('aside')\n  prefs.textContent='Analytics preferences'\n  prefs.style.cssText='display:block;margin:1rem auto 6rem;padding:12px;cursor:pointer'\n  box.setAttribute('aria-label','Analytics preferences')\n  box.style.cssText='position:fixed;bottom:12px;left:12px;width:min(430px,calc(100vw - 24px));box-sizing:border-box;max-height:65vh;overflow:auto;background:white;color:#192443;z-index:10000;padding:18px;border:1px solid #ccd5ed;border-radius:20px;box-shadow:0 6px 30px #15274725;font:15px/1.5 system-ui'\n  box.innerHTML='<strong>Analytics preferences</strong><p style=\"color:inherit;font:inherit\">Allow optional Google Analytics cookies to measure visits and purchases? Analytics + ads also allows Google Ads and Meta purchase measurement. Change your choice below the page at any time. <a href=\"/cookie-policy\" style=\"color:#3345aa\">Cookie policy</a></p>'\n  document.body.append(prefs,box)\n  box.hidden=['yes','all','no'].includes(saved)\n  prefs.onclick=()=>{box.hidden=false;box.querySelector('button').focus()}\n  for(const [value,label] of [['no','Decline'],['yes','Analytics only'],['all','Analytics + ads']]){\n   const button=document.createElement('button')\n   button.textContent=label\n   button.style.cssText='background:#eef2ff;color:#233578;min-height:44px;margin:3px;padding:9px;border:0;border-radius:12px;cursor:pointer;font:600 14px system-ui'\n   box.append(button)\n   button.onclick=()=>{\n    try{localStorage.setItem(key,value);localStorage.setItem('rf.meta.v1',value==='all'?'yes':'no')}catch{box.hidden=true;return}\n    box.hidden=true\n    if(saved===value)return\n    apply(value)\n    if(['yes','all'].includes(saved)){location.reload();return}\n    saved=value\n    start(value)\n   }\n  }\n  if(box.hidden){apply(saved);start(saved)}\n }\n }catch{}\n}\n</script></html>"
-        ]
-      ]
-    },
-    {
-      "path": "/plan/portugal.html",
-      "before": "dadd69efa6f20d17fceb8a0d1e1effe5da5149d957f66129e038f13d6cfe962a",
-      "after": "d63013ad3a9f78858d5e0173305cab6ce81ee1e607853c03eebd2487d7ec1067",
-      "replace": [
-        [
-          " const consent=localStorage.getItem('refirely.measurement.v1')\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n tag('consent','default',{analytics_storage:'granted',ad_storage:ads,ad_personalization:'denied',ad_user_data:ads})\n",
-          " const key='refirely.measurement.v1'\n window.dataLayer=window.dataLayer||[]\n function tag(){window.dataLayer.push(arguments)}\n const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}\n tag('consent','default',denied)\n function apply(choice){\n  const ad=choice==='all'?'granted':'denied'\n  tag('consent','update',{...denied,analytics_storage:['yes','all'].includes(choice)?'granted':'denied',ad_storage:ad,ad_user_data:ad})\n }\n function start(consent){\n if(location.origin==='https://refirely.com'&&['yes','all'].includes(consent)&&!match){\n const ads=consent==='all'?'granted':'denied'\n"
-        ],
-        [
-          " if(ads==='granted')tag('config','AW-18574633773')",
-          " if(ads==='granted'){tag('config','AW-18574633773',{page_location:clean.href});window.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});const g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtm.js?id=GTM-N9HJNPS6';document.head.appendChild(g)}"
-        ],
-        [
-          " }catch{}\n}\n</script></html>",
-          " }\n if(!match){\n  let saved\n  try{saved=localStorage.getItem(key)}catch{}\n  const prefs=document.createElement('button'),box=document.createElement('aside')\n  prefs.textContent='Analytics preferences'\n  prefs.style.cssText='display:block;margin:1rem auto 6rem;padding:12px;cursor:pointer'\n  box.setAttribute('aria-label','Analytics preferences')\n  box.style.cssText='position:fixed;bottom:12px;left:12px;width:min(430px,calc(100vw - 24px));box-sizing:border-box;max-height:65vh;overflow:auto;background:white;color:#192443;z-index:10000;padding:18px;border:1px solid #ccd5ed;border-radius:20px;box-shadow:0 6px 30px #15274725;font:15px/1.5 system-ui'\n  box.innerHTML='<strong>Analytics preferences</strong><p style=\"color:inherit;font:inherit\">Allow optional Google Analytics cookies to measure visits and purchases? Analytics + ads also allows Google Ads and Meta purchase measurement. Change your choice below the page at any time. <a href=\"/cookie-policy\" style=\"color:#3345aa\">Cookie policy</a></p>'\n  document.body.append(prefs,box)\n  box.hidden=['yes','all','no'].includes(saved)\n  prefs.onclick=()=>{box.hidden=false;box.querySelector('button').focus()}\n  for(const [value,label] of [['no','Decline'],['yes','Analytics only'],['all','Analytics + ads']]){\n   const button=document.createElement('button')\n   button.textContent=label\n   button.style.cssText='background:#eef2ff;color:#233578;min-height:44px;margin:3px;padding:9px;border:0;border-radius:12px;cursor:pointer;font:600 14px system-ui'\n   box.append(button)\n   button.onclick=()=>{\n    try{localStorage.setItem(key,value);localStorage.setItem('rf.meta.v1',value==='all'?'yes':'no')}catch{box.hidden=true;return}\n    box.hidden=true\n    if(saved===value)return\n    apply(value)\n    if(['yes','all'].includes(saved)){location.reload();return}\n    saved=value\n    start(value)\n   }\n  }\n  if(box.hidden){apply(saved);start(saved)}\n }\n }catch{}\n}\n</script></html>"
-        ]
-      ]
-    }
-  ],
-  "parent": "b03ccec0bcb36d4a88ed40f77669041b1c557f14"
+  "changes": [],
+  "liveEntries": {
+    "/assets/AppContext-COBqxf-h.js": "31d58d6278cd3a884bdb6703195b457df1e950fb279199ad6d7ef5189f6377ab",
+    "/assets/CountryDossier-CUf4Azgd.css": "9f3fd867b68ac5432a38cb7e6a97380f2d6777db6594112cdad5480c93c540aa",
+    "/assets/index-UvEON8On.css": "5044c6a99fcb3331ff217985e26d06658c7e34d888a8d15ed17e5e7c8c3fb0ee",
+    "/assets/index-UKbqbM6D.js": "8e0994f428753da21eea28798aefe550e4148d80280648ed541ece3eb38c1723",
+    "/assets/CountryDossier-BoUWMwNa.js": "68990f0498b1b95485364947443ca07b340caae4d3e919be84bbbf45642aee87"
+  },
+  "reviewBuild": "c9d094468f0947f0ddbda457153bcb53e46b4208db90d4728b581a769cd67628"
 }

@@ -1,3 +1,4 @@
+import {measuredLocation} from './measurement'
 import {metaPurchase} from './metaPurchase'
 export function optedIn(){
   try{return typeof window!=='undefined' && ['yes','all'].includes(window.localStorage.getItem('refirely.measurement.v1')||'')}
@@ -14,7 +15,7 @@ export function funnel(step:Step,id:string,order?:{id:string,amount:number,curre
     if(step==='purchase'){try{if(sessionStorage.getItem(key))return}catch{}}
     const value=order?order.amount/100:undefined
     window.gtag('event',step,{
-      product_type:id.endsWith('-bundle')?'bundle':'single',send_to:'G-BF5ZNE0F65',page_location:location.origin+location.pathname,
+      product_type:id.endsWith('-bundle')?'bundle':'single',send_to:'G-BF5ZNE0F65',page_location:measuredLocation(),
       country_id:id.endsWith('-bundle')?undefined:id,transaction_id:step==='purchase'?order?.id:undefined,currency:order?.currency,value,
       items:!['view_item','purchase','begin_checkout'].includes(step)?undefined:[{item_id:id+'-master',item_name:id+' Master',quantity:1,price:value}]
     })

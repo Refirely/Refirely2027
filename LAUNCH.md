@@ -632,3 +632,6 @@ Protected inventory 53151278366 confirmed c71c75b2fcd3b1db with 1494 app documen
 
 ## Planning landing page measurement · verification
 Three standalone pages lacked first-visit preferences. Basic Consent Mode v2, no personalization. Nine isolated browser cases and public release unit checks passed. Baseline 09872d22ea48d0b7. Pending protected inventory and publication. No campaign, order or checkout changes.
+
+## Measurement inventory · Jan 1
+53159223833 restored 09872d22ea48d0b7 after Thailand continued to serve previous bytes. Recheck all three clean URL aliases with the shared application inventory. Basic v2 consent update, allowlisted landing attribution, 12 simulated page checks and synthetic GA4 purchase payload validation passed. No live test purchases.

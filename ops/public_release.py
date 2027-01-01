@@ -184,8 +184,10 @@ def deploy(spec, changes):
         for path in sorted(shared):
             require(fetch(path) == built[path], 'Immutable asset conflict '+path)
         print('HTML inventory',sum(p.endswith('.html') for p in original),'matching assets',len(shared))
-        for route in ['/dashboard','/country/ireland','/compare','/fire-calculator','/explore','/dossiers','/plan/thailand']:
+        for route in ['/dashboard','/country/ireland','/compare','/fire-calculator','/explore','/dossiers','/plan/thailand','/plan/malaysia','/plan/portugal']:
             print('Public entry',route,[p for p in [route+'.html',route+'/index.html'] if p in original])
+            if route.startswith('/plan/'):
+                print('Planning aliases',route,[(p, original[p]) for p in (route,route+'.html',route+'/index.html') if p in original],flush=True)
         require(api.current()==old,'Concurrent publication')
         print('Verified only. No deployment.')
         return
