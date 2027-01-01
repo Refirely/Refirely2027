@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Montenegro gastronomy only",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/471bb15e39161e20",
@@ -197,5 +197,6 @@
     "/assets/south-africa-Br0UbLFy.webp": "ee429443fa06f565030bcf1035761e3c376ca973f48550e85884ebecb287daaf",
     "/assets/thailand-ZobcWedI.webp": "721d35f47d231f6e3c64e093e35b8fad864c5a570a2b089a09339ea994d78020",
     "/assets/HavenMatcherPromoCard-68ER0-M9.js": "0b397c1aea704e9bc3f50b20f8aeda43aca873891eb631e546914fc98c38339c"
-  }
+  },
+  "parent": "fe804645c6bee175069052e1722b752a4b043066"
 }
