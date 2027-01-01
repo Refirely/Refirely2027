@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {reviewPlans,reviewSources} from '../data/reviewBudgets';
 import React, { useState } from 'react';
@@ -23,7 +24,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   onNavigateToHealthcare,
 }) => {
   // Exchange rate configuration
-  const currencyInfo = COUNTRY_EXCHANGE_RATES[country.id] || {
+  const currencyInfo = country.id==='montenegro'?{code:'EUR',symbol:'€',rate:1/me.fx}:COUNTRY_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
     code: country.currency || 'USD',
@@ -132,12 +133,15 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   );
 
   // 8. Annual Overheads (One-Time / Periodic items)
-  const annualFlightsUSD = country.id==='ireland'?ie.periodic[0]:household === 'couple' ? 2400 : 1300;
-  const annualVisaFeesUSD = country.id==='ireland'?ie.periodic[1]:350;
-  const annualMedicalReserveUSD = country.id==='ireland'?ie.periodic[2]:household === 'couple' ? 1200 : 700;
-  const annualContingencyUSD = country.id==='ireland'?ie.periodic[3]:800;
+  const [includeMargin,setIncludeMargin] = useState(true);
+  const model = country.id==='montenegro'?me.planning[household]:undefined
+  const margin = model && includeMargin ? model.margin : 0
+  const annualFlightsUSD = model ? model.periodic[0] : country.id==='ireland'?ie.periodic[0]:household === 'couple' ? 2400 : 1300;
+  const annualVisaFeesUSD = model ? model.periodic[1] : country.id==='ireland'?ie.periodic[1]:350;
+  const annualMedicalReserveUSD = model ? model.periodic[2] : country.id==='ireland'?ie.periodic[2]:household === 'couple' ? 1200 : 700;
+  const annualContingencyUSD = model ? model.periodic[3] : country.id==='ireland'?ie.periodic[3]:800;
 
-  const totalAnnualOverheadsUSD = annualFlightsUSD + annualVisaFeesUSD + annualMedicalReserveUSD + annualContingencyUSD;
+  const totalAnnualOverheadsUSD = margin + annualFlightsUSD + annualVisaFeesUSD + annualMedicalReserveUSD + annualContingencyUSD;
   const grandTotalAnnualUSD = (totalMonthlyUSD * 12) + totalAnnualOverheadsUSD;
 
   // 4% Safe Withdrawal Nest Egg
@@ -208,7 +212,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="flex items-center gap-1 text-[11px] text-slate-500">
             <span>Rate:</span>
             <span className="font-mono tabular-nums font-bold text-slate-800">
-              1 USD = {country.id==='ireland'?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
+              1 USD = {['montenegro','ireland'].includes(country.id)?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
             </span>
             {customExchangeRate !== currencyInfo.rate && (
               <button
@@ -619,7 +623,12 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           </div>
         </div>
 
-        {/* Final Grand Summary Footprint */}
+         {model && <section className="rounded-xl bg-teal-50 border border-teal-200 p-4 text-slate-800">
+ <label className="font-bold cursor-pointer"><input type="checkbox" checked={includeMargin} onChange={e=>setIncludeMargin(e.target.checked)}/> Include optional planning reserve of {formatUSD(model.margin)} per year</label>
+ <p className="text-sm mt-2">The default monthly target of {formatUSD(model.target)} includes core expenses, annual allowances and this reserve. Turn it off to see only the itemised estimate. The reserve matches the existing planning target. It is not a fee or a market quote.</p>
+ <p className="mt-2">Monthly equivalent including annual costs · {formatUSD(Math.round(grandTotalAnnualUSD/12))}</p>
+ </section>}
+ {/* Final Grand Summary Footprint */}
         <div className="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <span className="text-xs font-semibold text-teal-300 block">

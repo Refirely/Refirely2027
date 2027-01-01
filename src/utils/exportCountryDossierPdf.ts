@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import {plannerSheets} from './plannerSheets';
 import {getCountryNomadProfile} from '../data/countryNomadProfiles';
 import {fieldNote,pathGraphic,focusLabel,supportsPaths,type Focus} from './readingPaths';
@@ -139,7 +140,16 @@ function sanitizePdfText(input: string | undefined | null): string {
   return stripUnsupportedNonLatin(normalized).replace(/\s+/g, ' ').trim();
 }
 
+import {meRoutes} from '../data/meRoutes'
 export function getStructuredVisaRows(c: Country) {
+ if(c.id==='montenegro')return [
+ ['Property','Assessment and title','Check taxable base, ownership share and exemptions before purchase.'],
+ ['Remote work','Foreign business','Verify earned income, foreign registration and electronic work.'],
+ ['Time limit','Ordinary residence',me.timing],
+ ['Work rights','Separate test','Confirm permission for any local employment.'],
+ ['Permanent residence','Ordinary five-year test','Check absences and eligible periods. No automatic approval.'],
+ ['Pensions','Individual classification','Check source, scheme and treaty treatment.']
+ ]
   const ageReq =
     c.id === 'thailand'
       ? 'Age 50+ for Non-O / O-A / O-X / LTR Wealthy Pensioner (under-50s: see DTV / Privilege / LTR-WFT note)'
@@ -287,7 +297,7 @@ export function getStructuredVisaRows(c: Country) {
 }
 
 export function getShortTermVisasForCountry(country: Country): ShortTermVisaOption[] {
-  return (
+  const rows:ShortTermVisaOption[] = (
     SHORT_TERM_VISA_DATABASE[country.id] || [
       {
         id: `${country.id}-tourist`,
@@ -319,6 +329,7 @@ export function getShortTermVisasForCountry(country: Country): ShortTermVisaOpti
       },
     ]
   );
+  return country.id==='montenegro'?meRoutes():rows
 }
 
 let cachedLogoDataUrl: string | null = null;
@@ -571,6 +582,10 @@ if (typeof window !== 'undefined') {
 }
 
 export async function generateCountryDossierPdf(ctx: DossierExportContext, staging?:ArchiveOutput): Promise<void> {
+  const M=ctx.country.id==='montenegro'?me.planning:undefined
+  if(M)ctx={...ctx,country:{...ctx.country,visa:{...ctx.country.visa,retirementVisaName:me.route,
+    keyRequirements:[me.cards['ME-002'].text,me.cards['ME-003'].text,me.cards['ME-004'].text],
+    pathwayToPR:'Check qualifying periods, absences and the conditions for permanent residence.',taxStatus:'Check pension source, residence and treaty before estimating net income.'}}}
   const paths=supportsPaths(ctx.country.id);
   const focus=paths?(ctx.focus??'both'):'both';
   const {
@@ -1195,7 +1210,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     effectiveNationality && (Boolean(selectedTargetNationality) || isSignedInMember)
       ? resolveEmbassyHelpForNationality(country, effectiveNationality)
       : null;
-  const currencyInfo = CANONICAL_EXCHANGE_RATES[country.id] || {
+  const currencyInfo = M?{rate:1/me.fx,code:'EUR',symbol:'€',name:'Euro',dateChecked:'31 Dec 2026',source:'ECB',verified:true}:CANONICAL_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
     code: country.currency || 'USD',
@@ -1320,7 +1335,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       value:
         country.id === 'portugal'
           ? `EUR 920 (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}) / mo`
-          : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`,
+          : M?me.floor:reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`,
       sub:
         country.id === 'portugal'
           ? 'D7 Passive Income'
@@ -1403,8 +1418,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
   const singleFireCore = country.costOfLiving.monthlyBudgetSingleUSD * 12 * 25;
   const coupleFireCore = country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25;
-  const coverPeriodicSingleYr = (country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
-  const coverPeriodicCoupleYr = (country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
+  const coverPeriodicSingleYr = M?0:(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
+  const coverPeriodicCoupleYr = M?0:(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
   const singleFireTarget = Math.round((country.costOfLiving.monthlyBudgetSingleUSD * 12 + coverPeriodicSingleYr) * 25);
   const coupleFireTarget = Math.round((country.costOfLiving.monthlyBudgetCoupleUSD * 12 + coverPeriodicCoupleYr) * 25);
 
@@ -1540,7 +1555,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       'Primary Sources:',
       country.id === 'portugal'
         ? 'AIMA, Financas, EU, GPI, WHO (see Ch. 19C)'
-        : country.id==='spain'?'BOE, INE, Eurostat (see Ch. 19C)': reviewPlans[country.id]?'Planning inputs and sources (Ch. 19C)':'Official Ministries, GPI, WHO (see Ch. 19C)',
+        : country.id==='spain'?'BOE, INE, Eurostat (see Ch. 19C)': M||reviewPlans[country.id]?'Planning inputs and sources (Ch. 19C)':'Official Ministries, GPI, WHO (see Ch. 19C)',
     ],
   ];
 
@@ -1655,7 +1670,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       body: [[
         `$${country.costOfLiving.monthlyBudgetSingleUSD.toLocaleString('en-US')}/mo`,
         `$${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString('en-US')}/mo`,
-        reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+        M?me.floor:reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
         `${country.lifestyle.healthcareScore}/100`,
         `${country.lifestyle.safetyScore}/100`,
         `${country.lifestyle.walkabilityScore}/100`,
@@ -1746,7 +1761,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         `${visaEaseScore} / 100`,
         '70 / 100',
         `${visaEaseScore >= 70 ? '+' : ''}${visaEaseScore - 70} pts`,
-        reviewPlans[country.id]?.note ?? `${country.visa.retirementVisaName} (${country.visa.difficultyRating}/5 difficulty; ~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo req.)`,
+        M?me.timing:reviewPlans[country.id]?.note ?? `${country.visa.retirementVisaName} (${country.visa.difficultyRating}/5 difficulty; ~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo req.)`,
       ],
       [
         '5. Climate & Sunshine Comfort',
@@ -1930,33 +1945,33 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     drawChapterHeader(
       '02',
       'Consular Architecture & Long-Term Visa Pathways',
-      reviewPlans[country.id]?'Confirm route conditions, costs and processing time with the issuing authority.':`Official legal requirements, statutory income thresholds, and procedural stages for ${country.name}`,
+      M||reviewPlans[country.id]?'Confirm route conditions, costs and processing time with the issuing authority.':`Official legal requirements, statutory income thresholds, and procedural stages for ${country.name}`,
       INDIGO_600,
       INDIGO_LIGHT
     );
 
-    if(!reviewPlans[country.id])embedVisual(renderVisaTimelineAndIncomeChart(country), 0.5, 4.5);
+    if(!M&&!reviewPlans[country.id])embedVisual(renderVisaTimelineAndIncomeChart(country), 0.5, 4.5);
 
     autoTable(doc, {
       startY: currentY,
       margin: { left: margin, right: margin },
       head: [[
         'Primary Retirement Visa',
-        reviewPlans[country.id]?'Financial test':'Min. Passive Income',
+        M||reviewPlans[country.id]?'Financial test':'Min. Passive Income',
         'Processing Time',
         'Work Permitted',
         'Consular Difficulty',
       ]],
       body: [[
         sanitizePdfText(country.visa.retirementVisaName),
-        reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`,
-        `~${country.visa.processingMonths} months`,
-        country.id === 'portugal'
+        M?me.floor:reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`,
+        M?me.timing:`~${country.visa.processingMonths} months`,
+        M?'Check local authorisation':country.id === 'portugal'
           ? 'Permit Allows (Art. 83)*'
           : country.visa.allowedToWork
           ? 'Yes (Remote / Overseas)'
           : 'No (Strict Passive Only)',
-        `${country.visa.difficultyRating} / 5 (${
+        M?me.floor:`${country.visa.difficultyRating} / 5 (${
           country.visa.difficultyRating <= 2
             ? 'Accessible'
             : country.visa.difficultyRating === 3
@@ -2036,8 +2051,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
 
     drawChapterHeader(
       '02B',
-      reviewPlans[country.id]?'Consular Eligibility & In-Country Settlement Matrix':'10-Point Consular Eligibility & In-Country Settlement Matrix',
-      reviewPlans[country.id]?'Confirm dependant rules, evidence dates and permitted activities before applying.':`Detailed statutory benchmarks, spouse/dependent multipliers, and compliance rules for ${country.name}`,
+      M||reviewPlans[country.id]?'Consular Eligibility & In-Country Settlement Matrix':'10-Point Consular Eligibility & In-Country Settlement Matrix',
+      M||reviewPlans[country.id]?'Confirm dependant rules, evidence dates and permitted activities before applying.':`Detailed statutory benchmarks, spouse/dependent multipliers, and compliance rules for ${country.name}`,
       VIOLET_600,
       VIOLET_LIGHT
     );
@@ -2187,7 +2202,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         [
           '1. 30-to-90 Day Scouting Trip',
           country.id==='spain'?'Visa exemption or Schengen visa, by passport':'Tourist Entry Waiver / e-Visa',
-          reviewPlans[country.id]?'Check passport-specific limits. A short stay can have tax consequences.':country.id==='spain'?'Check your passport and count Schengen days across all member states. Tax residence requires a separate assessment.':'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
+          M||reviewPlans[country.id]?'Check passport-specific limits. A short stay can have tax consequences.':country.id==='spain'?'Check your passport and count Schengen days across all member states. Tax residence requires a separate assessment.':'Zero local tax residency triggered; test neighborhoods, hospitals, and rental apartments firsthand before committing.',
         ],
         [
           '2. Semi-Retired / Consulting Income',
@@ -2197,7 +2212,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
         [
           reviewPlans[country.id]||country.id==='spain'?'3. Repeat winter visits':'3. Seasonal Snowbird (Under 6 Mos/Yr)',
           country.id==='spain'?'Count 90 days in every rolling 180-day period.':'Temporary Visitor / Multiple-Entry Permit',
-          reviewPlans[country.id]?'Count permitted days and tax residence separately. Confirm each re-entry with immigration.':country.id==='spain'?'Visitor days and tax residence are separate tests. A multiple-entry visa does not reset your Schengen allowance.':'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
+          M||reviewPlans[country.id]?'Count permitted days and tax residence separately. Confirm each re-entry with immigration.':country.id==='spain'?'Visitor days and tax residence are separate tests. A multiple-entry visa does not reset your Schengen allowance.':'Enjoy peak sunny weather months in-country while remaining below the 183-day domestic tax residency threshold.',
         ],
       ],
       theme: 'striped',
@@ -2550,8 +2565,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     embedVisual(renderBudgetDonutAndTiersChart(country), 0.5, 4.5);
 
     const col = country.costOfLiving;
-    const singleMo = col.monthlyBudgetSingleUSD;
-    const coupleMo = col.monthlyBudgetCoupleUSD;
+    const singleMo = M?M.single.core:col.monthlyBudgetSingleUSD;
+    const coupleMo = M?M.couple.core:col.monthlyBudgetCoupleUSD;
     const toLocalStr = (usd: number) =>
       `${Math.round(usd * currencyInfo.rate).toLocaleString('en-US')} ${currencyInfo.code}`;
 
@@ -2580,13 +2595,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Total Baseline Living Budget (Single Retiree)',
           `$${singleMo.toLocaleString('en-US')} (${toLocalStr(singleMo)})`,
           `$${(singleMo * 12).toLocaleString('en-US')} / yr`,
-          reviewPlans[country.id]?'ReFIREly spending plan, not a market average. See chapter 19C for local inputs.':country.id==='spain'?'Planning scenario in EUR 1,870. Replace rent and health reserves with personal quotes.':'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
+          M||reviewPlans[country.id]?'ReFIREly spending plan, not a market average. See chapter 19C for local inputs.':country.id==='spain'?'Planning scenario in EUR 1,870. Replace rent and health reserves with personal quotes.':'All-inclusive: 1-bed rent, utilities, groceries, dining, transit & health insurance',
         ],
         [
           'Total Baseline Living Budget (Retired Couple)',
           `$${coupleMo.toLocaleString('en-US')} (${toLocalStr(coupleMo)})`,
           `$${(coupleMo * 12).toLocaleString('en-US')} / yr`,
-          reviewPlans[country.id]?'Two adults sharing housing. Health reserves are not insurance quotes.':'Shared 1-2 bedroom residence with combined household groceries, dining & insurance',
+          M||reviewPlans[country.id]?'Two adults sharing housing. Health reserves are not insurance quotes.':'Shared 1-2 bedroom residence with combined household groceries, dining & insurance',
         ],
         [
           'Central rent scenario (50 m2)',
@@ -2725,14 +2740,14 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     // Annual Periodic & One-Time Overheads Table (from AnnualRetirementBudgetCalculator)
-    const annualFlightsSingle = country.region === 'Americas' ? 850 : 1400;
-    const annualFlightsCouple = annualFlightsSingle * 2;
-    const annualVisaLegalSingle = 450;
-    const annualVisaLegalCouple = 800;
-    const annualSetupSingle = 1200;
-    const annualSetupCouple = 1800;
-    const annualMedBufferSingle = 600;
-    const annualMedBufferCouple = 1100;
+    const annualFlightsSingle = M?M.single.periodic[0]:country.region === 'Americas' ? 850 : 1400;
+    const annualFlightsCouple = M?M.couple.periodic[0]:annualFlightsSingle * 2;
+    const annualVisaLegalSingle = M?M.single.periodic[1]:450;
+    const annualVisaLegalCouple = M?M.couple.periodic[1]:800;
+    const annualSetupSingle = M?M.single.periodic[3]+M.single.margin:1200;
+    const annualSetupCouple = M?M.couple.periodic[3]+M.couple.margin:1800;
+    const annualMedBufferSingle = M?M.single.periodic[2]:600;
+    const annualMedBufferCouple = M?M.couple.periodic[2]:1100;
     const totalOverheadsSingle =
       annualFlightsSingle + annualVisaLegalSingle + annualSetupSingle + annualMedBufferSingle;
     const totalOverheadsCouple =
@@ -2761,10 +2776,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           'Biometric residency card renewals, apostilles, and dual-country tax filings.',
         ],
         [
-          '3. Home Furnishing, Appliances & Tech Replacement',
+          M?'3. Contingency and optional planning margin':'3. Home Furnishing, Appliances & Tech Replacement',
           `$${annualSetupSingle.toLocaleString('en-US')} / yr`,
           `$${annualSetupCouple.toLocaleString('en-US')} / yr`,
-          'Amortized household setup, dehumidifiers/air purifiers, laptops, and home upkeep.',
+          M?'Planning buffer included in the headline. Not a market quote.':'Amortized household setup, dehumidifiers/air purifiers, laptops, and home upkeep.',
         ],
         [
           '4. Out-of-Pocket Dental, Vision & Deductible Buffer',
@@ -2793,8 +2808,8 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
     currentY = (doc as any).lastAutoTable.finalY + 5;
 
     // Complete Budget & FIRE Reconciliation Bridge (ties Cover/Ch 07 baseline to realistic burn, SWR, setup & cash reserve)
-    const coreSingleMo = col.monthlyBudgetSingleUSD;
-    const coreCoupleMo = col.monthlyBudgetCoupleUSD;
+    const coreSingleMo = M?M.single.core:col.monthlyBudgetSingleUSD;
+    const coreCoupleMo = M?M.couple.core:col.monthlyBudgetCoupleUSD;
     const periodicSingleMo = Math.round(totalOverheadsSingle / 12);
     const periodicCoupleMo = Math.round(totalOverheadsCouple / 12);
     const totalRealisticSingleMo = coreSingleMo + periodicSingleMo;
@@ -3169,10 +3184,10 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           ],
           [
             'Fully Loaded Target* (Core + Periodic, matches Cover)',
-            `$${Math.round((singleMo * 12 + coverPeriodicSingleYr) / 12).toLocaleString('en-US')}/mo ($${(singleMo * 12 + coverPeriodicSingleYr).toLocaleString('en-US')}/yr)`,
-            `4%: $${singleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round((singleMo * 12 + coverPeriodicSingleYr) / 0.035).toLocaleString('en-US')}`,
-            `$${Math.round((coupleMo * 12 + coverPeriodicCoupleYr) / 12).toLocaleString('en-US')}/mo ($${(coupleMo * 12 + coverPeriodicCoupleYr).toLocaleString('en-US')}/yr)`,
-            `4%: $${coupleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round((coupleMo * 12 + coverPeriodicCoupleYr) / 0.035).toLocaleString('en-US')}`,
+            `$${Math.round(((M?M.single.target:singleMo) * 12 + coverPeriodicSingleYr) / 12).toLocaleString('en-US')}/mo ($${((M?M.single.target:singleMo) * 12 + coverPeriodicSingleYr).toLocaleString('en-US')}/yr)`,
+            `4%: $${singleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round(((M?M.single.target:singleMo) * 12 + coverPeriodicSingleYr) / 0.035).toLocaleString('en-US')}`,
+            `$${Math.round(((M?M.couple.target:coupleMo) * 12 + coverPeriodicCoupleYr) / 12).toLocaleString('en-US')}/mo ($${((M?M.couple.target:coupleMo) * 12 + coverPeriodicCoupleYr).toLocaleString('en-US')}/yr)`,
+            `4%: $${coupleFireTarget.toLocaleString('en-US')}\n3.5%: $${Math.round(((M?M.couple.target:coupleMo) * 12 + coverPeriodicCoupleYr) / 0.035).toLocaleString('en-US')}`,
           ],
           [
             'Luxury / Fat FIRE Tier (1.50x Core)',

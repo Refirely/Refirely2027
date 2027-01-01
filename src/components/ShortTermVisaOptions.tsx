@@ -1,3 +1,5 @@
+import {meRoutes} from '../data/meRoutes'
+import me from '../data/meExplore.json';
 import {six} from '../data/sixReviews'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
@@ -40,7 +42,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
   const [selectedUseCase, setSelectedUseCase] = useState<string>('all');
 
   // Retrieve country short visas or fallback
-  const shortVisas: ShortTermVisaOption[] = SHORT_TERM_VISA_DATABASE[country.id] || [
+  const initialVisas: ShortTermVisaOption[] = SHORT_TERM_VISA_DATABASE[country.id] || [
     {
       id: `${country.id}-tourist`,
       name: `${country.name} Tourist & Scouting Entry Waiver`,
@@ -85,6 +87,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
     },
   ];
 
+  const shortVisas = country.id==='montenegro'?meRoutes():initialVisas
   const categories = [
     'All',
     'Tourist & Scouting Stay',
@@ -148,8 +151,8 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             {country.visa.retirementVisaName}
           </span>
           <span className="text-[11px] text-teal-800 font-mono font-bold mt-0.5 block">
-            {six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`)} · Tier{' '}
-            {country.visa.difficultyRating}/5
+            {country.id==='montenegro'?'By route':<>{six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`)} · Tier{' '}
+            {country.visa.difficultyRating}/5</>}
           </span>
         </div>
       </div>
@@ -201,7 +204,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
                   : 'bg-slate-100 text-slate-600 hover:text-indigo-950 hover:bg-indigo-50/70'
               }`}
             >
-              {cat}
+              {country.id==='montenegro' && cat==='Temporary Visitor (VLS)'?'Property residence':cat}
             </motion.button>
           ))}
         </div>
@@ -241,7 +244,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${theme.badge}`}
                   >
-                    {visa.category}
+                    {country.id==='montenegro' && visa.category==='Temporary Visitor (VLS)'?'Property residence':visa.category}
                   </span>
                   <span className="text-xs font-mono tabular-nums text-slate-600 font-bold">
                     {visa.estimatedCost}
@@ -358,7 +361,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
       <div className="p-4 bg-gradient-to-r from-slate-50 via-indigo-50/30 to-amber-50/40 border border-indigo-100 rounded-2xl flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.
+          {country.id==='montenegro'?me.cards['ME-010'].text:<><strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.</>}
         </p>
       </div>
     </div>

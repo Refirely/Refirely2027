@@ -382,7 +382,7 @@ const NAMED_BANKS_BY_COUNTRY: Record<string, { state: string; private1: string; 
   albania: { state: 'Posta Shqiptare Financial & Credins Bank (Systemic Domestic)', private1: 'Raiffeisen Bank Albania & BKT (Banka Kombëtare Tregtare)', private2: 'Intesa Sanpaolo Bank Albania & OTP Bank Albania', taxId: 'NID / Personal ID Number (Letërnjoftim)' },
   guatemala: { state: 'CHN (El Crédito Hipotecario Nacional — State Bank) & Banrural', private1: 'Banco Industrial (BI)', private2: 'BAC Credomatic Guatemala & Banco G&T Continental', taxId: 'NIT (Número de Identificación Tributaria)' },
   taiwan: { state: 'Bank of Taiwan (BOT), Mega Bank & First Commercial Bank', private1: 'CTBC Bank & Cathay United Bank', private2: 'E.SUN Bank, Taipei Fubon & HSBC Taiwan', taxId: 'ARC (Alien Resident Certificate) Unified ID No.' },
-  montenegro: { state: 'Poštanska Štedionica / IRF Montenegro', private1: 'CKB (Crnogorska Komercijalna Banka - OTP Group)', private2: 'NLB Banka Podgorica, Hipotekarna Banka & Erste', taxId: 'PIB / Boravak (Temporary Residence Permit ID)' },
+  montenegro: { state: 'Check the Central Bank register before selecting a bank', private1: 'CKB (Crnogorska Komercijalna Banka - OTP Group)', private2: 'NLB Banka Podgorica, Hipotekarna Banka & Erste', taxId: 'Confirm taxpayer identification requirements for your account' },
   bulgaria: { state: 'Bulgarian Development Bank & Bulgarian Posts Financial', private1: 'UniCredit Bulbank & DSK Bank (OTP Group)', private2: 'UBB (United Bulgarian Bank - KBC) & Eurobank (Postbank)', taxId: 'LNC (ЛНЧ — Foreigner Personal Number)' },
   hungary: { state: 'MBH Bank (State Stake) & Magyar Posta Financial', private1: 'OTP Bank (Hungary’s #1 Banking Group)', private2: 'K&H Bank (KBC), Erste Bank Hungary & UniCredit', taxId: 'Adóazonosító jel (Hungarian Tax ID)' },
   austria: { state: 'bank99 (Austrian Post Bank) & HYPO Landesbanken', private1: 'Erste Bank und Sparkassen (George English App)', private2: 'Raiffeisen Bank International & Bank Austria (UniCredit)', taxId: 'Steuernummer (Austrian Tax Number)' },
@@ -535,8 +535,8 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
               ? 'Full English App & Branches'
               : 'English in Expat Hubs / Partial App',
           multiCurrencyAccounts: `${country.currency} primary account + USD/EUR foreign currency accounts`,
-          atmAndWireHighlights: `Sovereign state-backed retail bank in ${country.capital} and regional hubs (${country.topCities[0]?.name || country.capital}); accepted for all official government visa deposits and municipal utility auto-pay.`,
-          bestForRetirees: `Best for state-guaranteed deposit safety and official ${country.visa.retirementVisaName} compliance letters.`,
+          atmAndWireHighlights: country.id==='montenegro'?'Check account eligibility, incoming wire costs, cash withdrawal charges and transfer limits in the current tariff.':`Sovereign state-backed retail bank in ${country.capital} and regional hubs (${country.topCities[0]?.name || country.capital}); accepted for all official government visa deposits and municipal utility auto-pay.`,
+          bestForRetirees: country.id==='montenegro'?'Verify deposit protection, pension transfer support and any statement required by the residence authority.':`Best for state-guaranteed deposit safety and official ${country.visa.retirementVisaName} compliance letters.`,
         },
         {
           name: namedBankFallback?.private1 || `Leading Commercial & Expat Bank (${country.capital} Tier-1)`,

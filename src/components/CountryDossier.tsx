@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import {updatePageSeo} from '../utils/seo'
 import {useCountryTopics} from './useCountryTopics'
 import {IrelandPanel} from './IrelandPanel';
@@ -107,7 +108,20 @@ const TOWN_CARD_ACCENTS = [
   },
 ];
 
-export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
+export const CountryDossier: React.FC<CountryDossierProps> = ({ country: original }) => {
+  const isME = original.id === 'montenegro'
+  const country = React.useMemo(()=>original.id !== 'montenegro' ? original : {...original,
+    overview:'Montenegro combines the Adriatic coast around Kotor, Tivat and Budva with an inland capital, Podgorica. Compare a twelve-month lease with a winter-only offer before choosing a base. Owning a home may support an application, but the property and applicant must qualify. Check the assessed value and permit conditions before paying a deposit.',
+    tagline:'Compare coastal and inland living, euro budgets and residence routes',
+    pros:['A choice of coastal communities and an inland capital','Euro-denominated household spending','Dedicated residence route for qualifying foreign remote workers'],
+    cons:['Seasonal leases may exclude summer occupancy','Foreign pension and health cover require separate checks','Long trips abroad can put temporary residence at risk'],
+    lifestyle:{...original.lifestyle,expatCommunitySize:'Check locally',healthcareSummary:'Plan routine care and urgent transport separately.',publicHealthcareAccess:'Verify eligibility with the health fund before relying on public coverage.'},
+    visa:{...original.visa,
+    retirementVisaName:'Temporary residence for qualifying property owners in Montenegro',
+    pathwayToPR:me.cards['ME-006'].text,
+    keyRequirements:[me.cards['ME-002'].text,me.cards['ME-004'].text],
+    taxStatus:me.cards['ME-011'].text}},[original])
+
   const {
     setCurrentView,
     navigateToDossierPdf,
@@ -746,7 +760,18 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
             <ResidenceNotes id={country.id} tab={activeTab} />
             {topic.section}
             {/* TAB 1: OVERVIEW & HIGHLIGHTS */}
-            {country.id==='ireland' ? <><IrelandPanel section={activeTab}/>{activeTab==='cost' && <AnnualRetirementBudgetCalculator country={country} onNavigateToHealthcare={()=>setActiveTab('healthcare')}/>}</> : <>
+            {isME && <div data-me-review className="space-y-3 mb-5">
+  <p className="text-sm font-bold text-amber-900">Planning note · Scores and unsourced cost ranges are illustrative. Use the linked guidance for eligibility and current conditions. ECB 31 Dec 2026 · €1 = US${me.fx}</p>
+  {me.notes[activeTab as keyof typeof me.notes]?.map(id=>{
+    const item=me.cards[id as keyof typeof me.cards]
+    return <details key={id} className="rounded-2xl border border-teal-200 bg-teal-50 p-4 text-sm text-slate-800">
+      <summary className="cursor-pointer font-bold text-teal-900">{item.title}</summary>
+      <p className="my-3 leading-relaxed">{item.text}</p>
+      {item.refs.map((href,i)=><a className="underline mr-4" href={href} target="_blank" rel="noopener noreferrer" key={href}>{new URL(href).hostname} [{i+1}]</a>)}
+    </details>
+  })}
+</div>}
+{country.id==='ireland' ? <><IrelandPanel section={activeTab}/>{activeTab==='cost' && <AnnualRetirementBudgetCalculator country={country} onNavigateToHealthcare={()=>setActiveTab('healthcare')}/>}</> : <>
             {activeTab === 'overview' && (
               <div className="space-y-8">
                 {/* India -> Thailand Corridor: Founding Thailand Insider Banner & Mentor Directory */}
@@ -942,13 +967,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-emerald-400 to-teal-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">
-                        {edition?'Police':indicator?.homicideRate?(country.id==='indonesia'?'Homicides / 100k · 2022':country.id==='vietnam'?'Homicides / 100k':'Homicides / 100k · 2023'):'Safety Index'}
+                        {isME?'Safety Index':edition?'Police':indicator?.homicideRate?(country.id==='indonesia'?'Homicides / 100k · 2022':country.id==='vietnam'?'Homicides / 100k':'Homicides / 100k · 2023'):'Safety Index'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-emerald-950 mt-1">
-                        {edition?edition.police:indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
+                        {isME?'Local risks':edition?edition.police:indicator?.homicideRate ?? country.lifestyle.safetyScore+'/100'}
                       </div>
                       <span className="text-[11px] text-emerald-700/80 font-medium mt-0.5 block">
-                        {edition?'Local emergency line':'Global Peace metric'}
+                        {isME?'Plan a safe return after dark':edition?'Local emergency line':'Global Peace metric'}
                       </span>
                     </motion.div>
 
@@ -959,13 +984,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     >
                       <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-500" />
                       <span className="text-[11px] font-bold uppercase tracking-wider text-indigo-800 block">
-                        {edition?'Ambulance':indicator?.healthShare?'Walkability':'Walkability Score'}
+                        {isME?'Walkability Score':edition?'Ambulance':indicator?.healthShare?'Walkability':'Walkability Score'}
                       </span>
                       <div className="font-mono tabular-nums text-2xl font-extrabold text-indigo-950 mt-1">
-                        {edition?edition.emergency:indicator?.healthShare?'Check locally':country.lifestyle.walkabilityScore+'/100'}
+                        {isME?'Route check':edition?edition.emergency:indicator?.healthShare?'Check locally':country.lifestyle.walkabilityScore+'/100'}
                       </div>
                       <span className="text-[11px] text-indigo-700/80 font-medium mt-0.5 block">
-                        {edition?'Medical emergency':'Town center accessibility'}
+                        {isME?'Test slopes and step-free access':edition?'Medical emergency':'Town center accessibility'}
                       </span>
                     </motion.div>
 
@@ -985,7 +1010,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         {country.lifestyle.expatCommunitySize}
                       </div>
                       <span className="text-[11px] text-violet-700/80 font-medium mt-0.5 block">
-                        Active resident base
+                        {isME?'No verified count':'Active resident base'}
                       </span>
                     </motion.div>
 
@@ -1002,12 +1027,16 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         className="text-sm sm:text-base font-extrabold text-amber-950 mt-1.5 truncate"
                         title={country.visa.taxStatus}
                       >
-                        Special Expat Regime
+                        {isME?'Income specific':'Special Expat Regime'}
                       </div>
                       <span className="text-[11px] text-amber-700/80 font-medium mt-0.5 block">
-                        Favorable treaties
+                        {isME?'Check treaty scope':'Favorable treaties'}
                       </span>
                     </motion.div>
+                    {isME && <div className="col-span-full rounded-2xl bg-slate-50 p-4 text-sm leading-relaxed text-slate-700">
+                      <p><strong>Personal safety.</strong> {me.cards['ME-018'].text}</p>
+                      <p className="mt-2"><strong>Walking your daily route.</strong> Try the walk from a potential home to the nearest grocer, pharmacy and bus stop. Check pavements, kerbs, gradients and lighting on the return trip. In Kotor, test the route with luggage before signing a lease. Compare the journey in daylight and after dark with a companion. These checks depend on your address and mobility needs.</p>
+                    </div>}
                   </div>
                   )}
                 </div>
@@ -1499,7 +1528,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                       <p className="text-xs text-slate-500 mt-1">
                         Permitted to work locally:{' '}
                         <strong className="text-slate-800">
-                          {edition ? 'Depends on the permit and activity' : currentPersona === 'nomad'
+                          {isME ? 'Check separate local work authorisation' : edition ? 'Depends on the permit and activity' : currentPersona === 'nomad'
                             ? 'Yes — Remote employment & foreign clients fully permitted'
                             : country.visa.allowedToWork
                             ? 'Yes (Remote / Investment)'
@@ -1511,13 +1540,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     <div className="flex items-center gap-4 bg-gradient-to-r from-emerald-50/80 via-indigo-50/50 to-amber-50/70 border border-indigo-200/80 rounded-2xl p-3.5 shrink-0 shadow-2xs">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
-                          {edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
+                          {isME?(currentPersona==='nomad'?'Remote earnings test':'Financial evidence'):edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-emerald-950">
-                          {currentPersona === 'nomad'
+                          {isME ? (currentPersona==='nomad'?'Prior-year earnings':'Means of support and property evidence') : currentPersona === 'nomad'
                             ? edition?'Remote work':incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
                              : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString()}`}
-                          {!researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
+                          {!isME && !researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
                         </span>
                       </div>
                       <div className="w-px h-8 bg-indigo-200/80" />
@@ -1526,7 +1555,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                           {currentPersona === 'nomad' ? 'Stay Duration' : 'Processing Time'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-indigo-950">
-                          {edition || (country.id in corrections && currentPersona !== "nomad") ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
+                          {isME ? (currentPersona==='nomad'?'Up to 2 years':'40 days from complete filing') : edition || (country.id in corrections && currentPersona !== "nomad") ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
                         </span>
                       </div>
                     </div>
@@ -1544,7 +1573,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                             {currentPersona === 'nomad' ? 'Remote Status & Stay Longevity' : 'Path to Permanent Residency & Citizenship'}
                           </span>
                           <p className="text-xs sm:text-sm font-bold text-slate-800 mt-0.5 leading-relaxed">
-                            {currentPersona === 'nomad'
+                            {isME ? country.visa.pathwayToPR : currentPersona === 'nomad'
                               ? nomadProfile.remoteWorkVisaDetails
                               : country.visa.pathwayToPR}
                           </p>
@@ -1566,7 +1595,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                     {currentPersona === 'nomad' ? 'Remote Worker & Nomad Checklist' : 'Key Qualification Requirements'}
                   </h3>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {(edition ? country.visa.keyRequirements : currentPersona === 'nomad'
+                    {(isME && currentPersona==='nomad' ? [me.cards['ME-003'].text,me.cards['ME-004'].text] : edition ? country.visa.keyRequirements : currentPersona === 'nomad'
                       ? [
                           'Valid passport with minimum 6 months validity beyond intended stay',
                           incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD > 0
@@ -1614,7 +1643,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country }) => {
                         {currentPersona === 'nomad' ? 'Digital Nomad Tax Exemption / Status:' : 'Fiscal Status & Treaties:'}
                       </strong>
                       <p className="pl-2">
-                        {currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
+                        {isME ? country.visa.taxStatus : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
                       </p>
                     </div>
                   </div>

@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import { INITIAL_COUNTRIES } from './countries';
 import { getCountryNomadProfile } from './countryNomadProfiles';
@@ -1522,6 +1523,10 @@ function buildPurposeGuidance(
     ? INITIAL_COUNTRIES.find(c => c.id === dest.refirelyCountryId)
     : undefined;
 
+  if(refirelyCountry?.id==='montenegro' && ['retirement','digital_nomad'].includes(purpose)){
+    const row=me.cards[purpose==='retirement'?'ME-002':'ME-003']
+    return {label:row.title,summary:row.text,actionItems:[me.cards['ME-004'].text]}
+  }
   if(refirelyCountry?.id==='ireland' && ['retirement','digital_nomad'].includes(purpose)){
  const p=ie.tabs.visa.pages[purpose==='retirement'?2:3]
  return {label:p[0],summary:p[1],actionItems:[p[2]]}

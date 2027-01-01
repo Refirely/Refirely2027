@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {six,scenario} from './sixReviews'
 import { spainNomad, spainMonthly } from './spainCosts';
@@ -1051,6 +1052,7 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
  */
 export function getCountryNomadProfile(country: Country): CountryNomadProfile {
  const value=originalgetCountryNomadProfile(country)
+ if(country.id==='montenegro') return {...value,remoteWorkVisaDetails:me.cards['ME-003'].text,remoteWorkVisaName:'Digital nomad residence',remoteWorkVisaStay:'Up to two years, subject to approval',remoteWorkVisaIncomeUSD:0}
  const r=six[country.id]
  if(!r)return value
  const b=scenario(country.id)

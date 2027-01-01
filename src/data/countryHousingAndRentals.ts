@@ -1099,7 +1099,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
   // Market trends
   const marketTrends: RentalMarketTrends = overlay.marketTrends || {
     marketVelocity: country.costOfLiving.rent1BedCenterUSD > 1200 ? 'Hot Demand / Rapid Turnaround' : 'Balanced & Stable',
-    yearOverYearRentChange: country.costOfLiving.rent1BedCenterUSD > 1200 ? '+4.2% YoY' : '+1.9% YoY',
+    yearOverYearRentChange: country.id==='montenegro'?'Comparable annual series unavailable':country.costOfLiving.rent1BedCenterUSD > 1200 ? '+4.2% YoY' : '+1.9% YoY',
     inventoryAvailability: country.costOfLiving.rent1BedCenterUSD > 1200 ? 'Moderate (30-45 days)' : 'Abundant (> 60 days)',
     keyNomadOrTourismPressure: `Rental demand in ${country.capital} is concentrated in central walkable districts, with seasonal peaks during pleasant weather months (${country.climate.bestMonths}).`,
     outlookSummary: `Steady rental market for long-term expat retirees. Excellent inventory is accessible outside the hyper-central tourist core, saving up to 30–45% on monthly rent.`,

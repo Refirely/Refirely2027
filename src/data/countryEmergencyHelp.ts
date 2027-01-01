@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import fiveEditions from '../data/fiveEditions.json'
 import { Country } from '../types';
 import { getCountryHealthcareProfile } from './countryHealthcare';
@@ -9,7 +10,7 @@ export type EnglishOperatorStatus =
   | 'Local Language Primary — Use Tourist Line / Hotel';
 
 export interface EmergencyHelplineItem {
-  service: 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Tourist Assistance' | 'Women & Crisis Helpline';
+  service: 'General emergency' | 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Tourist Assistance' | 'Women & Crisis Helpline';
   number: string;
   englishSupport: string;
   notes: string;
@@ -880,6 +881,17 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
       ],
       dialing:{internationalDialCode:edition.code,fromLocalMobile:'Use the short number directly.',fromLocalLandline:'If calling from a hotel, ask reception for an outside line.',fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',voipAndNoSimWarning:'Use the phone dialler. Do not rely on messaging apps for emergency calls.'}
     }
+  }
+  if(country.id==='montenegro') return {
+    countryId:country.id,countryName:country.name,englishStatus:'Language availability varies',
+    englishOverview:me.cards['ME-019'].text,
+    helplines:[
+      {service:'General emergency',number:'112',englishSupport:'English supported',notes:'Visitors and residents can call 112 in an emergency, including when several services are needed. Ask for English if needed. For routine travel questions, use your accommodation or tourist information office.'},
+      {service:'Police',number:'122',englishSupport:'Language availability varies',notes:'Report immediate danger or a crime. For a missing passport ask for the report reference.'},
+      {service:'Fire Brigade',number:'123',englishSupport:'Language availability varies',notes:'Give the address, access point and any known hazards. Call from a safe place.'},
+      {service:'Ambulance & Medical ER',number:'124',englishSupport:'Language availability varies',notes:'Give the municipality, street and nearest landmark first. Describe what happened, how many people need help and whether they are conscious and breathing. If you are in a hotel, give the room and entrance. Ask someone to meet the ambulance if safe. Stay on the line and follow the dispatcher’s instructions.'},
+    ],
+    dialing:{internationalDialCode:'+382',fromLocalMobile:'Dial the local short number directly without a country prefix. If a call disconnects, call again and repeat your location first. Save the written address of your accommodation and a nearby landmark on your phone before setting out.',fromLocalLandline:'Check whether a hotel or office phone needs an outside line.',fromInternationalRoaming:'If your roaming phone cannot connect, ask someone nearby to call from a local phone immediately. Give the caller your location and the type of help needed.',voipAndNoSimWarning:'Use the phone dialler. Do not count on a messaging app to reach dispatch.'}
   }
   // US State Department Paraguay travel advisory and UK FCDO Chile getting help.
   // Keep Paraguay medical and fire references informational until local coverage is confirmed.

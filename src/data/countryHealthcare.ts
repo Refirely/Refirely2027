@@ -244,12 +244,12 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
   }
 
   // Wait times based on region & healthcare score
-  const gpWaitTimePrivate =
+  const gpWaitTimePrivate = country.id==='montenegro'?'Confirm the next appointment directly with the clinic. Ask whether the quoted fee covers tests or a follow-up.':
     score >= 82
       ? 'Often within 24–72 hours via private clinic booking (subject to city, clinic & demand; not a universal guarantee)'
       : 'Typically 1 to 4 business days in major cities (varies by clinic and specialty)';
 
-  const specialistWaitTimePrivate =
+  const specialistWaitTimePrivate = country.id==='montenegro'?'Ask whether a referral is needed and check the next available appointment for your specialty.':
     score >= 85
       ? 'Often several days to 2 weeks in private outpatient centers (varies by specialty & city)'
       : '1 to 3 weeks in private hospital outpatient centers (varies by specialty)';
@@ -261,7 +261,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     : 'Public social security clinics (e.g., Caja/IMSS/SUS) often have 3–8 week waits for specialists and 3–9 month queues for elective procedures; retirees use private clinics for immediate consultations and public coverage for catastrophic/chronic care.';
 
   // English speaking medical staff note
-  const englishSpeakingStaff =
+  const englishSpeakingStaff = country.id==='montenegro'?'Check the language of the consultation when booking. Arrange an interpreter if needed and bring a translated medication list.':
     country.lifestyle.englishProficiency === 'Very High' || country.lifestyle.englishProficiency === 'High'
       ? `English is commonly spoken at major private hospitals and international patient desks in ${country.name}'s expat hubs, though fluency is not guaranteed across all public hospitals or clinics—bring a bilingual helper or translation app for public appointments.`
       : `In ${country.capital} and expat hubs like ${country.topCities[0]?.name || country.capital}, private hospital doctors and international patient coordinators often speak English. In public clinics and rural pharmacies, staff primarily speak ${country.language}, so a translation app or bilingual clinic desk is recommended.`;

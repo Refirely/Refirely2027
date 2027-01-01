@@ -89,10 +89,10 @@ export const CountryRadarComparison: React.FC<CountryRadarComparisonProps> = ({ 
             Multi-Axis Telemetry
           </span>
           <h3 className="text-lg sm:text-xl font-extrabold bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-900 bg-clip-text text-transparent">
-            Empirical Benchmark: {country.name} vs. Global Average
+            {country.id==='montenegro'?'Planning comparison · Montenegro':<>Empirical Benchmark: {country.name} vs. Global Average</>}
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Six-axis comparative radar analyzing cost of living, climate, healthcare, safety, and infrastructure against international averages.
+            {country.id==='montenegro'?'These legacy scores are illustrative and have no verified national ranking. Check each assumption against your own circumstances. For a coastal home, compare a year-round lease with peak-season rents and walk the route to your nearest clinic. For residence, check the actual permit requirements before comparing destinations.':'Six-axis comparative radar analyzing cost of living, climate, healthcare, safety, and infrastructure against international averages.'}
           </p>
         </div>
       </div>

@@ -125,7 +125,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Housing, Neighborhood Rents &amp; Tenancy Legalities
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
-              Rental housing accounts for 45%–65% of your overseas monthly budget. Here is the verified breakdown of neighborhood rental costs in {country.capital} and key expat hubs, broker fee customs, tenant contract protections, safe zones, and places to exercise caution.
+              {country.id==='montenegro'?'Compare annual leases with seasonal offers. The figures below are planning examples. Check utilities, deposit terms, lease registration, agent fees and occupancy through summer before committing. Ask for a written twelve-month price and a list of excluded bills. Compare the total for the year, including any move required in peak season.':<>Rental housing accounts for 45%–65% of your overseas monthly budget. Here is the verified breakdown of neighborhood rental costs in {country.capital} and key expat hubs, broker fee customs, tenant contract protections, safe zones, and places to exercise caution.</>}
             </p>
           </div>
 
@@ -136,7 +136,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               <span>Market Trend: {housing.marketTrends.yearOverYearRentChange}</span>
             </div>
             <div className="text-xs text-slate-500 font-medium">
-              Velocity: <strong className="text-slate-800">{housing.marketTrends.marketVelocity}</strong>
+              Velocity: <strong className="text-slate-800">{country.id==='montenegro'?'No verified time-to-let data':housing.marketTrends.marketVelocity}</strong>
             </div>
           </div>
         </div>

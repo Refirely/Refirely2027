@@ -1,3 +1,4 @@
+import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {six} from '../data/sixReviews'
 import React from 'react';
@@ -26,6 +27,10 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
   // Country specific structured visa rules
   const getVisaSpecifications = (c: Country): VisaDetailRow[] => {
     // 1. Age Eligibility
+    if(c.id==='montenegro') return (['ME-002','ME-003','ME-004','ME-005','ME-006','ME-020'] as const).map(key=>{
+    const row=me.cards[key]
+    return {category:row.title,icon:<FileText/>,detail:'Check by route',requirement:row.text,notes:row.refs[0]}
+    })
     if (c.id==='ireland') return [0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>({category:ie.tabs.visa.pages[i][0],icon:<FileText/>,detail:'Check by route',requirement:ie.tabs.visa.pages[i][1],notes:'Verify with ISD before applying.'}))
     const ageReq = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
       c.id === 'thailand'
@@ -273,14 +278,14 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
           <div className="text-right">
             <span className="text-[10px] text-indigo-700 uppercase tracking-wider block font-bold">Processing Time</span>
             <span className="font-mono tabular-nums text-sm font-extrabold text-slate-900">
-              ~{country.visa.processingMonths} Months
+              {country.id==='montenegro'?'By route':'~'+country.visa.processingMonths+' Months'}
             </span>
           </div>
           <div className="w-px h-7 bg-indigo-100" />
           <div className="text-right">
             <span className="text-[10px] text-teal-700 uppercase tracking-wider block font-bold">Difficulty Level</span>
             <span className="font-mono tabular-nums text-sm font-extrabold text-teal-800">
-              Tier {country.visa.difficultyRating} / 5
+              {country.id==='montenegro'?'Individual review':'Tier '+country.visa.difficultyRating+' / 5'}
             </span>
           </div>
         </div>

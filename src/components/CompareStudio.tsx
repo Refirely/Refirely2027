@@ -1,6 +1,7 @@
 import {life,sexRatio} from '../data/lifestyle'
 import {six} from '../data/sixReviews'
 import {GuideLink} from './GuideLink'
+import me from '../data/meExplore.json';
 import React, { useState, useMemo, useEffect } from 'react';
 import { CommerceContext } from './CommerceContext';
 import { useApp } from '../context/AppContext';
@@ -1044,7 +1045,7 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Retirement Visa Name</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-medium text-slate-800">
-                        {m.country.visa.retirementVisaName}
+                        {m.country.id==='montenegro'?me.route:m.country.visa.retirementVisaName}
                       </td>
                     ))}
                   </tr>
@@ -1054,7 +1055,7 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          {m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
+                          {m.country.id==='montenegro'?me.floor:m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">
@@ -1069,7 +1070,7 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Processing &amp; Consular Difficulty</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                        {m.country.id==='ireland'?'Stamp 0 application average 4 months. Timing varies.':<>~{m.country.visa.processingMonths} months
+                        {m.country.id==='montenegro'?me.timing:m.country.id==='ireland'?'Stamp 0 application average 4 months. Timing varies.':<>~{m.country.visa.processingMonths} months
                         <span className="block text-[10px] font-sans font-semibold text-slate-500">
                           Difficulty: {m.country.visa.difficultyRating} / 5
                         </span></>}
@@ -1188,7 +1189,7 @@ export const CompareStudio: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Primary Emergency Numbers</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 leading-snug">{m.country.id==='ireland' ? '112 or 999' : <>
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">{m.country.id==='montenegro'?me.emergency:m.country.id==='ireland' ? '112 or 999' : <>
                         <span className="font-mono font-bold text-rose-700 block">
                           {m.healthcare.emergencyServices.emergencyNumberPrimary}
                         </span>

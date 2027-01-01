@@ -7,7 +7,7 @@ class Shell(unittest.TestCase):
             original=b'<title>Keep</title>'+s.script+styles+b'<aside>Keep</aside>'
             result=s.prepare(path,original,s.digest(original))
             self.assertEqual(result.replace(s.new_js,s.old_js).replace(s.new_css,s.old_css),original)
-            self.assertEqual(result,original.replace(s.old_js,s.new_js))
+            self.assertEqual(result,original.replace(s.old_js,s.new_js).replace(s.old_css,s.new_css))
             self.assertNotIn(s.old_js,result)
             with self.assertRaises(ValueError):s.prepare(path,original,'stale')
     def test_rejects_unknown(self):

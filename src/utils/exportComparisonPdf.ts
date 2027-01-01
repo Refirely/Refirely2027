@@ -1,3 +1,5 @@
+import {meRoutes} from '../data/meRoutes'
+import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {six} from '../data/sixReviews'
 import { jsPDF } from 'jspdf';
@@ -92,7 +94,7 @@ export interface CountryComparisonMetrics {
 }
 
 function getShortVisasForCountry(countryId: string) {
-  return SHORT_TERM_VISA_DATABASE[countryId] || [];
+  return countryId==='montenegro'?meRoutes():SHORT_TERM_VISA_DATABASE[countryId] || [];
 }
 
 /**
@@ -100,10 +102,11 @@ function getShortVisasForCountry(countryId: string) {
  * so web table metrics and PDF values never diverge.
  */
 export function getCountryComparisonMetrics(country: Country): CountryComparisonMetrics {
-  const periodicSingleYr = country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
-  const periodicCoupleYr = country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
-  const coreSingleMo = country.id==='ireland'?ie.model.single.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetSingleUSD;
-  const coreCoupleMo = country.id==='ireland'?ie.model.couple.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetCoupleUSD;
+  const local = country.id==='montenegro' ? me.planning : undefined
+  const periodicSingleYr = local ? (local.single.target-local.single.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
+  const periodicCoupleYr = local ? (local.couple.target-local.couple.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
+  const coreSingleMo = local ? local.single.core : country.id==='ireland'?ie.model.single.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetSingleUSD;
+  const coreCoupleMo = local ? local.couple.core : country.id==='ireland'?ie.model.couple.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetCoupleUSD;
   const coreSingleYr = coreSingleMo * 12;
   const coreCoupleYr = coreCoupleMo * 12;
   const loadedSingleYr = coreSingleYr + periodicSingleYr;
@@ -154,7 +157,7 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     ? `${country.visa.pathwayToPR} (confirm Lei Orgânica n.º 1/2026 transitional rules with a PT lawyer)`
     : country.visa.pathwayToPR;
 
-  const visaIncomeDisplay = country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
+  const visaIncomeDisplay = local ? me.floor : country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
     ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo floor (EUR 920 baseline; consulates may require higher buffers)`
     : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`);
 
@@ -193,9 +196,9 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     emergency: getCountryEmergencyHelpProfile(country),
     nomad: getCountryNomadProfile(country),
     shortTermVisas: getShortVisasForCountry(country.id),
-    workRightsSummary,
-    taxSummaryNote,
-    prPathwayDisplay,
+    workRightsSummary:local?"Check separate local work authorisation":workRightsSummary,
+    taxSummaryNote:local?"Check pension type, source and treaty":taxSummaryNote,
+    prPathwayDisplay:local?"Five-year ordinary test. Confirm qualifying periods and absences.":prPathwayDisplay,
     topHubsSummary,
     visaIncomeDisplay,
   };
@@ -229,7 +232,8 @@ export function computeComparisonWinners(metrics: CountryComparisonMetrics[]): C
   const healthIdx = pickMax(m => m.country.lifestyle.healthcareScore);
   const safetyIdx = pickMax(m => m.country.lifestyle.safetyScore);
   const sunIdx = pickMax(m => m.country.climate.annualSunnyDays);
-  const visaIdx = pickMin(m => m.country.visa.minimumIncomeUSD);
+  const meIndex=metrics.findIndex(m=>m.country.id==='montenegro')
+  const visaIdx = meIndex>=0 ? meIndex : pickMin(m => m.country.visa.minimumIncomeUSD);
 
   return [
     {
@@ -257,9 +261,9 @@ export function computeComparisonWinners(metrics: CountryComparisonMetrics[]): C
       slotIndex: sunIdx,
     },
     {
-      label: metrics.some(m=>six[m.country.id])?'RESIDENCE CHECK':'LOWEST VISA FLOOR',
+      label: meIndex>=0?'RESIDENCE CHECK':metrics.some(m=>six[m.country.id])?'RESIDENCE CHECK':'LOWEST VISA FLOOR',
       countryName: metrics[visaIdx].country.name,
-      value: metrics[visaIdx].country.id==='ireland'?'Individual annual test':six[metrics[visaIdx].country.id]?.visa ?? `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
+      value: meIndex>=0?me.floor:metrics[visaIdx].country.id==='ireland'?'Individual annual test':six[metrics[visaIdx].country.id]?.visa ?? `$${metrics[visaIdx].country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`,
       slotIndex: visaIdx,
     },
   ];
@@ -668,7 +672,8 @@ function renderVisaAndHealthMiniStrip(metrics: CountryComparisonMetrics[]): Rend
     ctx.font = '9.2px system-ui, sans-serif';
     ctx.fillText(p.sub, px + 14, 41);
 
-    const maxV = Math.max(1, ...metrics.map(m => p.valFn(m)));
+    const skip=(m:CountryComparisonMetrics)=>m.country.id==='montenegro' && pIdx<2
+    const maxV = Math.max(1, ...metrics.map(m => skip(m)?0:p.valFn(m)));
     const rowGap = (h - 68) / Math.max(1, metrics.length);
 
     metrics.forEach((m, mIdx) => {
@@ -682,6 +687,7 @@ function renderVisaAndHealthMiniStrip(metrics: CountryComparisonMetrics[]): Rend
       const cname = m.country.name.length > 13 ? `${m.country.name.slice(0, 12)}..` : m.country.name;
       ctx.fillText(cname, px + 14, ry + 8);
 
+      if(skip(m)){ctx.fillText('Check permit',px+98,ry+8);return}
       const barX = px + 98;
       const barMaxW = pw - 164;
       roundRect(ctx, barX, ry, barMaxW, 10, 4);
@@ -1239,7 +1245,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
     { t: 'LOADED MONTHLY SPREAD', v: `${fmtUsd(minBudget)} - ${fmtUsd(maxBudget)} / mo`, d: metrics.length > 1 ? `Gap of ${fmtUsd(maxBudget - minBudget)}/mo (${fmtUsd((maxBudget - minBudget) * 12)}/yr)` : 'Single loaded baseline' },
     { t: '4.0% FIRE NEST EGG RANGE', v: `${fmtCompactUsd(minFire)} - ${fmtCompactUsd(maxFire)}`, d: 'Planning assumption (not guaranteed)' },
     { t: 'SUNSHINE SPREAD', v: `${minSun} - ${maxSun} days / yr`, d: metrics.length > 1 ? `${maxSun - minSun} sunny-day swing annually` : 'Annual clear-sky estimate' },
-    { t: 'VISA INCOME FLOOR RANGE', v: `${fmtUsd(minVisa)} - ${fmtUsd(maxVisa)} / mo`, d: 'Verify consulate buffers & dependants' },
+    metrics.some(m=>m.country.id==='montenegro') ? {t:'VISA INCOME',v:'Route specific',d:'Check each permit separately'} : { t: 'VISA INCOME FLOOR RANGE', v: `${fmtUsd(minVisa)} - ${fmtUsd(maxVisa)} / mo`, d: 'Verify consulate buffers & dependants' },
   ];
   const tkW = (contentW - 10) / 4;
   takeaways.forEach((tk, i) => {
@@ -1398,9 +1404,9 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
     head: buildCountryHead('Visa / Healthcare / Emergency'),
     body: [
       sectionRow('VISA, WORK RIGHTS, PR PATHWAYS & TAX TREATMENT', colSpanAll, VIOLET_LIGHT, [76, 29, 149]),
-      ['Primary Retirement / Passive Visa', ...metrics.map(m => cleanText(m.country.visa.retirementVisaName))],
+      ['Primary Retirement / Passive Visa', ...metrics.map(m => m.country.id==='montenegro'?me.route:cleanText(m.country.visa.retirementVisaName))],
       ['Min. Monthly Income Baseline', ...metrics.map(m => cleanText(m.visaIncomeDisplay))],
-      ['Processing Timeline & Difficulty', ...metrics.map(m => m.country.id==='ireland' ? 'Stamp 0 application average 4 months. Timing varies.' : `~${m.country.visa.processingMonths} mo  •  Difficulty ${m.country.visa.difficultyRating}/5`)],
+      ['Processing Timeline & Difficulty', ...metrics.map(m => m.country.id==='montenegro'?me.timing:m.country.id==='ireland' ? 'Stamp 0 application average 4 months. Timing varies.' : `~${m.country.visa.processingMonths} mo  •  Difficulty ${m.country.visa.difficultyRating}/5`)],
       ['Work Rights Nuance', ...metrics.map(m => cleanText(m.workRightsSummary))],
       ['Pathway to PR / Citizenship', ...metrics.map(m => cleanText(m.prPathwayDisplay))],
       ['Tax Treatment on Foreign Pension', ...metrics.map(m => cleanText(m.taxSummaryNote))],
@@ -1423,7 +1429,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       ['Public Healthcare Access', ...metrics.map(m => m.country.id==='ireland' ? 'Verify HSE eligibility and private cover' : cleanText(m.country.lifestyle.publicHealthcareAccess))],
       ['Private Health Insurance Est.', ...metrics.map(m => m.country.id==='ireland' ? 'US$180 solo reserve, not a premium' : `~${fmtUsd(m.country.costOfLiving.healthcareMonthlyUSD)} / mo (age ~55-65 est.)`)],
       ['Routine Care Ease & Private GP Wait', ...metrics.map(m => m.country.id==='ireland' ? 'Check current intake with the practice' : cleanText(`${m.healthcare.routineCare.easeScore}/100  •  ${m.healthcare.routineCare.gpWaitTimePrivate}`))],
-      ['Primary Emergency Dial Numbers', ...metrics.map(m => m.country.id==='ireland' ? '112 or 999' : cleanText(`${m.healthcare.emergencyServices.emergencyNumberPrimary} — ${m.emergency.englishStatus}`))],
+      ['Primary Emergency Dial Numbers', ...metrics.map(m => m.country.id==='montenegro'?me.emergency:m.country.id==='ireland' ? '112 or 999' : cleanText(`${m.healthcare.emergencyServices.emergencyNumberPrimary} — ${m.emergency.englishStatus}`))],
       ['Emergency Response Reliability (Est.)', ...metrics.map(m => m.country.id==='ireland' ? 'No verified response score' : `${m.healthcare.emergencyServices.responseReliabilityScore}/100 (${cleanText(m.healthcare.emergencyServices.responseVerdict)})`)],
     ],
     columnStyles: colStyles,
