@@ -612,3 +612,6 @@ Member dashboard release 53084047217 published and verified Firebase f99e974f6e7
 Separate source review after verified library release f99e974f6e7d7b97. Checked the five previous entry digests and published asset hashes. Frozen build contains 157 assets. Local tests passed at 390, 768 and 1366 pixels for 14 tabs, 94 summaries, visual cards, budget switch, annual budget, comparison and FIRE. Read-only inventory request with no publication. Retain existing commerce and all non-app pages.
 
 Ireland inventory 53085026855 stopped before publication. Local review omitted VITE_INDIA_ACCESS=true. Verified the workflow configuration independently against unchanged source, reproducing the 157-asset GitHub digest 4c8444025e3d858eb35aef6c387d523fcf940b92730c785ec63d55635ecc8286. Apply the same setting locally and reject mismatches before the protected approval. All 22 release tests and the negative setting test passed. Baseline f99e974f6e7d7b97 unchanged.
+
+## Ireland Explore redesign | exact verification pending
+Inventory run 53088256644 passed on f99e974f6e7d7b97. Pin 157 build assets and the HTML inventory for shared entry replacement on 1,494 application pages plus home. Preserve 26 standalone pages. Local release tests (22) and five representative preview hashes passed. No promotion in this request. Retain the baseline for rollback.
