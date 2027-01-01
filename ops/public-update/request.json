@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Montenegro integrated Explore only",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/09872d22ea48d0b7",
@@ -197,5 +197,6 @@
     "/assets/south-africa-Br0UbLFy.webp": "ee429443fa06f565030bcf1035761e3c376ca973f48550e85884ebecb287daaf",
     "/assets/ScoutHopPlanner-BCXC35pm.js": "3682513bad26ef8527a0004f45547751416254184afb2b7b4c70df3579745b43",
     "/assets/thailand-ZobcWedI.webp": "721d35f47d231f6e3c64e093e35b8fad864c5a570a2b089a09339ea994d78020"
-  }
+  },
+  "parent": "55fc26923a8670565b8e1fd0b6e2bf8513d4adf0"
 }
