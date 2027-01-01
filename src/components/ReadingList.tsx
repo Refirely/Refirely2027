@@ -45,14 +45,14 @@ export function SaveEdition({id,name,compact}:{id:string;name:string;compact?:bo
   </button>;
 }
 
-export function ReadingList({dashboard=false}:{dashboard?:boolean}){
+export function ReadingList({dashboard=false,compact=false}:{dashboard?:boolean;compact?:boolean}){
   const {countries,dossierStoreSettings,dossierCatalogOverrides,navigateToDossierPdf,isAuthenticated}=useApp();
   const {ids,toggle,error}=useSaved();
   const saved=React.useMemo(()=>resolveAllDossierProducts(countries,dossierStoreSettings,dossierCatalogOverrides,Date.now())
     .filter(p=>p.isVisibleOnStorefront && ids.includes(p.countryId)),[countries,dossierStoreSettings,dossierCatalogOverrides,ids]);
   return <section aria-label="My Library" className="rounded-2xl border border-teal-200 bg-gradient-to-br from-white via-white to-teal-50 p-4 sm:p-5 shadow-xs">
     <div className="flex flex-wrap items-center gap-2 text-slate-950">
-      <Bookmark className="text-teal-700" size={19}/><h2 className="font-extrabold text-lg">My Library</h2>
+      <Bookmark className="text-teal-700" size={19}/><h2 className="font-extrabold text-lg">{compact?'Saved for later':'My Library'}</h2>
       <span className="rounded-full bg-teal-50 text-teal-800 text-xs font-bold px-3 py-1" aria-live="polite">{saved.length} saved</span>
       {dashboard && <a className="ml-auto text-sm font-bold text-indigo-700 hover:underline" href="/dossiers">Browse dossiers →</a>}
     </div>

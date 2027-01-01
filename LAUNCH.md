@@ -598,3 +598,6 @@ Run 53015998311 verified the account candidate against version 92a9109d2ccd2a92.
 ## Account activation verification • 1 January 2027 IST
 
 Inventory run 53016967383 verified 1,494 standard entry files, one homepage and 26 standalone files. The access-source request pins the inventory and all 154 built assets. Only the two entry references change on app pages. The protected job checks existing immutable assets, retains standalone pages and adds 111 new assets. Publication requires a separate approved child request. No changes to commerce, identity records, purchases or rules. Live signed-in checks remain pending.
+
+## Member library and order history
+Approved responsive redesign. Pinned the previous protected publication 53025773429 and its five live entry hashes for a read-only inventory. No payment, authentication, entitlement or download service changes. Five sample-data widths passed for tab switching, order detail disclosure, selected edition navigation and feedback email composition. 22 release tests and legacy session checks passed. Publication and live member checks pending.

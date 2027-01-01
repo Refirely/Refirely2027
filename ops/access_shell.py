@@ -4,9 +4,9 @@ from access_inventory import old_js,old_css,digest,tags
 script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
-deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-2mzRF6d8.css" onload="this.media='all'">"""
-new_js=b'/assets/index-D_9h5NE8.js'
-new_css=b'/assets/index-CXI6ujuS.css'
+deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-CXI6ujuS.css" onload="this.media='all'">"""
+new_js=b'/assets/index-Da3PadqP.js'
+new_css=b'/assets/index-CABIdihJ.css'
 
 def prepare(path,data,expected):
     if digest(data)!=expected or new_js in data or new_css in data:

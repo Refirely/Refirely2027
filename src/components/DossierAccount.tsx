@@ -6,7 +6,8 @@ import {ReadingList} from './ReadingList';
 import React, { useState } from 'react';
 import { BookOpen, Download, ReceiptText } from 'lucide-react';
 import type { Country } from '../types';
-import { DossierBookShowcase } from './DossierBookShowcase';
+import { guideCover } from './guideCover';
+import './DossierAccount.css';
 
 export type AccountSection = 'library' | 'purchases';
 type Order = {
@@ -82,7 +83,8 @@ export function DossierAccount({ section, data, countries, browse, select, prela
     }
   }
 
-  return <section aria-label="Dossier account" className={panel+' from-blue-50 to-purple-50 space-y-5'}>
+  const visible = orders.filter(o => !library || !orders.some(item=>item.id===selected) || o.id === selected);
+  return <section aria-label="Dossier account" className={panel+' from-blue-50 to-purple-50 rf-collection'}>
     <div className="grid grid-cols-2 gap-1 bg-indigo-100/70 rounded-xl p-1">
       {(['library', 'purchases'] as const).map(key =>
         <button type="button" key={key} aria-pressed={section === key}
@@ -91,9 +93,9 @@ export function DossierAccount({ section, data, countries, browse, select, prela
           {key === 'library' ? <><BookOpen size={16}/>My Library</> : <><ReceiptText size={16}/>My Purchases</>}
         </button>)}
     </div>
-    {library && <ReadingList/>}
+
     {(!library || !prelaunch) && <div className="flex flex-wrap items-center justify-between gap-2">
-      <h2 className="text-xl font-bold">{library ? 'Purchased editions' : 'Order history'}</h2>
+      <h2 className="text-xl font-bold">{library ? "Purchased editions" : "Order history"} <span className="rf-count">{visible.length}</span></h2>
       <button type="button" onClick={browse} className="font-semibold text-sm text-indigo-700">Browse dossiers →</button>
     </div>}
     {prelaunch ? <div className="space-y-3 text-sm text-slate-600">
@@ -109,37 +111,56 @@ export function DossierAccount({ section, data, countries, browse, select, prela
       </div>
     </div> : !data ? <p>Purchase history and saved editions are currently unavailable.</p> :
       !orders.length ? <p className="rounded-xl bg-white/80 border border-dashed border-indigo-200 p-6 text-center text-sm text-slate-600">{library ? 'Your PDFs will appear here once they’re ready.' : 'You have no purchases yet.'}</p> :
-      orders.filter(o => !library || !orders.some(item=>item.id===selected) || o.id === selected).map(o => {
-        const country = countries.find(c => c.id === o.countryId);
-        return <article key={o.id} className="rounded-xl bg-white border border-indigo-100 p-4 shadow-xs flex flex-col sm:flex-row gap-4 sm:items-center">
-          {library && country && <DossierBookShowcase variant="shelf" country={country} coverSubtitle={o.edition} pageCount={o.pages}/>}
-          <div className="flex-1 min-w-0 space-y-2 text-sm text-slate-600">
-            <span className={`inline-block px-2 py-1 rounded-lg font-bold text-xs ${o.status === 'Ready' ? 'text-teal-800 bg-teal-50' : 'bg-slate-100'}`}>{library ? 'PDF ready' : o.status}</span>
-            <h3 className="text-slate-900 text-lg font-bold">{o.bundleId&&!library?data?.orders.filter(x=>x.bundleId===o.bundleId).map(x=>x.edition.split(' Master')[0]).join(' · ')+' bundle':(country?.name??o.countryId)+' · '+o.edition}</h3>
-            <p>{o.date} · {o.total}</p>
-            {library&&o.status==='Ready'&&o.id.length!==64&&country&&<a className="inline-block text-sm font-bold text-indigo-800 underline py-2" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Private feedback · '+country.name+' · '+(o.bundleId||o.id))+'&body='+encodeURIComponent('What helped you decide?\n\nWhat was missing?\n\nPlease keep my feedback private unless I give separate permission.')}>Send private guide feedback</a>}
+      <div className={library ? 'rf-books' : 'rf-receipts'}>
+        {visible.map(o => {
+          const country = countries.find(c => c.id === o.countryId);
+          const cover = guideCover(o.countryId);
+          const name = country?.name || o.countryId;
+          const title = o.bundleId && !library
+            ? data?.orders.filter(x=>x.bundleId===o.bundleId).map(x=>x.edition.split(' Master')[0]).join(' · ')+' bundle'
+            : o.edition.toLowerCase().startsWith(name.toLowerCase()) ? o.edition : name+' · '+o.edition;
+          return <article key={section+o.id} className="rf-entry">
+            {library && <div className="rf-jacket" aria-hidden="true">
+              <BookOpen size={24}/>
+              {cover && <img src={cover} alt="" loading="lazy" onError={e=>{e.currentTarget.hidden=true}}/>}
+            </div>}
+            <div className="rf-info">
+              <h3>{title}</h3>
+              <p>{library && <>PDF · {o.pages} pages · </>}<time>{o.date}</time></p>
+            </div>
+            {!library && <strong className="rf-price">{o.total}</strong>}
+            {!library && <span className="rf-state" data-status={o.status}>{o.status}</span>}
+            <div className="rf-action">
+            {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>
+              <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
+            </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.bundleId?'':o.id); select('library'); }}>View in My Library</button>}
+            </div>
+            {!library && o.status!=='Ready' && <p className="rf-note">{actions[o.status]}</p>}
+            <details>
+              <summary>{library?'Edition details':'Order details and support'}</summary>
+              <div className="rf-more">
+                <p>{library ? 'Download again at no extra cost.' : o.bundleId?'Individual Master PDFs':'Digital PDF · '+o.pages+' pages'}{library && (o.bundleId ? " · Bundle total " : " · ")+o.total}</p>
             <p className="break-all select-all text-xs font-mono">Order {o.bundleId||o.id}</p>
-            {!library && <details className="rounded-xl bg-slate-50 p-3">
-              <summary className="cursor-pointer font-semibold">Order details and support</summary>
-              <p className="mt-2">{o.bundleId?'Individual Master PDFs':'Digital PDF · '+o.pages+' pages'} · {o.status}</p>
+            {library&&o.status==='Ready'&&o.id.length!==64&&country&&<a className="inline-block text-sm font-bold text-indigo-800 underline py-2" href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Private feedback · '+country.name+' · '+(o.bundleId||o.id))+'&body='+encodeURIComponent('What helped you decide?\n\nWhat was missing?\n\nPlease keep my feedback private unless I give separate permission.')}>Send private guide feedback</a>}
+            {library && country && supportsPaths(country.id) && data?.verifyPurchase && o.status==='Ready' && o.id.length!==64 &&
+              <PersonalCopy country={country} verify={()=>data.verifyPurchase!(o.id,country.id)}/>}
+                <ThailandRates countryId={o.countryId}/>
+                {!library && <>
               <p>Use this reference when requesting help. Never send card details or sign-in codes.</p>
               <div className="flex flex-wrap gap-3 mt-2 text-indigo-700 underline">
                 <a href={'mailto:hola@refirely.com?subject='+encodeURIComponent('Dossier order '+(o.bundleId||o.id))}>Contact support</a>
                 <a href="/delivery-policy">Delivery</a><a href="/refund-policy">Refunds</a>
               </div>
-            </details>}
-            <ThailandRates countryId={o.countryId}/>
-            <p>{library ? 'Download again at no extra cost.' : actions[o.status]}</p>
             {!library && !o.bundleId && country && ['Pending','Failed'].includes(o.status) && !orders.some(r=>r.countryId===o.countryId&&['Ready','Processing','Under review','Refunded'].includes(r.status)) && <p className="text-xs leading-relaxed bg-amber-50 border border-amber-100 text-amber-950 rounded-xl p-3">If you left checkout without paying, close any previous payment windows, then <a className="underline font-bold text-indigo-800" href={'/dossier/'+country.id+'#'+country.id+'-offer'}>review billing country and price</a>. If debited, contact support before retrying.</p>}
-            {library ? <button type="button" className={primary} disabled={!!busy} onClick={() => download(o)}>
-              <Download size={16}/>{busy === o.id ? 'Preparing…' : 'Download PDF'}
-            </button> : o.status === 'Ready' && <button type="button" className={primary} onClick={() => { setSelected(o.bundleId?'':o.id); select('library'); }}>View in My Library</button>}
-            {library && country && supportsPaths(country.id) && data?.verifyPurchase && o.status==='Ready' && o.id.length!==64 &&
-              <PersonalCopy country={country} verify={()=>data.verifyPurchase!(o.id,country.id)}/>}
-            {library && error === o.id && <p role="alert">Download unavailable. Please try again or contact hola@refirely.com.</p>}
-          </div>
-        </article>;
-      })}
-    {library && selected && <button type="button" className="text-indigo-700 text-sm font-semibold" onClick={() => setSelected('')}>Show all saved dossiers</button>}
+                </>}
+              </div>
+            </details>
+            {library && error === o.id && <p className="rf-note" role="alert">Download unavailable. Please try again or contact hola@refirely.com.</p>}
+          </article>;
+        })}
+      </div>}
+
+    {library && selected && <button type="button" className="text-indigo-700 text-sm font-semibold" onClick={() => setSelected('')}>Show all purchased editions</button>}
+    {library && <ReadingList compact/>}
   </section>;
 }
