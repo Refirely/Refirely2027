@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "scope": "access-source",
   "reviewBuild": "df322caa82b6870ef1651b14dbc6bc31952acf3d7aff3a44a314b865d822f025",
   "baseline": "sites/refirely2026/versions/c71c75b2fcd3b1db",
@@ -196,5 +196,6 @@
     "/assets/ResidenceFields-C9rrhFyz.js": "09152fad285890dc4971da51294691a1baa73922e731750b0e28623724e625e5",
     "/assets/thailand-ZobcWedI.webp": "721d35f47d231f6e3c64e093e35b8fad864c5a570a2b089a09339ea994d78020",
     "/assets/AdminDashboard-DECb1Oe-.js": "1a913f20d2c53f0465ed0db90a348d81025df507878ce0600fe848e919c22c79"
-  }
+  },
+  "parent": "b4c269c41ccdaeba74f786bffb802e431bc13414"
 }
