@@ -659,3 +659,6 @@ GitHub 53238988559 published 8d74993 to Firebase f82ed34cfdac6ad8. Twelve isolat
 
 ### Austria v1.0 • artwork verification
 Admin revision 2, 129 pages, both public PDF hashes matched. Sales active. Live catalogue omits media and public image returned 401. Verify against f82ed34cfdac6ad8. Supply six approved public slides and two image-only assets. Use catalogue artwork for collection cards with local fallback. No commerce deployment. Automatic publication still needs production media service parity.
+
+### Dossier layout · protected inventory
+Remove shared footer country directory and add bottom padding only while pagination is present. Austria gallery release 53243360623 confirmed as baseline. No changes to country routes, pricing, consent, orders or access.

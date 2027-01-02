@@ -449,7 +449,7 @@ export const DossiersStorefrontPage: React.FC = () => {
 
         {/* Load More / Show All */}
         {hasMore && (
-          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2 pb-6">
             <button
               type="button"
               onClick={() => setVisibleCount(prev => prev + 24)}

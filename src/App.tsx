@@ -534,31 +534,6 @@ const MainContent: React.FC = () => {
 
           </div>
 
-          {/* Crawlable Global Retirement Dossiers Index (SEO Sitemap Links) */}
-          <nav aria-label="Global Retirement Havens Directory" className="py-6 border-b border-slate-100">
-            <span className="font-bold text-slate-800 block mb-3 uppercase tracking-wider text-[10px]">
-              Global Retirement &amp; FIRE Dossiers (Direct Country Links)
-            </span>
-            <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] text-slate-500">
-              {[...countries]
-                .sort((a, b) => a.name.localeCompare(b.name))
-                .map((c) => (
-                  <a
-                    key={c.id}
-                    href={getCountryUrl(c.id)}
-                    onClick={(e) => handleSpaCountryClick(e, c.id)}
-                    className={`hover:text-orange-600 hover:underline transition-colors ${
-                      currentView === 'country-detail' && selectedCountry?.id === c.id
-                        ? 'text-orange-600 font-bold'
-                        : ''
-                    }`}
-                  >
-                    {c.name}
-                  </a>
-                ))}
-            </div>
-          </nav>
-
           <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-3">
             <span>© 2026 ReFIREly · Operated by {COMPLIANCE_BUSINESS_INFO.legalProprietor} (India). All rights reserved.</span>
             <div className="flex flex-wrap items-center gap-3">
