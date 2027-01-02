@@ -1,7 +1,14 @@
-# Manual, read-only connection check; exact source SHA and owner-approved environment required.
+# Default read-only. The approved commit must pin all three immutable revisions.
 name: Production commerce connection preflight
 on:
  workflow_dispatch:
+  inputs:
+    operation:
+      description: Only promote a staged release with a reviewed plan
+      type: choice
+      options: [verify, publish, rollback]
+      default: verify
+      required: true
 permissions:
   contents: read
 concurrency:
@@ -77,3 +84,12 @@ jobs:
               print('Archive bytes',int(size))
           except Exception:print('Build or archive metadata unavailable')
           PY
+
+      - name: Check serving revision and apply the approved operation
+        env:
+          OPERATION: ${{ inputs.operation || 'verify' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" = "$GITHUB_SHA"
+          python3 -I ops/commerce_traffic.py "$OPERATION"
