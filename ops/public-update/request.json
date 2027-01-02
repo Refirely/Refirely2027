@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Country hero cleanup for 51 countries retaining 255 topic URLs and Switzerland gallery artwork",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/4826b32fbc84d54e",
@@ -222,5 +222,6 @@
     "/assets/visa_mobility_world_1795241174950-G_9JvRqO.jpg": "67ce4fe87dc9e9e6a08ddd8e501791eeb13ddec64feae36aa6fe129414cdcfb6",
     "/assets/visa_passports_infographic_1795241302411-DVxsZke7.jpg": "19f75ca47aab8bdd3d1d309dde27c9274b9e15780e1616764cce3ec9a0d83722"
   },
-  "inventoryDigest": "a9208016f2fc22d010cdf10143b07c238d44124a095925c5e9332007d0cdc629"
+  "inventoryDigest": "a9208016f2fc22d010cdf10143b07c238d44124a095925c5e9332007d0cdc629",
+  "parent": "6a9217e52732a415c8ae80d4f6774ae17b0042bd"
 }
