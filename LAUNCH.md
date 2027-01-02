@@ -662,3 +662,6 @@ Admin revision 2, 129 pages, both public PDF hashes matched. Sales active. Live 
 
 ### Dossier layout · protected inventory
 Remove shared footer country directory and add bottom padding only while pagination is present. Austria gallery release 53243360623 confirmed as baseline. No changes to country routes, pricing, consent, orders or access.
+
+### Dossiers footer and pagination verification
+Inventory 53245372348 matched the expected Hosting baseline. Preview at 320, 390, 768 and 1366 px removed 209 duplicate links and increased the initial gap from 0 to 24 px. Loading more worked. Build digest, release tests, access tests and preview passed. Awaiting exact file verification.
