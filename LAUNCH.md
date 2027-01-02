@@ -650,3 +650,6 @@ Owner approved the revised Explore content, comparisons and calculators. Baselin
 
 ### Jan 2 · Measurement inventory only
 Austria publication verified e726cc3c372c178e. Restore pending consent work with ad parameters and country topic navigation. Keep analytics opt-in. Synthetic purchase and consent tests plus 18 release tests passed. Check both planning aliases before publication.
+
+### Tracking release verification · 2 January
+Protected inventory 53233825467 passed on e726cc3c372c178e. Both aliases match for each of the three planning routes. Verify 1,495 shared HTML entries, six planning files and 35 new immutable assets. Local tests passed for 24 page and consent scenarios, country tab navigation, synthetic purchases and planning choices. GA4 production receipt remains pending.
