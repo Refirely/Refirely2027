@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Declutter admin overview and restrict advanced sync tools to System Settings",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/cbbdaf2a378ff9a5",
@@ -214,5 +214,6 @@
     "/assets/visa_mobility_world_1795241174950-G_9JvRqO.jpg": "67ce4fe87dc9e9e6a08ddd8e501791eeb13ddec64feae36aa6fe129414cdcfb6",
     "/assets/visa_passports_infographic_1795241302411-DVxsZke7.jpg": "19f75ca47aab8bdd3d1d309dde27c9274b9e15780e1616764cce3ec9a0d83722"
   },
-  "inventoryDigest": "787d97edef58d1cc111608ccde731b76034c9e834e7b682684b6267c5c25dc9b"
+  "inventoryDigest": "787d97edef58d1cc111608ccde731b76034c9e834e7b682684b6267c5c25dc9b",
+  "parent": "464c5a1fa8cfd042ea9990f5282b1e8f89045e62"
 }
