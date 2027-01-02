@@ -682,3 +682,5 @@ Private revision 1 verified, sales off. Baseline 00019e768c89e8d2. Review six ap
 
 ### Country hero cleanup after Swiss gallery publication
 Inventory 53257818624 superseded by successful gallery release 53259240710. Keep the gallery intact. Verified 255 sitemap topics across 51 countries. Same combined 182-asset build as four-width test. Refresh inventory against 4826b32fbc84d54e.
+
+Inventory 53260790561 confirmed the Switzerland baseline with 1494 app entries, 26 standalone and one different entry. Verify 28 new assets before publication.
