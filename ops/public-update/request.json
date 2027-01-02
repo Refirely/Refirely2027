@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Consent and landing attribution inventory",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/e726cc3c372c178e",
@@ -264,5 +264,6 @@
       ]
     }
   ],
-  "inventoryDigest": "d76f3a84a5ccfb8db3752eaec6475c4d1bc9c21de3974b5091d46cca8a2b22b3"
+  "inventoryDigest": "d76f3a84a5ccfb8db3752eaec6475c4d1bc9c21de3974b5091d46cca8a2b22b3",
+  "parent": "0b0495edd73c5b4ee084e9b65887395a17af1dd5"
 }
