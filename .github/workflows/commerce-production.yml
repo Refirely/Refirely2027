@@ -4,9 +4,9 @@ on:
  workflow_dispatch:
   inputs:
     operation:
-      description: Only promote a staged release with a reviewed plan
+      description: Prepare without traffic or promote a verified release
       type: choice
-      options: [verify, publish, rollback]
+      options: [verify, prepare, publish, rollback]
       default: verify
       required: true
 permissions:
@@ -19,7 +19,7 @@ jobs:
     if: github.repository_id == '1493963818' && github.repository_owner_id == '345673068' && github.ref == 'refs/heads/release3/portugal-pilot' && github.event_name == 'workflow_dispatch'
     environment: commerce-production
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       id-token: write
@@ -84,6 +84,9 @@ jobs:
               print('Archive bytes',int(size))
           except Exception:print('Build or archive metadata unavailable')
           PY
+
+      - name: Test traffic and preparation guards
+        run: cd ops && python3 -m unittest test_prepare test_commerce_traffic
 
       - name: Check serving revision and apply the approved operation
         env:

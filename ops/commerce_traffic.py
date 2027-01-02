@@ -83,10 +83,59 @@ def execute(mode,plan):
             require(smoke()==baseline,'Rollback requires investigation')
         raise
 
+
+def check_image(name,digest):
+    revision=describe('revisions',name)
+    require(revision['metadata']['labels']['serving.knative.dev/service']==SERVICE,'Wrong service')
+    require(revision['status']['imageDigest']==IMAGE+digest,'Unexpected image')
+    require(any(c['type']=='Ready' and c['status']=='True' for c in revision['status']['conditions']),'Not ready')
+    return revision
+
+def prepare(plan):
+    # Independent review of immutable images. Never derive publication evidence here.
+    require(set(plan)=={'live','candidate','rollback'},'Unexpected preparation fields')
+    for item in plan.values():
+        require(set(item)=={'revision','digest'},'Invalid image fields')
+        require(re.fullmatch(SERVICE+r'-[a-z0-9](?:[a-z0-9-]{0,42}[a-z0-9])?',item['revision']),'Invalid revision')
+        require(re.fullmatch('[a-f0-9]{64}',item['digest']),'Digest required')
+    for key in ('revision','digest'):
+        require(len({x[key] for x in plan.values()})==3,'Distinct targets required')
+    old=plan['live']['revision']
+    service=describe('services',SERVICE)
+    require(serving(service)==old,'Live drift')
+    traffic=service['status']['traffic']
+    require(not any(t.get('latestRevision') for t in traffic),'Pin all traffic before preparing')
+    base=check_image(old,plan['live']['digest'])
+    require(len(base['spec']['containers'])==1,'Unexpected container count')
+    baseline=smoke()
+    for role in ('rollback','candidate'):
+        target=plan[role]
+        name=target['revision']
+        service=describe('services',SERVICE)
+        require(serving(service)==old and service['status']['traffic']==traffic,'Traffic drift')
+        latest=service['status']['latestCreatedRevisionName']
+        require(latest in {old,plan['rollback']['revision'],plan['candidate']['revision']},'Unrelated staged revision')
+        # Resume an interrupted pair without replacing either immutable revision.
+        if latest==old or (role=='candidate' and latest==plan['rollback']['revision']):
+            run('services','update',SERVICE,'--no-traffic','--image='+IMAGE+target['digest'],
+                '--revision-suffix='+name[len(SERVICE)+1:])
+        rev=check_image(name,target['digest'])
+        def config(r):
+            spec=dict(r['spec'])
+            spec['containers']=[{k:v for k,v in spec['containers'][0].items() if k!='image'}]
+            return spec
+        require(config(rev)==config(base),'Runtime settings differ from serving revision')
+        after=describe('services',SERVICE)
+        require(serving(after)==old and after['status']['traffic']==traffic,'Traffic changed')
+        require(smoke()==baseline,'Checkout changed')
+        print('Ready without traffic:',name)
+
 if __name__=='__main__':
     print('Serving revision:',current(),flush=True)
     path=Path('ops/commerce-release.json')
-    if path.exists():
+    if sys.argv[1]=='prepare':
+        prepare(json.loads(Path('ops/commerce-prepare.json').read_text()))
+    elif path.exists():
         execute(sys.argv[1],json.loads(path.read_text()))
     else:
         require(sys.argv[1]=='verify','No reviewed release plan at approved SHA')
