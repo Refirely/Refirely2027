@@ -1,7 +1,7 @@
 import React from 'react'
 import {Layers,ArrowRight,CheckCircle2} from 'lucide-react'
 import type {Release} from './CommercialCatalog'
-const art=import.meta.glob('../assets/dossier-covers/*.webp',{eager:true,import:'default'}) as Record<string,string>
+import {ReleaseArtwork} from './ReleaseArtwork'
 export function CollectionOffer({product}:{product:Release}){
  const {countryId:id,name}=product
  return <aside aria-label="Bundle option" className="collection28">
@@ -18,7 +18,7 @@ export function CollectionOffer({product}:{product:Release}){
  .collection28 a:focus-visible{outline:3px solid #0f766e;outline-offset:3px}
  @media(max-width:750px){.collection28{gap:14px}.collection28 img{width:68px;height:86px}.collection28 header{flex:1 1 156px}.collection28 a{width:100%}}
  `}</style>
- <img src={art['../assets/dossier-covers/'+id+'.webp']} alt=""/>
+ <ReleaseArtwork release={product} compact={false} alt={name+" guide artwork"}/>
  <header><small><Layers size={16} aria-hidden/>Bundle &amp; save</small>
  <h2>Build your own collection</h2>
  <p>Start with <b>{name}</b> and choose 2, 4 or 9 more destinations. Review your bundle price before you pay.</p></header>

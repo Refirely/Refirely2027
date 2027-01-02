@@ -656,3 +656,6 @@ Protected inventory 53233825467 passed on e726cc3c372c178e. Both aliases match f
 
 ### Measurement published · Jan 2
 GitHub 53238988559 published 8d74993 to Firebase f82ed34cfdac6ad8. Twelve isolated live route checks plus both topic history checks passed. GA4 Realtime showed Malaysia planning and plan_view. Analytics-only verification returned GA4 204 and a Google Ads page_view request, with ad storage denied by the code. No production purchase simulated. Confirm purchase and Ads attribution against a genuine sale when available.
+
+### Austria v1.0 • artwork verification
+Admin revision 2, 129 pages, both public PDF hashes matched. Sales active. Live catalogue omits media and public image returned 401. Verify against f82ed34cfdac6ad8. Supply six approved public slides and two image-only assets. Use catalogue artwork for collection cards with local fallback. No commerce deployment. Automatic publication still needs production media service parity.

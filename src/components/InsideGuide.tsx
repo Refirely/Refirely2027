@@ -5,7 +5,7 @@ import {funnel} from '../utils/growth'
 import {mediaURL} from './guideCover'
 import index from '../data/sampleIndex.json'
 import './inside.css'
-const montenegroPages=import.meta.glob('../assets/montenegro-sample/*.webp',{eager:true,import:'default'}) as Record<string,string>
+const samplePages=import.meta.glob('../assets/*-sample/*.webp',{eager:true,import:'default'}) as Record<string,string>
 export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,download:()=>void}){
  const [page,select]=useState(3),dialog=useRef<HTMLDialogElement>(null)
  const id=guide.countryId
@@ -20,9 +20,8 @@ export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,d
   return ()=>clearTimeout(timer)
  },[id])
  if(!sample||guide.pages!==sample.pages||guide.version!==sample.version)return null
- const src=!media && id==='montenegro'
-  ? montenegroPages['../assets/montenegro-sample/'+page+'.webp']
-  : (media?mediaURL(id,media.key):'/sample-pages/'+id+'/')+page+'.webp'
+ const src=media ? mediaURL(id,media.key)+page+'.webp'
+  : samplePages['../assets/'+id+'-sample/'+page+'.webp'] || '/sample-pages/'+id+'/'+page+'.webp'
  const alt=guide.name+' Master, public preview page '+page+' of 6'
  function step(n:number){select((page-1+n+6)%6+1);funnel('sample_open',id)}
  const controls=<div className="controls32"><button aria-label="Previous page" onClick={()=>step(-1)}><ChevronLeft/></button><span aria-live="polite">Page {page} of 6</span><button aria-label="Next page" onClick={()=>step(1)}><ChevronRight/></button></div>
@@ -30,12 +29,12 @@ export function InsideGuide({guide,offer,download}:{guide:Release,offer:string,d
   <div className="copy32">
    <small><BookOpen size={16}/> {sample.edition} edition · {guide.version}</small>
    <h2>Inside the <span>{guide.name} guide</span></h2>
-   <p>Read the opening pages for free. The full guide brings retirement and remote work research together in one PDF.</p>
+   <p>Read six selected pages for free. The full guide brings retirement and remote work research together in one PDF.</p>
    <table><thead><tr><th>What you get</th><th>Free sample</th><th>Master</th></tr></thead>
    <tbody><tr><th>PDF length</th><td>6 pages</td><td>{guide.pages} pages</td></tr>
    <tr><th>Contents index</th><td>Included</td><td>Included</td></tr>
    <tr><th>Chapters</th><td>Extract</td><td>All</td></tr>
-   {sample.worksheets&&<tr><th>Fillable worksheets</th><td>—</td><td>5</td></tr>}
+   {sample.worksheets&&<tr><th>Fillable worksheets</th><td>—</td><td>Included</td></tr>}
    <tr><th>My Library</th><td>No login</td><td>Saved PDF</td></tr></tbody></table>
   </div>
   <div className="sample32">
