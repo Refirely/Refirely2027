@@ -86,6 +86,7 @@ export const FirebaseConnectionModal: React.FC = () => {
   };
 
   const handleManualSyncAll = async () => {
+    if (!window.confirm('Upload registered accounts, your profile, journals, checklist and community data to Firestore? This may overwrite saved data.')) return;
     setSyncBanner(null);
     const syncRes = await syncAllAccountsToCloud();
     if (syncRes.success) {
@@ -103,6 +104,7 @@ export const FirebaseConnectionModal: React.FC = () => {
   };
 
   const handleResetAndReseed = async () => {
+    if (!window.confirm('Reset cloud and local data to defaults? This can remove existing records.')) return;
     setSyncBanner(null);
     const res = await resetCloudAndLocalState();
     setSyncBanner({

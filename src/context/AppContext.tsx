@@ -245,6 +245,7 @@ interface AppContextType {
   userProfile: UserProfile;
   setUserProfile: React.Dispatch<React.SetStateAction<UserProfile>>;
   isOwnerAdmin: boolean;
+  accountListenerFailed: boolean;
   toggleRole: () => void;
   updateUserProfile: (updates: Partial<UserProfile>) => void;
   updateFinances: (finances: Partial<UserFinancialPortfolio>) => void;
@@ -1498,6 +1499,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     };
   }, []);
 
+  const [accountListenerFailed, setAccountListenerFailed] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<FirebaseUser | null>(null);
   React.useEffect(() => startWelcome(firebaseUser), [firebaseUser]);
 
@@ -1505,6 +1507,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Gate collection-wide listing strictly to verified Admin sessions so hardened Firestore rules never block normal visitors
   // and orphaned /users docs or stale local caches can never resurrect deleted accounts.
   useEffect(() => {
+    setAccountListenerFailed(false);
     if (!verifiedOwner(firebaseUser)) return;
 
     let unsubscribeSavedAccounts: (() => void) | undefined;
@@ -1637,10 +1640,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           });
         },
         (err) => {
+          setAccountListenerFailed(true);
           console.warn('Real-time savedAccounts listener notice:', err);
         }
       );
     } catch (e) {
+      setAccountListenerFailed(true);
       console.warn('Real-time savedAccounts setup notice:', e);
     }
 
@@ -6394,6 +6399,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         userProfile,
         setUserProfile,
         isOwnerAdmin,
+        accountListenerFailed,
         toggleRole,
         updateUserProfile,
         updateFinances,

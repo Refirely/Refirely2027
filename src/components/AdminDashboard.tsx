@@ -11,7 +11,7 @@ import { getWorldCountryFlag } from '../data/userAccounts';
 import {
   Shield, Globe, Edit, Trash2, Plus, Users, MessageSquare,
   Calendar, CheckCircle, X, Search, LayoutDashboard,
-  Database, Download, RefreshCw, Eye, UserCheck, Mail,
+  Download, RefreshCw, Eye, UserCheck, Mail,
   MapPin, DollarSign, Briefcase, Award, Pin, Sparkles,
   ArrowUpRight, Clock, BookOpen, Plane, UserPlus, MessageSquarePlus,
   IndianRupee, MessageCircle, LogOut, Copy, Check, FlaskConical, Languages,
@@ -44,7 +44,7 @@ import { AdminThailandMentorsModule } from './AdminThailandMentorsModule';
 import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../firebase';
 
-type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'commerce' | 'dossiers' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads' | 'cloud';
+type AdminTab = 'overview' | 'tasks' | 'users' | 'badges' | 'thailand-mentors' | 'countries' | 'commerce' | 'dossiers' | 'community' | 'feedback' | 'accounting' | 'social-promo' | 'downloads';
 
 interface AdminDashboardProps {
   onOpenBrandKit?: () => void;
@@ -76,7 +76,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     loginWithGoogle,
     firebaseUser,
     isFirebaseSyncing,
-    lastCloudSyncTime,
+    isOwnerAdmin,
+    accountListenerFailed,
     openFirebaseModal,
     feedbackReports,
     startDmWithPeer,
@@ -424,7 +425,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
   const userStats = useMemo(() => {
     const total = registeredAccounts.length;
     const adminsCount = registeredAccounts.filter(a => a.profile?.role === 'admin').length;
-    const syncedCount = registeredAccounts.filter(a => a.cloudSynced).length;
     const avgBudget =
       total > 0
         ? Math.round(
@@ -454,7 +454,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
       total,
       adminsCount,
       membersCount: total - adminsCount,
-      syncedCount,
       avgBudget,
       avgNetWorth,
       topTargets,
@@ -750,16 +749,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     }
   };
 
-  const handleSyncAllCloud = async () => {
-    const res = await syncAllAccountsToCloud();
-    setStatusBanner({
-      type: res.success ? 'success' : 'error',
-      message: res.success
-        ? `Successfully synced ${res.syncedCount} registered user accounts and workspace collections to Firestore.`
-        : res.error || 'Sync failed.',
-    });
-  };
-
   const handleSaveUserEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!editUserDraft) return;
@@ -876,7 +865,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                 {activeTab === 'accounting' && 'Accounting, Expenses & Revenue Ledger (₹ / $)'}
                 {activeTab === 'social-promo' && 'Portrait Social Promo Studio'}
                 {activeTab === 'downloads' && `Country Dossier Downloads (${dossierDownloads.length})`}
-                {activeTab === 'cloud' && 'Cloud Database & Sync Center'}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">
@@ -893,7 +881,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               {activeTab === 'accounting' && 'Accounting, Expenses & Revenue Ledger'}
               {activeTab === 'social-promo' && 'Portrait Social Promo Snapshots Studio'}
               {activeTab === 'downloads' && 'Country Dossier Downloads & Expat Demand Tracker'}
-              {activeTab === 'cloud' && 'Firebase Cloud Database & Sync Center'}
             </h1>
           </div>
 
@@ -938,6 +925,11 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
 
       {/* Main Workspace Layout: Left Module Sidebar + Content Area */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {isOwnerAdmin && accountListenerFailed && (
+          <p role="alert" className="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            Live account updates stopped. Refresh the page to reconnect.
+          </p>
+        )}
         {statusBanner && (
           <div
             className={`mb-6 px-4 py-3 rounded-xl border flex items-center justify-between text-xs font-medium ${
@@ -1241,32 +1233,17 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               </div>
             </button>
 
-            <button
-              onClick={() => setActiveTab('cloud')}
-              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                activeTab === 'cloud'
-                  ? 'bg-slate-900 text-white shadow-xs'
-                  : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950'
-              }`}
-            >
-              <span className="flex items-center gap-2.5">
-                <Database className="w-4 h-4 text-sky-500" />
-                <span>Cloud DB &amp; Sync</span>
-              </span>
-              <span
-                className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
-                  firebaseUser
-                    ? activeTab === 'cloud'
-                      ? 'bg-emerald-500/30 text-emerald-200'
-                      : 'bg-emerald-50 text-emerald-700'
-                    : activeTab === 'cloud'
-                      ? 'bg-amber-500/30 text-amber-200'
-                      : 'bg-amber-50 text-amber-700'
-                }`}
-              >
-                {firebaseUser ? 'Online' : 'Local'}
-              </span>
-            </button>
+            {isOwnerAdmin && (
+              <details className="mt-2 border-t border-slate-100 pt-2">
+                <summary className="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                  System Settings
+                </summary>
+                <button type="button" onClick={openFirebaseModal}
+                  className="w-full rounded-lg px-4 py-3 text-left text-xs font-medium text-slate-600 hover:bg-slate-100">
+                  Advanced sync and recovery
+                </button>
+              </details>
+            )}
 
             <div className="pt-2 mt-2 border-t border-slate-100">
               <button
@@ -2019,91 +1996,13 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                     </div>
                   </div>
 
-                  {/* MODULE SNAPSHOT 8: CLOUD DATABASE & FIRESTORE SYNC CENTER */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-sky-600">
-                            Module 08 · Persistence &amp; Cloud Infrastructure
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Firebase Cloud Database &amp; Sync Center
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Synchronize registered accounts, country dossiers, community threads &amp; accounting ledgers to Firestore.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('cloud')}
-                          className="px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3 text-xs">
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Connection Mode</div>
-                          <div className="font-bold text-slate-900 mt-0.5">
-                            {firebaseUser ? 'Google Cloud Auth Online' : 'Local Storage Active'}
-                          </div>
-                          <div className="text-[10px] text-slate-500 truncate mt-0.5">
-                            {firebaseUser ? firebaseUser.email : 'Connect Google Auth to sync'}
-                          </div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Cloud Synced Accounts</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
-                            {userStats.syncedCount} / {userStats.total}
-                          </div>
-                          <div className="text-[10px] text-slate-500 truncate">
-                            {lastCloudSyncTime
-                              ? `Last sync: ${new Date(lastCloudSyncTime).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`
-                              : 'Ready to sync'}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-2 pt-1">
-                        <button
-                          onClick={handleSyncAllCloud}
-                          disabled={isFirebaseSyncing}
-                          className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
-                        >
-                          <RefreshCw className={`w-3.5 h-3.5 ${isFirebaseSyncing ? 'animate-spin' : ''}`} />
-                          <span>Sync All to Cloud</span>
-                        </button>
-                        <button
-                          onClick={openFirebaseModal}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer"
-                        >
-                          Connection Settings
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        Collections: users, savedAccounts, countryCatalog, accounting
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('cloud')}
-                        className="font-bold text-sky-700 hover:text-sky-900 cursor-pointer"
-                      >
-                        Open Cloud Center →
-                      </button>
-                    </div>
-                  </div>
-
                   {/* MODULE SNAPSHOT 9: COUNTRY DOSSIER DOWNLOADS & EXPAT DEMAND MATRIX */}
                   <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
                     <div className="space-y-4">
                       <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                         <div>
                           <span className="text-[11px] font-semibold text-teal-600">
-                            Module 09 · Expat Demand &amp; Dossier Telemetry
+                            Module 08 · Expat Demand &amp; Dossier Telemetry
                           </span>
                           <h2 className="text-base font-bold text-slate-900 mt-0.5">
                             Dossier activity ({downloadStats.total})
@@ -2191,7 +2090,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                       <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
                         <div>
                           <span className="text-[11px] font-semibold text-indigo-600">
-                            Module 10 · Ideation, Execution &amp; Milestone Governance
+                            Module 09 · Ideation, Execution &amp; Milestone Governance
                           </span>
                           <h2 className="text-base font-bold text-slate-900 mt-0.5">
                             Tasks &amp; Feature Roadmap ({tasksSnapshot.total} Tasks)
@@ -3538,92 +3437,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
               <AdminTasksRoadmapModule />
             )}
 
-            {/* =========================================================
-                TAB 6: CLOUD DATABASE & GOVERNANCE
-            ========================================================= */}
-            {activeTab === 'cloud' && (
-              <div className="bg-white rounded-xl border border-slate-200 p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200">
-                  <div>
-                    <h2 className="text-base font-bold text-slate-900">
-                      Firebase Cloud Firestore & Account Sync Center
-                    </h2>
-                    <p className="text-xs text-slate-500 mt-0.5">
-                      Manage cloud persistence for all registered User IDs, country journals, checklists, and community threads.
-                    </p>
-                  </div>
-                  <button
-                    onClick={openFirebaseModal}
-                    className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-2 shrink-0 cursor-pointer"
-                  >
-                    <Database className="w-3.5 h-3.5 text-emerald-400" />
-                    <span>Open Full Cloud Connection Modal</span>
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs text-slate-500">Google Auth Session</div>
-                    <div className="text-sm font-bold text-slate-900 mt-1 truncate">
-                      {firebaseUser ? firebaseUser.email : 'Not signed in with Google'}
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1">
-                      {firebaseUser ? 'Authenticated for Cloud Read/Write' : 'Using Local Storage + Preloaded Accounts'}
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs text-slate-500">Registered Accounts Synced</div>
-                    <div className="font-mono tabular-nums text-lg font-extrabold text-slate-900 mt-1">
-                      {userStats.syncedCount} / {userStats.total} Accounts
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1">
-                      Stored in /users & /savedAccounts
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-                    <div className="text-xs text-slate-500">Last Cloud Sync</div>
-                    <div className="font-mono tabular-nums text-sm font-bold text-slate-900 mt-1">
-                      {lastCloudSyncTime
-                        ? new Date(lastCloudSyncTime).toLocaleString()
-                        : 'Pending initial cloud sync'}
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1">
-                      Automatic real-time persistence
-                    </div>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3 pt-2">
-                  <button
-                    onClick={async () => {
-                      const res = await syncAllAccountsToCloud();
-                      setStatusBanner({
-                        type: res.success ? 'success' : 'error',
-                        message: res.success
-                          ? `Successfully synced ${res.syncedCount} registered user accounts and workspace collections to Firestore.`
-                          : res.error || 'Sync failed.',
-                      });
-                    }}
-                    disabled={isFirebaseSyncing}
-                    className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    <RefreshCw className={`w-3.5 h-3.5 ${isFirebaseSyncing ? 'animate-spin' : ''}`} />
-                    <span>Push All Registered Users to Cloud</span>
-                  </button>
-
-                  <button
-                    onClick={handleRefreshCloudUsers}
-                    disabled={isFirebaseSyncing}
-                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold flex items-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                    <span>Pull Registered Users from Cloud</span>
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
         </div>
       </div>

@@ -665,3 +665,6 @@ Remove shared footer country directory and add bottom padding only while paginat
 
 ### Dossiers footer and pagination verification
 Inventory 53245372348 matched the expected Hosting baseline. Preview at 320, 390, 768 and 1366 px removed 209 duplicate links and increased the initial gap from 0 to 24 px. Loading more worked. Build digest, release tests, access tests and preview passed. Awaiting exact file verification.
+
+### Admin dashboard cleanup
+Previous footer release 53246903019 published and verified cbbdaf2a378ff9a5 at four widths. Removed duplicate sync surfaces. Owner-only System Settings retains advanced tools, with explicit manual sync/reset confirmation. Account listener failure alert only. Isolated controls passed at 320/390/768/1366 px with simulated roles/errors, legacy return, build digest and access tests passed. Read-only inventory requested.
