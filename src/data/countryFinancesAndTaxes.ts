@@ -5,8 +5,8 @@ import { Country } from '../types';
 export interface BankInstitutionProfile {
   name: string;
   category: 'Nationalized / State-Backed' | 'Top Private Commercial' | 'International / Expat Tier' | 'Digital & Multi-Currency';
-  expatOnboardingEase: 'Easy (Passport / Non-Resident OK)' | 'Moderate (Local Tax ID + Lease)' | 'Strict (Physical Residency Card Required)';
-  englishSupport: 'Full English App & Branches' | 'English in Expat Hubs / Partial App' | 'Local Language Primary (Bring Translator)';
+  expatOnboardingEase: 'Check eligibility' | 'Easy (Passport / Non-Resident OK)' | 'Moderate (Local Tax ID + Lease)' | 'Strict (Physical Residency Card Required)';
+  englishSupport: 'Ask about app, telephone and branch support separately.' | 'Full English App & Branches' | 'English in Expat Hubs / Partial App' | 'Local Language Primary (Bring Translator)';
   multiCurrencyAccounts: string;
   atmAndWireHighlights: string;
   bestForRetirees: string;
@@ -483,7 +483,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       ? 'Up to $250,000 FDIC (in US territories) or statutory central bank liquidity reserve requirements'
       : `Protected up to statutory national deposit insurance limits regulated by the Central Bank of ${country.name}`);
 
-  const centralBankReportingThreshold = country.id==='montenegro'?'Banks may ask for evidence at any amount. Keep pension statements, brokerage records or sale contracts. Ask the receiving bank about checks before sending funds.':
+  const centralBankReportingThreshold = ['austria','montenegro'].includes(country.id)?'Banks may ask for evidence at any amount. Keep pension statements, brokerage records or sale contracts. Ask the receiving bank about checks before sending funds.':
     customBankEntry?.centralBankThreshold ||
     `Inbound international wires exceeding $10,000 USD (or €10,000 EUR) require standard AML source-of-funds documentation (pension award letter, brokerage statement, or property sale contract).`;
 
@@ -536,8 +536,8 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
               ? 'Full English App & Branches'
               : 'English in Expat Hubs / Partial App',
           multiCurrencyAccounts: `${country.currency} primary account + USD/EUR foreign currency accounts`,
-          atmAndWireHighlights: country.id==='montenegro'?'Check account eligibility, incoming wire costs, cash withdrawal charges and transfer limits in the current tariff.':`Sovereign state-backed retail bank in ${country.capital} and regional hubs (${country.topCities[0]?.name || country.capital}); accepted for all official government visa deposits and municipal utility auto-pay.`,
-          bestForRetirees: country.id==='montenegro'?'Verify deposit protection, pension transfer support and any statement required by the residence authority.':`Best for state-guaranteed deposit safety and official ${country.visa.retirementVisaName} compliance letters.`,
+          atmAndWireHighlights: ['austria','montenegro'].includes(country.id)?'Check account eligibility, incoming wire costs, cash withdrawal charges and transfer limits in the current tariff.':`Sovereign state-backed retail bank in ${country.capital} and regional hubs (${country.topCities[0]?.name || country.capital}); accepted for all official government visa deposits and municipal utility auto-pay.`,
+          bestForRetirees: ['austria','montenegro'].includes(country.id)?'Verify deposit protection, pension transfer support and any statement required by the residence authority.':`Best for state-guaranteed deposit safety and official ${country.visa.retirementVisaName} compliance letters.`,
         },
         {
           name: namedBankFallback?.private1 || `Leading Commercial & Expat Bank (${country.capital} Tier-1)`,
@@ -576,7 +576,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     ? `Remittance-basis rules apply — foreign income remitted while tax resident may be taxable unless exempt by law or treaty.`
     : `Principal transfers differ from taxable income; worldwide tax residency rules may apply after meeting the statutory day count.`;
 
-  const inboundRemittanceExplanation = country.id==='montenegro'?'Trace the payment back to the event that created it. A transfer from your own account can combine old savings and new earnings. Reconcile those components to bank and payer statements before filing.':isZeroTax
+  const inboundRemittanceExplanation = ['austria','montenegro'].includes(country.id)?'Trace the payment back to the event that created it. A transfer from your own account can combine old savings and new earnings. Reconcile those components to bank and payer statements before filing.':isZeroTax
     ? `${country.name} does not generally levy personal income tax on individuals, though other taxes (such as corporate, customs, or indirect taxes) may apply. Check with the official tax authority before transferring funds. This is general information, not tax advice.`
     : isTerritorial
     ? `${country.name} applies territorial or conditional foreign-source income rules (${country.visa.taxStatus}). Specific exemptions, filing requirements, and expiry dates vary by visa class and tax residency status—confirm with the official tax authority. This is general information, not tax advice.`
@@ -612,7 +612,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
       fxSpreadPercent: '0.02% (IBKR) – 0.40% (FX Broker)',
       typicalCostOn3000USD: '$2 – $15 (Saves $3,500+ on a $150k property buy!)',
       settlementSpeed: '1 to 2 business days',
-      idealUseCase: country.id==='montenegro'?'For property transfers, verify beneficiary details independently and compare the euros delivered after fees. Do not infer a mandatory visa deposit.':country.id==='portugal'?'For larger transfers, compare the final euros delivered and retain bank records.':`Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
+      idealUseCase: ['austria','montenegro'].includes(country.id)?'For property transfers, verify beneficiary details independently and compare the euros delivered after fees. Do not infer a mandatory visa deposit.':country.id==='portugal'?'For larger transfers, compare the final euros delivered and retain bank records.':`Transferring $25,000 to $500,000+ for purchasing real estate or funding a mandatory ${country.visa.retirementVisaName} bank deposit.`,
       proTip: `Use a Forward Contract with OFX or Moneycorp when buying property in ${country.name} to lock in your exact exchange rate up to 12 months before closing day.`,
     },
     {
@@ -640,7 +640,7 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
         ? 'No personal income tax reported — verify statutory residency rules'
         : 'Confirm statutory day-count threshold with official tax authority',
       severity: isZeroTax ? 'Favorable / Treaty Protected' : 'Moderate / Remittance Rule',
-      detailedExplanation: country.id==='montenegro'?'If two countries regard you as resident, review the relevant treaty and obtain residence certificates for the same tax year. Record tax withheld by each payer and check the relief procedure before assuming a credit.':`Tax residency depends on local law (commonly 180, 182, or 183 days depending on jurisdiction, plus ties such as habitual abode). ${country.visa.taxStatus} This is general information, not tax advice.`,
+      detailedExplanation: ['austria','montenegro'].includes(country.id)?'If two countries regard you as resident, review the relevant treaty and obtain residence certificates for the same tax year. Record tax withheld by each payer and check the relief procedure before assuming a credit.':`Tax residency depends on local law (commonly 180, 182, or 183 days depending on jurisdiction, plus ties such as habitual abode). ${country.visa.taxStatus} This is general information, not tax advice.`,
     },
     {
       category: 'Foreign Private Pensions, 401(k) & IRA Withdrawals',
@@ -788,24 +788,47 @@ export function getCountryFinanceAndTaxProfile(country: Country): CountryFinance
     countryName: country.name,
     taxRegimeClassification: id in fiveEditions ? "Income by source and tax residence" : taxRegimeClassification,
     headlineSummary: review||pt ? country.visa.taxStatus : `Comprehensive banking, cross-border remittance cost benchmarks, and expat retirement tax rules for relocating to ${country.name} (${country.currency}).`,
-    inboundRemittanceTaxedVerdict: review||pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
+    inboundRemittanceTaxedVerdict: id==="austria"||review||pt?'Review the underlying income':inboundRemittanceTaxedVerdict,
     inboundRemittanceExplanation: review||pt?transferNote:inboundRemittanceExplanation,
     localTaxIdName,
     depositInsuranceLimit:['mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?'Verify the institution, covered account type, currency and current protection limit before transferring savings.':depositInsuranceLimit,
     centralBankReportingThreshold:['mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?'Ask both banks for source-of-funds documentation and reporting rules for this payment.':centralBankReportingThreshold,
     averageMonthlyFxCostOn3000USD: 148,
     fintechCostOn3000USD: 16,
-    banks:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?banks.map(b=>({...b,
+    banks:id==='austria'?banks.map((b,i)=>({...b,englishSupport:'Ask about app, telephone and branch support separately.',multiCurrencyAccounts:'Request a tariff for the currencies you plan to hold.',expatOnboardingEase:'Check eligibility' as typeof b.expatOnboardingEase,atmAndWireHighlights:[
+ 'Check whether your local branch handles cash, what the monthly package includes and how to recover access if your registered phone changes. Confirm whether two accounts share one deposit licence.',
+ 'Ask for the current account information sheet. Compare domestic transfers, card charges, cash withdrawal limits and fees for an incoming pension. Ask which documents are available in English.',
+ 'Check how the bank handles incoming wires from outside the euro area. Request intermediary bank charges and a quote for converting the typical pension payment at the time of receipt.',
+ 'Confirm eligibility in your home jurisdiction. Ask about limits, conversion margins and local operator charges. A reimbursement policy can exclude some cash machines or transaction types.'
+ ][i],bestForRetirees:['Confirm your preferred branch and the procedure for a trusted person to assist if needed.','Check whether pension statements can be downloaded for a residence renewal.','Ask how long a first transfer may be held while documents are reviewed.','Keep a second card with a different issuer for travel interruptions.'][i]})):['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?banks.map(b=>({...b,
       atmAndWireHighlights:'Confirm current transfer fees, cash withdrawal limits and third-party ATM fees in the account terms.',
       bestForRetirees:'Check eligibility by residence and available currencies before moving a pension payment.'
     })):banks,
-    accountOpeningChecklist:review?['Request the bank’s current eligibility checklist.', 'Bring valid identification and accepted proof of address.', 'Ask which local tax ID and residence documents apply.', 'Prepare source-of-funds and tax residence evidence.', 'Confirm fees and remote access before funding the account.']:accountOpeningChecklist,
-    remittanceChannels:['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?remittanceChannels.map(c=>({
+    accountOpeningChecklist:id==='austria'?[
+ 'Request a written checklist for your residence status. Ask which documents can be supplied before arrival and which require an appointment in Austria.',
+ 'Bring accepted identification and address evidence. Check translation and certification requirements before paying for copies. Keep pension awards and account statements available for the source-of-funds review.',
+ 'List all tax residences and taxpayer numbers. If US reporting applies, check FATCA forms and foreign account reporting independently. Do not rely on the account opening process to satisfy personal filing duties.',
+ 'Verify access to authentication codes after changing SIM or address. Test online access before redirecting a regular pension and retain a backup way to pay household bills.',
+ 'Record incoming payment references and reconcile the original pension payment with the net euro credit. Keep statements for tax filings and future immigration checks.'
+ ]:review?['Request the bank’s current eligibility checklist.', 'Bring valid identification and accepted proof of address.', 'Ask which local tax ID and residence documents apply.', 'Prepare source-of-funds and tax residence evidence.', 'Confirm fees and remote access before funding the account.']:accountOpeningChecklist,
+    remittanceChannels:id==='austria'?remittanceChannels.map((c,i)=>({...c,transferFeeStructure:'Request a dated quote including fees, spread and any correspondent charges.',fxSpreadPercent:'Compare against the same reference time',typicalCostOn3000USD:'Quote required',settlementSpeed:'Check cut-off times, weekends and identity reviews.',idealUseCase:[
+ 'For regular pension income compare two providers using the same currency pair and amount. Record the amount received after all fees and how long the quote remains valid.',
+ 'For everyday cash use compare card issuer conversion, cash handling fees and the local ATM charge. Ask whether any reimbursement excludes a third-party surcharge.',
+ 'For a property deposit agree the recipient currency and payment deadline first. Check who bears transfer costs and obtain a written quote for the required net amount.',
+ 'For bank wires check beneficiary details, international transfer limits and any required payment references. Ask when the recipient can use the funds and how a delayed payment is traced.'
+ ][i],proTip:'Record the net credit and compare it to the quote. Currency movements can change the result even if a provider advertises no fee.'})):['malaysia','greece','colombia','mexico','costa-rica','panama','italy','ecuador','france','indonesia','vietnam','philippines',...Object.keys(fiveEditions)].includes(id)?remittanceChannels.map(c=>({
       ...c,transferFeeStructure:'Request an itemised fee quote for this route.',fxSpreadPercent:'Compare the quoted rate to a same-time mid-market rate.',
       typicalCostOn3000USD:'Quote required',settlementSpeed:'Check cut-off times, weekends and any compliance review.',
       idealUseCase:'Compare the final amount received after all fees.',proTip:'Check account eligibility and transfer limits before sending funds.'
     })):review?remittanceChannels.map(c=>({...c,typicalCostOn3000USD:'Quote required',idealUseCase:'Compare recipient amount after the spread, fixed fees and intermediary charges.'})):remittanceChannels,
-    taxRulesMatrix,
-    savingStrategies:review?savingStrategies.slice(0,2).map((s,i)=>({...s,title:i?'Document incoming funds':'Compare transfer quotes',estimatedAnnualSavingsUSD:'Depends on the quote',description:i?transferNote:'Compare same-day quotes for the same destination account.',actionStep:i?'Retain statements and transaction confirmations.':'Compare the final amount delivered.'})):savingStrategies,
+    taxRulesMatrix:id==='austria'?taxRulesMatrix.map((row,i)=>({...row,severity:'Check individually' as typeof row.severity,applicableRateOrVerdict:['Trace original funds','Home and habitual stay','Check pension category','Check treaty article','Review each security','Review the transaction'][i],detailedExplanation:[
+ 'A transfer amount alone does not identify taxable income. Keep statements showing opening capital, subsequent earnings, sale dates and the trail between accounts.',
+ 'An available home may create residence early. A six-month stay can have consequences from the start of the stay. Keep dates and evidence of homes and personal ties in both countries.',
+ 'Check whether a lump sum and periodic payments receive different treatment. Retain records of contributions and prior tax. Do not assume a home-country exemption carries over.',
+ 'Separate government service from statutory social insurance. Identify the payer, service history and applicable treaty before requesting withholding relief.',
+ 'List dividends, interest, fund distributions and realised gains separately. Ask about local reporting for foreign brokers, acquisition costs and any credit for tax already withheld.',
+ 'Separate gifts, inheritance, securities transactions and property transfers. Check reporting duties, valuation and local charges before transferring assets.'
+ ][i]})):taxRulesMatrix,
+    savingStrategies:id==='austria'?savingStrategies.map((s,i)=>({...s,estimatedAnnualSavingsUSD:'Compare quotes',title:['Price the same transfer','Check ATM conversion','Separate capital and earnings','Manage currency timing','Record arrival dates','Verify settlement instructions'][i],description:['Compare the euros delivered after the sending fee, spread and receiving fee.','An ATM may quote a home-currency conversion. Your issuer may also charge for local currency withdrawals.','A closing statement before the move helps explain later transfers.','Holding a euro reserve can smooth essential payments but also creates exchange exposure.','Residence and tax dates can differ even within a single visit.','A large transfer may require proof of source and purpose.'][i],actionStep:['Request two simultaneous quotes for the same amount.','Compare the displayed rate with card terms before confirming.','Retain sale contracts, tax returns and statements.','Model one month of essential bills at a less favourable rate.','Record days, accommodation and work before the first trip.','Confirm beneficiary details through a separate trusted channel.'][i]})):review?savingStrategies.slice(0,2).map((s,i)=>({...s,title:i?'Document incoming funds':'Compare transfer quotes',estimatedAnnualSavingsUSD:'Depends on the quote',description:i?transferNote:'Compare same-day quotes for the same destination account.',actionStep:i?'Retain statements and transaction confirmations.':'Compare the final amount delivered.'})):savingStrategies,
   };
 }

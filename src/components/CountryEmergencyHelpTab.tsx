@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
@@ -221,6 +222,7 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
             How to Dial Emergency Numbers in {country.name}
           </h3>
 {country.id==='montenegro' && <Evidence ids={[19]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[19]}/> }
           <p className="text-xs text-slate-500 mt-1">
             Emergency short codes behave differently on local SIMs, hotel landlines, international roaming, and internet calling apps.
           </p>

@@ -1,0 +1,677 @@
+{
+  "review": "2 January 2027",
+  "fx": 1.0585,
+  "fxDate": "31 December 2026",
+  "means": 2703.14,
+  "timing": "Decision within six months of receipt",
+  "model": {
+    "single": {
+      "items": [
+        820,
+        443,
+        220,
+        215,
+        125,
+        55,
+        110
+      ],
+      "periodic": [
+        1300,
+        350,
+        700,
+        800
+      ],
+      "margin": 4794,
+      "target": 2650
+    },
+    "couple": {
+      "items": [
+        820,
+        720,
+        380,
+        245,
+        250,
+        110,
+        180
+      ],
+      "periodic": [
+        2400,
+        350,
+        1200,
+        800
+      ],
+      "margin": 8390,
+      "target": 3800
+    }
+  },
+  "cards": [
+    {
+      "id": 1,
+      "title": "Austria in numbers",
+      "text": "Vienna is the capital of this landlocked Alpine country. The EU profile gives 9,215,956 people and 83,882 km² for 2026. German is the official EU language here. Austria joined the EU in 1995, Schengen in 1997 and the euro area in 1999. UN M49 groups Austria in Western Europe. Central Europe is a useful geographic description, not a different visa area.",
+      "refs": [
+        "geo",
+        "un"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 1,
+      "title": "A winter test matters",
+      "text": "Walk the route from your proposed home to the pharmacy, grocery shop and transit stop on a cold evening. Compare an Alpine valley with a Vienna district on heating bills, winter daylight, steps and the last bus. Use actual bills and a weekday trial instead of national sunshine estimates for a lease decision.",
+      "refs": [
+        "geo",
+        "safety"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 2,
+      "title": "Retiring without taking work",
+      "text": "For a third-country national seeking to settle without gainful activity, the relevant title is Niederlassungsbewilligung – ausgenommen Erwerbstätigkeit. A quota place is required. The official 2027 monthly means figures are €2,703.14 for one, €4,264.48 for a married couple or registered partners and €417.08 more per child. The couple figure is combined. These are not the ordinary family-route figures. Ask how the authority treats recurring commitments and evidence of savings before signing a lease.",
+      "refs": [
+        "ret",
+        "fam"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 2,
+      "title": "What to take to the appointment",
+      "text": "Prepare a valid passport, recent 45 × 35 mm photo, evidence of adequate accommodation, all-risk cover valid in Austria and a documented income history. Bring pension decisions, asset statements and civil records as applicable. Ask about police extracts, translations and legalisation. A1 German is generally required at first application. Check recognised certificates, integration evidence and exemptions directly. Do not assume a degree alone waives A1.",
+      "refs": [
+        "ret"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 2,
+      "title": "Filing and costs",
+      "text": "Normally apply personally through the Austrian representation responsible for your residence abroad. The domestic authority decides. The published application fee is €218. Translation, insurance and document charges are separate. The authority states a decision without undue delay and within six months of receipt. This does not guarantee an appointment, quota slot or approval. An allowed domestic filing generally does not extend lawful stay.",
+      "refs": [
+        "ret"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 3,
+      "title": "A remote job needs its own legal basis",
+      "text": "No standalone digital nomad route was identified in the federal catalogue. A visitor stay or a non-working settlement permit cannot be relied on for paid remote work. Before working from Austria obtain a route-specific determination covering the employer, duties, work location, payroll, social insurance and tax. A foreign bank account does not settle those questions.",
+      "refs": [
+        "general",
+        "ret",
+        "blue"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 3,
+      "title": "Austria-based employment",
+      "text": "The EU Blue Card requires a binding Austrian job offer matched to qualifications. Check the degree or specific ICT experience rules and labour-market test. The 2027 minimum gross annual remuneration is €57,791 including special payments. File the employer declaration and qualification evidence. The €218 application fee is separate from salary. The card normally covers a specific employer for 24 months. Recheck permission before changing jobs.",
+      "refs": [
+        "blue"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 4,
+      "title": "Family and study",
+      "text": "For qualifying family cases check the sponsor’s title first. Spouses and registered partners generally need to be at least 21 when filing. Document the relationship, housing, cover and resources. Ordinary 2027 reference amounts are €1,351.57 for one, €2,132.24 for a married couple and €208.54 per child. For study, document admission and maintenance. For up to 20 hours per week the employer can apply to AMS without a labour-market test. Study must remain the main purpose.",
+      "refs": [
+        "fam",
+        "temp"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 4,
+      "title": "Entrepreneurs and investment",
+      "text": "For a start-up founder, document an innovative business, coherent plan, management influence, at least €30,000 company capital with at least 50% equity and a minimum of 50 points. The published fee is €218. A self-employed key worker must demonstrate wider economic benefit. Sustained transfer of €100,000 is one example alongside job creation or other qualifying benefits. Buying an apartment is not equivalent to qualifying.",
+      "refs": [
+        "start",
+        "self"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 5,
+      "title": "EU, EEA and Swiss movers",
+      "text": "For a stay beyond three months, check the worker, self-employed, student or self-sufficient category. A financially independent retiree needs sufficient resources and comprehensive health cover. Apply for the registration certificate within four months of arrival where required. This is separate from registering the address. Non-EU family members need their own documentation.",
+      "refs": [
+        "eu",
+        "address"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 5,
+      "title": "A scouting trip",
+      "text": "Check passport-specific rules before booking. For ordinary short stays subject to the Schengen rule, count all Schengen days together, up to 90 in any rolling 180 days. If a short-stay visa is required, the standard adult fee is €90 with exceptions. Normally allow 15 days for processing, potentially up to 45. Prepare insurance, funds, itinerary and evidence of intended departure. This is not permission to take up work.",
+      "refs": [
+        "short"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 6,
+      "title": "Can I stay permanently after five years?",
+      "text": "For Long-term Resident – EU, verify five years of qualifying uninterrupted residence, the general conditions and completion of Integration Agreement Module 2. Have the authority check absences, prior titles and any periods of study before relying on credit. The listed application fee is €275. EU free-movement permanent residence follows a separate framework.",
+      "refs": [
+        "ret",
+        "eu"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 8,
+      "title": "Who pays for healthcare?",
+      "text": "A residence permit alone does not establish public coverage. Identify your basis through employment, a qualifying family relationship, a pension coordination arrangement or eligible voluntary insurance. A European Health Insurance Card concerns necessary care on a temporary visit. If another state covers your pension, ask the competent insurer whether an S1 applies and where it must be registered. Confirm the start date in writing.",
+      "refs": [
+        "insurance",
+        "health2",
+        "ret"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 9,
+      "title": "A real insurance benchmark",
+      "text": "ÖGK lists €591.26 a month in 2027 for general voluntary health insurance. A contribution reduction may be possible on application. Benefits generally have a six-month waiting period unless qualifying prior insurance removes it. Ask about prior periods before cancelling existing cover. The lower amount in the planning calculator is a placeholder, not an ÖGK quote. Replace it with the actual cost for each person.",
+      "refs": [
+        "insurance"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 10,
+      "title": "Tax residence can begin early",
+      "text": "A home available for use can establish residence before six months. A six-month stay is a further residence test. Do not plan around an automatic 183-day safe period. Residents generally face Austrian tax on worldwide income, non-residents on specified Austrian-source income. Check any dual residence under the relevant treaty. Ordinary earned income is taxed progressively. Use the applicable tax year, not a single percentage for every receipt.",
+      "refs": [
+        "res",
+        "tax2"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 11,
+      "title": "Classify the pension before calculating tax",
+      "text": "List the paying country, former employer, scheme and gross annual payment. Separate statutory social insurance, private occupational pensions, public-service pensions, annuities and portfolio withdrawals. Read the specific treaty provisions and relief method for each. Ask which certificates, withholding adjustments and returns are needed. A transfer to an Austrian account alone does not establish exemption or liability.",
+      "refs": [
+        "tax2",
+        "res",
+        "pension"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 12,
+      "title": "Cash protection",
+      "text": "The standard ceiling is €100,000 per eligible depositor per bank. Combine eligible accounts under the same banking licence before comparing the total to that ceiling. Check the applicable scheme for foreign branches. Do not assume an investment account, e-money balance or a second brand automatically gets the same protection.",
+      "refs": [
+        "bank"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 13,
+      "title": "What the target includes",
+      "text": "Start with a one-person planning target of $2,650 per month or $3,800 for two. At 4%, the annual targets of $31,800 and $45,600 imply $795,000 and $1,140,000 before pension offsets. These are scenarios, not measured averages or visa thresholds. The budget below separates monthly spending, annual allowances and an optional reserve. Compare like with like when changing it.",
+      "refs": [
+        "fx"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 13,
+      "title": "Test a higher insurance bill",
+      "text": "For one person replacing the $125 monthly placeholder with the full general ÖGK self-insurance amount of €591.26 would add about $501 a month if that category applies. Keep the annual dental reserve separate. At 4%, every additional $100 of uncovered monthly spending adds $30,000 to the portfolio illustration. Use the ECB reference observation of 31 December 2026, €1 = US$1.0585, before transfer charges.",
+      "refs": [
+        "insurance",
+        "fx"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 14,
+      "title": "A benchmark for a rental search",
+      "text": "Statistics Austria reports €705.80 per dwelling or €10.70 per m² including running costs for the third quarter of 2026. The survey includes existing tenancies. It does not establish a current asking rent for a furnished Vienna, Graz or Salzburg apartment. At the national unit rate a hypothetical 60 m² costs €642. Ask separately about heating, electricity and internet.",
+      "refs": [
+        "rent",
+        "housing"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 15,
+      "title": "Rent before buying",
+      "text": "Request the draft lease, ownership or agency authority, inventory, indexation formula, break terms and a dated deposit receipt. Check which tenancy rules apply to the building. Before buying, have a local professional verify the title, provincial restrictions on acquisition by foreigners, permitted use and total acquisition cost. Keep this separate from the residence decision.",
+      "refs": [
+        "housing",
+        "ret"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 16,
+      "title": "A Viennese table for two",
+      "text": "One pork schnitzel, one veal goulash and one small mixed salad total €52.70 before drinks and tips at this single venue. These are menu observations, not a national price index. Ask about shared frying oil, meat stock, dairy, egg and gluten. For a serious allergy, use a translated allergy card and seek confirmation from the kitchen.",
+      "refs": [
+        "menu"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 17,
+      "title": "Vienna without a car",
+      "text": "Wiener Linien lists €9.70 for a 24-hour core-zone ticket, from €65.20 for 31 days and from €461 for an annual pass. Seven separate 24-hour tickets cost €67.90. Compare the seven-day product before paying for a longer stay. Check airport travel separately. The Vienna core zone is not a nationwide ticket.",
+      "refs": [
+        "day",
+        "month",
+        "fares"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 17,
+      "title": "Intercity rail and mountain days",
+      "text": "Compare ÖBB Sparschiene with a flexible ticket for Vienna, Salzburg or Graz. Inspect train restrictions, connections, baggage needs and cancellation terms. For two people, double individual fares but count a shared transfer once. Before heading to a lake or trail, check the last return service, weather, avalanche bulletin where relevant and insurance for mountain rescue.",
+      "refs": [
+        "rail",
+        "safety"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 18,
+      "title": "A practical solo arrival",
+      "text": "Choose a staffed arrival point and check the last connection to your address. Keep the accommodation name and street offline. Separate your backup payment card and passport copy. Pickpocketing can occur in busy centres and parks after dark. If followed, move to a staffed venue and call 133 or 112 in an emergency. No neighbourhood score guarantees personal safety.",
+      "refs": [
+        "safety",
+        "gov"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 19,
+      "title": "Give the location first",
+      "text": "Say the street, house number, district, floor and nearest landmark. For an accident on a trail give the route marker and coordinates if available. Ask for English if needed. Do not assume every operator speaks it. The DEC112 app offers accessible text-based emergency contact for deaf and hard-of-hearing users. Set it up before an emergency.",
+      "refs": [
+        "gov"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 20,
+      "title": "Is citizenship automatic?",
+      "text": "No. One standard route requires ten years of lawful uninterrupted residence, including five as a settled resident. General conditions include livelihood, language, civic knowledge and conduct. Check nationality retention rules, exceptions and alternative routes before taking any irreversible step. A long-term residence card is not citizenship.",
+      "refs": [
+        "ten",
+        "cit"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 21,
+      "title": "Choosing a clinic",
+      "text": "For temporary EHIC care, look for Kassenarzt or Alle Kassen and confirm the provider accepts your cover. A private appointment can require advance payment. Contracted hospital care generally requires a referral except in emergencies. Daily hospital charges may apply for up to 28 days and vary by province. Ask for an estimate covering imaging, lab work and follow-up.",
+      "refs": [
+        "health2"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 22,
+      "title": "Register the address",
+      "text": "For a normal move into a dwelling, register within three days of moving in. Arrange the accommodation provider’s signature on the Meldezettel. Keep the confirmation. Short visits and tourist accommodation have specific rules. This registration is separate from the EEA registration certificate and any third-country residence permit.",
+      "refs": [
+        "address",
+        "eu"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 23,
+      "title": "Compare the whole bill",
+      "text": "Request the latest annual operating-cost statement and separate winter heating bills. Check whether hot water, electricity, internet, storage and parking are included. Record the meter numbers and readings on handover. Budget separately for the deposit, rent in advance, furnishings and any agreed fees. A refundable deposit ties up cash without becoming monthly consumption.",
+      "refs": [
+        "rent",
+        "housing"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 24,
+      "title": "Order with confidence",
+      "text": "Ask “Ist das vegetarisch?” for a vegetarian option and “Ist Fleischbrühe darin?” to check for meat stock. At a coffeehouse, ask whether service, table reservations or a minimum order apply. The listed Figlmüller schnitzel is pork. If you want veal, ask which cut is served before you order.",
+      "refs": [
+        "menu",
+        "life"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 25,
+      "title": "Coffeehouses, evenings and dating",
+      "text": "A daytime coffeehouse offers a low-pressure first meeting. Agree how to split the bill, choose your own way home and meet in public. For a concert or late venue check age limits, cover charges and photography rules. Consent must be freely given and can be withdrawn. Do not infer someone’s preferences from age, nationality or an app profile. Check provincial rules before relying on any claim about adult venues.",
+      "refs": [
+        "life",
+        "safety"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 26,
+      "title": "Choose care before choosing a home",
+      "text": "Call 144 for ambulance or 112 for an emergency. For ongoing treatment, take a medication list with active ingredients, prescriptions, translated reports and a refill plan. Ask about import restrictions before carrying controlled medicines. Map the nearest appropriate emergency department and a contracted local doctor. A building name alone does not establish the services available after hours.",
+      "refs": [
+        "gov",
+        "health2",
+        "health"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 27,
+      "title": "Receiving a pension in euros",
+      "text": "Ask the bank about proof of address, tax residency, identification, source of funds, account charges and incoming international transfers. Compare a quote for the exact amount credited after intermediary and currency costs. Keep a second way to pay until the first transfer clears. Ask about deposit protection under the institution’s legal name.",
+      "refs": [
+        "bank"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 28,
+      "title": "Compare cities on the same terms",
+      "text": "In Vienna compare a central Josefstadt flat with a Döbling address using the same lease length. In Salzburg price a city apartment separately from a seasonal lakeside let. In Graz test the walk from a tram stop to a clinic and a food shop. Check weekday and Sunday journeys. The city dollar amounts below are budgeting scenarios rather than ranked market rents.",
+      "refs": [
+        "rent",
+        "rail"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 29,
+      "title": "Build a file for each traveller",
+      "text": "Record citizenship, existing residence rights, destination address, expected days, income source, insurance authority and work plans for each adult. A partner’s right to live in Austria does not automatically settle your right to work. For children document schooling, custody and health coverage. Check the competent consulate for each passport and identify any translation or legalisation requirements.",
+      "refs": [
+        "eu",
+        "fam",
+        "ret"
+      ],
+      "checked": "1 January 2027"
+    },
+    {
+      "id": 1,
+      "title": "When a Vienna flat gets too hot",
+      "text": "Vienna’s tourism board describes hot days above 30 °C and occasional peaks above 35 °C. During a viewing, check exterior shutters, ventilation at night and whether a top-floor room cools down. For a winter visit test the heating and ask for the previous year’s bill. Vienna conditions cannot predict snow or road access in an Alpine valley. Check GeoSphere Austria for the actual locality.",
+      "refs": [
+        "wx",
+        "weather"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 3,
+      "title": "Test the connection at the desk",
+      "text": "Use the federal broadband atlas to shortlist addresses. Ask the provider which service can actually be installed in the flat. Test download, upload and latency using RTR-NetTest at the desk during your working hours. Repeat by mobile hotspot. An advertised maximum or the former 203 Mbps planning value does not establish service at an address.",
+      "refs": [
+        "broad",
+        "nettest"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 8,
+      "title": "Three ways a doctor may bill you",
+      "text": "Ask whether this appointment is with a Kassenarzt under your insurance contract, a Wahlarzt or a purely private practice. A Wahlarzt sets the fee and you pay first. Submit the invoice to the insurer for any eligible partial reimbursement. A purely private appointment can leave the entire bill with you. Ask for the consultation, scans, laboratory work and follow-up as separate lines. For eligible EHIC care, the European Commission describes up to 80% of the contracted amount. If a doctor bills €150 and the contracted amount would be €60, that means at most €48 back and at least €102 to pay. This example illustrates the calculation, not a quoted consultation price.",
+      "refs": [
+        "fees",
+        "health2"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 21,
+      "title": "Bringing medication through customs",
+      "text": "Austrian customs distinguishes travellers resident abroad from those returning to an Austrian home. For a visitor resident abroad, the ordinary personal-use rule refers to what is needed during the trip. It is not a blanket 90-day allowance. Confirm controlled ingredients and supporting documents separately. Before relocating, arrange a prescription handover and check the rules for your new residence status.",
+      "refs": [
+        "pills"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 10,
+      "title": "What the six-month rule changes",
+      "text": "Austria’s Finance Ministry says an available dwelling can establish a tax domicile even when it is not your main home. Once a stay exceeds six months, unlimited liability generally applies retrospectively from the start of that stay. For example, crossing the threshold in autumn may bring spring income into the review. Record when you could first use the flat, actual nights and work dates. A treaty can change how a payment is taxed.",
+      "refs": [
+        "income"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 12,
+      "title": "A basic payment account has a fee ceiling",
+      "text": "A person legally resident in the EU can apply for a basic payment account. Austrian FMA guidance lists a maximum of €80 a year, or €40 for qualifying vulnerable customers while eligible. These limits concern the basic product. Ask for the fee document and check identification, anti-money-laundering requirements and whether an existing account affects eligibility. Credit and premium packages are separate.",
+      "refs": [
+        "basic",
+        "accounts"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 14,
+      "title": "How much cash to have at hand",
+      "text": "The Austrian government describes three gross monthly rents as a common deposit, subject to agreement. At €900 gross that is €2,700 tied up. With the first month, allow €3,600 before moving costs. Photograph existing wear, obtain a receipt and agree how keys and meter readings will be recorded. Do not count a refundable deposit as monthly spending.",
+      "refs": [
+        "kaution"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 15,
+      "title": "Who commissioned the rental agent?",
+      "text": "Since 1 July 2023, a landlord who first instructs an agent generally pays the letting commission. Ask who gave the first instruction before agreeing to a search mandate. If a tenant commission lawfully applies, official guidance gives a ceiling of one commission-base month for a term up to three years and two for longer or indefinite terms, plus 20% VAT. At an €800 fee base, those ceilings are €960 and €1,920 including VAT. The commission base excludes VAT on rent.",
+      "refs": [
+        "agent"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 18,
+      "title": "Reading the crime statistics",
+      "text": "Austria’s Federal Criminal Police Office recorded 538,656 reported offences in 2025, up 0.8% from 2024. These are recorded offences across the country. They do not measure a woman’s chance of harm on a specific street. Compare the same route at arrival time and after your last planned activity. Identify a staffed alternative and an independent ride home.",
+      "refs": [
+        "police",
+        "pks"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 19,
+      "title": "Additional help in Austria",
+      "text": "Use 140 for mountain rescue, 141 for an out-of-hours doctor and 1450 for non-emergency health advice. The poison information centre is 01 406 43 43. For severe symptoms, breathing difficulty or loss of consciousness call 144 or 112 immediately. Have the substance, estimated amount and time ready if safe to do so.",
+      "refs": [
+        "calls"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 25,
+      "title": "Vienna after hours",
+      "text": "The Gürtel railway arches have live music and clubs including Chelsea, B72 and rhiz. Check the programme, ticket price, admission age and final connection for the specific night. Agree on a meeting point outside the venue and keep your own return fare. This Vienna example cannot establish opening hours, pricing or licensing in another province.",
+      "refs": [
+        "night"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 25,
+      "title": "Which population are you comparing?",
+      "text": "Eurostat counted 9,197,213 residents on 1 January 2025. Of these, 2,844,899 were under 30, counting ages zero through 29. There were 4,664,333 women and 4,532,880 men. The cards use that same year for all three indicators. Statistics Austria reports a mean age of 43.8 and a female share of 50.7% on 1 January 2026. Mean and median are different measures. Neither national ratios nor age structure tell you who is single or looking to date.",
+      "refs": [
+        "age",
+        "pyr",
+        "pyri"
+      ],
+      "checked": "2 January 2027"
+    },
+    {
+      "id": 28,
+      "title": "Housing options for a university move",
+      "text": "For a study move, ask the university housing office about dormitories before comparing private leases. Austria’s government explains that student dormitory agreements are governed by the student dormitory law and excluded from the general tenancy act. Start at least a semester ahead. Confirm summer occupancy, whether a partner can stay and the cancellation terms before treating a room as year-round housing.",
+      "refs": [
+        "tenancy"
+      ],
+      "checked": "2 January 2027"
+    }
+  ],
+  "sources": {
+    "geo": "https://european-union.europa.eu/principles-countries-history/eu-countries/austria_en",
+    "un": "https://unstats.un.org/unsd/methodology/m49/overview/",
+    "safety": "https://www.gov.uk/foreign-travel-advice/austria/safety-and-security",
+    "ret": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/other-forms-of-settlement/",
+    "fam": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/family-reunification/",
+    "general": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/",
+    "blue": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/",
+    "temp": "https://www.migration.gv.at/en/types-of-immigration/temporary-residence/",
+    "start": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/start-up-founders/",
+    "self": "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/self-employedkeyworkers/",
+    "eu": "https://www.migration.gv.at/en/types-of-immigration/mobility-within-the-eu/",
+    "address": "https://www.oesterreich.gv.at/en/themen/persoenliche_dokumente_und_bestaetigungen/an__abmeldung_des_wohnsitzes/Seite.1180200.html",
+    "short": "https://home-affairs.ec.europa.eu/policies/schengen/visa-policy/applying-schengen-visa_en",
+    "insurance": "https://www.gesundheitskasse.at/cdscontent/?contentid=10007.867315&portal=oegkportal",
+    "health2": "https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card/how-use-card/austria-european-health-insurance-card_en",
+    "res": "https://taxsummaries.pwc.com/austria/individual/residence",
+    "tax2": "https://taxsummaries.pwc.com/austria/individual/taxes-on-personal-income",
+    "pension": "https://taxsummaries.pwc.com/austria/individual/income-determination",
+    "bank": "https://www.fma.gv.at/en/bank-accounts/deposit-protection/",
+    "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+    "rent": "https://www.statistik.at/en/statistics/population-and-society/housing/housing-costs",
+    "housing": "https://www.migration.gv.at/en/living-and-working-in-austria/housing/",
+    "menu": "https://www.figlmueller.at/en/wollzeile/menu/",
+    "day": "https://www.wienerlinien.at/web/wl-en/24-hours-vienna",
+    "month": "https://www.wienerlinien.at/web/wl-en/tickets/31-days-vienna",
+    "fares": "https://www.wienerlinien.at/web/wl-en/annual-pass",
+    "rail": "https://www.oebb.at/en/tickets-kundenkarten/oesterreich-europa/sparschiene",
+    "gov": "https://www.oesterreich.gv.at/en/themen/notfaelle_unfaelle_und_kriminalitaet/notrufnummern.html",
+    "ten": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Verleihung-nach-zehn-Jahren",
+    "cit": "https://www.oesterreich.gv.at/en/themen/menschen_aus_anderen_staaten/staatsbuergerschaft/1/Seite.260421.html",
+    "life": "https://www.wien.info/en/dine-drink/coffeehouses",
+    "health": "https://www.gov.uk/foreign-travel-advice/austria/health",
+    "wx": "https://www.wien.info/en/travel-info/tourist-info/climate-and-weather-in-vienna-709530",
+    "weather": "https://www.geosphere.at/en",
+    "broad": "https://breitbandatlas.gv.at/",
+    "nettest": "https://www.netztest.at/en/",
+    "fees": "https://www.gesundheit.gv.at/gesundheitsleistungen/arztbesuch/wahlarzt-kosten.html",
+    "pills": "https://www.bmf.gv.at/themen/zoll/reise/einfuhrverbote-einfuhrbeschraenkungen/arzneimittel.html",
+    "income": "https://www.bmf.gv.at/themen/steuern/arbeitnehmerveranlagung/allgemeines-zur-lohn-und-einkommenssteuer/persoenliche-steuerpflicht.html",
+    "basic": "https://www.fma.gv.at/en/bank-accounts/the-basic-payment-account/",
+    "accounts": "https://europa.eu/youreurope/citizens/consumers/financial-products-and-services/bank-accounts-eu/index_en.htm",
+    "kaution": "https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/wohnen/3/1/Seite.210221",
+    "agent": "https://www.oesterreich.gv.at/de/themen/bauen_und_wohnen/wohnen/3/1/Seite.210222",
+    "police": "https://www.bundeskriminalamt.at/501/start.aspx",
+    "pks": "https://www.bundeskriminalamt.at/501/files/kriminalpolizeiliche_anzeigenstatistik_2025_bf.pdf",
+    "calls": "https://www.gesundheit.gv.at/service/notruf/notrufnummern.html",
+    "night": "https://www.wien.info/en/dine-drink/bars-clubs/nightlife-under-subway-354334",
+    "age": "https://www.statistik.at/en/statistics/population-and-society/population/population-stock/population-by-age-/sex",
+    "pyr": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjan?geo=AT&time=2025",
+    "pyri": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?geo=AT&time=2025",
+    "tenancy": "https://www.oesterreich.gv.at/en/themen/bauen_und_wohnen/wohnen/6/Seite.210271.html"
+  },
+  "menu": [
+    [
+      "Pork schnitzel",
+      "Figlmüller-Schnitzel",
+      "Signature Main",
+      "21.90",
+      "The house original uses pork. Ask for veal separately if you want Wiener Schnitzel.",
+      "Crisp crumb and thin cutlet"
+    ],
+    [
+      "Beef broth",
+      "Rindsuppe",
+      "Soup / Stew",
+      "7.50",
+      "Choose a semolina dumpling or strips of pancake. The broth contains beef even with a meatless garnish.",
+      "Clear and savoury"
+    ],
+    [
+      "Sweetbread",
+      "Gebackenes Bries",
+      "Street Food / Snack",
+      "16.50",
+      "A starter of offal served with tartare sauce. The English name does not refer to bread.",
+      "Rich with a sharp sauce"
+    ],
+    [
+      "Chicken cordon bleu",
+      "Hühnercordonbleu",
+      "Poultry",
+      "21.50",
+      "Confirm the filling if avoiding pork or cheese. Compare with the plain chicken schnitzel.",
+      "Stuffed and breaded"
+    ],
+    [
+      "Chicken schnitzel",
+      "Hühnerschnitzel",
+      "Poultry",
+      "20.90",
+      "Pan-fried breast in crumbs. Ask about shared frying fat if choosing chicken for dietary reasons.",
+      "Lean centre and crunchy coating"
+    ],
+    [
+      "Fried Emmental",
+      "Gebackener Emmentaler",
+      "Vegetarian",
+      "13.90",
+      "Served with tartare sauce. Check rennet and cooking fat before choosing this cheese dish.",
+      "Mild cheese in a crisp shell"
+    ],
+    [
+      "Viennese boiled beef",
+      "Wiener Rindfleisch",
+      "Signature Main",
+      "29.50",
+      "Serve the beef with browned potatoes, chive sauce and apple horseradish. Soup additions cost extra.",
+      "Tender with a sharp apple accent"
+    ],
+    [
+      "Calf’s liver",
+      "Geröstete Kalbsleber",
+      "Signature Main",
+      "21.90",
+      "Roast potatoes accompany the liver. This is a full main course, unlike the sweetbread starter.",
+      "Deep and savoury"
+    ],
+    [
+      "Veal goulash",
+      "Kalbsrahmgulasch",
+      "Soup / Stew",
+      "23.90",
+      "This creamy stew comes with small spaetzle dumplings. Check dairy and wheat before ordering.",
+      "Creamy sauce and soft dumplings"
+    ],
+    [
+      "Lentils",
+      "Gemüselinsen",
+      "Vegetarian",
+      "14.90",
+      "Roasted brioche dumpling accompanies the lentils. Check stock and dairy before ordering.",
+      "Earthy with a toasted contrast"
+    ],
+    [
+      "Small mixed salad",
+      "Kleiner gemischter Salat",
+      "Street Food / Snack",
+      "6.90",
+      "A side to share with a cutlet. Check mustard in the dressing and any meat garnishes.",
+      "Cool contrast to fried dishes"
+    ]
+  ],
+  "population": {
+    "date": "1 January 2025",
+    "medianAge": 43.8,
+    "youngPopulationPercent": 30.9,
+    "femalesPer100Males": 102.9
+  }
+}

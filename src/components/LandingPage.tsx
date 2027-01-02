@@ -538,7 +538,7 @@ export const LandingPage: React.FC = () => {
                               {currentPersona === 'nomad' && (
                                 <span className="px-2 py-0.5 rounded-full bg-teal-950/85 backdrop-blur-md text-teal-300 text-[10px] font-extrabold border border-teal-400/30 flex items-center gap-1">
                                   <Wifi className="w-2.5 h-2.5 text-teal-400" />
-                                  <span>{nomadProfile.verifiedInternetMbps} Mbps</span>
+                                  <span>{nomadProfile.countryId==='austria'?'Test at address':(nomadProfile.verifiedInternetMbps)+' Mbps'}</span>
                                 </span>
                               )}
                             </div>
@@ -673,7 +673,7 @@ export const LandingPage: React.FC = () => {
                                     Verified Fiber
                                   </span>
                                   <span className="font-mono tabular-nums font-extrabold text-teal-950 text-sm">
-                                    {nomadProfile.verifiedInternetMbps} Mbps
+                                    {nomadProfile.countryId==='austria'?'Test at address':(nomadProfile.verifiedInternetMbps)+' Mbps'}
                                   </span>
                                 </div>
                               </div>
@@ -727,7 +727,7 @@ export const LandingPage: React.FC = () => {
                                     {nomadProfile.remoteWorkVisaName}
                                   </span>
                                   <span className="text-teal-800 font-mono font-bold shrink-0">
-                                    {nomadProfile.remoteWorkVisaIncomeUSD > 0
+                                    {nomadProfile.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomadProfile.remoteWorkVisaIncomeUSD > 0
                                       ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo`
                                       : '$0 Min'}
                                   </span>

@@ -1,3 +1,4 @@
+import austriaRecord from './data/austria.json'
 import { RelatedPlanning } from './launch50/Insights'
 import ie from './data/irelandPlan.json'
 import samples from './data/sampleIndex.json';
@@ -375,7 +376,7 @@ function renderLandingPage(): RenderResult {
             '@type': 'ListItem',
             position: idx + 1,
             name: `${c.name} Retirement (FIRE) & Digital Nomad Guide`,
-            description: `${c.tagline} Couple budget: ${fmtUsd(c.costOfLiving.monthlyBudgetCoupleUSD)}/mo (${c.visa.retirementVisaName}). Nomad burn: ${fmtUsd(np.monthlyNomadBurnUSD)}/mo, ${np.verifiedInternetMbps} Mbps fiber.`,
+            description: `${c.tagline} Couple budget: ${fmtUsd(c.costOfLiving.monthlyBudgetCoupleUSD)}/mo (${c.visa.retirementVisaName}). Nomad burn: ${fmtUsd(np.monthlyNomadBurnUSD)}/mo, ${np.countryId==='austria'?'check broadband at address':np.verifiedInternetMbps+' Mbps fiber'}.`,
             url: `${PUBLIC_SITE_ORIGIN}/country/${encodeURIComponent(c.id)}`,
           };
         }),
@@ -460,7 +461,7 @@ function renderLandingPage(): RenderResult {
                       </a>
                     </td>
                     <td className="px-4 py-3">{fmtUsd(np.monthlyNomadBurnUSD)}</td>
-                    <td className="px-4 py-3">{np.verifiedInternetMbps} Mbps</td>
+                    <td className="px-4 py-3">{np.countryId==='austria'?'Test at address':np.verifiedInternetMbps+' Mbps'}</td>
                     <td className="px-4 py-3 text-slate-600">{np.remoteWorkVisaName}</td>
                   </tr>
                 );
@@ -537,7 +538,7 @@ function renderCountryPage(country: Country): RenderResult {
 
   const ogImage = `${PUBLIC_SITE_ORIGIN}/assets/og/countries/${encodeURIComponent(country.id)}.jpg`;
 
-  const lastVerifiedDate = country.lastVerified || '2026-12-22';
+  const lastVerifiedDate = id==='austria'?'2027-01-02':country.lastVerified || '2026-12-22';
   const visibleFaqs = faqs.slice(0, 8);
   const faqEntities: Record<string, unknown>[] = visibleFaqs.map(f => ({
     '@type': 'Question',
@@ -595,7 +596,7 @@ function renderCountryPage(country: Country): RenderResult {
         { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Single USD)', value: Math.round((singleBudget * 12) / 0.04), unitText: 'USD' },
         { '@type': 'PropertyValue', name: 'Required 4% SWR FIRE Nest Egg (Couple USD)', value: Math.round((coupleBudget * 12) / 0.04), unitText: 'USD' },
         { '@type': 'PropertyValue', name: 'Monthly Digital Nomad Cash Burn (USD)', value: nomad.monthlyNomadBurnUSD, unitText: 'USD/month' },
-        { '@type': 'PropertyValue', name: 'Estimated Broadband Speed (Mbps)', value: nomad.verifiedInternetMbps, unitText: 'Mbps' },
+        { '@type': 'PropertyValue', name:'Estimated Broadband Speed (Mbps)', value:id==='austria'?'Check address':nomad.verifiedInternetMbps, unitText:id==='austria'?undefined:'Mbps' },
         { '@type': 'PropertyValue', name: 'Primary Long-Stay / Retirement Visa Pathway', value: visaName },
         { '@type': 'PropertyValue', name: 'Digital Nomad / Remote Work Visa Pathway', value: nomad.remoteWorkVisaName },
         { '@type': 'PropertyValue', name: 'Healthcare Estimate Index (internal methodology)', value: `${country.lifestyle.healthcareScore}/100` },
@@ -669,7 +670,7 @@ function renderCountryPage(country: Country): RenderResult {
 
         <header className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
           <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-            {country.region} · Capital: {country.capital} · {country.currency} ({country.currencySymbol}) · Last verified: {lastVerifiedDate}
+            {country.region} · Capital: {country.capital} · {country.currency} ({country.currencySymbol}) · {id==='austria'?'Explore review':'Last verified'}: {lastVerifiedDate}
           </p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             {country.flag} Retire Early &amp; Live in {country.name}: Costs, Visas &amp; Guide
@@ -696,7 +697,7 @@ function renderCountryPage(country: Country): RenderResult {
             </div>
             <div>
               <dt className="text-xs uppercase text-slate-500">Fiber Speed</dt>
-              <dd className="mt-1 text-xl font-bold text-slate-900">{nomad.verifiedInternetMbps} Mbps</dd>
+              <dd className="mt-1 text-xl font-bold text-slate-900">{id==='austria'?'Test at address':nomad.verifiedInternetMbps+' Mbps'}</dd>
             </div>
             <div>
               <dt className="text-xs uppercase text-slate-500">Safety / Health</dt>
@@ -738,8 +739,8 @@ function renderCountryPage(country: Country): RenderResult {
             <h2 className="text-xl font-bold text-slate-900">{country.visaSectionTitle || 'Retirement Visa Pathway'}</h2>
             <p className="mt-2 text-base font-semibold text-indigo-700">{visaName}</p>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
-              <li><strong>Minimum Income:</strong> {country.visa.minimumIncomeUSD > 0 ? `${fmtUsd(country.visa.minimumIncomeUSD)}/month` : 'No fixed minimum / check official rules'}</li>
-              <li><strong>Processing Time:</strong> {country.visa.processingMonths === 1 ? 'about 1 month' : `about ${country.visa.processingMonths} months`}</li>
+              <li><strong>Minimum Income:</strong> {id==='austria'?'€'+austriaRecord.means+' per month · single':country.visa.minimumIncomeUSD > 0 ? `${fmtUsd(country.visa.minimumIncomeUSD)}/month` : 'No fixed minimum / check official rules'}</li>
+              <li><strong>Processing Time:</strong> {id==='austria'?austriaRecord.timing:country.visa.processingMonths === 1 ? 'about 1 month' : `about ${country.visa.processingMonths} months`}</li>
               <li><strong>Pathway to PR:</strong> {country.visa.pathwayToPR}</li>
               <li><strong>Tax Status:</strong> {country.visa.taxStatus}</li>
               <li><strong>Allowed to Work:</strong> {country.visa.allowedToWork ? 'Yes (subject to visa terms)' : 'No (passive/retirement only)'}</li>
@@ -759,8 +760,8 @@ function renderCountryPage(country: Country): RenderResult {
             <p className="mt-2 text-base font-semibold text-indigo-700">{nomad.remoteWorkVisaName}</p>
             <ul className="mt-3 space-y-1.5 text-sm text-slate-700">
               <li><strong>Stay &amp; Renewal:</strong> {nomad.remoteWorkVisaStay}</li>
-              <li><strong>Income Requirement:</strong> {nomad.remoteWorkVisaIncomeUSD > 0 ? `${fmtUsd(nomad.remoteWorkVisaIncomeUSD)}/month` : 'Savings or standard remote-friendly stay'}</li>
-              <li><strong>Internet Reliability:</strong> {nomad.internetReliability} ({nomad.verifiedInternetMbps} Mbps median)</li>
+              <li><strong>Income Requirement:</strong> {nomad.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomad.remoteWorkVisaIncomeUSD > 0 ? `${fmtUsd(nomad.remoteWorkVisaIncomeUSD)}/month` : 'Savings or standard remote-friendly stay'}</li>
+              <li><strong>Internet Reliability:</strong> {id==='austria'?'Test at the exact address':<>{nomad.internetReliability} ({nomad.verifiedInternetMbps} Mbps median)</>}</li>
               <li><strong>Coworking Density:</strong> {nomad.coworkingDensity}</li>
               <li><strong>Top Nomad Hubs:</strong> {nomad.topNomadCities.join(', ')}</li>
             </ul>
@@ -923,7 +924,7 @@ function renderCountryPage(country: Country): RenderResult {
         <section className="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-700">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-base font-bold text-slate-900">Verification, Official Sources &amp; Disclaimer</h2>
-            <span className="font-semibold text-slate-800">Last verified: {lastVerifiedDate}</span>
+            <span className="font-semibold text-slate-800">{id==='austria'?'Explore review':'Last verified'}: {lastVerifiedDate}</span>
           </div>
           {country.sources && country.sources.length > 0 ? (
             <ul className="mt-3 list-disc space-y-1 pl-5">

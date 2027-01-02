@@ -716,7 +716,7 @@ export interface NationalDish {
   menuUrl?: string;
   name: string;
   localName?: string;
-  category: 'Signature Main' | 'Street Food / Snack' | 'Soup / Stew' | 'Dessert / Pastry' | 'Seafood Delicacy';
+  category: 'Signature Main' | 'Street Food / Snack' | 'Soup / Stew' | 'Dessert / Pastry' | 'Seafood Delicacy' | 'Poultry' | 'Vegetarian';
   description: string;
   traditionOrHistory: string;
   flavorProfile: string;

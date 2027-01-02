@@ -1,3 +1,5 @@
+import at from '../data/austria.json'
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
@@ -25,7 +27,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   onNavigateToHealthcare,
 }) => {
   // Exchange rate configuration
-  const currencyInfo = country.id==='montenegro'?{code:'EUR',symbol:'€',rate:1/me.fx}:COUNTRY_EXCHANGE_RATES[country.id] || {
+  const currencyInfo = country.id==='austria'?{code:'EUR',symbol:'€',rate:1/at.fx}:country.id==='montenegro'?{code:'EUR',symbol:'€',rate:1/me.fx}:COUNTRY_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
     code: country.currency || 'USD',
@@ -111,8 +113,8 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   let monthlyLeisureUSD = household === 'couple' ? 180 : 110;
 
   // Total Monthly Outlay
-  if (country.id==='ireland') {
-    const [rent,groceries,dining,utilities,health,travel,leisure]=ie.model[household]
+  if (country.id==='ireland'||country.id==='austria') {
+    const [rent,groceries,dining,utilities,health,travel,leisure]=country.id==='austria'?at.model[household].items:ie.model[household]
     if(housingType==='coastal') monthlyRentUSD=rent
     monthlyGroceriesUSD=Math.round(groceries*(groceryStyle==='imported'?1.35:1))
     monthlyDiningUSD=dining+(diningFrequency==='frequent'?mealPrice*(household==='couple'?18:12):0)
@@ -135,7 +137,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
 
   // 8. Annual Overheads (One-Time / Periodic items)
   const [includeMargin,setIncludeMargin] = useState(true);
-  const model = country.id==='montenegro'?me.planning[household]:undefined
+  const model = country.id==='austria'?at.model[household]:country.id==='montenegro'?me.planning[household]:undefined
   const margin = model && includeMargin ? model.margin : 0
   const annualFlightsUSD = model ? model.periodic[0] : country.id==='ireland'?ie.periodic[0]:household === 'couple' ? 2400 : 1300;
   const annualVisaFeesUSD = model ? model.periodic[1] : country.id==='ireland'?ie.periodic[1]:350;
@@ -144,6 +146,9 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
 
   const totalAnnualOverheadsUSD = margin + annualFlightsUSD + annualVisaFeesUSD + annualMedicalReserveUSD + annualContingencyUSD;
   const grandTotalAnnualUSD = (totalMonthlyUSD * 12) + totalAnnualOverheadsUSD;
+  const monthlyEquivalent = country.id==='austria'
+    ? (grandTotalAnnualUSD/12).toLocaleString('en-US',{maximumFractionDigits:2})
+    : Math.round(grandTotalAnnualUSD/12).toLocaleString();
 
   // 4% Safe Withdrawal Nest Egg
   const recommendedNestEggUSD = Math.round(grandTotalAnnualUSD / 0.04);
@@ -169,6 +174,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
                 Annual Retirement Budget &amp; Currency Calculator
               </h2>
 {country.id==='montenegro' && <Evidence ids={[13]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[13]}/> }
               <p className="text-xs text-slate-500 mt-0.5">
                 Calculates 12-month projected living expenses, annual periodic overheads, and currency conversion for {country.name}.
               </p>
@@ -214,7 +220,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="flex items-center gap-1 text-[11px] text-slate-500">
             <span>Rate:</span>
             <span className="font-mono tabular-nums font-bold text-slate-800">
-              1 USD = {['montenegro','ireland'].includes(country.id)?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
+              1 USD = {['montenegro','ireland','austria'].includes(country.id)?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
             </span>
             {customExchangeRate !== currencyInfo.rate && (
               <button
@@ -347,7 +353,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
               onChange={e => setHousingType(e.target.value as any)}
               className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs focus:ring-2 focus:ring-teal-500"
             >
-              <option value="coastal">1-Bed Outside Center / Coastal Town</option>
+              <option value="coastal">1-Bed Outside Center{country.id==='austria'?'':' / Coastal Town'}</option>
               <option value="center">1-Bed City Center Prime</option>
               <option value="villa">2-Bed House / Luxury Condominium</option>
             </select>
@@ -437,7 +443,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
                 <span>Housing Rent</span>
               </td>
               <td className="py-3 px-4 text-slate-500">
-                {housingType === 'center' ? 'City Center Prime' : housingType === 'villa' ? '2-Bed Villa / Luxury' : 'Coastal / Outside Center'}
+                {housingType === 'center' ? 'City Center Prime' : housingType === 'villa' ? '2-Bed Villa / Luxury' : country.id==='austria'?'Outside Center':'Coastal / Outside Center'}
               </td>
               <td className="py-3 px-4 font-mono tabular-nums text-right font-semibold text-slate-900">{formatUSD(monthlyRentUSD)}</td>
               <td className="py-3 px-4 font-mono tabular-nums text-right text-slate-600">{formatLocal(monthlyRentUSD)}</td>
@@ -628,7 +634,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
          {model && <section className="rounded-xl bg-teal-50 border border-teal-200 p-4 text-slate-800">
  <label className="font-bold cursor-pointer"><input type="checkbox" checked={includeMargin} onChange={e=>setIncludeMargin(e.target.checked)}/> Include optional planning reserve of {formatUSD(model.margin)} per year</label>
  <p className="text-sm mt-2">The default monthly target of {formatUSD(model.target)} includes core expenses, annual allowances and this reserve. Turn it off to see only the itemised estimate. The reserve matches the existing planning target. It is not a fee or a market quote.</p>
- <p className="mt-2">Monthly equivalent including annual costs · {formatUSD(Math.round(grandTotalAnnualUSD/12))}</p>
+ <p className="mt-2">Monthly equivalent including annual costs · ${monthlyEquivalent} USD</p>
  </section>}
  {/* Final Grand Summary Footprint */}
         <div className="p-5 bg-gradient-to-r from-slate-900 via-indigo-950 to-teal-950 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -647,7 +653,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="text-right sm:border-l sm:border-white/15 sm:pl-6">
             <span className="text-[11px] text-amber-300 block font-bold uppercase tracking-wider">Monthly Average Equivalent</span>
             <span className="font-mono tabular-nums text-lg font-extrabold text-teal-300">
-              ${Math.round(grandTotalAnnualUSD / 12).toLocaleString()} / mo
+              ${monthlyEquivalent} / mo
             </span>
           </div>
         </div>
@@ -672,7 +678,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
             Fund Your ${totalMonthlyUSD.toLocaleString()}/mo {country.name} Budget in {currencyInfo.code} at Real Mid-Market Rates
           </h4>
           <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-            Traditional retail banks take 3%–5% in hidden foreign exchange spreads when transferring your monthly living budget abroad. With a Wise multi-currency account, you can convert USD/EUR into <strong>{currencyInfo.code}</strong> at real mid-market rates and pay rent, utilities, and daily expenses directly in {country.name}.
+            {country.id==='austria'?<>Compare the same transfer amount at the same time. Record the euros delivered after the conversion rate, sending fee, correspondent fees and receiving charge. Check eligibility and limits for Wise or another provider before moving a pension. Savings depend on the quote.</>:<>Traditional retail banks take 3%–5% in hidden foreign exchange spreads when transferring your monthly living budget abroad. With a Wise multi-currency account, you can convert USD/EUR into <strong>{currencyInfo.code}</strong> at real mid-market rates and pay rent, utilities, and daily expenses directly in {country.name}.</>}
           </p>
         </div>
         <motion.a

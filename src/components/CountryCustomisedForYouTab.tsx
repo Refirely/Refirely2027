@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import {getWorldCountryFlag} from '../data/userAccounts';
 import {ResidenceFields,useResidence} from './ResidenceFields';
@@ -90,6 +91,7 @@ export const CountryCustomisedForYouTab: React.FC<CountryCustomisedForYouTabProp
               Customised for You: Nationality &amp; {country.name} Brief
             </h2>
 {country.id==='montenegro' && <Evidence ids={[29]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[29]}/> }
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
               Country facts in the main dossier stay global and nationality-neutral by default.
               {isOwnerAdmin

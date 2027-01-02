@@ -1,0 +1,10 @@
+import type { ShortTermVisaOption } from '../types'
+export function austriaRoutes():ShortTermVisaOption[]{return (['Tourist & Scouting Stay','Digital Nomad & Remote Work','Temporary Visitor (VLS)'] as const).map((category,i)=>({
+ id:'at-'+i,category,name:['Visit before moving','Check work rights before consulting','Plan a longer non-working stay'][i],
+ duration:['Count Schengen days across borders','Depends on work authorisation','Confirm a qualifying title before a trial year'][i],
+ financialRequirement:['Prepare evidence of funds, return travel, accommodation and medical insurance if required.','There is no verified general remote-worker income floor. The EU Blue Card salary test applies to a specific employment route.','Compare recurring net means with the non-working settlement test above. Include dependants, rent commitments and insurance.'][i],
+ incomeThresholdUSD:0,allowedActivities:['Inspect flats, trial the winter commute and check the doctor’s office. Verify permitted activities and visa conditions before any paid work.','Ask the Austrian authority to assess employed work, consulting and self-employment separately. Record where you perform each activity and who pays you.','A lease or bank account alone gives no permission to stay. Check the decision and permitted activities before moving your household.'][i],
+ processingMethod:['Consular application','Employer review','Austrian representation'][i],processingTime:['See Schengen timing above','Depends on route','Allow up to six months for the settlement decision'][i],
+ estimatedCost:['Check fee exemptions','Route specific','€218 settlement application'][i],idealFor:['Winter scouting and neighbourhood checks','People whose work must continue during a move','People planning to live on independent means'][i],
+ keyConditions:[['Count entry and exit days.','Keep proof of previous visits and check remaining days before re-entry.'],['Obtain employer consent and legal clearance separately.','Review data security, payroll and social insurance before travel.'],['Confirm where you can apply.','Check quota availability and keep track of your current lawful stay.']][i]
+}))}

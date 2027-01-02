@@ -762,7 +762,7 @@ export function getSoloFemaleCountryProfile(country: Country): SoloFemaleCountry
       {
         appName: primaryApp,
         reliability: 'Primary Recommended',
-        guidance: `Best GPS route-sharing and verified driver logging around ${primaryCity} and ${country.capital}.`,
+        guidance: country.id==='austria'?'Check coverage at your pickup address. Match the registration and driver before boarding and share the trip with a trusted contact.': `Best GPS route-sharing and verified driver logging around ${primaryCity} and ${country.capital}.`,
       },
       {
         appName: secondaryApp,

@@ -882,6 +882,17 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
       dialing:{internationalDialCode:edition.code,fromLocalMobile:'Use the short number directly.',fromLocalLandline:'If calling from a hotel, ask reception for an outside line.',fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',voipAndNoSimWarning:'Use the phone dialler. Do not rely on messaging apps for emergency calls.'}
     }
   }
+  if(country.id==='austria') return {
+    countryId:country.id,countryName:country.name,englishStatus:'Language availability varies',
+    englishOverview:'If you need several services or cannot identify the right dispatcher, start with 112. Save the direct numbers below for a single emergency. Give your location first.',
+    helplines:[
+      {service:'General emergency',number:'112',englishSupport:'Language availability varies',notes:'Visitors and residents can call 112 in an emergency, including when several services are needed. Ask for English if needed. For routine travel questions, use your accommodation or tourist information office.'},
+      {service:'Police',number:'133',englishSupport:'Language availability varies',notes:'Report immediate danger or a crime. For a missing passport ask for the report reference.'},
+      {service:'Fire Brigade',number:'122',englishSupport:'Language availability varies',notes:'Give the address, access point and any known hazards. Call from a safe place.'},
+      {service:'Ambulance & Medical ER',number:'144',englishSupport:'Language availability varies',notes:'Give the municipality, street and nearest landmark first. Describe what happened, how many people need help and whether they are conscious and breathing. If you are in a hotel, give the room and entrance. Ask someone to meet the ambulance if safe. Stay on the line and follow the dispatcher’s instructions.'},
+    ],
+    dialing:{internationalDialCode:'+43',fromLocalMobile:'Dial the local short number directly without a country prefix. If a call disconnects, call again and repeat your location first. Save the written address of your accommodation and a nearby landmark on your phone before setting out.',fromLocalLandline:'Check whether a hotel or office phone needs an outside line.',fromInternationalRoaming:'If your roaming phone cannot connect, ask someone nearby to call from a local phone immediately. Give the caller your location and the type of help needed.',voipAndNoSimWarning:'Use the phone dialler. Do not count on a messaging app to reach dispatch.'}
+  }
   if(country.id==='montenegro') return {
     countryId:country.id,countryName:country.name,englishStatus:'Language availability varies',
     englishOverview:'If you need several services or cannot identify the right dispatcher, start with 112. Save the direct numbers below for a single emergency. Give your location first.',

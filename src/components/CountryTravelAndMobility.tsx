@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
@@ -216,6 +217,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
                 Domestic Mobility &amp; Safety Profiles
               </h3>
 {country.id==='montenegro' && <Evidence ids={[17]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[17]}/> }
             </div>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               How safe, exciting, and accessible is traveling within {country.name}? Compare tailored insights for your travel configuration.
@@ -334,7 +336,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
               <div className="p-5 rounded-xl bg-white border border-slate-200 shadow-2xs">
                 <div className="flex items-center gap-2 mb-3 text-orange-700">
                   <Navigation className="w-4 h-4" />
-                  <h4 className="text-sm font-bold text-slate-900">Scenic Road Trips & Coastal Loops</h4>
+                  <h4 className="text-sm font-bold text-slate-900">{country.id==='austria'?'Road trips and lake excursions':'Scenic Road Trips & Coastal Loops'}</h4>
                 </div>
                 <ul className="space-y-2 text-xs text-slate-600">
                   {couples.scenicRoadTrips.map((trip, i) => (
@@ -507,7 +509,7 @@ export const CountryTravelAndMobility: React.FC<CountryTravelAndMobilityProps> =
             <div className="flex items-center gap-2 mb-2 text-blue-800">
               <Plane className="w-4 h-4 text-blue-600" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                Domestic Flights, Islands & Ferries
+                {country.id==='austria'?'Flights, lakes and river boats':'Domestic Flights, Islands & Ferries'}
               </h4>
             </div>
             <p className="text-xs text-slate-600 leading-relaxed">

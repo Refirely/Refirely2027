@@ -1319,7 +1319,7 @@ export const ScoutHopPlanner: React.FC = () => {
             const easeRankB = b.nomadProfile.hasCuratedData ? 2 : 1;
             const easeRankA = a.nomadProfile.hasCuratedData ? 2 : 1;
             const diff = easeRankB - easeRankA;
-            return diff !== 0 ? diff : a.nomadProfile.remoteWorkVisaIncomeUSD - b.nomadProfile.remoteWorkVisaIncomeUSD;
+            return diff !== 0 ? diff : (a.nomadProfile.remoteWorkVisaIncomeUSD ?? Number.MAX_SAFE_INTEGER) - (b.nomadProfile.remoteWorkVisaIncomeUSD ?? Number.MAX_SAFE_INTEGER);
           }
           case 'dating-nightlife-desc':
             return social(b.country)-social(a.country)

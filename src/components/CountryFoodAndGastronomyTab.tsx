@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import { menuRate } from '../data/montenegroMenu'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
@@ -123,7 +124,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <Droplets className="w-3.5 h-3.5 text-sky-600" />
               </div>
               <div className="font-extrabold text-slate-900 text-sm mt-1 truncate">
-                {country.id==='montenegro'?'Check locally':gastronomy.costsAndHygiene.waterSafety}
+                {['austria','montenegro'].includes(country.id)?'Check locally':gastronomy.costsAndHygiene.waterSafety}
               </div>
               <span className="text-[10px] text-sky-700/90 font-medium block mt-0.5">
                 Drinking Water Safety
@@ -136,7 +137,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               </div>
               <div className="font-mono font-extrabold text-emerald-950 text-base mt-1">
-                {country.id==='montenegro'?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
+                {['austria','montenegro'].includes(country.id)?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
               </div>
               <span className="text-[10px] text-emerald-700/90 font-medium block mt-0.5">
                 Restaurant Inspections
@@ -236,12 +237,12 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               Famous National Dishes &amp; Where to Taste Them Authentically
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-               {country.id==='montenegro' ? <>Menu examples checked 1 January 2027. Prices cover the portions shown. Confirm availability and prices before travelling. Vegetarian options include dairy. Ask about rennet, stock and cooking fat. <a className="underline" href="https://www.montenegro.travel/en/explore-montenegro/food-wine/flavors-of-montenegro">Regional food guide</a> · <a className="underline" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml">ECB, 31 December 2026</a> · €1 ≈ US${menuRate}</> : <>Traditional recipes, flavor profiles, average costs, and authentic local eateries.</>}</p>
+               {country.id==='austria'?'Vienna · Figlmüller Wollzeile · 1 January 2027. Prices per menu item. Confirm recipes and allergens.':country.id==='montenegro' ? <>Menu examples checked 1 January 2027. Prices cover the portions shown. Confirm availability and prices before travelling. Vegetarian options include dairy. Ask about rennet, stock and cooking fat. <a className="underline" href="https://www.montenegro.travel/en/explore-montenegro/food-wine/flavors-of-montenegro">Regional food guide</a> · <a className="underline" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml">ECB, 31 December 2026</a> · €1 ≈ US${menuRate}</> : <>Traditional recipes, flavor profiles, average costs, and authentic local eateries.</>}</p>
           </div>
 
           {/* Dish category filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {['All', 'Signature Main', 'Street Food / Snack', 'Soup / Stew', 'Seafood Delicacy', 'Vegetarian'].map(
+            {['All', 'Signature Main', 'Street Food / Snack', 'Soup / Stew', country.id==='austria'?'Poultry':'Seafood Delicacy', 'Vegetarian'].map(
               cat => (
                 <button
                   key={cat} data-food-filter={cat} aria-pressed={dishFilter===cat}
@@ -252,7 +253,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
                   }`}
                 >
-                  {country.id==='montenegro' ? ({'Seafood Delicacy':'Freshwater fish','Street Food / Snack':'Snacks & starters','Signature Main':'Main dishes','Vegetarian':'Vegetarian options'} as Record<string,string>)[cat] || cat : cat}
+                  {['austria','montenegro'].includes(country.id) ? ({'Seafood Delicacy':'Freshwater fish','Street Food / Snack':'Snacks & starters','Signature Main':'Main dishes','Vegetarian':'Vegetarian options'} as Record<string,string>)[cat] || cat : cat}
                 </button>
               )
             )}
@@ -550,6 +551,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               Eating Out Costs, Groceries &amp; Interactive Monthly Dining Budget
             </h3>
 {country.id==='montenegro' && <Evidence ids={[24]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[24]}/> }
             <p className="text-xs text-slate-500 mt-0.5">
               How costly or cheap is dining out in {country.name}?
             </p>
@@ -618,6 +620,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 Monthly Eating-Out Budget Simulator
               </h4>
 {country.id==='montenegro' && <Evidence ids={[16]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[16]}/> }
               <p className="text-xs text-slate-500 mt-0.5">
                 Adjust your weekly dining frequency to project your real food expenses.
               </p>
@@ -758,12 +761,12 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                   ? 'bg-amber-100 text-amber-900 border border-amber-300'
                   : 'bg-rose-100 text-rose-900 border border-rose-300'
               }`}>
-                {country.id==='montenegro'?'Check locally':gastronomy.costsAndHygiene.waterSafety}
+                {['austria','montenegro'].includes(country.id)?'Check locally':gastronomy.costsAndHygiene.waterSafety}
               </span>
             </div>
 
             <p className="text-xs text-slate-700 leading-relaxed">
-              {country.id==='montenegro'?'Ask your host which municipal supply serves the address. Check for a current restriction before drinking tap water or making ice. Follow local instructions during service interruptions.':gastronomy.costsAndHygiene.waterDetails}
+              {['austria','montenegro'].includes(country.id)?'Ask your host which municipal supply serves the address. Check for a current restriction before drinking tap water or making ice. Follow local instructions during service interruptions.':gastronomy.costsAndHygiene.waterDetails}
             </p>
 
             <div className="p-3 rounded-xl bg-white/80 border border-sky-200/60 text-xs space-y-1">
@@ -784,7 +787,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
                 <span>Street &amp; Restaurant Sanitation</span>
               </span>
               <span className="font-mono text-xs font-extrabold text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded-md border border-emerald-200">
-                {country.id==='montenegro'?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
+                {['austria','montenegro'].includes(country.id)?'Unrated':gastronomy.costsAndHygiene.eatingOutHygieneScore+' / 100'}
               </span>
             </div>
 

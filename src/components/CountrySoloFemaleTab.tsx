@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
@@ -28,7 +29,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
   onNavigateTab,
 }) => {
   const profile=getSoloFemaleCountryProfile(country)
- const sf=country.id!=='montenegro'?profile:{...profile,nightWalkabilityVerdict:'Assess each route after dark',rideshareReliabilityVerdict:'Confirm pickup before leaving',rideshareDetail:'Check dispatch locally. A global ride app installed on your phone does not guarantee a car in your municipality.',rideshareApps:profile.rideshareApps.map((a,i)=>({...a,appName:i?'Accommodation pickup':'Licensed taxi dispatch',reliability:'Official Dispatch Only' as const,guidance:i?'Ask the host to confirm the plate and pickup location.':'Agree on a fare or meter and confirm the destination before boarding.'})),rideshareSafetyHabits:profile.rideshareSafetyHabits.map(h=>/Bolt|Uber/.test(h)?'Share the plate, route and estimated arrival with a trusted person. Wait inside until the driver arrives.':h),vettedNeighborhoods:profile.vettedNeighborhoods.map((n,i)=>({...n,transitAndLighting:i===0?'Walk the route before dark. Check lighting, pavement and a staffed pickup point along the last stretch.':i===1?'Check the final return service and identify a well-lit place to wait if it is cancelled.':'Test phone coverage on the last stretch and agree on an identifiable pickup landmark.'}))}
+ const sf=country.id==='austria'?{...profile,realityHeadline:'Vienna after dark · assess the street, arrival time and last connection',nightWalkabilityVerdict:'Check the route after dark',rideshareReliabilityVerdict:'Check pickup coverage',streetHarassmentLevel:'No verified local rate',nightWalkabilityDetail:'Walk the final stretch from the transport stop in daylight first. Check lighting at crossings, open shops, accessible exits and whether an alternative stop has better visibility. Allow for changes to the last service on weekends and public holidays.'}:country.id!=='montenegro'?profile:{...profile,nightWalkabilityVerdict:'Assess each route after dark',rideshareReliabilityVerdict:'Confirm pickup before leaving',rideshareDetail:'Check dispatch locally. A global ride app installed on your phone does not guarantee a car in your municipality.',rideshareApps:profile.rideshareApps.map((a,i)=>({...a,appName:i?'Accommodation pickup':'Licensed taxi dispatch',reliability:'Official Dispatch Only' as const,guidance:i?'Ask the host to confirm the plate and pickup location.':'Agree on a fare or meter and confirm the destination before boarding.'})),rideshareSafetyHabits:profile.rideshareSafetyHabits.map(h=>/Bolt|Uber/.test(h)?'Share the plate, route and estimated arrival with a trusted person. Wait inside until the driver arrives.':h),vettedNeighborhoods:profile.vettedNeighborhoods.map((n,i)=>({...n,transitAndLighting:i===0?'Walk the route before dark. Check lighting, pavement and a staffed pickup point along the last stretch.':i===1?'Check the final return service and identify a well-lit place to wait if it is cancelled.':'Test phone coverage on the last stretch and agree on an identifiable pickup landmark.'}))}
 
 
   const getReliabilityBadge = (
@@ -60,7 +61,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
             </h2>
             <p className="text-sm font-bold text-slate-800 mt-2">{sf.realityHeadline}</p>
             <p className="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
-              {reviewPlans[country.id]?.healthShare?'Check the exact route, arrival time and recent local advice. National figures cannot establish safety for women travelling alone.':sf.whyGenericScoresMissTheMark}
+              {country.id==='austria'?'A citywide score cannot tell you whether the way from a U-Bahn station to your building feels safe after a late shift. Review lighting, staffed stops and backup transport in the neighbourhood you are considering.':reviewPlans[country.id]?.healthShare?'Check the exact route, arrival time and recent local advice. National figures cannot establish safety for women travelling alone.':sf.whyGenericScoresMissTheMark}
             </p>
           </div>
 
@@ -71,10 +72,10 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                 Solo Female Score
               </span>
               <span className="font-mono text-2xl font-extrabold text-violet-950 mt-0.5 block">
-                {country.id==='montenegro'?'Unrated':sf.soloFemaleSafetyScore+'/100'}
+                {country.id==='austria'?'Editorial 95/100':country.id==='montenegro'?'Unrated':sf.soloFemaleSafetyScore+'/100'}
               </span>
               <span className="text-[11px] text-violet-700 font-semibold block">
-                Female-Calibrated
+                {country.id==='austria'?'Legacy estimate':'Female-Calibrated'}
               </span>
             </div>
 
@@ -83,7 +84,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                 Night Walkability
               </span>
               <span className="font-mono text-2xl font-extrabold text-indigo-950 mt-0.5 block">
-                {country.id==='montenegro'?'Route specific':sf.nightWalkabilityScore+'/100'}
+                {country.id==='austria'?'Editorial 96/100':country.id==='montenegro'?'Route specific':sf.nightWalkabilityScore+'/100'}
               </span>
               <span className="text-[11px] text-indigo-800 font-semibold block leading-tight">
                 {sf.nightWalkabilityVerdict}
@@ -123,6 +124,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
               Night Walkability &amp; Rideshare Reliability in {country.name}
             </h3>
 {country.id==='montenegro' && <Evidence ids={[18]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[18]}/> }
           </div>
           <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-900 border border-indigo-200 text-xs font-extrabold self-start sm:self-auto">
             {sf.nightWalkabilityVerdict}
@@ -233,7 +235,7 @@ export const CountrySoloFemaleTab: React.FC<CountrySoloFemaleTabProps> = ({
                   </h4>
                 </div>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950 border border-emerald-200 text-[10px] font-extrabold shrink-0">
-                  {hood.safetyTier}
+                  {country.id==='austria'?'Assess your route at night':hood.safetyTier}
                 </span>
               </div>
 

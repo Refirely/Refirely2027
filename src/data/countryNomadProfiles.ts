@@ -1,3 +1,4 @@
+import at from '../data/austria.json'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {six,scenario} from './sixReviews'
@@ -14,16 +15,16 @@ export interface CountryNomadProfile {
   coworkingMonthlyUSD: number; // Dedicated desk or hotdesk coworking membership
   sixMonthRunwayUSD: number; // monthlyNomadBurnUSD * 6
   verifiedInternetMbps: number; // Median verified fixed broadband / 5G speeds
-  internetReliability: 'Ultra-Fast Fiber' | 'High-Speed Reliable' | 'Moderate / Hotspot Backup Recommended' | 'Variable';
-  coworkingDensity: 'World-Class Nomad Hub' | 'Abundant & Vibrant' | 'Growing Network' | 'Limited / Hotel Lounges';
+  internetReliability: 'Test at the address' | 'Ultra-Fast Fiber' | 'High-Speed Reliable' | 'Moderate / Hotspot Backup Recommended' | 'Variable';
+  coworkingDensity: 'Check day passes' | 'World-Class Nomad Hub' | 'Abundant & Vibrant' | 'Growing Network' | 'Limited / Hotel Lounges';
   topNomadCities: string[]; // Key cities & creator enclaves
   remoteWorkVisaName: string; // Official DNV / remote work permit
-  remoteWorkVisaIncomeUSD: number; // Monthly income threshold required
+  remoteWorkVisaIncomeUSD: number | null; // Monthly income threshold required
   remoteWorkVisaStay: string; // Stay duration & renewal terms
   remoteWorkVisaDetails: string;
   creatorVibe: string; // Summary of cafe culture, community events & creator scene
-  cafeWorkCulture: 'Legendary Laptop Friendly' | 'Widely Welcomed' | 'Selective Coworking Spaces Preferred';
-  powerAndBackupStability: 'Extremely Reliable (99.9%)' | 'Very Stable' | 'Occasional Outages (Generator Common)';
+  cafeWorkCulture: 'Ask about laptop use' | 'Legendary Laptop Friendly' | 'Widely Welcomed' | 'Selective Coworking Spaces Preferred';
+  powerAndBackupStability: 'Check backup and mobile reception' | 'Extremely Reliable (99.9%)' | 'Very Stable' | 'Occasional Outages (Generator Common)';
   travelMedicalInsuranceRecommendation: {
     provider: string;
     estimatedMonthlyUSD: number;
@@ -1052,6 +1053,7 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
  */
 export function getCountryNomadProfile(country: Country): CountryNomadProfile {
  const value=originalgetCountryNomadProfile(country)
+ if(country.id==='austria') return {...value,powerAndBackupStability:'Check backup and mobile reception',internetReliability:'Test at the address',coworkingDensity:'Check day passes',cafeWorkCulture:'Ask about laptop use',remoteWorkVisaDetails:at.cards.find(c=>c.id===3)!.text,remoteWorkVisaName:'Work authorisation depends on the activity',remoteWorkVisaStay:'Check the applicable title',remoteWorkVisaIncomeUSD:null}
  if(country.id==='montenegro') return {...value,remoteWorkVisaDetails:me.cards['ME-003'].text,remoteWorkVisaName:'Digital nomad residence',remoteWorkVisaStay:'Up to two years, subject to approval',remoteWorkVisaIncomeUSD:0}
  const r=six[country.id]
  if(!r)return value

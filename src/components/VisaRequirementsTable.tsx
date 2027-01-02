@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
 import {six} from '../data/sixReviews'
@@ -260,6 +261,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
     'bg-amber-50 text-amber-900 border-amber-200',
   ];
 
+  if(country.id==='austria') return <AustriaEvidence ids={[2,3,4]}/>
   return (
     <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 shadow-sm mt-6">
       <div className="h-1.5 w-full bg-gradient-to-r from-teal-400 via-indigo-500 to-amber-500" />

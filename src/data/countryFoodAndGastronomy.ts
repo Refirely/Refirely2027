@@ -1,3 +1,5 @@
+import at from '../data/austria.json'
+import type {NationalDish as ATDish} from '../types'
 import { montenegroMenu } from './montenegroMenu'
 import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
@@ -1867,6 +1869,7 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
  */
 export function getCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
  const value=originalgetCountryGastronomyProfile(country)
+ if(country.id==='austria')return {...value,cuisineHeadline:'Vienna at the table · 11 menu choices',culinaryTraditionsOverview:'Start with clear soup and sliced pancakes, compare pork and chicken schnitzel, or order boiled beef with apple horseradish. These examples come from one Viennese restaurant. Meal schedules below illustrate a day and vary by household.',nationalDishes:at.menu.map(([name,localName,category,price,traditionOrHistory,flavorProfile]):ATDish=>({name,localName,category:category as ATDish['category'],typicalCostUSD:Math.round(+price*at.fx*100)/100,typicalCostLocalCurrency:'€'+price,description:localName+' · Figlmüller Wollzeile, Vienna',traditionOrHistory,flavorProfile,vegetarianFriendly:category==='Vegetarian'||name==='Small mixed salad',bestAuthenticPlaces:['Figlmüller Wollzeile · Vienna'],menuUrl:at.sources.menu}))}
  if(country.id==='montenegro')return {...value,nationalDishes:montenegroMenu}
  const r=six[country.id]
  if(!r)return value

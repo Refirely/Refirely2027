@@ -1,3 +1,6 @@
+import at from '../data/austria.json'
+import {atBudget} from '../data/atBudget'
+import {austriaRoutes} from '../data/atRoutes'
 import {meRoutes} from '../data/meRoutes'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
@@ -94,7 +97,7 @@ export interface CountryComparisonMetrics {
 }
 
 function getShortVisasForCountry(countryId: string) {
-  return countryId==='montenegro'?meRoutes():SHORT_TERM_VISA_DATABASE[countryId] || [];
+  return countryId==='austria'?austriaRoutes():countryId==='montenegro'?meRoutes():SHORT_TERM_VISA_DATABASE[countryId] || [];
 }
 
 /**
@@ -103,10 +106,10 @@ function getShortVisasForCountry(countryId: string) {
  */
 export function getCountryComparisonMetrics(country: Country): CountryComparisonMetrics {
   const local = country.id==='montenegro' ? me.planning : undefined
-  const periodicSingleYr = local ? (local.single.target-local.single.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
-  const periodicCoupleYr = local ? (local.couple.target-local.couple.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
-  const coreSingleMo = local ? local.single.core : country.id==='ireland'?ie.model.single.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetSingleUSD;
-  const coreCoupleMo = local ? local.couple.core : country.id==='ireland'?ie.model.couple.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetCoupleUSD;
+  const periodicSingleYr = country.id==='austria'?(atBudget.single.target-atBudget.single.core)*12:local ? (local.single.target-local.single.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 850 : 1400) + 450 + 1200 + 600;
+  const periodicCoupleYr = country.id==='austria'?(atBudget.couple.target-atBudget.couple.core)*12:local ? (local.couple.target-local.couple.core)*12 : country.id==='ireland'?ie.periodic.reduce((a,b)=>a+b,0):(country.region === 'Americas' ? 1700 : 2800) + 800 + 1800 + 1100;
+  const coreSingleMo = country.id==='austria'?atBudget.single.core:local ? local.single.core : country.id==='ireland'?ie.model.single.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetSingleUSD;
+  const coreCoupleMo = country.id==='austria'?atBudget.couple.core:local ? local.couple.core : country.id==='ireland'?ie.model.couple.reduce((a,b)=>a+b,0):country.costOfLiving.monthlyBudgetCoupleUSD;
   const coreSingleYr = coreSingleMo * 12;
   const coreCoupleYr = coreCoupleMo * 12;
   const loadedSingleYr = coreSingleYr + periodicSingleYr;
@@ -157,7 +160,7 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     ? `${country.visa.pathwayToPR} (confirm Lei Orgânica n.º 1/2026 transitional rules with a PT lawyer)`
     : country.visa.pathwayToPR;
 
-  const visaIncomeDisplay = local ? me.floor : country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
+  const visaIncomeDisplay = country.id==="austria"?"EUR "+at.means+" monthly, single":local ? me.floor : country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
     ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo floor (EUR 920 baseline; consulates may require higher buffers)`
     : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`);
 
@@ -1338,7 +1341,7 @@ export async function generateComparisonPdf(countries: Country[]): Promise<void>
       ['Monthly Utilities (avg)', ...metrics.map(m => m.country.id==='ireland' ? 'US$200 solo model only' : `${fmtUsd(m.country.costOfLiving.utilitiesMonthlyUSD)} / mo`)],
       ['Groceries Index (NYC = 100)', ...metrics.map(m => m.country.id==='ireland' ? 'No verified index' : m.country.costOfLiving.groceriesIndex ? `${m.country.costOfLiving.groceriesIndex} / 100` : '—')],
       ['Meal (Inexpensive Diner)', ...metrics.map(m => m.country.id==='ireland' ? 'Check current menu' : `$${m.country.costOfLiving.mealInexpensiveUSD.toFixed(2)}`)],
-      ['High-Speed Fiber & Monthly Cost', ...metrics.map(m => m.country.id==='ireland' ? 'Check address with provider' : `${m.nomad.verifiedInternetMbps} Mbps median (~${fmtUsd(m.housing.highSpeedInternetUSD)}/mo)`)],
+      ['High-Speed Fiber & Monthly Cost', ...metrics.map(m => ['austria','ireland'].includes(m.country.id) ? 'Check address with provider' : `${m.nomad.verifiedInternetMbps} Mbps median (~${fmtUsd(m.housing.highSpeedInternetUSD)}/mo)`)],
 
       sectionRow('TENANCY RULES, DEPOSITS & RENTAL MARKET MOMENTUM', colSpanAll, VIOLET_LIGHT, [76, 29, 149]),
       ['Broker Fee Norm', ...metrics.map(m => m.country.id==='ireland' ? 'Confirm commission in writing' : cleanText(m.housing.brokerAndFees.whoPaysBrokerFee))],

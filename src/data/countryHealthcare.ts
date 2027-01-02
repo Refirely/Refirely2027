@@ -185,7 +185,7 @@ const ISLAND_OR_ARCHIPELAGO_IDS = new Set([
  */
 export function getCountryHealthcareProfile(country: Country): CountryHealthcareIntelligence {
  const value=originalgetCountryHealthcareProfile(country)
- if(country.id==='indonesia'){
+ if(country.id==='indonesia'||country.id==='austria'){
    value.routineCare.topHospitalNetworks=[
      'Jakarta · Locate an emergency department in your insurer’s network.',
      'Sanur · Confirm where the clinic refers urgent cases after hours.',
@@ -198,6 +198,14 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
      'Carry the original packaging, prescription and a signed doctor’s letter.',
      'Confirm import restrictions for controlled substances before flying.'
    ]
+ }
+ if(country.id==='austria'){
+ Object.assign(value.insurance,{visaInsuranceDetails:'For non-working settlement, present proof of all-risk cover valid in Austria. Confirm acceptance, territory and start date with the authority. Visitor medical insurance alone may fall short.',publicBuyInTimeline:'An Austrian address or residence card alone does not activate benefits. Verify prior insurance periods and request the effective date in writing.',publicMonthlyCostEstimate:'Depends on coverage category. See the ÖGK benchmark above.',preExistingConditionsStrategy:'Request written underwriting terms for each condition. Compare exclusions, waiting periods, prescription cover, age limits, renewal terms and maximum out-of-pocket costs.'})
+ value.insurance.insuranceTiers.forEach((t,i)=>Object.assign(t,i?{coverageHighlights:'Illustrative price bands only. Compare inpatient, outpatient, prescriptions and transfer cover line by line. Direct billing depends on the provider agreement.',preExistingConditionsRule:'Disclose conditions and request the exclusions in writing. Confirm age limits, renewal terms and any deductible.'}:{providerExamples:'ÖGK · confirm eligibility first',singleAge55to64MonthlyUSD:'Depends on scheme',singleAge65to74MonthlyUSD:'Check pension cover',coupleAge60MonthlyUSD:'Verify both applicants',coverageHighlights:'Check whether the doctor has a contract with your insurer and which items require a contribution. Ask how referrals work before booking.',preExistingConditionsRule:'Confirm when benefits start and how previous insurance periods are credited.'}))
+ Object.assign(value.routineCare,{publicSystemName:'Statutory health insurance',easeVerdict:'Ask about appointment availability',topHospitalNetworks:['Vienna · AKH for specialist enquiries. Check the referral pathway.','Vienna · Confirm accepted insurance at Rudolfinerhaus.','Vienna · Request a written cost estimate from Confraternität.','Salzburg · Identify an after-hours facility with your insurer before travel.']})
+ Object.assign(value.emergencyServices,{emergencyNumberPrimary:'144',emergencyNumberNote:'Ambulance 144 · general emergencies 112. Ask for English if needed.',ambulanceGuidance:'Tell dispatch the exact location, symptoms, number of people involved and callback number. Follow operator instructions.', emergencyActionChecklist:['Save 144 and 112. Keep a written address with the nearest landmark.','Carry medicine names, allergies and insurance details.','Check admission deposits for planned care. Never wait for insurance clearance in an emergency.','Keep discharge letters, itemised invoices and receipts for follow-up.']})
+ value.cityMedicalHubs.forEach((h,i)=>Object.assign(h,{tierLabel:['Capital region','Regional care','Local referrals'][i]||'Ask locally'}))
+ return value
  }
  const r=six[country.id]
  if(!r)return value
@@ -244,12 +252,12 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
   }
 
   // Wait times based on region & healthcare score
-  const gpWaitTimePrivate = country.id==='montenegro'?'Confirm the next appointment directly with the clinic. Ask whether the quoted fee covers tests or a follow-up.':
+  const gpWaitTimePrivate = ['austria','montenegro'].includes(country.id)?'Confirm the next appointment directly with the clinic. Ask whether the quoted fee covers tests or a follow-up.':
     score >= 82
       ? 'Often within 24–72 hours via private clinic booking (subject to city, clinic & demand; not a universal guarantee)'
       : 'Typically 1 to 4 business days in major cities (varies by clinic and specialty)';
 
-  const specialistWaitTimePrivate = country.id==='montenegro'?'Ask whether a referral is needed and check the next available appointment for your specialty.':
+  const specialistWaitTimePrivate = ['austria','montenegro'].includes(country.id)?'Ask whether a referral is needed and check the next available appointment for your specialty.':
     score >= 85
       ? 'Often several days to 2 weeks in private outpatient centers (varies by specialty & city)'
       : '1 to 3 weeks in private hospital outpatient centers (varies by specialty)';
@@ -261,7 +269,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     : 'Public social security clinics (e.g., Caja/IMSS/SUS) often have 3–8 week waits for specialists and 3–9 month queues for elective procedures; retirees use private clinics for immediate consultations and public coverage for catastrophic/chronic care.';
 
   // English speaking medical staff note
-  const englishSpeakingStaff = country.id==='montenegro'?'Check the language of the consultation when booking. Arrange an interpreter if needed and bring a translated medication list.':
+  const englishSpeakingStaff = ['austria','montenegro'].includes(country.id)?'Check the language of the consultation when booking. Arrange an interpreter if needed and bring a translated medication list.':
     country.lifestyle.englishProficiency === 'Very High' || country.lifestyle.englishProficiency === 'High'
       ? `English is commonly spoken at major private hospitals and international patient desks in ${country.name}'s expat hubs, though fluency is not guaranteed across all public hospitals or clinics—bring a bilingual helper or translation app for public appointments.`
       : `In ${country.capital} and expat hubs like ${country.topCities[0]?.name || country.capital}, private hospital doctors and international patient coordinators often speak English. In public clinics and rural pharmacies, staff primarily speak ${country.language}, so a translation app or bilingual clinic desk is recommended.`;
@@ -304,7 +312,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     `${country.topCities[1]?.name || country.capital} Private Outpatient & Urgent Care Clinic`,
   ];
 
-  const pharmacyAndPrescriptions = ['colombia','malaysia','greece'].includes(country.id)
+  const pharmacyAndPrescriptions = country.id==='austria'?'Ask an Austrian pharmacy about the active substance, strength, local availability and whether a new prescription will be necessary. Keep the prescription, original pack and prescriber details together. Compare the price for the same pack size and insurance status. Do not assume a US prescription is accepted or that a fixed saving applies.': ['colombia','malaysia','greece'].includes(country.id)
     ? 'Bring a prescription and a list of active ingredients. Confirm local availability, import limits and current prices with a licensed pharmacist before travel.'
     : isEurope
     ? `Pharmacies in ${country.name} are strictly regulated and staffed by licensed clinical pharmacists who can advise on minor ailments. Most maintenance medications (statins, blood pressure, thyroid, diabetes) cost 50%–80% less than US retail prices. However, European pharmacies require a local or EU physician's prescription using the active chemical name (INN) rather than US brand names.`
@@ -357,7 +365,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
   const emergencyActionChecklist = [
     `Save ${emergencyLookup.number} and the direct 24/7 Emergency Room landline of your closest private hospital in ${country.topCities[0]?.name || country.capital} in your phone favorites`,
     `Keep a laminated wallet card in ${country.language} and English listing your blood type, drug allergies, chronic medications, and policy number`,
-    country.id==='montenegro'?'Ask your hospital about admission deposits and your insurer about direct payment. Carry a backup payment method.':isEurope
+    ['austria','montenegro'].includes(country.id)?'Ask your hospital about admission deposits and your insurer about direct payment. Carry a backup payment method.':isEurope
       ? 'Maintain a Visa/Mastercard with EUR 500–2,000 available limit (~$550–$2,200 USD) for private hospital admissions pending insurer Guarantee of Payment'
       : 'Maintain a dedicated Visa/Mastercard with at least $2,500–$5,000 USD available credit for private hospital ER admission deposits before insurer Guarantee of Payment arrives',
     isIsland
@@ -505,12 +513,12 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     {
       cityName: country.capital,
       tierLabel: 'Primary Tertiary Hub' as CityMedicalHubNote['tierLabel'],
-      facilitiesSummary:country.id==='montenegro'?'Check whether the specific facility has the specialty, opening hours and referral capacity you need. Confirm accreditation directly with the provider.': `Home to ${country.name}’s flagship university teaching hospitals, JCI-accredited private surgical centers, 24/7 cardiac/stroke ICUs, and international patient desks.`,
+      facilitiesSummary:['austria','montenegro'].includes(country.id)?'Check whether the specific facility has the specialty, opening hours and referral capacity you need. Confirm accreditation directly with the provider.': `Home to ${country.name}’s flagship university teaching hospitals, JCI-accredited private surgical centers, 24/7 cardiac/stroke ICUs, and international patient desks.`,
     },
     ...(country.topCities.slice(0, 3).filter(c => c.name !== country.capital).map((city, idx) => ({
       cityName: city.name,
       tierLabel: (idx === 0 ? 'Regional Hospital Center' : 'Boutique / Coastal Clinic Hub') as CityMedicalHubNote['tierLabel'],
-      facilitiesSummary:country.id==='montenegro'?(idx===0?'Ask the local clinic where it refers urgent cases and how the transfer is arranged outside office hours.':idx===1?'Check whether a specialist visits year-round and how quickly follow-up appointments are available.':'Confirm the nearest pharmacy, prescription requirements and transport back after evening treatment.'):
+      facilitiesSummary:['austria','montenegro'].includes(country.id)?(idx===0?'Ask the local clinic where it refers urgent cases and how the transfer is arranged outside office hours.':idx===1?'Check whether a specialist visits year-round and how quickly follow-up appointments are available.':'Confirm the nearest pharmacy, prescription requirements and transport back after evening treatment.'):
         idx === 0
           ? `Well-equipped regional private hospitals and english-speaking specialist clinics serving the ${city.name} expat community (${city.vibe}).`
           : `Strong network of private GP clinics, dental studios, diagnostic labs, and urgent care in ${city.name}; complex inpatient surgeries typically refer to ${country.capital} or ${country.topCities[0]?.name || country.capital}.`,
@@ -573,13 +581,13 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
     },
     emergencyServices: {
       emergencyNumberPrimary: emergencyLookup.number,
-      emergencyNumberNote:country.id==='montenegro'?'112 coordinates emergencies. For direct medical assistance call 124. Language availability varies.': emergencyLookup.note,
+      emergencyNumberNote:['austria','montenegro'].includes(country.id)?'112 coordinates emergencies. For direct medical assistance call 124. Language availability varies.': emergencyLookup.note,
       responseReliabilityScore,
       responseVerdict:pt?'Editorial assessment. Response times vary.':responseVerdict,
-      ambulanceGuidance:country.id==='montenegro'?'Call 124 for medical assistance or 112 for coordinated help. State the town, exact address, access instructions and a callback number. Stay on the line for instructions.':country.id==='paraguay'?'US consular guidance lists 141. Confirm local service coverage and identify a backup emergency department.':review?'Call '+emergencyLookup.number+'. Give the exact address and a local landmark.':th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
-      erTriageAndAdmissionProtocol:country.id==='montenegro'?'Do not delay an emergency call to arrange insurance. Once safe, ask about documentation, payment and direct billing.':review?'Seek emergency care immediately. Contact the insurer once safe.':th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
-      publicVsPrivateEr:country.id==='montenegro'?'In an emergency, follow dispatch instructions. Ask in advance which nearby facility can stabilise and transfer patients who need specialist care.':review?'Ask about the nearest equipped emergency department and referral pathway.':th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
-      medevacAndTraumaReadiness:country.id==='montenegro'?'Ask your insurer which transfers it authorises, who arranges transport and which receiving hospitals are covered.':pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
+      ambulanceGuidance:['austria','montenegro'].includes(country.id)?'Call 124 for medical assistance or 112 for coordinated help. State the town, exact address, access instructions and a callback number. Stay on the line for instructions.':country.id==='paraguay'?'US consular guidance lists 141. Confirm local service coverage and identify a backup emergency department.':review?'Call '+emergencyLookup.number+'. Give the exact address and a local landmark.':th?'For emergency medical assistance call 1669. Give the location and a nearby landmark.':pt?'Call 112 for police, ambulance or fire. Give the street, town and nearest landmark. Follow the dispatcher instructions.':ambulanceGuidance,
+      erTriageAndAdmissionProtocol:['austria','montenegro'].includes(country.id)?'Do not delay an emergency call to arrange insurance. Once safe, ask about documentation, payment and direct billing.':review?'Seek emergency care immediately. Contact the insurer once safe.':th?'Seek emergency assistance first. For planned care check prior authorisation and deposits.':pt?'Call 112 for a life-threatening emergency. For planned private care confirm authorisation and deposit requirements with the hospital.':erTriageAndAdmissionProtocol,
+      publicVsPrivateEr:['austria','montenegro'].includes(country.id)?'In an emergency, follow dispatch instructions. Ask in advance which nearby facility can stabilise and transfer patients who need specialist care.':review?'Ask about the nearest equipped emergency department and referral pathway.':th?'Ask which local centre can stabilise a patient and arrange onward transport.':es?'Call 112 for emergencies. For routine care ask your regional health service or insurer.':pt?'For immediate danger use 112. For non-emergency advice on the mainland call SNS 24 on 808 24 24 24. Madeira uses 800 24 24 20 and the Azores 808 24 60 24.':publicVsPrivateEr,
+      medevacAndTraumaReadiness:['austria','montenegro'].includes(country.id)?'Ask your insurer which transfers it authorises, who arranges transport and which receiving hospitals are covered.':pt?'For remote or island stays check the nearest emergency service and obtain written confirmation of transport, evacuation and repatriation cover.':medevacAndTraumaReadiness,
       emergencyActionChecklist:review?['Save the emergency number and home address.','Carry a medication list and insurance details.','Confirm the nearest 24-hour facility.']:th?['Medical emergency: 1669. Police: 191. Tourist Police: 1155.', 'Save your location in Thai and list medications and allergies.', 'Check coverage for transfers, scooters and existing conditions.']:pt?['Keep your medication and allergy list accessible.', 'Save 112 and your insurance helpline.', 'Confirm coverage and claim documentation after urgent care.']:emergencyActionChecklist,
     },
     insurance: {

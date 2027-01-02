@@ -982,6 +982,13 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
  */
 export function getCountryHousingProfile(country: Country): CountryHousingProfile {
  const value=originalgetCountryHousingProfile(country)
+ if(country.id==='austria'){
+ Object.assign(value.marketTrends,{marketVelocity:'Check current listings',yearOverYearRentChange:'Compare equivalent leases',inventoryAvailability:'District dependent',outlookSummary:'Compare several listings with the same size, lease term and heating arrangement. Ask whether the quoted amount includes furniture or temporary accommodation charges.'})
+ Object.assign(value.brokerAndFees,{whoPaysBrokerFee:'Check who appointed the agent',typicalBrokerCommission:'Ask who placed the first instruction, whether any exception applies and what service the fee covers. Obtain the legal basis and total including tax before signing.',securityDepositRequirement:'Request a written deposit amount, receipt, storage terms and return conditions. Separate advance rent and document existing damage before collecting keys.',guarantorRequirements:'Ask whether pension statements, savings or a guarantor are accepted. There is no verified universal salary multiple for this search.'})
+ Object.assign(value.brokerAndFees.keyListingPortals[0],{name:'Compare independent listings',description:'Check the agent’s authority to let the property and confirm the address in person.'})
+ Object.assign(value.legalRules,{standardLeaseDuration:'Ask whether the lease is fixed or open-ended. Confirm renewal rights and the earliest lawful exit date.',earlyTerminationNotice:'Confirm the earliest break point, written notice period and acceptable method of delivery.',tenantProtectionsAndRentCaps:'Confirm whether the tenancy law applies in full, in part or outside the relevant rent limits. Check the index and adjustment date.',registrationRequirement:'Obtain the accommodation provider’s signature on the Meldezettel and register your home address within three days of moving in. Residence permission is a separate process.'})
+ return value
+ }
  const r=six[country.id]
  if(!r)return value
  const b=scenario(country.id)
@@ -1145,7 +1152,7 @@ function originalgetCountryHousingProfile(country: Country): CountryHousingProfi
     `3. Formal Move-In Condition Inventory: Take timestamped photos and video of all walls, air conditioning units, appliances, and fixtures before moving your personal belongings in.`,
     `4. Clear Deposit Return Timeline Clause: Ensure the contract explicitly specifies that your security deposit must be refunded within 14 to 30 days of vacating via bank wire.`,
     `5. Early Termination / Diplomatic Exit Clause: Request a clause allowing termination after 6 months with 30–60 days notice in case of medical emergency or visa changes.`,
-    `6. Maintenance Responsibility Threshold: Specify that structural repairs, plumbing leaks, and major AC/heating maintenance are 100% landlord responsibility, with tenant only covering minor consumables (lightbulbs, filters).`,
+    country.id==='austria'?'6. Repairs and maintenance. Record who arranges and pays for routine servicing, urgent heating faults, plumbing and structural work. Ask a tenant adviser to check any clause transferring major repairs before signing.':`6. Maintenance Responsibility Threshold: Specify that structural repairs, plumbing leaks, and major AC/heating maintenance are 100% landlord responsibility, with tenant only covering minor consumables (lightbulbs, filters).`,
   ];
 
   const expatRentingGoldenRules = [

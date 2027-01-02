@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
 import { motion } from 'motion/react';
@@ -154,6 +155,7 @@ export const CountryFaqHurdles: React.FC<CountryFaqHurdlesProps> = ({
               Common Relocation Hurdles &amp; FAQs: {country.name}
             </h2>
 {country.id==='montenegro' && <Evidence ids={[6, 20]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[6, 20]}/> }
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
               Factual, practical answers addressing banking regulations, cross-border tax residency, local language realities, healthcare transitions, and rental lease protocols.
             </p>

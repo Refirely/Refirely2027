@@ -407,12 +407,12 @@ export function getCountryDatingAndLifestyleProfile(
           {
             completelyNormal: `Starting with an early-evening wine/aperitivo or coffee date in ${city} and talking for two hours before deciding on dinner.`,
             notNormalRedFlag: `An online match who refuses to meet in person despite claiming to live nearby, or immediately asks to move to encrypted crypto/investment chats.`,
-            contextNote: `In-person café culture is effortless in ${name}; anyone avoiding a simple coffee meet-up is likely a fake profile.`,
+            contextNote: country.id==='austria'?'It is reasonable to decline a meeting. If a new contact pressures you to leave the platform, keep your personal details private and use the reporting tools.': `In-person café culture is effortless in ${name}; anyone avoiding a simple coffee meet-up is likely a fake profile.`,
           },
           {
             completelyNormal: `A partner offering to split the bill or insisting on paying for the next round of drinks.`,
             notNormalRedFlag: `Anyone asking for financial help, visa sponsorship promises, or investment transfers early in dating.`,
-            contextNote: `Because locals have social safety nets and healthcare, sudden "medical bill" cash requests are virtually always scams.`,
+            contextNote: country.id==='austria'?'Treat requests for money as a warning. Decline payment and verify any emergency through independent channels.': `Because locals have social safety nets and healthcare, sudden "medical bill" cash requests are virtually always scams.`,
           },
           {
             completelyNormal: `Taking several weeks of regular dating before introducing a partner to adult children or close family.`,
@@ -437,7 +437,7 @@ export function getCountryDatingAndLifestyleProfile(
             scamName: 'Online "Pig-Butchering" Crypto / Investment Romance Profiles',
             riskLevel: 'Moderate Vigilance',
             howItWorks: `Polished profiles on Tinder, Bumble, or WhatsApp pose as wealthy international entrepreneurs living in ${city}, chat daily for weeks, and then invite you to trade on a fraudulent crypto/gold platform.`,
-            howToProtectYourself: `Insist on meeting for an in-person coffee in ${city} within 7–10 days of matching, and never mix dating with investment platforms.`,
+            howToProtectYourself: country.id==='austria'?'Meet in a public place only when both people are ready. Keep control of travel and money, tell someone your plans and leave if pressured. A delayed meeting alone is not proof of dishonesty.':`Insist on meeting for an in-person coffee in ${city} within 7–10 days of matching, and never mix dating with investment platforms.`,
           },
           {
             scamName: 'Tourist-Zone Bar Bill Padding ("Clip Joint" Lounges)',

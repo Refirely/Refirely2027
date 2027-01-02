@@ -1558,7 +1558,7 @@ function buildPurposeGuidance(
       const nomad = getCountryNomadProfile(refirelyCountry);
       return {
         label: `Digital Nomad & Remote Work Visa in ${dest.name}`,
-        summary: `${dest.name} pathway: ${nomad.remoteWorkVisaName} (${nomad.remoteWorkVisaStay}). ${nomad.remoteWorkVisaIncomeUSD > 0 ? `Typical remote income threshold: ~$${nomad.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month.` : 'Check remote-friendly visitor or savings requirements.'} Average fiber speed: ${nomad.verifiedInternetMbps} Mbps.`,
+        summary: `${dest.name} pathway: ${nomad.remoteWorkVisaName} (${nomad.remoteWorkVisaStay}). ${nomad.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomad.remoteWorkVisaIncomeUSD > 0 ? `Typical remote income threshold: ~$${nomad.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month.` : 'Check remote-friendly visitor or savings requirements.'} Average fiber speed: ${nomad.verifiedInternetMbps} Mbps.`,
         actionItems: [
           'Standard tourist waivers strictly prohibit local employment; for stays beyond 90 days or full legal remote-work status, apply for the official Digital Nomad / Remote Work Visa.',
           'Check the 183-day tax residency trigger and bilateral double-taxation treaties.',

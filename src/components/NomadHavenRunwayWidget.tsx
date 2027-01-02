@@ -229,7 +229,7 @@ export const NomadHavenRunwayWidget: React.FC<NomadHavenRunwayWidgetProps> = ({
                               </h4>
                               <p className="text-[10px] text-stone-500 truncate">
                                 Turnkey: ${item.monthlyBurnUSD.toLocaleString()}/mo · Internet:{' '}
-                                {np.verifiedInternetMbps || 150} Mbps · Log in to reveal country
+                                {np.countryId==='austria'?'Test at address':(np.verifiedInternetMbps || 150)+' Mbps'} · Log in to reveal country
                               </p>
                             </div>
                           </div>
@@ -288,7 +288,7 @@ export const NomadHavenRunwayWidget: React.FC<NomadHavenRunwayWidgetProps> = ({
                               </h4>
                               <p className="text-[10px] text-stone-500 truncate">
                                 Turnkey: ${item.monthlyBurnUSD.toLocaleString()}/mo · Internet:{' '}
-                                {np.verifiedInternetMbps || 150} Mbps · Log in to reveal country
+                                {np.countryId==='austria'?'Test at address':(np.verifiedInternetMbps || 150)+' Mbps'} · Log in to reveal country
                               </p>
                             </div>
                           </div>
@@ -392,7 +392,7 @@ export const NomadHavenRunwayWidget: React.FC<NomadHavenRunwayWidgetProps> = ({
                             </h4>
                             <p className="text-[10px] text-stone-500 truncate">
                               Turnkey: ${item.monthlyBurnUSD.toLocaleString()}/mo · Internet:{' '}
-                              {np.verifiedInternetMbps || 150} Mbps
+                              {np.countryId==='austria'?'Test at address':(np.verifiedInternetMbps || 150)+' Mbps'}
                             </p>
                           </div>
                         </div>
@@ -444,7 +444,7 @@ export const NomadHavenRunwayWidget: React.FC<NomadHavenRunwayWidgetProps> = ({
                             </h4>
                             <p className="text-[10px] text-stone-500 truncate">
                               Turnkey: ${item.monthlyBurnUSD.toLocaleString()}/mo · Internet:{' '}
-                              {np.verifiedInternetMbps || 150} Mbps
+                              {np.countryId==='austria'?'Test at address':(np.verifiedInternetMbps || 150)+' Mbps'}
                             </p>
                           </div>
                         </div>

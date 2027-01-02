@@ -225,7 +225,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
           <span className="flex items-center gap-1 font-medium text-slate-600 min-w-0 truncate">
             <Wifi className="w-3 h-3 text-teal-600 shrink-0" />
             <span className="truncate">
-              {nomadProfile.verifiedInternetMbps} Mbps · {nomadProfile.coworkingDensity.split(' ')[0]}
+              {nomadProfile.countryId==='austria'?'Test at address':(nomadProfile.verifiedInternetMbps)+' Mbps'} · {nomadProfile.coworkingDensity.split(' ')[0]}
             </span>
           </span>
           <span className="font-mono tabular-nums font-semibold text-slate-800 shrink-0">
@@ -439,7 +439,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
                   </span>
                 </div>
                 <span className="font-mono tabular-nums text-slate-900 font-bold shrink-0">
-                  {nomadProfile.remoteWorkVisaIncomeUSD > 0
+                  {nomadProfile.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomadProfile.remoteWorkVisaIncomeUSD > 0
                     ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/m`
                     : 'No Min'}
                 </span>

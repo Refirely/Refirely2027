@@ -644,3 +644,6 @@ Approved ten menu examples and six filters. Read-only inventory against 471bb15e
 
 ### Montenegro Master v1.0 • January 2027
 Admin revision 2 enabled at 138 pages with Albania pricing. Both public PDFs matched the approved hashes. Private Master rejected anonymous access. Checkout reached without payment. Live image refresh failed. Request protected verification of image-only covers and six approved public sample slides via maintained source. No commerce changes in Hosting. Rollback baseline 0346944a9dc00de0.
+
+### Austria Explore · 2 January 2027 · inventory verification only
+Owner approved the revised Explore content, comparisons and calculators. Baseline 2e15e05c06bca057 confirmed against protected run 53181831485, matching clean source build and five live entry hashes. Check current Hosting inventory before any publication. No commerce, commercial PDF, account, consent or analytics release.

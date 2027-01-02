@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
@@ -56,7 +57,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               </span>
               <span className="text-xs text-slate-400">·</span>
               <span className="text-xs font-bold text-indigo-800">
-                {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Compare local facilities, coverage and direct billing.' : profile.headlineVerdict}
+                {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Compare local facilities, coverage and direct billing.' : profile.headlineVerdict}
               </span>
             </div>
 
@@ -76,12 +77,12 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             >
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-violet-500 to-purple-500" />
               <span className="text-[10px] font-bold text-violet-900 uppercase tracking-wider block">
-                {country.id in fiveEditions ? 'Ambulance' : reviewPlans[country.id]?.healthShare?'Out of pocket · 2023':'Healthcare Score'}
+                {(country.id==='austria'||country.id in fiveEditions) ? 'Ambulance' : reviewPlans[country.id]?.healthShare?'Out of pocket · 2023':'Healthcare Score'}
               </span>
               <span className="text-xl font-extrabold text-violet-950 font-mono tabular-nums mt-0.5 block">
-                {country.id in fiveEditions ? emergencyServices.emergencyNumberPrimary : reviewPlans[country.id]?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
+                {(country.id==='austria'||country.id in fiveEditions) ? emergencyServices.emergencyNumberPrimary : reviewPlans[country.id]?.healthShare ?? country.lifestyle.healthcareScore+'/100'}
               </span>
-              <span className="text-[10px] text-violet-800 font-medium">{country.id in fiveEditions ? 'Local medical emergency line' : reviewPlans[country.id]?.healthShare?'Share of current health spending · WHO via WDI':'Editorial Est. (Quality & Access)'}</span>
+              <span className="text-[10px] text-violet-800 font-medium">{(country.id==='austria'||country.id in fiveEditions) ? 'Local medical emergency line' : reviewPlans[country.id]?.healthShare?'Share of current health spending · WHO via WDI':'Editorial Est. (Quality & Access)'}</span>
             </motion.div>
 
             <motion.div
@@ -90,12 +91,12 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             >
               <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-emerald-500" />
               <span className="text-[10px] font-bold text-teal-900 uppercase tracking-wider block">
-                {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Routine care' : 'Routine Access'}
+                {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Routine care' : 'Routine Access'}
               </span>
               <span className="text-xl font-extrabold text-teal-950 font-mono tabular-nums mt-0.5 block">
-                {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Ask clinic' : routineCare.easeScore + ' / 100'}
+                {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Ask clinic' : routineCare.easeScore + ' / 100'}
               </span>
-              <span className="text-[10px] text-teal-800 font-medium">{(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Confirm appointment times' : 'Indicative Private Access'}</span>
+              <span className="text-[10px] text-teal-800 font-medium">{((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Confirm appointment times' : 'Indicative Private Access'}</span>
             </motion.div>
 
             <motion.div
@@ -185,10 +186,11 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                 How Easy Is It to Get Routine Medical Care in {country.name}?
               </h3>
 {country.id==='montenegro' && <Evidence ids={[26]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[26]}/> }
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 border border-emerald-200 self-start sm:self-auto">
               <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-              {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Check appointment availability directly.' : routineCare.easeVerdict}
+              {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Check appointment availability directly.' : routineCare.easeVerdict}
             </span>
           </div>
 
@@ -241,6 +243,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Private Healthcare Network (Expat Primary Choice)</span>
                 </h4>
 {country.id==='montenegro' && <Evidence ids={[9]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[9]}/> }
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">
                   Fastest Access
                 </span>
@@ -273,6 +276,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Public System: {routineCare.publicSystemName}</span>
                 </h4>
 {country.id==='montenegro' && <Evidence ids={[8]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[8]}/> }
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">
                   Universal / Subsidized
                 </span>
@@ -329,6 +333,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   Pharmacies, Prescriptions & Chronic Medication Access
                 </h4>
 {country.id==='montenegro' && <Evidence ids={[21]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[21]}/> }
                 <p className="text-xs sm:text-sm text-slate-700 mt-1 leading-relaxed">
                   {routineCare.pharmacyAndPrescriptions}
                 </p>
@@ -368,7 +373,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             </div>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-900 border border-rose-200 self-start sm:self-auto">
               <PhoneCall className="w-3.5 h-3.5 text-rose-600" />
-              {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Confirm the nearest emergency department.' : emergencyServices.responseVerdict}
+              {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Confirm the nearest emergency department.' : emergencyServices.responseVerdict}
             </span>
           </div>
 
@@ -396,10 +401,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
 
             <div className="px-4 py-2.5 rounded-xl bg-white border border-rose-200 text-right shrink-0 self-start md:self-center">
               <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">
-                {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? 'Emergency number' : 'EMS Reliability Index'}
+                {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? 'Emergency number' : 'EMS Reliability Index'}
               </span>
               <span className="font-mono tabular-nums text-lg font-extrabold text-rose-700">
-                {(country.id in fiveEditions || reviewPlans[country.id]?.healthShare) ? emergencyServices.emergencyNumberPrimary : emergencyServices.responseReliabilityScore + ' / 100'}
+                {((country.id==='austria'||country.id in fiveEditions) || reviewPlans[country.id]?.healthShare) ? emergencyServices.emergencyNumberPrimary : emergencyServices.responseReliabilityScore + ' / 100'}
               </span>
             </div>
           </div>
@@ -552,7 +557,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
               </div>
 
               <div className="mt-4 pt-3 border-t border-teal-200/60 flex items-center justify-between text-xs text-teal-900">
-                <span>Pre-existing conditions covered 100% in public tier</span>
+                <span>{country.id==='austria'?'Verify coverage for existing conditions and any patient charges.':'Pre-existing conditions covered 100% in public tier'}</span>
               </div>
             </div>
           </div>
@@ -800,10 +805,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                 </h4>
 
                 <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                  During initial 1-to-6 month scouting stays in <strong>{country.name}</strong>, seasonal snowbird visits, or while waiting for your{' '}
+                  {country.id==='austria'?'For a scouting trip, check medical evacuation, mountain rescue and any work or winter sports exclusions. A travel policy is separate from insurance accepted for settlement. Request current terms directly from the provider.':<>During initial 1-to-6 month scouting stays in <strong>{country.name}</strong>, seasonal snowbird visits, or while waiting for your{' '}
                   <strong>{country.visa.retirementVisaName}</strong> and local <strong>{routineCare.publicSystemName}</strong> enrollment to activate, committing immediately to an annual local policy isn’t always practical. Many relocating expats use{' '}
                   <strong>SafetyWing Nomad Insurance</strong> as a flexible transitional medical and travel policy that works across 180+ countries without requiring a long-term contract.
-                </p>
+                </>}</p>
               </div>
 
               <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-2.5">
@@ -826,7 +831,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </motion.a>
                 <span className="text-[11px] text-slate-500 font-medium text-center lg:text-right">
-                  {country.id==='montenegro'?<>Check billing and cancellation terms before buying</>:<>Rolling 4-week billing · Pause or cancel anytime</>}
+                  {['austria','montenegro'].includes(country.id)?<>Check billing and cancellation terms before buying</>:<>Rolling 4-week billing · Pause or cancel anytime</>}
                 </span>
               </div>
             </div>
@@ -839,7 +844,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Hospital &amp; Urgent Care</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  {country.id==='montenegro'?<>Check whether illness, injury, private inpatient care and diagnostic scans are covered during a scouting trip.</>:<>Covers unexpected illnesses, injuries, private hospital stays, and diagnostic scans in {country.name} while scouting neighborhoods.</>}
+                  {['austria','montenegro'].includes(country.id)?<>Check whether illness, injury, private inpatient care and diagnostic scans are covered during a scouting trip.</>:<>Covers unexpected illnesses, injuries, private hospital stays, and diagnostic scans in {country.name} while scouting neighborhoods.</>}
                 </p>
               </div>
 
@@ -849,17 +854,17 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Emergency Medevac</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  {country.id==='montenegro'?<>Ask the insurer for its evacuation limit, prior approval process and destination rules. A transfer to a regional trauma centre may require medical authorisation.</>:<>Includes up to $100,000 lifetime emergency medical evacuation to a better-equipped regional trauma center when medically necessary.</>}
+                  {['austria','montenegro'].includes(country.id)?<>Ask the insurer for its evacuation limit, prior approval process and destination rules. A transfer to a regional trauma centre may require medical authorisation.</>:<>Includes up to $100,000 lifetime emergency medical evacuation to a better-equipped regional trauma center when medically necessary.</>}
                 </p>
               </div>
 
               <div className="p-3.5 rounded-xl bg-white/90 border border-violet-200/70">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-violet-950 mb-1">
                   <Clock className="w-3.5 h-3.5 text-violet-600 shrink-0" />
-                  <span>{country.id==='montenegro'?<>Start dates and cancellation</>:<>Start Abroad &amp; Pause Anytime</>}</span>
+                  <span>{['austria','montenegro'].includes(country.id)?<>Start dates and cancellation</>:<>Start Abroad &amp; Pause Anytime</>}</span>
                 </div>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  {country.id==='montenegro'?<>Confirm whether cover may begin after arrival and when cancellation takes effect. Avoid a gap before the local policy starts.</>:<>Can be activated even after you have already departed for {country.name}, and stopped the day your permanent local plan begins.</>}
+                  {['austria','montenegro'].includes(country.id)?<>Confirm whether cover may begin after arrival and when cancellation takes effect. Avoid a gap before the local policy starts.</>:<>Can be activated even after you have already departed for {country.name}, and stopped the day your permanent local plan begins.</>}
                 </p>
               </div>
 
@@ -880,10 +885,10 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
                 <h4 className="text-base font-bold text-slate-900">
-                {country.id==='portugal'?'CUF Tejo Lisbon · self-pay examples in euros':'Typical Out-of-Pocket Private Medical & Dental Costs (Without Insurance)'}
+                {country.id==='austria'?'Self-pay planning examples · USD':country.id==='portugal'?'CUF Tejo Lisbon · self-pay examples in euros':'Typical Out-of-Pocket Private Medical & Dental Costs (Without Insurance)'}
                 </h4>
                 <p className="text-xs text-slate-500">
-                  {country.id==='portugal'?<>Prices published 1 February 2026. Confirm the full cost before booking. <a className='underline' href='https://www.cuf.pt/media/50900/download?inline'>Provider tariff</a></>:<>Self-pay estimates for private care in {country.name}.</>}
+                  {country.id==='austria'?'Legacy model ranges only. They have no verified Austrian tariff or provider quote. Request a written estimate before using one in your budget.':country.id==='portugal'?<>Prices published 1 February 2026. Confirm the full cost before booking. <a className='underline' href='https://www.cuf.pt/media/50900/download?inline'>Provider tariff</a></>:<>Self-pay estimates for private care in {country.name}.</>}
                 </p>
               </div>
               {onNavigateTab && (

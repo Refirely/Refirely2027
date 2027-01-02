@@ -5334,7 +5334,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                             >
                               <div className="absolute top-2.5 left-2.5 z-10 flex items-center gap-1.5">
                                 <span className="px-2 py-0.5 rounded-md bg-stone-950/80 backdrop-blur-md text-[10px] font-bold text-cyan-200 border border-cyan-500/30">
-                                  {nomadProfile.verifiedInternetMbps} Mbps Fiber
+                                  {nomadProfile.countryId==='austria'?'Test at address':(nomadProfile.verifiedInternetMbps)+' Mbps'} Fiber
                                 </span>
                               </div>
                               <div className="absolute inset-0 bg-gradient-to-t from-stone-950/90 via-stone-950/40 to-transparent flex items-end p-3">
@@ -5389,7 +5389,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                                     </span>
                                   </div>
                                   <div className="text-[10px] text-stone-500 font-medium">
-                                    {nomadProfile.remoteWorkVisaIncomeUSD > 0
+                                    {nomadProfile.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomadProfile.remoteWorkVisaIncomeUSD > 0
                                       ? `Min. $${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}/mo income`
                                       : 'Liquid Solvency / Zero Monthly Mandate'}
                                   </div>

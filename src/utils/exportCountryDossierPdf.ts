@@ -1,3 +1,4 @@
+import {austriaRoutes} from '../data/atRoutes'
 import me from '../data/meExplore.json';
 import {plannerSheets} from './plannerSheets';
 import {getCountryNomadProfile} from '../data/countryNomadProfiles';
@@ -329,7 +330,7 @@ export function getShortTermVisasForCountry(country: Country): ShortTermVisaOpti
       },
     ]
   );
-  return country.id==='montenegro'?meRoutes():rows
+  return country.id==='austria'?austriaRoutes():country.id==='montenegro'?meRoutes():rows
 }
 
 let cachedLogoDataUrl: string | null = null;

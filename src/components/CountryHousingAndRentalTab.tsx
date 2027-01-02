@@ -1,3 +1,4 @@
+import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
 import {reviewPlans} from '../data/reviewBudgets';
@@ -126,7 +127,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Housing, Neighborhood Rents &amp; Tenancy Legalities
             </h2>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-3xl leading-relaxed">
-              {country.id==='montenegro'?'Compare annual leases with seasonal offers. The figures below are planning examples. Check utilities, deposit terms, lease registration, agent fees and occupancy through summer before committing. Ask for a written twelve-month price and a list of excluded bills. Compare the total for the year, including any move required in peak season.':<>Rental housing accounts for 45%–65% of your overseas monthly budget. Here is the verified breakdown of neighborhood rental costs in {country.capital} and key expat hubs, broker fee customs, tenant contract protections, safe zones, and places to exercise caution.</>}
+              {country.id==='austria'?'Compare equal-sized homes in the same district. The model uses $820 outside the centre and $1,150 centrally. These are editable planning assumptions. Ask what the building charges include before comparing either figure with a listing.':country.id==='montenegro'?'Compare annual leases with seasonal offers. The figures below are planning examples. Check utilities, deposit terms, lease registration, agent fees and occupancy through summer before committing. Ask for a written twelve-month price and a list of excluded bills. Compare the total for the year, including any move required in peak season.':<>Rental housing accounts for 45%–65% of your overseas monthly budget. Here is the verified breakdown of neighborhood rental costs in {country.capital} and key expat hubs, broker fee customs, tenant contract protections, safe zones, and places to exercise caution.</>}
             </p>
           </div>
 
@@ -264,6 +265,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Interactive Monthly Housing Budget Estimator
             </h3>
 {country.id==='montenegro' && <Evidence ids={[23]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[23]}/> }
             <p className="text-xs text-slate-300 mt-1 max-w-2xl">
               Select your preferred apartment size and lifestyle add-ons in {country.name} to view the realistic all-inclusive monthly housing cost.
             </p>
@@ -389,6 +391,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               Famous Neighborhoods &amp; Rent Costs in {country.name}
             </h3>
 {country.id==='montenegro' && <Evidence ids={[14, 22]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[14, 22]}/> }
             <p className="text-xs text-slate-500 mt-0.5">
               {['spain','portugal','thailand'].includes(country.id)?housing.marketTrends.outlookSummary:'Dec 2026 market snapshot (Numbeo / local listing blend).'} Walkability &amp; safety scores are editorial/perceived estimates—not official crime statistics.
             </p>
@@ -417,7 +420,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
               <option value="Expat Favorite & Walkable">Expat Walkable &amp; Social</option>
               <option value="Peaceful Residential & Green">Peaceful &amp; Green</option>
               <option value="Diplomatic & Luxury">Diplomatic &amp; Luxury</option>
-              <option value="Coastal & Beachfront">Coastal &amp; Beachfront</option>
+              {country.id!=='austria' && <option value="Coastal & Beachfront">Coastal &amp; Beachfront</option>}
               <option value="Budget Friendly & Authentic">Budget Friendly</option>
               <option value="Hip & Bohemian">Hip &amp; Bohemian</option>
             </select>
@@ -667,6 +670,7 @@ export const CountryHousingAndRentalTab: React.FC<CountryHousingAndRentalTabProp
             Legal Tenancy Framework &amp; Contract Rules in {country.name}
           </h3>
 {country.id==='montenegro' && <Evidence ids={[15]}/> }
+{country.id==='austria' && <AustriaEvidence ids={[15]}/> }
           <p className="text-xs text-slate-500 mt-1 max-w-3xl leading-relaxed">
             Understanding statutory lease terms protects you against arbitrary rent increases, unfair deposit withholding, or sudden contract terminations.
           </p>

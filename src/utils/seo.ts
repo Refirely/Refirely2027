@@ -347,7 +347,7 @@ async function updateStructuredDataJsonLd(
         name: `What is the monthly cash burn and internet speed for digital nomads in ${selectedCountry.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `Digital nomads and remote creators in ${selectedCountry.name} have an estimated all-in monthly living burn of $${nomadProfile.monthlyNomadBurnUSD.toLocaleString()} USD/month ($${nomadProfile.sixMonthRunwayUSD.toLocaleString()} USD for a 6-month runway). This includes a turnkey 1-month furnished stay (~$${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/mo), coworking membership (~$${nomadProfile.coworkingMonthlyUSD}/mo), and daily dining. Verified fiber broadband speeds average ${nomadProfile.verifiedInternetMbps} Mbps (${nomadProfile.internetReliability}) across top hubs like ${nomadProfile.topNomadCities.join(', ')}.`,
+          text: selectedCountry.id==='austria'?'Test the connection at the exact address and confirm work permission before travel.':`Digital nomads and remote creators in ${selectedCountry.name} have an estimated all-in monthly living burn of $${nomadProfile.monthlyNomadBurnUSD.toLocaleString()} USD/month ($${nomadProfile.sixMonthRunwayUSD.toLocaleString()} USD for a 6-month runway). This includes a turnkey 1-month furnished stay (~$${nomadProfile.furnishedShortTermRentUSD.toLocaleString()}/mo), coworking membership (~$${nomadProfile.coworkingMonthlyUSD}/mo), and daily dining. Verified fiber broadband speeds average ${nomadProfile.verifiedInternetMbps} Mbps (${nomadProfile.internetReliability}) across top hubs like ${nomadProfile.topNomadCities.join(', ')}.`,
         },
       },
       {
@@ -355,7 +355,7 @@ async function updateStructuredDataJsonLd(
         name: `Does ${selectedCountry.name} offer a Digital Nomad Visa or remote work permit?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `For remote workers, ${selectedCountry.name} offers the ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay}). ${nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `Applicants typically need ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month in verified remote earnings.` : 'Entry operates on liquid savings solvency or standard remote-friendly visitor rules.'} ${nomadProfile.remoteWorkVisaDetails}`,
+          text: `For remote workers, ${selectedCountry.name} offers the ${nomadProfile.remoteWorkVisaName} (${nomadProfile.remoteWorkVisaStay}). ${nomadProfile.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `Applicants typically need ~$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()} USD/month in verified remote earnings.` : 'Entry operates on liquid savings solvency or standard remote-friendly visitor rules.'} ${nomadProfile.remoteWorkVisaDetails}`,
         },
       },
       {
@@ -387,7 +387,7 @@ async function updateStructuredDataJsonLd(
         name: `What are the retirement visa requirements for ${selectedCountry.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: `${selectedCountry.name} offers the ${visaName}, which requires a minimum passive income or pension of approximately $${minIncome.toLocaleString()} USD per month. Processing takes roughly ${selectedCountry.visa.processingMonths} months. Pathway to permanent residency: ${selectedCountry.visa.pathwayToPR}.`,
+          text: selectedCountry.id==='austria'?selectedCountry.visa.keyRequirements.join(' '):`${selectedCountry.name} offers the ${visaName}, which requires a minimum passive income or pension of approximately $${minIncome.toLocaleString()} USD per month. Processing takes roughly ${selectedCountry.visa.processingMonths} months. Pathway to permanent residency: ${selectedCountry.visa.pathwayToPR}.`,
         },
       },
     ];
@@ -492,8 +492,8 @@ async function updateStructuredDataJsonLd(
           {
             '@type': 'PropertyValue',
             name: 'Verified Fiber Internet Speed (Mbps)',
-            value: nomadProfile.verifiedInternetMbps,
-            unitText: 'Mbps',
+            value: selectedCountry.id==='austria'?'Check address':nomadProfile.verifiedInternetMbps,
+            unitText: selectedCountry.id==='austria'?undefined:'Mbps',
           },
           {
             '@type': 'PropertyValue',
@@ -953,7 +953,7 @@ async function updateStructuredDataJsonLd(
           '@type': 'ListItem',
           position: idx + 1,
           name: `${c.name} Retirement (FIRE) & Digital Nomad Guide`,
-          description: `${c.tagline} Retiree couple budget: $${c.costOfLiving.monthlyBudgetCoupleUSD}/mo (${c.visa.retirementVisaName}). Digital Nomad cash burn: $${np.monthlyNomadBurnUSD}/mo, ${np.verifiedInternetMbps} Mbps fiber, Remote Visa: ${np.remoteWorkVisaName}.`,
+          description: `${c.tagline} Retiree couple budget: $${c.costOfLiving.monthlyBudgetCoupleUSD}/mo (${c.visa.retirementVisaName}). Digital Nomad cash burn: $${np.monthlyNomadBurnUSD}/mo, ${np.countryId==='austria'?'check broadband at address':np.verifiedInternetMbps+' Mbps fiber'}, Remote Visa: ${np.remoteWorkVisaName}.`,
           url: `${origin}/country/${encodeURIComponent(c.id)}`,
         };
       }),
@@ -997,8 +997,8 @@ export function updatePageSeo(
 
     const isThailand = selectedCountry.id === 'thailand';
     if (currentPersona === 'nomad') {
-      title = `${selectedCountry.name} Nomad Guide: $${nomadBurn}/mo, ${fiberMbps}Mbps | ReFirely`;
-      description = `Work remotely in ${selectedCountry.name}: $${nomadBurn}/mo nomad burn, ${fiberMbps} Mbps fiber, ${dnvName}, $${singleBudget}/mo retiree cost & safety data.`;
+      title = `${selectedCountry.name} Nomad Guide: $${nomadBurn}/mo, ${selectedCountry.id==='austria'?'Work rights':fiberMbps+'Mbps'} | ReFirely`;
+      description = `Work remotely in ${selectedCountry.name}: $${nomadBurn}/mo nomad burn, ${selectedCountry.id==='austria'?'check broadband at address':fiberMbps+' Mbps fiber'}, ${dnvName}, $${singleBudget}/mo retiree cost & safety data.`;
     } else {
       const seoCopy = getCountrySeoCopy({
         id: selectedCountry.id,

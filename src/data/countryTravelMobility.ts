@@ -620,6 +620,18 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
  */
 export function getCountryTravelMobility(country: Country): CountryTravelMobility {
  const value=originalgetCountryTravelMobility(country)
+ if(country.id==='austria'){
+ Object.assign(value.retireeActivities[0],{title:'Parks, river paths and Alpine trails',description:'Start with a level riverside walk in Vienna. For a mountain day, check gradients, route closures, weather, equipment and the last return connection.'})
+ Object.assign(value.retireeActivities[4],{description:'Compare a local pool, thermal bath or yoga class. Ask about step-free entry, water temperatures and advance booking.',popularLocations:'Salzburg and the Salzkammergut lakes'})
+ value.retireeActivities[1].popularLocations='Vienna · compare neighbourhood markets with supermarkets'
+ value.retireeActivities[1].whyRetireesLoveIt='Buy small portions of seasonal produce and compare prices by weight.'
+ value.domesticTransit.domesticAirAndFerries='Austria is landlocked. For a lake or Danube boat excursion confirm the seasonal timetable, pier accessibility and last return. Compare rail and domestic flight times door to door.'
+ value.domesticTransit.intercityBuses='Check regional bus transfers, weekend departures and the distance between the rail platform and bus stop. Allow time for luggage and lifts.'
+ value.couples.recommendedDestinations[2]='Lake villages in the Salzkammergut'
+ value.couples.romanticEscapes[1]='Compare a lakeside guesthouse with a historic inn near a railway station.'
+ value.couples.scenicRoadTrips[0]='Vienna to the Wachau valley · check parking, seasonal ferry operation and the return route.'
+ return value
+ }
  const r=six[country.id]
  if(!r)return value
  const b=scenario(country.id)
