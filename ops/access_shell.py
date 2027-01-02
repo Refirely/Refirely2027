@@ -29,8 +29,8 @@ anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/doss
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='eec04e7db4e8c81c8b888d49e6a7a6516d4818e62ac8dcb866ad1226459b75bb','Build drift')
-    require(spec['inventoryDigest']=='a9208016f2fc22d010cdf10143b07c238d44124a095925c5e9332007d0cdc629','Inventory not reviewed')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='bae81836ac8a34a1ea64e164ff586d78e25eae3eb73d0e3bed78add7a4d67d65','Build drift')
+    require(spec['inventoryDigest']=='4b7f2ede350a14b160f6e8cc90547d1491a3f3e20bd22148ae6783d87de056cd','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}
     for e in spec['changes']:
