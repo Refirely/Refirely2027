@@ -687,3 +687,6 @@ Inventory 53260790561 confirmed the Switzerland baseline with 1494 app entries, 
 
 ### Portugal v1.1 Explore · 2 January 2027
 Read-only inventory request on published 0c8e00a9237fd1a9 (run 53265317895). Reproduced the 182-asset parent exactly. Portugal D7 and D8 references, source notes, SNS clarification, CIG call and SMS separation, comparison and FIRE guidance. Remove the shortlist grid only from the 15 Overview cards. Preserved the guide and links in 45 private comparisons. Keep pricing, checkout and paid files unchanged. Restore the verified parent if production checks fail. No publication from this inventory.
+
+### Portugal Explore • published 2 January 2027
+Protected verification 53268960141 and publication 53270359091 at e7acb56. Firebase version 10ac475134c9ab40, rollback 0c8e00a9237fd1a9. Verified both profiles across 14 tabs at 390, 768 and 1366 px, the D7 reference, D8 average, separate CIG actions, Portugal comparison, FIRE guidance and all 15 local guidance modules. Shared entry 39 additions, 143 unchanged shared assets. No commerce changes. Remaining issue — historical generic Overview audit heading says 2026 and Not recorded despite scoped visa changes. Do not backdate full review. RDI and paid edition private pending editorial review.
