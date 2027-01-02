@@ -263,6 +263,7 @@
     "edition": "December 2026",
     "worksheets": true
   },
+  "switzerland": { "version": "v1.0", "pages": 120, "edition": "January 2027", "worksheets": true },
   "austria": { "version": "v1.0", "pages": 129, "edition": "January 2027", "worksheets": true },
   "montenegro": { "version": "v1.0", "pages": 138, "edition": "January 2027", "worksheets": true },
   "ireland": {

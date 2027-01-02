@@ -676,3 +676,6 @@ Dashboard cleanup release 53250466868 verified on live desktop and narrow layout
 
 ### Switzerland Explore and admin numbering • combined verification
 Owner authorized a combined release after read-only Hosting inventory 53251712639 confirmed aef5d574401ce554. Keep the nine-card dynamic admin numbering from 2beb9c6. Preserve the existing commerce and Firebase configuration. Test 14 Explore tabs for both modes at three widths, emergency dial targets, all six food filters, comparisons and spending calculations. Switzerland Master PDF remains on hold. Verify only until this exact build passes the protected checks.
+
+### Switzerland v1.0 • store artwork inventory
+Private revision 1 verified, sales off. Baseline 00019e768c89e8d2. Review six approved samples, landscape cover and compact card before activating checkout. No private PDF in Hosting.
