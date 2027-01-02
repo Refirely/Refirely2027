@@ -670,3 +670,6 @@ Inventory 53245372348 matched the expected Hosting baseline. Preview at 320, 390
 Previous footer release 53246903019 published and verified cbbdaf2a378ff9a5 at four widths. Removed duplicate sync surfaces. Owner-only System Settings retains advanced tools, with explicit manual sync/reset confirmation. Account listener failure alert only. Isolated controls passed at 320/390/768/1366 px with simulated roles/errors, legacy return, build digest and access tests passed. Read-only inventory requested.
 
 Admin inventory 53248591671 matched cbbdaf2a378ff9a5. Build, release tests, access tests and preview passed. Submitted exact file verification with 36 new assets.
+
+### Dynamic admin overview count
+Dashboard cleanup release 53250466868 verified on live desktop and narrow layout. Derive badge and ordinal labels from overviewModules. Nine card bodies checked against previous release. Isolated render checks passed for 9, 10 and 8 cards. Build digest and access tests passed. Request inventory against aef5d574401ce554.

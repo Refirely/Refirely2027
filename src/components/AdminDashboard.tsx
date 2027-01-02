@@ -842,6 +842,838 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
     setIsEditingUser(startInEditMode);
   };
 
+  // Keep the badge and numbering tied to the same cards. Render only on the overview.
+  const overviewModules = [
+    (number: string) => (
+      <div key="users" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-indigo-600">
+                Module {number} · Expats Directory &amp; User Accounts
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Registered Users &amp; Expats ({registeredAccounts.length})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Expat profiles, relocation stages, financial portfolios &amp; direct messaging.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('users')}
+              className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Recent 4 Registered Members Preview */}
+          <div className="divide-y divide-slate-100">
+            {registeredAccounts.slice(0, 4).map(acc => {
+              const p = acc.profile;
+              const isCurrent = acc.id === currentUserId;
+              return (
+                <div key={acc.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    {p?.avatarUrl ? (
+                      <img
+                        src={p.avatarUrl}
+                        alt={acc.name}
+                        className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
+                        referrerPolicy="no-referrer"
+                      />
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                        {acc.name.charAt(0)}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <button
+                        onClick={() => openUserInspector(acc, false)}
+                        className="font-bold text-slate-900 hover:text-indigo-600 truncate block text-left cursor-pointer"
+                      >
+                        {acc.name} {p?.role === 'admin' ? '(Admin)' : ''}
+                      </button>
+                      <span className="text-[11px] text-slate-500 truncate block">
+                        {getWorldCountryFlag(p?.originCountry)} {p?.originCountry || 'US'} →{' '}
+                        {getWorldCountryFlag(p?.targetCountry)} {p?.targetCountry || 'Portugal'} ·{' '}
+                        <span className="font-mono">${(p?.monthlyBudgetUSD || 2200).toLocaleString()}/mo</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {!isCurrent && p?.role !== 'admin' && (
+                      <button
+                        onClick={() =>
+                          startDmWithPeer(
+                            acc.name,
+                            p?.residingCountry || p?.targetCountry || 'Portugal',
+                            p?.originCity || 'Expat Hub',
+                            undefined,
+                            {
+                              peerAvatar: p?.avatarUrl,
+                              peerStatus: p?.relocationStatus || 'Registered Member',
+                              peerUserId: acc.id,
+                            }
+                          )
+                        }
+                        className="px-2 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-[11px] cursor-pointer"
+                        title={`Message ${acc.name}`}
+                      >
+                        Message
+                      </button>
+                    )}
+                    <button
+                      onClick={() => openUserInspector(acc, false)}
+                      className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] cursor-pointer"
+                    >
+                      Inspect
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Top Target Destinations Demand */}
+          <div className="pt-2 border-t border-slate-100">
+            <div className="text-[11px] font-semibold text-slate-500 mb-2">
+              Top Member Target Destinations
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {userStats.topTargets.slice(0, 4).map(([countryName, count]) => (
+                <span
+                  key={countryName}
+                  className="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg font-medium"
+                >
+                  {getWorldCountryFlag(countryName)} {countryName}{' '}
+                  <span className="font-mono text-slate-500">({count})</span>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Demo Sandbox Quick Personas Callout */}
+          <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+            <div className="flex items-center gap-2 min-w-0">
+              <FlaskConical className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
+              <span className="text-slate-700 truncate">
+                <strong>Demo QA Testing Personas:</strong> usr-elena, usr-marcus, usr-arthur, usr-margaret (Password: <code className="font-mono text-indigo-900 font-bold">password123</code>)
+              </span>
+            </div>
+            <button
+              onClick={() => setActiveTab('users')}
+              className="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer shrink-0"
+            >
+              View Credentials in Users Directory →
+            </button>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <button
+            onClick={handleExportUsersCsv}
+            className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Export Users CSV</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('users')}
+            className="font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
+          >
+            View All {registeredAccounts.length} Accounts →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="countries" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-teal-600">
+                Module {number} · Destination Dossiers
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Country Catalog CMS ({countries.length})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Edit monthly budgets, retirement visa income rules, healthcare &amp; city breakdowns.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('countries')}
+              className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Spotlight Countries Quick Edit List */}
+          <div className="divide-y divide-slate-100">
+            {countries.slice(0, 4).map(c => (
+              <div key={c.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <CountryFlag
+                    countryCode={c.code}
+                    countryName={c.name}
+                    fallbackEmoji={c.flag}
+                    size="sm"
+                    className="rounded-xs shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <button
+                      onClick={() => navigateToCountry(c.id)}
+                      className="font-bold text-slate-900 hover:text-teal-600 truncate block text-left cursor-pointer"
+                    >
+                      {c.name}
+                    </button>
+                    <span className="text-[11px] text-slate-500 truncate block">
+                      {c.region} · {c.visa.retirementVisaName}
+                    </span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <div className="text-right font-mono tabular-nums">
+                    <div className="font-semibold text-slate-900">
+                      ${c.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()}/mo
+                    </div>
+                    <div className="text-[10px] text-slate-500">
+                      Visa: ${c.visa.minimumIncomeUSD.toLocaleString()}
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => setEditingCountry(JSON.parse(JSON.stringify(c)))}
+                    className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] cursor-pointer"
+                  >
+                    Edit
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Regional Distribution Summary */}
+          <div className="pt-2 border-t border-slate-100">
+            <div className="text-[11px] font-semibold text-slate-500 mb-2">
+              Regional Catalog Coverage
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {regionBreakdown.map(r => (
+                <span
+                  key={r.region}
+                  className="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg font-medium"
+                >
+                  {r.region}: <span className="font-mono font-bold">{r.count}</span>
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <button
+            onClick={() => setIsAddModalOpen(true)}
+            className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>Add New Country</span>
+          </button>
+          <button
+            onClick={() => setActiveTab('countries')}
+            className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
+          >
+            Manage All {countries.length} Havens →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="accounting" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-emerald-600">
+                Module {number} · Financial Bookkeeping (₹ INR &amp; $ USD)
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Accounting, Expenses &amp; Revenue Ledger
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Track platform expenses, vendors, transaction heads, and monthly charts in ₹ and $.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('accounting')}
+              className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* 3-Box Financial Summary */}
+          <div className="grid grid-cols-3 gap-3">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">Total Spent</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-rose-700 mt-0.5">
+                ₹{Math.round(accountingSnapshot.totalExpenseINR).toLocaleString('en-IN')}
+              </div>
+              <div className="font-mono tabular-nums text-[10px] text-slate-500">
+                ${accountingSnapshot.totalExpenseUSD.toFixed(2)} ({accountingSnapshot.expenseCount} tx)
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">Total Revenue</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700 mt-0.5">
+                ₹{Math.round(accountingSnapshot.totalRevenueINR).toLocaleString('en-IN')}
+              </div>
+              <div className="font-mono tabular-nums text-[10px] text-slate-500">
+                ${accountingSnapshot.totalRevenueUSD.toFixed(2)} ({accountingSnapshot.revenueCount} tx)
+              </div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">FX Conversion</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
+                ₹{accountingSnapshot.fxRate}
+              </div>
+              <div className="text-[10px] text-slate-500">per $1.00 USD</div>
+            </div>
+          </div>
+
+          {/* Recent Transactions or Empty State */}
+          {accountingSnapshot.recentTransactions.length > 0 ? (
+            <div className="divide-y divide-slate-100">
+              {accountingSnapshot.recentTransactions.map(tx => (
+                <div key={tx.id} className="py-2 flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-900 truncate">
+                      {tx.vendor} · <span className="text-slate-500 font-normal">{tx.category}</span>
+                    </div>
+                    <div className="text-[11px] text-slate-500 truncate">
+                      {tx.date} {tx.description ? `· ${tx.description}` : ''}
+                    </div>
+                  </div>
+                  <div
+                    className={`font-mono tabular-nums font-bold shrink-0 ${
+                      tx.type === 'expense' ? 'text-rose-700' : 'text-emerald-700'
+                    }`}
+                  >
+                    {tx.type === 'expense' ? '-' : '+'}₹{Math.round(tx.amountINR).toLocaleString('en-IN')}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 flex items-center justify-between">
+              <span>No expenses or revenue entries recorded yet. Default currency is ₹ INR.</span>
+              <button
+                onClick={() => setActiveTab('accounting')}
+                className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold text-[11px] shrink-0 cursor-pointer"
+              >
+                + Log Expense
+              </button>
+            </div>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            Supports custom vendors, categories &amp; CSV export
+          </span>
+          <button
+            onClick={() => setActiveTab('accounting')}
+            className="font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer"
+          >
+            Open Accounting Ledger →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="social-promo" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-amber-600">
+                Module {number} · Promotional Graphics &amp; Brand Assets
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Portrait Social Promo Studio ({promoSnapshot.activeCount} Active)
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                High-resolution 9:16 &amp; 4:5 portrait promotional snapshots with custom charts &amp; country photos.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('social-promo')}
+              className="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Studio</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">Module Cards</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
+                {promoSnapshot.coreModulesCount} Designs
+              </div>
+              <div className="text-[10px] text-slate-500">Distinct chart styles</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">Country Covers</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
+                {promoSnapshot.countryCoversCount} Covers
+              </div>
+              <div className="text-[10px] text-slate-500">With country photos</div>
+            </div>
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500 font-medium">Discarded</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
+                {promoSnapshot.discardedCount} Cards
+              </div>
+              <div className="text-[10px] text-slate-500">Restorable anytime</div>
+            </div>
+          </div>
+
+          <div className="text-xs text-slate-600 space-y-1.5">
+            <div className="font-semibold text-slate-800">Included Bespoke Visual Layouts:</div>
+            <p className="text-[11px] text-slate-500 leading-relaxed">
+              Editorial Destination Bento · FIRE Budget Donut · 3D Interactive Globe · Banking FX Waterfall (₹94.5/$) · Healthcare Gauge · Multi-Country Radar Matrix · Dating &amp; Meetups · Country Magazine Cover with Photo Banner.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          {onOpenBrandKit ? (
+            <button
+              onClick={onOpenBrandKit}
+              className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
+            >
+              <Download className="w-3.5 h-3.5" />
+              <span>4K Logo &amp; Brand Kit</span>
+            </button>
+          ) : (
+            <span className="text-slate-500">1080×1920 &amp; 1080×1350 PNG export</span>
+          )}
+          <button
+            onClick={() => setActiveTab('social-promo')}
+            className="font-bold text-amber-700 hover:text-amber-900 cursor-pointer"
+          >
+            Generate &amp; Download Promos →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="community" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-violet-600">
+                Module {number} · Expats Forum &amp; Events
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Expats Forum ({threads.length}) &amp; Meetups ({meetups.length})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Pin important expat forum threads, remove spam, and moderate scheduled expat meetups.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('community')}
+              className="px-3 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {threads.slice(0, 3).map(t => (
+              <div key={t.id} className="py-2 flex items-center justify-between gap-2 text-xs">
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-900 truncate">
+                    {t.isPinned ? '📌 ' : ''}
+                    {t.title}
+                  </div>
+                  <div className="text-[11px] text-slate-500 truncate">
+                    {t.authorName} · {t.countryTag} · {t.comments.length} replies
+                  </div>
+                </div>
+                <button
+                  onClick={() => togglePinThread(t.id)}
+                  className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] shrink-0 cursor-pointer"
+                >
+                  {t.isPinned ? 'Unpin' : 'Pin'}
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
+            <span>Upcoming Expat Meetups Scheduled:</span>
+            <span className="font-mono font-bold text-slate-900">{meetups.length} Active Events</span>
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            {threads.filter(t => t.isPinned).length} pinned threads
+          </span>
+          <button
+            onClick={() => setActiveTab('community')}
+            className="font-bold text-violet-700 hover:text-violet-900 cursor-pointer"
+          >
+            Moderate Forum &amp; Meetups →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="feedback" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-rose-600">
+                Module {number} · Quality Assurance &amp; Ideas
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                User Feedback &amp; Bug Reports ({feedbackReports.length})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Review member bug reports, feature requests, priority levels, and resolution notes.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('feedback')}
+              className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">New / Open</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-rose-700">
+                {feedbackReports.filter(r => r.status === 'new').length}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">Bug Reports</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900">
+                {feedbackReports.filter(r => r.type === 'bug').length}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">Resolved</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700">
+                {feedbackReports.filter(r => r.status === 'resolved' || r.status === 'closed').length}
+              </div>
+            </div>
+          </div>
+
+          <div className="divide-y divide-slate-100">
+            {feedbackReports.slice(0, 3).map(rep => (
+              <div key={rep.id} className="py-2 flex items-center justify-between gap-2 text-xs">
+                <div className="min-w-0">
+                  <div className="font-semibold text-slate-900 truncate">{rep.title}</div>
+                  <div className="text-[11px] text-slate-500 truncate">
+                    {rep.userName} · {rep.type.toUpperCase()} · Priority: {rep.priority}
+                  </div>
+                </div>
+                <span className="text-[11px] font-semibold text-slate-600 capitalize shrink-0">
+                  {rep.status}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            {feedbackReports.filter(r => r.type !== 'bug').length} feature ideas &amp; feedback logged
+          </span>
+          <button
+            onClick={() => setActiveTab('feedback')}
+            className="font-bold text-rose-700 hover:text-rose-900 cursor-pointer"
+          >
+            Open Feedback Triage →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="messages" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-teal-600">
+                Module {number} · Admin-Initiated Member Outreach
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Direct Messages ({dmThreads.length} Conversations)
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Only Admin can initiate direct conversations with normal members. Members can reply in active threads.
+              </p>
+            </div>
+            <button
+              onClick={() => setCurrentView('messages')}
+              className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Inbox</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {dmThreads.length > 0 ? (
+            <div className="divide-y divide-slate-100">
+              {dmThreads.slice(0, 3).map(dm => (
+                <div key={dm.id} className="py-2 flex items-center justify-between gap-3 text-xs">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <img
+                      src={dm.peerAvatar}
+                      alt={dm.peerName}
+                      className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0"
+                      referrerPolicy="no-referrer"
+                    />
+                    <div className="min-w-0">
+                      <div className="font-bold text-slate-900 truncate">{dm.peerName}</div>
+                      <div className="text-[11px] text-slate-500 truncate">{dm.lastMessage}</div>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => {
+                      setActiveDmThreadId(dm.id);
+                      setCurrentView('messages');
+                    }}
+                    className="px-2.5 py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-900 font-semibold text-[11px] shrink-0 cursor-pointer"
+                  >
+                    Open Chat
+                  </button>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600">
+              No active direct message threads yet. Click "Message" next to any registered member to start a conversation.
+            </div>
+          )}
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            {totalUnreadDms > 0 ? `${totalUnreadDms} unread messages` : 'All member messages read'}
+          </span>
+          <button
+            onClick={() => setCurrentView('messages')}
+            className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
+          >
+            Launch Direct Messenger →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="downloads" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-teal-600">
+                Module {number} · Expat Demand &amp; Dossier Telemetry
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Dossier activity ({downloadStats.total})
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Real-time tracking of 35-page comprehensive dossier exports by registered members and guest visitors.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('downloads')}
+              className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 gap-3">
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">Total Downloads</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-slate-900">
+                {downloadStats.total}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">Members</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-teal-700">
+                {downloadStats.memberCount}
+              </div>
+            </div>
+            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+              <div className="text-[11px] text-slate-500">Guest Visitors</div>
+              <div className="font-mono tabular-nums text-base font-extrabold text-indigo-700">
+                {downloadStats.guestCount}
+              </div>
+            </div>
+          </div>
+
+          {/* Top Havens List */}
+          <div>
+            <div className="text-[11px] font-semibold text-slate-500 mb-2">
+              Top Havens in Demand
+            </div>
+            {downloadStats.topHavens.length === 0 ? (
+              <div className="py-4 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-100">
+                No downloads recorded yet. Ready to capture live exports.
+              </div>
+            ) : (
+              <div className="divide-y divide-slate-100">
+                {downloadStats.topHavens.map((h, idx) => (
+                  <div key={h.countryId} className="py-2 flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono text-[11px] font-bold text-slate-600">
+                        #{idx + 1}
+                      </span>
+                      <span className="text-sm">{h.flag}</span>
+                      <span className="font-semibold text-slate-900">{h.name}</span>
+                    </div>
+                    <span className="font-mono font-bold text-slate-700">
+                      {h.count} downloads
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            Detailed user IDs, timestamps &amp; CSV export available
+          </span>
+          <button
+            onClick={() => setActiveTab('downloads')}
+            className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
+          >
+            Explore Infographics &amp; Matrix →
+          </button>
+        </div>
+      </div>
+    ),
+    (number: string) => (
+      <div key="tasks" className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
+        <div className="space-y-4">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span className="text-[11px] font-semibold text-indigo-600">
+                Module {number} · Ideation, Execution &amp; Milestone Governance
+              </span>
+              <h2 className="text-base font-bold text-slate-900 mt-0.5">
+                Tasks &amp; Feature Roadmap ({tasksSnapshot.total} Tasks)
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Ideate, plan, execute, and track project features, deadlines, priorities, and finished milestones.
+              </p>
+            </div>
+            <button
+              onClick={() => setActiveTab('tasks')}
+              className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Open Module</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* Mini Infographic KPI & Progress Strip */}
+          <div className="space-y-2">
+            <div className="grid grid-cols-3 gap-3">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="text-[11px] text-slate-500">Finished</div>
+                <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700">
+                  {tasksSnapshot.finishedCount}/{tasksSnapshot.total}
+                </div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="text-[11px] text-slate-500">In Execution</div>
+                <div className="font-mono tabular-nums text-base font-extrabold text-amber-700">
+                  {tasksSnapshot.inProgressCount}
+                </div>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div className="text-[11px] text-slate-500">Avg Progress</div>
+                <div className="font-mono tabular-nums text-base font-extrabold text-indigo-700">
+                  {tasksSnapshot.avgProgress}%
+                </div>
+              </div>
+            </div>
+
+            <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
+              <div
+                className="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500 transition-all"
+                style={{ width: `${tasksSnapshot.avgProgress}%` }}
+              />
+            </div>
+          </div>
+
+          {/* Recent Tasks Preview */}
+          <div className="divide-y divide-slate-100">
+            {tasksSnapshot.recentTasks.map(task => {
+              const pMeta = TASK_PRIORITY_META[task.priority];
+              const sMeta = TASK_STATUS_META[task.status];
+              return (
+                <div key={task.id} className="py-2 flex items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0">
+                    <div className="font-semibold text-slate-900 truncate">
+                      {task.status === 'finished' ? '✅ ' : ''}
+                      {task.title}
+                    </div>
+                    <div className="text-[11px] text-slate-500 truncate">
+                      {task.category} · Due {task.deadline}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span
+                      className={`px-2 py-0.5 rounded text-[9px] font-extrabold uppercase border ${pMeta.badgeClass}`}
+                    >
+                      {pMeta.label}
+                    </span>
+                    <span
+                      className={`px-2 py-0.5 rounded text-[9px] font-bold border ${sMeta.badgeClass}`}
+                    >
+                      {sMeta.shortLabel}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span className="text-slate-500">
+            {tasksSnapshot.ideationCount} Ideation · {tasksSnapshot.plannedCount} Planned
+          </span>
+          <button
+            onClick={() => setActiveTab('tasks')}
+            className="font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer"
+          >
+            Open Tasks &amp; Roadmap →
+          </button>
+        </div>
+      </div>
+    ),
+  ];
+
   return (
     <div className="min-h-[calc(100vh-4rem)] bg-linear-to-b from-indigo-50/50 via-slate-50 to-slate-50">
       {/* Clean Contextual Governance Header (Zero Redundant Module Buttons) */}
@@ -983,7 +1815,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                   activeTab === 'overview' ? 'bg-white/15 text-white' : 'bg-slate-100 text-slate-600'
                 }`}
               >
-                10
+                {overviewModules.length}
               </span>
             </button>
 
@@ -1354,837 +2186,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onOpenBrandKit }
                   </div>
                 </div>
 
-                {/* =========================================================
-                    ALL 9 ADMIN MODULES — UNIFIED SNAPSHOT GRID
-                ========================================================= */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-                  {/* MODULE SNAPSHOT 1: REGISTERED USERS & RELOCATION DEMAND */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-indigo-600">
-                            Module 01 · Expats Directory &amp; User Accounts
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Registered Users &amp; Expats ({registeredAccounts.length})
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Expat profiles, relocation stages, financial portfolios &amp; direct messaging.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('users')}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Recent 4 Registered Members Preview */}
-                      <div className="divide-y divide-slate-100">
-                        {registeredAccounts.slice(0, 4).map(acc => {
-                          const p = acc.profile;
-                          const isCurrent = acc.id === currentUserId;
-                          return (
-                            <div key={acc.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                {p?.avatarUrl ? (
-                                  <img
-                                    src={p.avatarUrl}
-                                    alt={acc.name}
-                                    className="w-8 h-8 rounded-full object-cover border border-slate-200 shrink-0"
-                                    referrerPolicy="no-referrer"
-                                  />
-                                ) : (
-                                  <div className="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
-                                    {acc.name.charAt(0)}
-                                  </div>
-                                )}
-                                <div className="min-w-0">
-                                  <button
-                                    onClick={() => openUserInspector(acc, false)}
-                                    className="font-bold text-slate-900 hover:text-indigo-600 truncate block text-left cursor-pointer"
-                                  >
-                                    {acc.name} {p?.role === 'admin' ? '(Admin)' : ''}
-                                  </button>
-                                  <span className="text-[11px] text-slate-500 truncate block">
-                                    {getWorldCountryFlag(p?.originCountry)} {p?.originCountry || 'US'} →{' '}
-                                    {getWorldCountryFlag(p?.targetCountry)} {p?.targetCountry || 'Portugal'} ·{' '}
-                                    <span className="font-mono">${(p?.monthlyBudgetUSD || 2200).toLocaleString()}/mo</span>
-                                  </span>
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                {!isCurrent && p?.role !== 'admin' && (
-                                  <button
-                                    onClick={() =>
-                                      startDmWithPeer(
-                                        acc.name,
-                                        p?.residingCountry || p?.targetCountry || 'Portugal',
-                                        p?.originCity || 'Expat Hub',
-                                        undefined,
-                                        {
-                                          peerAvatar: p?.avatarUrl,
-                                          peerStatus: p?.relocationStatus || 'Registered Member',
-                                          peerUserId: acc.id,
-                                        }
-                                      )
-                                    }
-                                    className="px-2 py-1 rounded bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-[11px] cursor-pointer"
-                                    title={`Message ${acc.name}`}
-                                  >
-                                    Message
-                                  </button>
-                                )}
-                                <button
-                                  onClick={() => openUserInspector(acc, false)}
-                                  className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] cursor-pointer"
-                                >
-                                  Inspect
-                                </button>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Top Target Destinations Demand */}
-                      <div className="pt-2 border-t border-slate-100">
-                        <div className="text-[11px] font-semibold text-slate-500 mb-2">
-                          Top Member Target Destinations
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {userStats.topTargets.slice(0, 4).map(([countryName, count]) => (
-                            <span
-                              key={countryName}
-                              className="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg font-medium"
-                            >
-                              {getWorldCountryFlag(countryName)} {countryName}{' '}
-                              <span className="font-mono text-slate-500">({count})</span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Demo Sandbox Quick Personas Callout */}
-                      <div className="p-2.5 rounded-xl bg-indigo-50/70 border border-indigo-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <FlaskConical className="w-3.5 h-3.5 text-indigo-700 shrink-0" />
-                          <span className="text-slate-700 truncate">
-                            <strong>Demo QA Testing Personas:</strong> usr-elena, usr-marcus, usr-arthur, usr-margaret (Password: <code className="font-mono text-indigo-900 font-bold">password123</code>)
-                          </span>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('users')}
-                          className="text-[11px] font-bold text-indigo-700 hover:text-indigo-900 underline cursor-pointer shrink-0"
-                        >
-                          View Credentials in Users Directory →
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <button
-                        onClick={handleExportUsersCsv}
-                        className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Download className="w-3.5 h-3.5" />
-                        <span>Export Users CSV</span>
-                      </button>
-                      <button
-                        onClick={() => setActiveTab('users')}
-                        className="font-bold text-indigo-600 hover:text-indigo-800 cursor-pointer"
-                      >
-                        View All {registeredAccounts.length} Accounts →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 2: COUNTRY CATALOG CMS */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-teal-600">
-                            Module 02 · Destination Dossiers
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Country Catalog CMS ({countries.length})
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Edit monthly budgets, retirement visa income rules, healthcare &amp; city breakdowns.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('countries')}
-                          className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Spotlight Countries Quick Edit List */}
-                      <div className="divide-y divide-slate-100">
-                        {countries.slice(0, 4).map(c => (
-                          <div key={c.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
-                            <div className="flex items-center gap-2.5 min-w-0">
-                              <CountryFlag
-                                countryCode={c.code}
-                                countryName={c.name}
-                                fallbackEmoji={c.flag}
-                                size="sm"
-                                className="rounded-xs shrink-0"
-                              />
-                              <div className="min-w-0">
-                                <button
-                                  onClick={() => navigateToCountry(c.id)}
-                                  className="font-bold text-slate-900 hover:text-teal-600 truncate block text-left cursor-pointer"
-                                >
-                                  {c.name}
-                                </button>
-                                <span className="text-[11px] text-slate-500 truncate block">
-                                  {c.region} · {c.visa.retirementVisaName}
-                                </span>
-                              </div>
-                            </div>
-                            <div className="flex items-center gap-2.5 shrink-0">
-                              <div className="text-right font-mono tabular-nums">
-                                <div className="font-semibold text-slate-900">
-                                  ${c.costOfLiving.monthlyBudgetSingleUSD.toLocaleString()}/mo
-                                </div>
-                                <div className="text-[10px] text-slate-500">
-                                  Visa: ${c.visa.minimumIncomeUSD.toLocaleString()}
-                                </div>
-                              </div>
-                              <button
-                                onClick={() => setEditingCountry(JSON.parse(JSON.stringify(c)))}
-                                className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] cursor-pointer"
-                              >
-                                Edit
-                              </button>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-
-                      {/* Regional Distribution Summary */}
-                      <div className="pt-2 border-t border-slate-100">
-                        <div className="text-[11px] font-semibold text-slate-500 mb-2">
-                          Regional Catalog Coverage
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {regionBreakdown.map(r => (
-                            <span
-                              key={r.region}
-                              className="text-xs text-slate-700 bg-slate-50 border border-slate-200/80 px-2.5 py-1 rounded-lg font-medium"
-                            >
-                              {r.region}: <span className="font-mono font-bold">{r.count}</span>
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <button
-                        onClick={() => setIsAddModalOpen(true)}
-                        className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add New Country</span>
-                      </button>
-                      <button
-                        onClick={() => setActiveTab('countries')}
-                        className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
-                      >
-                        Manage All {countries.length} Havens →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 3: ACCOUNTING, EXPENSES & REVENUE LEDGER */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-emerald-600">
-                            Module 03 · Financial Bookkeeping (₹ INR &amp; $ USD)
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Accounting, Expenses &amp; Revenue Ledger
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Track platform expenses, vendors, transaction heads, and monthly charts in ₹ and $.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('accounting')}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* 3-Box Financial Summary */}
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">Total Spent</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-rose-700 mt-0.5">
-                            ₹{Math.round(accountingSnapshot.totalExpenseINR).toLocaleString('en-IN')}
-                          </div>
-                          <div className="font-mono tabular-nums text-[10px] text-slate-500">
-                            ${accountingSnapshot.totalExpenseUSD.toFixed(2)} ({accountingSnapshot.expenseCount} tx)
-                          </div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">Total Revenue</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700 mt-0.5">
-                            ₹{Math.round(accountingSnapshot.totalRevenueINR).toLocaleString('en-IN')}
-                          </div>
-                          <div className="font-mono tabular-nums text-[10px] text-slate-500">
-                            ${accountingSnapshot.totalRevenueUSD.toFixed(2)} ({accountingSnapshot.revenueCount} tx)
-                          </div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">FX Conversion</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
-                            ₹{accountingSnapshot.fxRate}
-                          </div>
-                          <div className="text-[10px] text-slate-500">per $1.00 USD</div>
-                        </div>
-                      </div>
-
-                      {/* Recent Transactions or Empty State */}
-                      {accountingSnapshot.recentTransactions.length > 0 ? (
-                        <div className="divide-y divide-slate-100">
-                          {accountingSnapshot.recentTransactions.map(tx => (
-                            <div key={tx.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                              <div className="min-w-0">
-                                <div className="font-semibold text-slate-900 truncate">
-                                  {tx.vendor} · <span className="text-slate-500 font-normal">{tx.category}</span>
-                                </div>
-                                <div className="text-[11px] text-slate-500 truncate">
-                                  {tx.date} {tx.description ? `· ${tx.description}` : ''}
-                                </div>
-                              </div>
-                              <div
-                                className={`font-mono tabular-nums font-bold shrink-0 ${
-                                  tx.type === 'expense' ? 'text-rose-700' : 'text-emerald-700'
-                                }`}
-                              >
-                                {tx.type === 'expense' ? '-' : '+'}₹{Math.round(tx.amountINR).toLocaleString('en-IN')}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600 flex items-center justify-between">
-                          <span>No expenses or revenue entries recorded yet. Default currency is ₹ INR.</span>
-                          <button
-                            onClick={() => setActiveTab('accounting')}
-                            className="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-semibold text-[11px] shrink-0 cursor-pointer"
-                          >
-                            + Log Expense
-                          </button>
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        Supports custom vendors, categories &amp; CSV export
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('accounting')}
-                        className="font-bold text-emerald-700 hover:text-emerald-900 cursor-pointer"
-                      >
-                        Open Accounting Ledger →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 4: PORTRAIT SOCIAL PROMO STUDIO */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-amber-600">
-                            Module 04 · Promotional Graphics &amp; Brand Assets
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Portrait Social Promo Studio ({promoSnapshot.activeCount} Active)
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            High-resolution 9:16 &amp; 4:5 portrait promotional snapshots with custom charts &amp; country photos.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('social-promo')}
-                          className="px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Studio</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">Module Cards</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
-                            {promoSnapshot.coreModulesCount} Designs
-                          </div>
-                          <div className="text-[10px] text-slate-500">Distinct chart styles</div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">Country Covers</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
-                            {promoSnapshot.countryCoversCount} Covers
-                          </div>
-                          <div className="text-[10px] text-slate-500">With country photos</div>
-                        </div>
-                        <div className="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500 font-medium">Discarded</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900 mt-0.5">
-                            {promoSnapshot.discardedCount} Cards
-                          </div>
-                          <div className="text-[10px] text-slate-500">Restorable anytime</div>
-                        </div>
-                      </div>
-
-                      <div className="text-xs text-slate-600 space-y-1.5">
-                        <div className="font-semibold text-slate-800">Included Bespoke Visual Layouts:</div>
-                        <p className="text-[11px] text-slate-500 leading-relaxed">
-                          Editorial Destination Bento · FIRE Budget Donut · 3D Interactive Globe · Banking FX Waterfall (₹94.5/$) · Healthcare Gauge · Multi-Country Radar Matrix · Dating &amp; Meetups · Country Magazine Cover with Photo Banner.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      {onOpenBrandKit ? (
-                        <button
-                          onClick={onOpenBrandKit}
-                          className="text-slate-600 hover:text-slate-900 font-semibold flex items-center gap-1 cursor-pointer"
-                        >
-                          <Download className="w-3.5 h-3.5" />
-                          <span>4K Logo &amp; Brand Kit</span>
-                        </button>
-                      ) : (
-                        <span className="text-slate-500">1080×1920 &amp; 1080×1350 PNG export</span>
-                      )}
-                      <button
-                        onClick={() => setActiveTab('social-promo')}
-                        className="font-bold text-amber-700 hover:text-amber-900 cursor-pointer"
-                      >
-                        Generate &amp; Download Promos →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 5: COMMUNITY FORUM & EXPAT MEETUPS MODERATION */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-violet-600">
-                            Module 05 · Expats Forum &amp; Events
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Expats Forum ({threads.length}) &amp; Meetups ({meetups.length})
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Pin important expat forum threads, remove spam, and moderate scheduled expat meetups.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('community')}
-                          className="px-3 py-1.5 rounded-lg bg-violet-50 hover:bg-violet-100 text-violet-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="divide-y divide-slate-100">
-                        {threads.slice(0, 3).map(t => (
-                          <div key={t.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                            <div className="min-w-0">
-                              <div className="font-semibold text-slate-900 truncate">
-                                {t.isPinned ? '📌 ' : ''}
-                                {t.title}
-                              </div>
-                              <div className="text-[11px] text-slate-500 truncate">
-                                {t.authorName} · {t.countryTag} · {t.comments.length} replies
-                              </div>
-                            </div>
-                            <button
-                              onClick={() => togglePinThread(t.id)}
-                              className="px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-[11px] shrink-0 cursor-pointer"
-                            >
-                              {t.isPinned ? 'Unpin' : 'Pin'}
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-
-                      <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-                        <span>Upcoming Expat Meetups Scheduled:</span>
-                        <span className="font-mono font-bold text-slate-900">{meetups.length} Active Events</span>
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        {threads.filter(t => t.isPinned).length} pinned threads
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('community')}
-                        className="font-bold text-violet-700 hover:text-violet-900 cursor-pointer"
-                      >
-                        Moderate Forum &amp; Meetups →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 6: USER FEEDBACK & BUG REPORTS TRIAGE */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-rose-600">
-                            Module 06 · Quality Assurance &amp; Ideas
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            User Feedback &amp; Bug Reports ({feedbackReports.length})
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Review member bug reports, feature requests, priority levels, and resolution notes.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('feedback')}
-                          className="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">New / Open</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-rose-700">
-                            {feedbackReports.filter(r => r.status === 'new').length}
-                          </div>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Bug Reports</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900">
-                            {feedbackReports.filter(r => r.type === 'bug').length}
-                          </div>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Resolved</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700">
-                            {feedbackReports.filter(r => r.status === 'resolved' || r.status === 'closed').length}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="divide-y divide-slate-100">
-                        {feedbackReports.slice(0, 3).map(rep => (
-                          <div key={rep.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                            <div className="min-w-0">
-                              <div className="font-semibold text-slate-900 truncate">{rep.title}</div>
-                              <div className="text-[11px] text-slate-500 truncate">
-                                {rep.userName} · {rep.type.toUpperCase()} · Priority: {rep.priority}
-                              </div>
-                            </div>
-                            <span className="text-[11px] font-semibold text-slate-600 capitalize shrink-0">
-                              {rep.status}
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        {feedbackReports.filter(r => r.type !== 'bug').length} feature ideas &amp; feedback logged
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('feedback')}
-                        className="font-bold text-rose-700 hover:text-rose-900 cursor-pointer"
-                      >
-                        Open Feedback Triage →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 7: ADMIN DIRECT MESSAGES & MEMBER OUTREACH */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-teal-600">
-                            Module 07 · Admin-Initiated Member Outreach
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Direct Messages ({dmThreads.length} Conversations)
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Only Admin can initiate direct conversations with normal members. Members can reply in active threads.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setCurrentView('messages')}
-                          className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Inbox</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {dmThreads.length > 0 ? (
-                        <div className="divide-y divide-slate-100">
-                          {dmThreads.slice(0, 3).map(dm => (
-                            <div key={dm.id} className="py-2 flex items-center justify-between gap-3 text-xs">
-                              <div className="flex items-center gap-2.5 min-w-0">
-                                <img
-                                  src={dm.peerAvatar}
-                                  alt={dm.peerName}
-                                  className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0"
-                                  referrerPolicy="no-referrer"
-                                />
-                                <div className="min-w-0">
-                                  <div className="font-bold text-slate-900 truncate">{dm.peerName}</div>
-                                  <div className="text-[11px] text-slate-500 truncate">{dm.lastMessage}</div>
-                                </div>
-                              </div>
-                              <button
-                                onClick={() => {
-                                  setActiveDmThreadId(dm.id);
-                                  setCurrentView('messages');
-                                }}
-                                className="px-2.5 py-1 rounded bg-slate-100 hover:bg-teal-50 text-slate-700 hover:text-teal-900 font-semibold text-[11px] shrink-0 cursor-pointer"
-                              >
-                                Open Chat
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      ) : (
-                        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs text-slate-600">
-                          No active direct message threads yet. Click "Message" next to any registered member to start a conversation.
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        {totalUnreadDms > 0 ? `${totalUnreadDms} unread messages` : 'All member messages read'}
-                      </span>
-                      <button
-                        onClick={() => setCurrentView('messages')}
-                        className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
-                      >
-                        Launch Direct Messenger →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 9: COUNTRY DOSSIER DOWNLOADS & EXPAT DEMAND MATRIX */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-teal-600">
-                            Module 08 · Expat Demand &amp; Dossier Telemetry
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Dossier activity ({downloadStats.total})
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Real-time tracking of 35-page comprehensive dossier exports by registered members and guest visitors.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('downloads')}
-                          className="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Total Downloads</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-slate-900">
-                            {downloadStats.total}
-                          </div>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Members</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-teal-700">
-                            {downloadStats.memberCount}
-                          </div>
-                        </div>
-                        <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                          <div className="text-[11px] text-slate-500">Guest Visitors</div>
-                          <div className="font-mono tabular-nums text-base font-extrabold text-indigo-700">
-                            {downloadStats.guestCount}
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Top Havens List */}
-                      <div>
-                        <div className="text-[11px] font-semibold text-slate-500 mb-2">
-                          Top Havens in Demand
-                        </div>
-                        {downloadStats.topHavens.length === 0 ? (
-                          <div className="py-4 text-center text-xs text-slate-400 bg-slate-50 rounded-xl border border-slate-100">
-                            No downloads recorded yet. Ready to capture live exports.
-                          </div>
-                        ) : (
-                          <div className="divide-y divide-slate-100">
-                            {downloadStats.topHavens.map((h, idx) => (
-                              <div key={h.countryId} className="py-2 flex items-center justify-between text-xs">
-                                <div className="flex items-center gap-2">
-                                  <span className="font-mono text-[11px] font-bold text-slate-600">
-                                    #{idx + 1}
-                                  </span>
-                                  <span className="text-sm">{h.flag}</span>
-                                  <span className="font-semibold text-slate-900">{h.name}</span>
-                                </div>
-                                <span className="font-mono font-bold text-slate-700">
-                                  {h.count} downloads
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        Detailed user IDs, timestamps &amp; CSV export available
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('downloads')}
-                        className="font-bold text-teal-700 hover:text-teal-900 cursor-pointer"
-                      >
-                        Explore Infographics &amp; Matrix →
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* MODULE SNAPSHOT 10: ADMIN TASKS, FEATURE ROADMAP & MILESTONES */}
-                  <div className="bg-white rounded-2xl border border-slate-200 p-5 flex flex-col justify-between space-y-4 shadow-2xs">
-                    <div className="space-y-4">
-                      <div className="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div>
-                          <span className="text-[11px] font-semibold text-indigo-600">
-                            Module 09 · Ideation, Execution &amp; Milestone Governance
-                          </span>
-                          <h2 className="text-base font-bold text-slate-900 mt-0.5">
-                            Tasks &amp; Feature Roadmap ({tasksSnapshot.total} Tasks)
-                          </h2>
-                          <p className="text-xs text-slate-500 mt-0.5">
-                            Ideate, plan, execute, and track project features, deadlines, priorities, and finished milestones.
-                          </p>
-                        </div>
-                        <button
-                          onClick={() => setActiveTab('tasks')}
-                          className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-900 font-semibold text-xs flex items-center gap-1 transition-colors cursor-pointer shrink-0"
-                        >
-                          <span>Open Module</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Mini Infographic KPI & Progress Strip */}
-                      <div className="space-y-2">
-                        <div className="grid grid-cols-3 gap-3">
-                          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                            <div className="text-[11px] text-slate-500">Finished</div>
-                            <div className="font-mono tabular-nums text-base font-extrabold text-emerald-700">
-                              {tasksSnapshot.finishedCount}/{tasksSnapshot.total}
-                            </div>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                            <div className="text-[11px] text-slate-500">In Execution</div>
-                            <div className="font-mono tabular-nums text-base font-extrabold text-amber-700">
-                              {tasksSnapshot.inProgressCount}
-                            </div>
-                          </div>
-                          <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-                            <div className="text-[11px] text-slate-500">Avg Progress</div>
-                            <div className="font-mono tabular-nums text-base font-extrabold text-indigo-700">
-                              {tasksSnapshot.avgProgress}%
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="w-full h-2 rounded-full bg-slate-100 overflow-hidden flex">
-                          <div
-                            className="h-full bg-gradient-to-r from-indigo-600 via-teal-500 to-emerald-500 transition-all"
-                            style={{ width: `${tasksSnapshot.avgProgress}%` }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Recent Tasks Preview */}
-                      <div className="divide-y divide-slate-100">
-                        {tasksSnapshot.recentTasks.map(task => {
-                          const pMeta = TASK_PRIORITY_META[task.priority];
-                          const sMeta = TASK_STATUS_META[task.status];
-                          return (
-                            <div key={task.id} className="py-2 flex items-center justify-between gap-2 text-xs">
-                              <div className="min-w-0">
-                                <div className="font-semibold text-slate-900 truncate">
-                                  {task.status === 'finished' ? '✅ ' : ''}
-                                  {task.title}
-                                </div>
-                                <div className="text-[11px] text-slate-500 truncate">
-                                  {task.category} · Due {task.deadline}
-                                </div>
-                              </div>
-                              <div className="flex items-center gap-1.5 shrink-0">
-                                <span
-                                  className={`px-2 py-0.5 rounded text-[9px] font-extrabold uppercase border ${pMeta.badgeClass}`}
-                                >
-                                  {pMeta.label}
-                                </span>
-                                <span
-                                  className={`px-2 py-0.5 rounded text-[9px] font-bold border ${sMeta.badgeClass}`}
-                                >
-                                  {sMeta.shortLabel}
-                                </span>
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                      <span className="text-slate-500">
-                        {tasksSnapshot.ideationCount} Ideation · {tasksSnapshot.plannedCount} Planned
-                      </span>
-                      <button
-                        onClick={() => setActiveTab('tasks')}
-                        className="font-bold text-indigo-700 hover:text-indigo-900 cursor-pointer"
-                      >
-                        Open Tasks &amp; Roadmap →
-                      </button>
-                    </div>
-                  </div>
+                  {overviewModules.map((renderCard, index) => renderCard(String(index + 1).padStart(2, '0')))}
                 </div>
               </>
             )}

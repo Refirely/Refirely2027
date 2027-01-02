@@ -7,8 +7,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 origin='https://refirely.com'
-old_js=b'/assets/index-B-qpKqYJ.js'
-old_css=b'/assets/index-CxGxoBTp.css'
+old_js=b'/assets/index-LDYowi02.js'
+old_css=b'/assets/index-MVbWPkNs.css'
 tags=re.compile(rb'<(?:script|link)\b[^>]*?\b(?:src|href)=["\x27](/assets/index-[\w-]+\.(?:js|css))["\x27][^>]*>',re.I)
 def digest(data):return hashlib.sha256(data).hexdigest()
 def fingerprint(value):return digest(json.dumps(value,sort_keys=True).encode())
