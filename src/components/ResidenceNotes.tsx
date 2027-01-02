@@ -13,7 +13,7 @@ export function ResidenceNotes({id, tab}: {id:string, tab:string}) {
   return <details className="group mb-6 rounded-3xl border border-teal-100 bg-gradient-to-br from-teal-50 via-white to-indigo-50 p-5 shadow-sm" open={tab!=='overview'}>
     <summary className="cursor-pointer font-bold text-indigo-950 focus-visible:outline-teal-600">
       <span className="ml-1">{routes?item.title:topic[0]}</span>
-      <span className="ml-3 inline-block text-xs font-semibold text-teal-800">27 Dec 2026</span>
+      <span className="ml-3 inline-block text-xs font-semibold text-teal-800">{id==='portugal' && routes ? 'Visa figures · 2 Jan 2027' : '27 Dec 2026'}</span>
     </summary>
     {routes?<div className="mt-4 grid gap-3 lg:grid-cols-2">{item.cards.map(c=><section key={c.title} className="rounded-2xl border border-white bg-white/80 p-4">
       <h4 className="font-bold text-teal-900">{c.title}</h4><p className="mt-1 text-sm leading-6 text-slate-700">{c.text}</p>

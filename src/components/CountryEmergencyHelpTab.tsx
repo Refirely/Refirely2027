@@ -158,7 +158,9 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {emergency.helplines.map((line, idx) => {
             const style = getServiceVisual(line.service);
-            const telHref = `tel:${line.number.split('/')[0].replace(/[^+\d]/g, '')}`;
+            const ptCig=country.id==='portugal'&&line.number.startsWith('800 202 148');
+            const dial=ptCig?'800 202 148':line.number.split('/')[0].trim();
+            const telHref = `tel:${dial.replace(/[^+\d]/g, '')}`;
             return (
               <motion.div
                 key={idx}
@@ -182,11 +184,11 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
                     </span>
                     <button
                       type="button"
-                      onClick={() => handleCopy(line.number)}
+                      onClick={() => handleCopy(ptCig?dial:line.number)}
                       title="Copy number"
                       className="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-indigo-700 cursor-pointer shrink-0"
                     >
-                      {copiedValue === line.number ? (
+                      {copiedValue === (ptCig?dial:line.number) ? (
                         <Check className="w-3.5 h-3.5 text-emerald-600" />
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
@@ -203,9 +205,10 @@ export const CountryEmergencyHelpTab: React.FC<CountryEmergencyHelpTabProps> = (
                     className="mt-4 pt-3 border-t border-slate-200/70 inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-700 hover:text-indigo-900"
                   >
                     <Phone className="w-3.5 h-3.5" />
-                    <span>Tap to Dial ({line.number.split('/')[0].trim()})</span>
+                    <span>Tap to Dial ({dial})</span>
                   </a>
                 )}
+                {ptCig && <div className="mt-3 flex flex-wrap gap-3 text-sm font-semibold text-indigo-800"><a href="sms:3060">Text 3060</a><a href="https://www.cig.gov.pt/area-portal-da-violencia/portal-violencia-domestica/servico-de-informacao-as-vitimas-de-violencia-domestica/">CIG · checked 2 Jan 2027</a></div>}
               </motion.div>
             );
           })}

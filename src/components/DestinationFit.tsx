@@ -24,15 +24,15 @@ export function FitMethod(){
  {['UHC_INDEX_REPORTED','VIOLENCE_HOMICIDERATE','RS_198'].map(k=><a key={k} href={'https://ghoapi.azureedge.net/api/'+k}>{k} · </a>)}
  {['PA.NUS.PRVT.PP','PA.NUS.FCRF','SH.XPD.OOPC.CH.ZS','IT.NET.USER.ZS','EG.ELC.ACCS.ZS','IT.NET.BBND.P2','SM.POP.TOTL.ZS','EN.ATM.PM25.MC.M3'].map(k=><a key={k} href={'https://data.worldbank.org/indicator/'+k}>{k} · </a>)}<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></section>
 }
-function Details({d}:{d:Entry}){
- return <div className="rf-detail"><p className="rf-summary">{d.route}</p><div className="rf-ranks">{priorities.map(([label],j)=><div key={label}>{label}<strong>{d.places[j]?'#'+d.places[j]+' of '+count(j):'Unranked'}</strong>{j>=2&&<small>{d.factors[j-2]}</small>}</div>)}</div>
+function Details({d,showRanks=true}:{d:Entry,showRanks?:boolean}){
+ return <div className="rf-detail"><p className="rf-summary">{d.route}</p>{showRanks && <div className="rf-ranks">{priorities.map(([label],j)=><div key={label}>{label}<strong>{d.places[j]?'#'+d.places[j]+' of '+count(j):'Unranked'}</strong>{j>=2&&<small>{d.factors[j-2]}</small>}</div>)}</div>}
  <h4>Local example · {d.city}</h4>
  <div className="rf-notes">{themes.map((t,i)=><div key={t}><b>{t}</b><p>{d.guide[i+1]}</p></div>)}</div>
  <details><summary>Country sources</summary>{d.sources.map(([t,url])=><p key={t}><a href={url}>{t}</a></p>)}</details></div>
 }
 export function DestinationFit({id}:{id:Place}){
  const d=places.find(x=>x.id===id)!
- return <div className="rf-list rf-country"><span className="rf-eyebrow">Among 15 destinations</span><h3>{d.guide[0]}</h3><Details d={d}/><aside className="my-4 rounded-2xl bg-teal-50 p-5 text-slate-800"><strong>Before you apply · 27 Dec 2026</strong><p className="my-2">{routeReview[id].note}</p><a href={routeReview[id].url} target="_blank" rel="noopener noreferrer">Read the application source ↗</a></aside><LifeDetails id={id}/><a href="/methodology#fit-method">How these rankings work ↗</a></div>
+ return <div className="rf-list rf-country"><span className="rf-eyebrow">Local guidance</span><h3>{d.guide[0]}</h3><Details d={d} showRanks={false}/><aside className="my-4 rounded-2xl bg-teal-50 p-5 text-slate-800"><strong>Before you apply · 27 Dec 2026</strong><p className="my-2">{routeReview[id].note}</p><a href={routeReview[id].url} target="_blank" rel="noopener noreferrer">Read the application source ↗</a></aside><LifeDetails id={id}/></div>
 }
 export function RankingBoard(){
  const [lens,setLens]=useState(0),[selection,pick]=useState<Place|null>(null)

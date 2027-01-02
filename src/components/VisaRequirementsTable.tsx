@@ -64,12 +64,12 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
       : 'Any age with qualifying passive pension / investment income';
 
     // 2. Financial Thresholds
-    const singleIncome = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
+    const singleIncome = c.id==='portugal'?'€970 per month (about US$1,027) • individual assessment':['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' :
       c.id === 'thailand'
         ? '65,000 THB/mo (~$1,850/mo) for Non-O / O-A; OR LTR Wealthy Pensioner: US$80,000/yr passive income (or US$40,000/yr + US$250,000 invested in Thailand)'
         : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
     const coupleIncome = ['colombia','greece'].includes(c.id) ? 'Confirm the current requirements for your household and route' : c.id === 'portugal'
-      ? `€1,380/mo (~$${Math.round(c.visa.minimumIncomeUSD * 1.5).toLocaleString('en-US')} USD, +50% spouse)`
+      ? '€1,455/month for two adults (about US$1,540 at the 31 Dec 2026 ECB rate)'
       : c.id === 'spain'
       ? `$${Math.round(c.visa.minimumIncomeUSD * 1.25).toLocaleString('en-US')} USD / mo (+100% IPREM for spouse)`
       : c.id === 'costa-rica' || c.id === 'panama' || c.id === 'mauritius' || c.id === 'united-arab-emirates'
@@ -80,7 +80,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
     const bankBuffer = c.id === 'thailand'
       ? '800,000 THB (~$22,000–$22,500 USD) seasoned Thai bank deposit (Non-O / O-A), OR US$250,000 Thai investment with US$40k/yr income (LTR); DTV requires 500,000 THB'
       : c.id === 'portugal'
-      ? 'Typical evidence: €11,040 single / €16,560 couple (12× 2026 €920/mo RMMG floor; 2027 exp.: €11,640 / €17,460 pending decree). Statutory floor—consulates review dependants & evidence individually.'
+      ? '12-month illustration • €11,640 for one adult or €17,460 for two. Verify acceptable income, account evidence and any reductions locally.'
       : c.id === 'spain'
       ? 'Proof of €28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'
@@ -190,25 +190,25 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         notes: 'Applicants must demonstrate clean police record and financial independence.',
       },
       {
-        category: 'Financial Threshold (Single)',
+        category: c.id==='portugal'?'Means example (single)':'Financial Threshold (Single)',
         icon: <DollarSign className="w-4 h-4 text-emerald-600" />,
-        detail: 'Minimum Monthly Passive Income',
+        detail: c.id==='portugal'?'D7 planning reference':'Minimum Monthly Passive Income',
         requirement: six[c.id]?.visa ?? singleIncome,
         notes: 'Verifiable via state pension, social security, annuity, or certified dividend yield.',
       },
       {
-        category: 'Financial Threshold (Couple)',
+        category: c.id==='portugal'?'Means example (couple)':'Financial Threshold (Couple)',
         icon: <DollarSign className="w-4 h-4 text-indigo-600" />,
         detail: 'Spouse & Dependent Allowance',
         requirement: c.id==='panama'?'USD 1,250 per month with one qualifying dependant':six[c.id]?'Confirm household evidence with the issuing office':coupleIncome,
-        notes: 'Marriage certificate legalized with apostille required for spouse inclusion.',
+        notes: c.id==='portugal'?'Check legalisation and translation of civil records with your mission.':'Marriage certificate legalized with apostille required for spouse inclusion.',
       },
       {
         category: 'Capital / Bank Reserve',
         icon: <FileText className="w-4 h-4 text-violet-600" />,
         detail: 'Local In-Country Bank Buffer',
         requirement: bankBuffer,
-        notes: 'Funds typically deposited in a local bank account prior to final interview.',
+        notes: c.id==='portugal'?'Confirm proof of means before moving funds.':'Funds typically deposited in a local bank account prior to final interview.',
       },
       {
         category: 'Initial Visa Duration',
@@ -361,7 +361,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
         <div className="flex items-start gap-2.5 pt-1">
           <AlertCircle className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
           <p className="leading-relaxed">
-            <strong className="text-slate-900">{country.id==='montenegro'?'Confirm before applying':'2026 Statutory Update:'}</strong> {freshness.latestRegulatoryHighlight}
+            <strong className="text-slate-900">{country.id==='portugal'?'Visa figures reviewed 2 Jan 2027':country.id==='montenegro'?'Confirm before applying':'2026 Statutory Update:'}</strong> {freshness.latestRegulatoryHighlight}
           </p>
         </div>
       </div>

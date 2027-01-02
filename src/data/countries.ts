@@ -36,13 +36,13 @@ const baseCountries: Country[] = [
     },
     visa: {
       retirementVisaName: 'D7 Passive Income Visa (D8 Digital Nomad Separate)',
-      minimumIncomeUSD: 984,
+      minimumIncomeUSD: 1027,
       processingMonths: 3,
       pathwayToPR: 'The Portuguese government guide updated 19 October 2026 lists 7 years of legal residence for EU or Portuguese-speaking-country nationals and 10 years for other nationals under the general residence route. Brazil falls in the first group and India in the second. Other routes and transitional rules may apply. Ask IRN to confirm how your time counts. Permanent residence is separate.',
       difficultyRating: 2,
       keyRequirements: [
-        'D7 planning example for 2026 (Portaria 1563/2007 and Decree-Law 139/2025): €920/month for one adult is about USD 984 at the ECB rate on 24 December 2026. Budget a further 50% per additional adult and 30% per dependent child. Check the applicable amount, any permitted reductions, income history and required evidence with your consulate. A planning estimate does not guarantee approval.',
-        "Income and liquidity are separate checks. Twelve months at €920 gives €11,040 for one adult. At 150% the example is €16,560 for two. Ask your consulate what account, balance and income history it accepts before transferring money.",
+        'D7 planning from 1 January 2027 uses the mainland wage of €970/month (about US$1,027 at the 31 December 2026 ECB rate). Show recurring pension or own income and accessible funds. This reference does not guarantee eligibility. Confirm household evidence and possible reductions with your consulate under Portaria 1563/2007.',
+        'Twelve months at €970 gives €11,640 for one adult or €17,460 for two using a 50% addition. These are illustrations. Ask which statements, accounts and income history your mission accepts before transferring money.',
         "Ask the responsible consulate which accommodation documents it accepts. For an AIMA appointment check the current lease, address declaration, landlord and registration requirements separately.",
         'Obtain the police clearance required by your consulate. Check prior residence periods, validity, translation and legalisation rules for each issuing country. The New Delhi D7 checklist, for example, uses a three-month validity period.',
         "Check whether travel insurance must cover urgent care, repatriation and the entire entry period. Obtain written confirmation of any exemption before applying.",

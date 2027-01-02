@@ -56,7 +56,7 @@ const COUNTRY_REGULATORY_UPDATES: Record<
   portugal: {
     primaryAuthority: 'AIMA (RMA 2025 & Declaração de Alojamento), Diário da República (Lei Orgânica n.º 1/2026, Lei n.º 23/2007 Art. 83, Portaria n.º 1563/2007) & Autoridade Tributária',
     latestRegulatoryHighlight:
-      'Check nationality deadlines against your application date. For D7 planning, EUR 920 per month converts to about USD 984 at the ECB reference rate of 24 December 2026. Confirm the current euro benchmark, family additions, evidence and exceptions with the responsible consulate. Obtain individual pension tax advice.',
+      'D7 planning uses €970 a month for one adult. D8 requires a three-month average of at least €3,880 per month. Check household evidence, reductions and nationality deadlines with the relevant authority. Obtain individual pension tax advice.',
   },
   spain: {
     primaryAuthority: 'Ministerio de Inclusión, Seguridad Social y Migraciones & Extranjería',

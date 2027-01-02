@@ -753,7 +753,7 @@ export async function generateDossierPreviewPdf(
   doc.setTextColor(...SLATE_700);
   const visaSnippet = reviewPlans[country.id]?.note ?? (
     country.id === 'portugal'
-      ? `Track: ${country.visa.retirementVisaName}\nIllustration: EUR 920/month for one adult. Verify current evidence with your consulate. Check residence and citizenship requirements separately.`
+      ? `Track: ${country.visa.retirementVisaName}\nIllustration: EUR 970/month for one adult. Verify current evidence with your consulate. Check residence and citizenship requirements separately.`
       : `Track: ${cleanText(country.visa.retirementVisaName)}\nMin. Income Baseline: $${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo (confirm consular checklist).\nPathway: ${cleanText(country.visa.pathwayToPR)}`);
   doc.text(doc.splitTextToSize(visaSnippet, halfW - 9).slice(0, 8), rx + 4.5, y2 + 12.2);
 

@@ -162,13 +162,13 @@ export function getStructuredVisaRows(c: Country) {
 
   const singleIncome =
     c.id === 'portugal'
-      ? `EUR 920/mo (~$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD, planning estimate)`
+      ? `EUR 970/mo (~$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD, planning estimate)`
       : c.id === 'thailand'
       ? 'Non-O/O-A: 65,000 THB/mo (~$1,800) OR 800k THB deposit. LTR Pensioner: US$80,000/yr passive (or US$40,000/yr + US$250,000 invested in TH)'
       : `$${c.visa.minimumIncomeUSD.toLocaleString('en-US')} USD / month`;
   const coupleIncome =
     c.id === 'portugal'
-      ? 'EUR 1,380/month for two adults at 150% of the example baseline (about USD 1,476)'
+      ? 'EUR 1,455/month for two adults at 150% of the example baseline (about USD 1,540)'
       : c.id === 'thailand'
       ? 'Non-O/O-A: Separate 800k THB or 65k THB/mo per adult applicant (dependent Non-O option if married to primary visa holder)'
       : c.id === 'spain'
@@ -181,7 +181,7 @@ export function getStructuredVisaRows(c: Country) {
     c.id === 'thailand'
       ? 'Non-O/O-A: 800,000 THB (~$22,000-$22,500) in Thai bank. LTR lower tier: $250k TH investment. DTV: 500,000 THB liquid proof'
       : c.id === 'portugal'
-      ? 'Annual illustration at 12 months: EUR 11,040 single or EUR 16,560 couple. Confirm the evidence required.'
+      ? 'Annual illustration at 12 months: EUR 11,640 single or EUR 17,460 couple. Confirm the evidence required.'
       : c.id === 'spain'
       ? 'Proof of EUR 28,800/yr savings if applying via lump-sum solvency'
       : c.id === 'philippines'
@@ -1335,7 +1335,7 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
       label: 'PRIMARY VISA',
       value:
         country.id === 'portugal'
-          ? `EUR 920 (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}) / mo`
+          ? `EUR 970 (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}) / mo`
           : M?me.floor:reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`,
       sub:
         country.id === 'portugal'
@@ -2017,13 +2017,13 @@ export async function generateCountryDossierPdf(ctx: DossierExportContext, stagi
           [
             'D7 Passive Income',
             'Retirees & passive income holders',
-            `2026 example: EUR 920/mo (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD) single (+50% per additional adult, +30% per child). Verify the current amount with your consulate.`,
+            `2027 example: EUR 970/mo (~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} USD) single (+50% per additional adult, +30% per child). Verify the current amount with your consulate.`,
             'Confirm income evidence, savings, family additions and any permitted reductions with the consular office handling your case.',
           ],
           [
             'D8 Digital Nomad',
             'Remote employees & freelancers (non-PT clients)',
-            'EUR 3,680/mo (about USD 3,936) at four times the 2026 wage reference. Check the applicable averaging period.',
+            'EUR 3,880/mo (about USD 4,107) minimum average over the previous three months at four times the 2027 reference.',
             'Document the remote work relationship and income source. Check the route, length of stay and tax treatment separately.',
           ],
         ],

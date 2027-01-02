@@ -1551,7 +1551,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     <div className="flex items-center gap-4 bg-gradient-to-r from-emerald-50/80 via-indigo-50/50 to-amber-50/70 border border-indigo-200/80 rounded-2xl p-3.5 shrink-0 shadow-2xs">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
-                          {isCH ? 'Means assessment' : isAT ? (currentPersona==='nomad'?'Work permission':'Monthly means · single') : isME?(currentPersona==='nomad'?'Remote earnings test':'Financial evidence'):edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
+                          {country.id==='portugal'?(currentPersona==='nomad'?'D8 · 3-month average':'D7 · planning reference'):isCH ? 'Means assessment' : isAT ? (currentPersona==='nomad'?'Work permission':'Monthly means · single') : isME?(currentPersona==='nomad'?'Remote earnings test':'Financial evidence'):edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-emerald-950">
                           {isCH ? 'Individual review' : isAT ? (currentPersona==='nomad'?'Route dependent':'€'+at.means) : isME ? (currentPersona==='nomad'?'Prior-year earnings':'Means of support and property evidence') : currentPersona === 'nomad'
@@ -1596,7 +1596,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       </span>
                     </div>
                     <div className="pt-2.5 border-t border-teal-200/60 text-xs text-slate-700 leading-relaxed">
-                      <strong className="text-indigo-950">{(isME||isAT)?'Application guidance':'2026 Statutory Audit Note:'}</strong>{' '}
+                      <strong className="text-indigo-950">{country.id==='portugal'?'Visa figures reviewed 2 Jan 2027':(isME||isAT)?'Application guidance':'2026 Statutory Audit Note:'}</strong>{' '}
                       {isAT?'A quota slot, financial evidence and insurance are separate checks. Confirm the correct title with the Austrian authority before filing.':freshness.latestRegulatoryHighlight}
                     </div>
                   </div>

@@ -784,7 +784,7 @@ function buildGeneralQuestionPool(
     category: 'visa',
     categoryLabel: 'Visa Rules',
     format: 'multiple-choice',
-    prompt: `Which European haven dropped residential real estate from its Golden Visa program, pushing most retirees to the €920/mo D7 passive income track?`,
+    prompt: `Which European haven dropped residential real estate from its Golden Visa program, pushing most retirees to the D7 independent-income route?`,
     options: shuffleArray([
       { id: 'portugal', label: 'Portugal', flag: '🇵🇹', countryCode: 'PT' },
       { id: 'greece', label: 'Greece', flag: '🇬🇷', countryCode: 'GR' },

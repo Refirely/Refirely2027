@@ -393,7 +393,7 @@ export const FireCalculatorGuideSection: React.FC<FireCalculatorGuideSectionProp
               </dl>
             </div>
             <p className="rounded-xl bg-white/90 px-3 py-2 text-xs font-semibold text-indigo-950 border border-indigo-200/70">
-              Result: Core target drops by <strong>{fmtUsd(ex2HomeFire4 - ex2TargetFire4)}</strong> ({ex2SavingsPct}% lower). Note: Portugal&rsquo;s D7 baseline is EUR 920/mo for the first applicant (plus dependents), and spending 183+ days/yr can trigger tax residency.
+              Result: Core target drops by <strong>{fmtUsd(ex2HomeFire4 - ex2TargetFire4)}</strong> ({ex2SavingsPct}% lower). Note: Portugal&rsquo;s D7 reference is €970/month for one adult from January 2027. Check household requirements separately. More than 183 days in a relevant 12-month period or a habitual home can trigger tax residence.
             </p>
           </article>
 

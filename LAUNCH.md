@@ -684,3 +684,6 @@ Private revision 1 verified, sales off. Baseline 00019e768c89e8d2. Review six ap
 Inventory 53257818624 superseded by successful gallery release 53259240710. Keep the gallery intact. Verified 255 sitemap topics across 51 countries. Same combined 182-asset build as four-width test. Refresh inventory against 4826b32fbc84d54e.
 
 Inventory 53260790561 confirmed the Switzerland baseline with 1494 app entries, 26 standalone and one different entry. Verify 28 new assets before publication.
+
+### Portugal v1.1 Explore · 2 January 2027
+Read-only inventory request on published 0c8e00a9237fd1a9 (run 53265317895). Reproduced the 182-asset parent exactly. Portugal D7 and D8 references, source notes, SNS clarification, CIG call and SMS separation, comparison and FIRE guidance. Remove the shortlist grid only from the 15 Overview cards. Preserved the guide and links in 45 private comparisons. Keep pricing, checkout and paid files unchanged. Restore the verified parent if production checks fail. No publication from this inventory.

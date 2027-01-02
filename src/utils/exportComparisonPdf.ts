@@ -162,7 +162,7 @@ export function getCountryComparisonMetrics(country: Country): CountryComparison
     : country.visa.pathwayToPR;
 
   const visaIncomeDisplay = country.id==="switzerland"?"Individual assessment":country.id==="austria"?"EUR "+at.means+" monthly, single":local ? me.floor : country.id==='ireland'?'Stamp 0: EUR 50,000 per person yearly + reserve':six[country.id]?.visa || (isPortugal
-    ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo floor (EUR 920 baseline; consulates may require higher buffers)`
+    ? `~$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo D7 example (EUR 970). Check evidence locally.`
     : `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`);
 
   const topHubsSummary =

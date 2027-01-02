@@ -70,9 +70,9 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
     coworkingDensity: 'World-Class Nomad Hub',
     topNomadCities: ['Lisbon (Santos / Cais do Sodré)', 'Porto (Cedofeita / Bonfim)', 'Ericeira (Surf & Remote)', 'Madeira (Ponta do Sol Nomad Village)'],
     remoteWorkVisaName: 'D8 Digital Nomad Temporary Stay Visa',
-    remoteWorkVisaIncomeUSD: 3680, // 4x Portuguese minimum wage (~€3,480–€3,680/mo)
+    remoteWorkVisaIncomeUSD: 4107,
     remoteWorkVisaStay: '1 Year (Temporary Stay) or 2-Year D8 Residency Card',
-    remoteWorkVisaDetails: 'Tailored for remote employees and contractors of foreign companies. The 2-year D8 Residence Permit leads to Permanent Residency after 5 years and Citizenship after 7 years (EU/CPLP) or 10 years (non-EU) under the 2026 Organic Law.',
+    remoteWorkVisaDetails: 'D8 remote work requires average monthly earnings of at least €3,880 (4 × €970, about US$4,107) over the three months before applying. For example, €3,700 + €3,900 + €4,040 averages €3,880. Document work for employers or clients outside Portugal and fiscal residence. Savings alone do not establish earnings. Choose temporary stay or residence before filing. Confirm renewal and any later settlement or citizenship conditions independently.',
     creatorVibe: 'Europe’s primary nomad crossroads. Massive international tech diaspora, coastal surf hubs, weekly English-language founder meetups, and dedicated digital nomad villages in Madeira.',
     cafeWorkCulture: 'Widely Welcomed',
     powerAndBackupStability: 'Extremely Reliable (99.9%)',

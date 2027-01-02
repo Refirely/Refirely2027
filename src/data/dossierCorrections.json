@@ -1108,11 +1108,11 @@
     "cards": [
       {
         "title": "The right route",
-        "text": "The D7 file should demonstrate recurring independent resources. At a EUR 920 monthly reference, a second adult adds EUR 460 and a child EUR 276. That household reaches EUR 1,656 per month or EUR 19,872 annually."
+        "text": "For a D7 household illustration, start with €970, add €485 for a second adult and €291 for a dependent child. This gives €1,746 monthly or €20,952 over 12 months. The New Delhi checklist asks for at least 12 months of resources and six months of bank statements. Check possible reductions with your mission."
       },
       {
         "title": "Financial evidence",
-        "text": "For D8 remote work, four times that same unit gives EUR 3,680 a month. Document the preceding three months of earnings and foreign engagement. Savings alone do not describe an ongoing remote job."
+        "text": "D8 remote work requires average monthly earnings of at least €3,880 (4 × €970, about US$4,107) over the three months before applying. For example, €3,700 + €3,900 + €4,040 averages €3,880. Document work for employers or clients outside Portugal and fiscal residence. Savings alone do not establish earnings."
       },
       {
         "title": "Preparing the file",
@@ -1123,22 +1123,13 @@
         "text": "After approval, check the entry window and AIMA appointment details. Bring current address and resources evidence to the residence application. Track the residence card’s validity separately from the entry visa."
       }
     ],
-    "refs": [
-      {
-        "label": "Route guidance",
-        "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/CHECKLIST-FOR-DR-New.pdf"
-      },
-      {
-        "label": "Related rules",
-        "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/checklist_for_d7_new.pdf"
-      }
-    ],
+    "refs": [{"label": "Route guidance", "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/CHECKLIST-FOR-DR-New.pdf"}, {"label": "Related rules", "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/checklist_for_d7_new.pdf"}, {"label": "2027 wage", "url": "https://portugal.gov.pt/gc25/governo/comunicados-do-conselho-de-ministros/comunicado-do-conselho-de-ministros-de-16-de-dezembro-de-2026"}, {"label": "D8 residence", "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/d-residence-visa-digital-nomads.pdf"}, {"label": "Temporary stay", "url": "https://www.vfsglobal.com/one-pager/portugal/india/english/pdf/Portugal-ER-Checklist.pdf"}, {"label": "ECB rates", "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"}],
     "tax": "More than 183 days in the relevant twelve-month window or a home indicating habitual residence may trigger residence. Note when a rental became available for normal occupation.",
-    "care": "Porto · Ask which care is covered after registration and which visits still need private payment. For a chronic condition, obtain costs for both a specialist review and repeat prescriptions.",
+    "care": "An SNS user number alone does not guarantee that the public health service will cover your costs. Porto · Ask which care is covered after registration and which visits still need private payment. For a chronic condition, obtain costs for both a specialist review and repeat prescriptions.",
     "cost": "USD 1,412 per person per month in 2024. This national average divides household and non-profit consumption by population and twelve. It includes imputed costs and cannot predict furnished rent.",
     "share": 29.3,
     "name": "Portugal",
-    "sources": [
+    "sources": [{"label": "SNS registration", "url": "https://www.gov.pt/servicos/pedir-o-numero-de-utente-do-sns"},{"label": "IRS Article 16", "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/Pages/irs16.aspx"},
       {
         "label": "Tax residence",
         "url": "https://taxsummaries.pwc.com/portugal/individual/residence"

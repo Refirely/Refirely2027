@@ -1056,11 +1056,11 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          {m.country.id==='switzerland'?'Individual assessment':m.country.id==='austria'?'€'+at.means+' per month · single':m.country.id==='montenegro'?me.floor:m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
+                          {m.country.id==='portugal'?'D7 reference €970 · D8 average €3,880':m.country.id==='switzerland'?'Individual assessment':m.country.id==='austria'?'€'+at.means+' per month · single':m.country.id==='montenegro'?me.floor:m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">
-                            EUR 920 floor; consulates may require higher buffers
+                            D7 is a planning reference. D8 uses the preceding three months of earnings.
                           </span>
                         )}
                       </td>
