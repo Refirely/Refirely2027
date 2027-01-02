@@ -63,7 +63,8 @@ def expand(spec,original,assets,changes,fetch):
     for path,expected in spec['liveEntries'].items():
         require(path in original and path.startswith('/assets/') and digest(fetch(path))==expected,'Entry drift')
     additions=assets.keys()-original.keys()
-    require(len(additions)==28,'Asset count changed')
+    require(len(additions)==39,'Asset count changed')
+    require(inv.fingerprint({k:digest(assets[k]) for k in additions})=='636e7ab9e9473f90e6135f555d594c6ed84857810a20b37ddf5d7871626607f0','Unreviewed asset set')
     for p in assets.keys()-additions:
         require(fetch(p)==assets[p],'Immutable collision '+p)
     out.update({p:assets[p] for p in additions})
