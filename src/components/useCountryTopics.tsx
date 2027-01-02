@@ -24,6 +24,7 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
   useEffect(()=>{
     if(!enabled)return
     const sync=(event?:PopStateEvent)=>{
+      if(event && (location.pathname===base || current())) window.dispatchEvent(new Event('rf-measurement'))
       const state=event?.state
       apply(current(),state?.countryId===id ? state.countryPanel || 'overview' : 'overview')
     }
@@ -39,6 +40,7 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
     if(path!==location.pathname) history.pushState(state,'',path+location.search)
     else history.replaceState(state,'')
     apply(k,tab)
+    window.dispatchEvent(new Event('rf-measurement'))
   }
   return {enabled,key,change,tab:key ? tabs[key] : panel,label:key&&labels[key],
     section:row&&<div dangerouslySetInnerHTML={{__html:row[2]}}/>,

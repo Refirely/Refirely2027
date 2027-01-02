@@ -647,3 +647,6 @@ Admin revision 2 enabled at 138 pages with Albania pricing. Both public PDFs mat
 
 ### Austria Explore · 2 January 2027 · inventory verification only
 Owner approved the revised Explore content, comparisons and calculators. Baseline 2e15e05c06bca057 confirmed against protected run 53181831485, matching clean source build and five live entry hashes. Check current Hosting inventory before any publication. No commerce, commercial PDF, account, consent or analytics release.
+
+### Jan 2 · Measurement inventory only
+Austria publication verified e726cc3c372c178e. Restore pending consent work with ad parameters and country topic navigation. Keep analytics opt-in. Synthetic purchase and consent tests plus 18 release tests passed. Check both planning aliases before publication.

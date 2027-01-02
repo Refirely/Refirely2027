@@ -60,7 +60,12 @@ def prepare(spec):
     require(re.fullmatch(api.site + r'/versions/[a-zA-Z0-9_-]+', spec['baseline']), 'Invalid version')
     if spec.get('scope')=='access-source':
         import access_shell
-        return access_shell.preview(spec,cb.assets(Path('dist-country')))
+        reviewed=access_shell.preview(spec,cb.assets(Path('dist-country')))
+        if 'planning' in spec:
+            entries=spec['planning']
+            require(len(entries)==3 and {e['path'] for e in entries}=={'/plan/'+k+'.html' for k in ('thailand','malaysia','portugal')},'Planning scope')
+            reviewed.update(prepare(dict(mode=spec['mode'],baseline=spec['baseline'],changes=entries)))
+        return reviewed
     if spec.get('scope') in ('shared-review','access-review'):
         require(spec['mode']=='verify' and spec['changes']==[], 'Shared entry review is read only')
         assets = cb.assets(Path('dist-country'))

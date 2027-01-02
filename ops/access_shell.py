@@ -5,7 +5,7 @@ script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
 deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-CxGxoBTp.css" onload="this.media='all'">"""
-new_js=b'/assets/index-DA22xxFD.js'
+new_js=b'/assets/index-BCW_j6j-.js'
 new_css=b"/assets/index-CxGxoBTp.css"
 
 def prepare(path,data,expected):
@@ -51,6 +51,14 @@ def expand(spec,original,assets,changes,fetch):
         if kind=='standalone':continue
         require(kind=='app' or p=='/index.html','Unexpected page '+p)
         out[p]=prepare(p,contents[sha],expected)
+    for e in spec.get('planning',[]):
+        p=e['path']
+        alias=p[:-5]+'/index.html'
+        require(p in inventory and alias in inventory and original[p]==original[alias], 'Planning pair changed '+p)
+        for entry in (p,alias):
+            require(inventory[entry][1:]==('standalone', e['before']), 'Unexpected landing file '+entry)
+            require(digest(changes[p])==e['after'], 'Planning output drift')
+            out[entry]=changes[p]
     require(all(out.get(p)==data for p,data in changes.items()),'Preview mismatch')
     for path,expected in spec['liveEntries'].items():
         require(path in original and path.startswith('/assets/') and digest(fetch(path))==expected,'Entry drift')
@@ -59,7 +67,7 @@ def expand(spec,original,assets,changes,fetch):
     for p in assets.keys()-additions:
         require(fetch(p)==assets[p],'Immutable collision '+p)
     out.update({p:assets[p] for p in additions})
-    print('Verified',len(out),'changes. Preserved 26 standalone files.',flush=True)
+    print('Verified',len(out),'changes. Verified standalone scope.',flush=True)
     return out,additions
 
 def verify_live(planned,fetch):

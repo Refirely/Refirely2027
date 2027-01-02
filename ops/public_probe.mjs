@@ -152,7 +152,32 @@ if(sourceMode){
 }
 const b=await chromium.launch({channel:'chrome'})
 try{
- for(const {path} of sourceSpec.changes.filter(x=>/^\/plan\/(thailand|malaysia|portugal)\.html$/.test(x.path)&&JSON.stringify(x).includes("function apply(choice)"))){
+ if(sourceSpec.planning){
+  for(const [width,choice] of [[390,'Analytics only'],[1366,'Analytics + ads']]){
+   const page=await b.newPage({serviceWorkers:'block',viewport:{width,height:840}})
+   await page.route('**/*',r=>{
+    const u=new URL(r.request().url())
+    if(u.origin!=='https://refirely.com'||r.request().method()!=='GET')return r.abort()
+    if(r.request().resourceType()==='document'){
+     return process.env.OVERLAY?r.fulfill({path:process.env.OVERLAY+'/dossiers.html'}):r.continue({url:u.origin+u.pathname})
+    }
+    if(!['script','stylesheet'].includes(r.request().resourceType()))return r.abort()
+    if(process.env.OVERLAY&&Object.hasOwn(sourceSpec.buildHashes,u.pathname))return r.fulfill({path:process.env.OVERLAY+u.pathname})
+    return r.continue()
+   })
+   await page.goto('https://refirely.com/dossiers?utm_source=google&utm_medium=cpc&gclid=sample123&email=private',{waitUntil:'domcontentloaded'})
+   await page.getByRole('button',{name:choice,exact:true}).first().click({timeout:18000})
+   await page.waitForFunction(()=>window.dataLayer.some(e=>e[1]==='page_view'),null,{timeout:5500})
+   const data=await page.evaluate(()=>window.dataLayer.map(e=>Array.from(e)))
+   assert.equal(data[0][1],'default')
+   assert.equal(data[1][1],'update')
+   const location=data.find(e=>e[1]==='page_view')[2].page_location
+   assert(location.includes('utm_source=google')&&!location.includes('private'))
+   assert.equal(location.includes('gclid='),width===1366)
+   await page.close()
+  }
+ }
+ for(const {path} of (sourceSpec.planning||sourceSpec.changes).filter(x=>/^\/plan\/(thailand|malaysia|portugal)\.html$/.test(x.path)&&JSON.stringify(x).includes("function apply(choice)"))){
   for(const choice of ['Decline','Analytics only','Analytics + ads']){
    const page=await b.newPage({serviceWorkers:'block',viewport:{width:choice==='Decline'?1366:390,height:840}})
    const url='https://refirely.com'+path.slice(0,-5)+'?utm_source=google&gclid=sample123&email=private'

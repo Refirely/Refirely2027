@@ -725,7 +725,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return;
     }
     // Keep campaign attribution and the sample anchor when hydrating the same route.
-    if (targetUrl === window.location.pathname && (window.location.hash === "#inside-guide" || currentParams.has("utm_campaign"))) return;
+    if (targetUrl === window.location.pathname && (window.location.hash === "#inside-guide" || ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','gbraid','wbraid'].some(k=>currentParams.has(k)))) return;
     if (currentFull !== targetUrl) {
       try {
         const isLegacyQueryRedirect =
