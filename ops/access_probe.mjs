@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
 const request=JSON.parse(readFileSync('ops/public-update/request.json','utf8'))
 const activation=request.scope==='access-source'
-const swiss=activation && request.review.startsWith('Switzerland Explore')
+const hero=request.review.startsWith('Country hero cleanup')
+const swiss=hero || (activation && request.review.startsWith('Switzerland Explore'))
 const browser=await chromium.launch(process.env.LOCAL_FIXTURES ? {executablePath:'/usr/bin/chromium'} : {channel:'chrome'})
 try{
  for(const width of [320,390,768,1366]){
@@ -39,13 +40,26 @@ try{
    await card.getByRole('button',{name:'Back',exact:true}).click()
    await number.waitFor()
   }
+  if(hero){
+   await p.goto('https://refirely.com/country/switzerland',{waitUntil:'domcontentloaded'})
+   const cost=p.getByRole('link',{name:'Budget',exact:true}).first()
+   await cost.waitFor()
+   assert.equal(await p.locator('nav[aria-label="Country topics"]').count(),0)
+   for(const slug of ['visas','cost-of-living','healthcare','retirement','digital-nomad']){
+    assert.equal(await p.locator('a[href="/country/switzerland/'+slug+'"]:visible').count(),1)
+   }
+   await cost.press('Enter')
+   await p.locator('[data-country-topic="cost-of-living"]').first().waitFor({state:'attached'})
+   await p.goBack()
+   await p.waitForURL('https://refirely.com/country/switzerland')
+  }
   if(swiss && width===1366){
    await p.goto('https://refirely.com/country/switzerland',{waitUntil:'domcontentloaded'})
    const tab=async name=>p.getByRole('button',{name,exact:true}).first().press('Enter')
    await tab('Emergency Help')
    await p.locator('a[href="tel:145"]').first().waitFor()
    for(const n of ['117','144','118','112','145']) assert(await p.locator('a[href="tel:'+n+'"]').count()>0)
-   await tab('Budget')
+   await p.getByRole('link',{name:'Budget',exact:true}).first().press('Enter')
    await p.getByText(/40,650/).first().waitFor()
    await tab('Couple (2 Adults)')
    await p.getByText(/59,782/).first().waitFor()

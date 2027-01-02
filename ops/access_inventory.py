@@ -7,7 +7,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 origin='https://refirely.com'
-old_js=b'/assets/index-C35rZeZW.js'
+old_js=b'/assets/index-CrDXyc-2.js'
 old_css=b'/assets/index-MVbWPkNs.css'
 tags=re.compile(rb'<(?:script|link)\b[^>]*?\b(?:src|href)=["\x27](/assets/index-[\w-]+\.(?:js|css))["\x27][^>]*>',re.I)
 def digest(data):return hashlib.sha256(data).hexdigest()

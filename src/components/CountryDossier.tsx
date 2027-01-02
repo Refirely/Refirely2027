@@ -200,6 +200,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
     | 'community'
     | 'customised'
   const topic = useCountryTopics(country.id,setCurrentPersona)
+  const Lens = topic.enabled ? 'a' : 'button'
+  function handleNavigation(event: React.MouseEvent<HTMLElement>) {
+    if (event.currentTarget.tagName !== 'A') return true
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return false
+    event.preventDefault()
+    return true
+  }
   const [localTab,selectTab] = useState<Tab>('overview')
   const activeTab = topic.enabled ? topic.tab as Tab : localTab
   const setActiveTab = (tab:Tab) => topic.enabled ? topic.change(tab) : selectTab(tab)
@@ -421,9 +428,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
               Dossier Lens:
             </span>
             <div className="inline-flex items-center p-1 bg-slate-100 rounded-2xl border border-slate-200/90 shadow-inner">
-              <button
-                onClick={() => {
-                  if(activeTab==='overview')topic.change('overview','retirement');
+              <Lens {...topic.link('retirement')}
+                onClick={(event: React.MouseEvent<HTMLElement>) => {
+                  if (!handleNavigation(event)) return
+                  if(activeTab==='overview') topic.change('overview','retirement');
                   setCurrentPersona('retiree');
                   trackAnalyticsEvent('persona_switched', { persona: 'retiree', interaction_location: 'dossier_sticky' });
                 }}
@@ -434,10 +442,11 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                 }`}
               >
                 <span>🌿 Early Retirement View</span>
-              </button>
-              <button
-                onClick={() => {
-                  if(activeTab==='overview')topic.change('overview','digital-nomad');
+              </Lens>
+              <Lens {...topic.link('digital-nomad')}
+                onClick={(event: React.MouseEvent<HTMLElement>) => {
+                  if (!handleNavigation(event)) return
+                  if(activeTab==='overview') topic.change('overview','digital-nomad');
                   setCurrentPersona('nomad');
                   trackAnalyticsEvent('persona_switched', { persona: 'nomad', interaction_location: 'dossier_sticky' });
                 }}
@@ -448,7 +457,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                 }`}
               >
                 <span>⚡ Nomad & Remote Work View</span>
-              </button>
+              </Lens>
             </div>
           </div>
 
@@ -577,7 +586,6 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       ? `Remote work plan with furnished housing ($${nomadProfile.monthlyNomadBurnUSD.toLocaleString()}/mo), and remote visa pathways for foreign creators and telecommuters.`
                       : country.tagline}
                   </p>
-                  {topic.nav}
                 </div>
 
                 {/* Quick KPI Strip - Dynamic Dual-Persona Metric Cards */}
@@ -722,13 +730,16 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
             ].map(tab => {
               const isActive =
                 activeTab === tab.id || (tab.id === 'community' && activeTab === 'cities');
+              const target = topic.tabKey(tab.id)
+              const TabControl = topic.enabled && target ? motion.a : motion.button
               return (
-                <motion.button
+                <TabControl {...topic.link(target)}
                   key={tab.id}
                   title={tab.title}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.96 }}
-                  onClick={() => {
+                  onClick={(event: React.MouseEvent<HTMLElement>) => {
+                    if (!handleNavigation(event)) return
                     setActiveTab(tab.id as typeof activeTab);
                     trackAnalyticsEvent('dossier_tab_select', {
                       country_id: country.id,
@@ -751,7 +762,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
-                </motion.button>
+                </TabControl>
               );
             })}
           </div>

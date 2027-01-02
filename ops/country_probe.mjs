@@ -144,12 +144,13 @@ try{
   }
   await go('/country/slovenia/visas')
   await p.locator('[data-country-topic="visas"]').waitFor()
-  assert.equal(await p.locator('nav[aria-label="Country topics"] a').count(),5)
-  // A full document reload destroys this handle even if it returns to the same URL.
-  const topicsNav=p.locator('nav[aria-label="Country topics"]')
+  assert.equal(await p.locator('nav[aria-label="Country topics"]').count(),0)
+  const topicsNav=p.locator('a[href="/country/slovenia/healthcare"]').first()
+  // A full reload would detach the original Healthcare control.
   const originalNav=await topicsNav.elementHandle()
   for(const topic of ['healthcare','retirement','digital-nomad','cost-of-living','visas']){
-    await topicsNav.locator('a[href$="/'+topic+'"]').click()
+    if(topic==='retirement')await button('Overview').click()
+    await p.locator('a[href="/country/slovenia/'+topic+'"]').first().click()
     await p.locator('[data-country-topic="'+topic+'"]').waitFor()
     await p.waitForFunction(url=>location.href===url && document.querySelector('#canonical-link')?.href===url,origin+'/country/slovenia/'+topic)
     assert(await originalNav.evaluate(el=>el.isConnected))

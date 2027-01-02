@@ -679,3 +679,6 @@ Owner authorized a combined release after read-only Hosting inventory 5325171263
 
 ### Switzerland v1.0 • store artwork inventory
 Private revision 1 verified, sales off. Baseline 00019e768c89e8d2. Review six approved samples, landscape cover and compact card before activating checkout. No private PDF in Hosting.
+
+### Country hero cleanup after Swiss gallery publication
+Inventory 53257818624 superseded by successful gallery release 53259240710. Keep the gallery intact. Verified 255 sitemap topics across 51 countries. Same combined 182-asset build as four-width test. Refresh inventory against 4826b32fbc84d54e.

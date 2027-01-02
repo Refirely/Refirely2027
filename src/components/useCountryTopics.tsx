@@ -32,9 +32,16 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
     addEventListener('popstate',sync)
     return ()=>removeEventListener('popstate',sync)
   },[id])
+  function tabKey(tab:string){
+    return keys.find(x=>tab!=='overview'&&tabs[x]===tab)
+  }
+  function link(target?:Key){
+    if(!enabled || !target) return {}
+    return {href:base+'/'+target,'aria-current':key===target?'page' as const:undefined}
+  }
   function change(tab:string, target?:Key){
     if(!enabled)return
-    const k=target||keys.find(x=>tab!=='overview'&&tabs[x]===tab)
+    const k=target||tabKey(tab)
     const path=base+(k?'/'+k:'')
     const state={...history.state,view:'country-detail',countryId:id,countryPanel:tab}
     if(path!==location.pathname) history.pushState(state,'',path+location.search)
@@ -44,10 +51,5 @@ export function useCountryTopics(id:string, persona:(value:'nomad'|'retiree')=>v
   }
   return {enabled,key,change,tab:key ? tabs[key] : panel,label:key&&labels[key],
     section:row&&<div dangerouslySetInnerHTML={{__html:row[2]}}/>,
-    nav:enabled&&<nav aria-label="Country topics" className="flex flex-wrap gap-2 my-4">{keys.map(k=><a key={k} aria-current={key===k?'page':undefined}
-      onClick={event=>{
-        if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
-        event.preventDefault()
-        change(tabs[k],k)
-      }} href={base+'/'+k} className="inline-flex min-h-11 items-center rounded-xl px-3 py-2.5 text-sm font-bold bg-indigo-50 text-indigo-800">{labels[k]}</a>)}</nav>}
+    link, tabKey}
 }
