@@ -1,7 +1,9 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {existsSync,readFileSync} from 'node:fs'
-const activation=JSON.parse(readFileSync('ops/public-update/request.json','utf8')).scope==='access-source'
+const request=JSON.parse(readFileSync('ops/public-update/request.json','utf8'))
+const activation=request.scope==='access-source'
+const swiss=activation && request.review.startsWith('Switzerland Explore')
 const browser=await chromium.launch(process.env.LOCAL_FIXTURES ? {executablePath:'/usr/bin/chromium'} : {channel:'chrome'})
 try{
  for(const width of [320,390,768,1366]){
@@ -12,7 +14,7 @@ try{
    const req=r.request(),u=new URL(req.url())
    if(req.method()!=='GET'||u.origin!=='https://refirely.com')return r.abort()
    if(activation&&!process.env.OVERLAY)return r.continue()
-   if(activation&&req.resourceType()==='document')return r.fulfill({path:process.env.OVERLAY+(u.pathname==='/'?'/index':u.pathname)+'.html'})
+   if(activation&&req.resourceType()==='document')return r.fulfill({path:process.env.OVERLAY+(u.pathname==='/'||(swiss&&u.pathname==='/country/switzerland')?'/index':u.pathname)+'.html'})
    if(req.resourceType()==='document')return r.fulfill({path:'dist-country/index.html'})
    if(/^\/assets\/[\w.-]+$/.test(u.pathname)&&existsSync('dist-country'+u.pathname))return r.fulfill({path:'dist-country'+u.pathname})
    if(!process.env.LOCAL_FIXTURES && ['image','font'].includes(req.resourceType()))return r.continue()
@@ -36,6 +38,21 @@ try{
    await card.locator('a[href^="mailto:"]').waitFor()
    await card.getByRole('button',{name:'Back',exact:true}).click()
    await number.waitFor()
+  }
+  if(swiss && width===1366){
+   await p.goto('https://refirely.com/country/switzerland',{waitUntil:'domcontentloaded'})
+   const tab=async name=>p.getByRole('button',{name,exact:true}).first().press('Enter')
+   await tab('Emergency Help')
+   await p.locator('a[href="tel:145"]').first().waitFor()
+   for(const n of ['117','144','118','112','145']) assert(await p.locator('a[href="tel:'+n+'"]').count()>0)
+   await tab('Budget')
+   await p.getByText(/40,650/).first().waitFor()
+   await tab('Couple (2 Adults)')
+   await p.getByText(/59,782/).first().waitFor()
+   await tab('Food & Dining')
+   await p.locator('[data-food-filter="Fondue"]').first().waitFor()
+   assert.equal(await p.locator('a[href*="Menukarte"]:visible').count(),10)
+   console.log('Swiss emergency lines, household totals and menu passed')
   }
   assert.deepEqual(errors,[])
   await p.close()

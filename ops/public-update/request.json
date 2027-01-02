@@ -1,6 +1,6 @@
 {
   "mode": "verify",
-  "review": "Switzerland Explore, comparison and budget updates with admin overview numbering",
+  "review": "Switzerland Explore, comparison and budget updates with admin overview numbering and 40 new immutable assets",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/aef5d574401ce554",
   "changes": [
