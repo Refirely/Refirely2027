@@ -1,3 +1,5 @@
+import {SwissEvidence} from './SwissEvidence'
+import {swissRoutes} from '../data/swissRoutes'
 import {austriaRoutes} from '../data/atRoutes'
 import {AustriaEvidence} from './AustriaEvidence'
 import {meRoutes} from '../data/meRoutes'
@@ -89,7 +91,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
     },
   ];
 
-  const shortVisas = country.id==='austria'?austriaRoutes():['austria','montenegro'].includes(country.id)?meRoutes():initialVisas
+  const shortVisas = country.id==='switzerland'?swissRoutes():country.id==='austria'?austriaRoutes():['switzerland','austria','montenegro'].includes(country.id)?meRoutes():initialVisas
   const categories = [
     'All',
     'Tourist & Scouting Stay',
@@ -139,7 +141,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
                 Short-Stay, Trial &amp; Alternative Visa Pathways for {country.name}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5 max-w-3xl leading-relaxed">
-                Not ready to commit to the formal <strong>{country.visa.retirementVisaName}</strong>? Explore flexible 60–180 day tourist entries, digital nomad remote permits, and 1-year visitor visas to "test drive" living in {country.name} first.
+                {country.id==='switzerland'?'Choose the route that matches your work and residence plans. Confirm the decision with the canton before committing to a stay.':<>Not ready to commit to the formal <strong>{country.visa.retirementVisaName}</strong>? Explore flexible 60–180 day tourist entries, digital nomad remote permits, and 1-year visitor visas to "test drive" living in {country.name} first.</>}
               </p>
             </div>
           </div>
@@ -154,13 +156,14 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             {country.visa.retirementVisaName}
           </span>
           <span className="text-[11px] text-teal-800 font-mono font-bold mt-0.5 block">
-            {['austria','montenegro'].includes(country.id)?'By route':<>{six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`)} · Tier{' '}
+            {['switzerland','austria','montenegro'].includes(country.id)?'By route':<>{six[country.id]?.visa ?? (country.id==='malaysia'?'Capital by tier':`Min. $${country.visa.minimumIncomeUSD.toLocaleString()}/mo`)} · Tier{' '}
             {country.visa.difficultyRating}/5</>}
           </span>
         </div>
       </div>
 
-      {country.id==='austria' && <AustriaEvidence ids={[5]}/>}
+      {country.id==='switzerland' && <SwissEvidence ids={["CH-02-02"]}/>}
+{country.id==='austria' && <AustriaEvidence ids={[5]}/>}
       {/* Decision-Aid Banner: Short Visa vs. Full Retirement Visa */}
       <div className="p-5 rounded-2xl bg-gradient-to-r from-teal-50/80 via-indigo-50/50 to-amber-50/70 border border-teal-200/80 text-xs text-slate-700 space-y-3">
         <div className="flex items-center gap-2 font-extrabold text-indigo-950">
@@ -172,21 +175,21 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-teal-400 to-emerald-500" />
             <strong className="text-teal-950 block mb-0.5">{country.id==='austria'?'Winter scouting:':'Winter Snowbirding (2–6 Mos):'}</strong>
             <span>
-              {['austria','malaysia','colombia','greece'].includes(country.id)?'Check visa eligibility, permitted days and tax ties before planning repeat visits.':<>Use Tourist Waivers or e-Visas. Avoids local tax residency and requires zero Apostille police certificates.</>}
+              {['switzerland','austria','malaysia','colombia','greece'].includes(country.id)?'Check visa eligibility, permitted days and tax ties before planning repeat visits.':<>Use Tourist Waivers or e-Visas. Avoids local tax residency and requires zero Apostille police certificates.</>}
             </span>
           </div>
           <div className="relative overflow-hidden p-3 bg-white rounded-xl border border-indigo-200/80 shadow-2xs">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 to-violet-500" />
             <strong className="text-indigo-950 block mb-0.5">Pre-Retirement Remote Work:</strong>
             <span>
-              {['austria','malaysia','colombia','greece'].includes(country.id)?'Confirm employer, client location and work permissions before consulting abroad.':<>Use Digital Nomad Visas (DTV, D8, Estancia). Lets you earn consulting income legally while testing the country.</>}
+              {['switzerland','austria','malaysia','colombia','greece'].includes(country.id)?'Confirm employer, client location and work permissions before consulting abroad.':<>Use Digital Nomad Visas (DTV, D8, Estancia). Lets you earn consulting income legally while testing the country.</>}
             </span>
           </div>
           <div className="relative overflow-hidden p-3 bg-white rounded-xl border border-amber-200/80 shadow-2xs">
             <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-amber-400 to-orange-500" />
             <strong className="text-amber-950 block mb-0.5">Scouting &amp; Bank Accounts:</strong>
             <span>
-              {['austria','malaysia','colombia','greece'].includes(country.id)?'Check whether a residence application must be made abroad before you sign a lease.':<>Enter on short stay to lease an apartment, register a local tax number (NIF/NIE), and complete paperwork.</>}
+              {['switzerland','austria','malaysia','colombia','greece'].includes(country.id)?'Check whether a residence application must be made abroad before you sign a lease.':<>Enter on short stay to lease an apartment, register a local tax number (NIF/NIE), and complete paperwork.</>}
             </span>
           </div>
         </div>
@@ -208,7 +211,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
                   : 'bg-slate-100 text-slate-600 hover:text-indigo-950 hover:bg-indigo-50/70'
               }`}
             >
-              {country.id==='austria' && cat==='Temporary Visitor (VLS)'?'Longer residence':country.id==='montenegro' && cat==='Temporary Visitor (VLS)'?'Property residence':cat}
+              {['switzerland','austria'].includes(country.id) && cat==='Temporary Visitor (VLS)'?'Longer residence':country.id==='montenegro' && cat==='Temporary Visitor (VLS)'?'Property residence':cat}
             </motion.button>
           ))}
         </div>
@@ -248,7 +251,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
                   <span
                     className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${theme.badge}`}
                   >
-                    {country.id==='austria' && visa.category==='Temporary Visitor (VLS)'?'Longer residence':country.id==='montenegro' && visa.category==='Temporary Visitor (VLS)'?'Property residence':visa.category}
+                    {['switzerland','austria'].includes(country.id) && visa.category==='Temporary Visitor (VLS)'?'Longer residence':country.id==='montenegro' && visa.category==='Temporary Visitor (VLS)'?'Property residence':visa.category}
                   </span>
                   <span className="text-xs font-mono tabular-nums text-slate-600 font-bold">
                     {visa.estimatedCost}
@@ -365,7 +368,7 @@ export const ShortTermVisaOptions: React.FC<ShortTermVisaOptionsProps> = ({ coun
       <div className="p-4 bg-gradient-to-r from-slate-50 via-indigo-50/30 to-amber-50/40 border border-indigo-100 rounded-2xl flex items-start gap-2.5 text-xs text-slate-600">
         <Info className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          {['austria','montenegro'].includes(country.id)?'Log each entry and exit by tax year, including scouting trips. A visa expiry date cannot determine tax residence. See Finances & Tax for the statutory day test and other ties.':<><strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.</>}
+          {['switzerland','austria','montenegro'].includes(country.id)?'Log each entry and exit by tax year, including scouting trips. A visa expiry date cannot determine tax residence. See Finances & Tax for the statutory day test and other ties.':<><strong className="text-slate-900">Tax Residency Caution:</strong> In most jurisdictions (including Portugal, Spain, Greece, Italy, and Colombia), residing more than <strong>183 days</strong> in a calendar or 12-month period establishes domestic fiscal tax residency, subjecting your worldwide pension and investment income to local tax brackets. For snowbirds wishing to remain non-resident for tax purposes, keep cumulative stays below 183 days or consult an international expat CPA.</>}
         </p>
       </div>
     </div>

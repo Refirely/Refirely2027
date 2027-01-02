@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import ie from '../data/irelandPlan.json';
 import fiveEditions from './fiveEditions.json'
 import {six,scenario} from './sixReviews'
@@ -451,6 +452,14 @@ export const COUNTRY_SPECIFIC_FAQS: Record<string, PreRetirementFaqItem[]> = {
 export function getFaqsForCountry(country: Country): PreRetirementFaqItem[] {
  if(country.id==='ireland') return ie.tabs.faq.pages.map(([question,answer,action],i)=>({hurdleSeverity:'Moderate',keyAgenciesOrForms:i?['Revenue']:['ISD'],id:'ie-faq-'+i,question,category:i?'tax':'housing',categoryLabel:i?'Pensions and tax':'Residence',shortSummary:answer,detailedAnswer:answer,actionableChecklist:[action],estimatedResolutionTime:'Depends on route'}))
  const value=originalgetFaqsForCountry(country)
+ if(country.id==='switzerland')return value.map(item=>{
+ const q=item.question.toLowerCase()
+ const fact=(id:string)=>ch.cards.find(c=>c.key===id)!.text
+ if(q.includes('tax residency'))return {...item,shortSummary:'Check domicile and days worked from arrival.',detailedAnswer:fact('CH-04-01')+' '+fact('CH-04-03'),actionableChecklist:['Review tax status before relocating.','Document each payment and day of presence.','Check the relevant treaty.']}
+ if(q.includes('bank account'))return {...item,shortSummary:'Check residence and document requirements with your bank.',detailedAnswer:fact('CH-04-04'),actionableChecklist:['Check local account eligibility.','Confirm proof of address and pension evidence.','Check applicable tax forms and authentication.']}
+ if(q.includes('renting'))return {...item,shortSummary:fact('CH-06-02'),detailedAnswer:fact('CH-06-01')}
+ return item
+ })
  if(country.id==='austria'){
  const notes=[
  ['Ask the bank what it accepts for identity, address and tax residence.','A passport, proof of address, source of pension income and tax identification details may be requested. Ask about non-resident access, video identification and fees for incoming transfers.','Prepare statements and a pension decision.','Check tax self-certification for each jurisdiction.','Compare transfer quotes before sending funds.'],

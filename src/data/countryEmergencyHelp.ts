@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import me from '../data/meExplore.json';
 import fiveEditions from '../data/fiveEditions.json'
 import { Country } from '../types';
@@ -10,7 +11,7 @@ export type EnglishOperatorStatus =
   | 'Local Language Primary — Use Tourist Line / Hotel';
 
 export interface EmergencyHelplineItem {
-  service: 'General emergency' | 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Tourist Assistance' | 'Women & Crisis Helpline';
+  service: 'Poison advice' | 'General emergency' | 'Police' | 'Ambulance & Medical ER' | 'Fire Brigade' | 'Tourist Police (English)' | 'Tourist Assistance' | 'Women & Crisis Helpline';
   number: string;
   englishSupport: string;
   notes: string;
@@ -880,6 +881,21 @@ export function getCountryEmergencyHelpProfile(country: Country): CountryEmergen
         {service:'Fire Brigade',number:edition.fire,notes,englishSupport}
       ],
       dialing:{internationalDialCode:edition.code,fromLocalMobile:'Use the short number directly.',fromLocalLandline:'If calling from a hotel, ask reception for an outside line.',fromInternationalRoaming:'If the call fails, ask someone with a local phone to call immediately.',voipAndNoSimWarning:'Use the phone dialler. Do not rely on messaging apps for emergency calls.'}
+    }
+  }
+  if(country.id==='switzerland') {
+    const line=(service:EmergencyHelplineItem['service'],number:number,notes:string)=>({service,number:String(number),englishSupport:'Language availability varies',notes})
+    return {
+      countryId:country.id,countryName:country.name,englishStatus:'Language availability varies',
+      englishOverview:'Give the municipality, exact location, incident, number of people affected and callback number. Ask for language assistance if needed.',
+      helplines:[
+        line('Police',ch.contacts.Police,'Report immediate danger. Ask for a report reference for a stolen passport.'),
+        line('Ambulance & Medical ER',ch.contacts.Ambulance,'Describe breathing and consciousness, injuries and access. Follow dispatch instructions.'),
+        line('Fire Brigade',ch.contacts.Fire,'Call from safety and describe the location and hazards.'),
+        line('General emergency',ch.contacts.Emergency,'Use when unsure which service to call. For routine document assistance contact your consulate.'),
+        line('Poison advice',ch.contacts.Poison,'Keep packaging and exposure details available. In immediate danger call 144.')
+      ],
+      dialing:{internationalDialCode:'+41',fromLocalMobile:'Dial the short number directly in Switzerland. A data-only eSIM may lack voice service.',fromLocalLandline:'Check hotel outside-line rules. Give the full address, entrance and room.',fromInternationalRoaming:'If a call fails, ask someone nearby to call immediately and stay available for a callback.',voipAndNoSimWarning:'Use a phone dialler. Do not rely on messaging apps to reach emergency services.'}
     }
   }
   if(country.id==='austria') return {

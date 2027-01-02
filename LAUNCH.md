@@ -673,3 +673,6 @@ Admin inventory 53248591671 matched cbbdaf2a378ff9a5. Build, release tests, acce
 
 ### Dynamic admin overview count
 Dashboard cleanup release 53250466868 verified on live desktop and narrow layout. Derive badge and ordinal labels from overviewModules. Nine card bodies checked against previous release. Isolated render checks passed for 9, 10 and 8 cards. Build digest and access tests passed. Request inventory against aef5d574401ce554.
+
+### Switzerland Explore and admin numbering • combined verification
+Owner authorized a combined release after read-only Hosting inventory 53251712639 confirmed aef5d574401ce554. Keep the nine-card dynamic admin numbering from 2beb9c6. Preserve the existing commerce and Firebase configuration. Test 14 Explore tabs for both modes at three widths, emergency dial targets, all six food filters, comparisons and spending calculations. Switzerland Master PDF remains on hold. Verify only until this exact build passes the protected checks.

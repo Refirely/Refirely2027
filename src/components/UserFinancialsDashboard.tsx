@@ -240,7 +240,7 @@ export const UserFinancialsDashboard: React.FC = () => {
 
     // Visa qualification comparison
     const visaReq = country.visa.minimumIncomeUSD || 0;
-    const manualVisa = !!six[country.id] && !visaReq;
+    const manualVisa = country.id==="switzerland" || !!six[country.id] && !visaReq;
     const meetsVisaWithSalary = !manualVisa && monthlySalary >= visaReq;
     const meetsVisaWithPassive = !manualVisa && (passiveMonthlyIncome + swrMonthlyIncome) >= visaReq;
     const visaCoveragePct = manualVisa ? 0 : visaReq > 0 ? Math.round((monthlySalary / visaReq) * 100) : 100;

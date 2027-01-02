@@ -1,3 +1,4 @@
+import {SwissEvidence} from './SwissEvidence'
 import {AustriaEvidence} from './AustriaEvidence'
 import { menuRate } from '../data/montenegroMenu'
 import {Evidence} from './MontenegroEvidence'
@@ -237,12 +238,12 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               Famous National Dishes &amp; Where to Taste Them Authentically
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
-               {country.id==='austria'?'Vienna · Figlmüller Wollzeile · 1 January 2027. Prices per menu item. Confirm recipes and allergens.':country.id==='montenegro' ? <>Menu examples checked 1 January 2027. Prices cover the portions shown. Confirm availability and prices before travelling. Vegetarian options include dairy. Ask about rennet, stock and cooking fat. <a className="underline" href="https://www.montenegro.travel/en/explore-montenegro/food-wine/flavors-of-montenegro">Regional food guide</a> · <a className="underline" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml">ECB, 31 December 2026</a> · €1 ≈ US${menuRate}</> : <>Traditional recipes, flavor profiles, average costs, and authentic local eateries.</>}</p>
+               {country.id==='switzerland'?'Swiss Chuchi • Hotel Adler, Zürich • Winter menu • 31 December 2026 ECB exchange rate':country.id==='austria'?'Vienna · Figlmüller Wollzeile · 1 January 2027. Prices per menu item. Confirm recipes and allergens.':country.id==='montenegro' ? <>Menu examples checked 1 January 2027. Prices cover the portions shown. Confirm availability and prices before travelling. Vegetarian options include dairy. Ask about rennet, stock and cooking fat. <a className="underline" href="https://www.montenegro.travel/en/explore-montenegro/food-wine/flavors-of-montenegro">Regional food guide</a> · <a className="underline" href="https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/usd.xml">ECB, 31 December 2026</a> · €1 ≈ US${menuRate}</> : <>Traditional recipes, flavor profiles, average costs, and authentic local eateries.</>}</p>
           </div>
 
           {/* Dish category filters */}
           <div className="flex flex-wrap items-center gap-1.5">
-            {['All', 'Signature Main', 'Street Food / Snack', 'Soup / Stew', country.id==='austria'?'Poultry':'Seafood Delicacy', 'Vegetarian'].map(
+            {(country.id==='switzerland'?['All','Soup','Regional','Alpine','Meat','Fondue']:['All', 'Signature Main', 'Street Food / Snack', 'Soup / Stew', country.id==='austria'?'Poultry':'Seafood Delicacy', 'Vegetarian']).map(
               cat => (
                 <button
                   key={cat} data-food-filter={cat} aria-pressed={dishFilter===cat}
@@ -551,6 +552,7 @@ export const CountryFoodAndGastronomyTab: React.FC<CountryFoodAndGastronomyTabPr
               Eating Out Costs, Groceries &amp; Interactive Monthly Dining Budget
             </h3>
 {country.id==='montenegro' && <Evidence ids={[24]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-07-02"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[24]}/> }
             <p className="text-xs text-slate-500 mt-0.5">
               How costly or cheap is dining out in {country.name}?

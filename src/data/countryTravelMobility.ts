@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import {six,scenario} from './sixReviews'
 import { Country, CountryTravelMobility, RetireeActivity } from '../types';
 
@@ -620,6 +621,20 @@ export const BESPOKE_TRAVEL_MOBILITY: Record<string, Partial<CountryTravelMobili
  */
 export function getCountryTravelMobility(country: Country): CountryTravelMobility {
  const value=originalgetCountryTravelMobility(country)
+ if(country.id==='switzerland'){
+
+ Object.assign(value.retireeActivities[0],{title:'Lake walks and mountain paths',description:'Pick a route with an accessible return. Check weather, gradients, seasonal closures and avalanche warnings before entering mountain terrain.'})
+ value.retireeActivities[1].popularLocations='Vevey, Montreux and lakeside market squares'
+ value.domesticTransit.domesticAirAndFerries='Check seasonal boat schedules and onward train connections. Confirm which passes apply to your chosen sailing.'
+ value.domesticTransit.intercityBuses='Check the last local bus to the station and weekend service before selecting a village.'
+ value.retireeActivities.forEach(a=>{a.popularLocations=a.popularLocations.replace('Coastal & Mountain Retreats','Lakeside and mountain retreats')})
+ value.couples.scenicRoadTrips=[...value.couples.scenicRoadTrips]
+ value.couples.scenicRoadTrips[0]='Choose a short lakeside circuit. Check parking, seasonal closures and the return journey before departure.'
+ value.couples.recommendedDestinations[2]='Lake Geneva towns and Lavaux'
+ value.couples.romanticEscapes[1]='A lakeside inn close to the station'
+
+ return value
+ }
  if(country.id==='austria'){
  Object.assign(value.retireeActivities[0],{title:'Parks, river paths and Alpine trails',description:'Start with a level riverside walk in Vienna. For a mountain day, check gradients, route closures, weather, equipment and the last return connection.'})
  Object.assign(value.retireeActivities[4],{description:'Compare a local pool, thermal bath or yoga class. Ask about step-free entry, water temperatures and advance booking.',popularLocations:'Salzburg and the Salzkammergut lakes'})

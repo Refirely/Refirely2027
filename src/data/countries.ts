@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import at from '../data/austria.json'
 import ie from '../data/irelandPlan.json';
 import {applyReview} from './sixReviews'
@@ -2715,12 +2716,12 @@ const baseCountries: Country[] = [
     capital: 'Bern',
     currency: 'Swiss Franc (CHF)',
     currencySymbol: 'CHF',
-    language: 'German, French & Italian (English universally spoken in business, banking & healthcare)',
-    tagline: 'Unrivaled alpine prestige, Swiss Franc stability, Italian-speaking palm lakes, and top healthcare',
-    overview: 'For affluent retirees prioritizing absolute financial stability, direct democracy, and the world’s cleanest alpine environment, Switzerland is the gold standard. Non-EU retirees aged 55+ with close ties to Switzerland can apply for the Swiss Retirement Residence Permit (or Cantonal Lump-Sum Taxation / Forfait Fiscal). The southern Italian-speaking canton of Ticino (Lugano and Locarno) combines Swiss precision with palm-lined Mediterranean lakes.',
+    language: 'German, French, Italian and Romansh',
+    tagline: 'Alpine rail journeys, multilingual lake towns and canton-specific relocation decisions',
+    overview: ch.cards[0].text+' '+ch.cards[1].text,
     costOfLiving: {
-      monthlyBudgetSingleUSD: 3500,
-      monthlyBudgetCoupleUSD: 4950,
+      monthlyBudgetSingleUSD: ch.model.single.target,
+      monthlyBudgetCoupleUSD: ch.model.couple.target,
       rent1BedCenterUSD: 1750,
       rent1BedOutsideUSD: 1350,
       mealInexpensiveUSD: 26,
@@ -2729,19 +2730,13 @@ const baseCountries: Country[] = [
       healthcareMonthlyUSD: 380,
     },
     visa: {
-      retirementVisaName: 'Swiss Retirement Residence Permit (Age 55+ Independent Means)',
+      retirementVisaName: 'Non-working retirement • Vaud example, age 55+',
       minimumIncomeUSD: 3500,
       processingMonths: 4,
-      pathwayToPR: 'C-Permit (Permanent Residency) after 5–10 years of continuous residence',
+      pathwayToPR: ch.cards.find(x=>x.key==='CH-02-10')!.text,
       difficultyRating: 5,
-      keyRequirements: [
-        'Minimum age of 55 years old',
-        'Demonstrate "close ties" to Switzerland (frequent prior stays, family, or cultural/property ties)',
-        'Substantial financial independence (typically CHF 100,000+ annual passive income or CHF 1M+ net liquid assets)',
-        'Cease all gainful employment both in Switzerland and abroad (passive asset management allowed)',
-        'Mandatory Swiss health and accident insurance (KVG/LAMal)',
-      ],
-      taxStatus: 'Cantonal taxation varies widely; Lump-Sum Taxation (Forfait Fiscal) available for high-net-worth retirees in select cantons.',
+      keyRequirements: ch.cards.filter(x=>['CH-02-04','CH-02-05','CH-03-01'].includes(x.key)).map(x=>x.text),
+      taxStatus: ch.cards.find(x=>x.key==='CH-04-01')!.text,
       allowedToWork: false,
     },
     climate: {
@@ -2754,8 +2749,8 @@ const baseCountries: Country[] = [
     },
     lifestyle: {
       healthcareScore: 98,
-      healthcareSummary: 'Universal compulsory private insurance system (KVG) with zero wait times, world-famous university hospitals, and longevity clinics.',
-      publicHealthcareAccess: 'All residents enroll in a Swiss health insurer within 3 months, guaranteeing access to every hospital in their canton.',
+      healthcareSummary: ch.cards.find(x=>x.key==='CH-03-04')!.text,
+      publicHealthcareAccess: ch.cards.find(x=>x.key==='CH-03-01')!.text,
       safetyScore: 98,
       englishProficiency: 'Very High',
       expatCommunitySize: '2.2 Million+ Foreign Residents (26% of population)',
@@ -2773,18 +2768,18 @@ const baseCountries: Country[] = [
       nightlifeScore: 3,
       nightlifeVibrancy: 'Quiet & Wine Lounges',
       adultEntertainmentScore: 3,
-      legalStatus: 'Fully legal, regulated, and licensed at the cantonal level.',
+      legalStatus: 'Check cantonal restrictions and venue rules before visiting.',
       overview: 'Refined lakeside wine bars, grand hotel piano lounges in Montreux and Lugano, and vibrant urban clubs in Zurich and Geneva.',
       topVenuesOrDistricts: ['Lugano Piazza della Riforma lakefront bistros', 'Montreux Casino & Jazz promenade', 'Zurich Niederdorf & Langstrasse lounges'],
-      safetyGuidance: 'Virtually zero street crime; public trains and streets are safe at any hour.',
+      safetyGuidance: ch.cards.find(x=>x.key==='CH-09-01')!.text,
     },
     topCities: [
-      { name: 'Lugano & Ascona (Canton Ticino)', vibe: 'Italian-speaking Swiss Riviera with palm trees, glacial lakes, and espresso piazzas', monthlyCostUSD: 3300, highlight: 'Over 2,300 hours of sunshine per year combining Italian flair with Swiss hospitals' },
+      { name: 'Lugano & Ascona (Canton Ticino)', vibe: 'Italian-speaking Swiss Riviera with palm trees, glacial lakes, and espresso piazzas', monthlyCostUSD: 3300, highlight: 'Check valley sunlight, slopes and local pharmacy access before choosing a flat.' },
       { name: 'Montreux & Vevey (Lake Geneva)', vibe: 'Belle Époque lakeside promenade framed by Lavaux UNESCO terraced vineyards', monthlyCostUSD: 3600, highlight: 'Mild microclimate, French language, and 1 hour to Geneva International Airport' },
-      { name: 'Lucerne & Lake Zug', vibe: 'Fairytale covered bridges, Mount Pilatus views, and ultra-low cantonal taxes', monthlyCostUSD: 3500, highlight: 'Heart of Switzerland with lowest tax rates and pristine alpine lake swimming' },
+      { name: 'Lucerne & Lake Zug', vibe: 'Fairytale covered bridges, Mount Pilatus views, and rail links to lakeside towns', monthlyCostUSD: 3500, highlight: 'Compare actual rent, municipal taxes and the final walk from each station.' },
     ],
-    pros: ['World’s strongest currency (CHF), political neutrality, and financial security', 'Swiss Federal Railways (SBB) connects every mountain village with clockwork precision', 'Canton Ticino offers Mediterranean sunshine and Italian lifestyle inside Switzerland', 'Top-tier longevity and hospital care with zero waiting lists'],
-    cons: ['Highest cost of living and mandatory health insurance premiums in Europe', 'Strict "close ties" and high net-worth requirement for non-EU retirees', 'Strict community quiet hours and municipal recycling regulations'],
+    pros: ['Budget for local bills in Swiss francs and test the exchange risk on foreign income.', 'Rail connects major centres. Check the last connection to the exact address.', 'Explore Italian-speaking lake towns in Ticino.', 'Compare provider networks and local clinic availability.'],
+    cons: ['High housing and insurance costs', 'Personal ties and financial assessment for third-country retirees', 'Local language and commune requirements vary'],
   },
   {
     id: 'peru',

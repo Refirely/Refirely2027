@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import at from '../data/austria.json'
 import type {NationalDish as ATDish} from '../types'
 import { montenegroMenu } from './montenegroMenu'
@@ -1869,6 +1870,13 @@ const CURATED_GASTRONOMY_PROFILES: Record<string, CountryGastronomyProfile> = {
  */
 export function getCountryGastronomyProfile(country: Country): CountryGastronomyProfile {
  const value=originalgetCountryGastronomyProfile(country)
+ if(country.id==='switzerland')return {...value,cuisineHeadline:'Winter dishes in Zürich',culinaryTraditionsOverview:ch.cards.find(c=>c.key==='CH-07-01')!.text,nationalDishes:ch.menu.map(([name,price,category]):ATDish=>({
+   name:String(name),localName:String(name).split(' • ')[0],category:category as ATDish['category'],
+   typicalCostUSD:Math.round(+price/ch.fx*100)/100,typicalCostLocalCurrency:'CHF '+Number(price).toFixed(2),
+   description:String(category)+' · Winter menu',traditionOrHistory:'Restaurant example, not a national price average.',
+   flavorProfile:'Ask about ingredients, stock, alcohol and allergens when ordering.',vegetarianFriendly:false,
+   bestAuthenticPlaces:[ch.venue],menuUrl:ch.sources.menuWinter
+ }))}
  if(country.id==='austria')return {...value,cuisineHeadline:'Vienna at the table · 11 menu choices',culinaryTraditionsOverview:'Start with clear soup and sliced pancakes, compare pork and chicken schnitzel, or order boiled beef with apple horseradish. These examples come from one Viennese restaurant. Meal schedules below illustrate a day and vary by household.',nationalDishes:at.menu.map(([name,localName,category,price,traditionOrHistory,flavorProfile]):ATDish=>({name,localName,category:category as ATDish['category'],typicalCostUSD:Math.round(+price*at.fx*100)/100,typicalCostLocalCurrency:'€'+price,description:localName+' · Figlmüller Wollzeile, Vienna',traditionOrHistory,flavorProfile,vegetarianFriendly:category==='Vegetarian'||name==='Small mixed salad',bestAuthenticPlaces:['Figlmüller Wollzeile · Vienna'],menuUrl:at.sources.menu}))}
  if(country.id==='montenegro')return {...value,nationalDishes:montenegroMenu}
  const r=six[country.id]

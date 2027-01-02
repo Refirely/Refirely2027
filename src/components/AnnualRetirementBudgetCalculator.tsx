@@ -1,3 +1,5 @@
+import {SwissEvidence} from './SwissEvidence'
+import ch from '../data/switzerland.json'
 import at from '../data/austria.json'
 import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
@@ -27,7 +29,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   onNavigateToHealthcare,
 }) => {
   // Exchange rate configuration
-  const currencyInfo = country.id==='austria'?{code:'EUR',symbol:'€',rate:1/at.fx}:country.id==='montenegro'?{code:'EUR',symbol:'€',rate:1/me.fx}:COUNTRY_EXCHANGE_RATES[country.id] || {
+  const currencyInfo = country.id==='switzerland'?{code:'CHF',symbol:'CHF',rate:ch.fx}:country.id==='austria'?{code:'EUR',symbol:'€',rate:1/at.fx}:country.id==='montenegro'?{code:'EUR',symbol:'€',rate:1/me.fx}:COUNTRY_EXCHANGE_RATES[country.id] || {
     rate: 1.0,
     symbol: country.currencySymbol || '$',
     code: country.currency || 'USD',
@@ -113,8 +115,8 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
   let monthlyLeisureUSD = household === 'couple' ? 180 : 110;
 
   // Total Monthly Outlay
-  if (country.id==='ireland'||country.id==='austria') {
-    const [rent,groceries,dining,utilities,health,travel,leisure]=country.id==='austria'?at.model[household].items:ie.model[household]
+  if (country.id==='switzerland'||country.id==='ireland'||country.id==='austria') {
+    const [rent,groceries,dining,utilities,health,travel,leisure]=country.id==='switzerland'?ch.model[household].items:country.id==='austria'?at.model[household].items:ie.model[household]
     if(housingType==='coastal') monthlyRentUSD=rent
     monthlyGroceriesUSD=Math.round(groceries*(groceryStyle==='imported'?1.35:1))
     monthlyDiningUSD=dining+(diningFrequency==='frequent'?mealPrice*(household==='couple'?18:12):0)
@@ -146,7 +148,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
 
   const totalAnnualOverheadsUSD = margin + annualFlightsUSD + annualVisaFeesUSD + annualMedicalReserveUSD + annualContingencyUSD;
   const grandTotalAnnualUSD = (totalMonthlyUSD * 12) + totalAnnualOverheadsUSD;
-  const monthlyEquivalent = country.id==='austria'
+  const monthlyEquivalent = ['austria','switzerland'].includes(country.id)
     ? (grandTotalAnnualUSD/12).toLocaleString('en-US',{maximumFractionDigits:2})
     : Math.round(grandTotalAnnualUSD/12).toLocaleString();
 
@@ -155,7 +157,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
 
   // US Comparative Benchmark (Baseline US average monthly living for retiree: ~$3,650/mo)
   const US_BENCHMARK_MONTHLY = 3650;
-  const monthlySavingsUSD = US_BENCHMARK_MONTHLY - totalMonthlyUSD;
+  const monthlySavingsUSD = US_BENCHMARK_MONTHLY - (country.id==='switzerland'?grandTotalAnnualUSD/12:totalMonthlyUSD);
   const savingsPercent = Math.round((monthlySavingsUSD / US_BENCHMARK_MONTHLY) * 100);
 
   return (
@@ -174,6 +176,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
                 Annual Retirement Budget &amp; Currency Calculator
               </h2>
 {country.id==='montenegro' && <Evidence ids={[13]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-05-01", "CH-05-02"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[13]}/> }
               <p className="text-xs text-slate-500 mt-0.5">
                 Calculates 12-month projected living expenses, annual periodic overheads, and currency conversion for {country.name}.
@@ -220,7 +223,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
           <div className="flex items-center gap-1 text-[11px] text-slate-500">
             <span>Rate:</span>
             <span className="font-mono tabular-nums font-bold text-slate-800">
-              1 USD = {['montenegro','ireland','austria'].includes(country.id)?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
+              1 USD = {['montenegro','ireland','austria','switzerland'].includes(country.id)?customExchangeRate.toFixed(4):customExchangeRate} {currencyInfo.code}
             </span>
             {customExchangeRate !== currencyInfo.rate && (
               <button
@@ -353,7 +356,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
               onChange={e => setHousingType(e.target.value as any)}
               className="w-full px-3 py-1.5 border border-slate-300 rounded-lg bg-white text-xs focus:ring-2 focus:ring-teal-500"
             >
-              <option value="coastal">1-Bed Outside Center{country.id==='austria'?'':' / Coastal Town'}</option>
+              <option value="coastal">1-Bed Outside Center{['austria','switzerland'].includes(country.id)?'':' / Coastal Town'}</option>
               <option value="center">1-Bed City Center Prime</option>
               <option value="villa">2-Bed House / Luxury Condominium</option>
             </select>
@@ -443,7 +446,7 @@ export const AnnualRetirementBudgetCalculator: React.FC<AnnualRetirementBudgetCa
                 <span>Housing Rent</span>
               </td>
               <td className="py-3 px-4 text-slate-500">
-                {housingType === 'center' ? 'City Center Prime' : housingType === 'villa' ? '2-Bed Villa / Luxury' : country.id==='austria'?'Outside Center':'Coastal / Outside Center'}
+                {housingType === 'center' ? 'City Center Prime' : housingType === 'villa' ? '2-Bed Villa / Luxury' : ['austria','switzerland'].includes(country.id)?'Outside Center':'Coastal / Outside Center'}
               </td>
               <td className="py-3 px-4 font-mono tabular-nums text-right font-semibold text-slate-900">{formatUSD(monthlyRentUSD)}</td>
               <td className="py-3 px-4 font-mono tabular-nums text-right text-slate-600">{formatLocal(monthlyRentUSD)}</td>

@@ -5,7 +5,7 @@ script=b'<script type="module" crossorigin src="'+old_js+b'"></script>'
 style=b'<link rel="stylesheet" crossorigin href="'+old_css+b'">'
 preload=b'<link rel="preload" href="'+old_css+b'" as="style" crossorigin>'
 deferred=b"""<link data-home-styles rel="stylesheet" media="print" crossorigin href="/assets/index-MVbWPkNs.css" onload="this.media='all'">"""
-new_js=b'/assets/index-BHhqOPaG.js'
+new_js=b'/assets/index-C35rZeZW.js'
 new_css=b"/assets/index-MVbWPkNs.css"
 
 def prepare(path,data,expected):
@@ -29,7 +29,7 @@ anchors={'/dossiers.html','/index.html','/dashboard.html','/explore.html','/doss
 
 def preview(spec,assets):
     hashes={p:digest(d) for p,d in assets.items()}
-    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='c2532cf12fb6f04479b491bac2397da070e5855c83ff9aeab2898a428f5c2574','Build drift')
+    require(hashes==spec['buildHashes'] and inv.fingerprint(hashes)==spec['reviewBuild']=='6ddd3b2a76e0b08505282864bfab0a599502e77053c82dedfd17632349432fe4','Build drift')
     require(spec['inventoryDigest']=='7129aa23ce9636bbeb7db0a3853b274abbcf053438ddb34026970f433078ba54','Inventory not reviewed')
     require(len(spec['changes'])==len(anchors) and {e['path'] for e in spec['changes']}==anchors,'Missing representative pages')
     output={}
@@ -63,7 +63,7 @@ def expand(spec,original,assets,changes,fetch):
     for path,expected in spec['liveEntries'].items():
         require(path in original and path.startswith('/assets/') and digest(fetch(path))==expected,'Entry drift')
     additions=assets.keys()-original.keys()
-    require(len(additions)==28,'Asset count changed')
+    require(len(additions)==36,'Asset count changed')
     for p in assets.keys()-additions:
         require(fetch(p)==assets[p],'Immutable collision '+p)
     out.update({p:assets[p] for p in additions})

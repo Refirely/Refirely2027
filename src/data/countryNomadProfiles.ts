@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import at from '../data/austria.json'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
@@ -1053,6 +1054,7 @@ const CURATED_NOMAD_PROFILES: Record<string, Partial<CountryNomadProfile>> = {
  */
 export function getCountryNomadProfile(country: Country): CountryNomadProfile {
  const value=originalgetCountryNomadProfile(country)
+ if(country.id==='switzerland') return {...value,powerAndBackupStability:'Check backup and mobile reception',internetReliability:'Test at the address',coworkingDensity:'Check day passes',cafeWorkCulture:'Ask about laptop use',remoteWorkVisaDetails:'Send the canton a written description of your employer, clients, intended workdays and physical location. Before agreeing on a start date, check whether notification or an employment permit is required. Confirm payroll, social insurance and any restrictions on working from home separately.',remoteWorkVisaName:'Work authorisation depends on the activity',remoteWorkVisaStay:'Check the applicable title',remoteWorkVisaIncomeUSD:null}
  if(country.id==='austria') return {...value,powerAndBackupStability:'Check backup and mobile reception',internetReliability:'Test at the address',coworkingDensity:'Check day passes',cafeWorkCulture:'Ask about laptop use',remoteWorkVisaDetails:at.cards.find(c=>c.id===3)!.text,remoteWorkVisaName:'Work authorisation depends on the activity',remoteWorkVisaStay:'Check the applicable title',remoteWorkVisaIncomeUSD:null}
  if(country.id==='montenegro') return {...value,remoteWorkVisaDetails:me.cards['ME-003'].text,remoteWorkVisaName:'Digital nomad residence',remoteWorkVisaStay:'Up to two years, subject to approval',remoteWorkVisaIncomeUSD:0}
  const r=six[country.id]

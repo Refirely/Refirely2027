@@ -153,6 +153,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
     };
 
     const computeVisaScore = (c: Country) => {
+      if(c.id==="switzerland") return 50 // Neutral marker for a manual assessment
       const incScore = six[c.id] && !c.visa.minimumIncomeUSD ? 50 : visaIncomeScale(c.visa.minimumIncomeUSD);
       const spdScore = visaSpeedScale(c.visa.processingMonths);
       return Math.round(incScore * 0.65 + spdScore * 0.35);
@@ -182,7 +183,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
           country: c,
           slotIndex: idx,
           score: Math.round(budgetScale(c.costOfLiving.monthlyBudgetCoupleUSD)),
-          raw: `$${c.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}/mo`,
+          raw: `$${c.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString(undefined,{maximumFractionDigits:c.id==='switzerland'?2:3})}/mo`,
         })),
       },
       {
@@ -221,7 +222,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
           country: c,
           slotIndex: idx,
           score: computeVisaScore(c),
-          raw: c.id==="ireland"?"Stamp 0 · €50,000/yr + reserve":six[c.id]?.visa ?? `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
+          raw: c.id==="switzerland"?"Individual assessment":c.id==="ireland"?"Stamp 0 · €50,000/yr + reserve":six[c.id]?.visa ?? `$${c.visa.minimumIncomeUSD.toLocaleString()}/mo min`,
         })),
       },
       {
@@ -533,7 +534,7 @@ export const CountryRadarChart: React.FC<CountryRadarChartProps> = ({
                         </button>
                       </div>
                       <span className="text-[11px] text-slate-600 block truncate font-mono">
-                        ${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}/mo couple
+                        ${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString(undefined,{maximumFractionDigits:country.id==='switzerland'?2:3})}/mo couple
                       </span>
                     </div>
                   </div>

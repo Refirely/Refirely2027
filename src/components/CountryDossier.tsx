@@ -1,3 +1,4 @@
+import {SwissEvidence} from './SwissEvidence'
 import at from '../data/austria.json'
 import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
@@ -113,6 +114,7 @@ const TOWN_CARD_ACCENTS = [
 
 export const CountryDossier: React.FC<CountryDossierProps> = ({ country: original }) => {
   const isME = original.id === 'montenegro'
+  const isCH=original.id==='switzerland'
   const isAT=original.id==='austria'
   const country = React.useMemo(()=>original.id !== 'montenegro' ? original : {...original,
     overview:'Montenegro combines the Adriatic coast around Kotor, Tivat and Budva with an inland capital, Podgorica. Compare a twelve-month lease with a winter-only offer before choosing a base. Owning a home may support an application, but the property and applicant must qualify. Check the assessed value and permit conditions before paying a deposit.',
@@ -465,7 +467,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
             ) : (
               <div className="flex items-center gap-2.5 text-emerald-950 font-semibold">
                 <span className="inline-flex items-center gap-1 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/70">
-                  <span>Couple: ${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}/mo</span>
+                  <span>Couple: ${country.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString(undefined,{maximumFractionDigits:isCH?2:3})}/mo</span>
                 </span>
                 <span className="inline-flex items-center gap-1 bg-teal-50 px-2.5 py-1 rounded-lg border border-teal-200/70">
                   <span>Nest Egg: ${(country.costOfLiving.monthlyBudgetCoupleUSD * 12 * 25).toLocaleString()}</span>
@@ -530,7 +532,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                   title={isME?'Content revision date. Individual sources have separate dates.':freshness.auditCycle}
                 >
                   <Clock className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                  <span>{isAT?'Explore review · '+at.review:isME?'Explore updated '+me.contentDate:<>Edition updated: {freshness.updated} · {freshness.editionVersion}</>}</span>
+                  <span>{isCH?'Selected Swiss facts reviewed · 2 January 2027':isAT?'Explore review · '+at.review:isME?'Explore updated '+me.contentDate:<>Edition updated: {freshness.updated} · {freshness.editionVersion}</>}</span>
                 </span>
               </div>
 
@@ -808,6 +810,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     {country.overview}
                   </p>
 {country.id==='montenegro' && <Evidence ids={[1]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-01-03", "CH-01-04", "CH-01-05"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[1]}/> }
 
                   {reviewPlans[country.id]&&<aside className="mt-5 rounded-2xl border border-teal-200 bg-gradient-to-br from-teal-50 via-white to-sky-50 p-5 space-y-2 text-sm text-slate-700">
@@ -843,13 +846,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
                       <div className="text-xs text-slate-700 leading-relaxed">
                         <span className="font-extrabold text-emerald-950">
-                          {(isME||isAT)?'Residence review · 1 January 2027':(seasonal?'Residence planning':'Latest 2026 Regulatory & Residency Audit')+' ('+freshness.lastCollectedDate+')'}:{' '}
+                          {isCH?'Residence review · 2 January 2027':(isME||isAT)?'Residence review · 1 January 2027':(seasonal?'Residence planning':'Latest 2026 Regulatory & Residency Audit')+' ('+freshness.lastCollectedDate+')'}:{' '}
                         </span>
                         <span>{isAT?'A quota slot, financial evidence and insurance are separate checks. Confirm the correct title with the Austrian authority before filing.':freshness.latestRegulatoryHighlight}</span>
                       </div>
                     </div>
                     <span className="text-[11px] font-mono font-bold text-emerald-900 bg-white/90 px-2.5 py-1 rounded-lg border border-emerald-200 shrink-0 self-start">
-                      {(isME||isAT)?'Partial review':'Verified: '+freshness.lastCollectedShort}
+                      {(isCH||isME||isAT)?'Partial review':'Verified: '+freshness.lastCollectedShort}
                     </span>
                   </div>
 
@@ -1525,7 +1528,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       <p className="text-xs text-slate-500 mt-1">
                         Permitted to work locally:{' '}
                         <strong className="text-slate-800">
-                          {isAT ? 'Non-working permit excludes work. Confirm any other activity separately.' : isME ? 'Check separate local work authorisation' : edition ? 'Depends on the permit and activity' : currentPersona === 'nomad'
+                          {isCH ? 'Work needs separate clearance' : isAT ? 'Non-working permit excludes work. Confirm any other activity separately.' : isME ? 'Check separate local work authorisation' : edition ? 'Depends on the permit and activity' : currentPersona === 'nomad'
                             ? 'Yes — Remote employment & foreign clients fully permitted'
                             : country.visa.allowedToWork
                             ? 'Yes (Remote / Investment)'
@@ -1537,13 +1540,13 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     <div className="flex items-center gap-4 bg-gradient-to-r from-emerald-50/80 via-indigo-50/50 to-amber-50/70 border border-indigo-200/80 rounded-2xl p-3.5 shrink-0 shadow-2xs">
                       <div>
                         <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-800 block">
-                          {isAT ? (currentPersona==='nomad'?'Work permission':'Monthly means · single') : isME?(currentPersona==='nomad'?'Remote earnings test':'Financial evidence'):edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
+                          {isCH ? 'Means assessment' : isAT ? (currentPersona==='nomad'?'Work permission':'Monthly means · single') : isME?(currentPersona==='nomad'?'Remote earnings test':'Financial evidence'):edition?'Residence route':currentPersona === 'nomad' ? 'Min. Remote Income' : 'Min. Passive Income'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-emerald-950">
-                          {isAT ? (currentPersona==='nomad'?'Route dependent':'€'+at.means) : isME ? (currentPersona==='nomad'?'Prior-year earnings':'Means of support and property evidence') : currentPersona === 'nomad'
+                          {isCH ? 'Individual review' : isAT ? (currentPersona==='nomad'?'Route dependent':'€'+at.means) : isME ? (currentPersona==='nomad'?'Prior-year earnings':'Means of support and property evidence') : currentPersona === 'nomad'
                             ? edition?'Remote work':incomeTest || (nomadProfile.remoteWorkVisaIncomeUSD === null ? 'Check work authorisation' : nomadProfile.remoteWorkVisaIncomeUSD > 0 ? `$${nomadProfile.remoteWorkVisaIncomeUSD.toLocaleString()}` : 'Tourist Limits')
                              : reviewPlans[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString()}`}
-                          {!isAT && !isME && !researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
+                          {!isCH && !isAT && !isME && !researchChecks && (country.id!=='malaysia'||currentPersona==='nomad')&&<span className="text-xs font-sans text-slate-500 font-normal">/mo</span>}
                         </span>
                       </div>
                       <div className="w-px h-8 bg-indigo-200/80" />
@@ -1552,7 +1555,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                           {currentPersona === 'nomad' ? 'Stay Duration' : 'Processing Time'}
                         </span>
                         <span className="font-mono tabular-nums text-lg font-extrabold text-indigo-950">
-                          {isAT ? (currentPersona==='nomad'?'Depends on permit':at.timing) : isME ? (currentPersona==='nomad'?'Up to 2 years':'40 days from complete filing') : edition || (country.id in corrections && currentPersona !== "nomad") ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
+                          {isCH ? 'Ask the canton' : isAT ? (currentPersona==='nomad'?'Depends on permit':at.timing) : isME ? (currentPersona==='nomad'?'Up to 2 years':'40 days from complete filing') : edition || (country.id in corrections && currentPersona !== "nomad") ? 'By application' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaStay : `~${country.visa.processingMonths} mos`}
                         </span>
                       </div>
                     </div>
@@ -1578,7 +1581,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                       </div>
                       <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/90 border border-teal-200 text-[11px] font-bold text-teal-900 shrink-0">
                         <Clock className="w-3 h-3 text-teal-600" />
-                        <span>{(isME||isAT)?'Route review · 1 January 2027':'Verified: '+freshness.lastCollectedDate}</span>
+                        <span>{isCH?'Swiss route review · 2 January 2027':(isME||isAT)?'Route review · 1 January 2027':'Verified: '+freshness.lastCollectedDate}</span>
                       </span>
                     </div>
                     <div className="pt-2.5 border-t border-teal-200/60 text-xs text-slate-700 leading-relaxed">
@@ -1641,7 +1644,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                         {currentPersona === 'nomad' ? isAT?'Remote work and tax residence:':'Digital Nomad Tax Exemption / Status:' : 'Fiscal Status & Treaties:'}
                       </strong>
                       <p className="pl-2">
-                        {isAT ? country.visa.taxStatus : isME ? 'Immigration permission does not classify your income. Before applying, list pension payments, salary, dividends and withdrawals by payer and country. Use Finances & Tax to check which streams may qualify for relief.' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
+                        {isCH ? country.visa.taxStatus : isAT ? country.visa.taxStatus : isME ? 'Immigration permission does not classify your income. Before applying, list pension payments, salary, dividends and withdrawals by payer and country. Use Finances & Tax to check which streams may qualify for relief.' : currentPersona === 'nomad' ? nomadProfile.remoteWorkVisaDetails : country.visa.taxStatus}
                       </p>
                     </div>
                   </div>
@@ -1926,6 +1929,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     Demographics &amp; Social Atmosphere
                   </h2>
 {country.id==='montenegro' && <Evidence ids={[25]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-12-01", "CH-12-02", "CH-12-03"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[25]}/> }
                   <p className="text-xs text-slate-500 mb-6">
                     {['spain','portugal'].includes(country.id)?<>Eurostat, 1 January 2025 · <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjanind/default/table'>Median age</a> and <a className='underline' href='https://ec.europa.eu/eurostat/databrowser/view/demo_pjan/default/table'>population</a>. ReFIREly calculated both ratios. Social ratings are editorial.</>:isAT?<>Eurostat · 1 January 2025 · Age and sex structure. Social scores are editorial and cannot predict individual experiences.</>:<>Factual population metrics and local social dynamics for {country.name}.</>}
@@ -2104,9 +2108,10 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
                     Premier Expat Cities, Towns &amp; Regions in {country.name}
                   </h2>
 {country.id==='montenegro' && <Evidence ids={[28]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-13-01", "CH-13-02", "CH-13-03"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[28]}/> }
                   <p className="text-xs text-slate-500 mb-6">
-                    {isAT?'Compare Vienna, Salzburg and Graz by transport, climate and daily routine. Check local groups before planning a visit.':`Explore the top retirement hubs across ${country.name}, from coastal beach havens to cultural mountain valleys, and connect with local residents below.`}
+                    {isCH?'Compare these three lake regions. Prices are illustrative household spending scenarios, not market quotes or ratings.':isAT?'Compare Vienna, Salzburg and Graz by transport, climate and daily routine. Check local groups before planning a visit.':`Explore the top retirement hubs across ${country.name}, from coastal beach havens to cultural mountain valleys, and connect with local residents below.`}
                   </p>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -2392,7 +2397,7 @@ export const CountryDossier: React.FC<CountryDossierProps> = ({ country: origina
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-extrabold">
                   <Clock className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>{isAT?'Explore review · '+at.review:isME?'Explore updated '+me.contentDate+' · Full verification pending':<>Edition updated: {freshness.updated} · Last checked: {freshness.lastCollectedDate}</>}</span>
+                  <span>{isCH?'Selected Swiss facts reviewed · 2 January 2027':isAT?'Explore review · '+at.review:isME?'Explore updated '+me.contentDate+' · Full verification pending':<>Edition updated: {freshness.updated} · Last checked: {freshness.lastCollectedDate}</>}</span>
                 </span>
                 <span className="text-xs font-bold text-indigo-900 bg-indigo-50 px-2.5 py-0.5 rounded-lg border border-indigo-200/80">
                   {(isME||isAT)?'Archive · '+freshness.auditCycle:freshness.auditCycle}

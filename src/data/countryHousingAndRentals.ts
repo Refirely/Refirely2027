@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import fiveEditions from '../data/fiveEditions.json'
 import {six,scenario} from './sixReviews'
 import { spainRent } from './spainCosts';
@@ -982,6 +983,14 @@ const COUNTRY_HOUSING_OVERLAYS: Record<string, Partial<CountryHousingProfile>> =
  */
 export function getCountryHousingProfile(country: Country): CountryHousingProfile {
  const value=originalgetCountryHousingProfile(country)
+ if(country.id==='switzerland'){
+
+ Object.assign(value.marketTrends,{marketVelocity:'Check listings',yearOverYearRentChange:'Compare dated listings',inventoryAvailability:'Check locally',outlookSummary:'Compare similar floor area, condition, access and included charges.'})
+ Object.assign(value.brokerAndFees,{whoPaysBrokerFee:'Check who commissioned the agent',typicalBrokerCommission:'Ask about fees in writing before accepting a service.',securityDepositRequirement:'Check the account holder, deposit terms and payment instructions independently. Photograph defects, record meter readings and keep the signed inventory with the payment receipt.',guarantorRequirements:'Confirm what documents the landlord accepts.'})
+ Object.assign(value.legalRules,{standardLeaseDuration:'Check fixed or indefinite terms and the first possible notice date.',earlyTerminationNotice:'Confirm delivery and local notice dates. Check replacement tenant rules before leaving.',tenantProtectionsAndRentCaps:'Ask the tenancy advice office about rent increases and challenge deadlines.',registrationRequirement:'Check the documents the commune accepts as proof of address.'})
+
+ return value
+ }
  if(country.id==='austria'){
  Object.assign(value.marketTrends,{marketVelocity:'Check current listings',yearOverYearRentChange:'Compare equivalent leases',inventoryAvailability:'District dependent',outlookSummary:'Compare several listings with the same size, lease term and heating arrangement. Ask whether the quoted amount includes furniture or temporary accommodation charges.'})
  Object.assign(value.brokerAndFees,{whoPaysBrokerFee:'Check who appointed the agent',typicalBrokerCommission:'Ask who placed the first instruction, whether any exception applies and what service the fee covers. Obtain the legal basis and total including tax before signing.',securityDepositRequirement:'Request a written deposit amount, receipt, storage terms and return conditions. Separate advance rent and document existing damage before collecting keys.',guarantorRequirements:'Ask whether pension statements, savings or a guarantor are accepted. There is no verified universal salary multiple for this search.'})

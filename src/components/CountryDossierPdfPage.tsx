@@ -1051,7 +1051,7 @@ export const CountryDossierPdfPage: React.FC<CountryDossierPdfPageProps> = ({
               Primary Visa Income
             </span>
             <span className="mt-1 block font-mono text-base sm:text-lg font-extrabold text-slate-900 tabular-nums">
-              {country.id==='montenegro'?me.floor:six[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`}
+              {country.id==='switzerland'?'Individual assessment':country.id==='montenegro'?me.floor:six[country.id]?.visa ?? `$${country.visa.minimumIncomeUSD.toLocaleString('en-US')}/mo`}
             </span>
             <span className="text-[11px] text-slate-500 truncate block">
               {country.visa.retirementVisaName}

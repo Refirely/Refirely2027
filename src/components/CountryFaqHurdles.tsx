@@ -1,3 +1,4 @@
+import {SwissEvidence} from './SwissEvidence'
 import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import React, { useState, useMemo } from 'react';
@@ -155,6 +156,7 @@ export const CountryFaqHurdles: React.FC<CountryFaqHurdlesProps> = ({
               Common Relocation Hurdles &amp; FAQs: {country.name}
             </h2>
 {country.id==='montenegro' && <Evidence ids={[6, 20]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-11-01", "CH-11-02", "CH-11-03"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[6, 20]}/> }
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-2xl">
               Factual, practical answers addressing banking regulations, cross-border tax residency, local language realities, healthcare transitions, and rental lease protocols.
@@ -253,7 +255,7 @@ export const CountryFaqHurdles: React.FC<CountryFaqHurdlesProps> = ({
                   1 Mo Out
                 </div>
                 <ul className="text-slate-600 space-y-1 pl-1 list-disc list-inside">
-                  <li>Request 90-day supply of prescriptions with generic names</li>
+                  <li>{country.id==='switzerland'?'Check medicine import rules and carry generic names':'Request 90-day supply of prescriptions with generic names'}</li>
                   <li>Notify banks of travel and set foreign card limits</li>
                   <li>Book initial 30-day furnished rental for arrival</li>
                 </ul>

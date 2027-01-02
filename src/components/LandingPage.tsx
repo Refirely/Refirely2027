@@ -649,7 +649,7 @@ export const LandingPage: React.FC = () => {
                                 <div className="flex items-center justify-between text-[11px] text-slate-500 pt-0.5">
                                   <span className="font-semibold text-teal-800 truncate">
                                     Visa:{' '}
-                                    {country.visa.minimumIncomeUSD > 0
+                                    {country.id==='switzerland'?'Individual assessment':country.visa.minimumIncomeUSD > 0
                                       ? `$${country.visa.minimumIncomeUSD.toLocaleString()}/mo min`
                                       : 'Accessible'}
                                   </span>

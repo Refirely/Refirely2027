@@ -1,3 +1,4 @@
+import {SwissEvidence} from './SwissEvidence'
 import {AustriaEvidence} from './AustriaEvidence'
 import {Evidence} from './MontenegroEvidence'
 import fiveEditions from '../data/fiveEditions.json'
@@ -243,6 +244,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Private Healthcare Network (Expat Primary Choice)</span>
                 </h4>
 {country.id==='montenegro' && <Evidence ids={[9]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-03-02","CH-03-02a"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[9]}/> }
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-900">
                   Fastest Access
@@ -276,6 +278,7 @@ export const CountryHealthcareTab: React.FC<CountryHealthcareTabProps> = ({
                   <span>Public System: {routineCare.publicSystemName}</span>
                 </h4>
 {country.id==='montenegro' && <Evidence ids={[8]}/> }
+{country.id==='switzerland' && <SwissEvidence ids={["CH-03-03","CH-03-03a"]}/>}
 {country.id==='austria' && <AustriaEvidence ids={[8]}/> }
                 <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-200 text-slate-800">
                   Universal / Subsidized

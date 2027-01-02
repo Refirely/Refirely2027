@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import fiveEditions from '../data/fiveEditions.json'
 import routeReview from './routeReview.json';
 import {six,scenario} from './sixReviews'
@@ -107,7 +108,7 @@ const COUNTRY_EMERGENCY_NUMBERS: Record<string, { number: string; note: string }
   malta: { number: '112', note: '112 universal emergency (Mater Dei Hospital ambulance dispatch in English)' },
   'united-kingdom': { number: '999 / 111', note: '999 for life-threatening emergencies; 111 for 24/7 NHS non-emergency medical triage' },
   ireland: { number: '999 / 112', note: '999 or 112 for HSE National Ambulance Service dispatch' },
-  switzerland: { number: '144 / 112', note: '144 for dedicated Swiss medical ambulance & Rega air rescue coordination; 112 general' },
+  switzerland: { number: '144 / 112', note: '144 for a medical ambulance. Give your exact location and describe access. 112 for general emergencies.' },
   thailand: { number: '1669', note: '1669 National EMS public ambulance (1719 / 1724 are private Bangkok Hospital / BDMS dispatch lines)' },
   malaysia: { number: '999', note: '999 MERS national emergency (Police, Ambulance, Fire; legacy direct fire line 994)' },
   philippines: { number: '911', note: '911 unified national emergency (Police, Ambulance, Fire)' },
@@ -198,6 +199,17 @@ export function getCountryHealthcareProfile(country: Country): CountryHealthcare
      'Carry the original packaging, prescription and a signed doctor’s letter.',
      'Confirm import restrictions for controlled substances before flying.'
    ]
+ }
+ if(country.id==='switzerland'){
+
+ const care=(n:number)=>ch.cards.find(c=>c.key==='CH-03-0'+n)!.text
+ Object.assign(value.insurance,{visaInsuranceDetails:'Check short-stay insurance with the consulate. A visitor policy does not establish resident cover.',publicBuyInTimeline:care(1),publicMonthlyCostEstimate:'Quote each resident separately using Priminfo',preExistingConditionsStrategy:'Separate compulsory basic benefits from supplementary underwriting. For ongoing care arrange a handover, confirm prescription reimbursement and ask about restrictions before changing plans.'})
+ value.insurance.insuranceTiers.forEach((t,i)=>Object.assign(t,i?{coverageHighlights:i===1?'Before adding a supplementary policy, request underwriting conditions, excluded treatments, the hospital list and any waiting period. Check whether an existing illness affects the specific benefit you need.':'Check international limits, renewal age, assistance numbers and the process for a planned admission. Check whether evacuation means transport to the nearest suitable facility or travel back to your home country.',preExistingConditionsRule:'Check underwriting and waiting periods.'}:{providerExamples:'Approved Swiss health insurers',singleAge55to64MonthlyUSD:'Personal quote',singleAge65to74MonthlyUSD:'Personal quote',coupleAge60MonthlyUSD:'Two policies',coverageHighlights:'Compare the model, deductible and referral network for your postcode.',preExistingConditionsRule:'Check approved medicines and treatment coverage.'}))
+ Object.assign(value.routineCare,{publicSystemName:'Swiss compulsory basic insurance',easeVerdict:'Check provider availability',topHospitalNetworks:['Bern • check specialist referrals','Ticino • check consultation language','University hospitals • confirm coverage','Lake Geneva • check outpatient appointments']})
+ Object.assign(value.emergencyServices,{medevacAndTraumaReadiness:'Check mountain rescue, transport and repatriation cover. Request written terms and an assistance number before travel.',emergencyNumberPrimary:'144',emergencyNumberNote:'144 medical · 112 general',ambulanceGuidance:'Give coordinates or address, what happened and the number of patients. Follow dispatch instructions.',publicVsPrivateEr:'Use emergency dispatch for serious symptoms. Confirm the insurer’s first-contact process for planned care.', emergencyActionChecklist:['Save 144 and the insurer assistance number.','Carry a local-language medication and allergy list.','For planned admissions confirm billing and keep policy details handy. Do not delay emergency care for payment.','Check direct billing, rescue and repatriation separately.']})
+ value.cityMedicalHubs.forEach((h,i)=>Object.assign(h,{tierLabel:['Capital region','Ticino','Lake Geneva'][i]||'Confirm services locally'}))
+
+ return value
  }
  if(country.id==='austria'){
  Object.assign(value.insurance,{visaInsuranceDetails:'For non-working settlement, present proof of all-risk cover valid in Austria. Confirm acceptance, territory and start date with the authority. Visitor medical insurance alone may fall short.',publicBuyInTimeline:'An Austrian address or residence card alone does not activate benefits. Verify prior insurance periods and request the effective date in writing.',publicMonthlyCostEstimate:'Depends on coverage category. See the ÖGK benchmark above.',preExistingConditionsStrategy:'Request written underwriting terms for each condition. Compare exclusions, waiting periods, prescription cover, age limits, renewal terms and maximum out-of-pocket costs.'})
@@ -322,7 +334,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
 
   const prescriptionRulesChecklist = [
     `Convert all home-country brand prescriptions to their generic International Nonproprietary Name (chemical name) before moving to ${country.name}`,
-    'Arrive with a 90-day supply in original pharmacy bottles accompanied by a signed physician summary letter',
+    country.id==='switzerland'?'Confirm import limits before packing medicines. Bring original packaging, a prescription and a clinician’s letter.':'Arrive with a 90-day supply in original pharmacy bottles accompanied by a signed physician summary letter',
     `Book a baseline wellness appointment with an English-speaking private GP in ${country.topCities[0]?.name || country.capital} during month one to transcribe ongoing prescriptions locally`,
     'Verify controlled substance import allowances (especially strong analgesics or sedatives) with the Ministry of Health prior to flying',
   ];
@@ -417,7 +429,7 @@ function originalgetCountryHealthcareProfile(country: Country): CountryHealthcar
 
   const insuranceTiers: InsuranceTierEstimate[] = [
     {
-      tierName: isTaxFundedUniversal
+      tierName: country.id==='switzerland'?'1. Compulsory basic insurance':isTaxFundedUniversal
         ? '1. Public Healthcare System (Tax-Funded)'
         : '1. Public System / State Buy-In',
       providerExamples: publicSystemName,

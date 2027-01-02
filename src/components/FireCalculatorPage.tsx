@@ -512,7 +512,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
     0,
     currentNetWorth - totalLoanPrincipalUSD
   );
-  const effectiveMonthlyAbroadUSD = Math.round(
+  const effectiveMonthlyAbroadUSD = selectedTargetHavenObj?.id==='switzerland' ? targetMonthlyExpenseAbroad * tierMultiplier : Math.round(
     targetMonthlyExpenseAbroad * tierMultiplier
   );
   const netMonthlyAbroadPortfolioNeedUSD = Math.max(
@@ -1888,7 +1888,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                             <span className="truncate">
                               {selectedTargetHaven}
                               {selectedTargetHavenObj
-                                ? ` ($${selectedTargetHavenObj.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}/mo couple)`
+                                ? ` ($${selectedTargetHavenObj.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString(undefined,{maximumFractionDigits:selectedTargetHavenObj.id==='switzerland'?2:3})}/mo couple)`
                                 : ''}
                             </span>
                           </span>
@@ -1953,7 +1953,7 @@ export const FireCalculatorPage: React.FC<FireCalculatorPageProps> = ({
                                           {c.name}{' '}
                                           <span className="text-[11px] font-mono text-stone-500">
                                             ($
-                                            {c.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString()}
+                                            {c.costOfLiving.monthlyBudgetCoupleUSD.toLocaleString(undefined,{maximumFractionDigits:c.id==='switzerland'?2:3})}
                                             /mo couple)
                                           </span>
                                         </span>

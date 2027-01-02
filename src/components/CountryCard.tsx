@@ -247,7 +247,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
           </span>
         </span>
         <span className="text-[10px] font-medium text-slate-500 shrink-0 whitespace-nowrap">
-          {country.id==='montenegro'?'By route':<>~{country.visa.processingMonths}m</>} · {country.lifestyle.englishProficiency} EN
+          {['switzerland','montenegro'].includes(country.id)?'By route':<>~{country.visa.processingMonths}m</>} · {country.lifestyle.englishProficiency} EN
         </span>
       </div>
     );
@@ -424,7 +424,7 @@ export const CountryCard: React.FC<CountryCardProps> = ({ country, index = 0 }) 
                   </span>
                 </div>
                 <span className="font-mono tabular-nums text-slate-900 font-bold shrink-0">
-                  {country.id==='montenegro'?me.floor:six[country.id]?.visa ?? (['colombia','greece'].includes(country.id)?'See requirements':country.id==='malaysia'?'Capital by tier':`$${country.visa.minimumIncomeUSD.toLocaleString()}/m`)}
+                  {country.id==='switzerland'?'Individual assessment':country.id==='montenegro'?me.floor:six[country.id]?.visa ?? (['colombia','greece'].includes(country.id)?'See requirements':country.id==='malaysia'?'Capital by tier':`$${country.visa.minimumIncomeUSD.toLocaleString()}/m`)}
                 </span>
               </div>
             ) : (

@@ -862,7 +862,7 @@ export const CompareStudio: React.FC = () => {
                     </td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-extrabold text-teal-800">
-                        ${m.loadedSingleMo.toLocaleString('en-US')} / mo
+                        ${m.loadedSingleMo.toLocaleString('en-US',m.country.id==='switzerland'?{minimumFractionDigits:2,maximumFractionDigits:2}:undefined)} / mo
                         <span className="block text-[10px] font-normal text-slate-500">
                           {m.country.id==='ireland'?'Annual reserve included':<>+${m.periodicSingleYr.toLocaleString('en-US')}/yr reserve</>}
                         </span>
@@ -886,7 +886,7 @@ export const CompareStudio: React.FC = () => {
                     </td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums font-bold text-teal-800">
-                        ${m.loadedCoupleMo.toLocaleString('en-US')} / mo
+                        ${m.loadedCoupleMo.toLocaleString('en-US',m.country.id==='switzerland'?{minimumFractionDigits:2,maximumFractionDigits:2}:undefined)} / mo
                         <span className="block text-[10px] font-normal text-slate-500">
                           {m.country.id==='ireland'?'Annual reserve included':<>+${m.periodicCoupleYr.toLocaleString('en-US')}/yr reserve</>}
                         </span>
@@ -1056,7 +1056,7 @@ export const CompareStudio: React.FC = () => {
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 text-slate-900 leading-snug">
                         <span className="font-mono tabular-nums font-bold block">
-                          {m.country.id==='austria'?'€'+at.means+' per month · single':m.country.id==='montenegro'?me.floor:m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
+                          {m.country.id==='switzerland'?'Individual assessment':m.country.id==='austria'?'€'+at.means+' per month · single':m.country.id==='montenegro'?me.floor:m.country.id==='ireland'?'Individual annual test plus reserve':six[m.country.id]?.visa || (m.country.id==='malaysia'?'Capital by tier':`$${m.country.visa.minimumIncomeUSD.toLocaleString('en-US')} / mo`)}
                         </span>
                         {m.country.id === 'portugal' && (
                           <span className="text-[10px] text-amber-800 block mt-0.5">
@@ -1071,7 +1071,7 @@ export const CompareStudio: React.FC = () => {
                     <td className="py-3 px-4 font-medium text-slate-900">Processing &amp; Consular Difficulty</td>
                     {comparedMetrics.map(m => (
                       <td key={m.country.id} className="py-3 px-4 font-mono tabular-nums text-slate-700">
-                        {m.country.id==='austria'?at.timing:m.country.id==='montenegro'?me.timing:m.country.id==='ireland'?'Stamp 0 application average 4 months. Timing varies.':<>~{m.country.visa.processingMonths} months
+                        {m.country.id==='switzerland'?'Check with canton':m.country.id==='austria'?at.timing:m.country.id==='montenegro'?me.timing:m.country.id==='ireland'?'Stamp 0 application average 4 months. Timing varies.':<>~{m.country.visa.processingMonths} months
                         <span className="block text-[10px] font-sans font-semibold text-slate-500">
                           Difficulty: {m.country.visa.difficultyRating} / 5
                         </span></>}
@@ -1190,7 +1190,7 @@ export const CompareStudio: React.FC = () => {
                   <tr>
                     <td className="py-3 px-4 font-medium text-slate-900">Primary Emergency Numbers</td>
                     {comparedMetrics.map(m => (
-                      <td key={m.country.id} className="py-3 px-4 leading-snug">{m.country.id==='austria'?'112 · police 133 · fire 122 · ambulance 144':m.country.id==='montenegro'?me.emergency:m.country.id==='ireland' ? '112 or 999' : <>
+                      <td key={m.country.id} className="py-3 px-4 leading-snug">{m.country.id==='switzerland'?'Police 117 · medical 144 · fire 118 · general 112 · poison 145':m.country.id==='austria'?'112 · police 133 · fire 122 · ambulance 144':m.country.id==='montenegro'?me.emergency:m.country.id==='ireland' ? '112 or 999' : <>
                         <span className="font-mono font-bold text-rose-700 block">
                           {m.healthcare.emergencyServices.emergencyNumberPrimary}
                         </span>

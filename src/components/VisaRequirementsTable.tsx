@@ -1,3 +1,4 @@
+import {SwissEvidence} from './SwissEvidence'
 import {AustriaEvidence} from './AustriaEvidence'
 import me from '../data/meExplore.json';
 import ie from '../data/irelandPlan.json';
@@ -261,6 +262,7 @@ export const VisaRequirementsTable: React.FC<VisaRequirementsTableProps> = ({ co
     'bg-amber-50 text-amber-900 border-amber-200',
   ];
 
+  if(country.id==='switzerland') return <SwissEvidence ids={['CH-02-07','CH-02-08','CH-02-09','CH-02-11']}/>
   if(country.id==='austria') return <AustriaEvidence ids={[2,3,4]}/>
   return (
     <div className="relative overflow-hidden bg-white rounded-3xl border border-indigo-100/90 shadow-sm mt-6">

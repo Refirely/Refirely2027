@@ -1,0 +1,791 @@
+{
+  "country": "switzerland",
+  "review": "2027-01-02",
+  "tabs": [
+    "Overview",
+    "Visas",
+    "Healthcare",
+    "Finances & Tax",
+    "Budget",
+    "Housing & Rental",
+    "Food & Dining",
+    "Travel",
+    "Solo Female Travelers",
+    "Emergency Help",
+    "FAQ",
+    "Lifestyle & Dating",
+    "Expat cities & Community",
+    "Customised for You"
+  ],
+  "cards": [
+    {
+      "id": 1,
+      "key": "CH-01-01",
+      "title": "Three regions to explore",
+      "text": "Between the Jura, the Plateau and the Alps, Switzerland packs 41,285 km² into a landlocked part of Western Europe. Bern is the federal city. The 2025 World Bank population series records 9,087,659 residents. A lakeside address can still mean a steep walk home from the station.",
+      "refs": [
+        "suisse",
+        "un",
+        "stat"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 1,
+      "key": "CH-01-02",
+      "title": "Choose the language of your daily errands",
+      "text": "German, French, Italian and Romansh are national languages. Test your choice with a pharmacy visit, tenancy document and municipal appointment. Try French around Vevey, Italian in Lugano and German in Lucerne. English service varies.",
+      "refs": [
+        "lan",
+        "switzerland_eu"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 1,
+      "key": "CH-01-03",
+      "title": "A winter trial changes the shortlist",
+      "text": "Compare a valley flat in winter with its summer listing. Walk from the platform after dark, check sunlight, heating charges and whether snow limits the route. Review the local avalanche bulletin before leaving marked trails.",
+      "refs": [
+        "clim",
+        "av"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 1,
+      "key": "CH-01-04",
+      "title": "What makes the move work",
+      "text": "Rail access, lakeside recreation and multilingual communities reward careful location choice. Scarce rental stock, insurance costs and canton-specific decisions make a speculative move expensive. Budget from a real lease and a premium quote.",
+      "refs": [
+        "switzerland_eu",
+        "health",
+        "airport"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 1,
+      "key": "CH-01-05",
+      "title": "Budget versus permission",
+      "text": "The household figures are planning examples. Carry annual travel, administration and health reserves into the monthly comparison. Neither the budget nor a withdrawal portfolio establishes the right to stay.",
+      "refs": [
+        "ch",
+        "retire"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-01",
+      "title": "Visiting and proving funds",
+      "text": "For ordinary short visits count the whole Schengen area in the rolling 90 days in 180. Check visa, passport and past stays before booking. SEM lists CHF 100 per day for self-funded third-country visitors and CHF 30 for students with a valid student permit. For seven days that is CHF 700 or CHF 210. These are entry resources only.",
+      "refs": [
+        "entry",
+        "chvisa"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-02",
+      "title": "Entry visa costs",
+      "text": "Where a short-stay visa is required, allow the standard €90 (about US$95) or €45 (US$48) for children aged 6 to under 12, subject to exemptions. Check recognised travel insurance covering at least €30,000 (US$31,755), itinerary, lodging and proof of return. For long stays confirm type D requirements separately.",
+      "refs": [
+        "chvisa",
+        "entry",
+        "fx"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-03",
+      "title": "EU/EFTA without employment",
+      "text": "For a stay exceeding three months register locally. Show sufficient means to live without welfare and comprehensive health and accident cover. A qualifying non-working resident generally receives five years with renewal conditional on continued eligibility. Student terms differ.",
+      "refs": [
+        "ch",
+        "eunw"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-04",
+      "title": "Third-country retirement in Vaud",
+      "text": "Vaud applies Art. 28 LEI and Art. 25 OASA. Applicants must be at least 55, show particular personal ties such as prior stays or close family, and have adequate means. Document those ties in a letter with supporting records. A property purchase alone is no reliable route.",
+      "refs": [
+        "retire",
+        "ch"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-05",
+      "title": "The undertaking matters",
+      "text": "Prepare income and asset evidence or the applicable cantonal tax agreement. Vaud asks for a written undertaking to stop gainful work in Switzerland and abroad, with an exception for managing personal assets. Get the canton’s decision before committing to a lease. No universal US$3,500 monthly floor, CHF 100,000 income test or CHF 1 million asset shortcut was established.",
+      "refs": [
+        "retire",
+        "migre"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-06",
+      "title": "Remote work and employment",
+      "text": "No general digital-nomad permit was identified. Send the canton your actual duties, employer location, dates and payroll arrangement. EU/EFTA short employment may use notification. For longer employment register within 14 days of arrival and before starting. A foreign salary alone gives no work clearance.",
+      "refs": [
+        "chWork",
+        "sem2",
+        "migre"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-07",
+      "title": "Employer sponsorship",
+      "text": "Third-country recruitment normally targets highly qualified workers and depends on priority rules and quotas. The employer documents recruitment, qualifications, contract and local pay conditions for the canton. Federal approval may follow. Wait for work clearance and any necessary visa before travel.",
+      "refs": [
+        "sem2",
+        "chWork"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-08",
+      "title": "Self-employment and investment",
+      "text": "In Vaud distinguish active management from holding shares. Prepare a business plan, financing, expected local economic benefit, staffing and premises. Ask which evidence applies to your nationality. No general investment price buys residence.",
+      "refs": [
+        "ind",
+        "chWork"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-09",
+      "title": "Family and study",
+      "text": "Check sponsor status, housing, support, civil certificates and filing windows early. EU/EFTA rules can cover descendants under 21 or dependent. A common third-country family route covers unmarried children under 18. For study prepare admission, financing, accommodation and study plan. Confirm side work independently.",
+      "refs": [
+        "chFam",
+        "study"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-10",
+      "title": "From filing to settlement",
+      "text": "Ask the competent authority for current fees, certified translations, biometrics and processing estimates. Keep cancellation options until the decision. SEM describes five- or ten-year EU/EFTA settlement paths depending on nationality and conditions. A B permit does not automatically convert to C.",
+      "refs": [
+        "settle",
+        "migre"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 2,
+      "key": "CH-02-11",
+      "title": "Ordinary citizenship",
+      "text": "Normally hold C and show ten qualifying years. Years from age 8 to 18 count twice with at least six actual years. B and C count, F counts half, N and L do not count. Check recent qualifying years, local residence, integration and language separately.",
+      "refs": [
+        "r8-chNat"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 3,
+      "key": "CH-03-01",
+      "title": "The first three months",
+      "text": "Arrange compulsory basic insurance separately for each resident within three months of settling. Timely enrolment normally backdates cover and premiums to residence. Ask the canton about exemptions before relying on a foreign pension or overseas policy. Confirm accident cover if you stop employment.",
+      "refs": [
+        "r8-chIns",
+        "ch",
+        "health"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 3,
+      "key": "CH-03-02",
+      "title": "What an adult may pay",
+      "text": "With the standard CHF 300 deductible, the usual next share is 10%, capped at CHF 700 a year. On CHF 2,300 of eligible standard-rate care the example is CHF 300 plus CHF 200. Premiums, exclusions and inpatient charges sit outside this calculation.",
+      "refs": [
+        "r12-Ch",
+        "chHealth3"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 3,
+      "key": "CH-03-03",
+      "title": "Hospital planning",
+      "text": "Allow CHF 15 per inpatient day where applicable. Exemptions include children, young people in education up to the statutory age and qualifying maternity care. Check the hospital list, referral rules and out-of-canton coverage before planned treatment. For acute danger call 144.",
+      "refs": [
+        "r12-Ch",
+        "chdirect"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 3,
+      "key": "CH-03-04",
+      "title": "Price a real policy",
+      "text": "Compare postcode, age, deductible, insurer model and accident option in Priminfo. Check medicines, routine dental care, rescue and repatriation separately. A low premium can shift cash needs into January. No national waiting-time or quality score predicts your appointment.",
+      "refs": [
+        "health",
+        "r12-Ch",
+        "care-switzerland"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 4,
+      "key": "CH-04-01",
+      "title": "When liability can start",
+      "text": "Domicile and intent may create residence immediately. Domestic stay tests can also apply after 30 days with gainful activity or 90 without, ignoring short interruptions. Maintain an arrival and workday log. A treaty may resolve dual residence differently.",
+      "refs": [
+        "tax",
+        "taxes"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 4,
+      "key": "CH-04-02",
+      "title": "Compare two municipalities",
+      "text": "Income tax can involve the federation, canton and commune. Cantonal and municipal wealth tax can change the result even at the same pension income. Run both addresses with identical household status, income, debts and assets. Include worldwide holdings and identify foreign real estate separately.",
+      "refs": [
+        "taxes",
+        "tax3",
+        "taxcalc"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 4,
+      "key": "CH-04-03",
+      "title": "Pension and remote pay",
+      "text": "Separate public service, private employment, state pensions and lump sums before applying the relevant treaty. Collect withholding statements and payment dates. For remote work record physical workdays and ask payroll about local contributions. Do not assume foreign income or pensions are exempt.",
+      "refs": [
+        "income",
+        "tax",
+        "taxes"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 4,
+      "key": "CH-04-04",
+      "title": "Banking and transfers",
+      "text": "Compare the net CHF credited for the same debit after spread, sending, intermediary and receiving charges. Bring identification, address, tax residencies and source-of-funds records. Banks may ask at any amount. No universal US$10,000 transfer clearance applies here.",
+      "refs": [
+        "bank2",
+        "bank"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 4,
+      "key": "CH-04-05",
+      "title": "Cash safety",
+      "text": "Eligible deposits receive protection up to CHF 100,000 per client per bank. Aggregate accounts at the same institution. Confirm the licensed entity and booking location before splitting reserves. Securities and currency risk need separate treatment.",
+      "refs": [
+        "bank",
+        "bank2"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 5,
+      "key": "CH-05-01",
+      "title": "Read the figures as scenarios",
+      "text": "The editable amounts start with the existing calculator. Travel home, permit administration, medical reserve and contingency are annual allowances. Enter your own tax estimate, insurance and actual rent. A portfolio estimate assumes level withdrawals before investment costs, inflation and market losses.",
+      "refs": [
+        "fx",
+        "taxcalc",
+        "health"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 5,
+      "key": "CH-05-02",
+      "title": "Stress test before moving",
+      "text": "Run a second pass with rent 20% higher, two adult premiums and a lower withdrawal rate. For a CHF liability funded from dollars, a weaker dollar raises your required income. Keep deposits and moving cash separate from recurring expenses.",
+      "refs": [
+        "fx",
+        "chRent"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 6,
+      "key": "CH-06-01",
+      "title": "Compare like with like",
+      "text": "Request the net monthly rent, advance charges, heating reconciliation, parking, electricity and internet separately. Record floor, lift, station walk and lease term. Compare advertised flats of similar size on the same date. A student room is a poor benchmark for an accessible retirement flat.",
+      "refs": [
+        "chRent",
+        "switzerland_eu"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 6,
+      "key": "CH-06-02",
+      "title": "Deposit and move-in cash",
+      "text": "A residential deposit, if agreed, is capped at three months’ rent. For an illustrative CHF 1,800 lease reserve up to CHF 5,400 plus CHF 1,800 first rent. Verify the deposit account and landlord before transfer. Photograph defects and record keys at handover.",
+      "refs": [
+        "chRent"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 6,
+      "key": "CH-06-03",
+      "title": "How to test a neighbourhood",
+      "text": "Visit a lakeside block and a rail suburb on a weekday and weekend. Ask for recent heating statements, check laundry rules, inspect the last connection and read notice dates. Avoid assuming a coastal discount or guaranteed annual rent rise.",
+      "refs": [
+        "switzerland_eu",
+        "chRent"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 7,
+      "key": "CH-07-01",
+      "title": "Order with confidence",
+      "text": "These ten examples come from the Swiss Chuchi winter menu in Zürich’s Niederdorf. Prices refer to the listed serving at this venue. Confirm seasonal availability, party minimum, alcohol in fondue, animal rennet, stock and allergens directly before ordering.",
+      "refs": [
+        "adler",
+        "menuWinter"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 7,
+      "key": "CH-07-02",
+      "title": "A two-person evening",
+      "text": "Two raclette rösti and a shared porcini soup come to CHF 66.50 before drinks. Compare against the dining line in your own plan. For everyday meals, price the same grocery basket locally and include Sunday opening hours in your trial week.",
+      "refs": [
+        "menuWinter"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 8,
+      "key": "CH-08-01",
+      "title": "Arrive by train",
+      "text": "From Zürich Airport follow signs to the station and check the destination board for Zürich HB. The airport describes departures roughly every ten minutes and about 15 minutes to the centre. Leave extra transfer time with luggage or a mobility aid.",
+      "refs": [
+        "airport"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 8,
+      "key": "CH-08-02",
+      "title": "Local or national ticket",
+      "text": "ZVV adult second class costs CHF 4.80 for a one-hour 1–2 zone ticket or CHF 7.40 for three zones. A 1–2 zone 24-hour ticket at CHF 9.60 breaks even at two separate one-hour fares. Use the route planner because city zones can count twice.",
+      "refs": [
+        "chTicket",
+        "zvv"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 8,
+      "key": "CH-08-03",
+      "title": "A visitor pass decision",
+      "text": "The tourist Swiss Travel Pass lists CHF 254 for three consecutive second-class days, about CHF 85 per day. Compare eligible train, boat and museum trips with point tickets. Check residence restrictions and mountain supplements before paying.",
+      "refs": [
+        "sbb"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 8,
+      "key": "CH-08-04",
+      "title": "Plan a trial week",
+      "text": "Pair a market morning and lakeside walk with a rainy-day museum, a rail journey with groceries and a return after an evening event. On mountain days check weather and avalanche reports. For driving, verify licence exchange and insurance by issuing country before renting or relocating.",
+      "refs": [
+        "transport",
+        "av",
+        "clim"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 9,
+      "key": "CH-09-01",
+      "title": "Solo travel after dark",
+      "text": "Check the last connection before dinner and save an alternative route. Choose a staffed meeting place and keep an independent way home. Separate cards from your phone on busy trains and keep bags in sight. A single safety score cannot describe each neighbourhood.",
+      "refs": [
+        "safety",
+        "chdirect"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 9,
+      "key": "CH-09-02",
+      "title": "An independent outdoor plan",
+      "text": "Share a route, turn-back time and expected check-in. Carry layers and a charged phone. Avalanche conditions vary by slope, altitude and time. Choose a valley alternative if a bulletin exceeds your experience. Give rescuers the route and nearest marker.",
+      "refs": [
+        "av",
+        "safety"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 10,
+      "key": "CH-10-01",
+      "title": "Call the right service",
+      "text": "Police 117 · Ambulance 144 · Fire 118 · General emergency 112 · Poison advice 145. For immediate danger call emergency services. Give the exact municipality, address or coordinates, what happened, how many people are involved and your callback number.",
+      "refs": [
+        "chdirect",
+        "help-switzerland"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 10,
+      "key": "CH-10-02",
+      "title": "Prepare an offline card",
+      "text": "Save your address in the local language, insurer number, medicines, allergies and emergency contact. Ask for language help if necessary. Do not rely on a dedicated English tourist line. Report a stolen document to police and check replacement with your own consulate.",
+      "refs": [
+        "chdirect",
+        "safety"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 11,
+      "key": "CH-11-01",
+      "title": "Can I test a town before retiring?",
+      "text": "Check Schengen days and visa requirements first. Use a permitted visit for viewings and everyday errands. Before a long lease confirm your residence route and any permission to work. A visit does not guarantee conversion.",
+      "refs": [
+        "entry",
+        "ch",
+        "retire"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 11,
+      "key": "CH-11-02",
+      "title": "What should I do first?",
+      "text": "Before leaving, gather passport, civil documents, insurance and financial evidence. On arrival follow your registration deadline. Arrange basic cover within three months and budget for back premiums. Keep renewal documents and travel logs together.",
+      "refs": [
+        "r8-chIns",
+        "chWork",
+        "ch"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 11,
+      "key": "CH-11-03",
+      "title": "Can my spouse rely on my permit?",
+      "text": "Check family entitlement, proof of relationship, housing, support and any time limit. Verify the partner’s employment rights separately. Quote two health policies even if only one partner works.",
+      "refs": [
+        "chFam",
+        "r8-chIns"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 12,
+      "key": "CH-12-01",
+      "title": "Meeting people beyond work",
+      "text": "Try a recurring language exchange, hiking association or volunteering shift. Pick a group reachable without a car and return at the same time each week. For a first date choose a public café and travel independently. National demographics cannot predict compatibility.",
+      "refs": [
+        "lan",
+        "dating"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 12,
+      "key": "CH-12-02",
+      "title": "Evening plans in Zürich",
+      "text": "Check the Moods programme for live music and sold-out dates. For a dinner before a show two macaroni plates cost CHF 51 before drinks, tickets and travel. For adult venues check age rules, posted admission, private-room charges and photo policies. Never assume consent or that venue rules apply throughout Switzerland.",
+      "refs": [
+        "jazz",
+        "menuWinter"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 12,
+      "key": "CH-12-03",
+      "title": "Free recreation and boundaries",
+      "text": "Zürich’s Oberer Letten has free entry. Its fast channel is unsuitable for non-swimmers. A riverside walk is a gentler alternative. For online introductions stop if someone requests urgent money, an investment or access to your account. Preserve messages and contact your bank quickly if funds moved.",
+      "refs": [
+        "pool",
+        "dating"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 13,
+      "key": "CH-13-01",
+      "title": "Lugano and Ascona",
+      "text": "Use the Italian-speaking lake region as a base for a trial stay. Compare a Lugano station commute with the bus connection from an Ascona flat. Test gradients and summer visitor traffic. The previous US$3,300 monthly figure remains a scenario only.",
+      "refs": [
+        "lan",
+        "clim"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 13,
+      "key": "CH-13-02",
+      "title": "Montreux and Vevey",
+      "text": "In French-speaking lakeside towns compare a promenade address with a hillside property. Time the return from the station with shopping. The prior US$3,600 monthly example excludes any assurance about current listings.",
+      "refs": [
+        "lan",
+        "switzerland_eu"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 13,
+      "key": "CH-13-03",
+      "title": "Lucerne and Zug",
+      "text": "Compare German-speaking rail connections, actual rent and municipal taxes rather than treating the two cities as one market. Reprice the previous US$3,500 scenario for each address. Include a weekday visit to a community group.",
+      "refs": [
+        "lan",
+        "taxcalc"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 14,
+      "key": "CH-14-01",
+      "title": "Choose by passport and purpose",
+      "text": "Start with citizenship, existing permits, family ties and expected work. Check short visits through SEM, non-working EU/EFTA residence through the commune and third-country retirement through the canton. A passport filter cannot grant eligibility.",
+      "refs": [
+        "entry",
+        "ch",
+        "migre"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 14,
+      "key": "CH-14-02",
+      "title": "Build your evidence folder",
+      "text": "For each adult save passport validity, entry days, proof of means, insurance, housing and civil records. Add pension type, tax jurisdiction and expected work locations. Confirm authentication and translation rules before ordering documents. Store sensitive records privately.",
+      "refs": [
+        "chFam",
+        "study",
+        "retire",
+        "tax"
+      ],
+      "checked": "2027-01-02"
+    },
+    {
+      "id": 3,
+      "key": "CH-03-02a",
+      "title": "Two visits across New Year",
+      "text": "Swiss cost sharing follows the treatment date. Suppose you have no earlier bills and incur CHF 400 in December and CHF 400 in January. With the standard adult deductible and ordinary 10% share, each year costs you CHF 310, a combined CHF 620. If both visits fell in the same calendar year, the same CHF 800 would cost CHF 350. A bill arriving late does not move the treatment into a new year. This example excludes premiums, hospital charges and services outside basic cover. Never delay necessary treatment for financial reasons.",
+      "checked": "2027-01-02",
+      "refs": [
+        "r12-Ch"
+      ]
+    },
+    {
+      "id": 3,
+      "key": "CH-03-03a",
+      "title": "Planning for a family",
+      "text": "Under the standard arrangement, children under 18 have no deductible and their ordinary annual retention limit is CHF 350. A child with CHF 900 in eligible bills at the usual rate would contribute CHF 90. Do not apply an adult’s unused deductible to a child’s claim. Keep a separate running total for each person and check any optional deductible. For an adult subject to the inpatient charge, four chargeable days add CHF 60, separate from the ordinary deductible and retention. Ask the insurer which exemptions apply before budgeting for a hospital stay.",
+      "checked": "2027-01-02",
+      "refs": [
+        "r12-Ch"
+      ]
+    }
+  ],
+  "model": {
+    "single": {
+      "items": [
+        1350,
+        660,
+        320,
+        250,
+        380,
+        55,
+        110
+      ],
+      "periodic": [
+        1300,
+        350,
+        700,
+        800
+      ],
+      "margin": 0,
+      "target": 3387.5,
+      "annual": 40650,
+      "portfolio": 1016250
+    },
+    "couple": {
+      "items": [
+        1552,
+        1155,
+        588,
+        313,
+        703,
+        95,
+        180
+      ],
+      "periodic": [
+        2400,
+        350,
+        1200,
+        800
+      ],
+      "margin": 0,
+      "target": 4981.833333333333,
+      "annual": 59782,
+      "portfolio": 1494550
+    }
+  },
+  "fx": 0.8700047236655646,
+  "fxDate": "2026-12-31",
+  "fxUnit": "CHF per USD",
+  "sources": {
+    "adler": "https://hotel-adler.ch/en/swiss-chuchi-restaurant/",
+    "airport": "https://www.flughafen-zuerich.ch/en/passengers/practical/parking-and-transport/train-tram-and-bus",
+    "av": "https://www.slf.ch/en/avalanche-bulletin-and-snow-situation.html",
+    "bank": "https://www.esisuisse.ch/en/deposit-insurance",
+    "bank2": "https://www.finma.ch/en/supervision/banks-and-securities-firms/depositor-protection/",
+    "care-switzerland": "https://www.gov.uk/foreign-travel-advice/switzerland/health",
+    "ch": "https://www.ch.ch/en/foreign-nationals-in-switzerland/entry-and-stay-in-switzerland/living-in-switzerland-without-gainful-employment/",
+    "chFam": "https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/family-reunification/",
+    "chHealth3": "https://www.ch.ch/en/health/health-insurance/health-insurance-costs/",
+    "chRent": "https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/",
+    "chTicket": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/single-tickets.html",
+    "chWork": "https://www.ch.ch/en/foreign-nationals-in-switzerland/working-in-switzerland/",
+    "chdirect": "https://www.ch.ch/en/safety-and-justice/emergencies-and-danger/",
+    "chvisa": "https://www.ch.ch/en/foreign-nationals-in-switzerland/entry-and-stay-in-switzerland/visas-for-foreign-nationals/",
+    "clim": "https://www.myswitzerland.com/en/planning/about-switzerland/general-facts/facts-about-switzerland/climate/",
+    "dating": "https://www.skppsc.ch/de/themen/internet/romance-scam/",
+    "entry": "https://www.sem.admin.ch/sem/en/home/themen/einreise/faq.html",
+    "eunw": "https://www.sem.admin.ch/en/eu-efta-citizens-living-and-working-in-switzerland",
+    "fx": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+    "health": "https://www.priminfo.admin.ch/en/praemien",
+    "help-switzerland": "https://www.gov.uk/foreign-travel-advice/switzerland/getting-help",
+    "income": "https://taxsummaries.pwc.com/switzerland/individual/income-determination",
+    "ind": "https://www.vd.ch/population/population-etrangere/entree-et-sejour/etats-tiers/prise-dune-activite-independante",
+    "jazz": "https://www.moods.ch/en",
+    "lan": "https://www.eda.admin.ch/aboutswitzerland/en/home/gesellschaft/sprachen.html",
+    "menuWinter": "https://hotel-adler.ch/wp-content/uploads/2026/11/Menukarte_Winter.pdf",
+    "migre": "https://www.sem.admin.ch/en/cantonal-immigration-and-employment-market-authorities",
+    "pool": "https://www.badi-info.ch/oberer_letten.html",
+    "r12-Ch": "https://www.bag.admin.ch/en/health-insurance-premiums-and-co-payment",
+    "r8-chIns": "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
+    "r8-chNat": "https://www.sem.admin.ch/en/ordinary-naturalisation",
+    "retire": "https://www.vd.ch/population/population-etrangere/entree-et-sejour/etats-tiers/sejour-au-titre-de-rentier-sans-activite",
+    "safety": "https://www.gov.uk/foreign-travel-advice/switzerland/safety-and-security",
+    "sbb": "https://www.myswitzerland.com/en/planning/transport-accommodation/tickets-public-transport/swiss-travel-pass/",
+    "sem2": "https://www.sem.admin.ch/en/procedure-en",
+    "settle": "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_c_eu_efta.html",
+    "stat": "https://api.worldbank.org/v2/country/CHE/indicator/SP.POP.TOTL?format=json",
+    "study": "https://www.vd.ch/population/population-etrangere/entree-et-sejour/etats-tiers/sejour-pour-etudes",
+    "suisse": "https://www.aboutswitzerland.eda.admin.ch/en/geography",
+    "switzerland_eu": "https://eures.europa.eu/living-and-working/living-and-working-conditions-europe/living-and-working-conditions-switzerland_en",
+    "tax": "https://taxsummaries.pwc.com/switzerland/individual/residence",
+    "tax3": "https://taxsummaries.pwc.com/switzerland/individual/other-taxes",
+    "taxcalc": "https://swisstaxcalculator.estv.admin.ch/",
+    "taxes": "https://taxsummaries.pwc.com/switzerland/individual/taxes-on-personal-income",
+    "transport": "https://www.ch.ch/en/vehicles-and-traffic/driving-licence/",
+    "un": "https://unstats.un.org/unsd/methodology/m49/overview/",
+    "zvv": "https://www.zvv.ch/en/travelcards-and-tickets/tickets/24h-tickets.html"
+  },
+  "menu": [
+    [
+      "Porcini cream soup",
+      13.5,
+      "Soup"
+    ],
+    [
+      "Capuns • Grisons dumplings in cheese sauce",
+      17.5,
+      "Regional"
+    ],
+    [
+      "Potato and cheese soup",
+      13.5,
+      "Soup"
+    ],
+    [
+      "Ticino tomato and bread soup",
+      13.5,
+      "Soup"
+    ],
+    [
+      "Älplermagronen • mountain macaroni",
+      25.5,
+      "Alpine"
+    ],
+    [
+      "Raclette rösti • potato with melted cheese",
+      26.5,
+      "Alpine"
+    ],
+    [
+      "Bratwurst • pork or veal with onion sauce",
+      28.5,
+      "Meat"
+    ],
+    [
+      "Zürcher Kalbsgeschnetzeltes • veal with mushrooms",
+      44.5,
+      "Meat"
+    ],
+    [
+      "Vaud fondue • 200 g",
+      34.5,
+      "Fondue"
+    ],
+    [
+      "Moitié-moitié fondue • 200 g",
+      34.5,
+      "Fondue"
+    ]
+  ],
+  "venue": "Swiss Chuchi, Hotel Adler, Zürich",
+  "contacts": {
+    "Police": 117,
+    "Ambulance": 144,
+    "Fire": 118,
+    "Emergency": 112,
+    "Poison": 145
+  },
+  "visaIncomeUSD": null,
+  "visaProcessingDays": null,
+  "cityScenariosUSD": [
+    3300,
+    3600,
+    3500
+  ],
+  "monthlyUSD": [
+    "Rent",
+    "Groceries",
+    "Dining",
+    "Utilities & connectivity",
+    "Insurance",
+    "Transport",
+    "Leisure"
+  ],
+  "annualUSD": [
+    "Home trip",
+    "Administration",
+    "Medical reserve",
+    "Contingency"
+  ]
+}

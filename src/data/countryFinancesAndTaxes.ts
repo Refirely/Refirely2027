@@ -1,3 +1,4 @@
+import ch from '../data/switzerland.json'
 import meResearch from './meExplore.json'
 import fiveEditions from '../data/fiveEditions.json'
 import { Country } from '../types';
@@ -425,7 +426,25 @@ const NAMED_BANKS_BY_COUNTRY: Record<string, { state: string; private1: string; 
   senegal: { state: 'BNDE (Banque Nationale pour le Développement) & La Poste', private1: 'CBAO (Attijariwafa) & Société Générale Sénégal', private2: 'BICIS & Ecobank Sénégal', taxId: 'NINEA & Carte d’Identité d’Étranger' },
 };
 
-export function getCountryFinanceAndTaxProfile(country: Country): CountryFinanceAndTaxProfile {
+export function getCountryFinanceAndTaxProfile(country:Country):CountryFinanceAndTaxProfile {
+ const value=baseFinance(country)
+ if(country.id!=='switzerland')return value
+ const fact=(n:number)=>ch.cards.find(c=>c.key==='CH-04-0'+n)!.text
+ value.depositInsuranceLimit='CHF 100,000 per eligible client per bank'
+ value.centralBankReportingThreshold='Source-of-funds checks may apply at any value.'
+ value.accountOpeningChecklist=['Ask about eligibility by residence and tax jurisdiction.','Bring accepted identification and address evidence.','Confirm pension and source-of-funds documentation.','Check payment currency, fees and authentication.','Confirm reporting duties with your tax authority.']
+ value.banks.forEach(b=>Object.assign(b,{englishSupport:'Confirm with the branch',bestForRetirees:'Confirm account eligibility, charges and statement requirements for your residence route.'}))
+ value.remittanceChannels.forEach(c=>Object.assign(c,{idealUseCase:'Compare net CHF delivered, account limits, identity checks, timing and intermediary charges before transferring.'}))
+ value.taxRulesMatrix.forEach((r,i)=>Object.assign(r,{severity:'Check individually',applicableRateOrVerdict:['Trace existing savings','Domicile and stay','Check pension treaty','Check public-service provisions','Review worldwide income','Check assets and debts'][i]||'Check canton',detailedExplanation:[ 'Document the pre-move balance and distinguish it from subsequent interest or earnings.',fact(1),'Compare the same payment as a recurring pension and as a single lump sum. Ask which date establishes liability, whether withholding is final, and what proof is required for treaty relief. Keep separate records for payments earned before arrival but received afterwards.','Check public pensions separately from private pension income. Nationality exceptions may matter.','Identify the income source, timing and withholding before claiming relief.', 'Check cantonal and municipal wealth taxes, asset valuation and debts.'][i]||r.detailedExplanation}))
+ value.savingStrategies.forEach((s,i)=>Object.assign(s,{estimatedAnnualSavingsUSD:'Compare actual fees',description:['Ask for quotes for the same amount and settlement date.','Compare local billing with the offered currency conversion.','Keep savings and earnings records separate to document the source.','Batching reduces some fixed charges but adds currency risk.'][i]||s.description,actionStep:[
+ 'For example, on a monthly US$3,500 transfer a difference of one percentage point is US$35 per transfer or US$420 over twelve payments, before flat charges. Obtain simultaneous quotes. If the cheaper transfer arrives later, check the rent due date and maintain a buffer in the receiving account. Save the quote and compare it with the actual CHF credit on your statement.',
+ 'At an ATM compare the offered conversion with the fee schedule for a withdrawal billed in francs. Include both the operator charge and your own bank’s withdrawal fee. A fixed charge on several small withdrawals may outweigh an apparently favourable exchange rate. Keep receipts and verify the posted amount before relying on the card for recurring spending.',
+ 'For each account save an opening balance, pension letters and evidence for unusual receipts such as a sale or inheritance. Match each credit to its supporting record. If a statement spans the moving date, mark payments received before and after arrival. Keeping principal and earnings in separate accounts may simplify the records but creates no automatic exemption.',
+ 'Compare twelve monthly transfers with four quarterly payments using the same total annual principal. Deduct fixed fees for each transfer and test a less favourable rate before deciding. A limit order may never execute. Keep enough local cash for the next rent, health premium and any planned treatment even if the transfer takes longer than expected.'
+ , 'Check bank eligibility after moving, retain digital statements and arrange a backup authentication method before changing phone numbers.', 'Request written payment instructions from the conveyancer and verify any change of account independently before sending funds.' ][i]||s.actionStep}))
+ return value
+}
+function baseFinance(country: Country): CountryFinanceAndTaxProfile {
   const id = country.id;
   const taxText = country.visa.taxStatus.toLowerCase();
   const isZeroTax =
