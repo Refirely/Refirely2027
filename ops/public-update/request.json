@@ -1,5 +1,5 @@
 {
-  "mode": "verify",
+  "mode": "publish",
   "review": "Portugal v1.1 D7 and D8, CIG call and SMS, local guidance on 15 Overview pages \u00b7 39 verified asset additions",
   "scope": "access-source",
   "baseline": "sites/refirely2026/versions/0c8e00a9237fd1a9",
@@ -222,5 +222,6 @@
     "/assets/visa_mobility_world_1795241174950-G_9JvRqO.jpg": "67ce4fe87dc9e9e6a08ddd8e501791eeb13ddec64feae36aa6fe129414cdcfb6",
     "/assets/visa_passports_infographic_1795241302411-DVxsZke7.jpg": "19f75ca47aab8bdd3d1d309dde27c9274b9e15780e1616764cce3ec9a0d83722"
   },
-  "inventoryDigest": "4b7f2ede350a14b160f6e8cc90547d1491a3f3e20bd22148ae6783d87de056cd"
+  "inventoryDigest": "4b7f2ede350a14b160f6e8cc90547d1491a3f3e20bd22148ae6783d87de056cd",
+  "parent": "d204f9be7fa0be6f4e71181ebdc369e9bbce2638"
 }
