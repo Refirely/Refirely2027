@@ -653,3 +653,6 @@ Austria publication verified e726cc3c372c178e. Restore pending consent work with
 
 ### Tracking release verification · 2 January
 Protected inventory 53233825467 passed on e726cc3c372c178e. Both aliases match for each of the three planning routes. Verify 1,495 shared HTML entries, six planning files and 35 new immutable assets. Local tests passed for 24 page and consent scenarios, country tab navigation, synthetic purchases and planning choices. GA4 production receipt remains pending.
+
+### Measurement published · Jan 2
+GitHub 53238988559 published 8d74993 to Firebase f82ed34cfdac6ad8. Twelve isolated live route checks plus both topic history checks passed. GA4 Realtime showed Malaysia planning and plan_view. Analytics-only verification returned GA4 204 and a Google Ads page_view request, with ad storage denied by the code. No production purchase simulated. Confirm purchase and Ads attribution against a genuine sale when available.
